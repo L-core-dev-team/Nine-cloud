@@ -32,6 +32,6 @@
     "@types/pg": "8.23.1",
     "@types/pngjs": "6.0.5",
     "tsx": "4.23.15",
-    "wrangler": "4.147.0"
+    "wrangler": "4.168.0"
   }
 }
