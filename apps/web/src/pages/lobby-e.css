@@ -46,7 +46,8 @@
   .lobby-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--jx-space-1) var(--jx-space-2); padding-top: var(--jx-space-4); border-top: 1px solid var(--jx-line-subtle); }
   .lobby-tools > button { min-height: 44px; padding: 0 var(--jx-space-3); color: var(--jx-fg-body); background: none; border-radius: var(--jx-radius-control); font-size: var(--jx-type-small); }
   .lobby-tools > button:hover { color: var(--jx-fg-strong); background: rgb(174 184 188 / 0.08); }
-  .lobby-tools > .lobby-skip { display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; margin-left: auto; padding-block: var(--jx-space-1); border: 1px dashed var(--jx-line-control); }
+  .lobby-tools > .lobby-skip { display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; margin-left: auto; padding-block: var(--jx-space-1); border: 1px dashed var(--jx-line-control); background: var(--jx-surface-1); }
+  .lobby-tools > .lobby-skip:hover { background: var(--jx-surface-2); }
   .lobby-tools > .lobby-skip span { color: var(--jx-fg-secondary); font-size: var(--jx-type-caption); }
 
   /* 其他行囊 */
