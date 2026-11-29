@@ -7,7 +7,17 @@ const REPO_ROOT = resolve(import.meta.dirname, '../..');
 const PATH_PATTERN = /scene-studio|scene-gate/;
 const PACKAGE_NAME_NEEDLES = ['@jiuxiao/scene-gate', '@jiuxiao/scene-studio'];
 const LIBRARY_NEEDLES = ['THREE.Revision', 'three.module', 'three.core'];
-const CONTENT_NEEDLES = [...PACKAGE_NAME_NEEDLES, ...LIBRARY_NEEDLES];
+function validateRenderDependencies(registry) {
+  const webRoot = resolve(REPO_ROOT, 'apps/web');
+  const declared = JSON.parse(readFileSync(join(webRoot, 'package.json'), 'utf8')).dependencies.three;
+  if (!declared) return false;
+  const installed = JSON.parse(readFileSync(join(webRoot, 'node_modules/three/package.json'), 'utf8'));
+  if (!registry.three || declared !== registry.three.version || installed.version !== declared ||
+      installed.name !== 'three' || installed.license !== registry.three.license) {
+    throw new Error('UNREGISTERED_RENDER_DEPENDENCY: three');
+  }
+  return true;
+}
 // Known false positive: legitimate pre-PR#66 candidate media named mountain-gate.*.
 // The whitelist only shields filename-level path matches; content stays scanned, and
 // a mountain-gate file inside a matching directory is never shielded.
@@ -178,6 +188,8 @@ function scanLeaks(path, content, context, push) {
 }
 
 export function scanArtifacts(roots, options = {}) {
+  const registry = options.renderDependencies ?? JSON.parse(readFileSync(join(REPO_ROOT, 'docs/spec/render-dependencies.json'), 'utf8'));
+  const contentNeedles = validateRenderDependencies(registry) ? PACKAGE_NAME_NEEDLES : [...PACKAGE_NAME_NEEDLES, ...LIBRARY_NEEDLES];
   const allowlist = options.allowlist ?? loadAllowlist(options.allowlistPath);
   const registeredEnvKeys = options.envKeys ?? readEnvRegistry();
   const context = {
@@ -201,7 +213,7 @@ export function scanArtifacts(roots, options = {}) {
         const content = readFileSync(join(directory, entry.name));
         filesScanned += 1;
         bytesScanned += content.length;
-        const contentHits = CONTENT_NEEDLES.filter(needle => content.includes(needle));
+        const contentHits = contentNeedles.filter(needle => content.includes(needle));
         let pathHit = PATH_PATTERN.test(relativePath);
         if (pathHit
           && entry.name === FILENAME_WHITELIST

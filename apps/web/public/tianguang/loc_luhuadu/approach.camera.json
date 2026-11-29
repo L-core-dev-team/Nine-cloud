@@ -1,0 +1,25 @@
+{
+  "fromMeters": [
+    -9.1,
+    -5.8,
+    2.17
+  ],
+  "lookAtMeters": [
+    1.5,
+    5.4,
+    0.85
+  ],
+  "lensMm": 32,
+  "sensorWidthMm": 36.0,
+  "aspect": "16:9",
+  "anchors": {
+    "obj_ferry": [
+      0.49421,
+      0.57205
+    ],
+    "obj_ferry_gear": [
+      0.60342,
+      0.56319
+    ]
+  }
+}

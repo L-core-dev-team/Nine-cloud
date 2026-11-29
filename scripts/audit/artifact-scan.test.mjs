@@ -16,9 +16,12 @@ assert.ok(codes(root).some(code => code.startsWith('SCENE_PACKAGE_IN_ARTIFACTS:a
 writeFileSync(join(root, 'leaked', 'node_modules', '@jiuxiao', 'scene-gate', 'index.js'), 'export {};\n');
 assert.ok(codes(root).some(code => code.startsWith('SCENE_PACKAGE_IN_ARTIFACTS:leaked/node_modules/@jiuxiao/scene-gate/index.js')));
 
-// Bundled three.js library features and package-name bytes in content must fail the scan.
+// Only the registered, lockfile-installed renderer may ship; experiment packages stay forbidden.
 writeFileSync(join(root, 'assets', 'vendor-chunk.js'), 'import"./three.core-9f2a1b3c.js";import"./three.module-51c8de07.js";\n');
-assert.ok(codes(root).some(code => code.startsWith('SCENE_CODE_IN_ARTIFACTS:assets/vendor-chunk.js')));
+assert.ok(!codes(root).some(code => code.endsWith(':assets/vendor-chunk.js')));
+for (const renderDependencies of [{}, { three: { version: '0.187.0', license: 'unknown' } }, { three: { version: 'wrong', license: 'MIT' } }]) {
+  assert.throws(() => scanArtifacts([root], { renderDependencies }), /UNREGISTERED_RENDER_DEPENDENCY/);
+}
 writeFileSync(join(root, 'assets', 'app.js'), 'import { gate } from "@jiuxiao/scene-gate";\n');
 assert.ok(codes(root).some(code => code.startsWith('SCENE_CODE_IN_ARTIFACTS:assets/app.js')));
 
@@ -106,4 +109,4 @@ rmSync(leaks, { recursive: true, force: true });
 
 rmSync(root, { recursive: true, force: true });
 rmSync(clean, { recursive: true, force: true });
-console.log('Artifact scan gate: leaked package paths, three.js chunks and package-name bytes refused; mountain-gate media whitelisted by filename only; local paths, private worldbook names, env key names and PII refused with masked output; reviewed allowlist honoured; clean artifacts passed with exact statistics.');
+console.log('Artifact scan gate: registered three.js allowed, mismatched registry and pilot package references refused; mountain-gate media whitelisted by filename only; local paths, private worldbook names, env key names and PII refused with masked output; reviewed allowlist honoured; clean artifacts passed with exact statistics.');

@@ -706,9 +706,11 @@ function App() {
       ambientAudioRef.current.stop(); ambientAudioRef.current = null; setAmbientAudioActive(false); return;
     }
     if (audioStartingRef.current) return;
+    window.dispatchEvent(new Event('jx:shell-audio-start'));
     audioStartingRef.current = true;
     try {
       const engine = await startSyntheticWaterAmbience(graphicsSettings.ambienceVolume);
+      if (!audioStartingRef.current) { engine.stop(); return; }
       ambientAudioRef.current = engine; setAmbientAudioActive(true);
       setNotice('已启用本机合成流水氛围；刷新页面后需再次点击启用。');
     } catch {
@@ -736,8 +738,15 @@ function App() {
   }, [graphicsSettings.atmosphereEnabled, graphicsSettings.particlesEnabled, graphicsSettings.reducedMotion, graphicsSettings.dataSaver]);
   useEffect(() => {
     const onRendererStatus = (event: Event) => setRendererStatus((event as CustomEvent<SceneRenderStatus>).detail);
+    const stopForScene = () => {
+      audioStartingRef.current = false;
+      ambientAudioRef.current?.stop();
+      ambientAudioRef.current = null;
+      setAmbientAudioActive(false);
+    };
+    window.addEventListener('jx:scene-audio-start', stopForScene);
     window.addEventListener('jx:scene-render-status', onRendererStatus);
-    return () => { window.removeEventListener('jx:scene-render-status', onRendererStatus); ambientAudioRef.current?.stop(); };
+    return () => { window.removeEventListener('jx:scene-audio-start', stopForScene); window.removeEventListener('jx:scene-render-status', onRendererStatus); stopForScene(); };
   }, []);
   useEffect(() => {
     let active = true;

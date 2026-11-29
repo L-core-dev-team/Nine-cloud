@@ -52,7 +52,7 @@ export class CloudGameCacheBridge {
     this.value=await this.store.change(this.scope,this.value.epoch,current=>{
       if(current.pending) {
         const prior=current.pending;
-        if(prior.idempotencyKey!==request.idempotencyKey||prior.text!==request.text||prior.expectedRevision!==request.expectedRevision||JSON.stringify(prior.action)!==JSON.stringify(request.action))throw new Error('GAME_ACTION_CHANGED');
+        if(prior.idempotencyKey!==request.idempotencyKey||prior.text!==request.text||prior.expectedRevision!==request.expectedRevision||JSON.stringify(prior.action)!==JSON.stringify(request.action)||JSON.stringify(prior.evidence)!==JSON.stringify(request.evidence))throw new Error('GAME_ACTION_CHANGED');
         return {...current,pending:{...prior,delivery:'sent'}};
       }
       if(current.draftVersion!==this.value.draftVersion)throw new Error('GAME_DRAFT_CONFLICT');

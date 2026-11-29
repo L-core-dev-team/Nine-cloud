@@ -1,7 +1,7 @@
 import { isCharacterProfile, type CharacterProfile, type ProfileField } from '../../../../packages/contracts/dist/character-profile.js';
 import {ISOLATED_PLAYTEST} from '../playtest-channel';
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
-import { ActionIntentSchema, SaveEnvelopeSchema, TurnReceiptSchema, type SaveEnvelope, type TurnReceipt } from '@jiuxiao/contracts';
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
+import { EvidenceSchema, ActionIntentSchema, SaveEnvelopeSchema, TurnReceiptSchema, type SaveEnvelope, type TurnReceipt } from '@jiuxiao/contracts';
 import { CloudHttpError, cloudRequest } from '../cloud-sync';
 import { createIdempotencyKey, readActionDraft, writeActionDraft } from '../storage';
 import { formatReceiptDelta, projectReceiptEvents } from '../receipt-event-view';
@@ -14,8 +14,12 @@ import type {ReadingPosition} from '../cloud-game-cache';
 import { readPublishedNarrative } from '../turn-narration';
 import { cloudGameDiagnostic, cloudGameErrorPlan, type CloudGameNextStep } from './cloud-game-errors';
 
+import { direct, quoteParts, readView, sceneEnabled, type Citation, type View, type Camera, type Mode } from '../tianguang/director';
+import type { InkCue } from '../tianguang/TianguangScene';
+const TianguangScene = lazy(()=>import('../tianguang/TianguangScene').then(module=>({default:module.TianguangScene})));
+
 type ActionSuggestion = { id: string; kind: string; label: string; text: string; intent?: {kind: string; payload: Record<string, unknown>} };
-type PendingTurn = { idempotencyKey: string; text: string; expectedRevision: number; clarificationOf?: string; action?: {kind:string;payload:Record<string,unknown>} };
+type PendingTurn = { evidence?:Citation[]; idempotencyKey: string; text: string; expectedRevision: number; clarificationOf?: string; action?: {kind:string;payload:Record<string,unknown>} };
 type RefreshOutcome = { rulesUnavailable: boolean; suggestionsUnavailable: boolean };
 type CloudGameProps = { saveId: string; onBack: () => void; onHome: () => void; onLogin: () => void; onWorld: () => void };
 const saveCannotBeRead = (error: unknown) => error instanceof CloudHttpError && (error.status === 401 || error.code === 'NOT_FOUND');
@@ -25,6 +29,7 @@ function readPendingTurn(saveId: string): PendingTurn | null {
     return value && typeof value.text === 'string' && value.text.length <= 8000
       && typeof value.idempotencyKey === 'string' && /^[\w-]{8,200}$/.test(value.idempotencyKey)
       && Number.isSafeInteger(value.expectedRevision) && value.expectedRevision >= 0
+      && (value.evidence === undefined || EvidenceSchema.safeParse(value.evidence).success)
       && (value.action === undefined || ActionIntentSchema.safeParse({saveId,actorId:'pending-player',branchId:'root',expectedRevision:value.expectedRevision,idempotencyKey:value.idempotencyKey,...value.action}).success)
       && (value.clarificationOf === undefined || typeof value.clarificationOf === 'string')
       ? value as PendingTurn : null;
@@ -49,6 +54,14 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
   const [historyUnavailable,setHistoryUnavailable] = useState(false);
   const [nextBefore,setNextBefore] = useState<number|null>(null);
   const [selected,setSelected] = useState<ActionSuggestion|null>(null);
+  const [enabled,setEnabled]=useState(sceneEnabled);
+  const [projected,setProjected]=useState<View|null>(null);
+  const [citations,setCitations]=useState<Citation[]>([]);
+  const [preference,setPreference]=useState<Mode|null>(null);
+  const [manualCamera,setManualCamera]=useState<Camera|null>(null);
+  const [cue,setCue]=useState<InkCue|null>(null);
+  const [motionSkipped,setMotionSkipped]=useState(false);
+  const returnFocus=useRef(false);
   const [showActions,setShowActions] = useState(false);
   const [text, setText] = useState(() => readActionDraft(`cloud-${saveId}`));
   const [busy, setBusy] = useState(false);
@@ -223,21 +236,29 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
     setPendingTurn(request);
     setBusy(true);
     setFailure(null);
+    if(view && !recovering) {
+      const target=request.action?.payload.targetId;
+      const object=view.spec.visibleObjects.find(o=>o.id===target || request.text.includes(o.label));
+      setCue(object ? {key:request.idempotencyKey,objectId:object.id,label:object.label,phase:'writing'}:null);
+      setMotionSkipped(false);
+      returnFocus.current=true;
+    }
     try {
       if(!bridge.current)throw new Error('GAME_CACHE_UNAVAILABLE');
       await bridge.current.prepare(request);
       setNotice(recovering ? '正在用原请求编号核对状态回执……' : '正在提交行动并等待服务器回执……');
       let result: Record<string, unknown>;
       try {
-        const identity={saveId,actorId:save.state.playerId,branchId:'root',expectedRevision:request.expectedRevision,idempotencyKey:request.idempotencyKey,
+        const identity={...(request.evidence?.length?{evidence:request.evidence}:{}),saveId,actorId:save.state.playerId,branchId:'root',expectedRevision:request.expectedRevision,idempotencyKey:request.idempotencyKey,
           ...(request.clarificationOf?{clarificationOf:request.clarificationOf}:{})};
         result = request.action ? await gameRequest('/api/turns','POST',{
           intent:ActionIntentSchema.parse({...identity,kind:request.action.kind,payload:request.action.payload}),requestNarrative,
         }) : await gameRequest(`/api/games/${encodeURIComponent(saveId)}/turns`, 'POST', {
-          text: request.text, expectedRevision:request.expectedRevision,idempotencyKey:request.idempotencyKey,
+          ...(request.evidence?.length?{evidence:request.evidence}:{}),text: request.text, expectedRevision:request.expectedRevision,idempotencyKey:request.idempotencyKey,
           ...(request.clarificationOf?{clarificationOf:request.clarificationOf}:{}),requestNarrative,
         });
       } catch (error) {
+        setCue(current=>current ? {...current,phase:'unknown'}:null);
         const plan = cloudGameErrorPlan(error);
         setFailure({ next: plan.next, diagnostic: cloudGameDiagnostic(error) });
         if (saveCannotBeRead(error)) {
@@ -284,6 +305,8 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
       const resultNarrative = result.narrative && typeof result.narrative === 'object'
         ? result.narrative as Record<string, unknown> : undefined;
       const decision = nextReceipt.decision;
+      setCue(current=>current ? {...current,phase:decision.status==='accepted'?'landed':'clarify'}:null);
+      if(decision.status==='accepted')setCitations([]);
       const narrativePending = resultNarrative?.turnId === nextReceipt.idempotencyKey &&
         (resultNarrative.status === 'pending' || resultNarrative.status === 'running');
       setNarrative(typeof resultNarrative?.text === 'string' ? resultNarrative.text
@@ -334,6 +357,7 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
       ? receipt.idempotencyKey : undefined;
     const request: PendingTurn = {
       text: utterance,
+      ...(view && citations.length ? {evidence:citations.filter(c=>view.facts.some(f=>f.id===c.factId))}:{}),
       expectedRevision: save.revision,
       idempotencyKey: createIdempotencyKey(),
       ...(clarificationOf ? { clarificationOf } : {}),
@@ -397,10 +421,46 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
         fraction:Math.max(0,Math.min(1,(reading.getBoundingClientRect().top-result.getBoundingClientRect().top)/Math.max(1,result.offsetHeight)))});
     }
   },[receipt,currentInHistory,busy,pendingTurn,rememberPosition]);
+  useEffect(()=>{
+    let current=true;
+    if(!enabled||!save||!cacheKey) {setProjected(null);return;}
+    const branch=save.schemaVersion===3?save.branchId:'root';
+    void gameRequest('/api/games/'+encodeURIComponent(saveId)+'/view').then(body=>{
+      if(current) setProjected(readView(body,save.revision,branch,save.state.locationId));
+    }).catch(()=>{if(current)setProjected(null);});
+    return ()=>{current=false;};
+  },[enabled,save,cacheKey,saveId,gameRequest]);
+  const view=enabled && save && projected?.spec.stand.revision===save.revision && projected.spec.stand.placeId===save.state.locationId ? projected:null;
+  const plan=direct(receipt,!!view?.npcs.length);
+  const mode=preference==='tan'&&!view?.npcs.length?'you':preference??plan.mode;
+  const camera=manualCamera??(mode==='tan'?'interaction':plan.camera);
+  function switchMode(value:Mode){setPreference(value);setManualCamera(null);}
+  function addCitation(value:Citation){
+    if(!view?.facts.some(f=>f.id===value.factId)||busy||pendingTurn)return;
+    setCitations(list=>[...list.filter(c=>c.factId!==value.factId),value].slice(-8));
+    document.getElementById('p2-action-input')?.focus({preventScroll:true});
+  }
+  function renderPassage(line:string, row:HistoryEntry, start:number) {
+    if(!view || row.receipt.decision.status!=='accepted')return line;
+    const reported=new Set(row.receipt.decision.events.map(e=>e.payload.clueId));
+    return quoteParts(line,row.receipt.idempotencyKey,view.facts.filter(f=>reported.has(f.id)),start).map((part,i)=>part.citation
+      ? <button key={i} className="tg-quote" data-fact-id={part.citation.factId} title="摘句为证" aria-label={'摘句为证：'+part.text} onClick={()=>addCitation(part.citation!)}>{part.text}</button>
+      : part.text);
+  }
+  useEffect(()=>{
+    if(!busy&&returnFocus.current) {
+      returnFocus.current=false;
+      const input=document.getElementById('p2-action-input');
+      if(document.activeElement===document.body || document.activeElement?.closest('.story-composer'))input?.focus({preventScroll:true});
+    }
+  },[busy]);
   const canAct=cacheReady&&!!save&&!busy&&!refreshBusy&&!saveNeedsRefresh&&!pendingTurn&&!rulesUnavailable;
   const realm=realmStatusFromSave(save);
   const [showRealm,setShowRealm]=useState(false);
   return <GameShell saveId={saveId} readingReady={!!save&&cacheReady&&!refreshBusy} immersive readingScope={cacheKey} readingPosition={readingPosition} onReadingPositionChange={rememberPosition}>
+    {view&&<Suspense fallback={null}><TianguangScene view={view} camera={camera} mode={mode} duration={motionSkipped?0:plan.duration}
+      locked={!!manualCamera||!!preference} unlock={()=>{setManualCamera(null);setPreference(null);}} skip={()=>setMotionSkipped(true)}
+      setCamera={setManualCamera} setMode={switchMode} add={addCitation} cue={cue} openJourney={()=>setShowState(true)} exit={onBack}/></Suspense>}
     <header className="story-header"><div><span className="eyebrow">{ISOLATED_PLAYTEST?'九霄 · 隔离试玩':'九霄 · 行旅'}</span><h1>{scene}</h1></div>
       {realm&&<RealmPlaque status={realm} onOpen={()=>setShowRealm(true)}/>}
       <div className="story-utilities"><span aria-live="polite">{busy?'正在记录…':pendingTurn?'结果待确认':save?(historyUnavailable?'进度已保存':'经历已保存'):'正在读取…'}</span>
@@ -412,7 +472,7 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
         {save&&!!opening.length&&<article className="story-prose" data-reading-id="opening" aria-label="故事开场">{opening.map((line,index)=><p key={index}>{line}</p>)}</article>}
         {save&&history.map(row=><article ref={row.receipt.idempotencyKey===receipt?.idempotencyKey?resultRegion:undefined} className="story-prose story-history-entry" data-reading-id={row.receipt.idempotencyKey} data-story-revision={row.receipt.resultingRevision} key={row.receipt.idempotencyKey}>
           <span className="story-turn-kind">{turnLabel(row.receipt)}{row.source==='local-cache'?' · 本机保留的原文':row.source==='model'?' · AI 生成':''}</span>
-          {row.text?<div data-testid={row.receipt.idempotencyKey===receipt?.idempotencyKey?'p2-narrative':undefined}>{row.text.split(/\n+/).map((line,index)=><p key={index}>{line}</p>)}</div>
+          {row.text?<div data-testid={row.receipt.idempotencyKey===receipt?.idempotencyKey?'p2-narrative':undefined}>{row.text.split('\n').map((line,index)=><p key={index}>{renderPassage(line,row,row.text!.split('\n').slice(0,index).reduce((n,s)=>n+s.length+1,0))}</p>)}</div>
             :<p className="quiet-note">这段经历的原剧情尚未留存，行动记录仍在。</p>}
         </article>)}
         {save&&receipt&&receipt.decision.status!=='accepted'&&<section data-reading-id={receipt.idempotencyKey} ref={resultRegion} className="story-action-feedback" aria-live="polite">
@@ -428,10 +488,11 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
         {draftConflict!==undefined&&<details open className="story-draft-conflict"><summary>还有一段未保存的输入</summary><p>另一页面已保存不同草稿。请先复制下面这段文字保留，再核对已保存的草稿；当前不能提交行动。</p><textarea aria-label="尚未保存的输入" readOnly value={draftConflict}/><button type="button" onClick={()=>{bridge.current?.discardJournal();window.location.reload();}}>使用已保存的草稿</button></details>}
         <p className="story-action-instruction">你可以描述自己的行动，九霄会根据当前世界规则决定结果。</p>
         <div className="story-suggestions" aria-label="可编辑的行动建议">{suggestions.slice(0,3).map(suggestionButton)}{suggestions.length>1&&<button type="button" className={`story-suggestion${suggestions.length>3?'':' story-more-compact'}`} onClick={()=>setShowActions(true)}>更多行动</button>}</div>
-        <form className="story-composer" aria-busy={busy||refreshBusy} onSubmit={submit}>
+        {view&&citations.length>0&&<div className="tg-evidence" aria-label="随行动提交的证物">{citations.map(c=><button key={c.factId} disabled={!canAct} aria-label={'移除证物 '+view.facts.find(f=>f.id===c.factId)?.label} onClick={()=>setCitations(previous=>previous.filter(p=>p.factId!==c.factId))}>〔{view.facts.find(f=>f.id===c.factId)?.label}〕 ×</button>)}</div>}
+        <form className="story-composer"  aria-busy={busy||refreshBusy} onSubmit={submit}>
           <label htmlFor="p2-action-input">接下来，你想怎么做？</label>
           <textarea id="p2-action-input" data-testid="p2-action-input" value={text} placeholder="例如：观察渡船。点击建议后也可以修改文字。" maxLength={8000} onChange={event=>{changeText(event.target.value);setSelected(null);}} disabled={!save||!cacheReady||busy||refreshBusy||rulesUnavailable}/>
-          <button type="submit" className="primary" data-testid="p2-submit-action" disabled={!canAct||!text.trim()}>{busy?'正在判定行动…':'确认行动 · 继续故事'}</button>
+          <button type="submit" className="primary" data-testid="p2-submit-action" disabled={!canAct||!text.trim()}>{busy?'正在判定行动…':view?'落笔':'确认行动 · 继续故事'}</button>
         </form>
         {historyUnavailable&&!pendingTurn&&<button className="quiet-action story-history-retry" disabled={busy||refreshBusy} onClick={()=>void reloadSave()}>重读剧情记录</button>}
         <div className="story-save-feedback" role="status" aria-live="polite">{busy?'正在处理这次行动，请稍候。':pendingTurn?'本次结果尚未确认，内容已保留。':receipt?.decision.status==='clarify'?'世界没有变化，可以补充后继续。':receipt?.decision.status==='rejected'?'世界没有变化，请调整行动。':save?(historyUnavailable?'进度已保存；剧情记录暂不可用，请重试读取。':'已保存当前经历。'):''}</div>
@@ -442,6 +503,7 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
           <p>当前支持已列出的移动、观察、交谈及物品和任务操作，暂时不能理解所有自然语言表达。修改建议文字后，会重新判断其含义。</p>
           <p>自动保存已确认的行动；结果不确定时请先核对。{historyUnavailable?'本环境未开启或暂时无法读取完整剧情保存。':''}</p>
           <p data-testid="p3-world-brief">{save?buildGameplayBrief(save,receipt,suggestions).questStatus:''}</p>
+          {enabled&&<button className="quiet-action" onClick={()=>{setEnabled(false);setCitations([]);setCue(null);try{localStorage.setItem('scene.tianguang','off');const addr=new URL(location.href);addr.searchParams.delete('scene.tianguang');window.history.replaceState(window.history.state,'',addr);}catch{/* session rollback remains effective */}}}>切回原行旅界面</button>}
           <button className="quiet-action" onClick={onWorld}>阅读世界资料</button>
           <section aria-label="服务端存档状态"><p>存档版本 <strong data-testid="p2-revision">{save.revision}</strong> · 行旅时间 <strong data-testid="p2-game-minute">{String(save.state.facts.gameMinute??'未记录')}</strong></p>
           {save.schemaVersion===3&&<p>{save.memoryMode==='forgetting'?'真实遗忘':'存档与继续'}</p>}</section>

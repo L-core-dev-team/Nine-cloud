@@ -4,6 +4,7 @@ import { formatClock, hashParts, moonAtGameMinute, PROLOGUE_PLACES, sunAtGameMin
 type NamedId = { id: string; label: string };
 
 export interface SceneView {
+  quest?: readonly {id:string;status:string}[];
   revision: number;
   branchId: string;
   gameMinute: number;
@@ -36,10 +37,12 @@ export function sceneSpec(view: SceneView, presentationSeed: string) {
   const place = Object.hasOwn(PROLOGUE_PLACES, view.place.id)
     ? PROLOGUE_PLACES[view.place.id as keyof typeof PROLOGUE_PLACES]
     : null;
+  const clearance = view.quest?.some(q => q.id === 'quest_first_clearance' && q.status === 'completed') ?? false;
   const time = worldTimeAt(view.gameMinute);
   const objectIds = new Set(view.visibleObjects.map(item => item.id));
   const bindings = new Map<string, string>();
   for (const subject of knownSubjects) {
+    if (clearance && subject.object === 'obstacle_rockslide') continue;
     if (subject.place !== view.place.id || !objectIds.has(subject.object)) continue;
     for (const fact of subject.facts) bindings.set(fact, subject.object);
   }
@@ -55,6 +58,7 @@ export function sceneSpec(view: SceneView, presentationSeed: string) {
   const moon = place ? moonAtGameMinute(view.gameMinute, place) : null;
   return {
     schemaVersion: 0 as const,
+    clearance,
     visibleObjects: view.visibleObjects.map(({ id, label }) => ({ id, label })),
     stand: { placeId: view.place.id, sublocationId: view.sublocationId ?? null, branchId: view.branchId, revision: view.revision, gameMinute: view.gameMinute },
     time: { day: time.day, clock, solarTerm: time.solarTerm.name },

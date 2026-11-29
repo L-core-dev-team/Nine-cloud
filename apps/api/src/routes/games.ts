@@ -1,3 +1,4 @@
+import { PROLOGUE_V1_CONTENT_PACK } from '@jiuxiao/content/p1-review-candidate';
 import { sceneSpec } from '@jiuxiao/scene';
 import type { StoryArchive } from '../services/story-archive.js';
 import type { Hono } from 'hono';
@@ -73,7 +74,10 @@ export function mountGames(
       c.header('Cache-Control', 'no-store');
       const view = worldView(game.save);
       // This seed is for presentation only and is derived from an already public save ID.
-      return c.json({ ...view, sceneSpec: view.gameMinute === null ? null :
+      const known = new Set(view.knownFacts.map(fact => fact.id));
+      const factExcerpts = Object.fromEntries(PROLOGUE_V1_CONTENT_PACK.entries.flatMap(entry =>
+        entry.kind === 'clue' && known.has(entry.id) ? [[entry.id, entry.content.text]] : []));
+      return c.json({ ...view, factExcerpts, sceneSpec: view.gameMinute === null ? null :
         sceneSpec({ ...view, gameMinute: view.gameMinute }, game.save.saveId) });
     } catch (error) {
       if (error instanceof SaveSchemaNotReadyError) return c.json({ code: 'SAVE_SCHEMA_NOT_READY' }, 503);

@@ -7,6 +7,7 @@
     "node": ">=24"
   },
   "scripts": {
+    "dev:tianguang": "node scripts/dev/tianguang.mjs",
     "dev:cards": "node scripts/dev/cards.mjs",
     "test:cards-demo": "node tests/e2e/cards-dev-demo.cjs",
     "dev:web": "pnpm --filter @jiuxiao/contracts build && pnpm --filter @jiuxiao/web dev",
