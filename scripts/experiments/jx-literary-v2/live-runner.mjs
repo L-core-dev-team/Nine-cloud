@@ -268,6 +268,11 @@ export async function runExperiment({ ledger, config, env, fetchImpl = fetch, no
   try { journal = JSON.parse(await readFile(journalPath, 'utf8')); } catch (error) { if (error.code !== 'ENOENT') throw error; }
   if (journal.binding && JSON.stringify(journal.binding) !== JSON.stringify(binding)) fail('LIVE_CONFIG_DRIFT');
   journal.binding = binding;
+  // A resumed journal must not keep the previous run's terminal status: a half-finished run would read as complete.
+  if (journal.status !== 'LIVE_RUNNING') {
+    journal.status = 'LIVE_RUNNING'; journal.stop = null;
+    await writeFile(journalPath, JSON.stringify(journal, null, 2) + '\n');
+  }
   if (Object.keys(journal.rows).length > 0) {
     const blindKeyRaw = await readFile(blindKeyPath, 'utf8').catch(() => null);
     if (!blindKeyRaw) fail('LIVE_BLIND_KEY_MISSING_FOR_RESUME');

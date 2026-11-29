@@ -1,6 +1,6 @@
 # 九霄 JX-NARRATIVE V2
 
-状态：PARTIAL / ACTIVE_GUIDE / READY_FOR_LIVE。独立文学专项，默认关闭，不是生产默认配置，不是 Canon。L2 独立评阅、L3a-r2 运行器修复与费用测算已完成；L3b 真实生成仍为 `LIVE_NOT_RUN`，等待作者提供 DeepSeek Key 与预算授权。原 `frozen-holdout.json` 已公开、不再具备未公开资格，正式实验须先按 [报告 §5.0](L2-L3A-REPORT.md) 冻结独立模型新出的题面（`holdout-freeze.mjs`），再生成账本；见 [L2-L3A-REPORT](L2-L3A-REPORT.md)。
+状态：LIVE_COMPLETE_UNREVIEWED / 待独立盲评。独立文学专项，默认关闭，不是生产默认配置，不是 Canon。L3b 真实 A/B 已完成：正式 72/72 次、扩展 222 次，合计 294 次 / ¥0.4893，全部 `deepseek-flash`；正文私有，仓库只存计数、费用与哈希。结果与局限见 [L3B-LIVE-REPORT](L3B-LIVE-REPORT.md)；采用与否等 L3c 独立盲评，本轮不宣称。原 `frozen-holdout.json` 与旧账本已降级为非采信演练材料。
 
 ## 先读什么
 

@@ -171,3 +171,15 @@ node scripts/experiments/jx-literary-v2/degradation-probes.mjs
 `holdout-freeze.selftest.mjs`：**7/7**。`live-runner.selftest.mjs`：**12/12**（新增一组：题面字节漂移 `LIVE_HOLDOUT_CHANGED`、采用线漂移 `LIVE_EVALUATION_CHANGED`、非采用账本 `LIVE_HOLDOUT_NOT_ADOPTION_GRADE`、显式演练标记可放行、冻结配置不符 `LIVE_LEDGER_CONFIG_MISMATCH`；四种情况均零调用）。
 
 端到端演练（合成 schema 夹具，非真题面）：`holdout-freeze` → 私有题面写入仓库被拒 → 仓库外冻结（72 次计划、先导 12 次、`storage=EXTERNAL`）→ `offline-report --manifest --holdout` 生成 72 行账本 → 运行器以 `JX_LIVE_PAIR=probe-a/1`、`JX_LIVE_MAX_CALLS=12` 跑完 **12/12 次调用、12 行、¥0.0624**（模拟 usage）→ `blind-packet` 产出 `T1`/`T2` 各 6 场完整、`leaks=false`。全链无真实外网请求。
+
+### L3b 真实运行（2026-11-29）
+
+真实 API 调用已执行：正式 72/72 完成，扩展 222 次（1 次提供方失败停机），合计 **294 次 / ¥0.489313**，全部 served model = `deepseek-flash`，fingerprint 单一。
+
+- 先导 12 次：模型身份、usage、轨迹隔离、成本累计、场次连续、正文完整、零 unknown、零跨臂污染，8 项全部成立；未据先导改动候选或配置。
+- 正式 72 次：0 重试、0 空正文、0 unknown；逐行成本之和 = 账本 `spentCny`。
+- 扩展：A 篇幅带（700/1024/2048/4096）、B 12 场长局（authorized-state 与 prose）、C 五采样稳定性、D 温度 1.1 与 thinking。**A 的结论是否定的**：提高 max_tokens 不产生更长正文（1024/2048/4096 平均输出 228/244/204 token，最大 467），篇幅由提示词决定。
+- D-reason：首调用 15s 后 `PROVIDER_UNAVAILABLE`，记 `OUTCOME_UNKNOWN`，按纪律不重发，费用 0。
+- 运行器仅加一处监控修复：续跑时把 journal 终态改回 `LIVE_RUNNING`；自测仍 12/12，未影响生成。
+
+正文全部私有；仓库只存计数、费用、哈希与结论。详见 [L3B-LIVE-REPORT](../L3B-LIVE-REPORT.md)。
