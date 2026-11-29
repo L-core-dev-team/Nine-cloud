@@ -87,11 +87,18 @@ describe('literary provider adapter', () => {
 describe('deterministic literary scene selection', () => {
   it.each([
     [['talk.occurred'], 'dialogue'],
+    [['talk.topic_learned', 'talk.occurred'], 'dialogue'],
     [['combat.attack', 'talk.occurred'], 'combat'],
+    [['combat.resolved', 'item.consumed'], 'combat'],
     [['cultivation.completed', 'talk.occurred'], 'cultivation'],
+    [['cultivate.attempted'], 'cultivation'],
     [['world.calamity', 'talk.occurred'], 'epic'],
     [['injury.persisted'], 'aftermath'],
+    [['item.consumed'], 'aftermath'],
+    [['item.depleted', 'talk.occurred'], 'aftermath'],
     [['move.arrived'], 'daily'],
+    [['observe.result'], 'daily'],
+    [['quest.completed', 'quest.reward_claimed'], 'daily'],
   ] as const)('classifies %s as %s', (types, scene) => {
     expect(selectLiteraryScene(receipt([...types]))).toBe(scene);
   });

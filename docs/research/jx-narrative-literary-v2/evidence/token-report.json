@@ -2,19 +2,19 @@
   "status": "OFFLINE_MEASURED",
   "fixture": "daily-human/scene-2",
   "tokenizerNotice": "本地编码器只比较输入预算，不代表任何特定供应商的最终计费 token。",
-  "baselineChars": 609,
-  "candidateChars": 885,
-  "charDelta": 276,
+  "baselineChars": 605,
+  "candidateChars": 966,
+  "charDelta": 361,
   "tokens": {
     "cl100k_base": {
       "baseline": 330,
-      "candidate": 568,
-      "delta": 238
+      "candidate": 670,
+      "delta": 340
     },
     "o200k_base": {
       "baseline": 255,
-      "candidate": 432,
-      "delta": 177
+      "candidate": 499,
+      "delta": 244
     }
   },
   "defaultOffByteIdentical": true,

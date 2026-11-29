@@ -56,16 +56,12 @@ const tokenReport = {
 await writeFile(new URL('docs/research/jx-narrative-literary-v2/evidence/token-report.json', root), JSON.stringify(tokenReport, null, 2) + '\n');
 
 const ledger = [];
-const blindMap = {};
 for (const track of frozen.tracks) {
   for (const item of track.scenes) {
     for (const sample of [1, 2]) {
-      const blindId = createHash('sha256').update(`jx-v2-blind-v1|${track.trackId}|${item.scene}|${sample}`).digest('hex').slice(0, 16);
       const pairId = `${track.trackId}-s${item.scene}-r${sample}`;
       for (const arm of ['baseline', 'jx-v2']) {
-        const generationId = `${blindId}-${arm === 'baseline' ? 'x' : 'y'}`;
-        ledger.push({ generationId, pairId, trackId: track.trackId, scene: item.scene, sample, arm, status: 'LIVE_NOT_RUN', input: item, output: null, retry: 0 });
-        blindMap[generationId] = { arm, trackId: track.trackId, scene: item.scene, sample };
+        ledger.push({ generationId: `${pairId}-${arm}`, pairId, trackId: track.trackId, sample, arm, scene: item.scene, status: 'LIVE_NOT_RUN', input: item, output: null, attempts: 0 });
       }
     }
   }
@@ -73,7 +69,7 @@ for (const track of frozen.tracks) {
 if (ledger.length !== 72) throw new Error(`LEDGER_SIZE_INVALID:${ledger.length}`);
 const ledgerPath = new URL('docs/research/jx-narrative-literary-v2/evidence/experiment-ledger.json', root);
 await writeFile(ledgerPath, JSON.stringify({
-  schemaVersion: 'jx-literary-live-ledger-v1',
+  schemaVersion: 'jx-literary-live-ledger-v2',
   status: 'LIVE_NOT_RUN',
   frozenHoldoutSha256: createHash('sha256').update(frozenRaw).digest('hex'),
   model: null,
@@ -81,9 +77,11 @@ await writeFile(ledgerPath, JSON.stringify({
   reasoning: null,
   temperature: 0.8,
   outputMaxTokens: frozen.outputMaxTokens,
-  retryPolicy: '每次生成至多对同一请求重试一次；仍失败则整对标记 INVALID，不替换题面，不删差样本。',
+  retryPolicy: '不重试。每次计划生成恰有一次供应商调用；失败记为 INVALID_PROVIDER 并保留，不换题、不换模型、不删差样本、不自动补发。',
+  trajectoryPolicy: '同一 (track, sample, arm) 内按场次顺序生成；第 N 场只读取同轨迹第 1..N-1 场的已结算事实（产品记忆通道），不读取另一 arm 或另一 sample 的任何输出。JX_LIVE_CONTEXT_MODE=prose 时额外携带同轨迹前文正文，用于验证尚未接入产品的长局契约。',
+  blindPolicy: '盲态 id 在运行时随机生成；映射写入 JX_LIVE_BLIND_KEY_PATH（仓库外），结果与日志不含 arm、track 或 sample 标签。',
+  budgetPolicy: '每次调用前按已声明并有来源的价格做上界估算；累计费用或调用次数到线即停。供应商未返回 usage 时停止，不估算冒充。',
   generationCount: ledger.length,
   generations: ledger,
 }, null, 2) + '\n');
-await writeFile(new URL('docs/research/jx-narrative-literary-v2/evidence/blind-mapping.json', root), JSON.stringify(blindMap, null, 2) + '\n');
 console.log(JSON.stringify({ status: 'LIVE_NOT_RUN', generations: ledger.length, tokenReport }, null, 2));

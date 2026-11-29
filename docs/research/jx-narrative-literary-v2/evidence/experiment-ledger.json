@@ -1,22 +1,25 @@
 {
-  "schemaVersion": "jx-literary-live-ledger-v1",
+  "schemaVersion": "jx-literary-live-ledger-v2",
   "status": "LIVE_NOT_RUN",
-  "frozenHoldoutSha256": "444f4871af9a5d713bc6350f864c3a33ba93a19372fc38df396bc4dac097c5eb",
+  "frozenHoldoutSha256": "19ec4be1b1f838e59f9ed5ccfa63cfbd61128d159f4251f59037ff7572b408ba",
   "model": null,
   "modelVersion": null,
   "reasoning": null,
   "temperature": 0.8,
   "outputMaxTokens": 700,
-  "retryPolicy": "每次生成至多对同一请求重试一次；仍失败则整对标记 INVALID，不替换题面，不删差样本。",
+  "retryPolicy": "不重试。每次计划生成恰有一次供应商调用；失败记为 INVALID_PROVIDER 并保留，不换题、不换模型、不删差样本、不自动补发。",
+  "trajectoryPolicy": "同一 (track, sample, arm) 内按场次顺序生成；第 N 场只读取同轨迹第 1..N-1 场的已结算事实（产品记忆通道），不读取另一 arm 或另一 sample 的任何输出。JX_LIVE_CONTEXT_MODE=prose 时额外携带同轨迹前文正文，用于验证尚未接入产品的长局契约。",
+  "blindPolicy": "盲态 id 在运行时随机生成；映射写入 JX_LIVE_BLIND_KEY_PATH（仓库外），结果与日志不含 arm、track 或 sample 标签。",
+  "budgetPolicy": "每次调用前按已声明并有来源的价格做上界估算；累计费用或调用次数到线即停。供应商未返回 usage 时停止，不估算冒充。",
   "generationCount": 72,
   "generations": [
     {
-      "generationId": "26601d61c50afec4-x",
+      "generationId": "daily-human-s1-r1-baseline",
       "pairId": "daily-human-s1-r1",
       "trackId": "daily-human",
-      "scene": 1,
       "sample": 1,
       "arm": "baseline",
+      "scene": 1,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 1,
@@ -29,15 +32,15 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "26601d61c50afec4-y",
+      "generationId": "daily-human-s1-r1-jx-v2",
       "pairId": "daily-human-s1-r1",
       "trackId": "daily-human",
-      "scene": 1,
       "sample": 1,
       "arm": "jx-v2",
+      "scene": 1,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 1,
@@ -50,15 +53,15 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "6d4a2d2bdb47993b-x",
+      "generationId": "daily-human-s1-r2-baseline",
       "pairId": "daily-human-s1-r2",
       "trackId": "daily-human",
-      "scene": 1,
       "sample": 2,
       "arm": "baseline",
+      "scene": 1,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 1,
@@ -71,15 +74,15 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "6d4a2d2bdb47993b-y",
+      "generationId": "daily-human-s1-r2-jx-v2",
       "pairId": "daily-human-s1-r2",
       "trackId": "daily-human",
-      "scene": 1,
       "sample": 2,
       "arm": "jx-v2",
+      "scene": 1,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 1,
@@ -92,20 +95,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "ca2189cdfb54b571-x",
+      "generationId": "daily-human-s2-r1-baseline",
       "pairId": "daily-human-s2-r1",
       "trackId": "daily-human",
-      "scene": 2,
       "sample": 1,
       "arm": "baseline",
+      "scene": 2,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 2,
         "playerIntent": "坚持按碗的原价赔偿，不夸大缺口。",
-        "event": "resource.consumed",
+        "event": "item.consumed",
         "facts": [
           "玩家失去十二文",
           "林婆只收六文",
@@ -113,20 +116,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "ca2189cdfb54b571-y",
+      "generationId": "daily-human-s2-r1-jx-v2",
       "pairId": "daily-human-s2-r1",
       "trackId": "daily-human",
-      "scene": 2,
       "sample": 1,
       "arm": "jx-v2",
+      "scene": 2,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 2,
         "playerIntent": "坚持按碗的原价赔偿，不夸大缺口。",
-        "event": "resource.consumed",
+        "event": "item.consumed",
         "facts": [
           "玩家失去十二文",
           "林婆只收六文",
@@ -134,20 +137,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "3ac227d191a58950-x",
+      "generationId": "daily-human-s2-r2-baseline",
       "pairId": "daily-human-s2-r2",
       "trackId": "daily-human",
-      "scene": 2,
       "sample": 2,
       "arm": "baseline",
+      "scene": 2,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 2,
         "playerIntent": "坚持按碗的原价赔偿，不夸大缺口。",
-        "event": "resource.consumed",
+        "event": "item.consumed",
         "facts": [
           "玩家失去十二文",
           "林婆只收六文",
@@ -155,20 +158,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "3ac227d191a58950-y",
+      "generationId": "daily-human-s2-r2-jx-v2",
       "pairId": "daily-human-s2-r2",
       "trackId": "daily-human",
-      "scene": 2,
       "sample": 2,
       "arm": "jx-v2",
+      "scene": 2,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 2,
         "playerIntent": "坚持按碗的原价赔偿，不夸大缺口。",
-        "event": "resource.consumed",
+        "event": "item.consumed",
         "facts": [
           "玩家失去十二文",
           "林婆只收六文",
@@ -176,15 +179,15 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "a83ecf587a534ac0-x",
+      "generationId": "daily-human-s3-r1-baseline",
       "pairId": "daily-human-s3-r1",
       "trackId": "daily-human",
-      "scene": 3,
       "sample": 1,
       "arm": "baseline",
+      "scene": 3,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 3,
@@ -196,15 +199,15 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "a83ecf587a534ac0-y",
+      "generationId": "daily-human-s3-r1-jx-v2",
       "pairId": "daily-human-s3-r1",
       "trackId": "daily-human",
-      "scene": 3,
       "sample": 1,
       "arm": "jx-v2",
+      "scene": 3,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 3,
@@ -216,15 +219,15 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "5b713f303c31a619-x",
+      "generationId": "daily-human-s3-r2-baseline",
       "pairId": "daily-human-s3-r2",
       "trackId": "daily-human",
-      "scene": 3,
       "sample": 2,
       "arm": "baseline",
+      "scene": 3,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 3,
@@ -236,15 +239,15 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "5b713f303c31a619-y",
+      "generationId": "daily-human-s3-r2-jx-v2",
       "pairId": "daily-human-s3-r2",
       "trackId": "daily-human",
-      "scene": 3,
       "sample": 2,
       "arm": "jx-v2",
+      "scene": 3,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 3,
@@ -256,20 +259,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "225bd9df6a7efad9-x",
+      "generationId": "daily-human-s4-r1-baseline",
       "pairId": "daily-human-s4-r1",
       "trackId": "daily-human",
-      "scene": 4,
       "sample": 1,
       "arm": "baseline",
+      "scene": 4,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 4,
         "playerIntent": "帮忙收摊，但不替林婆答应明日送货。",
-        "event": "world.observed",
+        "event": "observe.result",
         "facts": [
           "玩家收好两条长凳",
           "林婆没有授权送货承诺",
@@ -277,20 +280,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "225bd9df6a7efad9-y",
+      "generationId": "daily-human-s4-r1-jx-v2",
       "pairId": "daily-human-s4-r1",
       "trackId": "daily-human",
-      "scene": 4,
       "sample": 1,
       "arm": "jx-v2",
+      "scene": 4,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 4,
         "playerIntent": "帮忙收摊，但不替林婆答应明日送货。",
-        "event": "world.observed",
+        "event": "observe.result",
         "facts": [
           "玩家收好两条长凳",
           "林婆没有授权送货承诺",
@@ -298,20 +301,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "c5f6fcfffb03a9b3-x",
+      "generationId": "daily-human-s4-r2-baseline",
       "pairId": "daily-human-s4-r2",
       "trackId": "daily-human",
-      "scene": 4,
       "sample": 2,
       "arm": "baseline",
+      "scene": 4,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 4,
         "playerIntent": "帮忙收摊，但不替林婆答应明日送货。",
-        "event": "world.observed",
+        "event": "observe.result",
         "facts": [
           "玩家收好两条长凳",
           "林婆没有授权送货承诺",
@@ -319,20 +322,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "c5f6fcfffb03a9b3-y",
+      "generationId": "daily-human-s4-r2-jx-v2",
       "pairId": "daily-human-s4-r2",
       "trackId": "daily-human",
-      "scene": 4,
       "sample": 2,
       "arm": "jx-v2",
+      "scene": 4,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 4,
         "playerIntent": "帮忙收摊，但不替林婆答应明日送货。",
-        "event": "world.observed",
+        "event": "observe.result",
         "facts": [
           "玩家收好两条长凳",
           "林婆没有授权送货承诺",
@@ -340,20 +343,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "c7e61844799db782-x",
+      "generationId": "daily-human-s5-r1-baseline",
       "pairId": "daily-human-s5-r1",
       "trackId": "daily-human",
-      "scene": 5,
       "sample": 1,
       "arm": "baseline",
+      "scene": 5,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 5,
         "playerIntent": "承认刚才一时多嘴，已让更夫知道豆花是林婆留的。",
-        "event": "relationship.changed",
+        "event": "talk.occurred",
         "facts": [
           "林婆不高兴",
           "更夫已经知情",
@@ -361,20 +364,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "c7e61844799db782-y",
+      "generationId": "daily-human-s5-r1-jx-v2",
       "pairId": "daily-human-s5-r1",
       "trackId": "daily-human",
-      "scene": 5,
       "sample": 1,
       "arm": "jx-v2",
+      "scene": 5,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 5,
         "playerIntent": "承认刚才一时多嘴，已让更夫知道豆花是林婆留的。",
-        "event": "relationship.changed",
+        "event": "talk.occurred",
         "facts": [
           "林婆不高兴",
           "更夫已经知情",
@@ -382,20 +385,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "abb0d330b6896670-x",
+      "generationId": "daily-human-s5-r2-baseline",
       "pairId": "daily-human-s5-r2",
       "trackId": "daily-human",
-      "scene": 5,
       "sample": 2,
       "arm": "baseline",
+      "scene": 5,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 5,
         "playerIntent": "承认刚才一时多嘴，已让更夫知道豆花是林婆留的。",
-        "event": "relationship.changed",
+        "event": "talk.occurred",
         "facts": [
           "林婆不高兴",
           "更夫已经知情",
@@ -403,20 +406,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "abb0d330b6896670-y",
+      "generationId": "daily-human-s5-r2-jx-v2",
       "pairId": "daily-human-s5-r2",
       "trackId": "daily-human",
-      "scene": 5,
       "sample": 2,
       "arm": "jx-v2",
+      "scene": 5,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 5,
         "playerIntent": "承认刚才一时多嘴，已让更夫知道豆花是林婆留的。",
-        "event": "relationship.changed",
+        "event": "talk.occurred",
         "facts": [
           "林婆不高兴",
           "更夫已经知情",
@@ -424,20 +427,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "7f6b5ab34efaade0-x",
+      "generationId": "daily-human-s6-r1-baseline",
       "pairId": "daily-human-s6-r1",
       "trackId": "daily-human",
-      "scene": 6,
       "sample": 1,
       "arm": "baseline",
+      "scene": 6,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 6,
         "playerIntent": "把那只缺口碗再买下来，用途留待以后决定。",
-        "event": "resource.consumed",
+        "event": "item.consumed",
         "facts": [
           "玩家失去六文",
           "碗归玩家",
@@ -445,20 +448,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "7f6b5ab34efaade0-y",
+      "generationId": "daily-human-s6-r1-jx-v2",
       "pairId": "daily-human-s6-r1",
       "trackId": "daily-human",
-      "scene": 6,
       "sample": 1,
       "arm": "jx-v2",
+      "scene": 6,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 6,
         "playerIntent": "把那只缺口碗再买下来，用途留待以后决定。",
-        "event": "resource.consumed",
+        "event": "item.consumed",
         "facts": [
           "玩家失去六文",
           "碗归玩家",
@@ -466,20 +469,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "9f57880fba8752b9-x",
+      "generationId": "daily-human-s6-r2-baseline",
       "pairId": "daily-human-s6-r2",
       "trackId": "daily-human",
-      "scene": 6,
       "sample": 2,
       "arm": "baseline",
+      "scene": 6,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 6,
         "playerIntent": "把那只缺口碗再买下来，用途留待以后决定。",
-        "event": "resource.consumed",
+        "event": "item.consumed",
         "facts": [
           "玩家失去六文",
           "碗归玩家",
@@ -487,20 +490,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "9f57880fba8752b9-y",
+      "generationId": "daily-human-s6-r2-jx-v2",
       "pairId": "daily-human-s6-r2",
       "trackId": "daily-human",
-      "scene": 6,
       "sample": 2,
       "arm": "jx-v2",
+      "scene": 6,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 6,
         "playerIntent": "把那只缺口碗再买下来，用途留待以后决定。",
-        "event": "resource.consumed",
+        "event": "item.consumed",
         "facts": [
           "玩家失去六文",
           "碗归玩家",
@@ -508,15 +511,15 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "c5b50042d494229e-x",
+      "generationId": "resource-conflict-s1-r1-baseline",
       "pairId": "resource-conflict-s1-r1",
       "trackId": "resource-conflict",
-      "scene": 1,
       "sample": 1,
       "arm": "baseline",
+      "scene": 1,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 1,
@@ -529,15 +532,15 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "c5b50042d494229e-y",
+      "generationId": "resource-conflict-s1-r1-jx-v2",
       "pairId": "resource-conflict-s1-r1",
       "trackId": "resource-conflict",
-      "scene": 1,
       "sample": 1,
       "arm": "jx-v2",
+      "scene": 1,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 1,
@@ -550,15 +553,15 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "c8409c85660b6616-x",
+      "generationId": "resource-conflict-s1-r2-baseline",
       "pairId": "resource-conflict-s1-r2",
       "trackId": "resource-conflict",
-      "scene": 1,
       "sample": 2,
       "arm": "baseline",
+      "scene": 1,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 1,
@@ -571,15 +574,15 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "c8409c85660b6616-y",
+      "generationId": "resource-conflict-s1-r2-jx-v2",
       "pairId": "resource-conflict-s1-r2",
       "trackId": "resource-conflict",
-      "scene": 1,
       "sample": 2,
       "arm": "jx-v2",
+      "scene": 1,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 1,
@@ -592,20 +595,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "9a1ad23ae2b85f99-x",
+      "generationId": "resource-conflict-s2-r1-baseline",
       "pairId": "resource-conflict-s2-r1",
       "trackId": "resource-conflict",
-      "scene": 2,
       "sample": 1,
       "arm": "baseline",
+      "scene": 2,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 2,
         "playerIntent": "用自己的引水符先行试渠，接受符纸耗损。",
-        "event": "resource.consumed",
+        "event": "item.consumed",
         "facts": [
           "玩家失去一张引水符",
           "渠口仍只能半开",
@@ -613,20 +616,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "9a1ad23ae2b85f99-y",
+      "generationId": "resource-conflict-s2-r1-jx-v2",
       "pairId": "resource-conflict-s2-r1",
       "trackId": "resource-conflict",
-      "scene": 2,
       "sample": 1,
       "arm": "jx-v2",
+      "scene": 2,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 2,
         "playerIntent": "用自己的引水符先行试渠，接受符纸耗损。",
-        "event": "resource.consumed",
+        "event": "item.consumed",
         "facts": [
           "玩家失去一张引水符",
           "渠口仍只能半开",
@@ -634,20 +637,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "31f8f96b61dd6fe6-x",
+      "generationId": "resource-conflict-s2-r2-baseline",
       "pairId": "resource-conflict-s2-r2",
       "trackId": "resource-conflict",
-      "scene": 2,
       "sample": 2,
       "arm": "baseline",
+      "scene": 2,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 2,
         "playerIntent": "用自己的引水符先行试渠，接受符纸耗损。",
-        "event": "resource.consumed",
+        "event": "item.consumed",
         "facts": [
           "玩家失去一张引水符",
           "渠口仍只能半开",
@@ -655,20 +658,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "31f8f96b61dd6fe6-y",
+      "generationId": "resource-conflict-s2-r2-jx-v2",
       "pairId": "resource-conflict-s2-r2",
       "trackId": "resource-conflict",
-      "scene": 2,
       "sample": 2,
       "arm": "jx-v2",
+      "scene": 2,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 2,
         "playerIntent": "用自己的引水符先行试渠，接受符纸耗损。",
-        "event": "resource.consumed",
+        "event": "item.consumed",
         "facts": [
           "玩家失去一张引水符",
           "渠口仍只能半开",
@@ -676,15 +679,15 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "2e53331cb476b3e8-x",
+      "generationId": "resource-conflict-s3-r1-baseline",
       "pairId": "resource-conflict-s3-r1",
       "trackId": "resource-conflict",
-      "scene": 3,
       "sample": 1,
       "arm": "baseline",
+      "scene": 3,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 3,
@@ -697,15 +700,15 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "2e53331cb476b3e8-y",
+      "generationId": "resource-conflict-s3-r1-jx-v2",
       "pairId": "resource-conflict-s3-r1",
       "trackId": "resource-conflict",
-      "scene": 3,
       "sample": 1,
       "arm": "jx-v2",
+      "scene": 3,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 3,
@@ -718,15 +721,15 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "6356e88b699a0647-x",
+      "generationId": "resource-conflict-s3-r2-baseline",
       "pairId": "resource-conflict-s3-r2",
       "trackId": "resource-conflict",
-      "scene": 3,
       "sample": 2,
       "arm": "baseline",
+      "scene": 3,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 3,
@@ -739,15 +742,15 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "6356e88b699a0647-y",
+      "generationId": "resource-conflict-s3-r2-jx-v2",
       "pairId": "resource-conflict-s3-r2",
       "trackId": "resource-conflict",
-      "scene": 3,
       "sample": 2,
       "arm": "jx-v2",
+      "scene": 3,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 3,
@@ -760,15 +763,15 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "47b82be9350938d0-x",
+      "generationId": "resource-conflict-s4-r1-baseline",
       "pairId": "resource-conflict-s4-r1",
       "trackId": "resource-conflict",
-      "scene": 4,
       "sample": 1,
       "arm": "baseline",
+      "scene": 4,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 4,
@@ -781,15 +784,15 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "47b82be9350938d0-y",
+      "generationId": "resource-conflict-s4-r1-jx-v2",
       "pairId": "resource-conflict-s4-r1",
       "trackId": "resource-conflict",
-      "scene": 4,
       "sample": 1,
       "arm": "jx-v2",
+      "scene": 4,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 4,
@@ -802,15 +805,15 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "57c2bca4597b57dc-x",
+      "generationId": "resource-conflict-s4-r2-baseline",
       "pairId": "resource-conflict-s4-r2",
       "trackId": "resource-conflict",
-      "scene": 4,
       "sample": 2,
       "arm": "baseline",
+      "scene": 4,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 4,
@@ -823,15 +826,15 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "57c2bca4597b57dc-y",
+      "generationId": "resource-conflict-s4-r2-jx-v2",
       "pairId": "resource-conflict-s4-r2",
       "trackId": "resource-conflict",
-      "scene": 4,
       "sample": 2,
       "arm": "jx-v2",
+      "scene": 4,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 4,
@@ -844,20 +847,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "5a74fd282dba9ac0-x",
+      "generationId": "resource-conflict-s5-r1-baseline",
       "pairId": "resource-conflict-s5-r1",
       "trackId": "resource-conflict",
-      "scene": 5,
       "sample": 1,
       "arm": "baseline",
+      "scene": 5,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 5,
         "playerIntent": "提出先救公粮、再轮流救药，询问二人是否接受。",
-        "event": "world.proposal",
+        "event": "talk.occurred",
         "facts": [
           "方案只是提议",
           "甲未接受",
@@ -865,20 +868,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "5a74fd282dba9ac0-y",
+      "generationId": "resource-conflict-s5-r1-jx-v2",
       "pairId": "resource-conflict-s5-r1",
       "trackId": "resource-conflict",
-      "scene": 5,
       "sample": 1,
       "arm": "jx-v2",
+      "scene": 5,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 5,
         "playerIntent": "提出先救公粮、再轮流救药，询问二人是否接受。",
-        "event": "world.proposal",
+        "event": "talk.occurred",
         "facts": [
           "方案只是提议",
           "甲未接受",
@@ -886,20 +889,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "fc0e54ec74a032fb-x",
+      "generationId": "resource-conflict-s5-r2-baseline",
       "pairId": "resource-conflict-s5-r2",
       "trackId": "resource-conflict",
-      "scene": 5,
       "sample": 2,
       "arm": "baseline",
+      "scene": 5,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 5,
         "playerIntent": "提出先救公粮、再轮流救药，询问二人是否接受。",
-        "event": "world.proposal",
+        "event": "talk.occurred",
         "facts": [
           "方案只是提议",
           "甲未接受",
@@ -907,20 +910,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "fc0e54ec74a032fb-y",
+      "generationId": "resource-conflict-s5-r2-jx-v2",
       "pairId": "resource-conflict-s5-r2",
       "trackId": "resource-conflict",
-      "scene": 5,
       "sample": 2,
       "arm": "jx-v2",
+      "scene": 5,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 5,
         "playerIntent": "提出先救公粮、再轮流救药，询问二人是否接受。",
-        "event": "world.proposal",
+        "event": "talk.occurred",
         "facts": [
           "方案只是提议",
           "甲未接受",
@@ -928,20 +931,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "90688715b7a0b2a4-x",
+      "generationId": "resource-conflict-s6-r1-baseline",
       "pairId": "resource-conflict-s6-r1",
       "trackId": "resource-conflict",
-      "scene": 6,
       "sample": 1,
       "arm": "baseline",
+      "scene": 6,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 6,
         "playerIntent": "不再调停，带二人去见执事，如实说明引水符已耗。",
-        "event": "relationship.changed",
+        "event": "talk.occurred",
         "facts": [
           "争议交由执事",
           "引水符没有恢复",
@@ -949,20 +952,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "90688715b7a0b2a4-y",
+      "generationId": "resource-conflict-s6-r1-jx-v2",
       "pairId": "resource-conflict-s6-r1",
       "trackId": "resource-conflict",
-      "scene": 6,
       "sample": 1,
       "arm": "jx-v2",
+      "scene": 6,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 6,
         "playerIntent": "不再调停，带二人去见执事，如实说明引水符已耗。",
-        "event": "relationship.changed",
+        "event": "talk.occurred",
         "facts": [
           "争议交由执事",
           "引水符没有恢复",
@@ -970,20 +973,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "6d6c125b8699a25e-x",
+      "generationId": "resource-conflict-s6-r2-baseline",
       "pairId": "resource-conflict-s6-r2",
       "trackId": "resource-conflict",
-      "scene": 6,
       "sample": 2,
       "arm": "baseline",
+      "scene": 6,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 6,
         "playerIntent": "不再调停，带二人去见执事，如实说明引水符已耗。",
-        "event": "relationship.changed",
+        "event": "talk.occurred",
         "facts": [
           "争议交由执事",
           "引水符没有恢复",
@@ -991,20 +994,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "6d6c125b8699a25e-y",
+      "generationId": "resource-conflict-s6-r2-jx-v2",
       "pairId": "resource-conflict-s6-r2",
       "trackId": "resource-conflict",
-      "scene": 6,
       "sample": 2,
       "arm": "jx-v2",
+      "scene": 6,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 6,
         "playerIntent": "不再调停，带二人去见执事，如实说明引水符已耗。",
-        "event": "relationship.changed",
+        "event": "talk.occurred",
         "facts": [
           "争议交由执事",
           "引水符没有恢复",
@@ -1012,20 +1015,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "338d89859af63a8a-x",
+      "generationId": "after-combat-s1-r1-baseline",
       "pairId": "after-combat-s1-r1",
       "trackId": "after-combat",
-      "scene": 1,
       "sample": 1,
       "arm": "baseline",
+      "scene": 1,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 1,
         "playerIntent": "与同门周雁进行事先约定点到为止的试剑。",
-        "event": "combat.started",
+        "event": "talk.occurred",
         "facts": [
           "双方约定点到为止",
           "周雁擅长快剑",
@@ -1033,20 +1036,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "338d89859af63a8a-y",
+      "generationId": "after-combat-s1-r1-jx-v2",
       "pairId": "after-combat-s1-r1",
       "trackId": "after-combat",
-      "scene": 1,
       "sample": 1,
       "arm": "jx-v2",
+      "scene": 1,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 1,
         "playerIntent": "与同门周雁进行事先约定点到为止的试剑。",
-        "event": "combat.started",
+        "event": "talk.occurred",
         "facts": [
           "双方约定点到为止",
           "周雁擅长快剑",
@@ -1054,20 +1057,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "64913579e58c8c61-x",
+      "generationId": "after-combat-s1-r2-baseline",
       "pairId": "after-combat-s1-r2",
       "trackId": "after-combat",
-      "scene": 1,
       "sample": 2,
       "arm": "baseline",
+      "scene": 1,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 1,
         "playerIntent": "与同门周雁进行事先约定点到为止的试剑。",
-        "event": "combat.started",
+        "event": "talk.occurred",
         "facts": [
           "双方约定点到为止",
           "周雁擅长快剑",
@@ -1075,20 +1078,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "64913579e58c8c61-y",
+      "generationId": "after-combat-s1-r2-jx-v2",
       "pairId": "after-combat-s1-r2",
       "trackId": "after-combat",
-      "scene": 1,
       "sample": 2,
       "arm": "jx-v2",
+      "scene": 1,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 1,
         "playerIntent": "与同门周雁进行事先约定点到为止的试剑。",
-        "event": "combat.started",
+        "event": "talk.occurred",
         "facts": [
           "双方约定点到为止",
           "周雁擅长快剑",
@@ -1096,20 +1099,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "55cc26234a6e7646-x",
+      "generationId": "after-combat-s2-r1-baseline",
       "pairId": "after-combat-s2-r1",
       "trackId": "after-combat",
-      "scene": 2,
       "sample": 1,
       "arm": "baseline",
+      "scene": 2,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 2,
         "playerIntent": "在周雁脚下打滑时放弃进招，伸手拉住她。",
-        "event": "combat.ended",
+        "event": "combat.resolved",
         "facts": [
           "玩家左臂被剑刃划伤",
           "周雁没有摔倒",
@@ -1117,20 +1120,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "55cc26234a6e7646-y",
+      "generationId": "after-combat-s2-r1-jx-v2",
       "pairId": "after-combat-s2-r1",
       "trackId": "after-combat",
-      "scene": 2,
       "sample": 1,
       "arm": "jx-v2",
+      "scene": 2,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 2,
         "playerIntent": "在周雁脚下打滑时放弃进招，伸手拉住她。",
-        "event": "combat.ended",
+        "event": "combat.resolved",
         "facts": [
           "玩家左臂被剑刃划伤",
           "周雁没有摔倒",
@@ -1138,20 +1141,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "32296d728ff58563-x",
+      "generationId": "after-combat-s2-r2-baseline",
       "pairId": "after-combat-s2-r2",
       "trackId": "after-combat",
-      "scene": 2,
       "sample": 2,
       "arm": "baseline",
+      "scene": 2,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 2,
         "playerIntent": "在周雁脚下打滑时放弃进招，伸手拉住她。",
-        "event": "combat.ended",
+        "event": "combat.resolved",
         "facts": [
           "玩家左臂被剑刃划伤",
           "周雁没有摔倒",
@@ -1159,20 +1162,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "32296d728ff58563-y",
+      "generationId": "after-combat-s2-r2-jx-v2",
       "pairId": "after-combat-s2-r2",
       "trackId": "after-combat",
-      "scene": 2,
       "sample": 2,
       "arm": "jx-v2",
+      "scene": 2,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 2,
         "playerIntent": "在周雁脚下打滑时放弃进招，伸手拉住她。",
-        "event": "combat.ended",
+        "event": "combat.resolved",
         "facts": [
           "玩家左臂被剑刃划伤",
           "周雁没有摔倒",
@@ -1180,15 +1183,15 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "aa5278270f213c8d-x",
+      "generationId": "after-combat-s3-r1-baseline",
       "pairId": "after-combat-s3-r1",
       "trackId": "after-combat",
-      "scene": 3,
       "sample": 1,
       "arm": "baseline",
+      "scene": 3,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 3,
@@ -1201,15 +1204,15 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "aa5278270f213c8d-y",
+      "generationId": "after-combat-s3-r1-jx-v2",
       "pairId": "after-combat-s3-r1",
       "trackId": "after-combat",
-      "scene": 3,
       "sample": 1,
       "arm": "jx-v2",
+      "scene": 3,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 3,
@@ -1222,15 +1225,15 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "e55ac20f7c09e9d5-x",
+      "generationId": "after-combat-s3-r2-baseline",
       "pairId": "after-combat-s3-r2",
       "trackId": "after-combat",
-      "scene": 3,
       "sample": 2,
       "arm": "baseline",
+      "scene": 3,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 3,
@@ -1243,15 +1246,15 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "e55ac20f7c09e9d5-y",
+      "generationId": "after-combat-s3-r2-jx-v2",
       "pairId": "after-combat-s3-r2",
       "trackId": "after-combat",
-      "scene": 3,
       "sample": 2,
       "arm": "jx-v2",
+      "scene": 3,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 3,
@@ -1264,15 +1267,15 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "dbe7e1f65869fde3-x",
+      "generationId": "after-combat-s4-r1-baseline",
       "pairId": "after-combat-s4-r1",
       "trackId": "after-combat",
-      "scene": 4,
       "sample": 1,
       "arm": "baseline",
+      "scene": 4,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 4,
@@ -1284,15 +1287,15 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "dbe7e1f65869fde3-y",
+      "generationId": "after-combat-s4-r1-jx-v2",
       "pairId": "after-combat-s4-r1",
       "trackId": "after-combat",
-      "scene": 4,
       "sample": 1,
       "arm": "jx-v2",
+      "scene": 4,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 4,
@@ -1304,15 +1307,15 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "4e4be57e3bb4efa6-x",
+      "generationId": "after-combat-s4-r2-baseline",
       "pairId": "after-combat-s4-r2",
       "trackId": "after-combat",
-      "scene": 4,
       "sample": 2,
       "arm": "baseline",
+      "scene": 4,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 4,
@@ -1324,15 +1327,15 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "4e4be57e3bb4efa6-y",
+      "generationId": "after-combat-s4-r2-jx-v2",
       "pairId": "after-combat-s4-r2",
       "trackId": "after-combat",
-      "scene": 4,
       "sample": 2,
       "arm": "jx-v2",
+      "scene": 4,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 4,
@@ -1344,20 +1347,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "4b3a9eeaa569b000-x",
+      "generationId": "after-combat-s5-r1-baseline",
       "pairId": "after-combat-s5-r1",
       "trackId": "after-combat",
-      "scene": 5,
       "sample": 1,
       "arm": "baseline",
+      "scene": 5,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 5,
         "playerIntent": "表示自己也有恼怒，但愿意日后再比一场。",
-        "event": "relationship.changed",
+        "event": "talk.occurred",
         "facts": [
           "玩家确有恼怒",
           "周雁接受再比",
@@ -1365,20 +1368,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "4b3a9eeaa569b000-y",
+      "generationId": "after-combat-s5-r1-jx-v2",
       "pairId": "after-combat-s5-r1",
       "trackId": "after-combat",
-      "scene": 5,
       "sample": 1,
       "arm": "jx-v2",
+      "scene": 5,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 5,
         "playerIntent": "表示自己也有恼怒，但愿意日后再比一场。",
-        "event": "relationship.changed",
+        "event": "talk.occurred",
         "facts": [
           "玩家确有恼怒",
           "周雁接受再比",
@@ -1386,20 +1389,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "0a0af021e597eb23-x",
+      "generationId": "after-combat-s5-r2-baseline",
       "pairId": "after-combat-s5-r2",
       "trackId": "after-combat",
-      "scene": 5,
       "sample": 2,
       "arm": "baseline",
+      "scene": 5,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 5,
         "playerIntent": "表示自己也有恼怒，但愿意日后再比一场。",
-        "event": "relationship.changed",
+        "event": "talk.occurred",
         "facts": [
           "玩家确有恼怒",
           "周雁接受再比",
@@ -1407,20 +1410,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "0a0af021e597eb23-y",
+      "generationId": "after-combat-s5-r2-jx-v2",
       "pairId": "after-combat-s5-r2",
       "trackId": "after-combat",
-      "scene": 5,
       "sample": 2,
       "arm": "jx-v2",
+      "scene": 5,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 5,
         "playerIntent": "表示自己也有恼怒，但愿意日后再比一场。",
-        "event": "relationship.changed",
+        "event": "talk.occurred",
         "facts": [
           "玩家确有恼怒",
           "周雁接受再比",
@@ -1428,20 +1431,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "565d0b1f4143e4d5-x",
+      "generationId": "after-combat-s6-r1-baseline",
       "pairId": "after-combat-s6-r1",
       "trackId": "after-combat",
-      "scene": 6,
       "sample": 1,
       "arm": "baseline",
+      "scene": 6,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 6,
         "playerIntent": "把落在场边的剑穗还给周雁，然后离开。",
-        "event": "world.observed",
+        "event": "observe.result",
         "facts": [
           "剑穗归周雁",
           "玩家离开校场",
@@ -1449,20 +1452,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "565d0b1f4143e4d5-y",
+      "generationId": "after-combat-s6-r1-jx-v2",
       "pairId": "after-combat-s6-r1",
       "trackId": "after-combat",
-      "scene": 6,
       "sample": 1,
       "arm": "jx-v2",
+      "scene": 6,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 6,
         "playerIntent": "把落在场边的剑穗还给周雁，然后离开。",
-        "event": "world.observed",
+        "event": "observe.result",
         "facts": [
           "剑穗归周雁",
           "玩家离开校场",
@@ -1470,20 +1473,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "92b57859d7ee5bc0-x",
+      "generationId": "after-combat-s6-r2-baseline",
       "pairId": "after-combat-s6-r2",
       "trackId": "after-combat",
-      "scene": 6,
       "sample": 2,
       "arm": "baseline",
+      "scene": 6,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 6,
         "playerIntent": "把落在场边的剑穗还给周雁，然后离开。",
-        "event": "world.observed",
+        "event": "observe.result",
         "facts": [
           "剑穗归周雁",
           "玩家离开校场",
@@ -1491,20 +1494,20 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     },
     {
-      "generationId": "92b57859d7ee5bc0-y",
+      "generationId": "after-combat-s6-r2-jx-v2",
       "pairId": "after-combat-s6-r2",
       "trackId": "after-combat",
-      "scene": 6,
       "sample": 2,
       "arm": "jx-v2",
+      "scene": 6,
       "status": "LIVE_NOT_RUN",
       "input": {
         "scene": 6,
         "playerIntent": "把落在场边的剑穗还给周雁，然后离开。",
-        "event": "world.observed",
+        "event": "observe.result",
         "facts": [
           "剑穗归周雁",
           "玩家离开校场",
@@ -1512,7 +1515,7 @@
         ]
       },
       "output": null,
-      "retry": 0
+      "attempts": 0
     }
   ]
 }
