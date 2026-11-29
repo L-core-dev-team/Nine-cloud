@@ -174,7 +174,7 @@ node scripts/experiments/jx-literary-v2/degradation-probes.mjs
 
 ### L3b 真实运行（2026-11-29）
 
-真实 API 调用已执行：正式 72/72 完成，扩展 222 次（1 次提供方失败停机），合计 **294 次 / ¥0.489313**，全部 served model = `deepseek-flash`，fingerprint 单一。
+真实 API 调用已执行：正式 72/72 完成，扩展 223 次请求（222 次可用，1 次提供方失败），合计 **294 次可用调用 / ¥0.489313**，全部 served model = `deepseek-flash`，fingerprint 单一。
 
 - 先导 12 次：模型身份、usage、轨迹隔离、成本累计、场次连续、正文完整、零 unknown、零跨臂污染，8 项全部成立；未据先导改动候选或配置。
 - 正式 72 次：0 重试、0 空正文、0 unknown；逐行成本之和 = 账本 `spentCny`。
