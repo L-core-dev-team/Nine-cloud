@@ -19,7 +19,7 @@
     --bi-jade-light: #e9f1ec; --bi-jade: #cfe0d8; --bi-jade-deep: #9fbcb0;
     --bi-flow-start: var(--jx-c-gold-700); --bi-flow-end: #5c4724;
     --bi-track: rgb(125 98 54 / 0.2); --bi-tick: rgb(125 98 54 / 0.65);
-    --bi-hole: var(--jx-c-zhi-50); --bi-glyph: var(--jx-c-gold-700);
+    --bi-hole: var(--jx-c-zhi-50); --bi-glyph: var(--bi-flow-end);
   }
   .jx-bi--lg { width: 132px; height: 132px; }
   .jx-bi svg { grid-area: 1 / 1; width: 100%; height: 100%; overflow: visible; }
