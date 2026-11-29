@@ -1,0 +1,5 @@
+# Inherit upstream secret rules. Exceptions need evidence and a narrow match.
+title = "jiuxiao gitleaks config"
+
+[extend]
+useDefault = true
