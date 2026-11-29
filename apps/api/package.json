@@ -20,6 +20,7 @@
     "@jiuxiao/content": "workspace:*",
     "@jiuxiao/contracts": "workspace:*",
     "@jiuxiao/domain": "workspace:*",
+    "@jiuxiao/scene": "workspace:*",
     "hono": "4.13.12",
     "jpeg-js": "0.4.4",
     "js-tiktoken": "1.0.21",

@@ -76,7 +76,7 @@
 
 ## 6. 阶段交接与恢复入口 · 2026-11-27
 
-**接任核验结束，等待作者手动切换到 Sol Xhigh 并发送继续命令。** 执行线沿用 [Draft PR #127](https://github.com/L-core-dev-team/Nine-cloud/pull/127) 的 `claude/jx-exec-r1`。接任使用独立工作树；新的本地任务分支可用 `codex/` 前缀。main 采样为 `684aced9`。每次切换先运行以下只读核验及抓取，在干净的独立工作树以实际 PR head 为基线：
+**E2 已独立通过，R1 工程地基进行中（PARTIAL）。** 执行线沿用 [Draft PR #127](https://github.com/L-core-dev-team/Nine-cloud/pull/127) 的 `claude/jx-exec-r1`。接任使用独立工作树；新的本地任务分支可用 `codex/` 前缀。main 采样为 `684aced9`。每次切换先运行以下只读核验及抓取，在干净的独立工作树以实际 PR head 为基线：
 
 ```sh
 git fetch --no-prune origin
@@ -98,6 +98,15 @@ git status --short --branch
 | 工具与资产 | [环境、实测与复现](local-environment.md)。作者参考原图和模型留在私有环境。 |
 | 发布状态 | #127 仍为候选。此次只读取正式站公开资源，build-manifest 路径返回 HTML，线上 API 与迁移版本未知。生产数据库迁移 0030、T1 启用、宿主 v2 安装本轮 NOT RUN。 |
 
-**R1 第一项工程改动**是将恢复的门禁逐项接到执行线并用反例验收。先核对当前 head 的 verify 和两个分支的差异；无需重复移植 `b4eeb4c`、缺陷 7 或重建世界包。[任务依赖、源码入口与逐项完成条件](handoff/08-接任核验与R1顺序.md)
+**当前工程断点**见 §7。每次恢复先核对本段命令输出以及 §7 中最新已验提交。[任务依赖、源码入口与逐项完成条件](handoff/08-接任核验与R1顺序.md)
 
-手动阶段顺序为接任核验（Astra Xhigh）、R1 工程地基（Sol Xhigh）、R1 独立终审（Astra Xhigh）、R2 天光（Astra Xhigh）、R3 卷宗与叙事（Sol High）、R4 世界与玩法（Astra Xhigh）、R5 长期世界演化（Astra Xhigh）、全项目终审（Astra Max，如客户端可用）。每阶段在此处更新执行分支、可恢复的提交、已验与失败项目、原方案覆盖及下一项操作；以 GitHub 的 PR head 和该 head 的检查记录解析最新交接提交，避免文档自引用 SHA。完成阶段后等待手动指令。
+阶段顺序以作者最新指令为准。E0、E1–E1.2 已交付。新 Business 的 Sol Xhigh 执行 E2、R1；原 Plus 的 Astra Xhigh 独立终审 R1。随后为 Business Astra Xhigh 做 R2，Plus Astra Xhigh 审 R2，Business Sol High/Xhigh 做 R3，Business Astra Xhigh 做 R4，Business Astra/Sol 做 R5，最后由 Astra 最高可用强度完成总验收。本轮结束点为 R1 整体达到验收条件并交独立终审。
+
+## 7. E2 接续与 R1 当前工程断点
+
+- **E2 PASS。** 已核对 #127、#128（E1.2 `7b32abe9`）、恢复分支与同一阶段的 CI。独立复跑发现固定种子可能命中生图缓存，改用逐次种子，实跑 8 步采样并解码输出。新 Full Strict 20/20，退出 0；原 N1–N9、新 N10 与 P1 退出码符合预期。共核对实际加载路径 14 个 safetensors 的结构，SDXL/ControlNet、FLUX 与 Wan 的代表性 7 文件重算 SHA。三维资产质量、RenderDoc、Material Maker 完整出图及高分辨率 Qwen 仍各自待验。工具线 [PR #128](https://github.com/L-core-dev-team/Nine-cloud/pull/128)。选用独立环境分支与 R1 执行线，生产部署和迁移各按实际验收执行。
+- **R1-B 首批候选。** 增加只读 `/api/games/:saveId/view`，按已知线索、地点和在场 NPC 发出 WorldView。兼容存档信封、回执恢复、故事页及两处提交从服务端过滤内部字段，响应公开 `visibleEvents`、`visibleDelta`。Node 模型调度仅收到投影回执。跨 owner、未来线索及内部字段负例在 Hono 边界执行。账号数据导出、建议与已部署镜像的完整端到端收口仍待检查。
+- **R1-D 入站边界。** 两个回合路由拒绝非 UUID 的 `clarificationOf`，旧回执和历史域契约继续保留字符串。规则新版本、旧 Canon 的并行路由仍在范围内。
+- **R1-E 场景基础候选。** `packages/scene` 消费可见事实，复用 `packages/world` 天时计算。只对可见对象绑定已学事实，为三档视口提供安全区和文本兜底。世界坐标由正式镜头资产绑定，R2 的几何、天气和视觉验收尚待完成。
+- Windows（Node 24、pnpm 11.19、隔离 PG17）实跑工作区类型、构建、认证 P1 浏览器旅程及 55 个数据库集成用例。路由与 SceneSpec 定向验证亦通过。最终结论须以当前 head 同一 CI 的检查为准。
+- **后续施工顺序。** 接收独立门禁恢复和滚动复验，再接证物指纹、叙述任务与 T1 隔离流程、P2 增量、规则/Canon 双版本。按 handoff/08 补齐安全、回放和历史规则兼容。R1 终审和 R2 尚未开始。

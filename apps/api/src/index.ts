@@ -19,6 +19,7 @@ import { prepareTurnRuntime } from './services/turn-runtime.js';
 import { loadConfiguredTurnPlugin } from './services/preview-release-runtime.js';
 import {loadNarrativeSlots} from './services/provider-narrative.js';
 import {AuthoritativeGameService} from './services/authoritative-game.js';
+import { playerReceipt } from './services/player-world-view.js';
 import { connectActionTextRuntime } from './services/gameplay-runtime.js';
 
 const port = Number(process.env.API_PORT ?? 8787);
@@ -63,7 +64,9 @@ const cloudRepository=process.env.NODE_ENV==='production'?new PolicyCloudSaveRep
 const turnRepository=createPostgresServerTurnRepository(pool, true,process.env.NODE_ENV==='production'?()=>dataPolicy:undefined);
 const storyArchive=process.env.STORY_ARCHIVE_ENABLED==='true'?new StoryArchive(pool):undefined;
 if(storyArchive)await pool.query('SELECT narrative_text FROM story_narratives LIMIT 0');
-const narrator=runtime?.narrator;
+type Tail<Items extends readonly unknown[]> = Items extends readonly [unknown, ...infer Rest] ? Rest : never;
+const narrator = runtime && ((receipt: Parameters<typeof runtime.narrator>[0],
+  ...args: Tail<Parameters<typeof runtime.narrator>>) => runtime.narrator(playerReceipt(receipt), ...args));
 const fallback=runtime?.narrativeFallback;
 const retainedNarrator=storyArchive&&narrator?((...args:Parameters<typeof narrator>)=>storyArchive.retain(args[0],'model',async()=>ensureP1NarrativeHints(await narrator(...args),args[0],args[2]??{npcMemories:[]}))):narrator;
 const retainedFallback=storyArchive&&fallback?((...args:Parameters<typeof fallback>)=>storyArchive.retain(args[0],'deterministic',()=>ensureP1NarrativeHints(fallback(...args),args[0],args[1]))):fallback;

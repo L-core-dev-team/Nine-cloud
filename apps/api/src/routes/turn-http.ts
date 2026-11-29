@@ -1,5 +1,10 @@
 import type { ServerTurnResult } from '../services/server-turn.js';
 
+import { playerReceipt, visibleTurn } from '../services/player-world-view.js';
+
+export const isClarificationId = (value: unknown): value is string =>
+  typeof value === 'string' && /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(value);
+
 type TurnHttpStatus = 200 | 400 | 404 | 409 | 503;
 
 /** Shared HTTP mapping for every route that delegates to the one server turn transaction. */
@@ -12,6 +17,10 @@ export function serverTurnHttpResponse(result: ServerTurnResult): { status: Turn
     case 'idempotency_conflict': return { status: 409, body: { code: 'IDEMPOTENCY_CONFLICT' } };
     case 'clarification_conflict': return { status: 409, body: { code: 'CLARIFICATION_CONFLICT' } };
     case 'revision_conflict': return { status: 409, body: { code: 'REVISION_CONFLICT', currentRevision: result.currentRevision } };
-    default: return { status: 200, body: result };
+    case 'decision':
+    case 'accepted': {
+      const receipt = playerReceipt(result.receipt);
+      return { status: 200, body: { ...result, receipt, ...visibleTurn(receipt) } };
+    }
   }
 }

@@ -4,7 +4,7 @@ import { readJson, type CloudSaveRouteAuth } from './saves.js';
 import type { ServerTurnService } from '../services/server-turn.js';
 import { consumeAccountQuota } from '../services/account-rate-limit.js';
 import { SaveSchemaNotReadyError } from '../services/save-storage-contract.js';
-import { serverTurnHttpResponse } from './turn-http.js';
+import { isClarificationId, serverTurnHttpResponse } from './turn-http.js';
 
 export type ServerTurnRouteDependencies = { service: ServerTurnService; auth: CloudSaveRouteAuth };
 /** Client submits only an intent. Decisions, events, state and visibility stay server-owned. */
@@ -25,7 +25,7 @@ export function mountServerTurnRoutes(app: Hono, { service, auth }: ServerTurnRo
     if (Object.keys(value).some(key => key !== 'intent' && key !== 'requestNarrative') ||
         (value.requestNarrative !== undefined && typeof value.requestNarrative !== 'boolean')) return c.json({ code: 'INVALID_TURN' }, 400);
     const intent = ActionIntentSchema.safeParse(value.intent);
-    if (!intent.success) return c.json({ code: 'INVALID_TURN' }, 400);
+    if (!intent.success || (intent.data.clarificationOf !== undefined && !isClarificationId(intent.data.clarificationOf))) return c.json({ code: 'INVALID_TURN' }, 400);
     try {
       const result = await service.execute(owner, intent.data, value.requestNarrative === true, c.req.raw.signal);
       const response = serverTurnHttpResponse(result);

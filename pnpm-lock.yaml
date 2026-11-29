@@ -43,6 +43,9 @@ importers:
       '@jiuxiao/domain':
         specifier: workspace:*
         version: link:../../packages/domain
+      '@jiuxiao/scene':
+        specifier: workspace:*
+        version: link:../../packages/scene
       hono:
         specifier: 4.13.12
         version: 4.13.12
@@ -170,6 +173,12 @@ importers:
       '@jiuxiao/contracts':
         specifier: workspace:*
         version: link:../contracts
+
+  packages/scene:
+    dependencies:
+      '@jiuxiao/world':
+        specifier: workspace:*
+        version: link:../world
 
   packages/scene-gate:
     dependencies:
