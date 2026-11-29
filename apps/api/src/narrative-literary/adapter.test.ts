@@ -39,6 +39,7 @@ describe('literary provider adapter', () => {
     expect(prompt.literary_guidance).toMatchObject({ version: 'jx-v2', scene: 'daily' });
     expect(prompt.literary_guidance.core.length).toBeGreaterThan(80);
     expect(prompt.receipt).toEqual(input.receipt);
+    expect(Object.keys(prompt)).toEqual(['instruction', 'role', 'receipt', 'npcMemories', 'playerConditionLines', 'npcUtterances', 'candidates', 'literary_guidance']);
   });
 
   it('leaves non-story roles unchanged even when the story experiment is enabled', async () => {

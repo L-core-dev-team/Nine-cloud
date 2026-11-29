@@ -3,7 +3,7 @@ import { providerAdapter } from '../../../packages/domain/dist/provider-narrativ
 import { literaryProviderAdapter } from '../../../apps/api/dist/narrative-literary/adapter.js';
 
 const root = new URL('../../../', import.meta.url);
-const ledgerPath = new URL('docs/research/jx-literary-v2/evidence/experiment-ledger.json', root);
+const ledgerPath = new URL('docs/research/jx-narrative-literary-v2/evidence/experiment-ledger.json', root);
 const ledger = JSON.parse(await readFile(ledgerPath, 'utf8'));
 if (!process.argv.includes('--live')) {
   console.log(`LIVE_NOT_RUN: ${ledger.generationCount} frozen generations. Run offline-report.mjs to reproduce the plan.`);
@@ -58,7 +58,7 @@ for (const row of ledger.generations) {
     failures++;
     consecutiveFailures++;
   }
-  await writeFile(new URL('docs/research/jx-literary-v2/evidence/live-results.json', root), JSON.stringify({
+  await writeFile(new URL('docs/research/jx-narrative-literary-v2/evidence/live-results.json', root), JSON.stringify({
     status: 'LIVE_PARTIAL_UNREVIEWED',
     model: process.env.JX_LIVE_MODEL,
     modelVersion: process.env.JX_LIVE_MODEL_VERSION,

@@ -1,0 +1,42 @@
+{
+  "status": "OFFLINE_REPRODUCED_NO_MODEL_CALL",
+  "guidanceVacuum": {
+    "promptKeys": [
+      "instruction",
+      "role",
+      "receipt",
+      "npcMemories",
+      "playerConditionLines",
+      "npcUtterances",
+      "candidates"
+    ],
+    "hasLiteraryGuidance": false
+  },
+  "postprocessingOrphanLine": {
+    "modelText": "岑玖的目光在他肩上停了一下：“伤得重吗？”",
+    "outputText": "岑玖的目光在他肩上停了一下：“伤得重吗？”\n肩上怎么了",
+    "appendedOrphanLine": true,
+    "semanticDuplicationPresent": true
+  },
+  "twelveSceneInputLoss": {
+    "baselineAtTen": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "candidateAtTen": [
+      2,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "sceneTwoPresentInBaseline": false,
+    "sceneTwoPresentInCandidate": true
+  }
+}

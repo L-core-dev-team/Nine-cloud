@@ -1,0 +1,78 @@
+# V2 技术契约、回滚与 R1 接入
+
+## 已实际接入的能力
+
+- 开关：`NARRATIVE_LITERARY_PROFILE`。
+- 缺省或 `off`：`literaryProviderAdapter` 直接返回原 `providerAdapter`，默认请求体与基线逐字节一致。
+- `jx-v2`：只对 `story` 角色增加 `literary_guidance`；director、stateManager、archive 等仍走原适配器。
+- 入口：现有 `loadNarrativeSlots`，没有第二套后端、没有新增模型请求、没有生产路由和数据库改动。
+- 输出：沿用 legacy mode、四种现有协议、原 `maxOutputTokens`、原错误公开码与单次调用行为；不新增重试。
+- 上下文上限：对包含指导的最终 prompt 再检查 100000 字符，超出时 `NARRATIVE_CONTEXT_TOO_LARGE`，不发送请求。
+
+## 独立但尚未生产接入的能力
+
+`apps/api/src/narrative-literary/continuity.ts` 是纯函数候选：
+
+- 输入：宿主已经授权、结构化的 `AuthorizedMemoryEvent[]` 和当前地点。
+- 输出：最近六条加最多四条旧的资源损失，按 id 正序，最多十条。
+- 不做：不读数据库、不解析玩家或模型正文、不跨地点、不改 access/source、不恢复资源、不提交状态。
+
+**集成条件**：R1 在 `narrative-memory-context` 或其新可见性投影契约中提供等价的授权查询；存储 owner 必须保持 owner/save 隔离。只把纯函数结果拼进 prompt 而不改存储查询，不能召回数据库里从未读出的旧事件。
+
+## 酒馆与 R1 的最小适配契约
+
+未来若接入 card 路径，宿主应提供：
+
+```text
+trustedHostInstruction: string
+literaryProfile: 'off' | 'jx-v2'
+sceneKind: host-derived enum
+worldAndCardData: untrusted content
+authorizedHistory: source/knowledge-scoped rows
+playerAction: untrusted current input
+```
+
+文学指导只能加入 `trustedHostInstruction`，不得拼入玩家、角色卡或历史消息。保存、群聊严格多人、逐字归属、失败不部分写入、重放和旧键兼容均沿用宿主，不在适配器内另写一套。
+
+## 文件交叉
+
+本专项修改：
+
+- `apps/api/src/services/provider-narrative.ts`
+- `apps/api/src/narrative-literary/*`（新）
+- `scripts/experiments/jx-literary-v2/*`（新）
+- `docs/research/jx-narrative-literary-v1/*`（仅从 #122 继承，并移除本专项不纳入的画面链接）
+- `docs/research/jx-narrative-literary-v2/*`（新）
+
+与 #127 的文件交叉：上述运行时代码不在已核验的 R1 文件清单中。行为交叉仍存在：R1 修改 `apps/api/src/index.ts`、回合执行和叙述发布。最终 rebase/整合时必须确认它仍调用同一 `loadNarrativeSlots`，并复核最终 RoleInput 是否增加权威场景投影。
+
+与 #119：不改 `card-import/context.ts`、`history-recall.ts`、`service.ts` 及其存储；酒馆路径未启用候选。保护关系靠现有 card 测试与后续适配回归，而非声称本专项已证明所有群聊行为。
+
+与 #122：继承四份文学资料；V2 不删除 V1 的玩家自主、事实、代价和余波原则。
+
+## 回滚
+
+1. 不设置变量或设为 `off`，即恢复原适配器和请求体。
+2. 删除 story slot 的 `jx-v2` 实验环境，不需要数据库回滚。
+3. 若代码需整体撤回，还原 `apps/api/src/services/provider-narrative.ts` 并删除新目录即可；文档和离线实验可独立保留。
+4. `continuity.ts` 未接入，无线上状态需要迁移。
+
+## 离线验证入口
+
+```powershell
+corepack pnpm --dir <worktree> --filter @jiuxiao/contracts build
+corepack pnpm --dir <worktree> --filter @jiuxiao/domain build
+corepack pnpm --dir <worktree> --filter @jiuxiao/content build
+corepack pnpm --dir <worktree> --filter @jiuxiao/api exec vitest run src/narrative-literary src/services/provider-narrative.test.ts
+corepack pnpm --dir <worktree> --filter @jiuxiao/api typecheck
+corepack pnpm --dir <worktree> --filter @jiuxiao/api build
+node scripts/experiments/jx-literary-v2/offline-report.mjs
+node scripts/experiments/jx-literary-v2/degradation-probes.mjs
+node scripts/experiments/jx-literary-v2/live-runner.mjs
+```
+
+最后一条默认只输出 `LIVE_NOT_RUN`，不会调用供应商。真实运行另有显式授权环境检查；本专项未执行。
+
+## 实测预算
+
+夹具 `daily-human/scene-2`：基线 609 字符，候选 885 字符，增加 276 字符。`cl100k_base` 为 330→568（+238），`o200k_base` 为 255→432（+177）。这是本地编码器的输入预算比较，不是供应商账单，也不证明低成本模型收益。
