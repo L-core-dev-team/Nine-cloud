@@ -403,12 +403,16 @@ async function stop(child) {
 
     const longSession = await page.evaluate(async () => {
       const store = await import('/src/authoritative-turn-store.ts');
-      const reduce = (state, event) => ({
-        ...state,
-        locationId: String(event.payload.destinationId),
-        elapsedMinutes: state.elapsedMinutes + 15,
-        facts: { ...state.facts, gameMinute: Number(state.facts.gameMinute ?? 0) + 15 },
-      });
+      let reductions = 0;
+      const reduce = (state, event) => {
+        reductions += 1;
+        return {
+          ...state,
+          locationId: String(event.payload.destinationId),
+          elapsedMinutes: state.elapsedMinutes + 15,
+          facts: { ...state.facts, gameMinute: Number(state.facts.gameMinute ?? 0) + 15 },
+        };
+      };
       const startedAt = performance.now();
       for (let revision = 2; revision <= 101; revision += 1) {
         const before = await store.readLocalAuthoritativeSave('p2-browser-save');
@@ -435,12 +439,15 @@ async function stop(child) {
       const elapsedMs = Math.round(performance.now() - startedAt);
       return {
         elapsedMs,
+        reductions,
         save: await store.readLocalAuthoritativeSave('p2-browser-save'),
         replay: await store.verifyLocalReplay('p2-browser-save', reduce),
         chain: await store.verifyLocalEventChain('p2-browser-save'),
       };
     });
     assert.equal(longSession.save?.revision, 101, '100 sequential local turns must advance exactly 100 revisions');
+    assert.ok(longSession.reductions > 100 && longSession.reductions <= 200,
+      `100 local turns should replay the prefix periodically, not every turn (${longSession.reductions} reductions)`);
     assert.equal(longSession.save?.state.elapsedMinutes, 1515);
     assert.equal(longSession.replay.valid, true);
     assert.equal(longSession.replay.eventCount, 101);
@@ -632,7 +639,7 @@ async function stop(child) {
     assert.equal(backupRoundTrip.replay.valid, true);
     assert.equal(backupRoundTrip.chain.valid, true);
 
-    console.log(`P2 Chromium IndexedDB: v2->v3 upgrade, durable replay, cross-tab CAS, post-reload idempotent retry, atomic rollback, 100-turn replay (${longSession.elapsedMs} ms), page-close recovery, and full archive restore passed.`);
+    console.log(`P2 Chromium IndexedDB: v2->v3 upgrade, durable replay, cross-tab CAS, post-reload idempotent retry, atomic rollback, 100-turn replay (${longSession.reductions} reductions, ${longSession.elapsedMs} ms), page-close recovery, and full archive restore passed.`);
     await context.close();
   } finally {
     if (browser) await browser.close();
