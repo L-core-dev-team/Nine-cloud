@@ -11,6 +11,7 @@ import { realmPercent, realmStatusFromSave } from '../ui/realm';
 import {CloudGameCacheBridge} from '../cloud-game-cache-bridge';
 import {buildGameplayBrief} from '../gameplay-brief';
 import type {ReadingPosition} from '../cloud-game-cache';
+import { readPublishedNarrative } from '../turn-narration';
 import { cloudGameDiagnostic, cloudGameErrorPlan, type CloudGameNextStep } from './cloud-game-errors';
 
 type ActionSuggestion = { id: string; kind: string; label: string; text: string; intent?: {kind: string; payload: Record<string, unknown>} };
@@ -267,15 +268,23 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
       const resultNarrative = result.narrative && typeof result.narrative === 'object'
         ? result.narrative as Record<string, unknown> : undefined;
       const decision = nextReceipt.decision;
+      const narrativePending = resultNarrative?.turnId === nextReceipt.idempotencyKey &&
+        (resultNarrative.status === 'pending' || resultNarrative.status === 'running');
       setNarrative(typeof resultNarrative?.text === 'string' ? resultNarrative.text
         : decision.status === 'clarify' ? decision.question
           : decision.status === 'rejected' ? decision.message
-            : recovering ? '行动已确认。' : '行动已执行。');
+            : narrativePending ? '行动已结算，正文正在生成。' : recovering ? '行动已确认。' : '行动已执行。');
       const local=await bridge.current.finish(request.idempotencyKey,nextReceipt,typeof resultNarrative?.text==='string'?resultNarrative.text:decision.status==='clarify'?decision.question:decision.status==='rejected'?decision.message:'行动已确认。');
       setPendingTurn(null);
       if(decision.status==='accepted') {
         const received=typeof resultNarrative?.text==='string'?resultNarrative.text:null;
         setHistory(previous=>mergeHistory(previous,[{receipt:nextReceipt,text:received,source:typeof resultNarrative?.source==='string'?resultNarrative.source:null}]));
+        if (narrativePending) {
+          void readPublishedNarrative(gameRequest, saveId, nextReceipt.idempotencyKey, abort.current.signal)
+            .then(published => {
+              if (published) setHistory(previous => mergeHistory(previous, [{ receipt: nextReceipt, ...published }]));
+            }).catch(() => { /* The server archive remains available on refresh. */ });
+        }
       }
       setSelected(null);
       setText(local.draft);
@@ -391,7 +400,7 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
         {nextBefore!==null&&<button className="quiet-action" onClick={()=>void loadEarlier()}>读取更早的经历</button>}
         {save&&!!opening.length&&<article className="story-prose" data-reading-id="opening" aria-label="故事开场">{opening.map((line,index)=><p key={index}>{line}</p>)}</article>}
         {save&&history.map(row=><article ref={row.receipt.idempotencyKey===receipt?.idempotencyKey?resultRegion:undefined} className="story-prose story-history-entry" data-reading-id={row.receipt.idempotencyKey} data-story-revision={row.receipt.resultingRevision} key={row.receipt.idempotencyKey}>
-          <span className="story-turn-kind">{turnLabel(row.receipt)}{row.source==='local-cache'?' · 本机保留的原文':''}</span>
+          <span className="story-turn-kind">{turnLabel(row.receipt)}{row.source==='local-cache'?' · 本机保留的原文':row.source==='model'?' · AI 生成':''}</span>
           {row.text?<div data-testid={row.receipt.idempotencyKey===receipt?.idempotencyKey?'p2-narrative':undefined}>{row.text.split(/\n+/).map((line,index)=><p key={index}>{line}</p>)}</div>
             :<p className="quiet-note">这段经历的原剧情尚未留存，行动记录仍在。</p>}
         </article>)}
