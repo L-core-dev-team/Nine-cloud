@@ -15,6 +15,7 @@
 from __future__ import annotations
 
 import importlib.util
+import glob
 import json
 import os
 import subprocess
@@ -104,7 +105,7 @@ class TestOutputHandling(unittest.TestCase):
 class TestInputValidation(unittest.TestCase):
     def test_reject_absolute_and_traversal(self):
         with self.assertRaises(runner.RunnerError):
-            runner.require_input(os.path.abspath(os.path.join(os.path.sep, "secret.png")), "--image")
+            runner.require_input(r"D:\secret.png", "--image")
         with self.assertRaises(runner.RunnerError):
             runner.require_input("../../secret.png", "--image")
 
@@ -176,12 +177,35 @@ class TestFailurePath(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             with self.assertRaises(runner.RunnerError):
                 runner.run_prompt(g, "dead", d, {"mode": "t2i"}, timeout=10)
-            receipt = os.path.join(d, "dead_receipt.json")
-            self.assertTrue(os.path.exists(receipt))
-            j = json.load(open(receipt, encoding="utf-8"))
+            receipts = glob.glob(os.path.join(d, "dead.*.receipt.json"))
+            self.assertEqual(len(receipts), 1, "失败也必须生成唯一收据")
+            j = json.load(open(receipts[0], encoding="utf-8"))
             self.assertFalse(j["ok"])
             self.assertIn("无法连接", j["error"])
+            self.assertTrue(j["run_id"])
         self.assertTrue(all(not t.is_alive() for t in threading.enumerate() if t.name == "VramWatch"))
+
+    def test_collect_failure_writes_failed_receipt(self):
+        """结果回收/图片校验失败也必须落失败收据，而不是只在 stderr 里报错。"""
+        g = runner.base_graph("x", 512, 512)
+        g["5"] = runner.ks(1, 4, 7.0, 1.0, "euler", "normal")
+        old_collect, old_queue, old_wait = runner.collect, runner.queue_graph, runner.wait_for
+        try:
+            runner.queue_graph = lambda graph: "fake-prompt"
+            runner.wait_for = lambda pid, timeout: {"outputs": {}}
+            def boom(entry, out_dir, prefix):
+                raise runner.RunnerError("模拟输出校验失败")
+            runner.collect = boom
+            with tempfile.TemporaryDirectory() as d:
+                with self.assertRaises(runner.RunnerError):
+                    runner.run_prompt(g, "collectfail", d, {"mode": "t2i"}, timeout=5)
+                receipts = glob.glob(os.path.join(d, "collectfail.*.receipt.json"))
+                self.assertEqual(len(receipts), 1)
+                j = json.load(open(receipts[0], encoding="utf-8"))
+                self.assertFalse(j["ok"])
+                self.assertIn("模拟输出校验失败", j["error"])
+        finally:
+            runner.collect, runner.queue_graph, runner.wait_for = old_collect, old_queue, old_wait
 
 
 if __name__ == "__main__":

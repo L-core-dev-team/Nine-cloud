@@ -20,8 +20,8 @@
 | Wrangler Worker | PASS：`wrangler dev --local`，`GET /health` 200 `{"ok":true,"worker":"jx-e11"}` |
 | 新终端恢复 | PASS：`environment.ps1` dot-source 后 Quick 9/9、exit 0 |
 | RenderDoc 抓帧 | **BLOCKED**：目标进程未加载 `renderdoc.dll`，`GetNumCaptures=0`，无 `.rdc` |
-| FLUX / Qwen 下载与生成 | **NOT RUN**：等作者 HF 授权回执；镜像带宽 0.41 MB/s |
-| Inkscape / TripoSR | **DEFERRED**：带宽与许可核验未完成，不虚报为已装 |
+| FLUX / Qwen 下载与生成 | E1.1 **NOT RUN**：当时等 HF 授权回执、镜像带宽 0.41 MB/s；**E1.2 已解除**：四个目标仓均非 gated，FLUX/Qwen 2512/Edit 2511 已匿名下载、校验并实跑，见 `e12-report.md` |
+| Inkscape / TripoSR | E1.1 **DEFERRED**；**E1.2 已补齐**：Inkscape 1.4.4 x64 真实 SVG→PNG、TripoSR 石灯→GLB 96,524 面，见 `e12-report.md` |
 
 ---
 
@@ -52,7 +52,7 @@
 
 ### 3.1 双 ControlNet
 
-- 命令：`comfy-workflow-runner.py dual --depth e1_base.png --canny-edge ... --depth-strength 0.55 --canny-strength 0.7`
+- 命令：`comfy-workflow-runner.py dual --depth e1_depth.png --image e1_base.png --depth-strength 0.55 --strength 0.7`
 - 参数：768×768、24 步、dpmpp_2m/karras、seed 20261128。
 - 结果：`Outputs/Images/dual/e11-dual_jx_00002_.png`，水墨山脊与山顶亭塔结构清楚；receipt 记录 **0.57 s**（ComfyUI 节点/模型缓存命中，不代表冷启动）。
 - 教训：首次失败是未设 `JX_COMFY_RAW_OUT` 导致“未找到输出”；该变量现已在 `environment.ps1` 中默认设置。
@@ -126,7 +126,7 @@ Krita 用于手绘遮罩与笔触修版，Audacity 用于对白/环境声预演�
 
 ## 7. 结论边界
 
-- 本报告不声称“FLUX 已接入”或“RenderDoc 已抓帧”；这两项分别是 NOT RUN 与 BLOCKED。
+- 本报告保留 E1.1 的边界：当时 FLUX 尚未接入、RenderDoc 仍 BLOCKED；E1.2 已把 FLUX、Qwen 2512 与 Edit 2511、TripoSR、Inkscape 真实跑通，见 `e12-report.md`。RenderDoc 仍 BLOCKED/DEFERRED。
 - 双 CN 的 0.57 s、Wan 的 67.7 s 都是**本机特定缓存状态**下的单次测量，不作跨机器性能承诺。
 - 局部重绘的 PASS 只针对合成正确性；内容质量明确标 REVIEW。
 - 所有资产仍留 `<LAB_ROOT>`，未进 Git；本目录只含脚本、路径模板与脱敏数据。

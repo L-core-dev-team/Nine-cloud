@@ -24,7 +24,9 @@ param(
   [string[]]$Only,
   [string]$ReportPath,
   [switch]$Strict,
-  [switch]$Quiet
+  [switch]$Quiet,
+  # 仅供 test-verify-negative.ps1 做故障注入，验证 Strict 对 SKIP/UNKNOWN 的拒绝。
+  [ValidateSet('SKIP', 'UNKNOWN')][string]$FaultInjection
 )
 
 $ErrorActionPreference = 'Continue'
@@ -145,15 +147,18 @@ print(f"PASS {torch.cuda.get_device_name(0)} | torch {torch.__version__} | err {
       $o = & $comfyPy $runner t2i --width 512 --height 512 --steps 8 --seed 1 --out $outDir --label verify_t2i --timeout 180 2>&1 | Select-Object -Last 1
       if ($LASTEXITCODE -ne 0) { return "FAIL 退出码 $LASTEXITCODE :: $o" }
       $j = $o | ConvertFrom-Json
-      if ($j.ok -and $j.files.Count -ge 1 -and $j.files[0].bytes -gt 10000) { "PASS ${($j.seconds)}s / $([math]::Round($j.files[0].bytes/1KB,0))KB" } else { "FAIL $o" } } }
+      if ($j.ok -and $j.files.Count -ge 1 -and $j.files[0].bytes -gt 10000) { "PASS $($j.seconds)s / $([math]::Round($j.files[0].bytes/1KB,0))KB" } else { "FAIL $o" } } }
 
   @{ id = 'blender'; level = 'Full'; required = $false; desc = 'Blender Cycles OptiX 出图'; run = {
       if (-not $blender -or -not (Test-Path -LiteralPath $blender)) { return 'BLOCKED 未设置 JX_BLENDER' }
       $probe = $env:JX_BLENDER_PROBE
       if (-not $probe -or -not (Test-Path -LiteralPath $probe)) { return 'BLOCKED 未设置 JX_BLENDER_PROBE（渲染脚本）' }
-      $out = & $blender --background --python $probe 2>&1 | Select-String -Pattern 'JX_BLENDER' | Select-Object -Last 1
+      $bout = Join-Path $LabRoot 'Outputs\Blender\_verify'
+      New-Item -ItemType Directory -Force -Path $bout | Out-Null
+      $out = & $blender --background --factory-startup --python-exit-code 1 --python $probe -- $bout 2>&1 |
+        Select-String -Pattern 'JX_MESH|JX_BLENDER' | Select-Object -Last 1
       if ($LASTEXITCODE -ne 0) { return "FAIL blender 退出码 $LASTEXITCODE" }
-      if ($out) { "PASS $out" } else { 'FAIL 未捕获到探针输出' } } }
+      if ($out) { "PASS $($out.Line)" } else { 'FAIL 未捕获到探针输出（JX_MESH/JX_BLENDER）' } } }
 
   @{ id = 'ffmpeg'; level = 'Full'; required = $true; desc = 'FFmpeg 编解码往返'; run = {
       $tmp = Join-Path $LabRoot 'Outputs\_verify'
@@ -232,7 +237,11 @@ $selected = $checks | Where-Object {
 
 foreach ($c in $selected) {
   $sw = [Diagnostics.Stopwatch]::StartNew()
-  $out = try { (& $c.run) -join ' ' } catch { "FAIL 异常: $($_.Exception.Message)" }
+  if ($FaultInjection -and $c.id -eq 'node') {
+    $out = if ($FaultInjection -eq 'SKIP') { 'SKIP 注入的跳过' } else { 'injected-unknown-output' }
+  } else {
+    $out = try { (& $c.run) -join ' ' } catch { "FAIL 异常: $($_.Exception.Message)" }
+  }
   $sw.Stop()
   $status = switch -Regex ($out) {
     '^PASS'    { 'PASS'; break }
@@ -261,13 +270,27 @@ $totals = [ordered]@{
   total   = $results.Count
 }
 
-$requiredBlocked = ($results | Where-Object { $_.required -and $_.status -in @('BLOCKED', 'UNKNOWN') })
+# Strict：必需项不得为 SKIP/UNKNOWN/BLOCKED；不得因 -Only/空跑漏掉必需项。
+$requiredExpected = @($checks | Where-Object {
+  $_.required -and ($_.level -eq 'Quick' -or $Mode -eq 'Full')
+} | ForEach-Object { $_.id })
+$requiredPresent = @($results | Where-Object { $_.required } | ForEach-Object { $_.id })
+$requiredMissing = @($requiredExpected | Where-Object { $requiredPresent -notcontains $_ })
+$requiredBad = @($results | Where-Object { $_.required -and $_.status -in @('SKIP', 'UNKNOWN', 'BLOCKED') })
+$strictViolations = @()
+if ($results.Count -eq 0) { $strictViolations += '空跑：没有任何检查被执行' }
+foreach ($m in $requiredMissing) { $strictViolations += "必需项遗漏: $m" }
+foreach ($b in $requiredBad) { $strictViolations += "必需项 $($b.id)=$($b.status)" }
+
 $report = [ordered]@{
   checkedAt = (Get-Date).ToString('s')
   labRoot = $LabRoot
   mode = $Mode
   strict = [bool]$Strict
   totals = $totals
+  requiredExpected = $requiredExpected
+  requiredMissing = $requiredMissing
+  strictViolations = $strictViolations
   checks = $results
 }
 $report | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $ReportPath -Encoding UTF8
@@ -280,8 +303,8 @@ if (-not $Quiet) {
 }
 
 if ($totals.FAIL -gt 0) { exit 1 }
-if ($Strict -and $requiredBlocked.Count -gt 0) {
-  if (-not $Quiet) { Write-Host ("Strict 模式：{0} 个必需项未通过（BLOCKED/UNKNOWN）" -f $requiredBlocked.Count) -ForegroundColor Yellow }
+if ($Strict -and $strictViolations.Count -gt 0) {
+  if (-not $Quiet) { Write-Host ("Strict 模式拒绝：{0}" -f ($strictViolations -join '; ')) -ForegroundColor Yellow }
   exit 2
 }
 exit 0

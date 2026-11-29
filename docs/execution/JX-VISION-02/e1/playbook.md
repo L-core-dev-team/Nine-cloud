@@ -36,12 +36,12 @@ Invoke-RestMethod http://127.0.0.1:8188/system_stats
 python scripts\comfy-workflow-runner.py t2i --prompt "..." --width 1024 --height 1024 --steps 24
 python scripts\comfy-workflow-runner.py i2i --image base.png --prompt "..." --denoise 0.6
 python scripts\comfy-workflow-runner.py inpaint --image base.png --mask mask.png --prompt "..." --denoise 0.8
-python scripts\comfy-workflow-runner.py dual --depth base.png --canny-edge edge.png --depth-strength 0.55 --canny-strength 0.7
+python scripts\comfy-workflow-runner.py dual --depth base.png --image base.png --depth-strength 0.55 --strength 0.7
 python scripts\comfy-workflow-runner.py --dry-run t2i --prompt "..."
-python scripts\test-comfy-runner.py        # 16 项离线回归
+python scripts\test-comfy-runner.py        # 17 项离线回归
 ```
 
-退出码：0 成功；非 0 失败。失败也会写 `receipt.json`，先看 `error` 字段，不要盲重跑。
+退出码：0 成功；非 0 失败。失败也会写带 run_id 的 `receipt.json`，先看 `error` 字段，不要盲重跑。
 
 ## 4. 视频
 

@@ -29,6 +29,8 @@ $env:JX_COMFY_ROOT   = $script:JxComfyRoot
 $env:JX_COMFY_URL    = $ComfyUrl
 $env:JX_COMFY_PY     = Join-Path $script:JxComfyRoot '.venv\Scripts\python.exe'
 $env:JX_COMFY_RAW_OUT = Join-Path $script:JxLabRoot 'Outputs\Images\_comfy_raw'
+$env:JX_COMFY_URL_046 = 'http://127.0.0.1:8189'
+$env:JX_COMFY_RAW_OUT_046 = Join-Path $script:JxLabRoot 'Outputs\ComfyUI-0.46'
 $env:JX_INPUT_DIR    = Join-Path $script:JxLabRoot 'Workspaces\AI-Art\inputs'
 
 # ---- Blender：优先 5.3 便携 → 5.2.5 LTS 便携 → 系统安装 ----
@@ -76,6 +78,12 @@ function Start-JxComfyUI {
   Write-Warning 'ComfyUI 在 80s 内未就绪，请查看 Management\Logs\comfyui.err'
 }
 
+function Start-JxComfyUI046 {
+  <# 启动独立 ComfyUI 0.46.0 / 8189；不覆盖旧 0.30.1 / 8188 #>
+  & (Join-Path $env:JX_LAB_ROOT 'Management\Scripts\start-comfyui-046.ps1') `
+    -LabRoot $env:JX_LAB_ROOT -ComfyPython $env:JX_COMFY_PY
+}
+
 function Stop-JxComfyUI {
   $pidFile = Join-Path $env:JX_LAB_ROOT 'Cache\comfyui.pid'
   if (-not (Test-Path -LiteralPath $pidFile)) { Write-Warning '没有 PID 记录'; return }
@@ -95,5 +103,5 @@ if (-not $Quiet) {
   Write-Host "JX Lab : $env:JX_LAB_ROOT"
   Write-Host "ComfyUI: $env:JX_COMFY_ROOT  ($env:JX_COMFY_URL)"
   Write-Host "Blender: $env:JX_BLENDER"
-  Write-Host '函数：Start-JxComfyUI / Stop-JxComfyUI / jx-verify'
+  Write-Host '函数：Start-JxComfyUI / Start-JxComfyUI046 / Stop-JxComfyUI / jx-verify'
 }

@@ -6,6 +6,10 @@
 #   N3 未配置 GPU Python                      → python BLOCKED
 #   N4 Full 模式缺 ImageMagick                → magick BLOCKED
 #   N5 只有必需项 BLOCKED、无 FAIL             → Strict 退出码 2
+#   N6 必需项被注入 SKIP                       → Strict 退出码 2
+#   N7 必需项输出 UNKNOWN                      → Strict 退出码 2
+#   N8 -Only 漏掉其他必需项                    → Strict 退出码 2
+#   N9 -Only 空跑                              → Strict 退出码 2
 #   P1 真实资源中心 Quick                     → 全 PASS，退出码 0
 #
 # 用法：.\test-verify-negative.ps1 -LabRoot <LAB_ROOT>
@@ -20,9 +24,11 @@ $failures = @()
 $tmpBase = Join-Path $LabRoot 'Cache\neg'
 New-Item -ItemType Directory -Force -Path $tmpBase | Out-Null
 
-function Invoke-Verify([string]$root, [string]$mode, [switch]$strict) {
+function Invoke-Verify([string]$root, [string]$mode, [switch]$strict, [string]$only, [string]$fault) {
   $a = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $verify, '-LabRoot', $root, '-Mode', $mode, '-Quiet')
   if ($strict) { $a += '-Strict' }
+  if ($only) { $a += @('-Only', $only) }
+  if ($fault) { $a += @('-FaultInjection', $fault) }
   $rep = Join-Path $root "Management\Reports\neg-$mode$(if($strict){'-strict'}).json"
   $a += @('-ReportPath', $rep)
   & $pwsh @a | Out-Null
@@ -94,6 +100,24 @@ $r3 = Invoke-Verify $tmp3 'Quick' -strict
 Check 'N5 无 FAIL' ($r3.report.totals.FAIL -eq 0) (FailIds $r3.report)
 Check 'N5 python BLOCKED' ((State $r3.report 'python') -eq 'BLOCKED') "python=$(State $r3.report 'python')"
 Check 'N5 Strict 退出码=2' ($r3.code -eq 2) "code=$($r3.code)"
+
+# ---------- N6/N7：必需项 SKIP / UNKNOWN 必须被 Strict 拒绝 ----------
+Write-Host "`n===== N6/N7（必需项 SKIP/UNKNOWN） =====" -ForegroundColor Cyan
+$r5 = Invoke-Verify $LabRoot 'Quick' -strict -fault 'SKIP'
+Check 'N6 必需项 SKIP 被拒绝' ($r5.code -eq 2) "code=$($r5.code)，violations=$($r5.report.strictViolations -join ';')"
+Check 'N6 报告记录 SKIP 违规' (($r5.report.strictViolations -join ';') -match 'node=SKIP') "violations=$($r5.report.strictViolations -join ';')"
+$r6 = Invoke-Verify $LabRoot 'Quick' -strict -fault 'UNKNOWN'
+Check 'N7 必需项 UNKNOWN 被拒绝' ($r6.code -eq 2) "code=$($r6.code)，violations=$($r6.report.strictViolations -join ';')"
+Check 'N7 报告记录 UNKNOWN 违规' (($r6.report.strictViolations -join ';') -match 'node=UNKNOWN') "violations=$($r6.report.strictViolations -join ';')"
+
+# ---------- N8/N9：-Only 漏掉必需项 / 空跑 必须被 Strict 拒绝 ----------
+Write-Host "`n===== N8/N9（遗漏必需项/空跑） =====" -ForegroundColor Cyan
+$r7 = Invoke-Verify $LabRoot 'Quick' -strict -only 'node'
+Check 'N8 必需项遗漏被拒绝' ($r7.code -eq 2) "code=$($r7.code)，missing=$($r7.report.requiredMissing -join ',')"
+Check 'N8 报告列出遗漏项' (($r7.report.requiredMissing -join ',') -match 'python') "missing=$($r7.report.requiredMissing -join ',')"
+$r8 = Invoke-Verify $LabRoot 'Quick' -strict -only '__no_such_check__'
+Check 'N9 空跑被拒绝' ($r8.code -eq 2) "code=$($r8.code)，total=$($r8.report.totals.total)"
+Check 'N9 报告记录空跑' (($r8.report.strictViolations -join ';') -match '空跑') "violations=$($r8.report.strictViolations -join ';')"
 
 # ---------- P1：真实环境正例 ----------
 Write-Host "`n===== P1（真实资源中心 Quick） =====" -ForegroundColor Cyan

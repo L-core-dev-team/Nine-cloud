@@ -228,20 +228,22 @@ def run_prompt(graph: dict, label: str, out_dir: str, meta: dict, timeout: float
     watch.start()
     t0 = time.time()
     prompt_id = None
+    run_id = time.strftime("%Y%m%dT%H%M%S") + "-" + uuid.uuid4().hex[:8]
     error = None
+    files = []
     try:
         prompt_id = queue_graph(graph)
         entry = wait_for(prompt_id, timeout)
-    except BaseException as exc:      # 包含 KeyboardInterrupt：也要收尾再抛出
+        files = collect(entry, out_dir, f"{label}_{run_id}")
+    except BaseException as exc:      # 包含 KeyboardInterrupt、结果回收/图片校验失败
         error = exc
-        entry = None
     finally:
         watch.stop()
     seconds = round(time.time() - t0, 2)
 
     if error is not None:
         receipt = {
-            "label": label, "workflow": meta, "prompt_id": prompt_id,
+            "run_id": run_id, "label": label, "workflow": meta, "prompt_id": prompt_id,
             "ok": False, "seconds": seconds,
             "error": f"{type(error).__name__}: {error}",
             "device_peak_mib": watch.peak_device_mib,
@@ -249,14 +251,13 @@ def run_prompt(graph: dict, label: str, out_dir: str, meta: dict, timeout: float
             "task_delta_peak_mib": (watch.peak_device_mib - baseline) if baseline is not None and watch.peak_device_mib else None,
         }
         os.makedirs(out_dir, exist_ok=True)
-        with open(os.path.join(out_dir, f"{label}_receipt.json"), "w", encoding="utf-8") as fh:
+        with open(os.path.join(out_dir, f"{label}.{run_id}.receipt.json"), "w", encoding="utf-8") as fh:
             json.dump(receipt, fh, indent=2, ensure_ascii=False)
         print(json.dumps(receipt, ensure_ascii=False))
         raise RunnerError(receipt["error"])
 
-    files = collect(entry, out_dir, label)
     receipt = {
-        "label": label, "workflow": meta, "prompt_id": prompt_id, "ok": True,
+        "run_id": run_id, "label": label, "workflow": meta, "prompt_id": prompt_id, "ok": True,
         "seconds": seconds,
         "device_baseline_mib": baseline,
         "device_peak_mib": watch.peak_device_mib,
@@ -265,7 +266,7 @@ def run_prompt(graph: dict, label: str, out_dir: str, meta: dict, timeout: float
         "files": files,
     }
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, f"{label}_receipt.json"), "w", encoding="utf-8") as fh:
+    with open(os.path.join(out_dir, f"{label}.{run_id}.receipt.json"), "w", encoding="utf-8") as fh:
         json.dump(receipt, fh, indent=2, ensure_ascii=False)
     print(json.dumps(receipt, ensure_ascii=False))
     return receipt
