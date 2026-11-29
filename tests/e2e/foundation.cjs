@@ -1626,14 +1626,18 @@ async function ready(url) {
       assert.equal(await page.locator('.game-topline h1').innerText(), '旧库修士');
       const beforeWorld = await page.locator('.story-reading').evaluate(element => {
         element.scrollTop = 280;
-        return element.scrollTop;
+        const beforeFont = element.scrollTop;
+        // Reproduce the completion event before the browser delivers the scroll event.
+        document.fonts.dispatchEvent(new Event('loadingdone'));
+        return { beforeFont, afterFont: element.scrollTop };
       });
-      assert.ok(beforeWorld > 0, 'the story container should scroll through the full story history');
+      assert.ok(beforeWorld.beforeFont > 0, 'the story container should scroll through the full story history');
+      assert.equal(beforeWorld.afterFont, beforeWorld.beforeFont, 'a late font callback must preserve a newer scroll position');
       await page.locator('.game-tools').getByRole('button', { name: '世界设定' }).evaluate(button => button.click());
       await page.getByRole('button', { name: '返回当前行旅' }).click();
       await page.locator('.story-reading').waitFor();
-      await page.waitForFunction(expected => Math.abs(document.querySelector('.story-reading').scrollTop - expected) <= 2, beforeWorld);
-      assert.ok(Math.abs((await page.locator('.story-reading').evaluate(element => element.scrollTop)) - beforeWorld) <= 2,
+      await page.waitForFunction(expected => Math.abs(document.querySelector('.story-reading').scrollTop - expected) <= 2, beforeWorld.beforeFont);
+      assert.ok(Math.abs((await page.locator('.story-reading').evaluate(element => element.scrollTop)) - beforeWorld.beforeFont) <= 2,
         'worldbook reading should restore the story container scroll position');
       await page.evaluate(() => {
         localStorage.removeItem('jiuxiao_1_local_saves');
