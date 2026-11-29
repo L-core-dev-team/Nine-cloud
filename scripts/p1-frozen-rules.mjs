@@ -115,11 +115,17 @@ if (mode === '--check') {
   if (!reason) throw new Error('Give a reason: --repin "what changed outside the frozen rules"');
   const lock = check();
   const { actual, pinned } = await semanticDigest();
+  const bundle = spawnSync(process.execPath, [resolve(root, 'scripts/p1-rule-candidate-digest.mjs')], { encoding: 'utf8' });
+  if (bundle.status !== 0) throw new Error(`P1 bundle diagnostic failed: ${bundle.stderr}`);
+  const { sha256 } = JSON.parse(bundle.stdout);
+  if (!/^[0-9a-f]{64}$/.test(sha256)) throw new Error('Invalid P1 bundle diagnostic digest');
+  const source = readFileSync(approvalPath, 'utf8');
+  const updated = source.replace(/bundleSha256: 'sha256:[0-9a-f]{64}'/, `bundleSha256: 'sha256:${sha256}'`)
+    .replace(`semanticSha256: '${pinned}'`, `semanticSha256: '${actual}'`);
+  if (updated !== source) writeFileSync(approvalPath, updated);
   if (actual === pinned) {
     console.log(`semantic pin already current: ${actual}`);
   } else {
-    const source = readFileSync(approvalPath, 'utf8');
-    writeFileSync(approvalPath, source.replace(`semanticSha256: '${pinned}'`, `semanticSha256: '${actual}'`));
     const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).stdout.trim();
     appendFileSync(logPath, `| ${new Date().toISOString().slice(0, 10)} | \`${head.slice(0, 12)}\` | \`${pinned}\` | \`${actual}\` | \`${lock.sha256}\` | ${reason.replaceAll('|', '/')} |\n`);
     console.log(`semantic pin moved ${pinned} -> ${actual}; logged in ${logPath}`);
