@@ -55,6 +55,8 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
   const [nextBefore,setNextBefore] = useState<number|null>(null);
   const [selected,setSelected] = useState<ActionSuggestion|null>(null);
   const [enabled,setEnabled]=useState(sceneEnabled);
+  const sceneActive=useRef(enabled);
+  sceneActive.current=enabled;
   const [projected,setProjected]=useState<View|null>(null);
   const [citations,setCitations]=useState<Citation[]>([]);
   const [preference,setPreference]=useState<Mode|null>(null);
@@ -153,6 +155,14 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
     }
     if(abort.current.signal.aborted)throw new Error('GAME_SESSION_CHANGED');
     setProfile(isCharacterProfile(response.characterProfile) ? response.characterProfile : null);
+    // Commit the scene and save together so an ordinary turn keeps its sound and camera.
+    // A stale or missing projection immediately falls back to the original text interface.
+    const nextView = sceneActive.current
+      ? await gameRequest('/api/games/'+encodeURIComponent(saveId)+'/view')
+        .then(body=>readView(body,next.revision,next.schemaVersion===3?next.branchId:'root',next.state.locationId)).catch(()=>null)
+      : null;
+    if(abort.current.signal.aborted)throw new Error('GAME_SESSION_CHANGED');
+    setProjected(nextView);
     setSave(next);
     const sceneValue=response.scene as {location?:unknown;inventory?:unknown}|undefined;
     setInventory(Array.isArray(sceneValue?.inventory)?sceneValue.inventory.filter((item):item is {name:string;quantity:number}=>!!item&&typeof item.name==='string'&&Number.isSafeInteger(item.quantity)&&item.quantity>0):[]);
@@ -421,15 +431,6 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
         fraction:Math.max(0,Math.min(1,(reading.getBoundingClientRect().top-result.getBoundingClientRect().top)/Math.max(1,result.offsetHeight)))});
     }
   },[receipt,currentInHistory,busy,pendingTurn,rememberPosition]);
-  useEffect(()=>{
-    let current=true;
-    if(!enabled||!save||!cacheKey) {setProjected(null);return;}
-    const branch=save.schemaVersion===3?save.branchId:'root';
-    void gameRequest('/api/games/'+encodeURIComponent(saveId)+'/view').then(body=>{
-      if(current) setProjected(readView(body,save.revision,branch,save.state.locationId));
-    }).catch(()=>{if(current)setProjected(null);});
-    return ()=>{current=false;};
-  },[enabled,save,cacheKey,saveId,gameRequest]);
   const view=enabled && save && projected?.spec.stand.revision===save.revision && projected.spec.stand.placeId===save.state.locationId ? projected:null;
   const plan=direct(receipt,!!view?.npcs.length);
   const mode=preference==='tan'&&!view?.npcs.length?'you':preference??plan.mode;
@@ -455,6 +456,8 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
     }
   },[busy]);
   const canAct=cacheReady&&!!save&&!busy&&!refreshBusy&&!saveNeedsRefresh&&!pendingTurn&&!rulesUnavailable;
+  const focusedStory = !!view && mode !== 'du' && history.length > 0;
+  const shownHistory = focusedStory ? history.slice(-1) : history;
   const realm=realmStatusFromSave(save);
   const [showRealm,setShowRealm]=useState(false);
   return <GameShell saveId={saveId} readingReady={!!save&&cacheReady&&!refreshBusy} immersive readingScope={cacheKey} readingPosition={readingPosition} onReadingPositionChange={rememberPosition}>
@@ -468,9 +471,9 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
     </header>
     <div className="story-first-workspace" data-testid="p2-cloud-game">
       <div className="story-reading" role="region" tabIndex={0} aria-label="剧情记录">
-        {nextBefore!==null&&<button className="quiet-action" onClick={()=>void loadEarlier()}>读取更早的经历</button>}
-        {save&&!!opening.length&&<article className="story-prose" data-reading-id="opening" aria-label="故事开场">{opening.map((line,index)=><p key={index}>{line}</p>)}</article>}
-        {save&&history.map(row=><article ref={row.receipt.idempotencyKey===receipt?.idempotencyKey?resultRegion:undefined} className="story-prose story-history-entry" data-reading-id={row.receipt.idempotencyKey} data-story-revision={row.receipt.resultingRevision} key={row.receipt.idempotencyKey}>
+        {!focusedStory&&nextBefore!==null&&<button className="quiet-action" onClick={()=>void loadEarlier()}>读取更早的经历</button>}
+        {save&&!focusedStory&&!!opening.length&&<article className="story-prose" data-reading-id="opening" aria-label="故事开场">{opening.map((line,index)=><p key={index}>{line}</p>)}</article>}
+        {save&&shownHistory.map(row=><article ref={row.receipt.idempotencyKey===receipt?.idempotencyKey?resultRegion:undefined} className="story-prose story-history-entry" data-reading-id={row.receipt.idempotencyKey} data-story-revision={row.receipt.resultingRevision} key={row.receipt.idempotencyKey}>
           <span className="story-turn-kind">{turnLabel(row.receipt)}{row.source==='local-cache'?' · 本机保留的原文':row.source==='model'?' · AI 生成':''}</span>
           {row.text?<div data-testid={row.receipt.idempotencyKey===receipt?.idempotencyKey?'p2-narrative':undefined}>{row.text.split('\n').map((line,index)=><p key={index}>{renderPassage(line,row,row.text!.split('\n').slice(0,index).reduce((n,s)=>n+s.length+1,0))}</p>)}</div>
             :<p className="quiet-note">这段经历的原剧情尚未留存，行动记录仍在。</p>}

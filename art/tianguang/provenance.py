@@ -20,4 +20,4 @@ files=[dict(path=f.relative_to(public).as_posix(),bytes=f.stat().st_size,sha256=
 data={"producer":"Nine-cloud R2 / Blender Cycles OptiX", "kind":"interactive scene plates",
       "sources":sources,"files":files,"soundCredits":"sound/sources.json",
       "aigc":False,"note":"The separately reviewed X1(b) comparison is kept outside the player bundle."}
-(public/"manifest.json").write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf8",newline="\n")
+(Path(__file__).parent/"manifest.json").write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf8",newline="\n")

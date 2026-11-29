@@ -4,6 +4,7 @@ import {
 } from 'three/webgpu';
 import { clamp, dot, float, max, mix, texture, uniform, uv, vec3 } from 'three/tsl';
 import { PROLOGUE_PLACES, sunAtGameMinute } from '@jiuxiao/world';
+import { platePath } from './renderer';
 import type { RendererOptions, TianguangFrame, TianguangRenderer } from './renderer';
 
 const minutes = [300, 350, 570, 840, 1010, 1055, 1170] as const;
@@ -22,7 +23,10 @@ function weights(minute: number) {
   const hi = next < 0 ? 0 : next;
   const lo = (hi + minutes.length - 1) % minutes.length;
   const span = (minutes[hi]! - minutes[lo]! + 1440) % 1440;
-  const blend = ((t - minutes[lo]! + 1440) % 1440) / span;
+  const phase = ((t - minutes[lo]! + 1440) % 1440) / span;
+  // The direct solar disc disappears near the beginning of the evening interval.
+  // In linear light its loss precedes the slower fade of indirect skylight.
+  const blend = minutes[lo] === 1010 ? 1 - (1 - phase) ** 1.9 : phase;
   return minutes.map((_, i) => i === lo ? 1 - blend : i === hi ? blend : 0);
 }
 
@@ -137,7 +141,7 @@ export async function createPlateRenderer(canvas: HTMLCanvasElement, initial: Ti
     frame = next;
     const valid = Object.hasOwn(PROLOGUE_PLACES,frame.placeId) && cameras.has(frame.camera) &&
       Number.isSafeInteger(frame.gameMinute) && frame.gameMinute >= 0 && frame.sun !== null;
-    const newKey = valid ? frame.placeId+(frame.cleared && frame.placeId!=='loc_zheguiping'?'-cleared':'')+'/'+frame.camera : '';
+    const newKey = valid ? platePath(frame) : '';
     if (newKey === key) {
       await loading;
       if (active && !ended) {active.shader.update(frame); safelyDraw();}
@@ -149,7 +153,7 @@ export async function createPlateRenderer(canvas: HTMLCanvasElement, initial: Ti
     options.onTier('T0');
     if (!key) return;
     const id = frame.placeId as PlaceId;
-    loading = loadPlate('/tianguang/'+key).then(maps=>{
+    loading = loadPlate(key).then(maps=>{
       if(ended || version!==sequence){ maps.forEach(map=>map.dispose()); return; }
       const shader = shading(maps,id);
       const mesh = new Mesh(geometry,shader.material);

@@ -25,6 +25,17 @@ describe('SceneSpec v0', () => {
     }
   });
 
+  it('uses the confirmed local clearance for rocks and their evidence anchor', () => {
+    const atRock = { ...view, place: { id: 'loc_wangqitai', label: '望气台' },
+      visibleObjects: [{ id: 'obstacle_rockslide', label: '落石' }],
+      knownFacts: [{ id: 'clue_rockslide', label: '堵渡' }] };
+    expect(sceneSpec(atRock, 'seed').anchors).toHaveLength(2);
+    expect(sceneSpec({ ...atRock, obstacleCleared: true }, 'seed')).toMatchObject({
+      clearance: true, anchors: [{ kind: 'ambient' }],
+    });
+    expect(sceneSpec({ ...atRock, obstacleCleared: true, place: {id:'loc_zheguiping', label:'折桂坪'} }, 'seed').clearance).toBe(false);
+  });
+
   it('binds only a learned fact on a currently visible object at this location', () => {
     const facts = [{ id: 'clue_ferry_stuck', label: '渡槽淤浅' }, { id: 'clue_rockslide', label: '落石堵槽' }];
     expect(sceneSpec(view, 'seed').anchors).toEqual([{ id: 'ambient:sky', kind: 'ambient', label: '天空' }]);

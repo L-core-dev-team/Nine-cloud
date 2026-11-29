@@ -2,9 +2,18 @@
 export interface TianguangFrame {
   placeId: string;
   cleared?: boolean;
+  sublocationId?: string | null;
   camera: 'wide' | 'approach' | 'interaction' | 'detail';
   gameMinute: number;
   sun: { altitudeDeg: number; azimuthDeg: number } | null;
+}
+// The ferry worksite and the observation platform see the same slide from different stands.
+export function platePath(frame: Pick<TianguangFrame,'placeId'|'camera'|'cleared'|'sublocationId'>) {
+  const worksite = frame.placeId === 'loc_luhuadu' && frame.sublocationId === 'subloc_ferry_berm';
+  const cutaway = worksite && (frame.camera === 'detail' || frame.camera === 'interaction');
+  const place = cutaway ? 'loc_wangqitai' : frame.placeId;
+  return '/tianguang/' + encodeURIComponent(place) + (frame.cleared && place !== 'loc_zheguiping' ? '-cleared' : '') +
+    '/' + (cutaway ? 'detail' : frame.camera);
 }
 export type TianguangTier = 'T0' | 'T1' | 'T2';
 export interface RendererOptions {

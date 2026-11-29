@@ -89,3 +89,18 @@
 
 .tg-character { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; }
 .tg-scene[data-tier=T0] .tg-canvas {visibility:hidden;}
+
+.tg-head {background:linear-gradient(90deg,#14231fe8 65%,#14231f00);padding-inline:8px 22px;}
+.tg-place {background:linear-gradient(90deg,#10211eeb 42%,#10211eb8);border-left:2px solid #c8a26b;padding-inline:clamp(10px,1.3vw,22px);}
+.tg-place h1 {letter-spacing:.105em;}
+.game-frame:has(.tg-scene) .story-first-workspace {background:linear-gradient(105deg,#f4eddf,#eee5d4);}
+.game-frame:has(.tg-scene) .story-turn-kind {display:inline-block;border-bottom:1px solid #a18762;letter-spacing:.18em;padding-bottom:4px;margin-bottom:8px;}
+.game-frame:has(.tg-scene) .story-suggestion {border:0;border-bottom:1px solid #958568;padding-inline:8px;}
+.game-frame:has(.tg-scene) .story-composer textarea {background:#fff9edb3;padding-inline:8px;}
+@media(max-width:900px) and (min-height:521px) {
+ .game-frame:has(.tg-scene:not([data-mode=du])) {grid-template-rows:minmax(210px,51%) minmax(0,1fr);}
+}
+.tg-insets {position:absolute;right:12px;top:clamp(65px,12%,86px);display:flex;gap:4px;z-index:2;}
+.tg-scene button.tg-inset {position:relative;display:grid;place-items:end center;width:74px;height:52px;overflow:hidden;border:1px solid #f0dcc0;background:#152820;padding:0;}
+.tg-inset img {position:absolute;width:100%;height:100%;object-fit:cover;}
+.tg-inset span {position:relative;width:100%;background:#12231fed;color:#fff6df;font:11px/1.5 system-ui;}

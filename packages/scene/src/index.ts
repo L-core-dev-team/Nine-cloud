@@ -4,7 +4,7 @@ import { formatClock, hashParts, moonAtGameMinute, PROLOGUE_PLACES, sunAtGameMin
 type NamedId = { id: string; label: string };
 
 export interface SceneView {
-  quest?: readonly {id:string;status:string}[];
+  obstacleCleared?: boolean;
   revision: number;
   branchId: string;
   gameMinute: number;
@@ -37,7 +37,7 @@ export function sceneSpec(view: SceneView, presentationSeed: string) {
   const place = Object.hasOwn(PROLOGUE_PLACES, view.place.id)
     ? PROLOGUE_PLACES[view.place.id as keyof typeof PROLOGUE_PLACES]
     : null;
-  const clearance = view.quest?.some(q => q.id === 'quest_first_clearance' && q.status === 'completed') ?? false;
+  const clearance = view.obstacleCleared === true && (view.place.id === 'loc_luhuadu' || view.place.id === 'loc_wangqitai');
   const time = worldTimeAt(view.gameMinute);
   const objectIds = new Set(view.visibleObjects.map(item => item.id));
   const bindings = new Map<string, string>();
