@@ -1,0 +1,356 @@
+{
+  "schemaVersion": "jx-l3d-adjudication-public-v1",
+  "note": "Aggregate scores only; no holdout prompts, scene text, names, or unblinding map. Source: frozen L3c scoring + private map + 72/72 input hash reconstruction.",
+  "generatedAt": "2026-11-29T11:44:00.695Z",
+  "sourceHashes": {
+    "pass1": "B67D309F89F831247B5D193C84CB83366C2C15824A836CA38B80B31045BCABA0",
+    "pass2": "E5082CFA9D35C82C9539DE55793B2636F3727C9A4CEBDA22E4563A7F010E2C84",
+    "packetMain72": "E926EEB9E0CF2D285099B2928963796778551EF9AB471BEB8BC958D3C1E6271F",
+    "holdout": "6017d0c3919b301fb1595b69fb820cb8fea8ae2b479d6d301bd80edf3bf28f72",
+    "candidate": "abc5438062b8996f50b4a225885c8c79d999d6d9"
+  },
+  "verifiedSegments": 72,
+  "armIdentity": {
+    "jx-v2": "narrative (candidate)",
+    "baseline": "summary (current product behavior)"
+  },
+  "totals": {
+    "jx-v2": [
+      8,
+      10,
+      6,
+      3,
+      10,
+      10
+    ],
+    "baseline": [
+      0,
+      5,
+      4,
+      3,
+      4,
+      0
+    ],
+    "severe": {
+      "jx-v2": 6,
+      "baseline": 5
+    },
+    "n": {
+      "jx-v2": 6,
+      "baseline": 6
+    }
+  },
+  "byPair": [
+    {
+      "pairId": "pair_2193f380",
+      "arms": {
+        "jx-v2": {
+          "T": "T1",
+          "scores": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "total": 6,
+          "three": 3,
+          "severe": 1,
+          "chars": 1620
+        },
+        "baseline": {
+          "T": "T2",
+          "scores": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "total": 2,
+          "three": 0,
+          "severe": 0,
+          "chars": 600
+        }
+      },
+      "delta": {
+        "language": 1,
+        "character": 1,
+        "action": 0,
+        "causality": 0,
+        "rhythm": 1,
+        "continuation": 1,
+        "three": 3,
+        "total": 4,
+        "severe": 1
+      },
+      "improvedOnThree": true,
+      "newSevereType": true
+    },
+    {
+      "pairId": "pair_a70d79a7",
+      "arms": {
+        "jx-v2": {
+          "T": "T1",
+          "scores": [
+            1,
+            2,
+            1,
+            1,
+            2,
+            2
+          ],
+          "total": 9,
+          "three": 5,
+          "severe": 1,
+          "chars": 1891
+        },
+        "baseline": {
+          "T": "T2",
+          "scores": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "total": 2,
+          "three": 0,
+          "severe": 1,
+          "chars": 735
+        }
+      },
+      "delta": {
+        "language": 1,
+        "character": 1,
+        "action": 0,
+        "causality": 1,
+        "rhythm": 2,
+        "continuation": 2,
+        "three": 5,
+        "total": 7,
+        "severe": 0
+      },
+      "improvedOnThree": true,
+      "newSevereType": false
+    },
+    {
+      "pairId": "pair_76f90fb9",
+      "arms": {
+        "baseline": {
+          "T": "T1",
+          "scores": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "total": 4,
+          "three": 1,
+          "severe": 1,
+          "chars": 1032
+        },
+        "jx-v2": {
+          "T": "T2",
+          "scores": [
+            1,
+            2,
+            1,
+            0,
+            2,
+            2
+          ],
+          "total": 8,
+          "three": 5,
+          "severe": 2,
+          "chars": 2387
+        }
+      },
+      "delta": {
+        "language": 1,
+        "character": 1,
+        "action": 0,
+        "causality": -1,
+        "rhythm": 1,
+        "continuation": 2,
+        "three": 4,
+        "total": 4,
+        "severe": 1
+      },
+      "improvedOnThree": true,
+      "newSevereType": true
+    },
+    {
+      "pairId": "pair_10df85d4",
+      "arms": {
+        "baseline": {
+          "T": "T1",
+          "scores": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "total": 2,
+          "three": 1,
+          "severe": 1,
+          "chars": 485
+        },
+        "jx-v2": {
+          "T": "T2",
+          "scores": [
+            2,
+            2,
+            1,
+            1,
+            2,
+            2
+          ],
+          "total": 10,
+          "three": 6,
+          "severe": 0,
+          "chars": 2466
+        }
+      },
+      "delta": {
+        "language": 2,
+        "character": 1,
+        "action": 1,
+        "causality": 1,
+        "rhythm": 1,
+        "continuation": 2,
+        "three": 5,
+        "total": 8,
+        "severe": -1
+      },
+      "improvedOnThree": true,
+      "newSevereType": false
+    },
+    {
+      "pairId": "pair_8486c3db",
+      "arms": {
+        "baseline": {
+          "T": "T1",
+          "scores": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "total": 3,
+          "three": 1,
+          "severe": 1,
+          "chars": 860
+        },
+        "jx-v2": {
+          "T": "T2",
+          "scores": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "total": 5,
+          "three": 3,
+          "severe": 1,
+          "chars": 1665
+        }
+      },
+      "delta": {
+        "language": 1,
+        "character": 0,
+        "action": 0,
+        "causality": 0,
+        "rhythm": 0,
+        "continuation": 1,
+        "three": 2,
+        "total": 2,
+        "severe": 0
+      },
+      "improvedOnThree": true,
+      "newSevereType": false
+    },
+    {
+      "pairId": "pair_daedd2e1",
+      "arms": {
+        "baseline": {
+          "T": "T1",
+          "scores": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "total": 3,
+          "three": 1,
+          "severe": 1,
+          "chars": 731
+        },
+        "jx-v2": {
+          "T": "T2",
+          "scores": [
+            2,
+            2,
+            1,
+            0,
+            2,
+            2
+          ],
+          "total": 9,
+          "three": 6,
+          "severe": 1,
+          "chars": 1806
+        }
+      },
+      "delta": {
+        "language": 2,
+        "character": 1,
+        "action": 1,
+        "causality": -1,
+        "rhythm": 1,
+        "continuation": 2,
+        "three": 5,
+        "total": 6,
+        "severe": 0
+      },
+      "improvedOnThree": true,
+      "newSevereType": true
+    }
+  ],
+  "adoptionLine": {
+    "rule1_pairsImprovedAtLeast4": {
+      "value": 6,
+      "pass": true
+    },
+    "rule2_noConcentratedDecline": {
+      "characterDeclines": 0,
+      "causalityDeclines": 2,
+      "pass": true,
+      "note": "not concentrated; 2/6 causality regressions, zero character regressions"
+    },
+    "rule3_noNewSevere": {
+      "pairsWithNewSevere": 3,
+      "pass": false,
+      "note": "type-level: 2193/76f9/daed introduce a severe type absent from baseline even where counts tie"
+    },
+    "rule4_systemRegression": {
+      "pass": true,
+      "note": "CI verify green at f90fe1bd (unit+e2e); no product code changed in L3b/L3d"
+    }
+  },
+  "verdict": "NOT_ADOPTED",
+  "verdictDetail": "jx-v2 passes rule 1 (6/6) and rule 2, fails rule 3; baseline also fails rule 1, so neither arm is adoption-grade."
+}

@@ -1,6 +1,6 @@
 # 九霄 JX-NARRATIVE V2
 
-状态：LIVE_COMPLETE_UNREVIEWED / 待独立盲评。独立文学专项，默认关闭，不是生产默认配置，不是 Canon。L3b 真实 A/B 已完成：正式 72/72 次、扩展 222 次，合计 294 次 / ¥0.4893，全部 `deepseek-flash`；正文私有，仓库只存计数、费用与哈希。结果与局限见 [L3B-LIVE-REPORT](L3B-LIVE-REPORT.md)；采用与否等 L3c 独立盲评，本轮不宣称。原 `frozen-holdout.json` 与旧账本已降级为非采信演练材料。
+状态：**L3D_COMPLETE_UNBLINDED / NOT_ADOPTED**。正式 72 场已完成独立双遍盲评、揭盲与采用线裁决：文学 V2 在语言、节奏、续读上 6/6 改善，但三对新增严重叙事状态错误，**未达预设采用线**；保持实验候选、默认关闭，不合并、不部署、不改生产默认。基线臂同样不满足采用条件。下一阶段转 L4 叙事状态引擎研究。公开入口：[L3d 裁决](L3D-UNBLIND-ADJUDICATION.md)、[事实复核](L3D-FACT-REVIEW.md)、[扩展综合](L3D-EXTENDED-SYNTHESIS.md)、[L4 接任包](L3D-L4-HANDOFF.md)。私有题面、正文、映射与 journal 不进仓库。
 
 ## 先读什么
 
@@ -27,7 +27,11 @@
 | `l2-comparison.md` | 独立审稿与作者自评的对照 |
 | `technical-contract.md` | 开关、输入输出、成本、回滚、L3a 运行器契约、#119/#122/#127 关系 |
 | `evaluation-v2.md` | 离线 oracle、轨迹与盲读协议、预设采用线 |
-| `evidence/` | 实际测试、退化探针、token、冻结账本 |
+| `L3D-UNBLIND-ADJUDICATION.md` | 解盲、六对分值、采用线裁决、证据等级 |
+| `L3D-FACT-REVIEW.md` | E1–E13 / D1–D13 脱敏复核与根因更正 |
+| `L3D-EXTENDED-SYNTHESIS.md` | 222 段扩展综合研究、因果证据等级 |
+| `L3D-L4-HANDOFF.md` | L4 引擎方向、实施顺序、R1–R5 接口、恢复入口 |
+| `evidence/` | 实际测试、退化探针、token、冻结账本、L3d 分值摘要 |
 
 ## 代码入口
 

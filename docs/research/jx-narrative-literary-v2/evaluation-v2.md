@@ -6,8 +6,8 @@
 - 作者模型原创校准：本目录正文由当前会话创作，可用于检查方法，不计入 A/B 实测分数。
 - 作者模型初评：只对原创写法和候选机制作自我批评，不冒充独立读者。
 - **L2 不同模型独立编辑评阅：已完成**（[l2-independent-review.md](l2-independent-review.md)、[l2-comparison.md](l2-comparison.md)）。这是对原创校准作品的编辑评阅，不是真实产品 A/B 盲评。
-- 真实同模型 A/B：`LIVE_NOT_RUN`。
-- 独立人工或独立模型盲读：`NOT_RUN`。
+- 真实同模型 A/B：已完成 72/72（L3b），解盲与裁决见 [L3D-UNBLIND-ADJUDICATION](L3D-UNBLIND-ADJUDICATION.md)。
+- 独立人工或独立模型盲读：已完成独立双遍盲评（294 段），评分冻结于仓库外；结果未达采用线。
 
 ## 一、离线回归 oracle
 

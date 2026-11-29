@@ -183,3 +183,14 @@ node scripts/experiments/jx-literary-v2/degradation-probes.mjs
 - 运行器仅加一处监控修复：续跑时把 journal 终态改回 `LIVE_RUNNING`；自测仍 12/12，未影响生成。
 
 正文全部私有；仓库只存计数、费用、哈希与结论。详见 [L3B-LIVE-REPORT](../L3B-LIVE-REPORT.md)。
+
+### L3d 揭盲与裁决核验（2026-11-29，零付费）
+
+- 独立评阅目录 `SHA256-全量冻结清单.md` 共 76 个文件：逐个重算 SHA-256 与字节数，**76/76 一致，0 缺失、0 不符**。
+- 匿名包 ZIP：`B77B606F…B2C42`，119,990 字节；9 个 packet + 1 个 HANDOFF，**0 个映射**；main72 包与私有运行包逐字节一致。
+- journal ↔ packet：72/72 段正文与场号完全一致；盲态 id 映射 72/72 命中。
+- 请求重建：用冻结 ledger 与未修改的 `buildTrajectoryInput` 重建 72 次请求，`inputSha256` **72/72 一致**。这证明 E1–E13 中 12 项被矛盾的事实确已下发，E4 是唯一上下文不足（未来场次未下发）。
+- 采用线：`rule1` 6/6 通过；`rule2` 人物 0 退化、因果 2/6 退化（不集中）通过；`rule3` 三对新增严重类型，**不通过**；`rule4` head `f90fe1bd` 的 `verify` 绿（18m47s），通过。裁决 `NOT_ADOPTED`。
+- 公开分值摘要：`evidence/l3d-adjudication-summary.json`；完整计算脚本与逐条原文在仓库外私有目录。
+
+**系统回归**：本阶段只新增文档与 `evidence/l3d-adjudication-summary.json`，未改产品代码、候选指导或运行器；`verify` 在 head `f90fe1bd` 通过。文学模块聚焦测试与 `live-runner.selftest.mjs` 的命令见 `technical-contract.md`。
