@@ -1,15 +1,8 @@
 
 import { PrologueV1FactsSchema, StateDeltaSchema, type SaveEnvelope, type StateDelta, type TurnReceipt } from '@jiuxiao/contracts';
 import { PROLOGUE_V1_RULEBOOK_CANDIDATE as book } from '@jiuxiao/content/p1-review-candidate';
+import { prologueV11ClueLabel } from '@jiuxiao/content/prologue-v11';
 import { approvedLabel } from './approved-player-actions.js';
-
-const clueLabels: Readonly<Record<string, string>> = Object.freeze({
-  clue_ferry_stuck: '渡槽淤浅',
-  clue_ferry_scrubbed: '船底芦籽',
-  clue_wrong_way: '舟具反捆',
-  clue_rockslide: '落石堵槽',
-  clue_crow_nest: '石缝新草',
-});
 
 const stateFields = PrologueV1FactsSchema.pick({
   gameMinute: true, currentSublocationId: true, stamina: true, spiritStamina: true,
@@ -65,8 +58,10 @@ export function worldView(save: SaveEnvelope) {
     gameMinute: minute.data ?? null,
     place: { id: locationId, label: approvedLabel(locationId) ?? '当前场景' },
     knownPlaces: labels([...new Set([locationId, ...(knownPlaces.data ?? [])])]),
-    knownFacts: (knownFacts.data ?? []).flatMap(id =>
-      Object.hasOwn(clueLabels, id) ? [{ id, label: clueLabels[id]! }] : []),
+    knownFacts: (knownFacts.data ?? []).flatMap(id => {
+      const label = prologueV11ClueLabel(id);
+      return label ? [{ id, label }] : [];
+    }),
     presentNpcs: labels(present.map(npc => npc.npcId)),
     visibleObjects: labels(book.observations.filter(target =>
       target.locationId === locationId && (!('sublocationIds' in target) ||
