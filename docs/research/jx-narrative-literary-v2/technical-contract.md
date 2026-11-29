@@ -68,11 +68,29 @@ corepack pnpm --dir <worktree> --filter @jiuxiao/api typecheck
 corepack pnpm --dir <worktree> --filter @jiuxiao/api build
 node scripts/experiments/jx-literary-v2/offline-report.mjs
 node scripts/experiments/jx-literary-v2/degradation-probes.mjs
+node scripts/experiments/jx-literary-v2/live-runner.selftest.mjs
 node scripts/experiments/jx-literary-v2/live-runner.mjs
 ```
 
-最后一条默认只输出 `LIVE_NOT_RUN`，不会调用供应商。真实运行另有显式授权环境检查；本专项未执行。
+最后一条默认只输出 `LIVE_NOT_RUN`，不会调用供应商。真实运行另有显式授权环境检查；本专项未执行。`live-runner.selftest.mjs` 用进程内供应商替身跑十个负例，不触网，见 `evidence/test-results.md` L3a 节。
+
+## L3a 真实实验运行器契约（2026-11-29 修复）
+
+`scripts/experiments/jx-literary-v2/live-runner.mjs` 的不变量，每条对应一个负例：
+
+| 不变量 | 实现 | 负例击穿的错误实现 |
+|---|---|---|
+| 轨迹顺序 | 同一 (track, sample, arm) 内第 N 场只读第 1..N-1 场的已结算事实（产品 `npcMemories` 通道，窗口 6）；`JX_LIVE_CONTEXT_MODE=prose` 时另带同轨迹前文正文 | 跨 arm / 跨 sample 继承、六个独立单场冒充连续实验 |
+| 一次调用 | 每个计划生成恰一次 fetch；失败记 `INVALID_PROVIDER`，不重试 | 失败后自动补发、144 次调用 |
+| 预算 | 每次调用前按 `JX_LIVE_PRICE_*_CNY_PER_MTOK`（须附官方来源 URL 与核验日期，30 日内）做上界估算；累计到线即 `LIVE_BUDGET_STOP_BEFORE_CALL`；供应商未返回 usage 则 `LIVE_COST_UNKNOWN` 停止 | 只记录预算不执行、估算冒充账单 |
+| 调用上限 | `JX_LIVE_MAX_CALLS` ≤ 计划数；超出在 fetch 层拦截并以 `pendingStop` 穿过传输层的 `PROVIDER_UNAVAILABLE` 包装 | 自己的停止码被当成供应商失败 |
+| 模型 | fetch 层捕获响应 `model`，须以 `JX_LIVE_MODEL` 为前缀，否则 `LIVE_MODEL_MISMATCH` | 只记录请求的版本名 |
+| 盲态 | 盲态 id 运行时随机生成；映射写入 `JX_LIVE_BLIND_KEY_PATH`（禁止位于 `docs/research`）；日志与结果不含 arm/track/sample | `-x/-y` 后缀泄露 arm、映射与结果同目录 |
+| 恢复 | `evidence/live-journal.json` 逐行 `CALLING → GENERATED/INVALID`；崩溃遗留的 `CALLING` 在恢复时记 `OUTCOME_UNKNOWN` 并停止，不补发；`NOT_SENT`（上限拦截）可重跑 | 结果未知时自动重发 |
+| 题面 | `frozen-holdout.json` 事件类型已对齐 `PROLOGUE_EVENT_TYPES`，`playerIntent`/`facts` 逐字未改；SHA 记入账本 | 用产品永远不会发出的事件测试场景选择 |
+
+真实实验基线与产品基线的已知差异（必须随结果一起报告）：实验冻结 `outputMaxTokens=700`、`temperature=0.8`；`deployment/narrative.example.json` 为 `4096`、未设温度。700 是预算选择，测的是"约束预算下的文学指导"，不是产品默认条件。
 
 ## 实测预算
 
-夹具 `daily-human/scene-2`：基线 609 字符，候选 885 字符，增加 276 字符。`cl100k_base` 为 330→568（+238），`o200k_base` 为 255→432（+177）。这是本地编码器的输入预算比较，不是供应商账单，也不证明低成本模型收益。
+夹具 `daily-human/scene-2`：基线 605 字符，候选 966 字符，增加 361 字符（Kimi 原候选 +276；L2 修订核心与场景段后增加 85 字符）。`cl100k_base` 为 330→670（+340），`o200k_base` 为 255→499（+244）。这是本地编码器的输入预算比较，不是供应商账单，也不证明低成本模型收益。

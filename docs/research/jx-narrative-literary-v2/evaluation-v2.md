@@ -5,6 +5,7 @@
 - 离线回归：已执行，精确结果见 `evidence/test-results.md`。
 - 作者模型原创校准：本目录正文由当前会话创作，可用于检查方法，不计入 A/B 实测分数。
 - 作者模型初评：只对原创写法和候选机制作自我批评，不冒充独立读者。
+- **L2 不同模型独立编辑评阅：已完成**（[l2-independent-review.md](l2-independent-review.md)、[l2-comparison.md](l2-comparison.md)）。这是对原创校准作品的编辑评阅，不是真实产品 A/B 盲评。
 - 真实同模型 A/B：`LIVE_NOT_RUN`。
 - 独立人工或独立模型盲读：`NOT_RUN`。
 
@@ -36,9 +37,15 @@
 
 每题六场，每独立采样两次，baseline 与 jx-v2 各一次：3×6×2×2=72。冻结输出上限 700 token，temperature 0.8；同一对使用完全相同的底层模型、版本、推理档、初始事实、玩家意图、裁剪和预算。
 
-失败政策：同一请求至多重试一次；仍失败则该对 `INVALID`，不得换题、换模型或只删不理想的正文。累计八次失败或连续三次失败停止。真实成本以官方账单复核，本地 token 不冒充费用。
+**轨迹**（L3a 修复）：同一 (题, 采样, arm) 构成一条轨迹，按场次顺序生成；第 N 场只读取同轨迹第 1..N-1 场的已结算事实，经产品现有的 `npcMemories` 通道传入（窗口 6，与 `narrative-memory-context.ts` 一致），不读取另一 arm 或另一采样的任何输出。这是产品今天真实的连续性机制——story 角色并不接收前文正文。`JX_LIVE_CONTEXT_MODE=prose` 可额外携带同轨迹前文正文，但须在结果中标明这是在验证尚未接入产品的 R1 长局契约，不是产品现状。
 
-冻结 SHA 和 72 条状态见 `evidence/experiment-ledger.json`，全部为 `LIVE_NOT_RUN`。`live-runner.mjs` 默认只报告未运行；额外供应商授权、预算和官方密钥均未提供。
+**调用与失败**（L3a 修复）：不重试。每个计划生成恰一次供应商调用；失败记 `INVALID_PROVIDER` 并保留，不得换题、换模型或只删不理想的正文。累计八次失败或连续三次失败停止。首答即最终答案。
+
+**预算**（L3a 修复）：调用前按已声明、有官方来源且 30 日内核验的单价做上界估算，累计到线即停；供应商未返回 usage 则停止并记 `COST_UNKNOWN`。费用以官方账单复核，本地 token 不冒充费用。
+
+**盲态**（L3a 修复）：盲态 id 运行时随机生成，映射写入仓库外密钥文件；结果与日志不含 arm、题、采样标签。第一遍盲读只接触 `evidence/live-journal.json`。
+
+冻结 SHA 和 72 条状态见 `evidence/experiment-ledger.json`，全部为 `LIVE_NOT_RUN`。`live-runner.mjs` 默认只报告未运行；额外供应商授权、预算和官方密钥均未提供。`frozen-holdout.json` 的事件类型在任何真实运行之前已对齐 `PROLOGUE_EVENT_TYPES`（见 `technical-contract.md`）。
 
 **公开后限制**：题线在创作 V2 时没有用于校准，但随 Draft PR 公开后不再是“未公开题”。下一轮正式采用测试应另备新 holdout，不得把公开校准和公开盲题混作同一证据。
 

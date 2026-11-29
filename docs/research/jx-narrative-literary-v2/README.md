@@ -1,11 +1,12 @@
 # 九霄 JX-NARRATIVE V2
 
-状态：PARTIAL / ACTIVE_GUIDE。独立文学专项，默认关闭，不是生产默认配置，不是 Canon。
+状态：PARTIAL / ACTIVE_GUIDE。独立文学专项，默认关闭，不是生产默认配置，不是 Canon。L2 独立评阅与 L3a 实验修复已完成；L3b 真实生成仍为 `LIVE_NOT_RUN`，见 [L2-L3A-REPORT](L2-L3A-REPORT.md)。
 
 ## 先读什么
 
-- **直接读文学正文**：[《潮信不来》原创连章](reading-draft.md)。
-- **看验收结论**：[CONCLUSION](CONCLUSION.md)。
+- **直接读文学正文**：[《潮信不来》精修版](reading-draft-v2.md)（原版 [reading-draft.md](reading-draft.md) 保留）；新增 [《海市》](original-calibration-v2.md)。
+- **看 L2/L3a 结论**：[L2-L3A-REPORT](L2-L3A-REPORT.md)；Kimi 阶段结论见 [CONCLUSION](CONCLUSION.md)。
+- **看独立审稿**：[首轮记录](l2-independent-review.md)、[与作者自评对照](l2-comparison.md)。
 - **读完整文学体系**：[九霄文学艺术规范 V2](literary-manual-v2.md)。
 - **恢复工程现场**：[WORKLINE](WORKLINE.md) 与 [技术契约](technical-contract.md)。
 
@@ -18,11 +19,15 @@
 | `literary-manual-v2.md` | 给作者与编辑的完整文学手册 |
 | `runtime-guidance.md` | 给执笔模型的精简指导与场景选择 |
 | `original-calibration.md` | 师徒、天劫等原创范例、用途分类和反例 |
-| `reading-draft.md` | 可直接阅读的八场连续文学阅读稿 |
+| `original-calibration-v2.md` | L2 新增《海市》与"形容词冒充奇观"反例 |
+| `reading-draft.md` | Kimi 原版八场阅读稿（未改） |
+| `reading-draft-v2.md` | L2 精修版八场阅读稿，附十四项修订清单 |
 | `author-review.md` | 作者模型初评及非独立性限制 |
-| `technical-contract.md` | 开关、输入输出、成本、回滚、#119/#122/#127 关系 |
-| `evaluation-v2.md` | 离线 oracle、双遍盲读、预设采用线 |
-| `evidence/` | 实际测试、退化探针、token、冻结账本和揭盲映射 |
+| `l2-independent-review.md` | GLM 独立首轮审稿（读自评前固定） |
+| `l2-comparison.md` | 独立审稿与作者自评的对照 |
+| `technical-contract.md` | 开关、输入输出、成本、回滚、L3a 运行器契约、#119/#122/#127 关系 |
+| `evaluation-v2.md` | 离线 oracle、轨迹与盲读协议、预设采用线 |
+| `evidence/` | 实际测试、退化探针、token、冻结账本 |
 
 ## 代码入口
 
@@ -30,7 +35,7 @@
 - `apps/api/src/narrative-literary/adapter.ts`：默认关闭的现有供应商适配器。
 - `apps/api/src/narrative-literary/continuity.ts`：未接入存储的长局投影候选。
 - `apps/api/src/services/provider-narrative.ts`：现有加载器的最小接入。
-- `scripts/experiments/jx-literary-v2/`：冻结题面、离线报告、退化探针和真实实验运行器。
+- `scripts/experiments/jx-literary-v2/`：冻结题面、离线报告、退化探针、真实实验运行器及其负例自测（`live-runner.selftest.mjs`，不触网）。
 
 ## 开关
 

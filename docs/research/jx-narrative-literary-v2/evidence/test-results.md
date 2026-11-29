@@ -71,3 +71,61 @@ node scripts/experiments/jx-literary-v2/live-runner.mjs
 - 真实生成速度、供应商计费 token、费用、长局模型稳定性：未知。
 - 独立模型/人工盲读：未运行。
 - 作者模型初评：见 `author-review.md`，不参与采用门槛。
+
+## L2 / L3a（GLM 5.4，2026-11-29）
+
+环境：Windows，Node `v22.23.2`（仓库要求 ≥24；本轮未改仓库代码规避，`tsc`/`vitest`/脚本在该版本下全部通过，CI 以 Node 24 为准）。
+
+### 文学
+
+- 独立首轮审稿在读作者自评前提交：`c69476e1`。与自评对照：`l2-comparison.md`。
+- 精修版 `reading-draft-v2.md`，原版未改；修订清单十四项附于文末。
+- 新增原创 `original-calibration-v2.md`《海市》及一条"形容词冒充奇观"反例。
+- 手册增补三处（奇观作为制度、力量改变代价分配、主人公的习惯），反模板增补四条惯性。
+
+### 代码
+
+`guide.ts`：aftermath 识别 `item.consumed / item.depleted`。修复前，产品真正的"用掉了"事件会被归入 daily 并被要求写得轻快。
+
+```powershell
+pnpm --filter @jiuxiao/api exec vitest run src/narrative-literary src/services/provider-narrative.test.ts
+```
+
+结果：3 files，**28 passed**（原 21；场景分类新增 7 条真实事件类型用例）。默认逐字节兼容、非 story 隔离、非法配置、实际上限、错误传播、加载器可达均继续通过。
+
+`pnpm --filter @jiuxiao/api typecheck`：通过。
+`pnpm --filter @jiuxiao/api test`：测试数据库守护 7/7；Vitest 52 files passed / 18 skipped；**452 passed / 99 skipped / 0 failed**（原 445，+7 为场景分类新用例）。
+
+### 实验运行器
+
+```powershell
+node scripts/experiments/jx-literary-v2/live-runner.selftest.mjs
+node scripts/experiments/jx-literary-v2/offline-report.mjs
+node scripts/experiments/jx-literary-v2/live-runner.mjs
+node scripts/experiments/jx-literary-v2/degradation-probes.mjs
+```
+
+`live-runner.selftest.mjs`：**10/10 PASS，0 unhandled rejections**，进程内 fetch 替身，不触网。
+
+| 负例 | 击穿的错误实现 | 本轮是否实际抓到缺陷 |
+|---|---|---|
+| 全量顺利路径：每计划一次调用、同轨迹前文、无 arm 泄露、盲态 id 随机 | 跨轨迹继承、`-x/-y` 后缀 | 是：初版 `saveId` 按场次派生，同轨迹跨场不一致 |
+| authorized-state 模式 | 把前文正文当产品现状 | 否（文档口径问题） |
+| 预算第二次调用前拒绝 | 只记录预算不执行 | 否 |
+| 供应商失败不重试 | 自动补发 | 否 |
+| 连续三次失败停止 | 无停止条件 | 否 |
+| 缺 usage 即停 | 估算冒充费用 | 是：`stop()` 在 try 内被自身 catch 吞成 `INVALID_PROVIDER` |
+| 模型不一致停止 | 只记录请求版本 | 是（同上） |
+| 恢复：完成行跳过、`CALLING` 记 `OUTCOME_UNKNOWN` 不补发 | 结果未知自动重发 | 否 |
+| 调用上限与配置门 | 自己的停止码被传输层 `PROVIDER_UNAVAILABLE` 掩盖 | 是：改为 `pendingStop` 侧信道 |
+
+`offline-report.mjs`：72 条 `LIVE_NOT_RUN`，`defaultOffByteIdentical=true`，`outputContractUnchanged=true`，候选 +361 字符。
+`live-runner.mjs`（无 `--live`）：`LIVE_NOT_RUN: 72 frozen generations`，退出 0，无外部请求。
+`degradation-probes.mjs`：`OFFLINE_REPRODUCED_NO_MODEL_CALL`。
+
+### 前置发现（GPT 初审未列）
+
+- `frozen-holdout.json`、`guide.ts`、`continuity.ts` 使用的事件类型（`resource.consumed`、`combat.started`、`relationship.changed`、`world.observed` 等）在仓库任何规则引擎中都不存在；产品今天只发出 `PROLOGUE_EVENT_TYPES` 的 13 种。实验原设计会在产品永远不会产生的场景分类上测试文风。已在任何真实运行前对齐。
+- 传输层只读 `completion_tokens`，丢弃 `prompt_tokens` 与响应 `model`；现有适配器无法报告输入 token 或核验模型。运行器在 fetch 层捕获，不改共享代码。
+- `blind-mapping.json` 的 id 为 `sha256(track|scene|sample)-x/-y`，后缀直接泄露 arm；已删除。
+- 实验冻结 700 token / 0.8，`deployment/narrative.example.json` 为 4096 / 未设温度；实验基线不是产品基线，须随结果报告。
