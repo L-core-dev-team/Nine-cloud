@@ -1,0 +1,209 @@
+{
+  "wavelengths_nm": [
+    400.0,
+    440.0,
+    480.0,
+    520.0,
+    560.0,
+    600.0,
+    650.0,
+    700.0
+  ],
+  "transmittance_lut": {
+    "shape": [
+      64,
+      128,
+      8
+    ],
+    "build_sec": 0.145
+  },
+  "multiple_scattering_lut": {
+    "shape": [
+      24,
+      24,
+      8
+    ],
+    "build_sec": 1795934934.215
+  },
+  "lut_total_bytes": 561152,
+  "sky_comparison": [
+    {
+      "sun_elevation_deg": -3,
+      "ms_gain_ours": 1.2268053883612087,
+      "ms_gain_blender": 1.3196740833045346,
+      "de00_ms_vs_blender_median": 17.32,
+      "de00_ms_vs_blender_p95": 22.64,
+      "de00_single_vs_blender_median": 17.11,
+      "de00_single_vs_blender_p95": 23.3,
+      "chromaticity_rmse_1e3": 45.22,
+      "render_pairs_sec": 2.99
+    },
+    {
+      "sun_elevation_deg": 0,
+      "ms_gain_ours": 1.2672689053611108,
+      "ms_gain_blender": 1.2025926915473046,
+      "de00_ms_vs_blender_median": 12.81,
+      "de00_ms_vs_blender_p95": 13.49,
+      "de00_single_vs_blender_median": 13.91,
+      "de00_single_vs_blender_p95": 14.56,
+      "chromaticity_rmse_1e3": 43.36,
+      "render_pairs_sec": 2.83
+    },
+    {
+      "sun_elevation_deg": 2,
+      "ms_gain_ours": 1.2622547543193094,
+      "ms_gain_blender": 1.198832089600877,
+      "de00_ms_vs_blender_median": 7.57,
+      "de00_ms_vs_blender_p95": 8.33,
+      "de00_single_vs_blender_median": 8.68,
+      "de00_single_vs_blender_p95": 9.68,
+      "chromaticity_rmse_1e3": 38.86,
+      "render_pairs_sec": 2.84
+    },
+    {
+      "sun_elevation_deg": 5,
+      "ms_gain_ours": 1.2955013850975003,
+      "ms_gain_blender": 1.2664042183187305,
+      "de00_ms_vs_blender_median": 4.02,
+      "de00_ms_vs_blender_p95": 4.87,
+      "de00_single_vs_blender_median": 5.56,
+      "de00_single_vs_blender_p95": 6.68,
+      "chromaticity_rmse_1e3": 29.62,
+      "render_pairs_sec": 2.78
+    },
+    {
+      "sun_elevation_deg": 15,
+      "ms_gain_ours": 1.3458063275891317,
+      "ms_gain_blender": 1.4398303251405402,
+      "de00_ms_vs_blender_median": 1.55,
+      "de00_ms_vs_blender_p95": 3.95,
+      "de00_single_vs_blender_median": 4.05,
+      "de00_single_vs_blender_p95": 5.35,
+      "chromaticity_rmse_1e3": 16.19,
+      "render_pairs_sec": 2.82
+    },
+    {
+      "sun_elevation_deg": 35,
+      "ms_gain_ours": 1.319590064492859,
+      "ms_gain_blender": 1.5835029949202855,
+      "de00_ms_vs_blender_median": 1.6,
+      "de00_ms_vs_blender_p95": 6.29,
+      "de00_single_vs_blender_median": 4.34,
+      "de00_single_vs_blender_p95": 6.72,
+      "chromaticity_rmse_1e3": 16.2,
+      "render_pairs_sec": 2.86
+    },
+    {
+      "sun_elevation_deg": 60,
+      "ms_gain_ours": 1.2149353475891214,
+      "ms_gain_blender": 1.5658075256253705,
+      "de00_ms_vs_blender_median": 3.16,
+      "de00_ms_vs_blender_p95": 8.32,
+      "de00_single_vs_blender_median": 6.08,
+      "de00_single_vs_blender_p95": 9.09,
+      "chromaticity_rmse_1e3": 20.61,
+      "render_pairs_sec": 2.82
+    }
+  ],
+  "four_band_fit": {
+    "wavelengths_nm": [
+      420.0,
+      480.0,
+      580.0,
+      660.0
+    ],
+    "xyz_contribution_matrix": [
+      [
+        6.695916584010227,
+        -3.401078274461249,
+        62.61815390922021
+      ],
+      [
+        7.595863391123572,
+        31.47106770243935,
+        37.33892159765865
+      ],
+      [
+        73.21977726427858,
+        62.514415163575194,
+        16.848691351780865
+      ],
+      [
+        20.771106417819833,
+        18.606283990064554,
+        12.276413957815278
+      ]
+    ],
+    "fit_mse": 7.593558066604644e-07,
+    "de00_on_sky_median": 0.5340319084753915,
+    "de00_on_sky_p95": 0.6660816220618395
+  },
+  "sunset_frames": [
+    {
+      "minute": 960,
+      "sun_alt": 26.51,
+      "sun_az": 255.41
+    },
+    {
+      "minute": 975,
+      "sun_alt": 23.24,
+      "sun_az": 257.45
+    },
+    {
+      "minute": 990,
+      "sun_alt": 19.96,
+      "sun_az": 259.39
+    },
+    {
+      "minute": 1005,
+      "sun_alt": 16.65,
+      "sun_az": 261.25
+    },
+    {
+      "minute": 1020,
+      "sun_alt": 13.32,
+      "sun_az": 263.05
+    },
+    {
+      "minute": 1035,
+      "sun_alt": 9.99,
+      "sun_az": 264.79
+    },
+    {
+      "minute": 1050,
+      "sun_alt": 6.64,
+      "sun_az": 266.5
+    },
+    {
+      "minute": 1065,
+      "sun_alt": 3.29,
+      "sun_az": 268.19
+    },
+    {
+      "minute": 1080,
+      "sun_alt": -0.07,
+      "sun_az": 269.87
+    },
+    {
+      "minute": 1095,
+      "sun_alt": -3.42,
+      "sun_az": 271.54
+    },
+    {
+      "minute": 1110,
+      "sun_alt": -6.77,
+      "sun_az": 273.23
+    },
+    {
+      "minute": 1125,
+      "sun_alt": -10.12,
+      "sun_az": 274.94
+    },
+    {
+      "minute": 1140,
+      "sun_alt": -13.46,
+      "sun_az": 276.68
+    }
+  ],
+  "note": "ours 与 Blender 均为黑地面（albedo=0）；曝光按 Blender 多重散射中位亮度归一；Blender 使用 MULTIPLE_SCATTERING/SINGLE_SCATTERING 天空，512x256 等距柱状全景。"
+}

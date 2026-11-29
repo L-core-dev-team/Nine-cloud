@@ -1,0 +1,33 @@
+{
+  "grid": 160,
+  "domain_m": 1024.0,
+  "dx_m": 6.4,
+  "sources": 5,
+  "direct": {
+    "time_s": 0.0461,
+    "unknowns": 24964
+  },
+  "cg": {
+    "time_s": 0.0039,
+    "iterations": 3,
+    "rel_error": 1e-06,
+    "info": 0,
+    "residual_first": 0.0048,
+    "residual_last": 1e-06
+  },
+  "field": {
+    "phi_min": -0.3043,
+    "phi_max": 10.1724,
+    "flux_max": 0.1328,
+    "flux_mean": 0.0129
+  },
+  "topology": {
+    "critical_points": 6,
+    "kinds": {
+      "源（Φ极大）": 5,
+      "汇（Φ极小）": 1,
+      "鞍点": 0
+    }
+  },
+  "total_s": 0.29
+}

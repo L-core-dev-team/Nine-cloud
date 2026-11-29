@@ -1,0 +1,7 @@
+# 大体积中间产物不入库；用脚本可重新生成
+experiments/**/out/*.npy
+experiments/**/out/*.exr
+experiments/07-hpc/bench.exe
+experiments/07-hpc/bench_wasm.wasm
+experiments/07-hpc/bench.pdb
+__pycache__/
