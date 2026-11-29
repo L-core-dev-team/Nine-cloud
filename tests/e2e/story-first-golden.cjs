@@ -334,8 +334,17 @@ async function stop(child) {
     const second=await page.evaluate(async()=>{const r=await fetch('/api/games',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({idempotencyKey:crypto.randomUUID(),choices:{memoryMode:'continue'}})});return r.json()});
     const secondHistory=await page.evaluate(async id=>await (await fetch(`/api/games/${id}/story`)).json(),second.save.saveId);assert.deepEqual(secondHistory.items,[],'another save has no inherited story');
     const {StoryArchive}=await import('../../apps/api/dist/services/story-archive.js');const archiveService=new StoryArchive(pool);
-    let rendered=0;assert.equal(await archiveService.retain(history.items[0].receipt,'deterministic',()=>{rendered++;return 'must not render'}),history.items[0].text);assert.equal(rendered,0);
-    await assert.rejects(archiveService.retain({...history.items[0].receipt,resultingRevision:999},'deterministic',()=>'forged'),/STORY_RECEIPT_MISMATCH/);
+    const publicReceipt = history.items[0].receipt;
+    const authoritativeReceipt = (await archiveService.read(ownerId, saveId, 10)).items[0].receipt;
+    assert.equal(authoritativeReceipt.idempotencyKey, publicReceipt.idempotencyKey);
+    assert.equal(authoritativeReceipt.resultingRevision, publicReceipt.resultingRevision);
+    let rendered = 0;
+    const render = () => { rendered++; return 'must not render'; };
+    assert.equal(await archiveService.retain(authoritativeReceipt, 'deterministic', render), history.items[0].text);
+    await assert.rejects(archiveService.retain(publicReceipt, 'deterministic', render), /STORY_RECEIPT_MISMATCH/);
+    await assert.rejects(archiveService.retain(
+      { ...authoritativeReceipt, resultingRevision: 999 }, 'deterministic', render), /STORY_RECEIPT_MISMATCH/);
+    assert.equal(rendered, 0);
     assert.deepEqual((await archiveService.read('different-owner',saveId,10)).items,[]);
     assert.equal((await archiveService.read(ownerId,saveId,10,3)).items.length,3);
     const original=actualRequests[0];const retried=await page.evaluate(async request=>{const r=await fetch(request.url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(request.body)});return r.json()},original);assert.equal(retried.receipt.resultingRevision,1);assert.equal(retried.narrative.text,history.items[0].text);
