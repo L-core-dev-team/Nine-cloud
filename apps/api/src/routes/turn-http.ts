@@ -11,6 +11,7 @@ type TurnHttpStatus = 200 | 400 | 404 | 409 | 503;
 export function serverTurnHttpResponse(result: ServerTurnResult): { status: TurnHttpStatus; body: unknown } {
   switch (result.status) {
     case 'not_found': return { status: 404, body: { code: 'NOT_FOUND' } };
+    case 'evidence_not_known': return { status: 400, body: { code: 'EVIDENCE_NOT_KNOWN' } };
     case 'client_archive': return { status: 400, body: { code: 'CLIENT_ARCHIVE_NOT_AUTHORITATIVE' } };
     case 'rules_not_ready': return { status: 503, body: { code: 'RULES_NOT_READY' } };
     case 'version_mismatch': return { status: 409, body: { code: 'VERSION_MISMATCH' } };

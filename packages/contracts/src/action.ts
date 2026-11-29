@@ -2,6 +2,18 @@ import { z } from 'zod';
 
 export const MAX_CULTIVATION_KES_PER_ACTION = 8 as const;
 
+export const FactRefSchema = z.strictObject({
+  factId: z.string().regex(/^[a-z][a-z0-9_]{0,127}$/),
+  quoteSpan: z.strictObject({ narrationId: z.uuid(), start: z.int().nonnegative(), end: z.int().positive().max(100_000) })
+    .refine(span => span.end > span.start, 'The end must follow the start').optional(),
+});
+
+export const EvidenceSchema = z.array(FactRefSchema).max(8);
+
+export function evidenceFactIds(evidence: z.infer<typeof EvidenceSchema> | undefined): string[] {
+  return [...new Set(evidence?.map(item => item.factId))].sort();
+}
+
 const common = z.strictObject({
   saveId: z.string().min(1),
   actorId: z.string().min(1),
@@ -10,6 +22,7 @@ const common = z.strictObject({
   idempotencyKey: z.uuid(),
   /** Links a clarified, revised command to the prior clarification interaction. */
   clarificationOf: z.string().min(1).max(128).optional(),
+  evidence: EvidenceSchema.optional(),
 });
 
 // These are candidates. Only the domain rules may accept one and emit events.

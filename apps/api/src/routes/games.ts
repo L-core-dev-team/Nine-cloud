@@ -139,7 +139,7 @@ export function mountGames(
     if (!body.ok) return c.json({ code: body.status === 413 ? 'REQUEST_TOO_LARGE' : 'INVALID_TURN' }, body.status);
     const value = body.value as Record<string, unknown> | null;
     if (!value || typeof value !== 'object' || Array.isArray(value)
-      || Object.keys(value).some(key => !['text', 'expectedRevision', 'idempotencyKey', 'clarificationOf', 'requestNarrative'].includes(key))
+      || Object.keys(value).some(key => !['text', 'expectedRevision', 'idempotencyKey', 'clarificationOf', 'requestNarrative', 'evidence'].includes(key))
       || typeof value.text !== 'string' || !value.text.trim() || value.text.length > 8_000
       || !Number.isSafeInteger(value.expectedRevision) || (value.expectedRevision as number) < 0
       || typeof value.idempotencyKey !== 'string'
@@ -159,6 +159,7 @@ export function mountGames(
         expectedRevision: value.expectedRevision,
         idempotencyKey: value.idempotencyKey,
         ...(value.clarificationOf ? { clarificationOf: value.clarificationOf } : {}),
+        ...(value.evidence === undefined ? {} : { evidence: value.evidence }),
         payload: { text: value.text },
       });
       if (!intent.success) return c.json({ code: 'INVALID_TURN' }, 400);

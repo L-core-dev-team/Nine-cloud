@@ -69,6 +69,18 @@ describe('server turn orchestration (synthetic rules, never production gameplay)
     expect(await new ServerTurnService(f.repository,f.rules).execute('owner',f.intent,true)).toMatchObject({status:'accepted',duplicate:true,narrative:{code:'NARRATIVE_UNAVAILABLE'}});
     expect(f.snapshot().save.revision).toBe(1);
   });
+  it('rejects undiscovered evidence before running rules or writing the event chain', async () => {
+    const f = fixture();
+    f.snapshot().save.state.facts.clues = ['clue_ferry_stuck'];
+    const service = new ServerTurnService(f.repository, f.rules);
+    expect(await service.execute('owner', { ...f.intent, evidence: [{ factId: 'clue_crow_nest' }] }))
+      .toEqual({ status: 'evidence_not_known' });
+    expect(f.decide).not.toHaveBeenCalled();
+    expect(f.repository.commitAcceptedTurn).not.toHaveBeenCalled();
+    expect(await service.execute('owner', { ...f.intent, evidence: [{ factId: 'clue_ferry_stuck' }] }))
+      .toMatchObject({ status: 'accepted', receipt: { evidenceFactIds: ['clue_ferry_stuck'] } });
+  });
+
   it('fails closed before reading saves when rules are not ready', async () => {
     const f = fixture(); const service = new ServerTurnService(f.repository);
     expect(await service.execute('owner', f.intent)).toEqual({ status: 'rules_not_ready' });

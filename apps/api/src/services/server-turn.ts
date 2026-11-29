@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import {
-  ActionIntentSchema, DomainEventSchema, SaveEnvelopeSchema, TurnReceiptSchema,
+  ActionIntentSchema, DomainEventSchema, evidenceFactIds, SaveEnvelopeSchema, TurnReceiptSchema,
   type ActionIntent, type Decision, type SaveEnvelope, type SaveEnvelopeV2, type SaveEnvelopeV3, type TurnReceipt,
 } from '@jiuxiao/contracts';
 import {
@@ -15,6 +15,7 @@ import type {
 import type { NarrativeContext } from './narrative-scheduler.js';
 import { buildNarrativeMemoryContext, type AuthorizedObservationPageReader } from './narrative-memory-context.js';
 import type { AuthorizedRecallPageReader } from './npc-memory-recall.js';
+import { worldView } from './player-world-view.js';
 import { buildP1NarrativeHints, ensureP1NarrativeHints } from './p1-narrative-hints.js';
 
 /** Supplied only by the host's versioned rules and visibility implementation. */
@@ -44,6 +45,7 @@ export type NarrativeResult =
   | { status: 'failed'; code: 'NARRATIVE_UNAVAILABLE' | 'NARRATIVE_TIMEOUT' | 'NARRATIVE_CANCELLED' };
 export type ServerTurnResult =
   | { status: 'not_found' | 'client_archive' | 'rules_not_ready' | 'version_mismatch' | 'idempotency_conflict' | 'clarification_conflict' }
+  | { status: 'evidence_not_known' }
   | { status: 'revision_conflict'; currentRevision: number }
   | { status: 'decision'; receipt: TurnReceipt }
   | { status: 'accepted'; duplicate: boolean; receipt: TurnReceipt; narrative: NarrativeResult };
@@ -80,6 +82,10 @@ export class ServerTurnService {
         rules.memoryPolicyVersion !== save.memoryPolicyVersion) return { status: 'version_mismatch' };
     if (!prior && intent.expectedRevision !== save.revision) {
       return { status: 'revision_conflict', currentRevision: save.revision };
+    }
+    if (!prior && intent.evidence?.length) {
+      const knownFacts = new Set(worldView(save).knownFacts.map(fact => fact.id));
+      if (evidenceFactIds(intent.evidence).some(id => !knownFacts.has(id))) return { status: 'evidence_not_known' };
     }
     if (!prior && intent.clarificationOf) {
       const priorClarification = await this.repository.getReceiptForOwner(ownerId, intent.saveId, intent.clarificationOf);

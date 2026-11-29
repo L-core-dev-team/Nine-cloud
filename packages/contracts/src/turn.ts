@@ -11,6 +11,8 @@ const receiptIdentity = {
   saveId: z.string().min(1),
   requestFingerprint: z.string().regex(/^sha256:v1:[\da-f]{64}$/i),
   clarificationOf: z.string().min(1).max(128).optional(),
+  evidenceFactIds: z.array(z.string().regex(/^[a-z][a-z0-9_]{0,127}$/)).max(8)
+    .refine(ids => ids.every((id, index) => index === 0 || ids[index - 1]! < id)).optional(),
 };
 
 const RngReceiptSchema = z.strictObject({

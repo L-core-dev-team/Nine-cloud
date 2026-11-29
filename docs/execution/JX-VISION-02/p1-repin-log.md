@@ -6,3 +6,4 @@
 
 | 日期 | 提交 | 原值 | 新值 | 冻结文件摘要 | 原因 |
 |---|---|---|---|---|---|
+| 2026-11-29 | `cf90735bf2bc` | `sha256:8b938f92e0427ef03b44a7fe6cb90f8fb208e9ca7140a316dae187dfdd422006` | `sha256:9c31dcee4943852932c90cdaea3d96ed69a5b35e781bf12396efee092f2383ca` | `sha256:6bc7b69dfb0b4375e67add179c4a6d718b331066bd49bea7ef5f324b1117eab1` | Normalize validated evidence IDs in receipt identity while preserving historical fingerprints and frozen rules |

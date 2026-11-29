@@ -21,6 +21,49 @@
               "minLength": 1,
               "type": "string"
             },
+            "evidence": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "factId": {
+                    "pattern": "^[a-z][a-z0-9_]{0,127}$",
+                    "type": "string"
+                  },
+                  "quoteSpan": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "end": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 100000,
+                        "type": "integer"
+                      },
+                      "narrationId": {
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                        "type": "string"
+                      },
+                      "start": {
+                        "maximum": 9007199254740991,
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "narrationId",
+                      "start",
+                      "end"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "factId"
+                ],
+                "type": "object"
+              },
+              "maxItems": 8,
+              "type": "array"
+            },
             "expectedRevision": {
               "maximum": 9007199254740991,
               "minimum": 0,
@@ -79,6 +122,49 @@
               "maxLength": 128,
               "minLength": 1,
               "type": "string"
+            },
+            "evidence": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "factId": {
+                    "pattern": "^[a-z][a-z0-9_]{0,127}$",
+                    "type": "string"
+                  },
+                  "quoteSpan": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "end": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 100000,
+                        "type": "integer"
+                      },
+                      "narrationId": {
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                        "type": "string"
+                      },
+                      "start": {
+                        "maximum": 9007199254740991,
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "narrationId",
+                      "start",
+                      "end"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "factId"
+                ],
+                "type": "object"
+              },
+              "maxItems": 8,
+              "type": "array"
             },
             "expectedRevision": {
               "maximum": 9007199254740991,
@@ -145,6 +231,49 @@
               "minLength": 1,
               "type": "string"
             },
+            "evidence": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "factId": {
+                    "pattern": "^[a-z][a-z0-9_]{0,127}$",
+                    "type": "string"
+                  },
+                  "quoteSpan": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "end": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 100000,
+                        "type": "integer"
+                      },
+                      "narrationId": {
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                        "type": "string"
+                      },
+                      "start": {
+                        "maximum": 9007199254740991,
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "narrationId",
+                      "start",
+                      "end"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "factId"
+                ],
+                "type": "object"
+              },
+              "maxItems": 8,
+              "type": "array"
+            },
             "expectedRevision": {
               "maximum": 9007199254740991,
               "minimum": 0,
@@ -210,6 +339,49 @@
               "minLength": 1,
               "type": "string"
             },
+            "evidence": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "factId": {
+                    "pattern": "^[a-z][a-z0-9_]{0,127}$",
+                    "type": "string"
+                  },
+                  "quoteSpan": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "end": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 100000,
+                        "type": "integer"
+                      },
+                      "narrationId": {
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                        "type": "string"
+                      },
+                      "start": {
+                        "maximum": 9007199254740991,
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "narrationId",
+                      "start",
+                      "end"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "factId"
+                ],
+                "type": "object"
+              },
+              "maxItems": 8,
+              "type": "array"
+            },
             "expectedRevision": {
               "maximum": 9007199254740991,
               "minimum": 0,
@@ -272,6 +444,49 @@
               "maxLength": 128,
               "minLength": 1,
               "type": "string"
+            },
+            "evidence": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "factId": {
+                    "pattern": "^[a-z][a-z0-9_]{0,127}$",
+                    "type": "string"
+                  },
+                  "quoteSpan": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "end": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 100000,
+                        "type": "integer"
+                      },
+                      "narrationId": {
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                        "type": "string"
+                      },
+                      "start": {
+                        "maximum": 9007199254740991,
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "narrationId",
+                      "start",
+                      "end"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "factId"
+                ],
+                "type": "object"
+              },
+              "maxItems": 8,
+              "type": "array"
             },
             "expectedRevision": {
               "maximum": 9007199254740991,
@@ -336,6 +551,49 @@
               "maxLength": 128,
               "minLength": 1,
               "type": "string"
+            },
+            "evidence": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "factId": {
+                    "pattern": "^[a-z][a-z0-9_]{0,127}$",
+                    "type": "string"
+                  },
+                  "quoteSpan": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "end": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 100000,
+                        "type": "integer"
+                      },
+                      "narrationId": {
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                        "type": "string"
+                      },
+                      "start": {
+                        "maximum": 9007199254740991,
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "narrationId",
+                      "start",
+                      "end"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "factId"
+                ],
+                "type": "object"
+              },
+              "maxItems": 8,
+              "type": "array"
             },
             "expectedRevision": {
               "maximum": 9007199254740991,
@@ -404,6 +662,49 @@
               "minLength": 1,
               "type": "string"
             },
+            "evidence": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "factId": {
+                    "pattern": "^[a-z][a-z0-9_]{0,127}$",
+                    "type": "string"
+                  },
+                  "quoteSpan": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "end": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 100000,
+                        "type": "integer"
+                      },
+                      "narrationId": {
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                        "type": "string"
+                      },
+                      "start": {
+                        "maximum": 9007199254740991,
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "narrationId",
+                      "start",
+                      "end"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "factId"
+                ],
+                "type": "object"
+              },
+              "maxItems": 8,
+              "type": "array"
+            },
             "expectedRevision": {
               "maximum": 9007199254740991,
               "minimum": 0,
@@ -466,6 +767,49 @@
               "maxLength": 128,
               "minLength": 1,
               "type": "string"
+            },
+            "evidence": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "factId": {
+                    "pattern": "^[a-z][a-z0-9_]{0,127}$",
+                    "type": "string"
+                  },
+                  "quoteSpan": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "end": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 100000,
+                        "type": "integer"
+                      },
+                      "narrationId": {
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                        "type": "string"
+                      },
+                      "start": {
+                        "maximum": 9007199254740991,
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "narrationId",
+                      "start",
+                      "end"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "factId"
+                ],
+                "type": "object"
+              },
+              "maxItems": 8,
+              "type": "array"
             },
             "expectedRevision": {
               "maximum": 9007199254740991,
@@ -530,6 +874,49 @@
               "maxLength": 128,
               "minLength": 1,
               "type": "string"
+            },
+            "evidence": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "factId": {
+                    "pattern": "^[a-z][a-z0-9_]{0,127}$",
+                    "type": "string"
+                  },
+                  "quoteSpan": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "end": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 100000,
+                        "type": "integer"
+                      },
+                      "narrationId": {
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                        "type": "string"
+                      },
+                      "start": {
+                        "maximum": 9007199254740991,
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "narrationId",
+                      "start",
+                      "end"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "factId"
+                ],
+                "type": "object"
+              },
+              "maxItems": 8,
+              "type": "array"
             },
             "expectedRevision": {
               "maximum": 9007199254740991,
@@ -1531,6 +1918,90 @@
         "TEMPORARY_UNAVAILABLE"
       ],
       "type": "string"
+    },
+    "EvidenceSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "factId": {
+            "pattern": "^[a-z][a-z0-9_]{0,127}$",
+            "type": "string"
+          },
+          "quoteSpan": {
+            "additionalProperties": false,
+            "properties": {
+              "end": {
+                "exclusiveMinimum": 0,
+                "maximum": 100000,
+                "type": "integer"
+              },
+              "narrationId": {
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "type": "string"
+              },
+              "start": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "narrationId",
+              "start",
+              "end"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "factId"
+        ],
+        "type": "object"
+      },
+      "maxItems": 8,
+      "type": "array"
+    },
+    "FactRefSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "factId": {
+          "pattern": "^[a-z][a-z0-9_]{0,127}$",
+          "type": "string"
+        },
+        "quoteSpan": {
+          "additionalProperties": false,
+          "properties": {
+            "end": {
+              "exclusiveMinimum": 0,
+              "maximum": 100000,
+              "type": "integer"
+            },
+            "narrationId": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            },
+            "start": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "narrationId",
+            "start",
+            "end"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "factId"
+      ],
+      "type": "object"
     },
     "FactValueSchema": {
       "$defs": {
@@ -3580,6 +4051,14 @@
                 }
               ]
             },
+            "evidenceFactIds": {
+              "items": {
+                "pattern": "^[a-z][a-z0-9_]{0,127}$",
+                "type": "string"
+              },
+              "maxItems": 8,
+              "type": "array"
+            },
             "idempotencyKey": {
               "format": "uuid",
               "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
@@ -3794,6 +4273,14 @@
                   "type": "object"
                 }
               ]
+            },
+            "evidenceFactIds": {
+              "items": {
+                "pattern": "^[a-z][a-z0-9_]{0,127}$",
+                "type": "string"
+              },
+              "maxItems": 8,
+              "type": "array"
             },
             "idempotencyKey": {
               "format": "uuid",
@@ -4066,6 +4553,14 @@
               "type": "object"
             }
           ]
+        },
+        "evidenceFactIds": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]{0,127}$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "type": "array"
         },
         "idempotencyKey": {
           "format": "uuid",
