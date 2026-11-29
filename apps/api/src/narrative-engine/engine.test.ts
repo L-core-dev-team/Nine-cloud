@@ -17,12 +17,17 @@ function providerOf(text: string, calls?: { count: number }): SceneProvider {
 }
 
 describe('NarrativeEngine', () => {
-  it('writes a clean scene and stores it in literary memory', async () => {
+  it('stages memory until the host commits it', async () => {
     const engine = new NarrativeEngine({ provider: providerOf(validOutput) });
     const result = await engine.write({ world: baseWorld(['a-ling']), scene: baseScene() });
     expect(result.status).toBe('accepted');
     expect(result.prose).toContain('渡口的雨');
     expect(result.providerCalls).toBe(1);
+    expect(result.stagedMemory).not.toBeNull();
+    expect(engine.memory.size).toBe(0);
+    expect(engine.commit(result).status).toBe('committed');
+    expect(engine.memory.size).toBe(1);
+    expect(engine.commit(result).status).toBe('duplicate');
     expect(engine.memory.size).toBe(1);
   });
 
@@ -51,6 +56,7 @@ describe('NarrativeEngine', () => {
     const result = await engine.write({ world: baseWorld(['a-ling']), scene: baseScene() });
     expect(result.status).toBe('rejected');
     expect(result.violations.some(violation => violation.code === 'ABSENT_NAME')).toBe(true);
+    expect(result.stagedMemory).toBeNull();
     expect(engine.memory.size).toBe(0);
   });
 
@@ -70,6 +76,85 @@ describe('NarrativeEngine', () => {
     expect(called).toBe(false);
   });
 
+  it('does not call a provider after the signal is aborted', async () => {
+    let called = false;
+    const engine = new NarrativeEngine({
+      provider: async () => {
+        called = true;
+        return { text: validOutput, outputTokens: 10 };
+      },
+    });
+    const controller = new AbortController();
+    controller.abort();
+    await expect(engine.write({ world: baseWorld(['a-ling']), scene: baseScene() }, controller.signal))
+      .rejects.toMatchObject({ name: 'AbortError' });
+    expect(called).toBe(false);
+    expect(engine.memory.size).toBe(0);
+  });
+
+  it('does not stage or commit when the signal is aborted after the provider returns', async () => {
+    const controller = new AbortController();
+    const engine = new NarrativeEngine({
+      provider: async () => {
+        controller.abort();
+        return { text: validOutput, outputTokens: 10 };
+      },
+    });
+    await expect(engine.write({ world: baseWorld(['a-ling']), scene: baseScene() }, controller.signal))
+      .rejects.toMatchObject({ name: 'AbortError' });
+    expect(engine.memory.size).toBe(0);
+  });
+
+  it('does not exceed the provider call budget when a repairer is available', async () => {
+    let repairs = 0;
+    const engine = new NarrativeEngine({
+      provider: providerOf(absentViolationOutput),
+      repairer: async () => {
+        repairs++;
+        return { text: validOutput, outputTokens: 8 };
+      },
+      maxProviderCalls: 1,
+    });
+    const result = await engine.write({ world: baseWorld(['a-ling']), scene: baseScene() });
+    expect(result.status).toBe('rejected');
+    expect(result.providerCalls).toBe(1);
+    expect(repairs).toBe(0);
+  });
+
+  it('sends a redacted state, not the full secret ledger, to the provider', async () => {
+    let seen = '';
+    const engine = new NarrativeEngine({
+      provider: async input => {
+        seen = JSON.stringify(input.state);
+        return { text: validOutput, outputTokens: 10 };
+      },
+    });
+    await engine.write({
+      world: baseWorld(['a-ling']),
+      scene: baseScene({
+        narratorMustNotState: ['顾九其实早已知道'],
+        withheldFactIds: ['fact_gu_ignorant'],
+      }),
+    });
+    expect(seen).not.toContain('顾九其实早已知道');
+    expect(seen).not.toContain('fact_gu_ignorant');
+    expect(seen).toContain('withheldCount');
+  });
+
+  it('does not stage when an independent auditor is aborted mid-check', async () => {
+    const controller = new AbortController();
+    const engine = new NarrativeEngine({
+      provider: providerOf(validOutput),
+      semanticAuditor: async () => {
+        controller.abort();
+        return [];
+      },
+    });
+    await expect(engine.write({ world: baseWorld(['a-ling']), scene: baseScene() }, controller.signal))
+      .rejects.toMatchObject({ name: 'AbortError' });
+    expect(engine.memory.size).toBe(0);
+  });
+
   it('keeps 12 scenes without losing the open thread or replaying all prose', async () => {
     let promptAtEleven = '';
     const engine = new NarrativeEngine({
@@ -83,6 +168,7 @@ describe('NarrativeEngine', () => {
       const fixture = longRunScene(index);
       const result = await engine.write(fixture);
       expect(result.status).toBe('accepted');
+      expect(engine.commit(result).status).toBe('committed');
     }
     expect(engine.memory.size).toBe(12);
     expect(promptAtEleven).toContain('顾九的那笔药钱');
@@ -91,5 +177,6 @@ describe('NarrativeEngine', () => {
     expect(context.recent).toHaveLength(3);
     expect(context.olderDigest.length).toBeGreaterThan(0);
     expect(context.openThreads).toHaveLength(0);
+    expect(context.signals.some(signal => signal.id === 'old_debt')).toBe(true);
   });
 });

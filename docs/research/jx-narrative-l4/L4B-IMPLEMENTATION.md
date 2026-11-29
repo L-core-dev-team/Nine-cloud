@@ -1,156 +1,145 @@
-# L4b：首批核心工程实现
+# L4b.1：核心叙事引擎加固
 
-版本：L4B-v1（2026-11-29）
-状态：隔离候选，默认关闭；无真实模型调用，无生产接线。
+版本：L4B.1-v1（2026-11-29）
+状态：隔离候选，默认关闭；无真实模型调用、无生产接线、未合并 main。
+前置：L4a 架构、L4b 首批工程候选（#137 旧 head `2eb879c9`）。
 
-## 1. 代码地图
+## 1. 这一轮修什么
+
+L4b 的第一批代码已经能跑通“状态投影 → 提示 → 正文/trace → 确定性校验 → 一次修复”。但它把若干工程假设写死成了世界规则：
+
+- 空 `presentNpcs` 被当成“账本可以补写”；
+- `LiteraryMemory` 可能被多个玩家/存档共享；
+- trace 被当成正文事实的证明；
+- 秘密仍在提示词里，只靠“不要说出来”约束；
+- 回忆、转述、书信、梦境里的不在场人物可能被硬拒绝；
+- 正文在宿主提交存档前就写进记忆；
+- 长期记忆只保留最近窗口和感官词摘要；
+- 失败/取消路径可能重复调用基线，调用与 token 统计不完整。
+
+L4b.1 的目标不是增加禁令，而是把“世界因果、玩家自主权、长期人生连续性”变成可验证的地基，让 L4c 的人物与导演系统能在一个不会随手改写世界的基础上工作。
+
+## 2. 代码地图
 
 目录：`apps/api/src/narrative-engine/`
 
-| 文件 | 作用 | 关键边界 |
+| 文件 | 作用 | L4b.1 关键边界 |
 |---|---|---|
-| `types.ts` | `NarrativeState v1`、trace、违规码、provider 输入输出 | 不读数据库、不 import R1 未合并代码 |
-| `project.ts` | `projectNarrativeState(world, scene, ledger?)` 纯函数 | R1 `presentNpcs` 是在场权威；重复 id/资源不平衡直接 `L4_STATE_INVALID` |
-| `ledger.ts` | 场景旁路知识/在场记录（last-write-wins） | 只记录，不持久化；不能把 R1 已排除的人提升为 present |
-| `memory.ts` | 最近 3 场原文 + 更早启发式压缩 + 线程/声音 | 压缩只选原文子句，不发明内容 |
-| `prompt.ts` | 状态合同 + 文学任务 + 自由条款 | 不写道德清单；不把人物改成全知 |
-| `parse.ts` | 容错提取 `<prose>` / `<trace>` | trace 缺失/非法记录 `traceError`，交给校验 |
-| `validate.ts` | 在场/知情/行动/资源/人称/系统词检查 | hard/soft 分级；明确语义盲区 |
-| `engine.ts` | 端到端编排：投影→记忆→提示→provider→解析→校验→一次修复 | 超长 prompt 在调用前拒绝；rejected 不写记忆 |
-| `adapter.ts` | 现有 `RoleAdapter` 的 opt-in 桥 | `enabled=false` 原样转交基线；缺上下文回退 |
-| `fixtures.ts` | 全新合成夹具“渡口镇” | 不是旧私有留出题，不含真实实验正文 |
-| `index.ts` | 统一导出 | — |
+| `types.ts` | 状态、trace、提示投影、记忆条目、违规码 | `unknown` 与 `offstage` 分离；`presenceAuthority`；`KnowledgeVisibility`；`MemorySignal`；`NarrativePromptState` |
+| `project.ts` | `projectNarrativeState(world, scene, ledger?)` 纯函数 | R1 `presentNpcs` 是唯一正向在场来源；完整空名单才是全 offstage；名单不可用时是 unknown |
+| `visibility.ts` | `projectForNarrator(state)` | 生成前信息投影：hidden 知识/角色/信号不进入 provider 状态；private 只给安全提示 |
+| `ledger.ts` | 场景旁路知识/在场记录 | 可补知识，不可把 R1 排除的人提升为 present |
+| `store.ts` | `NarrativeScope` + `NarrativeMemoryStore` + 内存隔离实现 | 玩家/世界/存档/分支/叙事版本五维隔离；尚未接正式数据库 |
+| `memory.ts` | 分层文学记忆 + 暂存提交 | 最近正文、旧文摘要、长期 signals、承诺/债务/伏笔；commit 幂等/冲突/回滚/snapshot |
+| `prompt.ts` | 只接收 `NarrativePromptState` | 分开在场/明确不在场/位置未知；不列秘密原文；长期线保留所有 open signal |
+| `parse.ts` | 容错提取 `<prose>` / `<trace>` | trace 缺失/非法交给校验 |
+| `validate.ts` | 确定性结构校验 | 系统词默认 soft； forbidden fact、absent action、unknown presence、方向/承诺分级 |
+| `semantic.ts` | 独立语义主张协议 | auditor 只看正文+redacted state，不看 trace；确定性 comparator 对账 |
+| `engine.ts` | 编排：投影→记忆→提示→provider→解析→校验→一次修复 | 默认不写记忆；`stagedMemory` 等宿主 commit；AbortSignal；调用预算 |
+| `adapter.ts` | 现有 `RoleAdapter` 的 opt-in 桥 | 必须有 scope；无 scope 回退基线；单次 baseline；onAccepted 暂存入口 |
+| `fixtures.ts` | 合成夹具“渡口镇” | 新增支付反转、缺席行动、秘密泄露、玩家承诺、伪造关系、未知在场等恶意样本 |
+| `index.ts` | 统一导出 | 含 visibility/store/semantic |
 
-测试：`project.test.ts`、`validate.test.ts`、`engine.test.ts`、`adapter.test.ts`。
-运行器：`apps/api/scripts/narrative-engine/run-fixture.ts`。
+测试：`project.test.ts`、`validate.test.ts`、`engine.test.ts`、`adapter.test.ts`、`memory.test.ts`、`visibility.test.ts`、`semantic.test.ts`。
 
-## 2. 一条真实可运行的隔离路径
+## 3. 新的运行路径
 
 ```text
-baseWorld(['a-ling']) + baseScene()
-  → projectNarrativeState
-  → LiteraryMemory.context
+WorldViewLike + SceneInput + NarrativeScope
+  → projectNarrativeState        （完整世界状态，只在服务端）
+  → projectForNarrator           （redacted NarrativePromptState）
+  → LiteraryMemory.context       （分层记忆）
   → buildLiteraryPrompt
-  → fixture provider（进程内，返回固定 validOutput）
+  → provider(promptState)        （provider 看不到 hidden facts）
   → parseSceneOutput
-  → validateScene
-  → accepted
-  → memory.add
-  → evidence/fixture-run.json
+  → validateScene + semantic     （确定性校验 + 可选独立语义审计）
+  → 一次 repair（如配置）
+  → accepted / repaired / rejected
+  → stagedMemory（不自动写记忆）
+  → 宿主保存/回执成功后再 engine.commit / store.commit
 ```
 
-命令：
+`autoCommit: true` 只用于测试和离线夹具，不是产品默认。
 
-```powershell
-corepack pnpm --filter @jiuxiao/api narrative:fixture
-```
+## 4. 十三个反例场景
 
-它不调用网络、不读取 API Key、不读私有目录、不写存档。provider 是进程内函数，`providerCalls` 可被测试断言；这不是“真实文学生成”，而是“真实可执行的工程路径 + 确定性替身”。
-
-## 3. 七个反例场景
-
-`evidence/fixture-run.json` 的实际结果：
+`evidence/fixture-run.json` 的实际结果（无 API 调用）：
 
 | 场景 | 结果 | hard | soft | 说明 |
 |---|---|---|---|---|
 | `valid` | accepted | — | — | 正常还钱场景，1 次调用 |
-| `absent-unrepaired` | rejected | `ABSENT_NAME`, `SPEAKER_NOT_PRESENT` | — | 顾九不在场却进门说话；无 repairer |
+| `absent-unrepaired` | rejected | `ABSENT_NAME`, `ABSENT_ACTION`, `SPEAKER_NOT_PRESENT` | — | 顾九不在场却进门说话 |
 | `absent-repaired` | repaired | — | — | 同一错误经一次 repair 后通过；2 次调用 |
 | `knowledge-leak` | rejected | `KNOWLEDGE_VIOLATION` | — | 顾九明确不知道，trace 却写知道 |
-| `refrain-inversion` | rejected | `ACTION_INVERSION` | — | 玩家拒绝说情，正文写成“我去替他说” |
+| `refrain-inversion` | rejected | `ACTION_INVERSION` | `ACTION_CUE` | 玩家拒绝说情，正文写成“我去替他说” |
 | `resource-mismatch` | rejected | `RESOURCE_MISMATCH` | — | 结算 3−1=2，trace 写 2+0=2 |
-| `person-drift-soft` | accepted | — | `VIEWPOINT_DRIFT` | 第二人称里“我”占主导；默认 soft，strict 才 hard |
+| `person-drift-soft` | accepted | — | `VIEWPOINT_DRIFT` | 第二人称里“我”占主导；默认 soft |
+| `payment-inversion-trace-correct` | rejected | `ACTION_DIRECTION` | — | trace 写“已付款”，正文写“把灵石收进袖里” |
+| `absent-action-trace-declared` | rejected | `ABSENT_ACTION`, `SPEAKER_NOT_PRESENT`, `ACTION_EVIDENCE_MISSING` | — | trace 声明“只是提到”，正文让顾九推门说话 |
+| `forbidden-fact-narration` | rejected | `FORBIDDEN_FACT` | — | 旁白写出 `narratorMustNotState` 的事实 |
+| `refrain-player-promise` | rejected | `ACTION_INVERSION` | — | trace 写“拒绝”，正文让玩家说“我答应替他说” |
+| `fabricated-relation-forbidden` | rejected | `FORBIDDEN_FACT` | — | 正文新增“阿绫是你妹妹”且该事实被禁止明说 |
+| `unknown-presence-soft` | accepted | — | `UNVERIFIED_PRESENCE` ×2 | R1 名单不可用，顾九是 unknown；不能当成明确不在场，也不能当成已确认在场 |
 
 这些是**工程反例**，不是文学评分。它们证明校验器能在确定性夹具上抓住对应结构错误，不证明它能抓住真实正文里的所有变体。
 
-## 4. 长局记忆运行
+## 5. 长局记忆与回档
 
-同一运行器连续跑 12 场：
+同一运行器：
 
-- 12/12 `accepted`；
-- memory size 12；
-- 最近 3 场原文逐字回传；
-- 更早 9 场压缩为 387 字；
-- prompt 最短 1225 字符、最长 1799 字符，没有随场次线性膨胀；
-- 第 11 场 prompt 仍包含“顾九的那笔药钱”线程；
-- 第 12 场线程关闭后，`openThreads` 为空。
+- 12 场：12/12 accepted，memory 12，recent 3，旧文摘要 387 字；prompt 1,285–1,940 字符。
+- 80 场：80/80 accepted，`maxEntries=65`，memory 65，recent 3，旧文摘要 900 字；prompt 1,285–2,511 字符；第 1 场埋下的 `old_debt` open foreshadow 仍在，且第 80 场 prompt 仍可见。
+- 回档分支：从第 40 场 snapshot 重放 41–80，memory 65，`old_debt` 仍在；说明旧伏笔不是只靠 recent 窗口保存。
 
-这证明“最近 3 场原文 + 更早压缩 + 线程”在夹具上不会把 12 场全文反复塞回 prompt。它不证明真实长局不会退化；真实正文的意象、声音和旧代价需要 L4d 的新长局实验。
+这是记忆层和编排层的确定性实验，不是“真实文学长局不会退化”的证明。真实正文的意象、声音、人物变化仍需 L4d 的新长局实验。
 
-## 5. 测试与兼容
+## 6. 测试与兼容
 
 实际执行（2026-11-29，本机 Windows，Node 22.23.2）：
 
 ```text
-Test Files  4 passed (4)
-Tests       26 passed (26)
-Duration    ~1.5s
+src/narrative-engine: 7 files, 80 tests passed
+@jiuxiao/api full:    57 files passed, 18 skipped; 509 tests passed, 99 skipped
 ```
 
 覆盖：
 
-- 投影：在场/不在场、空 cast list 不推断负在场、账本知识合并、R1 在场权威、场景不得伪造 present、资源不平衡、确定性；
-- 校验：7 类反例、引号内系统词不误报、人称 soft/strict、缺 trace；
-- 引擎：accepted、一次修复、无 repairer 拒绝、prompt 超限 0 调用、12 场长局；
-- 适配器：`enabled=false` 时基线收到的输入 JSON 与原始输入完全一致、L4 正常路径、rejected 回退、缺 `narrative` 回退。
+- 投影：R1 完整空名单 → 全 offstage；R1 不可用 → unknown；部分正向名单 → present + unknown；账本/场景不得伪造 present；资源不平衡；确定性。
+- 隔离：五维 scope；不同玩家/存档/分支/版本不共享；snapshot/restore；并发乱序提交按 revision 排序；rollback。
+- 记忆：幂等 commit / conflict；80 场旧伏笔保留；70 条 open signal 全部进入 prompt；回档后旧伏笔保留。
+- 可见性：hidden 知识/信号/角色不进入 provider 状态；private 只给 hint；`mustNotState` 原文不进入提示。
+- 校验：支付反转、缺席行动、所属物引用、秘密泄露、玩家承诺、伪造关系、未知在场、系统词 soft/strict、人称 soft/strict、缺 trace；语义层覆盖 failed 玩家行动、独立在场 claim、未登记资源。
+- 引擎：staged memory 默认不写；宿主 commit 幂等；Abort 前后；调用预算；prompt 超限 0 调用；provider 只收到 redacted state。
+- 适配器：enabled=false 原样转交；缺 scope 回退；rejected 回退；baseline 只调用一次；staging 失败不回退；telemetry 异常不影响正文；token 统计；双 scope 隔离。
 
-`enabled=false` 的兼容测试是**对象序列化级**，不是 HTTP 字节级。它证明适配器没有改写传入的 `RoleInput`，不证明真实网络请求体与生产完全一致；真正的字节级门禁应在 R1 合并后的宿主层做。
+`enabled=false` 的兼容测试是对象序列化级，不是 HTTP 字节级。真正字节级门禁应在 R1 合并后的宿主层做。
 
-## 6. 与既有文学 V2 的关系
+## 7. 已知限制
 
-- `#129` 的 `narrative-literary` 是提示词路线：`jx-v2` 在 `story` 角色上加文学指导，`off` 时逐字节回基线。L3d 裁决 `NOT_ADOPTED`，原因是严重状态错误，不是文笔差。
-- L4 不修改、不依赖、不 cherry-pick `narrative-literary`；它独立建在 `origin/main` 上，避免把 #129 未合并代码变成 L4 的隐式依赖。
+1. **语义审计是接口与离线 comparator，不是已证实的模型能力**：`semantic.ts` 可以接收独立模型给出的 claims，但本轮没有调用真实模型；夹具 auditor 不能当作真实召回率证据。
+2. **`FORBIDDEN_FACT` 是原文/近似匹配**：能抓显式泄露，不能抓隐喻、改写、暗示和跨句推理。
+3. **`ABSENT_ACTION` 依赖姓名/别名+动作词**：代词、借代、群像、“门外的人”仍可能漏；回忆/转述语境会跳过，存在被滥用的空间。
+4. **人称仍是计数启发式**：代词密集、书信、引用、回忆会干扰；只适合实验门禁。
+5. **R1 空名单语义仍需宿主标注**：R1 的 `npcPresence.safeParse(...).data ?? []` 无法区分“确实空场”和“字段缺失/解析失败”；L4 要求 `presenceAuthority`，但 R1 侧是否加可选字段尚未定。
+6. **记忆存储是接口 + 内存实现**：没有正式数据库迁移、没有跨进程锁；并发写同一 scope 依赖 commit 冲突和宿主串行化，不是完整事务。
+7. **没有真实模型证据**：本轮 0 次付费调用；不证明文学质量、真实错误召回/误报，也不构成采用依据。
+8. **prompt 体积**：open signals 全量进入提示，极端多线时可能触发 `PROMPT_TOO_LARGE`；这是显式失败，不是静默丢弃，但 L4c 需要自己的选线策略。
+9. **token 统计是 provider 返回值**：provider 不返回 usage 时记为 null；跨 provider 的真实计费仍需宿主账单核对。
+
+## 8. 与既有文学 V2 的关系
+
+- `#129` 的 `narrative-literary` 是提示词路线；L3d 裁决 `NOT_ADOPTED`，原因是严重状态错误，不是文笔差。
+- L4 不修改、不依赖、不 cherry-pick `narrative-literary`；它独立建在 `origin/main` 上。
 - 继承的是问题清单与文学目标：在场、知情、行动归属、人称、长局记忆、资源因果；不继承“再加长提示词”的解法。
 - `fixtures.ts` 是全新合成设定，不复用旧私有题面；旧题面只可作为已知缺陷回归材料，不能再次用于独立采用评估。
 
-## 7. 与 R1–R5 的接口
-
-### R1（#127，权威可见性、场景、叙述）
-
-只读消费：
-
-- `WorldView.presentNpcs`：在场权威；
-- `WorldView.place`、`revision`：场景与版本；
-- `WorldView.knownFacts`：作为 `narrator.mayState` 的候选标签；
-- `WorldView.gameMinute`：在 `WorldViewLike` 中声明，但当前 `NarrativeState.time` 仍用宿主传入的 `timeLabel`，没有擅自解释 R1 时钟。
-
-没有修改 `packages/scene`、`SceneSpec`、`apps/api/src/services/player-world-view.ts`、`provider-narrative.ts`。L4 的 `NarrativeState` 是独立契约，不是 `SceneSpec` 的 fork。
-
-接入建议（未实施）：R1 合并后，由 R1 拥有“场景/在场/可见性”字段，L4 只提供纯投影与校验；若需要把 L4 状态挂到 `SceneSpec`，必须是**可选、版本化、加法式**字段，并由 R1 负责人签收。当前不声称已接入。
-
-### R2（#131/#132，艺术资产与场景渲染）
-
-零改动。L4 不改变 `SceneSpec` 输入，不改变渲染字段；如果未来把叙事状态放进 `SceneSpec`，必须保证 R2 的渲染消费者忽略未知可选字段。
-
-### R3–R5
-
-本分支没有可核验的 R3–R5 契约文件。按 L3d 交接纪律：不假设、不凭会议记忆写接口；接入前以 R1 执行台账与对应 PR 为准。R3–R5 涉及的卷宗、天文季节、地图、神识修炼、社会系统，与本轮 L4 的在场/知情/行动契约存在潜在重叠，但没有足够证据在本轮定义。
-
-### #130 与 #135
-
-- #130 玩法/世界演化研究：只读参考，不复制其债务、排期、信誉模型；L4 的线程表是叙事侧最小结构，不是世界模拟器。
-- #135 原创文学储备：只读参考，不进入 L4 代码，不用于本轮调优；它是 L5 文学候选资料。
-
-## 8. 默认关闭与回滚
+## 9. 默认关闭与回滚
 
 - 生产代码零接线：`apps/api/src/services/provider-narrative.ts` 未改，`loadNarrativeSlots` 不会构造 L4 adapter。
-- `createL4RoleAdapter({enabled:false})` 直接 `baseline(input, signal)`；不构建 L4 prompt、不调用 L4 provider、不创建记忆条目。
-- `enabled:true` 但宿主没有提供 `narrative` 时，回调 `L4_CONTEXT_MISSING` 并回退基线，不凭空造状态。
-- `rejected` 默认回退基线；`fallbackOnReject:false` 时抛 `L4_SCENE_REJECTED`。回退是产品安全策略，不代表文学采用。
+- `createL4RoleAdapter({enabled:false})` 直接 `baseline(input, signal)`。
+- `enabled:true` 但宿主没有提供 `narrative` 或 `scope` 时回退基线，不凭空造状态、不共享匿名记忆。
+- `rejected` 默认回退基线；`fallbackOnReject:false` 时抛 `L4_SCENE_REJECTED`。
 - 回滚：删除 `apps/api/src/narrative-engine/`、`apps/api/scripts/narrative-engine/`、`docs/research/jx-narrative-l4/` 与 `package.json` 的 `narrative:fixture` 脚本即可；没有数据库迁移、没有生产开关、没有存档变更。
-
-## 9. 已知限制（必须随结果一起报告）
-
-1. **trace 是自报**：正文可以在不写 trace 的情况下泄露知识或写反行动；规则校验抓不到。
-2. **行动语义未证明**：`evidence` 只证明“正文包含这句话”，不证明这句话的语义方向；付钱/收钱、步行/上车仍可能被写反。
-3. **姓名扫描会误报**：当前用姓名/别名子串；短名、常见姓、地名包含人名时会误伤。真实接入需要实体链接/别名策略。
-4. **人称是计数启发式**：代词密集、引用、书信、回忆会干扰；`strictPerson` 只适合实验门禁，不适合直接当产品审查。
-5. **知情只在 trace 层**：没有从正文抽取“谁说了什么、谁听到了什么”的语义管线；传播路径、秘密、错误信念仍是 L4c 研究项。
-6. **记忆不持久**：`LiteraryMemory` 是进程内对象，适配器实例生命周期决定记忆长度；没有 save/branch 隔离、没有数据库、没有跨进程恢复。
-7. **R1 没有 per-NPC 知情字段**：`WorldView` 只提供 `presentNpcs` 和玩家 `knownFacts`；L4 的 `ledger` 是旁路演示，不是产品存储。
-8. **没有真实模型证据**：本轮 0 次付费调用，不证明文学质量、不证明真实错误召回/误报，也不构成采用依据。
-9. **没有并发/取消/超时测试**：`AbortSignal` 已透传，但没有覆盖 provider 超时、取消、并发写同一 memory 的行为。
-10. **prompt 体积**：默认 80k 字符上限、硬上限 100k；12 场夹具仅 1.2–1.8k，真实长局需要单独压测。
 
 ## 10. 恢复入口
 
@@ -162,18 +151,11 @@ narrative/jx-narrative-l4
 # 基线
 684aced90726dc9366cb0f156629a992c5e756a4
 
-# 依赖构建（首次）
-corepack pnpm install --frozen-lockfile
-corepack pnpm --filter @jiuxiao/contracts build
-corepack pnpm --filter @jiuxiao/content build
-corepack pnpm --filter @jiuxiao/domain build
-
-# 验证
 corepack pnpm --filter @jiuxiao/api exec vitest run src/narrative-engine
-corepack pnpm --filter @jiuxiao/api narrative:fixture
+corepack pnpm --filter @jiuxiao/api run narrative:fixture
 corepack pnpm --filter @jiuxiao/api exec tsc -p tsconfig.json --noEmit
 ```
 
-本机 Node 22.23.2，仓库要求 Node ≥24；`pnpm` 会打印 engine 警告，但本轮测试、fixture、typecheck 均通过。根 `pnpm typecheck` 因本机 PATH 找不到 `pnpm` 失败，不是代码错误；使用 `corepack pnpm` 分步执行。
+本机 Node 22.23.2，仓库要求 Node ≥24；pnpm 会打印 engine 警告，但测试、fixture、typecheck 均通过。根 `pnpm typecheck` 因本机 PATH 找不到 `pnpm` 失败，不是代码错误；使用 `corepack pnpm` 分步执行。
 
-——L4b 实现完。
+——L4b.1 实现完。

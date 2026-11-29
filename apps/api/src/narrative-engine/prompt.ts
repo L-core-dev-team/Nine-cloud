@@ -1,8 +1,8 @@
 import type { MemoryContext } from './memory.js';
-import type { NarrativeState, SceneAction } from './types.js';
+import type { NarrativePromptState, PromptCharacter, SceneAction } from './types.js';
 
 export type PromptInput = {
-  state: NarrativeState;
+  state: NarrativePromptState;
   memory: MemoryContext;
   sceneType?: string | undefined;
   task?: string | undefined;
@@ -24,9 +24,19 @@ export function buildLiteraryPrompt({ state, memory, sceneType, task }: PromptIn
   lines.push(state.cast.length ? state.cast.map(characterLine).join('\n') : '（这一场没有其他人在场）');
   if (state.offstage.length) {
     lines.push('');
-    lines.push('【不在场】');
+    lines.push('【明确不在场】');
     lines.push(state.offstage.map(character => `${character.name}（${character.id}）`).join('、'));
-    lines.push('他们不能在本场有动作、对白或即时反应。可以被回忆、被转述、被写信提到；若正文提到，trace.mentionedAbsent 要列出。');
+    lines.push('他们不能在本场有动作、对白或即时反应。可以被回忆、被转述、被写信提到、出现在梦里；若正文提到，trace.mentionedAbsent 要列出。');
+  }
+  if (state.unknown.length) {
+    lines.push('');
+    lines.push('【位置未知】');
+    lines.push(state.unknown.map(character => `${character.name}（${character.id}）`).join('、'));
+    lines.push('系统没有确认他们是否在场。不要写成他们正在本场行动或发言；可以被人寻找、谈论、猜测，或作为回忆出现。');
+  }
+  if (state.narrator.hiddenCharacterCount > 0) {
+    lines.push('');
+    lines.push(`【未展示的角色】有 ${state.narrator.hiddenCharacterCount} 个角色被叙事边界隐藏；不要猜测其身份或行动。`);
   }
   lines.push('');
   lines.push('【玩家这一场真正做的】');
@@ -45,11 +55,10 @@ export function buildLiteraryPrompt({ state, memory, sceneType, task }: PromptIn
   lines.push('');
   lines.push('【必须保住的事实】');
   lines.push(state.narrator.mayState.length ? state.narrator.mayState.map(fact => `· ${fact}`).join('\n') : '（没有额外事实，按在场与行动写）');
-  if (state.narrator.mustNotState.length) {
+  if (state.narrator.withheldCount > 0) {
     lines.push('');
-    lines.push('【不能由旁白说出】');
-    lines.push(state.narrator.mustNotState.map(fact => `· ${fact}`).join('\n'));
-    lines.push('人物可以猜、可以撒谎、可以误解；这些是文学，不是错误。只是旁白不能替他们确认。');
+    lines.push('【叙事边界】');
+    lines.push(`有 ${state.narrator.withheldCount} 条未公开事实没有放进本提示，也不会展示其内容。不要猜测、不要替旁白确认。人物可以不知道、误解、撒谎；这些是文学，不是错误。`);
   }
   lines.push('');
   lines.push('【前文正文】');
@@ -68,6 +77,15 @@ export function buildLiteraryPrompt({ state, memory, sceneType, task }: PromptIn
     lines.push('【人物声音样本】');
     lines.push(memory.voiceSamples.map(line => `· ${line}`).join('\n'));
   }
+  const visibleSignals = memory.signals.filter(signal => signal.visibility !== 'hidden');
+  if (visibleSignals.length) {
+    const open = visibleSignals.filter(signal => signal.status === 'open');
+    const recentlyClosed = visibleSignals.filter(signal => signal.status !== 'open').slice(-8);
+    lines.push('');
+    lines.push('【长期线】');
+    lines.push([...open, ...recentlyClosed].map(signal => `· [${signal.kind}] ${signal.label}${signal.status === 'open' ? '（未闭合）' : ''}`).join('\n'));
+    lines.push('这些是叙事侧的线头，不是新的世界事实；可以回收、改写含义，不能凭它们发明结算。');
+  }
   if (memory.openThreads.length) {
     lines.push('');
     lines.push('【还开着的线】');
@@ -80,6 +98,7 @@ export function buildLiteraryPrompt({ state, memory, sceneType, task }: PromptIn
   lines.push('除上述事实边界外，你可以自由决定场景细节、对话、节奏、人物反应、比喻、留白和叙事顺序。');
   lines.push('人物可以撒谎、误解、软弱、贪婪、体面、失败、改变；不必每场升华，不必让人物替作者总结道理。');
   lines.push('如果人物说了错话，trace.speaking.mode 标 lie / mistake / rumor；不要为了“正确”把人物改成全知。');
+  lines.push('记忆、转述、书信、梦境、幻觉、心理描写、视角转换都可以使用；只要不把未确认的内容写成旁白确认的世界事实。');
   lines.push('');
   lines.push('【输出格式】');
   lines.push('先写正文，放在 <prose> 与 </prose> 之间；再写一个短 trace，放在 <trace> 与 </trace> 之间。');
@@ -90,25 +109,29 @@ export function buildLiteraryPrompt({ state, memory, sceneType, task }: PromptIn
   return lines.join('\n');
 }
 
-function characterLine(character: NarrativeState['cast'][number]): string {
+function characterLine(character: PromptCharacter): string {
   const names = [character.name, ...character.aliases].join(' / ');
   const knowledge = character.knowledge.length
-    ? character.knowledge.map(entry => `${entry.factId}=${knowledgeLabel(entry.mode)}`).join('；')
+    ? character.knowledge.map(entry => entry.hint ? `${entry.hint}（未展示事实）` : `${entry.factId}=${knowledgeLabel(entry.mode)}`).join('；')
     : '没有额外知情记录（不等于明确不知道）';
-  return `· ${names}（${character.id}）：${knowledge}`;
+  const hidden = character.hiddenKnowledgeCount
+    ? `；另有 ${character.hiddenKnowledgeCount} 条未公开知情记录（不展示）`
+    : '';
+  return `· ${names}（${character.id}）：${knowledge}${hidden}`;
 }
 
 function actionLine(action: SceneAction): string {
-  return `· ${action.summary} — ${action.mode} / ${action.status}${action.required ? '（必须实现）' : ''}`;
+  const cues = action.negativeCues?.length ? `；禁止把此意图写成：${action.negativeCues.join('、')}` : '';
+  return `· ${action.summary} — ${action.mode} / ${action.status}${action.required ? '（必须实现）' : ''}${cues}`;
 }
 
-function viewpointLabel(viewpoint: NarrativeState['viewpoint']): string {
+function viewpointLabel(viewpoint: NarrativePromptState['viewpoint']): string {
   if (viewpoint === 'first') return '第一人称“我”';
   if (viewpoint === 'third') return '第三人称，但叙述只贴近玩家';
   return '第二人称“你”';
 }
 
-function knowledgeLabel(mode: NarrativeState['cast'][number]['knowledge'][number]['mode']): string {
+function knowledgeLabel(mode: PromptCharacter['knowledge'][number]['mode']): string {
   if (mode === 'knows') return '知道';
   if (mode === 'believes') return '相信（可能错）';
   if (mode === 'suspects') return '怀疑';

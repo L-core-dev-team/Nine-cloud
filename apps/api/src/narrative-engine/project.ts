@@ -26,21 +26,38 @@ function uniqueIds<T extends { id: string }>(rows: readonly T[], what: string): 
 /**
  * Deterministic projection. Same world + scene always produce the same state.
  * The projection is deliberately small: no prose, no model output, no database.
+ *
+ * R1 `presentNpcs` is the only source that can make a character `present`.
+ * `presenceAuthority: 'complete'` makes an empty list authoritative (everyone
+ * else offstage); without it, an empty/partial list leaves missing characters
+ * `unknown`, never `offstage` and never a license for a side ledger to promote.
  */
 export function projectNarrativeState(world: WorldViewLike, scene: SceneInput, ledger?: NarrativeStateSource): NarrativeState {
   if (!Number.isSafeInteger(world.revision) || world.revision < 0) fail('world revision');
+  if (world.presenceAuthority !== undefined
+    && world.presenceAuthority !== 'complete'
+    && world.presenceAuthority !== 'unavailable') {
+    fail(`unknown presenceAuthority ${String(world.presenceAuthority)}`);
+  }
+  if (world.presenceAuthority === 'complete' && !world.presentNpcs) {
+    fail('presenceAuthority=complete requires presentNpcs');
+  }
+  if (world.presentNpcs !== undefined && !Array.isArray(world.presentNpcs)) fail('presentNpcs must be an array');
+
   uniqueIds(scene.characters, 'character');
   uniqueIds(scene.resources ?? [], 'resource');
   uniqueIds(scene.threads ?? [], 'thread');
 
-  const worldPresent = new Set(world.presentNpcs.map(npc => npc.id));
+  const complete = world.presenceAuthority === 'complete';
+  const worldPresent = new Set((world.presentNpcs ?? []).map(npc => npc.id));
   const cast: CharacterState[] = [];
   const offstage: CharacterState[] = [];
+  const unknown: CharacterState[] = [];
   const seeded = new Set<string>();
 
   for (const seed of scene.characters) {
     seeded.add(seed.id);
-    const presence = resolvePresence(seed, worldPresent, scene.presence, ledger);
+    const presence = resolvePresence(seed, worldPresent, complete, scene.presence, ledger);
     const state: CharacterState = {
       id: seed.id,
       name: seed.name,
@@ -48,15 +65,17 @@ export function projectNarrativeState(world: WorldViewLike, scene: SceneInput, l
       presence,
       ...(seed.locationId ? { locationId: seed.locationId } : {}),
       knowledge: mergeKnowledge(seed, ledger),
+      ...(seed.visibleToNarrator === false ? { visibleToNarrator: false } : {}),
     };
     if (presence === 'present') cast.push(state);
-    else offstage.push(state);
+    else if (presence === 'offstage') offstage.push(state);
+    else unknown.push(state);
   }
 
   // R1 may know a present NPC that the scene seed list omitted. Do not silently
   // drop them: an R1-present character must be writable and speakable.
   const seenPresent = new Set<string>();
-  for (const npc of world.presentNpcs) {
+  for (const npc of world.presentNpcs ?? []) {
     if (seeded.has(npc.id) || seenPresent.has(npc.id)) continue;
     seenPresent.add(npc.id);
     cast.push({
@@ -69,7 +88,10 @@ export function projectNarrativeState(world: WorldViewLike, scene: SceneInput, l
   }
 
   const actions = scene.actions?.length
-    ? scene.actions.map(action => ({ ...action }))
+    ? scene.actions.map(action => ({
+        ...action,
+        ...(action.negativeCues ? { negativeCues: [...action.negativeCues] } : {}),
+      }))
     : [{
         intentId: scene.intent.id,
         actor: 'player' as const,
@@ -77,6 +99,7 @@ export function projectNarrativeState(world: WorldViewLike, scene: SceneInput, l
         status: scene.intent.status,
         summary: scene.intent.text,
         required: scene.intent.required ?? (scene.intent.mode === 'do' || scene.intent.mode === 'attempt' || scene.intent.mode === 'refrain'),
+        ...(scene.intent.negativeCues ? { negativeCues: [...scene.intent.negativeCues] } : {}),
       }];
 
   if (!actions.some(action => action.actor === 'player' && action.intentId === scene.intent.id)) {
@@ -89,8 +112,12 @@ export function projectNarrativeState(world: WorldViewLike, scene: SceneInput, l
     return { ...line };
   });
 
-  const mayState = [...new Set(scene.narratorMayState ?? world.knownFacts?.map(fact => fact.label) ?? [])];
-  const mustNotState = [...new Set(scene.narratorMustNotState ?? [])];
+  const mayState = uniqueStrings(scene.narratorMayState ?? world.knownFacts?.map(fact => fact.label) ?? []);
+  const mustNotState = uniqueStrings(scene.narratorMustNotState ?? []);
+  const withheldFactIds = uniqueStrings(scene.withheldFactIds ?? []);
+  if (overlaps(mayState, mustNotState)) {
+    fail('narratorMayState and narratorMustNotState overlap');
+  }
 
   return {
     schemaVersion: 1,
@@ -102,10 +129,12 @@ export function projectNarrativeState(world: WorldViewLike, scene: SceneInput, l
     viewpoint: scene.viewpoint ?? 'second',
     cast,
     offstage,
-    narrator: { mayState, mustNotState },
+    unknown,
+    narrator: { mayState, mustNotState, withheldFactIds },
     actions,
     resources,
     threads: (scene.threads ?? []).map(thread => ({ ...thread })),
+    ...(scene.memorySignals ? { memorySignals: scene.memorySignals.map(signal => ({ ...signal })) } : {}),
     ...(scene.voice ? { voice: { ...scene.voice } } : {}),
   };
 }
@@ -113,24 +142,26 @@ export function projectNarrativeState(world: WorldViewLike, scene: SceneInput, l
 function resolvePresence(
   seed: CharacterSeed,
   worldPresent: ReadonlySet<string>,
+  complete: boolean,
   overrides: SceneInput['presence'],
   ledger?: NarrativeStateSource,
 ): Presence {
-  // R1 presentNpcs is the authority for who is physically in the scene.
+  // Positive presence can only come from R1. A side ledger or scene override
+  // may refine negative/unknown presence, never invent an attending character.
   if (worldPresent.has(seed.id)) return 'present';
+
   const explicit = overrides?.[seed.id];
   if (explicit === 'present') {
-    if (worldPresent.size > 0) fail(`scene marks ${seed.id} present but R1 presentNpcs does not`);
-    return 'present';
+    fail(`scene marks ${seed.id} present but R1 presentNpcs does not`);
   }
-  if (explicit) return explicit;
   const recorded = ledger?.presenceFor(seed.id);
-  if (recorded && recorded !== 'present') return recorded;
-  // A ledger may fill a missing cast list, but it cannot promote someone into
-  // an R1 scene that already says who is present.
-  if (recorded === 'present') return worldPresent.size > 0 ? 'offstage' : 'present';
-  // If the world did not provide a cast list at all, do not invent negative presence.
-  return worldPresent.size > 0 ? 'offstage' : 'unknown';
+  if (recorded === 'present') {
+    fail(`ledger marks ${seed.id} present but R1 presentNpcs does not`);
+  }
+
+  if (explicit === 'offstage' || explicit === 'unknown') return explicit;
+  if (recorded === 'offstage' || recorded === 'unknown') return recorded;
+  return complete ? 'offstage' : 'unknown';
 }
 
 function mergeKnowledge(seed: CharacterSeed, ledger?: NarrativeStateSource): KnowledgeEntry[] {
@@ -141,4 +172,13 @@ function mergeKnowledge(seed: CharacterSeed, ledger?: NarrativeStateSource): Kno
   }
   for (const entry of ledger?.knowledgeFor(seed.id) ?? []) byFact.set(entry.factId, entry);
   return [...byFact.values()];
+}
+
+function overlaps(allowed: readonly string[], forbidden: readonly string[]): boolean {
+  return allowed.some(a => a.trim().length >= 2 && forbidden.some(b => b.trim().length >= 2
+    && (a.includes(b) || b.includes(a))));
+}
+
+function uniqueStrings(values: readonly string[]): string[] {
+  return [...new Set(values)];
 }

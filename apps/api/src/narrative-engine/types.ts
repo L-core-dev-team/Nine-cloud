@@ -8,10 +8,17 @@
 
 export type Viewpoint = 'second' | 'first' | 'third';
 
-/** `unknown` is not `does_not_know`: absence of a record is not negative knowledge. */
+/** `unknown` is not `does_not_know` and is not `offstage`. */
 export type Presence = 'present' | 'offstage' | 'unknown';
 
 export type EpistemicMode = 'knows' | 'believes' | 'suspects' | 'does_not_know' | 'unknown';
+
+/**
+ * `public` may be shown to the narrator/model; `private` may be summarized as a
+ * behavior hint; `hidden` is never sent to the model. A hidden fact can still be
+ * used by deterministic validation after generation.
+ */
+export type KnowledgeVisibility = 'public' | 'private' | 'hidden';
 
 export type IntentMode = 'do' | 'refrain' | 'attempt' | 'plan' | 'wish';
 
@@ -22,6 +29,9 @@ export type KnowledgeEntry = {
   mode: EpistemicMode;
   /** Where the knowledge came from; presentation-only, never authoritative. */
   source?: string;
+  visibility?: KnowledgeVisibility;
+  /** An explicitly safe sentence that can inform behavior without revealing the fact itself. */
+  promptHint?: string;
 };
 
 export type CharacterState = {
@@ -31,6 +41,8 @@ export type CharacterState = {
   presence: Presence;
   locationId?: string;
   knowledge: readonly KnowledgeEntry[];
+  /** Set false when even the character's name is hidden from the current narrator. */
+  visibleToNarrator?: boolean;
 };
 
 export type SceneAction = {
@@ -44,6 +56,8 @@ export type SceneAction = {
    * A `refrain` action must not reach `completed` or `attempted`.
    */
   required: boolean;
+  /** Phrases that would turn a refusal/absence into the opposite action. */
+  negativeCues?: readonly string[];
 };
 
 export type ResourceLine = {
@@ -64,6 +78,32 @@ export type ThreadState = {
   ownerNpcId?: string;
 };
 
+export type MemorySignalKind =
+  | 'event'
+  | 'relationship'
+  | 'promise'
+  | 'debt'
+  | 'foreshadow'
+  | 'place'
+  | 'voice'
+  | 'fact';
+
+/**
+ * A long-lived literary signal. Signals survive the recent-prose window, but
+ * they are still presentation data, not new world facts.
+ */
+export type MemorySignal = {
+  kind: MemorySignalKind;
+  id: string;
+  label: string;
+  sceneId: string;
+  status?: 'open' | 'closed';
+  ownerNpcId?: string;
+  revision?: number;
+  /** Hidden signals never enter the provider projection. */
+  visibility?: KnowledgeVisibility;
+};
+
 export type NarrativeState = {
   schemaVersion: 1;
   sceneId: string;
@@ -74,15 +114,20 @@ export type NarrativeState = {
   viewpoint: Viewpoint;
   cast: readonly CharacterState[];
   offstage: readonly CharacterState[];
+  /** Characters whose location/presence is genuinely unresolved. */
+  unknown: readonly CharacterState[];
   narrator: {
     /** Facts the narrator may state as settled. */
     mayState: readonly string[];
     /** Facts the narrator must not state, even if a character suspects them. */
     mustNotState: readonly string[];
+    /** IDs withheld from the prompt; safe to mention as a boundary, not as content. */
+    withheldFactIds?: readonly string[];
   };
   actions: readonly SceneAction[];
   resources: readonly ResourceLine[];
   threads: readonly ThreadState[];
+  memorySignals?: readonly MemorySignal[];
   voice?: {
     style?: string;
     motifs?: readonly string[];
@@ -95,7 +140,16 @@ export type WorldViewLike = {
   revision: number;
   place: { id: string; label: string };
   gameMinute?: number | null;
-  presentNpcs: readonly { id: string; label: string }[];
+  /**
+   * `undefined` means the host did not provide a presence projection.
+   * An empty array is meaningful only together with `presenceAuthority: 'complete'`.
+   */
+  presentNpcs?: readonly { id: string; label: string }[];
+  /**
+   * `complete` means `presentNpcs` is authoritative even when empty.
+   * `unavailable` (or omitted) means missing characters are `unknown`, not `offstage`.
+   */
+  presenceAuthority?: 'complete' | 'unavailable';
   knownFacts?: readonly { id: string; label: string }[];
 };
 
@@ -105,6 +159,7 @@ export type CharacterSeed = {
   aliases?: readonly string[];
   locationId?: string;
   knowledge?: readonly KnowledgeEntry[];
+  visibleToNarrator?: boolean;
 };
 
 export type SceneIntent = {
@@ -114,6 +169,7 @@ export type SceneIntent = {
   /** Status already settled by the receipt; never inferred from prose. */
   status: ActionStatus;
   required?: boolean;
+  negativeCues?: readonly string[];
 };
 
 export type SceneInput = {
@@ -129,14 +185,17 @@ export type SceneInput = {
   narratorMayState?: readonly string[];
   /** Facts that must stay out of narration (NPC knowledge boundaries). */
   narratorMustNotState?: readonly string[];
+  /** IDs withheld from the prompt. */
+  withheldFactIds?: readonly string[];
   intent: SceneIntent;
   /** Optional action records; when absent, the intent becomes the single player action. */
   actions?: readonly SceneAction[];
   characters: readonly CharacterSeed[];
-  /** Explicit presence overrides; R1 presentNpcs wins for `present`. */
+  /** Negative/unknown presence refinements. `present` must come from R1. */
   presence?: Readonly<Record<string, Presence>>;
   resources?: readonly ResourceLine[];
   threads?: readonly ThreadState[];
+  memorySignals?: readonly MemorySignal[];
   voice?: NarrativeState['voice'];
 };
 
@@ -146,13 +205,69 @@ export type NarrativeStateSource = {
   presenceFor(npcId: string): Presence | undefined;
 };
 
-export type NarrativeTrace = {  present: readonly string[];
+export type NarrativeTrace = {
+  present: readonly string[];
   mentionedAbsent: readonly string[];
   speaking: readonly { npcId: string; mode: 'truth' | 'lie' | 'mistake' | 'rumor' }[];
   knowledgeUsed: readonly { npcId: string; factId: string; mode: EpistemicMode }[];
   playerAction: { intentId: string; status: ActionStatus; evidence?: string };
   resources: readonly { id: string; before: number; delta: number; after: number }[];
   threads: readonly string[];
+};
+
+/**
+ * What a provider is allowed to see. Hidden knowledge and hidden characters are
+ * removed before this object is constructed; prompt text is not the only
+ * confidentiality boundary.
+ */
+export type PromptKnowledge = {
+  factId: string;
+  mode: EpistemicMode;
+  hint?: string;
+};
+
+export type PromptCharacter = {
+  id: string;
+  name: string;
+  aliases: readonly string[];
+  presence: Presence;
+  knowledge: readonly PromptKnowledge[];
+  hiddenKnowledgeCount: number;
+};
+
+export type NarrativePromptState = {
+  schemaVersion: 1;
+  sceneId: string;
+  turnId: string;
+  revision: number;
+  place: { id: string; label: string };
+  time: { label: string };
+  viewpoint: Viewpoint;
+  cast: readonly PromptCharacter[];
+  offstage: readonly PromptCharacter[];
+  unknown: readonly PromptCharacter[];
+  narrator: {
+    mayState: readonly string[];
+    withheldCount: number;
+    hiddenCharacterCount: number;
+  };
+  actions: readonly SceneAction[];
+  resources: readonly ResourceLine[];
+  threads: readonly ThreadState[];
+  memorySignals?: readonly MemorySignal[];
+  voice?: NarrativeState['voice'];
+};
+
+export type NarrativeMemoryEntry = {
+  commitId: string;
+  sceneId: string;
+  turnId: string;
+  revision: number;
+  prose: string;
+  factLabels: readonly string[];
+  threadIds: readonly string[];
+  styleNotes?: readonly string[];
+  signals?: readonly MemorySignal[];
 };
 
 export type ViolationSeverity = 'hard' | 'soft';
@@ -165,12 +280,18 @@ export type Violation = {
     | 'SYSTEM_TOKEN'
     | 'VIEWPOINT_DRIFT'
     | 'ABSENT_NAME'
+    | 'ABSENT_ACTION'
+    | 'FORBIDDEN_FACT'
     | 'CAST_EXTRA'
+    | 'UNVERIFIED_PRESENCE'
     | 'SPEAKER_NOT_PRESENT'
     | 'KNOWLEDGE_VIOLATION'
     | 'UNVERIFIED_KNOWLEDGE'
+    | 'UNVERIFIED_RELATION'
     | 'ACTION_INVERSION'
     | 'ACTION_EVIDENCE_MISSING'
+    | 'ACTION_CUE'
+    | 'ACTION_DIRECTION'
     | 'RESOURCE_MISMATCH'
     | 'THREAD_UNKNOWN'
     | 'PROMPT_TOO_LARGE';
@@ -188,6 +309,7 @@ export type ParsedScene = {
 export type SceneResult = {
   status: 'accepted' | 'repaired' | 'rejected';
   state: NarrativeState;
+  promptState: NarrativePromptState;
   prompt: string;
   prose: string;
   trace: NarrativeTrace | null;
@@ -195,4 +317,6 @@ export type SceneResult = {
   /** Number of provider calls, including repair. */
   providerCalls: number;
   outputTokens: number | null;
+  /** Accepted/repaired prose is staged; the host commits it after its own save commit. */
+  stagedMemory: NarrativeMemoryEntry | null;
 };

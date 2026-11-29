@@ -1,35 +1,47 @@
-# JX-NARRATIVE L4：动态文学叙事引擎（第一批）
+# JX-NARRATIVE L4：动态文学叙事引擎
 
-状态：L4a 架构与 L4b 首批工程候选，**实验候选、默认关闭、未采用、未接入产品**。本轮没有新的付费生成，也没有用旧题面重新评估文学质量。
+状态：L4b.1 核心引擎加固候选，**实验候选、默认关闭、未采用、未接入产品**。本轮没有新的付费生成，也没有用旧题面重新评估文学质量。
 
 ## 一页结论
 
-- L3d 的失败主因不是文笔，而是叙事状态：谁在场、谁知道什么、玩家做了什么。L4 的第一批工作因此从**契约、投影、校验**开始，而不是继续加长提示词。
-- 已交付一条可真实运行的隔离路径：`WorldView + SceneInput → NarrativeState → 文学提示 → provider → prose/trace → 确定性校验 → 一次局部修复 → 接受/回退`。
-- 已交付 26 个确定性测试、7 个反例场景、12 场长局记忆运行，以及 `enabled=false` 时原样转交基线的兼容测试。
+- L3d 的失败主因不是文笔，而是叙事状态：谁在场、谁知道什么、玩家做了什么。L4 从**契约、投影、校验、事务**开始，而不是继续加长提示词。
+- L4b.1 在 #137 旧候选上完成一轮加固：R1 在场权威、五维记忆隔离、生成前信息投影、暂存提交、长期信号、独立语义主张协议、调用/取消/基线统计。
+- 已交付 **80 个叙事引擎测试**、**13 个反例场景**、**12 场 / 80 场 / 回档分支**确定性实验，以及 `enabled=false` 时原样转交基线的兼容测试。
 - 没有证明文学质量提升。L4 的文学采用必须等 L4d 的新题面、新冻结配置和独立盲评；本轮只证明“状态与工程行为可重复”。
 - 没有接入生产：`#129` 的文学 V2 仍是 `NOT_ADOPTED`；本候选没有改 `provider-narrative.ts`、没有改生产开关、没有合并 main。
+- 本轮停在 **L4c 文学导演/人物模型的接任点**，不擅自进入真实模型实验。
 
 ## 目录
 
 | 路径 | 内容 |
 |---|---|
-| `apps/api/src/narrative-engine/` | 状态契约、投影、账本、记忆、提示词、解析、校验、引擎、适配器、夹具 |
+| `apps/api/src/narrative-engine/` | 状态契约、投影、可见性、账本、记忆、存储、提示词、解析、校验、语义协议、引擎、适配器、夹具 |
 | `apps/api/scripts/narrative-engine/run-fixture.ts` | 端到端离线运行器，输出证据 JSON |
 | `docs/research/jx-narrative-l4/L4A-ARCHITECTURE.md` | 架构、决策、校验边界、后续顺序 |
-| `docs/research/jx-narrative-l4/L4B-IMPLEMENTATION.md` | 实现、接口、测试、限制、恢复入口 |
+| `docs/research/jx-narrative-l4/L4B-IMPLEMENTATION.md` | L4b.1 实现、接口、测试、限制、恢复入口 |
+| `docs/research/jx-narrative-l4/L4B1-VERIFICATION.md` | 八项源码问题的逐条核验、失败反例、残余缺陷 |
+| `docs/research/jx-narrative-l4/L4C-HANDOFF.md` | **L4c 接任入口**：文学愿景、边界、能力、接口、原创方向、分工 |
 | `docs/research/jx-narrative-l4/evidence/` | 离线验证记录与确定性运行结果 |
 
 ## 最快核验
 
 ```powershell
-# 依赖已构建时；否则先 build contracts/content/domain
 corepack pnpm --filter @jiuxiao/api exec vitest run src/narrative-engine
-corepack pnpm --filter @jiuxiao/api narrative:fixture
+corepack pnpm --filter @jiuxiao/api run narrative:fixture
 corepack pnpm --filter @jiuxiao/api exec tsc -p tsconfig.json --noEmit
 ```
 
 运行器只使用进程内 fixture provider，不触网、不读私有目录、不写存档。输出在 `evidence/fixture-run.json`。
+
+## 当前实现要点
+
+- **在场**：只有 R1 `presentNpcs` 能产生 `present`；`presenceAuthority:'complete'` 的空名单才是全 `offstage`；名单不可用时是 `unknown`，账本不能提升。
+- **隔离**：`NarrativeScope` 覆盖玩家/世界/存档/分支/叙事版本；`NarrativeMemoryStore` 先提供接口与内存实现。
+- **可见性**：hidden 知识/角色/信号在生成前移除；private 只给安全提示；`mustNotState` 只给计数。
+- **事务**：engine 默认只生成 `stagedMemory`；宿主保存成功后 commit；支持 duplicate/conflict/rollback/snapshot。
+- **长期记忆**：`MemorySignal` 保留承诺、债务、伏笔、关系、地点、声音；open signal 不因 recent 窗口溢出而消失。
+- **校验**：hard/soft 分级；系统词默认 soft；秘密、缺席行动、支付方向、玩家承诺等结构错误可硬拦；回忆/转述/书信等文学语境有降级路径。
+- **语义**：`SemanticAuditor` 只看正文 + redacted state；`compareSemanticClaims` 做确定性对账。本轮没有接真实模型，不冒充召回率。
 
 ## 边界
 
@@ -45,6 +57,6 @@ L4 继承 L3d 的三条结论：文学 V2 有明确文学优势；严重错误�
 
 ## 下一阶段
 
-L4c 才进入人物声音、幕间生活、独立目标、动态导演、不可靠叙事与非线性结构；L4d 用新题面、新冻结配置和独立盲评做真实文学采用；L4e 才讨论与 R1–R5 主线的整合。当前停在可交接点，不把工程候选说成产品能力。
+L4c 进入人物声音、幕间生活、独立目标、动态导演、不可靠叙事与非线性结构；L4d 用新题面、新冻结配置和独立盲评做真实文学采用；L4e 才讨论与 R1–R5 主线的整合。接任者从 `L4C-HANDOFF.md` 进入。
 
-——JX-NARRATIVE L4 第一批入口完。
+——JX-NARRATIVE L4b.1 入口完。

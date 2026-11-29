@@ -68,20 +68,20 @@ NarrativeState {
 }
 ```
 
-`WorldViewLike` 只声明 L4 真正消费的 R1 字段：`revision`、`place`、`gameMinute?`、`presentNpcs`、`knownFacts?`。没有 import R1 未合并分支，避免把实验候选绑死在 #127 的代码上。
+`WorldViewLike` 只声明 L4 真正消费的 R1 字段：`revision`、`place`、`gameMinute?`、`presentNpcs?`、`presenceAuthority?`、`knownFacts?`。没有 import R1 未合并分支，避免把实验候选绑死在 #127 的代码上。
 
 ## 5. 在场：R1 是权威，账本不能“把人变出来”
 
 实现：`project.ts` 的 `resolvePresence`。
 
-优先级与规则：
+优先级与规则（L4b.1 已按 R1 实际契约修正）：
 
-1. 角色在 R1 `presentNpcs` 中 → `present`，这是最终权威。
-2. R1 没有给出任何在场名单（空数组）时，才允许 `scene.presence` 或账本补位；否则已知但不在名单中的角色 → `offstage`。
-3. `scene.presence` 若把某人标为 `present`，但 R1 名单非空且不含此人 → 直接 `L4_STATE_INVALID`，不静默放行。
-4. 账本可以记录 `offstage` / `unknown`；账本里的 `present` 不能覆盖 R1 已给出的在场名单。
-5. R1 完全没有 cast list 时，缺记录的角色是 `unknown`，不是 `offstage`。
-6. R1 在场名单里有、但场景 seed 里没写的角色，会被补成 `present`（空知识），不能因为宿主漏写 seed 就把一个真实在场的人从正文里抹掉。
+1. `presenceAuthority: 'complete'` 表示 `presentNpcs` 是完整名单；即使它是空数组，也代表“本场没有 R1 认可的在場者”，所有已知角色为 `offstage`。`complete` 但缺 `presentNpcs` 直接 `L4_STATE_INVALID`。
+2. 省略 `presenceAuthority` 或设为 `'unavailable'` 表示名单未提供/不完整：名单里的角色是 `present`，其余角色是 `unknown`，不是 `offstage`。
+3. 只有 R1 的 `presentNpcs` 能把角色设为 `present`。`scene.presence` 或账本写 `present` 而没有 R1 正向证据时，直接 `L4_STATE_INVALID`。
+4. 空名单不再被解释为“旁路账本可自行补写”的授权；R1 未提供名单时，账本也不能把 `unknown` 提升为 `present`。
+5. R1 在场名单里有、但场景 seed 里没写的角色，会被补成 `present`（空知识），不能因为宿主漏写 seed 就把一个真实在场的人从正文里抹掉。
+6. R1 的 `presentNpcs` 由 `npcPresence` 与 NPC location 交集派生；R1 自身没有区分“确实空场”和“字段解析失败/缺字段”。因此宿主必须显式给出 `presenceAuthority`，L4 不把 R1 的空数组自动当成完整名单。
 
 这不是“多此一举的严格”：如果 L4 账本可以随手把顾九标成在场，它就成了第二套世界状态，L3d 的“谁在场”问题会以另一种形式回来。
 
@@ -130,11 +130,11 @@ NarrativeState {
 |---|---|---|
 | 最近正文 | 最近 3 场原文逐字回传 | 只作声音、意象、动作延续；不是结算事实 |
 | 更早压缩 | 更早场景按“对话/感官/数字/标点”打分，每场最多 2 句，总预算 900 字，最多 64 场 | 只选原文子句，不发明摘要；不是模型摘要 |
-| 线程/声音 | 未关闭线程、旧场声音样本、事实标签 | 线程来自状态；声音样本来自旧场 `voice.samples` |
+| 长期信号 | `MemorySignal`（事件/关系/承诺/债务/伏笔/地点/声音/事实），open 优先 | 不因 recent/64 场窗口溢出而系统性丢弃；由宿主/夹具提供，不由正文自动升格为事实 |
 
-`context()` 返回 `recent`、`olderDigest`、`voiceSamples`、`facts`、`openThreads`。`compactScene` 是确定性启发式，可替换为模型压缩器，但替换后必须保持同一 `MemoryContext` 形状和“不引入新事实”的约束。
+`context()` 返回 `recent`、`olderDigest`、`voiceSamples`、`facts`、`openThreads`、`signals`。`compactScene` 是确定性启发式，可替换为模型压缩器，但替换后必须保持同一 `MemoryContext` 形状和“不引入新事实”的约束。
 
-**生命周期**：`LiteraryMemory` 目前是进程内对象，由适配器实例持有；没有持久化、没有跨存档隔离、没有数据库写入。它是候选能力，不是产品记忆系统。真实接入必须由宿主提供按 save/branch 隔离的存储。
+**生命周期**：L4b.1 已加入 `NarrativeScope` + `NarrativeMemoryStore` 接口和内存实现；`LiteraryMemory` 仍是进程内对象，正式数据库迁移、跨进程锁和跨存档事务尚未做。真实接入必须由宿主按 player/world/save/branch/narrativeVersion 隔离存储，并在存档成功后 commit。
 
 ## 9. 提示词：合同 + 邀请，不是道德清单
 
@@ -147,7 +147,7 @@ NarrativeState {
 - 人物说错话时，trace 标 `lie` / `mistake` / `rumor`，不要为了“正确”把人物改成全知；
 - 除事实边界外，场景细节、对话、节奏、人物反应、比喻、留白、叙事顺序由模型自由决定。
 
-提示词没有“禁用词表”作为文学审查；`玩家/已结算/回执/场次` 是系统词，校验器只防止旁白出戏。引号内的对白会先被剥离，人物说“玩家”不会被误判为旁白系统词。
+提示词没有“禁用词表”作为文学审查；`玩家/已结算/回执/场次` 是系统词，L4b.1 默认只给 soft 提示（`strictSystemTokens` 才恢复 hard 分级），引号内的对白会先被剥离，人物说“玩家”不会被误判为旁白系统词。
 
 ## 10. 校验：确定性、可解释、有明确盲区
 
