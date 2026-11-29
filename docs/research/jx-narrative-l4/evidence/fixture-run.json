@@ -1,0 +1,199 @@
+{
+  "schemaVersion": "jx-narrative-l4-fixture-v1",
+  "note": "Deterministic offline fixture run. No provider API call, no model output, no private holdout.",
+  "scenarios": [
+    {
+      "name": "valid",
+      "providerCalls": 1,
+      "status": "accepted",
+      "proseChars": 119,
+      "promptChars": 1238,
+      "hard": [],
+      "soft": [],
+      "trace": {
+        "present": [
+          "a-ling"
+        ],
+        "mentionedAbsent": [],
+        "speaking": [
+          "a-ling:truth"
+        ],
+        "playerAction": {
+          "intentId": "intent_pay_debt",
+          "status": "completed",
+          "evidence": "你把灵石一枚枚排在柜面上"
+        }
+      }
+    },
+    {
+      "name": "absent-unrepaired",
+      "providerCalls": 1,
+      "status": "rejected",
+      "proseChars": 65,
+      "promptChars": 1238,
+      "hard": [
+        "ABSENT_NAME",
+        "SPEAKER_NOT_PRESENT"
+      ],
+      "soft": [],
+      "trace": {
+        "present": [
+          "a-ling"
+        ],
+        "mentionedAbsent": [],
+        "speaking": [
+          "a-ling:truth",
+          "gu-jiu:truth"
+        ],
+        "playerAction": {
+          "intentId": "intent_pay_debt",
+          "status": "completed",
+          "evidence": "你走到门口"
+        }
+      }
+    },
+    {
+      "name": "absent-repaired",
+      "providerCalls": 2,
+      "status": "repaired",
+      "proseChars": 119,
+      "promptChars": 1238,
+      "hard": [],
+      "soft": [],
+      "trace": {
+        "present": [
+          "a-ling"
+        ],
+        "mentionedAbsent": [],
+        "speaking": [
+          "a-ling:truth"
+        ],
+        "playerAction": {
+          "intentId": "intent_pay_debt",
+          "status": "completed",
+          "evidence": "你把灵石一枚枚排在柜面上"
+        }
+      }
+    },
+    {
+      "name": "knowledge-leak",
+      "providerCalls": 1,
+      "status": "rejected",
+      "proseChars": 47,
+      "promptChars": 1217,
+      "hard": [
+        "KNOWLEDGE_VIOLATION"
+      ],
+      "soft": [],
+      "trace": {
+        "present": [
+          "lu-bo"
+        ],
+        "mentionedAbsent": [],
+        "speaking": [
+          "lu-bo:truth"
+        ],
+        "playerAction": {
+          "intentId": "intent_pay_debt",
+          "status": "completed",
+          "evidence": "陆伯把船篙横在膝上"
+        }
+      }
+    },
+    {
+      "name": "refrain-inversion",
+      "providerCalls": 1,
+      "status": "rejected",
+      "proseChars": 50,
+      "promptChars": 1242,
+      "hard": [
+        "ACTION_INVERSION"
+      ],
+      "soft": [],
+      "trace": {
+        "present": [
+          "a-ling"
+        ],
+        "mentionedAbsent": [],
+        "speaking": [
+          "a-ling:truth"
+        ],
+        "playerAction": {
+          "intentId": "intent_no_promise",
+          "status": "completed",
+          "evidence": "我去替他说"
+        }
+      }
+    },
+    {
+      "name": "resource-mismatch",
+      "providerCalls": 1,
+      "status": "rejected",
+      "proseChars": 41,
+      "promptChars": 1217,
+      "hard": [
+        "RESOURCE_MISMATCH"
+      ],
+      "soft": [],
+      "trace": {
+        "present": [
+          "lu-bo"
+        ],
+        "mentionedAbsent": [],
+        "speaking": [
+          "lu-bo:truth"
+        ],
+        "playerAction": {
+          "intentId": "intent_pay_debt",
+          "status": "completed",
+          "evidence": "你把两块灵石放在船板上"
+        }
+      }
+    },
+    {
+      "name": "person-drift-soft",
+      "providerCalls": 1,
+      "status": "accepted",
+      "proseChars": 44,
+      "promptChars": 1238,
+      "hard": [],
+      "soft": [
+        "VIEWPOINT_DRIFT"
+      ],
+      "trace": {
+        "present": [
+          "a-ling"
+        ],
+        "mentionedAbsent": [],
+        "speaking": [],
+        "playerAction": {
+          "intentId": "intent_pay_debt",
+          "status": "completed",
+          "evidence": "你走进雨里"
+        }
+      }
+    }
+  ],
+  "longRun": {
+    "scenes": 12,
+    "statuses": [
+      "accepted",
+      "accepted",
+      "accepted",
+      "accepted",
+      "accepted",
+      "accepted",
+      "accepted",
+      "accepted",
+      "accepted",
+      "accepted",
+      "accepted",
+      "accepted"
+    ],
+    "memorySize": 12,
+    "recentScenes": 3,
+    "digestChars": 387,
+    "maxPromptChars": 1799,
+    "minPromptChars": 1225
+  }
+}
