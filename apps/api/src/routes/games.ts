@@ -1,5 +1,6 @@
 import { PROLOGUE_V1_CONTENT_PACK } from '@jiuxiao/content/p1-review-candidate';
 import { sceneSpec } from '@jiuxiao/scene';
+import { TurnCommitOutcomeUnknown } from '../services/npc-memory-turn-transaction.js';
 import type { StoryArchive } from '../services/story-archive.js';
 import type { Hono } from 'hono';
 import { ActionIntentSchema, TurnReceiptSchema, type TurnReceipt } from '@jiuxiao/contracts';
@@ -184,6 +185,10 @@ export function mountGames(
       const response = serverTurnHttpResponse(result);
       return c.json(response.body, response.status);
     } catch (error) {
+      if (error instanceof TurnCommitOutcomeUnknown) {
+        return c.json({ code: 'TURN_COMMIT_OUTCOME_UNKNOWN', saveId: error.saveId,
+          requestKey: error.requestKey, recovery: 'query_original_receipt' }, 503);
+      }
       if (error instanceof SaveSchemaNotReadyError) return c.json({ code: 'SAVE_SCHEMA_NOT_READY' }, 503);
       return c.json({ code: 'TURN_UNAVAILABLE' }, 503);
     }

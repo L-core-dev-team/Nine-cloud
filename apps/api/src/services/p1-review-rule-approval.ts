@@ -47,11 +47,11 @@
  */
 export const P1_REVIEW_RULE_APPROVAL = Object.freeze({
   scope: 'p1-review-candidate-v1',
-  bundleSha256: 'sha256:191f0eaec88627562318ca484effffe97540638ae79654fb5357f46d20975cca',
+  bundleSha256: 'sha256:81aef90fedbe634f5b10083d2ec585ba324148b96e45cfa8e9d9945cb77029d4',
   pluginSourceSha256: 'sha256:94c57793bfde874469b81c1d97c914ab5591d628631564679f07d7e3aef83735',
   // LYL explicitly approved the Zod-only non-production identity update on 2026-11-09.
   // See docs/integration/2026-11-09-zod-semantic-approval.md; no rule/content/memory changes.
-  semanticSha256: 'sha256:6c4bb2a5a4c9e0ec033d8fc19de7fc6f425612da93bf51df3a9c02728d117052',
+  semanticSha256: 'sha256:f305b8cf1d5dad46ce7197f9f5fea85b50cc2c9193a8eb2301dc6f18d55c352e',
   ruleVersion: 'prologue-v1-candidate-20261005',
   canonVersion: 'prologue-canon-candidate-20261005',
   actionRulesVersion: 'p1-actions-a4b8fbf7e6120840',
