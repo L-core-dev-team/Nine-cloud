@@ -1,0 +1,26 @@
+{
+  "grid": [
+    160,
+    100
+  ],
+  "eta": 1.8,
+  "steps": 110,
+  "growth_time_s": 1.02,
+  "bolt_cells": 331,
+  "tips": 0,
+  "fractal_dimension": 1.64,
+  "box_counts": [
+    104,
+    32,
+    10,
+    4,
+    1
+  ],
+  "branch_density": 0.0,
+  "visual_bolt": {
+    "paths": 6,
+    "vertices": 112,
+    "main_steps": 72,
+    "jitter_px": 5.0
+  }
+}

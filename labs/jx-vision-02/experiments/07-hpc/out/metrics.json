@@ -1,0 +1,57 @@
+[
+  {
+    "backend": "numpy",
+    "n": 512,
+    "iters": 60,
+    "seconds": 0.13735,
+    "ns_per_cell_iter": 8.732,
+    "residual": 0.001151,
+    "checksum": -1.724
+  },
+  {
+    "backend": "numba",
+    "n": 512,
+    "iters": 60,
+    "seconds": 0.00464,
+    "ns_per_cell_iter": 0.295,
+    "residual": 0.001151,
+    "checksum": -1.724
+  },
+  {
+    "backend": "numpy",
+    "n": 256,
+    "iters": 60,
+    "seconds": 0.02418,
+    "ns_per_cell_iter": 6.149,
+    "residual": 0.002727,
+    "checksum": -3.2404
+  },
+  {
+    "backend": "taichi-cpu",
+    "error": "[Taichi] Starting on arch=x64"
+  },
+  {
+    "backend": "taichi-cuda",
+    "error": "[E 11/28/26 22:51:36.985 58176] [taichi/rhi/cuda/cuda_driver.h:taichi::lang::CUDADriverFunction<void *>::operator ()@92] CUDA Error CUDA_ERROR_ILLEGAL_ADDRESS: "
+  },
+  {
+    "backend": "rust",
+    "n": 512,
+    "iters": 60,
+    "seconds": 0.00273,
+    "ns_per_cell_iter": 0.173,
+    "residual": 0.001151,
+    "checksum": -1.724,
+    "binary_bytes": 172032
+  },
+  {
+    "backend": "rust-wasm",
+    "n": 256,
+    "iters": 60,
+    "seconds": 0.00597,
+    "ns_per_cell_iter": 1.519,
+    "checksum": -2.7588,
+    "wasm_bytes": 1616954,
+    "instantiate_ms": 0.84
+  }
+]

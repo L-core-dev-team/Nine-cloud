@@ -1,0 +1,26 @@
+{
+  "grid": 256,
+  "domain_m": 1024.0,
+  "dx_m": 4.0,
+  "erosion": {
+    "droplets": 120000,
+    "steps": 30,
+    "time_s": 1.25,
+    "eroded_volume_m3": 380107.6,
+    "deposited_volume_m3": 380014.5,
+    "mean_abs_change_m": 0.725,
+    "p99_change_m": 4.06
+  },
+  "hydrology": {
+    "fill_flow_time_s": 0.25,
+    "river_threshold_cells": 200,
+    "river_area_km2": 0.045,
+    "drainage_density_km_per_km2": 10.8,
+    "max_strahler": 3
+  },
+  "vegetation": {
+    "suitable_fraction": 0.554,
+    "mean_suitability": 0.522
+  },
+  "total_s": 1.63
+}

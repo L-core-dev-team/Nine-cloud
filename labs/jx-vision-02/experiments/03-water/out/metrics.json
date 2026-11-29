@@ -1,0 +1,49 @@
+{
+  "gerstner": {
+    "waves": 12,
+    "rms_height_m": 0.2199,
+    "max_height_m": 0.7187,
+    "min_jacobian": 0.4877,
+    "fold_fraction": 0.0,
+    "max_slope": 1.135
+  },
+  "fft": {
+    "n": 256,
+    "rms_height_m": 0.35,
+    "max_height_m": 0.791,
+    "max_slope": 0.386,
+    "mean_slope": 0.103,
+    "fft_time_s": 0.0133
+  },
+  "river": {
+    "Q_m3s": 18.0,
+    "S0": 0.0012,
+    "b_m": 7.0,
+    "n": 0.03,
+    "normal_depth_m": 1.927,
+    "downstream_depth_m": 2.2,
+    "depth_at_1km_clear_m": 1.976,
+    "depth_at_1km_silted_m": 2.849,
+    "backwater_rise_1km_m": 0.872,
+    "normal_depth_silted_m": 3.034,
+    "regime": "M1 壅水（y>yn）"
+  },
+  "caustics": {
+    "mean": 1.0,
+    "max": 5.899428010804205,
+    "p99": 3.6354087155329426,
+    "frac_gt2": 0.11981201171875,
+    "frac_lt05": 0.3141632080078125,
+    "fresnel_mean": 0.07146768830023506,
+    "cosi_mean": 0.5886073365707903
+  },
+  "caustics_t14": {
+    "max": 6.546,
+    "frac_gt2": 0.1221
+  },
+  "cost": {
+    "gerstner_256_12waves_ms": null,
+    "fft_256_ms": 13.34,
+    "total_s": 0.19
+  }
+}
