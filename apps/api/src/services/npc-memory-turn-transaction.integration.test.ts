@@ -231,7 +231,7 @@ suite('PostgresNpcMemoryTurnRepository (TEST_DATABASE_URL)', () => {
     const recallOwnerId = 's4-owner-' + randomUUID();
     const recallSaveId = 's4-save-' + randomUUID();
     const recallEventId = randomUUID();
-    const recallNpcId = 'npc-s4-recall';
+    const recallNpcId = 'npc_cenjiu';
     const grantId = [recallSaveId, 'root', recallEventId, recallNpcId].map(part => `${part.length}:${part}`).join('');
     const recallPolicy = {
       mode: 'continue', policyVersion: NPC_MEMORY_RECALL_POLICY.retrievalVersion, schemaVersion: 1,
@@ -250,7 +250,7 @@ suite('PostgresNpcMemoryTurnRepository (TEST_DATABASE_URL)', () => {
       'VALUES ($1, $2, 2, 2, $3, $4, $5, $6, $7::jsonb, $8::jsonb)',
       [recallSaveId, recallOwnerId, 'canon-test-v1', 'rules-test-v1', recallPolicy.policyVersion, 'continue',
         JSON.stringify(recallPolicy),
-        JSON.stringify({ playerId: 'player-s4-test', locationId: 'ferry', elapsedMinutes: 30, facts: { gameMinute: 30 } })],
+        JSON.stringify({ playerId: 'player-s4-test', locationId: 'loc_luhuadu', elapsedMinutes: 30, facts: { gameMinute: 30, npcPresence: [recallNpcId] } })],
     );
     await pool.query(
       'INSERT INTO turn_events ' +
@@ -324,7 +324,7 @@ suite('PostgresNpcMemoryTurnRepository (TEST_DATABASE_URL)', () => {
         '(id, owner_id, revision, schema_version, canon_version, rule_version, memory_policy_version, memory_mode, memory_policy, snapshot) ' +
         'VALUES ($1, $2, 2, 2, $3, $4, $5, \'forgetting\', $6::jsonb, $7::jsonb)',
         [saveId, recallOwnerId, 'canon-test-v1', 'rules-test-v1', String(policy.policyVersion),
-          JSON.stringify(policy), JSON.stringify({ playerId: 'player-s4-test', locationId: 'ferry', elapsedMinutes: gameMinute, facts: { gameMinute } })],
+          JSON.stringify(policy), JSON.stringify({ playerId: 'player-s4-test', locationId: 'loc_luhuadu', elapsedMinutes: gameMinute, facts: { gameMinute, npcPresence: [recallNpcId] } })],
       );
       return saveId;
     };
