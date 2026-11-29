@@ -160,7 +160,7 @@ node scripts/experiments/jx-literary-v2/live-runner.mjs --live
 
 **key 的最简配置**：只需在本机当前会话设置 `NARRATIVE_KEY_STORY`（PowerShell 如上）；运行器只从 `env` 读取，不落盘、不进仓库、不写日志。若希望在多会话复用，可用 `setx NARRATIVE_KEY_STORY "<key>"` 写入用户环境变量；不要把 key 写进任何 `.env` 或提交文件。作者只需提供 key 本身与"授权 72 次、硬上限 ¥5"这句确认，其余变量照抄上表。
 
-**盲评入口**：评阅者只读 `evidence/live-packet.json`（由 `blind-packet.mjs` 从 journal 生成：含 `output`、场次、随机标签，无 arm/track/sample）。按 `evaluation-v2.md` 双遍盲读评分后，作者用仓库外密钥揭盲。第一批只用于验证运行有效性；不得据其文笔临时改候选再计入同一实验。
+**盲评入口**：评阅者只读 `evidence/live-packet.json`（由 `blind-packet.mjs` 从 journal 生成）。包内有两种读法：**轨迹视图**——`T1`/`T2` 是每条实验臂的固定匿名标签，各覆盖 1..6 场，评阅者可连续通读同一条轨迹，不跨臂混读；**逐场视图**——同一 `pairId`、同一 `scene` 下的 `A`/`B` 逐场随机，供成对比较，且与 `T` 标签互不对应。两种视图都不含 arm/track/sample。揭盲映射写在密钥同目录（仓库外）；显式 `--map` 指向仓库内会以 `BLIND_MAP_INSIDE_REPOSITORY` 拒绝且不写任何文件。按 `evaluation-v2.md` 双遍盲读评分后，作者用该映射揭盲。第一批只用于验证运行有效性；不得据其文笔临时改候选再计入同一实验。
 
 **公开后限制**：`frozen-holdout.json` 已随 Draft PR 公开，不再是未公开盲题。用它跑通流程可以；要作为采用证据，须另备新 holdout（本文未创作，避免同一作者既出题又评阅）。
 
@@ -201,4 +201,5 @@ node scripts/experiments/jx-literary-v2/live-runner.mjs --live
 - 未合并 main、未部署、未改生产默认。
 - 未读、未改 R1（#127）与映界。
 - 未重跑全仓库 e2e；CI 偶发项以 PR 检查页为准。
+- 未接管、未修改、未阻塞 JX-VISION-02（UI / 美术 / 全栈）。文学专项与它是两项独立任务：本专项只走 L0–L5 文学路线，不进入视觉与游戏工程的执行方案，也不占用其排期。
 - 未宣称文学指导"已提升"——候选只证明离线可行、运行器只证明能执行纪律；提升与否只能由 L3b + 独立盲读回答。

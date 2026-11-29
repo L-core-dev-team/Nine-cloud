@@ -155,3 +155,9 @@ node scripts/experiments/jx-literary-v2/degradation-probes.mjs
 `blind-packet.mjs`：合成 journal（1 对 × 6 场 × 2 arm）生成 `ANONYMISED_UNREVIEWED` 包，逐场 A/B 互斥，泄漏检测 `leaks=false`，映射写仓库外。
 
 真实生成：**LIVE_NOT_RUN**。未调用任何付费 API。
+
+### L3b-r2 盲评包（2026-11-29）
+
+`blind-packet.mjs` 升为 packet v2：轨迹视图 `T1`/`T2` 固定覆盖同一臂 1..6 场（可连续通读，不跨臂混读），逐场视图 `A`/`B` 逐场随机、与 `T` 标签互不对应；两种视图均不含 arm/track/sample。
+
+`blind-packet.selftest.mjs`：**4/4**，纯函数、无文件、无网络。覆盖：每条轨迹恰 6 场且只含一臂；两条轨迹属于不同臂；逐场两变体、标签互斥；缺场被标为 `complete=false` 并给出 `missingScenes`，不并入另一臂；揭盲映射（含显式 `--map`）指向仓库根、`docs/research`、`dist`、仓库根本身均以 `BLIND_MAP_INSIDE_REPOSITORY` 拒绝且不落盘；仓库外路径通过。CLI 实测：仓库内 `--map` → 退出 1、无文件生成；正常路径 → `ANONYMISED_UNREVIEWED`、2 条轨迹、12 变体、`leaks=false`。
