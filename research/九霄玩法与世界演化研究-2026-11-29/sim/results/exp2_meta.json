@@ -1,0 +1,55 @@
+{
+  "n_players": 1200,
+  "years": 100,
+  "realm_order": [
+    "炼气",
+    "筑基",
+    "结丹",
+    "元婴",
+    "化神"
+  ],
+  "summary": [
+    {
+      "strategy": "adaptive",
+      "mean_realm": 1.8441666666666667,
+      "max_realm": 4,
+      "attempts": 18.930833333333332,
+      "failures": 17.086666666666666,
+      "new_path_rate": 0.5091666666666667,
+      "damage": 10.956666666666667,
+      "xinjing": 3.3241666666666667
+    },
+    {
+      "strategy": "eager",
+      "mean_realm": 1.7433333333333334,
+      "max_realm": 4,
+      "attempts": 27.034166666666668,
+      "failures": 25.29083333333333,
+      "new_path_rate": 0.5408333333333334,
+      "damage": 17.015833333333337,
+      "xinjing": 5.090333333333334
+    },
+    {
+      "strategy": "prepare",
+      "mean_realm": 2.098333333333333,
+      "max_realm": 4,
+      "attempts": 16.524166666666666,
+      "failures": 14.425833333333333,
+      "new_path_rate": 0.5916666666666667,
+      "damage": 9.793333333333333,
+      "xinjing": 2.7361666666666666
+    },
+    {
+      "strategy": "wait",
+      "mean_realm": 2.1425,
+      "max_realm": 4,
+      "attempts": 22.284166666666668,
+      "failures": 20.141666666666666,
+      "new_path_rate": 0.6283333333333333,
+      "damage": 13.825,
+      "xinjing": 4.0304166666666665
+    }
+  ],
+  "primary_outcome": "每个策略的最终境界/尝试次数/失败后新路径比例",
+  "note": "数值为候选参数，不是平衡定案。"
+}
