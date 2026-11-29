@@ -8,6 +8,7 @@ const { once } = require('node:events');
 const net = require('node:net');
 const { readFile } = require('node:fs/promises');
 const { join, resolve } = require('node:path');
+const { chromium } = require('playwright');
 const { setTimeout: delay } = require('node:timers/promises');
 
 const root = resolve(__dirname, '../..');
@@ -85,7 +86,7 @@ async function main() {
   const token = randomBytes(32).toString('base64url');
   const secret = randomBytes(32).toString('hex');
   const headers = { 'content-type': 'application/json', cookie: 'jx_session=' + token, origin };
-  let child;
+  let child, web, browser;
   let seeded = false;
 
   async function boot(v11) {
@@ -167,6 +168,7 @@ async function main() {
     assert.deepEqual(await stored(old), oldStored, 'Old receipt retry must not advance historical state');
 
     const oldRead = await request('/api/games/' + old.saveId, 200);
+    await request('/api/games/' + old.saveId + '/canon', 404);
     const oldFollowUp = intent(oldRead.save, 'observe', { targetId: 'obstacle_rockslide', method: 'scan' });
     assert.equal((await turn(oldFollowUp)).rulesVersion, legacyRule);
     const oldAfter = await stored(old);
@@ -181,10 +183,21 @@ async function main() {
     assert.notEqual(fresh.canonVersion, old.canonVersion);
     const rawCanon = await readFile(join(root, 'packages/content/src/canon-runtime-v1.1-candidate.json'));
     assert.equal(fresh.canonArtifactHash, 'sha256:' + createHash('sha256').update(rawCanon).digest('hex'));
+    const canon = await request('/api/games/' + fresh.saveId + '/canon', 200);
+    assert.equal(canon.activeVersion, '1.1-candidate');
+    assert.equal(canon.artifactHash, fresh.canonArtifactHash);
+    assert.deepEqual(canon.entries, JSON.parse(rawCanon.toString('utf8')).entries);
+    const unseen = await request('/api/games/' + fresh.saveId + '/view', 200);
+    assert.deepEqual(unseen.knownFacts, []);
+
 
     const freshAction = intent(fresh, 'observe', { targetId: 'obj_ferry', method: 'scan' });
     const freshReceipt = await turn(freshAction);
     assert.equal(freshReceipt.rulesVersion, nextRule);
+    const seen = await request('/api/games/' + fresh.saveId + '/view', 200);
+    assert.deepEqual(seen.knownFacts, [{ id: 'clue_ferry_stuck', label: '渡槽淤浅' }]);
+    assert(seen.sceneSpec.anchors.some(anchor => anchor.factId === 'clue_ferry_stuck'));
+
     const freshStored = await stored(fresh);
     assert.deepEqual(await turn(freshAction, true), freshReceipt);
     assert.deepEqual(await stored(fresh), freshStored);
@@ -194,9 +207,40 @@ async function main() {
       'SELECT save_id, count(*)::int AS requests FROM turn_requests WHERE save_id=ANY($1::text[]) GROUP BY save_id',
       [[old.saveId, fresh.saveId]]);
     assert.deepEqual(new Map(counts.rows.map(row => [row.save_id, row.requests])), new Map([[old.saveId, 2], [fresh.saveId, 1]]));
-    console.log('Prologue compatibility passed: old save resumed after API restart, new save bound to v1.1 Canon, three committed requests, both retry receipts unchanged.');
+    const webPort = await apiPort();
+    const webOrigin = 'http://127.0.0.1:' + webPort;
+    const webRoot = join(root, 'apps/web');
+    let webLogs = '';
+    web = spawn(process.execPath, [join(webRoot, 'node_modules/vite/bin/vite.js'),
+      'preview', '--host', '127.0.0.1', '--port', String(webPort), '--strictPort'], {
+      cwd: webRoot, windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'],
+      env: { ...syntheticEnvironment, JIUXIAO_API_TARGET: origin },
+    });
+    web.stderr.on('data', chunk => { webLogs = (webLogs + chunk.toString()).slice(-8000); });
+    await ready(webOrigin, web, () => webLogs);
+    const browserExecutable = process.env.PLAYWRIGHT_BROWSER_EXECUTABLE;
+    browser = await chromium.launch(browserExecutable ? { executablePath: browserExecutable } : {});
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await context.addCookies([{ name: 'jx_session', value: token, url: webOrigin, httpOnly: true }]);
+    const page = await context.newPage();
+    for (const save of [fresh, old]) {
+      await page.goto(webOrigin + '/game/' + save.saveId);
+      await page.locator('.story-help summary').click();
+      await page.getByRole('button', { name: '阅读世界资料' }).click();
+      await page.getByRole('heading', { name: '世界设定', exact: true }).waitFor();
+      const candidate = page.getByText('当前存档使用 Canon 1.1 审阅候选。', { exact: true });
+      if (save === fresh) await candidate.waitFor();
+      else await page.getByText('正文收录已审核设定；画卷另列视觉素材，二者各守其界。', { exact: true }).waitFor();
+      await page.locator('.worldbook-entry-title').first().waitFor();
+      assert.equal(await candidate.count(), save === fresh ? 1 : 0);
+      await page.getByRole('button', { name: '返回当前行旅' }).click();
+      await page.waitForURL(webOrigin + '/game/' + save.saveId);
+    }
+    console.log('Prologue compatibility passed: mixed saved rules, idempotent receipts and the correct Canon reader in Chromium.');
   } finally {
     try {
+      await browser?.close();
+      await stop(web);
       await stop(child);
       if (seeded) await removeFixture(pool, owner);
     } finally {

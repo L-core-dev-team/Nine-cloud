@@ -36,7 +36,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
-function validateCanonRuntime(value: unknown): CanonRuntime {
+export function validateCanonRuntime(value: unknown): CanonRuntime {
   if (!isRecord(value) || value.schemaVersion !== 1 || typeof value.activeVersion !== 'string'
     || !value.activeVersion.trim() || !Array.isArray(value.entries)) {
     throw new Error('Invalid public Canon runtime manifest');
@@ -91,9 +91,13 @@ const fold = (value: string) => value.normalize('NFKC').toLocaleLowerCase('zh-CN
   .replace(/[\s\p{P}\p{S}]+/gu, '');
 
 export function searchCanonRuntime(query: string): CanonRuntimeEntry[] {
+  return searchCanonEntries(canonRuntimeEntries, query);
+}
+
+export function searchCanonEntries(entries: readonly CanonRuntimeEntry[], query: string): CanonRuntimeEntry[] {
   const needle = fold(query.trim());
-  if (!needle) return [...canonRuntimeEntries];
-  return canonRuntimeEntries.filter(entry => fold([
+  if (!needle) return [...entries];
+  return entries.filter(entry => fold([
     entry.title,
     entry.content,
     ...(entry.sections ?? []).flatMap(section => [section.title, section.content]),

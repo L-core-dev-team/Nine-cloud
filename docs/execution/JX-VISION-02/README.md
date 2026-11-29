@@ -102,11 +102,19 @@ git status --short --branch
 
 阶段顺序以作者最新指令为准。E0、E1–E1.2 已交付。新 Business 的 Sol Xhigh 执行 E2、R1；原 Plus 的 Astra Xhigh 独立终审 R1。随后为 Business Astra Xhigh 做 R2，Plus Astra Xhigh 审 R2，Business Sol High/Xhigh 做 R3，Business Astra Xhigh 做 R4，Business Astra/Sol 做 R5，最后由 Astra 最高可用强度完成总验收。本轮结束点为 R1 整体达到验收条件并交独立终审。
 
-## 7. E2 接续与 R1 当前工程断点
+## 7. E2 接续与 R1 独立终审入口
 
-- **E2 PASS。** 已核对 #127、#128（E1.2 `7b32abe9`）、恢复分支与同一阶段的 CI。独立复跑发现固定种子可能命中生图缓存，改用逐次种子，实跑 8 步采样并解码输出。新 Full Strict 20/20，退出 0；原 N1–N9、新 N10 与 P1 退出码符合预期。共核对实际加载路径 14 个 safetensors 的结构，SDXL/ControlNet、FLUX 与 Wan 的代表性 7 文件重算 SHA。三维资产质量、RenderDoc、Material Maker 完整出图及高分辨率 Qwen 仍各自待验。工具线 [PR #128](https://github.com/L-core-dev-team/Nine-cloud/pull/128)。选用独立环境分支与 R1 执行线，生产部署和迁移各按实际验收执行。
-- **R1-B 首批候选。** 增加只读 `/api/games/:saveId/view`，按已知线索、地点和在场 NPC 发出 WorldView。兼容存档信封、回执恢复、故事页及两处提交从服务端过滤内部字段，响应公开 `visibleEvents`、`visibleDelta`。Node 模型调度仅收到投影回执。跨 owner、未来线索及内部字段负例在 Hono 边界执行。账号数据导出、建议与已部署镜像的完整端到端收口仍待检查。
-- **R1-D 入站边界。** 两个回合路由拒绝非 UUID 的 `clarificationOf`，旧回执和历史域契约继续保留字符串。规则新版本、旧 Canon 的并行路由仍在范围内。
-- **R1-E 场景基础候选。** `packages/scene` 消费可见事实，复用 `packages/world` 天时计算。只对可见对象绑定已学事实，为三档视口提供安全区和文本兜底。世界坐标由正式镜头资产绑定，R2 的几何、天气和视觉验收尚待完成。
-- Windows（Node 24、pnpm 11.19、隔离 PG17）实跑工作区类型、构建、认证 P1 浏览器旅程及 55 个数据库集成用例。路由与 SceneSpec 定向验证亦通过。最终结论须以当前 head 同一 CI 的检查为准。
-- **后续施工顺序。** 接收独立门禁恢复和滚动复验，再接证物指纹、叙述任务与 T1 隔离流程、P2 增量、规则/Canon 双版本。按 handoff/08 补齐安全、回放和历史规则兼容。R1 终审和 R2 尚未开始。
+**E2 已通过，R1 候选待执行线整体验收及独立终审。** 当前的工程工作树以 §6 核对。CI 以 PR #127 当前 head 对应的检查为准。较早的失败与局部工作树证据保留在各自日期和提交下。
+
+| 范围 | 候选实现与已核验证据 | 终审重点和外部边界 |
+| --- | --- | --- |
+| E2 | 独立环境复跑 Full Strict 20/20、exit 0，N1–N10 和 P1 全过。ComfyUI 换种子实际采样 8 步，解码新图。14 份 safetensors 结构通过，7 份生效权重 SHA 重算，CUDA、WSL CUDA、Blender OptiX、GLB、KTX2、FFmpeg 均实测。E1.2 与 E2 说明由 `e21b6a97` 整合至执行树。 | [E2 证据](e1/e2-acceptance.md)。原 #128 保留独立，生产无变更。高分辨率 Qwen、完整材质出图、RenderDoc 等按 R2 相应实验验收。 |
+| R1-A 门禁和 X14 | 恢复提交 `bc534a33` 的内容经检验移植，构建、双发布物扫描、契约快照、旧档往返、依赖审计、响应头、隔离测试库、密钥扫描及反例均接入日常命令和 CI。14 份冻结文件仍符合锁，全量回放保留。 | 查看 [CI](../../../.github/workflows/ci.yml)、[基线约定](migrations/contract-snapshot-baseline.md)、[repin 记录](p1-repin-log.md)。CodeQL 曾发现密钥扫描器可回显环境提供的可执行路径，已去除原始工具输出和环境值，保留受限数量和非零退出。渲染依赖登记与首次引入 three.js 同 PR。 |
+| R1-B 玩家可见性 | `WorldView`、可见增量与事件在 API 输出构造。创建、读取、回执恢复、故事、账户导出及外部模型入口过滤内部状态。证物引用只能选已知事实，去重排序参与幂等，规则和回放不读取引用片段。 | [ADR 0012](../../adr/0012-回合证物与可见性边界.md)。核对真实 JSON、未知/远处 NPC、隐藏线索、同键更换证物和跨账户负例。 |
+| R1-C 叙述 | 待签 T1 隔离组合复用提交事务、writer fence、租约与发布。提交后立即返回稳定句柄，浏览器以同一回合身份只读领取正文。隔离 PG 11/11 覆盖并发、重复提交、续领、过期 attempt、所有权及删除回读。 | [待签组合与历史依据](../../integration/remaining-closeout-20261119/CLOSEOUT.md)。T1 新路径只用确定性渲染；现有生产默认路径继续按原宿主策略运行。真实模型接入 T1、逐段引用审阅和上线批准仍待。 |
+| R1-D 版本与存档 | P1 14 项冻结摘要保留。v1.1 独立修 1、5、6，HTTP 边界修 2。实测同一隔离 PG 的旧版、新版确认、重试和重新启动。候选 worldbook 只由对应存档读取，实际摘要与浏览器内容均验证。服务器事件链增量与迁移 0030 保留。P2 独立 Chromium 实测 100 回合的 reducer 调用从 5150 降至 167，并覆盖跨标签 CAS、旧 IDB 和完整导出。 | [兼容与 Canon](migrations/prologue-v1.1-canon-candidate.md)。P2 会话加速沿用已验证前缀；保持头与记录数的旧行直接篡改，到周期全审、重载或导出才拒绝。R1 v1.1 为隔离候选，正式 Canon 与批准仍按原有流程。 |
+| R1-E 场景 | `packages/scene` 根据实际游戏时钟调用 `packages/world`，返回日月、场景与三视口安全区，已知事实绑定当前可见对象。无渲染仍可读取文字替代。 | R2 从真实玩家旅程的 SceneSpec 开始，将对象 ID 绑定经过核验的镜头资产和空间坐标，先做 X1(b)、X2、X3；R1 未加入实时渲染器或艺术竖切片。 |
+| R1-F 历史回归 | 原构建在模拟同一任务内滚动再触发字体加载时从 280 px 归零。修复后独立 Windows 双视口和真实完整 foundation 通过。大厅夜间动画背景由 3.3:1 左右恢复至现行对比度门禁通过。 | 历史 Linux 云档点击超时未复现，隔离 Mailpit + PG + Windows 浏览器 4 次通过。保留原断言，继续看同 head CI。 |
+| R1-G 验收与上线 | 隔离 PostgreSQL 集成、迁移升级和逻辑恢复、旧 P1 浏览器旅程、T1 组合和双版本候选已分别在执行线上验证。Windows 测试记录与 GitHub 同一 head 的检查分开查看。 | 真账号邮件、真实 Turnstile、零配置陌生玩家验收、生产 0030/新宿主批准、T1 正式准入、保留期限及备份政策均留待各自证据。当前 PR 为候选。 |
+
+**Astra 的审查顺序**。先核对 PR head 的 CI 和环境验收，再复查双版本实际宿主、旧档兼容、隐藏事实负例、证物幂等、T1 队列与删除围栏、P2 审计边界，最后用冻结规则、视口、L0–L5 接口和作者裁决检查 R2 输入。后续阶段使用 §6 安排。

@@ -11,7 +11,7 @@ R1-1.1 继承现行序章规则引擎、时间、NPC 见证与记忆模式。新
 
 ## 复现
 
-在项目根目录运行这些命令。本机检查四条候选路径、Canon 两项及旧规则回放。最后以 PR 同一提交的全套验证为准。
+设置 `NODE_ENV=test` 与 `JIUXIAO_PROLOGUE_V11_REVIEW=true` 可在隔离宿主创建新规则档。拥有该档的会话可通过浏览器从行旅读取实际绑定 Canon，旧档进入正式世界书。在项目根目录运行这些命令。本机检查四条候选路径、Canon 两项及旧规则回放。最后以 PR 同一提交的全套验证为准。
 
 ~~~sh
 node scripts/build-canon-runtime.mjs --check

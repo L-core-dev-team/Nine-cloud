@@ -33,6 +33,7 @@ export function mountGames(
       const raw = await readReceipt(owner, game.save.saveId, c.req.param('key'));
       const receipt = raw ? TurnReceiptSchema.parse(raw) : null;
       if (receipt && (receipt.saveId !== game.save.saveId || receipt.idempotencyKey !== c.req.param('key'))) throw Error('INVALID_RECEIPT');
+      c.header('Cache-Control', 'private, no-store');
       return c.json({ status: receipt ? 'confirmed' : 'unknown', receipt: receipt ? playerReceipt(receipt) : null, revision: game.save.revision });
     } catch { return c.json({ code: 'GAME_UNAVAILABLE' }, 503); }
   });
@@ -50,6 +51,17 @@ export function mountGames(
       if (error instanceof SaveSchemaNotReadyError) return c.json({ code: 'SAVE_SCHEMA_NOT_READY' }, 503);
       return c.json({ code: 'GAME_UNAVAILABLE' }, 503);
     }
+  });
+
+  app.get('/api/games/:saveId/canon', async c => {
+    const owner = await resolveOwner(c.req.raw, c.req.header('x-jiuxiao-account'), auth);
+    if (!owner) return c.json({ code: 'UNAUTHENTICATED' }, 401);
+    try {
+      const canon = await service.readCandidateCanon(owner, c.req.param('saveId'));
+      if (!canon) return c.json({ code: 'NOT_FOUND' }, 404);
+      c.header('Cache-Control', 'private, no-store');
+      return c.json(canon);
+    } catch { return c.json({ code: 'CANON_UNAVAILABLE' }, 503); }
   });
 
   app.get('/api/games/:saveId/view', async c => {

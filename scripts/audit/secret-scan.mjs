@@ -32,9 +32,9 @@ function fail(message) {
 }
 
 const version = spawnSync(bin, ['version'], { encoding: 'utf8' });
-if (version.status !== 0) fail(`gitleaks is not installed (looked for ${bin}); install the pinned ${GITLEAKS_VERSION} release.`);
+if (version.status !== 0) fail(`gitleaks could not start. Install the pinned ${GITLEAKS_VERSION} release.`);
 if (version.stdout.trim().replace(/^v/, '') !== GITLEAKS_VERSION) {
-  fail(`expected gitleaks ${GITLEAKS_VERSION}, found ${version.stdout.trim()}; the allowlist in .gitleaks.toml is reviewed against that release.`);
+  fail(`gitleaks must match pinned release ${GITLEAKS_VERSION}.`);
 }
 
 let logOpts;
@@ -43,7 +43,7 @@ if (full) {
   logOpts = '--all';
   label = 'all refs';
 } else {
-  const head = git('rev-parse', '--verify', `${option('--head') ?? process.env.SECRET_SCAN_HEAD ?? 'HEAD'}^{commit}`);
+  const head = git('rev-parse', '--verify', '--end-of-options', `${option('--head') ?? process.env.SECRET_SCAN_HEAD ?? 'HEAD'}^{commit}`);
   if (!head) fail('head commit is not available.');
   const requestedBase = option('--base') ?? process.env.SECRET_SCAN_BASE ?? 'origin/main';
   if (!requestedBase || /^0+$/.test(requestedBase)) {
@@ -51,10 +51,10 @@ if (full) {
     logOpts = `-1 ${head}`;
     label = `${head.slice(0, 12)} (new ref)`;
   } else {
-    const base = git('rev-parse', '--verify', `${requestedBase}^{commit}`);
+    const base = git('rev-parse', '--verify', '--end-of-options', `${requestedBase}^{commit}`);
     if (!base) fail(`base ${requestedBase} is not available; fetch full history (actions/checkout fetch-depth: 0).`);
     const mergeBase = git('merge-base', base, head);
-    if (!mergeBase) fail(`no merge base between ${requestedBase} and ${head}.`);
+    if (!mergeBase) fail('no merge base between the selected commits.');
     logOpts = `${mergeBase}..${head}`;
     label = `${mergeBase.slice(0, 12)}..${head.slice(0, 12)}`;
   }
@@ -67,6 +67,7 @@ const scan = spawnSync(bin, [
   root,
 ], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 const output = (scan.stdout ?? '') + (scan.stderr ?? '');
-process.stdout.write(output.replace(/\u001b\[[0-9;]*m/g, ''));
+const count = /leaks found: ([0-9]+)(?:\D|$)/i.exec(output)?.[1];
+if (count !== undefined) console.log(`leaks found: ${Number(count)}`);
 if (scan.status !== 0) fail(`gitleaks reported findings or an error in ${label} (exit ${scan.status}). Do not paste the value anywhere; rotate any real secret, and allowlist only a proven false positive in .gitleaks.toml with a reason.`);
 console.log(`Secret scan passed: gitleaks ${GITLEAKS_VERSION} found no leaks in ${label}.`);

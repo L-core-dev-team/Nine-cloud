@@ -7,6 +7,7 @@ import type { prepareTurnRuntime } from './turn-runtime.js';
 import {approvedPlayerActions,approvedLabel} from './approved-player-actions.js';
 import { createP1SaveMemoryPolicy } from './p1-memory-policy.js';
 import { PROLOGUE_V1_CONTENT_PACK } from '@jiuxiao/content/p1-review-candidate';
+import { validateCanonRuntime } from '@jiuxiao/content/worldbook';
 import { PROLOGUE_V11_CANON_VERSION, PROLOGUE_V11_RULE_VERSION } from '@jiuxiao/content/prologue-v11';
 import { P1_REVIEW_RULE_APPROVAL } from './p1-review-rule-approval.js';
 import { isCharacterProfile, type CharacterProfile } from '../../../../packages/contracts/dist/character-profile.js';
@@ -54,6 +55,19 @@ export class AuthoritativeGameService {
   const characterProfile = await this.repository.getProfileForOwner?.(ownerId,saveId);
   return {status:'ready',save,...(characterProfile ? {characterProfile} : {}),latestReceipt,scene:{location:approvedLabel(save.state.locationId)??'当前场景',inventory:Array.isArray(save.state.facts.inventory)?save.state.facts.inventory.flatMap(item=>{if(!item||typeof item!=='object'||!('itemId' in item)||typeof item.itemId!=='string'||!('quantity' in item)||typeof item.quantity!=='number')return [];const name=approvedLabel(item.itemId);return name?[{name,quantity:item.quantity}]:[];}):[]},opening:Array.isArray(opening)?opening.filter((line):line is string=>typeof line==='string'):[]} as const;
  }
+ async readCandidateCanon(ownerId: string, saveId: string) {
+  if (process.env.NODE_ENV === 'production') return null;
+  const stored = await this.repository.getForOwner(ownerId, saveId);
+  if (!stored || stored.state.facts.archiveKind === 'local-untrusted-v1') return null;
+  const save = SaveEnvelopeSchema.parse(stored);
+  if (save.schemaVersion !== 3 || save.ruleVersion !== PROLOGUE_V11_RULE_VERSION ||
+      !selectGameRuntime(save, this.runtime, this.compatibility)) return null;
+  const bytes = await readFile(v11Artifact);
+  const actual = 'sha256:' + createHash('sha256').update(bytes).digest('hex');
+  if (actual !== save.canonArtifactHash) throw new Error('CANON_ARTIFACT_MISMATCH');
+  return { ...validateCanonRuntime(JSON.parse(bytes.toString('utf8'))), artifactHash: actual };
+ }
+
  async actionSuggestions(ownerId:string,saveId:string){
   if(!this.runtime&&!this.compatibility.length)return {status:'rules_not_ready'} as const;
   const stored=await this.repository.getForOwner(ownerId,saveId);

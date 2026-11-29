@@ -78,10 +78,25 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
     return()=>{abort.current.abort();channel?.close();window.removeEventListener('focus',check);document.removeEventListener('visibilitychange',check);};
   },[]);
 
+  const narrationReads = useRef(new Set<string>());
   const sending = useRef(false);
   const resultRegion = useRef<HTMLElement>(null);
   const presentingReceipt = useRef<string | null>(null);
   const [notice, setNotice] = useState('正在读取服务端存档……');
+  const refreshNarration = useCallback((confirmed: TurnReceipt) => {
+    const turnId = confirmed.idempotencyKey;
+    if (narrationReads.current.has(turnId) || confirmed.decision.status !== 'accepted') return;
+    narrationReads.current.add(turnId);
+    const signal = abort.current.signal;
+    void readPublishedNarrative(gameRequest, saveId, turnId, signal)
+      .then(published => {
+        if (signal.aborted) return;
+        if (published) setHistory(previous => mergeHistory(previous, [{ receipt: confirmed, ...published }]));
+        else if (presentingReceipt.current === turnId) setNarrative('行动已结算，正文可稍后刷新读取。');
+      }).catch(() => {
+        if (!signal.aborted && presentingReceipt.current === turnId) setNarrative('行动已结算，正文暂时无法读取。');
+      }).finally(() => { narrationReads.current.delete(turnId); });
+  }, [gameRequest, saveId]);
   // P3 cache uses API/account/save scope; legacy draft is read only during owned-save migration.
   const changeText=(value:string)=>{setText(value);const current=bridge.current;if(current)void current.edit(value).then(()=>current.ready()).catch(()=>{setCacheReady(false);setNotice('草稿未保存：本机存储不可用或另一页面已修改。请保留输入并重新进入核对，当前不能提交。');});};
   const rememberPosition=useCallback((position:ReadingPosition)=>{void bridge.current?.remember(position).catch(()=>setNotice('阅读位置暂未保存，服务端进度不受影响。'));},[]);
@@ -141,6 +156,7 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
       if (prior.saveId !== saveId || prior.resultingRevision > next.revision) throw new Error('INVALID_GAME_RESPONSE');
       setReceipt(prior);
       setNarrative('这次行动已经确认，原剧情文字暂未读取。可重试读取存档，不会再次执行行动。');
+      refreshNarration(prior);
     }
     let nextRulesUnavailable = false;
     let nextSuggestionsUnavailable = false;
@@ -162,7 +178,7 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
     setRulesUnavailable(nextRulesUnavailable);
     setSaveNeedsRefresh(false);
     return { save: next, rulesUnavailable: nextRulesUnavailable, suggestionsUnavailable: nextSuggestionsUnavailable } satisfies RefreshOutcome & { save: SaveEnvelope };
-  }, [saveId,gameRequest]);
+  }, [saveId,gameRequest,refreshNarration]);
 
   useEffect(() => {
     let active = true;
@@ -279,12 +295,7 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
       if(decision.status==='accepted') {
         const received=typeof resultNarrative?.text==='string'?resultNarrative.text:null;
         setHistory(previous=>mergeHistory(previous,[{receipt:nextReceipt,text:received,source:typeof resultNarrative?.source==='string'?resultNarrative.source:null}]));
-        if (narrativePending) {
-          void readPublishedNarrative(gameRequest, saveId, nextReceipt.idempotencyKey, abort.current.signal)
-            .then(published => {
-              if (published) setHistory(previous => mergeHistory(previous, [{ receipt: nextReceipt, ...published }]));
-            }).catch(() => { /* The server archive remains available on refresh. */ });
-        }
+        if (narrativePending) refreshNarration(nextReceipt);
       }
       setSelected(null);
       setText(local.draft);
@@ -459,7 +470,7 @@ function parseHistory(value:unknown,saveId:string,revision:number):HistoryEntry[
   return {receipt,text:row.text as string|null,source:typeof row.source==='string'?row.source:null};});
 }
 function mergeHistory(previous:HistoryEntry[],rows:HistoryEntry[]):HistoryEntry[]{
- const merged=new Map(previous.map(row=>[row.receipt.idempotencyKey,row]));for(const row of rows){const prior=merged.get(row.receipt.idempotencyKey);merged.set(row.receipt.idempotencyKey,row.text===null&&prior?.source==='local-cache'?prior:row);}
+ const merged=new Map(previous.map(row=>[row.receipt.idempotencyKey,row]));for(const row of rows){const prior=merged.get(row.receipt.idempotencyKey);merged.set(row.receipt.idempotencyKey,row.text===null&&prior?.text?prior:row);}
  return [...merged.values()].sort((a,b)=>a.receipt.resultingRevision-b.receipt.resultingRevision);
 }
 function turnLabel(receipt:TurnReceipt):string {

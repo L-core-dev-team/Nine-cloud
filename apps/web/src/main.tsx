@@ -448,7 +448,7 @@ function SearchHighlight({ text, query }: { text: string; query: string }) {
   return <>{parts}</>;
 }
 
-function World({ onClose, save, onImportSupplement, isReturningToJourney }: { onClose: () => void; save: LocalSave | undefined; onImportSupplement: (file: File, save: LocalSave) => void; isReturningToJourney: boolean }) {
+function World({ onClose, save, onImportSupplement, isReturningToJourney, canonSaveId }: { canonSaveId?: string | undefined; onClose: () => void; save: LocalSave | undefined; onImportSupplement: (file: File, save: LocalSave) => void; isReturningToJourney: boolean }) {
   const [worldQuery, setWorldQuery] = useState('');
   const [atlasQuery, setAtlasQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -458,20 +458,37 @@ function World({ onClose, save, onImportSupplement, isReturningToJourney }: { on
   const [canonSearch, setCanonSearch] = useState<((query: string) => CanonRuntimeEntry[]) | null>(null);
   const [canonEntryCount, setCanonEntryCount] = useState<number | null>(null);
   const [canonLoadFailed, setCanonLoadFailed] = useState(false);
+  const [candidateCanon, setCandidateCanon] = useState(false);
   const firstResultRef = useRef<HTMLDetailsElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   useLayoutEffect(() => { window.scrollTo(0, 0); }, []);
   useEffect(() => {
     let active = true;
-    import('@jiuxiao/content/worldbook').then(module => {
+    const load = async () => {
+      const module = await import('@jiuxiao/content/worldbook');
+      if (!active) return;
+      if (canonSaveId) {
+        try {
+          const result = await cloudRequest(`/api/games/${encodeURIComponent(canonSaveId)}/canon`);
+          const candidate = module.validateCanonRuntime(result);
+          if (!active) return;
+          setCandidateCanon(true);
+          setCanonSearch(() => (query: string) => module.searchCanonEntries(candidate.entries, query));
+          setCanonEntryCount(candidate.entries.length);
+          return;
+        } catch (error) {
+          if (!(error instanceof CloudHttpError) || error.status !== 404) throw error;
+        }
+      }
       if (!active) return;
       setCanonSearch(() => module.searchCanonRuntime);
       setCanonEntryCount(module.canonRuntimeEntries.length);
-    }).catch(() => {
+    };
+    void load().catch(() => {
       if (active) setCanonLoadFailed(true);
     });
     return () => { active = false; };
-  }, []);
+  }, [canonSaveId]);
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -485,7 +502,7 @@ function World({ onClose, save, onImportSupplement, isReturningToJourney }: { on
   const illustrations = CANDIDATE_ILLUSTRATIONS.filter(item => item.collection === collection
     && (!atlasQuery.trim() || `${item.title} ${item.topicTag ?? ''}`.toLocaleLowerCase().includes(atlasQuery.trim().toLocaleLowerCase())));
   return <section className="page world-page"><div className="world-return-bar"><div><span className="eyebrow">{isReturningToJourney ? '行旅仍在原处' : '阅读位置会保留'}</span>{isReturningToJourney && save && <strong>{save.name} · {save.location}</strong>}</div><button className="secondary" onClick={onClose}>{isReturningToJourney ? '返回当前行旅' : '返回上一页'}</button></div><span className="eyebrow">山河地理 · 设定与图鉴</span><h2>世界设定</h2>
-    <p>正文收录已审核设定；画卷另列视觉素材，二者各守其界。</p>
+    <p>{candidateCanon ? '当前存档使用 Canon 1.1 审阅候选。' : '正文收录已审核设定；画卷另列视觉素材，二者各守其界。'}</p>
     <div className="world-view-switch" role="group" aria-label="世界资料类型">
       <button aria-pressed={view === 'text'} onClick={() => setView('text')}>设定正文</button>
       <button aria-pressed={view === 'atlas'} onClick={() => setView('atlas')}>画卷图鉴 <small>{CANDIDATE_ILLUSTRATIONS.length} 幅视觉稿</small></button>
@@ -910,7 +927,7 @@ function App() {
       setNotice(createdGuest ? '本局游客会话已建立，有效期 7 天。请在到期前刷新或升级邮箱；丢失会话后无法凭存档编号找回云档。'
         : '服务端规则存档已建立。事实状态保存在服务端数据库。');
       go(path);
-    }} onBack={() => go('/lobby')} /> : currentRoute === '/intro' ? <Introduction onStart={() => go('/new')} onWorld={() => go('/world')} /> : currentRoute === '/world' ? <World onClose={returnFromReading} save={returningToJourney ? saves.find(item => worldReturnTarget === `/game/${item.saveId}`) : activeSave} onImportSupplement={importSupplement} isReturningToJourney={returningToJourney} /> : currentRoute === '/settings/ai' ? <><AiTwoModels onCards={() => go("/cards")} /><AiSettings onClose={returnFromReading} /></> : currentRoute === '/settings/cloud' ? <CloudSettings saves={saves} onRestore={async archive => {
+    }} onBack={() => go('/lobby')} /> : currentRoute === '/intro' ? <Introduction onStart={() => go('/new')} onWorld={() => go('/world')} /> : currentRoute === '/world' ? <World onClose={returnFromReading} canonSaveId={returningToJourney && /^\/game\/game-[a-f0-9]{64}$/.test(worldReturnTarget) ? worldReturnTarget.slice('/game/'.length) : undefined} save={returningToJourney ? saves.find(item => worldReturnTarget === `/game/${item.saveId}`) : activeSave} onImportSupplement={importSupplement} isReturningToJourney={returningToJourney} /> : currentRoute === '/settings/ai' ? <><AiTwoModels onCards={() => go("/cards")} /><AiSettings onClose={returnFromReading} /></> : currentRoute === '/settings/cloud' ? <CloudSettings saves={saves} onRestore={async archive => {
     const copied = { ...archive, saveId: createSaveId(), name: `${archive.name}（云端副本）`, updatedAt: new Date().toISOString() };
     const expected = savesRef.current; const result = await commitSaves(expected, [copied, ...expected]);
     setSaves(result.saves); if (result.ok) setNotice(commitSuccessMessage(result, '云端档已恢复为新副本。')); return result.ok ? copied : null;
