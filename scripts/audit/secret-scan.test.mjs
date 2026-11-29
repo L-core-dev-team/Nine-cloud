@@ -45,6 +45,11 @@ test('the real scanner accepts clean commits and rejects a synthetic credential 
   assert.match(output, /leaks found: 1/);
   assert.match(output, /Secret scan failed/);
 
+  git('commit', '--quiet', '--allow-empty', '-m', 'Clean tip following the negative fixture');
+  const newRef = run(process.execPath, script, '--base', '0'.repeat(40), '--head', 'HEAD');
+  assert.equal(newRef.status, 1, 'first push scans all reachable commits');
+  assert.ok(!(newRef.stdout + newRef.stderr).includes(value));
+
   const missingBase = 'unresolvable-baseline-' + process.pid;
   const badBase = spawnSync(process.execPath, [script, '--head', 'HEAD'], {
     cwd: root, encoding: 'utf8', env: { ...process.env, SECRET_SCAN_BASE: missingBase },

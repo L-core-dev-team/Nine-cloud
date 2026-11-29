@@ -33,6 +33,12 @@ assert.ok(codes(root).some(code => code.startsWith('SCENE_CODE_IN_ARTIFACTS:scen
 writeFileSync(join(root, 'leaked', 'node_modules', '@jiuxiao', 'scene-gate', 'mountain-gate.webp'), 'synthetic\n');
 assert.ok(codes(root).some(code => code.startsWith('SCENE_PACKAGE_IN_ARTIFACTS:leaked/node_modules/@jiuxiao/scene-gate/mountain-gate.webp')));
 
+mkdirSync(join(root, '@jiuxiao', 'scene'), { recursive: true });
+writeFileSync(join(root, '@jiuxiao', 'scene', 'index.js'), 'export {};');
+assert.ok(!codes(root).includes('SCENE_PACKAGE_IN_ARTIFACTS:@jiuxiao/scene/index.js'));
+writeFileSync(join(root, 'assets', 'mountain-gate.scene-studio.js'), 'export {};');
+assert.ok(codes(root).includes('SCENE_PACKAGE_IN_ARTIFACTS:assets/mountain-gate.scene-studio.js'));
+
 // Private filenames must fail even when compressed binary contents do not carry the name.
 const privateAsset = join(root, 'scenes', '原001.PNG');
 writeFileSync(privateAsset, Buffer.from([0, 137, 80, 78]));

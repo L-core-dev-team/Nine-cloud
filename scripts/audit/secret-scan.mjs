@@ -47,8 +47,8 @@ if (full) {
   if (!head) fail('head commit is not available.');
   const requestedBase = option('--base') ?? process.env.SECRET_SCAN_BASE ?? 'origin/main';
   if (!requestedBase || /^0+$/.test(requestedBase)) {
-    // A newly created ref has no previous commit; scan the pushed head commit itself.
-    logOpts = `-1 ${head}`;
+    // A new ref has no trusted previous head. Include its entire reachable history.
+    logOpts = head;
     label = `${head.slice(0, 12)} (new ref)`;
   } else {
     const base = git('rev-parse', '--verify', '--end-of-options', `${requestedBase}^{commit}`);

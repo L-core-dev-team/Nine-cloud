@@ -47,6 +47,9 @@ test('the gate reads real Git paths and refuses unpaired changes and deleted sna
   assert.equal(unpaired.status, 1, unpaired.stderr);
   assert.match(unpaired.stderr, /without an ADR/);
 
+  git('commit', '--quiet', '--allow-empty', '-m', 'An unrelated tip');
+  assert.equal(run(process.execPath, [script, '--base', '0'.repeat(40), '--head', 'HEAD']).status, 1);
+
   const note = 'docs/adr/0012-存档格式.md';
   writeFileSync(join(repo, note), '# Synthetic compatibility note\n');
   git('add', note);

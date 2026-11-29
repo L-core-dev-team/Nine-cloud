@@ -8,7 +8,7 @@
 //   node scripts/audit/contract-snapshot-gate.mjs [--base <ref>] [--head <ref>]
 //
 // Base defaults to CONTRACT_GATE_BASE or origin/main. An all-zero base (new ref)
-// compares against the head commit's first parent.
+// compares against the empty tree.
 import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -33,7 +33,7 @@ export function evaluateChangedFiles(files, { snapshotExistsAtHead = true, decis
 
 function git(root, ...args) {
   const result = spawnSync('git', args, { cwd: root, encoding: 'utf8' });
-  if (result.status !== 0) throw new Error(`git ${args.join(' ')} failed: ${result.stderr.trim()}`);
+  if (result.status !== 0) throw new Error('Git could not resolve the requested range or read its changes.');
   return result.stdout.trim();
 }
 
@@ -42,11 +42,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   const args = process.argv.slice(2);
   const option = name => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
   try {
-    const head = git(root, 'rev-parse', '--verify', `${option('--head') ?? process.env.CONTRACT_GATE_HEAD ?? 'HEAD'}^{commit}`);
+    const head = git(root, 'rev-parse', '--verify', '--end-of-options', `${option('--head') ?? process.env.CONTRACT_GATE_HEAD ?? 'HEAD'}^{commit}`);
     const requested = option('--base') ?? process.env.CONTRACT_GATE_BASE ?? 'origin/main';
     const base = !requested || /^0+$/.test(requested)
-      ? git(root, 'rev-parse', '--verify', `${head}~1^{commit}`)
-      : git(root, 'merge-base', git(root, 'rev-parse', '--verify', `${requested}^{commit}`), head);
+      ? git(root, 'hash-object', '-t', 'tree', '--stdin', '-w')
+      : git(root, 'merge-base', git(root, 'rev-parse', '--verify', '--end-of-options', `${requested}^{commit}`), head);
     const range = base + '..' + head;
     const changedPaths = options => git(root, 'diff', '--name-only', '--no-renames', '-z', ...options, range).split('\0').filter(Boolean);
     const files = changedPaths([]);

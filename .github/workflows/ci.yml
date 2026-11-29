@@ -213,6 +213,8 @@ jobs:
             packages/contracts/dist/
             packages/domain/dist/
             packages/content/dist/
+            packages/world/dist/
+            packages/scene/dist/
             test-results/review-bundle/
             test-results/cloud/
             test-results/turns/

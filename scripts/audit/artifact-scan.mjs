@@ -4,14 +4,14 @@ import { pathToFileURL } from 'node:url';
 
 /** Fail closed: shipped artifacts must never contain the unapproved scene experiment packages. */
 const REPO_ROOT = resolve(import.meta.dirname, '../..');
-const PATH_PATTERN = /scene-studio|scene-gate|@jiuxiao\/scene/;
+const PATH_PATTERN = /scene-studio|scene-gate/;
 const PACKAGE_NAME_NEEDLES = ['@jiuxiao/scene-gate', '@jiuxiao/scene-studio'];
 const LIBRARY_NEEDLES = ['THREE.Revision', 'three.module', 'three.core'];
 const CONTENT_NEEDLES = [...PACKAGE_NAME_NEEDLES, ...LIBRARY_NEEDLES];
 // Known false positive: legitimate pre-PR#66 candidate media named mountain-gate.*.
 // The whitelist only shields filename-level path matches; content stays scanned, and
 // a mountain-gate file inside a matching directory is never shielded.
-const FILENAME_WHITELIST = 'mountain-gate';
+const FILENAME_WHITELIST = 'mountain-gate.scene-studio.export.webp';
 
 // ---------------------------------------------------------------------------
 // Release leak scan (JX-VISION-02 governance §5.2): the public player bundle must
@@ -204,7 +204,7 @@ export function scanArtifacts(roots, options = {}) {
         const contentHits = CONTENT_NEEDLES.filter(needle => content.includes(needle));
         let pathHit = PATH_PATTERN.test(relativePath);
         if (pathHit
-          && entry.name.includes(FILENAME_WHITELIST)
+          && entry.name === FILENAME_WHITELIST
           && !PACKAGE_NAME_NEEDLES.some(needle => content.includes(needle))
           && !PATH_PATTERN.test(prefix)) pathHit = false;
         if (pathHit) findings.push({ root, path: relativePath, code: 'SCENE_PACKAGE_IN_ARTIFACTS', detail: 'artifact path references the scene experiment packages' });
