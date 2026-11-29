@@ -298,6 +298,7 @@ describe('browser authoritative turn persistence', () => {
     Object.defineProperty(globalThis, 'indexedDB', { configurable: true, value: state.factory as unknown as IDBFactory });
     const initial = makeSave();
     const activeReducer = vi.fn(reduce);
+    initial.state.facts.clues = ['original'];
     await createLocalAuthoritativeSave(initial);
     const first = await commitLocalAuthoritativeTurn({ intent: intent(), decide, reduce: activeReducer });
     expect(first.status).toBe('committed');
@@ -308,8 +309,11 @@ describe('browser authoritative turn persistence', () => {
     expect(activeReducer).not.toHaveBeenCalled();
     if (snapshot.status !== 'verified') throw new Error('expected verified fixture');
     snapshot.events[0]!.eventHash = '0'.repeat(64);
+    (snapshot.save.state.facts.clues as string[]).push('presentation-only');
     expect(await readLocalAuthoritySnapshot(initial.saveId, activeReducer))
-      .toMatchObject({ status: 'verified', events: [expect.objectContaining({ eventHash: expect.not.stringMatching(/^0+$/) })] });
+      .toMatchObject({ status: 'verified', save: { state: { facts: { clues: ['original'] } } },
+        events: [expect.objectContaining({ eventHash: expect.not.stringMatching(/^0+$/) })] });
+    expect(activeReducer).not.toHaveBeenCalled();
 
     const otherReducer = vi.fn(reduce);
     expect(await readLocalAuthoritySnapshot(initial.saveId, otherReducer)).toMatchObject({ status: 'verified' });

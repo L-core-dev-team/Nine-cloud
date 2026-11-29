@@ -129,6 +129,21 @@ Set-Content -LiteralPath (Join-Path $tmp3 'Tools\Node\node.cmd') -Value @('@echo
 $r10 = Invoke-Verify $tmp3 'Quick' -strict -only 'node'
 Check 'N10 正常版本字符串不能掩盖非零退出' (($r10.code -eq 1) -and ((State $r10.report 'node') -eq 'FAIL')) "code=$($r10.code)"
 
+# ---------- N11：渲染器返回 0 并打印成功标记，但没有本轮图像或模型 ----------
+$realBlender = $env:JX_BLENDER
+$realBlenderProbe = $env:JX_BLENDER_PROBE
+try {
+  $env:JX_BLENDER = Join-Path $tmp3 'fake-blender.cmd'
+  $env:JX_BLENDER_PROBE = Join-Path $tmp3 'probe.py'
+  Set-Content -LiteralPath $env:JX_BLENDER -Value '@echo JX_MESH {"engine":"CYCLES","devices":["GPU"],"png_bytes":16000,"glb_bytes":12000}' -Encoding ASCII
+  Set-Content -LiteralPath $env:JX_BLENDER_PROBE -Value '# negative fixture' -Encoding ASCII
+  $r11 = Invoke-Verify $tmp3 'Full' -only 'blender'
+  Check 'N11 无本轮 PNG/GLB 的渲染回执被拒绝' (($r11.code -eq 1) -and ((State $r11.report 'blender') -eq 'FAIL')) "code=$($r11.code)"
+} finally {
+  $env:JX_BLENDER = $realBlender
+  $env:JX_BLENDER_PROBE = $realBlenderProbe
+}
+
 # ---------- P1：真实环境正例 ----------
 Write-Host "P1（真实资源中心 Quick）" -ForegroundColor Cyan
 $env:JX_COMFY_PY = $realPython

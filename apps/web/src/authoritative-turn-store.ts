@@ -182,8 +182,8 @@ export async function readLocalAuthoritySnapshot(saveId: string, reduce: EventRe
     const verification = await readVerifiedHistory(database, saveId, reduce);
     if (verification.status !== 'verified') return { status: verification.status };
     const { save, events, receipts, observations } = verification.history.rows;
-    return { status: 'verified' as const, save: SaveEnvelopeV3Schema.parse(save.envelope),
-      ...structuredClone({ events, receipts, observations }) };
+    return { status: 'verified' as const,
+      ...structuredClone({ save: SaveEnvelopeV3Schema.parse(save.envelope), events, receipts, observations }) };
   } finally {
     database.close();
   }
@@ -207,7 +207,7 @@ export async function commitLocalAuthoritativeTurn(input: {
     const verification = await readVerifiedHistory(database, intent.saveId, input.reduce, intent.idempotencyKey);
     if (verification.status !== 'verified') return { status: verification.status };
     const { history, priorReceipt } = verification;
-    const before = SaveEnvelopeV3Schema.parse(history.rows.save.envelope);
+    const before = structuredClone(SaveEnvelopeV3Schema.parse(history.rows.save.envelope));
     const head = history.rows.integrity;
 
     const invocationContext = await createLocalRuleInvocationContext(intent.saveId, intent.idempotencyKey);
@@ -444,7 +444,7 @@ async function readVerifiedHistory(
     if ((!prior || prior === cached.tailReceipt) && await matchesVerifiedHistory(database, cached, priorKey, prior)) {
       cached.checksSinceAudit += 1;
       return { status: 'verified', history: cached,
-        ...(prior ? { priorReceipt: TurnReceiptSchema.parse(prior.receipt) } : {}) };
+        ...(prior ? { priorReceipt: structuredClone(TurnReceiptSchema.parse(prior.receipt)) } : {}) };
     }
   }
 
@@ -470,7 +470,7 @@ async function readVerifiedHistory(
   };
   cacheHistory(saveId, history);
   const prior = priorKey === undefined ? undefined : rows.receipts.find(row => row.recordKey === priorKey);
-  return { status: 'verified', history, ...(prior ? { priorReceipt: TurnReceiptSchema.parse(prior.receipt) } : {}) };
+  return { status: 'verified', history, ...(prior ? { priorReceipt: structuredClone(TurnReceiptSchema.parse(prior.receipt)) } : {}) };
 }
 
 async function matchesVerifiedHistory(

@@ -261,6 +261,32 @@ describe.skipIf(!adminUrl)('T1 pending protected patch on an isolated synthetic 
     expect((await actual.loadSave(f.owner, f.saveId))?.revision).toBe(1);
   });
 
+  it('recovers a rolled-back publication transaction within the original generation', async () => {
+    const f = await fixture(), intent = await heldTurn(f);
+    const runner = new NarrativeOutboxWorker(writes, new Map([[renderer, () => 'retried publication']]));
+    const run = () => runner.run(f.owner, f.saveId, intent.idempotencyKey);
+    // A source has already been inserted when the publication fails inside this transaction.
+    await admin.query(`CREATE FUNCTION t1_abort_publication() RETURNS trigger LANGUAGE plpgsql AS $$
+      BEGIN RAISE EXCEPTION 'fixture serialization failure' USING ERRCODE='40001'; END; $$;
+      CREATE TRIGGER t1_abort_publication BEFORE INSERT ON narrative_publications
+      FOR EACH ROW EXECUTE FUNCTION t1_abort_publication()`);
+    try {
+      await expect(run()).rejects.toMatchObject({ code: '40001' });
+      expect((await reads.presentation(f.owner, f.saveId, intent.idempotencyKey))?.generation).toBe('pending');
+      const sources = await admin.query(`SELECT s.id FROM narrative_sources s
+        JOIN narrative_generation_requests g ON g.id=s.generation_id WHERE g.save_id=$1`, [f.saveId]);
+      expect(sources.rowCount).toBe(0);
+    } finally {
+      await admin.query('DROP TRIGGER t1_abort_publication ON narrative_publications; DROP FUNCTION t1_abort_publication()');
+    }
+    const published = await run();
+    expect(published?.text).toBe('retried publication');
+    expect(await run()).toEqual(published);
+    const generations = await admin.query('SELECT id, lease_epoch FROM narrative_generation_requests WHERE save_id=$1', [f.saveId]);
+    expect(generations.rows).toEqual([{ id: expect.any(String), lease_epoch: 2 }]);
+    expect((await actual.loadSave(f.owner, f.saveId))?.revision).toBe(1);
+  });
+
   it('retries only within the original generation and settles a repeated failure without another turn', async () => {
     const f = await fixture(), intent = await heldTurn(f);
     const poll = async () => await reads.presentation(f.owner, f.saveId, intent.idempotencyKey);

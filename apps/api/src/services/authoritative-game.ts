@@ -4,7 +4,8 @@ import { readFile } from 'node:fs/promises';
 import { MemoryModeSchema, SaveEnvelopeSchema, type SaveEnvelope, type TurnReceipt } from '@jiuxiao/contracts';
 import { canonicalJson } from '@jiuxiao/domain';
 import type { prepareTurnRuntime } from './turn-runtime.js';
-import {approvedPlayerActions,approvedLabel} from './approved-player-actions.js';
+import {approvedPlayerActions} from './approved-player-actions.js';
+import { playerScene } from './player-world-view.js';
 import { createP1SaveMemoryPolicy } from './p1-memory-policy.js';
 import { PROLOGUE_V1_CONTENT_PACK } from '@jiuxiao/content/p1-review-candidate';
 import { validateCanonRuntime } from '@jiuxiao/content/worldbook';
@@ -53,7 +54,7 @@ export class AuthoritativeGameService {
   const opening = useOpening
    ? (PROLOGUE_V1_CONTENT_PACK.entries.find(entry=>entry.id==='text_prologue_opening')?.content as Readonly<Record<string,unknown>>|undefined)?.paragraphs : undefined;
   const characterProfile = await this.repository.getProfileForOwner?.(ownerId,saveId);
-  return {status:'ready',save,...(characterProfile ? {characterProfile} : {}),latestReceipt,scene:{location:approvedLabel(save.state.locationId)??'当前场景',inventory:Array.isArray(save.state.facts.inventory)?save.state.facts.inventory.flatMap(item=>{if(!item||typeof item!=='object'||!('itemId' in item)||typeof item.itemId!=='string'||!('quantity' in item)||typeof item.quantity!=='number')return [];const name=approvedLabel(item.itemId);return name?[{name,quantity:item.quantity}]:[];}):[]},opening:Array.isArray(opening)?opening.filter((line):line is string=>typeof line==='string'):[]} as const;
+  return {status:'ready',save,...(characterProfile ? {characterProfile} : {}),latestReceipt,scene:playerScene(save.state),opening:Array.isArray(opening)?opening.filter((line):line is string=>typeof line==='string'):[]} as const;
  }
  async readCandidateCanon(ownerId: string, saveId: string) {
   if (process.env.NODE_ENV === 'production') return null;

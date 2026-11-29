@@ -28,11 +28,39 @@ function publicObservation(value: unknown) {
   return details;
 }
 
-const stateFields = PrologueV1FactsSchema.pick({
-  gameMinute: true, currentSublocationId: true, stamina: true, spiritStamina: true,
-  cultivationProgress: true, inventory: true, clues: true, injuryFlags: true,
-  questState: true, knownLocations: true, knownTechniques: true, idleCount: true,
-}).shape;
+const memberOf = (values: readonly string[]) => (value: unknown): value is string =>
+  typeof value === 'string' && values.includes(value);
+const location = memberOf(book.locationIds);
+const clue = memberOf(book.clueIds);
+const sublocation = memberOf(book.sublocations.map(row => row.id));
+const item = memberOf(book.itemIds);
+const technique = memberOf([...book.cultivationTechniqueIds, ...book.combatTechniqueIds]);
+const facts = PrologueV1FactsSchema.shape;
+const publicInventory = facts.inventory.transform(entries => entries.filter(entry => item(entry.itemId)));
+
+export function playerScene(state: SaveEnvelope['state']) {
+  const inventory = publicInventory.safeParse(state.facts.inventory).data ?? [];
+  return {
+    location: location(state.locationId) ? approvedLabel(state.locationId) ?? '当前场景' : '当前场景',
+    inventory: inventory.flatMap(entry => {
+      const name = approvedLabel(entry.itemId);
+      return name ? [{ name, quantity: entry.quantity }] : [];
+    }),
+  };
+}
+
+const stateFields = {
+  ...PrologueV1FactsSchema.pick({
+    gameMinute: true, stamina: true, spiritStamina: true,
+    cultivationProgress: true, questState: true, idleCount: true,
+  }).shape,
+  currentSublocationId: facts.currentSublocationId.refine(id => id === null || sublocation(id)),
+  inventory: publicInventory,
+  clues: facts.clues.transform(ids => ids.filter(clue)),
+  knownLocations: facts.knownLocations.transform(ids => ids.filter(location)),
+  knownTechniques: facts.knownTechniques.transform(ids => ids.filter(technique)),
+  injuryFlags: facts.injuryFlags.transform(ids => ids.filter(memberOf(book.injuryFlagIds))),
+};
 
 function observationHistory(value: unknown) {
   if (!Array.isArray(value) || value.length > 2048) return;
@@ -87,8 +115,9 @@ export function worldView(save: SaveEnvelope) {
     revision: save.revision,
     branchId: save.schemaVersion === 3 ? save.branchId : 'root',
     gameMinute: minute.data ?? null,
-    place: { id: locationId, label: approvedLabel(locationId) ?? '当前场景' },
-    knownPlaces: labels([...new Set([locationId, ...(knownPlaces.data ?? [])])]),
+    place: { id: locationId, label: (location(locationId) && approvedLabel(locationId)) || '当前场景' },
+    sublocationId: book.sublocations.find(row => row.locationId === locationId && row.id === activeSublocation)?.id ?? null,
+    knownPlaces: labels([...new Set([locationId, ...(knownPlaces.data ?? [])])].filter(location)),
     knownFacts: (knownFacts.data ?? []).flatMap(id => {
       const label = save.ruleVersion === PROLOGUE_V11_RULE_VERSION
         ? prologueV11ClueLabel(id)
@@ -108,46 +137,55 @@ export function worldView(save: SaveEnvelope) {
 
 export type WorldView = ReturnType<typeof worldView>;
 
-// Use a closed set of event types and payload fields. Persisted events stay intact.
-const eventFields: Readonly<Record<string, readonly string[]>> = {
-  'move.arrived': ['from', 'to', 'destinationId', 'fromSublocationId', 'toSublocationId', 'kecCount'],
-  'move.blocked': ['reason', 'kecCount'],
-  'move.bypassed': ['from', 'to', 'via', 'routeId', 'kecCount', 'extraKecCount'],
-  'cultivate.attempted': ['techniqueId', 'kecCount', 'requestedKecCount', 'attemptedKecCount', 'result'],
-  'item.acquired': ['itemId', 'source', 'sourceId', 'quantity', 'kecCount'],
-  'item.consumed': ['itemId', 'quantity', 'effect', 'kecCount'],
-  'item.depleted': ['itemId'],
-  'talk.occurred': ['npcId', 'topicTag', 'outcome', 'kecCount'],
-  'talk.topic_learned': ['npcId', 'clueId'],
-  'observe.result': ['targetId', 'method', 'result', 'clueId', 'clueLevel', 'blockedReason', 'kecCount'],
-  'combat.resolved': ['targetId', 'outcome', 'ruleVersion', 'kecCount'],
-  'quest.completed': ['questId'],
-  'quest.reward_claimed': ['questId', 'rewardItemId', 'quantity', 'kecCount'],
+// A field name alone is insufficient. Qualify each value against its event's rules.
+type ProjectValue = (value: unknown, event: ReceiptEvent) => unknown;
+const choice = (values: readonly string[]): ProjectValue => value => memberOf(values)(value) ? value : undefined;
+const count: ProjectValue = value => typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 ? value : undefined;
+const childLocation: ProjectValue = value => value === null || sublocation(value) ? value : undefined;
+const eventFields: Readonly<Record<string, Readonly<Record<string, ProjectValue>>>> = {
+  'move.arrived': { from: choice(book.locationIds), to: choice(book.locationIds), destinationId: childLocation,
+    fromSublocationId: childLocation, toSublocationId: childLocation, kecCount: count },
+  'move.blocked': { reason: choice(['unexplored', 'rockslide']), kecCount: count },
+  'move.bypassed': { from: choice(book.locationIds), to: choice(book.locationIds), via: choice(book.bypassRoutes.map(row => row.via)),
+    routeId: choice(book.bypassRoutes.map(row => row.routeId)), kecCount: count, extraKecCount: count },
+  'cultivate.attempted': { techniqueId: choice(book.cultivationTechniqueIds), kecCount: count, requestedKecCount: count,
+    attemptedKecCount: count, result: choice(['fatigue', 'progress']) },
+  'item.acquired': { itemId: choice(book.itemIds), source: choice(book.acquisitionSources.map(row => row.source)),
+    sourceId: choice(book.acquisitionSources.map(row => row.sourceId)), quantity: count, kecCount: count },
+  'item.consumed': { itemId: choice(book.itemIds), quantity: count, kecCount: count,
+    effect: value => Array.isArray(value) ? value.filter(memberOf(book.effectFlagIds)) : undefined },
+  'item.depleted': { itemId: choice(book.itemIds) },
+  'talk.occurred': { npcId: choice(book.npcPresenceIds), outcome: choice(['on_topic', 'idle', 'refuse']), kecCount: count,
+    topicTag: (value, event) => {
+      const npc = book.npcs.find(row => row.npcId === event.payload.npcId);
+      return npc && (value === 'unmatched' || npc.topics.some(topic => topic.topicTag === value)) ? value : undefined;
+    } },
+  'talk.topic_learned': { npcId: choice(book.npcPresenceIds), clueId: choice(book.clueIds) },
+  'observe.result': { kecCount: count },
+  'combat.resolved': { targetId: choice(book.combatTargets.map(row => row.targetId)),
+    outcome: choice(['retreat', 'clear', 'clear_wounded']), ruleVersion: (value, event) => value === event.ruleVersion ? value : undefined, kecCount: count },
+  'quest.completed': { questId: choice([book.quest.questId]) },
+  'quest.reward_claimed': { questId: choice([book.quest.questId]), rewardItemId: choice([book.quest.rewardItemId]), quantity: count, kecCount: count },
 };
 
 function publicDelta(raw: unknown): StateDelta | null {
   const delta = StateDeltaSchema.safeParse(raw).data;
   if (!delta) return null;
   const changes = delta.factChanges.flatMap(change => {
-    if (change.key === 'observationLog') {
-      const redact = (side: typeof change.before) => {
-        if (!side.present) return side;
-        const value = observationHistory(side.value);
-        return value ? { present: true as const, value } : null;
-      };
-      const before = redact(change.before);
-      const after = redact(change.after);
-      return before && after && JSON.stringify(before) !== JSON.stringify(after)
-        ? [{ ...change, before, after }]
-        : [];
-    }
-    if (!Object.hasOwn(stateFields, change.key)) return [];
-    const sides = [change.before, change.after];
-    const schema = stateFields[change.key as keyof typeof stateFields];
-    if (sides.some(side => side.present && !schema.safeParse(side.value).success)) return [];
-    return [change];
+    if (change.key !== 'observationLog' && !Object.hasOwn(stateFields, change.key)) return [];
+    const projectSide = (side: typeof change.before) => {
+      if (!side.present) return side;
+      const value = change.key === 'observationLog'
+        ? observationHistory(side.value)
+        : stateFields[change.key as keyof typeof stateFields].safeParse(side.value).data;
+      return value === undefined ? null : { present: true as const, value };
+    };
+    const before = projectSide(change.before);
+    const after = projectSide(change.after);
+    return before && after && JSON.stringify(before) !== JSON.stringify(after) ? [{ key: change.key, before, after }] : [];
   });
-  return { timeChange: delta.timeChange, locationChange: delta.locationChange, factChanges: changes };
+  const move = delta.locationChange;
+  return { timeChange: delta.timeChange, locationChange: move && location(move.before) && location(move.after) ? move : null, factChanges: changes };
 }
 
 type Accepted = Extract<TurnReceipt['decision'], { status: 'accepted' }>;
@@ -157,17 +195,15 @@ function projectEvents(events: readonly ReceiptEvent[]): ReceiptEvent[] {
   const projected = events.flatMap(event => {
     if (!Object.hasOwn(eventFields, event.type)) return [];
     let payload: Record<string, unknown> = {};
-    for (const key of eventFields[event.type]!) {
-      const value = event.payload[key];
-      if (value === null || typeof value === 'string' || typeof value === 'number' ||
-        typeof value === 'boolean' || (key === 'effect' && Array.isArray(value) &&
-          value.every(item => typeof item === 'string'))) payload[key] = value;
+    for (const [key, project] of Object.entries(eventFields[event.type]!)) {
+      const value = project(event.payload[key], event);
+      if (value !== undefined) payload[key] = value;
     }
     if (event.type === 'observe.result') {
-      const { kecCount, ...observation } = payload;
-      const visible = publicObservation(observation);
-      if (!visible) return [];
-      payload = { ...visible, ...(kecCount === undefined ? {} : { kecCount }) };
+      const { targetId, method, result, clueId, clueLevel, blockedReason } = event.payload;
+      const observation = publicObservation({ targetId, method, result, clueId, clueLevel, blockedReason });
+      if (!observation) return [];
+      payload = { ...payload, ...observation };
     }
     const delta = publicDelta(event.payload.stateDelta);
     if (delta) payload.stateDelta = delta;
@@ -179,7 +215,11 @@ function projectEvents(events: readonly ReceiptEvent[]): ReceiptEvent[] {
 
 export function playerReceipt(receipt: TurnReceipt): TurnReceipt {
   const { decision } = receipt;
-  const identity = 'rng' in receipt ? { ...receipt, rng: { seed: null, draws: 0 } } : receipt;
+  const identity = {
+    ...receipt,
+    ...('rng' in receipt ? { rng: { seed: null, draws: 0 } } : {}),
+    ...(receipt.evidenceFactIds ? { evidenceFactIds: receipt.evidenceFactIds.filter(clue) } : {}),
+  };
   if (decision.status === 'accepted') {
     return { ...identity, decision: { ...decision, events: projectEvents(decision.events) } } as TurnReceipt;
   }
@@ -190,9 +230,11 @@ export function playerReceipt(receipt: TurnReceipt): TurnReceipt {
   return identity;
 }
 
-export function visibleTurn(receipt: TurnReceipt) {
+export function visibleTurn(raw: TurnReceipt) {
+  const receipt = playerReceipt(raw);
   const visibleEvents = receipt.decision.status === 'accepted' ? receipt.decision.events : [];
   return {
+    receipt,
     branchId: 'branchId' in receipt ? receipt.branchId : 'root',
     visibleEvents,
     visibleDelta: visibleEvents.flatMap(event => {

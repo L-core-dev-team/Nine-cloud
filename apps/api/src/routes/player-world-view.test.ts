@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { TurnReceiptSchema, type SaveEnvelope, type TurnReceipt } from '@jiuxiao/contracts';
 import type { AuthoritativeGameService } from '../services/authoritative-game.js';
 import type { ServerTurnService } from '../services/server-turn.js';
+import { visibleTurn } from '../services/player-world-view.js';
 import { mountGames } from './games.js';
 import { mountServerTurnRoutes } from './turns.js';
 
@@ -13,7 +14,10 @@ const save: SaveEnvelope = {
   ruleVersion: 'fixture', memoryPolicyVersion: 'fixture',
   state: {
     playerId: 'actor', locationId: 'loc_luhuadu', elapsedMinutes: 15,
-    facts: { gameMinute: 315, stamina: 92, clues: ['clue_ferry_stuck'], knownLocations: ['loc_luhuadu'],
+    facts: { gameMinute: 315, stamina: 92, clues: ['clue_ferry_stuck'], knownLocations: ['loc_luhuadu', 'item_bishuifu'],
+      inventory: [{ itemId: 'item_bishuifu', quantity: 1 }, { itemId: 'future-secret', quantity: 1 }],
+      knownTechniques: ['tech_breath_basic', 'future-secret'], injuryFlags: ['future-secret'],
+      currentSublocationId: 'future-secret',
       npcPresence: ['npc_cenjiu', 'npc_future_secret'], npcPlans: { private: 'future-secret' },
       locationGraph: [{ from: 'loc_luhuadu', to: 'loc_future_secret', state: 'locked' }] },
   },
@@ -24,7 +28,8 @@ const receipt: TurnReceipt = {
     id: '22222222-2222-4222-8222-222222222222', saveId: 'mine', type: 'observe.result', source: 'RULES',
     occurredAt: '2026-11-28T08:00:00.000Z', beforeRevision: 0, afterRevision: 1, ruleVersion: 'fixture',
     payload: { targetId: 'obj_ferry', method: 'scan', result: 'none', clueId: 'future-secret', npcPlans: 'future-secret',
-      stateDelta: { timeChange: 15, locationChange: null, factChanges: [
+      stateDelta: { timeChange: 15, locationChange: { before: 'future-secret', after: 'loc_luhuadu' }, factChanges: [
+        { key: 'clues', before: { present: true, value: [] }, after: { present: true, value: ['clue_ferry_stuck', 'future-secret'] } },
         { key: 'stamina', before: { present: true, value: 95 }, after: { present: true, value: 92 } },
         { key: 'npcPlans', before: { present: false }, after: { present: true, value: 'future-secret' } },
         { key: 'observationLog', before: { present: true, value: [] }, after: { present: true, value: [
@@ -64,6 +69,18 @@ describe('player view HTTP boundaries', () => {
     expect((await app.request('/api/games/mine/receipts/' + key, { headers: { 'x-test-owner': 'other' } })).status).toBe(404);
   });
 
+  it('filters mixed effects, invalid counts and embedded locations before exposing a raw receipt', () => {
+    if (receipt.decision.status !== 'accepted') throw Error('expected accepted fixture');
+    const first = receipt.decision.events[0]!;
+    const raw = { ...receipt, decision: { ...receipt.decision, events: [{ ...first, type: 'item.consumed',
+      payload: { itemId: 'item_bishuifu', quantity: 1, effect: ['effect_ward_water', 'future-secret'],
+        kecCount: 'future-secret', stateDelta: first.payload.stateDelta } }] } } as TurnReceipt;
+    const { visibleEvents } = visibleTurn(raw);
+    expect(visibleEvents[0]?.payload).toMatchObject({ itemId: 'item_bishuifu', quantity: 1,
+      effect: ['effect_ward_water'], stateDelta: { locationChange: null } });
+    expect(JSON.stringify(visibleEvents)).not.toContain('future-secret');
+  });
+
   it('filters the compatibility save, recovery, history and both turn HTTP routes', async () => {
     const { app } = fixture();
     for (const path of ['/api/games/mine', '/api/games/mine/receipts/' + key, '/api/games/mine/story']) {
@@ -83,6 +100,7 @@ describe('player view HTTP boundaries', () => {
       expect(result.status).toBe(200);
       const data = await result.json();
       expect(data.visibleDelta).toMatchObject([{ timeChange: 15, factChanges: [
+        { key: 'clues', after: { value: ['clue_ferry_stuck'] } },
         { key: 'stamina' },
         { key: 'observationLog', after: { value: [{ targetId: 'obj_ferry', method: 'scan', result: 'none' }] } },
       ] }]);

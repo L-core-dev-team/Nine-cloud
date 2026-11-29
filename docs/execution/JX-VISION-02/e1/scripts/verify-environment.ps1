@@ -183,7 +183,17 @@ with Image.open(sys.argv[1]) as image:
       $out = & $blender --background --factory-startup --python-exit-code 1 --python $probe -- $bout 2>&1 |
         Select-String -Pattern 'JX_MESH|JX_BLENDER' | Select-Object -Last 1
       if ($LASTEXITCODE -ne 0) { return "FAIL blender 退出码 $LASTEXITCODE" }
-      if ($out) { "PASS $($out.Line)" } else { 'FAIL 未捕获到探针输出（JX_MESH/JX_BLENDER）' } } }
+      if (-not $out) { return 'FAIL 缺少渲染回执' }
+      $record = ($out.Line -replace '^.*?JX_(MESH|BLENDER)\s+', '') | ConvertFrom-Json -ErrorAction Stop
+      if ($out.Line -match 'JX_MESH') {
+        if ($record.engine -ne 'CYCLES' -or -not $record.devices) { return 'FAIL 未验证 GPU 渲染' }
+      } elseif ($record.ok -ne $true) { return 'FAIL Blender 探针未通过' }
+      $png = @(Get-ChildItem -LiteralPath $bout -Filter '*.png' -File)
+      $glb = @(Get-ChildItem -LiteralPath $bout -Filter '*.glb' -File)
+      if ($png.Count -ne 1 -or $glb.Count -ne 1 -or $png[0].Length -le 10000 -or $glb[0].Length -le 10000) { return 'FAIL 本轮渲染产物缺失或不完整' }
+      if ([BitConverter]::ToString([IO.File]::ReadAllBytes($png[0].FullName),0,8) -ne '89-50-4E-47-0D-0A-1A-0A' -or
+          [BitConverter]::ToString([IO.File]::ReadAllBytes($glb[0].FullName),0,4) -ne '67-6C-54-46') { return 'FAIL 渲染产物格式错误' }
+      "PASS $($out.Line)" } }
 
   @{ id = 'ffmpeg'; level = 'Full'; required = $true; desc = 'FFmpeg 编解码往返'; run = {
       $tmp = $probeRoot

@@ -5,6 +5,12 @@ import { playerReceipt } from './player-world-view.js';
 import { NarrativePublicationRepository, type Publication } from './narrative-publication-repository.js';
 
 export type DeterministicRenderer = (receipt: TurnReceipt, context: NarrativeContext, signal?: AbortSignal) => string | Promise<string>;
+function isTransientDatabaseError(error: unknown) {
+  if (typeof error !== 'object' || error === null || !('code' in error) || typeof error.code !== 'string') return false;
+  return error.code.startsWith('08') || [
+    '40001', '40P01', '57P01', '57P02', '57P03', 'ECONNRESET', 'ECONNREFUSED', 'ETIMEDOUT', 'EPIPE',
+  ].includes(error.code);
+}
 /** Internal worker only. No public retry endpoint, no model, no new action key or rule execution. */
 export class NarrativeOutboxWorker {
   constructor(private readonly repository: NarrativePublicationRepository,
@@ -43,7 +49,7 @@ export class NarrativeOutboxWorker {
       return await this.repository.publish(lease, ensureP1NarrativeHints(rendered, receipt, context));
     } catch (error) {
       abort.abort();
-      await this.repository.fail(lease, retry);
+      await this.repository.fail(lease, retry || isTransientDatabaseError(error));
       throw error;
     }
     finally { if(timer)clearTimeout(timer); }

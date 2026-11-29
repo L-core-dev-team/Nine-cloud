@@ -1,6 +1,6 @@
 import type { ServerTurnResult } from '../services/server-turn.js';
 
-import { playerReceipt, visibleTurn } from '../services/player-world-view.js';
+import { visibleTurn } from '../services/player-world-view.js';
 
 export const isClarificationId = (value: unknown): value is string =>
   typeof value === 'string' && /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(value);
@@ -20,8 +20,7 @@ export function serverTurnHttpResponse(result: ServerTurnResult): { status: Turn
     case 'revision_conflict': return { status: 409, body: { code: 'REVISION_CONFLICT', currentRevision: result.currentRevision } };
     case 'decision':
     case 'accepted': {
-      const receipt = playerReceipt(result.receipt);
-      return { status: 200, body: { ...result, receipt, ...visibleTurn(receipt) } };
+      return { status: 200, body: { ...result, ...visibleTurn(result.receipt) } };
     }
   }
 }

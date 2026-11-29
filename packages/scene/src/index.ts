@@ -8,6 +8,7 @@ export interface SceneView {
   branchId: string;
   gameMinute: number;
   place: NamedId;
+  sublocationId?: string | null;
   knownFacts: readonly NamedId[];
   visibleObjects: readonly NamedId[];
 }
@@ -54,7 +55,8 @@ export function sceneSpec(view: SceneView, presentationSeed: string) {
   const moon = place ? moonAtGameMinute(view.gameMinute, place) : null;
   return {
     schemaVersion: 0 as const,
-    stand: { placeId: view.place.id, branchId: view.branchId, revision: view.revision, gameMinute: view.gameMinute },
+    visibleObjects: view.visibleObjects.map(({ id, label }) => ({ id, label })),
+    stand: { placeId: view.place.id, sublocationId: view.sublocationId ?? null, branchId: view.branchId, revision: view.revision, gameMinute: view.gameMinute },
     time: { day: time.day, clock, solarTerm: time.solarTerm.name },
     seed: hashParts([presentationSeed, view.branchId, view.place.id, 'scene-v0']).toString(16).padStart(16, '0'),
     light: {
