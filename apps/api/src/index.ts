@@ -18,7 +18,8 @@ import { createPostgresServerTurnRepository } from './services/postgres-server-t
 import { prepareTurnRuntime } from './services/turn-runtime.js';
 import { loadConfiguredTurnPlugin } from './services/preview-release-runtime.js';
 import {loadNarrativeSlots} from './services/provider-narrative.js';
-import {AuthoritativeGameService} from './services/authoritative-game.js';
+import { AuthoritativeGameService, selectGameRuntime } from './services/authoritative-game.js';
+import { createPrologueV11ReviewPlugin } from './services/prologue-v11-review-plugin.js';
 import { playerReceipt } from './services/player-world-view.js';
 import { connectActionTextRuntime } from './services/gameplay-runtime.js';
 
@@ -57,8 +58,17 @@ if (cards) {
 }
 if(process.env.AUTH_MAIL_PREFLIGHT==='true')await emailAuth?.verifyMail();
 const plugin=emailAuth?await loadConfiguredTurnPlugin(process.env):undefined;
-const preparedRuntime=plugin?prepareTurnRuntime(plugin,await loadNarrativeSlots(process.env.NARRATIVE_CONFIG_PATH,process.env),Number(process.env.NARRATIVE_OUTPUT_BUDGET||32768)):undefined;
-const runtime=preparedRuntime&&plugin?await connectActionTextRuntime(preparedRuntime,plugin):undefined;
+const v11Review = process.env.JIUXIAO_PROLOGUE_V11_REVIEW === 'true';
+if (v11Review && (!['test', 'development'].includes(process.env.NODE_ENV ?? '') || !plugin)) {
+  throw new Error('PROLOGUE_V11_REQUIRES_REVIEW_RUNTIME');
+}
+const slots = plugin ? await loadNarrativeSlots(process.env.NARRATIVE_CONFIG_PATH, process.env) : {};
+const budget = Number(process.env.NARRATIVE_OUTPUT_BUDGET || 32768);
+const originalRuntime = plugin ? await connectActionTextRuntime(prepareTurnRuntime(plugin, slots, budget), plugin) : undefined;
+const runtime = v11Review && plugin ? prepareTurnRuntime(createPrologueV11ReviewPlugin(plugin), slots, budget) : originalRuntime;
+const compatibility = v11Review && originalRuntime ? [originalRuntime] : [];
+const rulesForSave = runtime ? (save: Parameters<typeof selectGameRuntime>[0]) =>
+  selectGameRuntime(save, runtime, compatibility)?.rules : undefined;
 const dataPolicy=process.env.NODE_ENV==='production'?loadDataPolicy(process.env.ACCOUNT_DATA_POLICY_PATH):undefined;
 const cloudRepository=process.env.NODE_ENV==='production'?new PolicyCloudSaveRepository(pool,dataPolicy):new PostgresCloudSaveRepository(pool,true);
 const turnRepository=createPostgresServerTurnRepository(pool, true,process.env.NODE_ENV==='production'?()=>dataPolicy:undefined);
@@ -76,9 +86,9 @@ const app = createApp({ query: sql => pool.query(sql) }, emailAuth ? {
   auth: { resolveOwnerId: async request => (await emailAuth.service.resolve(sessionToken(request)))?.ownerId || null },
 } : undefined, emailAuth, emailAuth ? {
   // No author rules are bundled: absent host plugin remains fail closed.
-  service: new ServerTurnService(turnRepository,runtime?.rules,retainedNarrator,120_000,retainedFallback),
+  service: new ServerTurnService(turnRepository,rulesForSave,retainedNarrator,120_000,retainedFallback),
   readReceipt: (owner,saveId,key)=>turnRepository.getReceiptForOwner(owner,saveId,key),
-  games: new AuthoritativeGameService(cloudRepository,runtime),
+  games: new AuthoritativeGameService(cloudRepository,runtime,compatibility),
   ...(storyArchive?{storyArchive}:{}),
   auth: { resolveOwnerId: async request => (await emailAuth.service.resolve(sessionToken(request)))?.ownerId || null },
   memoryRecall: turnRepository.recallObservationPage ? { reader: turnRepository.recallObservationPage } : undefined,

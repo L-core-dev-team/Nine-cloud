@@ -56,7 +56,7 @@ type DeterministicNarrative = (receipt: TurnReceipt, context: NarrativeContext) 
 export class ServerTurnService {
   constructor(
     private readonly repository: ServerTurnRepository,
-    private readonly rules?: ServerTurnRules,
+    private readonly rules?: ServerTurnRules | ((save: SaveEnvelope) => ServerTurnRules | undefined),
     private readonly narrator?: Narrator,
     private readonly narrativeTimeoutMs = 20_000,
     private readonly deterministicNarrative?: DeterministicNarrative,
@@ -69,14 +69,15 @@ export class ServerTurnService {
   async execute(ownerId: string, raw: unknown, requestNarrative = false, cancellation?: AbortSignal): Promise<ServerTurnResult> {
     if (!ownerId.trim() || ownerId.length > 200) throw new TypeError('Authenticated owner is required');
     const intent = ActionIntentSchema.parse(raw);
-    const rules = this.rules;
-    if (!rules) return { status: 'rules_not_ready' };
+    if (!this.rules) return { status: 'rules_not_ready' };
     const current = await this.repository.loadSave(ownerId, intent.saveId);
     if (!current) return { status: 'not_found' };
     const save = SaveEnvelopeSchema.parse(current);
     // A client-uploaded legacy backup must never become an authoritative game by inference.
     if (save.state.facts.archiveKind === 'local-untrusted-v1') return { status: 'client_archive' };
     if (save.state.playerId !== intent.actorId) return { status: 'not_found' };
+    const rules = typeof this.rules === 'function' ? this.rules(save) : this.rules;
+    if (!rules) return { status: 'version_mismatch' };
     const prior = await this.repository.getReceiptForOwner(ownerId, intent.saveId, intent.idempotencyKey);
     if (rules.ruleVersion !== save.ruleVersion || rules.canonVersion !== save.canonVersion ||
         rules.memoryPolicyVersion !== save.memoryPolicyVersion) return { status: 'version_mismatch' };
