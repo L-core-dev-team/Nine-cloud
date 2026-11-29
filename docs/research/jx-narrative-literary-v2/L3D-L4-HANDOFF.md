@@ -426,14 +426,14 @@ NarrativeState {
 - PR：#129（Draft，base `main`）
 - 基线：`684aced90726dc9366cb0f156629a992c5e756a4`（以最新 `origin/main` 为准）
 - 当前 head：以 PR #129 实时 head 为准，不要用本文件的旧 SHA
-- 工作树：`D:\Nine-cloud-wt\jx-literary-v2`（本机；新环境另建 worktree）
+- 工作树：作者环境中的 PR #129 worktree；新环境另建，不共用路径
 
 ### 13.2 私有目录（由作者交接，不提交）
 
 | 内容 | 目录 |
 |---|---|
-| 留出题、冻结清单、ledger、journal、盲态 key、映射、匿名包、统计、事实复核 | `<HOLDOUT_ROOT>`（本轮为 `D:\jx-narrative-holdout-20261129`） |
-| 独立评阅目录（两遍盲评、报告、SHA 清单） | `<REVIEW_ROOT>`（本轮为 `D:\jx-L3C-independent-review-20261129`） |
+| 留出题、冻结清单、ledger、journal、盲态 key、映射、匿名包、统计、事实复核 | `<HOLDOUT_ROOT>`（由作者交接，不提交） |
+| 独立评阅目录（两遍盲评、报告、SHA 清单） | `<REVIEW_ROOT>`（由作者交接，不提交） |
 
 关键文件：
 
