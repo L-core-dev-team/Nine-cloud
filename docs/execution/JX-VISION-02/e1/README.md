@@ -1,5 +1,7 @@
 # JX-VISION-02 · E1 / E1.1 / E1.2 本地环境建设（脱敏交付说明）
 
+> [E2 独立验收](e2-acceptance.md)记录现行启动入口、Full Strict 及新负例。以下 E1–E1.2 数字保留为前序交付记录。
+
 本目录记录 E1（2026-11-27 ～ 28）、E1.1 收口（2026-11-28）与 E1.2 最终资源补齐（2026-11-28）在本机完成的环境建设、审查修复与复现方法。
 **不包含任何产品代码改动**：不改游戏源码、世界观、数据库结构、前端设计、锁文件与 CI 门禁；未合并任何 PR、未部署、未做生产库迁移；R1 分支与 PR #127 未被触碰。
 
@@ -36,7 +38,7 @@
 # 2) 健康检查（Quick 默认；Full 追加真实计算/渲染/生图/数据库）
 jx-verify
 jx-verify -Mode Full
-jx-verify -Mode Full -Strict   # 必需项 BLOCKED 时退出码 2
+jx-verify -Mode Full -Strict -Comfy046   # 使用已启动的 8189 服务，必需项 BLOCKED 时退出码 2
 
 # 3) 需要 API 生图时启动 ComfyUI
 Start-JxComfyUI                    # 旧 0.30.1 / 8188（SDXL 六工作流）
@@ -99,7 +101,7 @@ python scripts\comfy-workflow-runner.py --dry-run inpaint --image a.png --mask m
 | `scripts/start-comfyui-046.ps1` | 独立 ComfyUI 0.46 / 8189 启动器（不覆盖旧 0.30.1） |
 | `scripts/hf_download_verified.py` | HF 断点下载 + 固定 revision + 字节/SHA 校验 + 匿名 |
 | `scripts/ms_download_verified.py` | ModelScope 断点下载 + 固定 revision + 上游 Sha256/Size 校验 + 匿名 |
-| `scripts/verify-safetensors.py` | safetensors 头部/截断/声明长度校验（Full 自检依赖） |
+| `scripts/verify-safetensors.py` | 由已配置的 GPU Python 使用 safetensors 原生索引校验和长度断言（Full 自检依赖） |
 | `scripts/sam-segment.py` | MobileSAM 点提示分割 CLI（mask + overlay + receipt） |
 | `scripts/wan-t2v.py` / `scripts/inpaint-metrics.py` | 视频最小工作流 / 重绘严格度量 |
 | `scripts/audit-versions.ps1` / `scripts/wsl-cuda-bench.py` / `scripts/test-science-stack.py` | 版本审计 / WSL CUDA / 科学栈验收 |

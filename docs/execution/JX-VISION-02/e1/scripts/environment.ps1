@@ -92,11 +92,23 @@ function Stop-JxComfyUI {
   Remove-Item -LiteralPath $pidFile -Force -ErrorAction SilentlyContinue
 }
 
-function jx-verify([string]$Mode = 'Quick', [switch]$Strict) {
+function jx-verify([string]$Mode = 'Quick', [switch]$Strict, [switch]$Comfy046, [string]$ReportPath) {
   $script = Join-Path $env:JX_LAB_ROOT 'Management\Scripts\verify-environment.ps1'
   $a = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $script, '-LabRoot', $env:JX_LAB_ROOT, '-Mode', $Mode)
   if ($Strict) { $a += '-Strict' }
-  & (Get-Process -Id $PID).Path @a
+  if ($ReportPath) { $a += @('-ReportPath', $ReportPath) }
+  $previousUrl = $env:JX_COMFY_URL
+  $previousRawOut = $env:JX_COMFY_RAW_OUT
+  try {
+    if ($Comfy046) {
+      $env:JX_COMFY_URL = $env:JX_COMFY_URL_046
+      $env:JX_COMFY_RAW_OUT = $env:JX_COMFY_RAW_OUT_046
+    }
+    & (Get-Process -Id $PID).Path @a
+  } finally {
+    $env:JX_COMFY_URL = $previousUrl
+    $env:JX_COMFY_RAW_OUT = $previousRawOut
+  }
 }
 
 if (-not $Quiet) {

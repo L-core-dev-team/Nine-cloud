@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Structural integrity check for .safetensors files.
 
-Reads the safetensors header and compares the declared tensor payload size with
-the real file length. Detects truncated downloads without loading tensors.
+Checks declared length and validates the tensor index with the installed
+safetensors package. Maps each file without reading tensor payloads.
 """
 import json
 import struct
 import sys
 from pathlib import Path
+
+from safetensors import SafetensorError, safe_open
 
 
 def inspect(path: Path) -> dict:
@@ -17,13 +19,19 @@ def inspect(path: Path) -> dict:
         if len(head) < 8:
             return {"path": str(path), "error": "file shorter than 8 bytes", "file_size": size}
         (hlen,) = struct.unpack("<Q", head)
-        if hlen <= 0 or hlen > size - 8:
+        if hlen <= 0 or hlen > min(size - 8, 100_000_000):
             return {"path": str(path), "error": f"bad header length {hlen}", "file_size": size}
         raw = fh.read(hlen)
     try:
         header = json.loads(raw)
     except Exception as exc:  # noqa: BLE001
         return {"path": str(path), "error": f"header not JSON: {exc}", "file_size": size}
+    try:
+        with safe_open(path, framework="numpy", device="cpu") as checkpoint:
+            if not checkpoint.keys():
+                return {"path": str(path), "error": "no tensors", "file_size": size}
+    except (SafetensorError, OSError, ValueError, TypeError) as exc:
+        return {"path": str(path), "error": str(exc), "file_size": size}
     meta = header.pop("__metadata__", None)
     max_end = 0
     tensors = 0

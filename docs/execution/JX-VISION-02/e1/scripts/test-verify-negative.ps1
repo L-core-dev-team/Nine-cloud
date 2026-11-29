@@ -13,27 +13,32 @@
 #   P1 真实资源中心 Quick                     → 全 PASS，退出码 0
 #
 # 用法：.\test-verify-negative.ps1 -LabRoot <LAB_ROOT>
-param([Parameter(Mandatory = $true)][string]$LabRoot)
+param(
+  [Parameter(Mandatory = $true)][string]$LabRoot,
+  [string]$ReportDirectory
+)
 
 $ErrorActionPreference = 'Continue'
 $origComfyPy = $env:JX_COMFY_PY
 $origComfyRoot = $env:JX_COMFY_ROOT
-$verify = Join-Path $LabRoot 'Management\Scripts\verify-environment.ps1'
+$verify = Join-Path $PSScriptRoot 'verify-environment.ps1'
 $pwsh = (Get-Process -Id $PID).Path
+$realPython = $env:JX_COMFY_PY
 $failures = @()
-$tmpBase = Join-Path $LabRoot 'Cache\neg'
-New-Item -ItemType Directory -Force -Path $tmpBase | Out-Null
+$tmpBase = Join-Path (Resolve-Path -LiteralPath $LabRoot).Path ('Cache\verify-negative-' + [Guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $tmpBase -ErrorAction Stop | Out-Null
 
 function Invoke-Verify([string]$root, [string]$mode, [switch]$strict, [string]$only, [string]$fault) {
   $a = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $verify, '-LabRoot', $root, '-Mode', $mode, '-Quiet')
   if ($strict) { $a += '-Strict' }
   if ($only) { $a += @('-Only', $only) }
   if ($fault) { $a += @('-FaultInjection', $fault) }
-  $rep = Join-Path $root "Management\Reports\neg-$mode$(if($strict){'-strict'}).json"
+  $reportRoot = if ($ReportDirectory) { $ReportDirectory } else { $tmpBase }
+  $rep = Join-Path $reportRoot ('neg-' + [Guid]::NewGuid().ToString('N') + '.json')
   $a += @('-ReportPath', $rep)
   & $pwsh @a | Out-Null
   $code = $LASTEXITCODE
-  $json = if (Test-Path $rep) { Get-Content $rep -Raw | ConvertFrom-Json } else { $null }
+  $json = if (Test-Path -LiteralPath $rep) { Get-Content -LiteralPath $rep -Raw | ConvertFrom-Json } else { $null }
   return [pscustomobject]@{ code = $code; report = $json }
 }
 
@@ -42,8 +47,9 @@ function Check([string]$name, $cond, [string]$detail) {
   else { Write-Host "[FAIL] $name :: $detail" -ForegroundColor Red; $script:failures += $name }
 }
 
-function New-FakeLab([string]$root) {
+function New-FakeLab([string]$root, [switch]$SkipImageMagick) {
   $dirs = 'Tools\Node','Tools\Image\ImageMagick','Models\checkpoints','Environments','Assets','Cache','Workspaces','Outputs','Management\Reports','Management\Scripts'
+  if ($SkipImageMagick) { $dirs = $dirs | Where-Object { $_ -ne 'Tools\Image\ImageMagick' } }
   foreach ($d in $dirs) { New-Item -ItemType Directory -Force -Path (Join-Path $root $d) | Out-Null }
 }
 
@@ -78,8 +84,7 @@ Check '存在 FAIL 时退出码为 1' ($r1.code -eq 1) "code=$($r1.code)"
 
 # ---------- N4：Full 模式缺 ImageMagick ----------
 $tmp2 = Join-Path $tmpBase ("neg2-" + [guid]::NewGuid().ToString('N').Substring(0, 6))
-New-FakeLab $tmp2
-Remove-Item (Join-Path $tmp2 'Tools\Image\ImageMagick') -Force -Recurse
+New-FakeLab $tmp2 -SkipImageMagick
 Write-Host "`n===== N4（Full，缺 magick） =====" -ForegroundColor Cyan
 $r2 = Invoke-Verify $tmp2 'Full' -strict
 Check 'N4 magick 被标 BLOCKED' ((State $r2.report 'magick') -eq 'BLOCKED') "magick=$(State $r2.report 'magick')"
@@ -119,14 +124,23 @@ $r8 = Invoke-Verify $LabRoot 'Quick' -strict -only '__no_such_check__'
 Check 'N9 空跑被拒绝' ($r8.code -eq 2) "code=$($r8.code)，total=$($r8.report.totals.total)"
 Check 'N9 报告记录空跑' (($r8.report.strictViolations -join ';') -match '空跑') "violations=$($r8.report.strictViolations -join ';')"
 
+# ---------- N10：版本字符串正确，工具却执行失败 ----------
+Set-Content -LiteralPath (Join-Path $tmp3 'Tools\Node\node.cmd') -Value @('@echo v24.16.0', '@exit /b 1') -Encoding ASCII
+$r10 = Invoke-Verify $tmp3 'Quick' -strict -only 'node'
+Check 'N10 正常版本字符串不能掩盖非零退出' (($r10.code -eq 1) -and ((State $r10.report 'node') -eq 'FAIL')) "code=$($r10.code)"
+
 # ---------- P1：真实环境正例 ----------
-Write-Host "`n===== P1（真实资源中心 Quick） =====" -ForegroundColor Cyan
-$env:PATH = (Split-Path (Get-Command node).Source) + ';' + (Join-Path $LabRoot 'Tools\Node') + ';' + $env:PATH
-$env:JX_COMFY_PY = if ($origComfyPy) { $origComfyPy } elseif ($origComfyRoot) { Join-Path $origComfyRoot '.venv\Scripts\python.exe' } else { '' }
+Write-Host "P1（真实资源中心 Quick）" -ForegroundColor Cyan
+$env:JX_COMFY_PY = $realPython
 $r4 = Invoke-Verify $LabRoot 'Quick' -strict
 Check 'P1 退出码=0' ($r4.code -eq 0) "code=$($r4.code)，FAIL=$($r4.report.totals.FAIL)，BLOCKED=$($r4.report.totals.BLOCKED)"
 
-foreach ($t in $tmp1, $tmp2, $tmp3) { Remove-Item $t -Recurse -Force -ErrorAction SilentlyContinue }
+$resolved = (Resolve-Path -LiteralPath $tmpBase).Path
+$expected = Join-Path (Resolve-Path -LiteralPath $LabRoot).Path 'Cache'
+if ([IO.Path]::GetDirectoryName($resolved) -ne $expected -or [IO.Path]::GetFileName($resolved) -notmatch '^verify-negative-[0-9a-f]{32}$') {
+  throw "Unexpected temporary test location: $resolved"
+}
+Remove-Item -LiteralPath $resolved -Recurse -Force -ErrorAction Stop
 
 Write-Host ""
 if ($failures.Count -eq 0) { Write-Host "全部负例/正例测试通过" -ForegroundColor Green; exit 0 }

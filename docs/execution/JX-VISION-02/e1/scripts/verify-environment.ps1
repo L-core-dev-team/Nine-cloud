@@ -34,8 +34,12 @@ if (-not (Test-Path -LiteralPath $LabRoot)) {
   Write-Error "LabRoot 不存在: $LabRoot"
   exit 2
 }
+$env:PYTHONIOENCODING = 'utf-8'
+[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
 if (-not $ReportPath) { $ReportPath = Join-Path $LabRoot "Management\Reports\verify-$($Mode.ToLower()).json" }
-New-Item -ItemType Directory -Force -Path (Split-Path $ReportPath) | Out-Null
+$ReportPath = [IO.Path]::GetFullPath($ReportPath)
+New-Item -ItemType Directory -Force -Path (Split-Path $ReportPath) -ErrorAction Stop | Out-Null
+$probeRoot = Join-Path $LabRoot ('Outputs\_verify\' + [Guid]::NewGuid().ToString('N'))
 
 $tools    = Join-Path $LabRoot 'Tools'
 $shimNode = Join-Path $tools 'Node'
@@ -48,7 +52,10 @@ if (-not $comfyPy -and $comfyRoot) { $comfyPy = Join-Path $comfyRoot '.venv\Scri
 $blender   = $env:JX_BLENDER
 
 function FirstLine([string]$exe, [string[]]$a) {
-  try { return ((& $exe @a 2>&1 | Select-Object -First 1) -join '') } catch { return $null }
+  try {
+    $output = & $exe @a 2>&1
+    if ($LASTEXITCODE -eq 0) { return ($output | Select-Object -First 1) }
+  } catch { return $null }
 }
 
 function Resolve-Tool([string]$name) {
@@ -85,9 +92,8 @@ $checks = @(
       $v = FirstLine $comfyPy @('-V'); if ($v -match 'Python 3') { "PASS $v" } else { "FAIL $v" } } }
 
   @{ id = 'gpu'; level = 'Quick'; required = $true; desc = 'nvidia-smi 识别 GPU'; run = {
-      & nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader 2>&1 | Out-Null
-      if ($LASTEXITCODE -ne 0) { return "FAIL nvidia-smi 退出码 $LASTEXITCODE" }
       $o = & nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader 2>&1
+      if ($LASTEXITCODE -ne 0) { return "FAIL nvidia-smi 退出码 $LASTEXITCODE" }
       if ($o -match 'NVIDIA') { "PASS $($o -join '')" } else { 'FAIL 未识别到 NVIDIA 设备' } } }
 
   @{ id = 'disk'; level = 'Quick'; required = $true; desc = '目标盘 ≥ 60 GiB 可用'; run = {
@@ -117,9 +123,14 @@ $checks = @(
 import sys, torch
 if not torch.cuda.is_available():
     print("FAIL cuda unavailable"); raise SystemExit(3)
-a = torch.randn(1024, 1024, device="cuda"); b = torch.randn(1024, 1024, device="cuda")
-c = a @ b
-err = (c.cpu() - (a.cpu() @ b.cpu())).abs().max().item()
+torch.manual_seed(17)
+torch.set_float32_matmul_precision("highest")
+a = torch.randn(512, 512, dtype=torch.float32)
+b = torch.randn(512, 512, dtype=torch.float32)
+c = (a.cuda() @ b.cuda()).cpu()
+reference = (a.double() @ b.double()).float()
+torch.testing.assert_close(c, reference, atol=2e-4, rtol=2e-5)
+err = (c - reference).abs().max().item()
 print(f"PASS {torch.cuda.get_device_name(0)} | torch {torch.__version__} | err {err:.2e}")
 '@
       $out = $py | & $comfyPy - 2>&1 | Select-Object -Last 1
@@ -134,26 +145,40 @@ print(f"PASS {torch.cuda.get_device_name(0)} | torch {torch.__version__} | err {
                 elseif ($req[0] -eq 'COMBO' -and $req.Count -ge 2 -and $req[1].options) { $req[1].options }
                 elseif ($req[0] -is [string]) { $req }
                 else { @() }
-        $hit = $list | Where-Object { $_ -like 'sd_xl_base*' }
-        if ($hit) { "PASS $($hit -join ',')" } else { "FAIL 未找到 sd_xl_base；现有: $($list -join ',')" }
+        $expected = if ($env:JX_CKPT) { $env:JX_CKPT } else { 'sd_xl_base_1.0.safetensors' }
+        if ($list -ccontains $expected) { "PASS $expected" } else { "FAIL 未找到配置的模型 $expected" }
       } catch { 'BLOCKED ComfyUI 未运行' } } }
 
-  @{ id = 'comfyui-generate'; level = 'Full'; required = $false; desc = 'ComfyUI 真实出图（512²/8 步）'; run = {
+  @{ id = 'comfyui-generate'; level = 'Full'; required = $true; desc = 'ComfyUI 真实出图（512²/8 步）'; run = {
       $runner = Join-Path $LabRoot 'Management\Scripts\comfy-workflow-runner.py'
       if (-not (Test-Path -LiteralPath $runner)) { return 'BLOCKED 运行器脚本不存在' }
       if (-not $comfyPy) { return 'BLOCKED 未配置 JX_COMFY_PY' }
-      $outDir = Join-Path $LabRoot 'Outputs\Images\_verify'
-      $env:JX_COMFY_RAW_OUT = Join-Path $LabRoot 'Outputs\Images\_comfy_raw'
-      $o = & $comfyPy $runner t2i --width 512 --height 512 --steps 8 --seed 1 --out $outDir --label verify_t2i --timeout 180 2>&1 | Select-Object -Last 1
+      if (-not $env:JX_COMFY_RAW_OUT) { return 'BLOCKED 未配置当前服务的 JX_COMFY_RAW_OUT' }
+      $outDir = Join-Path $probeRoot 'comfy'
+      $seed = Get-Random -Minimum 1 -Maximum ([int]::MaxValue)
+      $o = & $comfyPy $runner t2i --width 512 --height 512 --steps 8 --seed $seed --out $outDir --label verify_t2i --timeout 180 2>&1 | Select-Object -Last 1
       if ($LASTEXITCODE -ne 0) { return "FAIL 退出码 $LASTEXITCODE :: $o" }
-      $j = $o | ConvertFrom-Json
-      if ($j.ok -and $j.files.Count -ge 1 -and $j.files[0].bytes -gt 10000) { "PASS $($j.seconds)s / $([math]::Round($j.files[0].bytes/1KB,0))KB" } else { "FAIL $o" } } }
+      $j = $o | ConvertFrom-Json -ErrorAction Stop
+      if ($j.ok -ne $true -or $j.files.Count -ne 1 -or $j.workflow.seed -ne $seed) { return 'FAIL 运行器收据与请求不符' }
+      $png = @(Get-ChildItem -LiteralPath $outDir -File -Filter '*.png')
+      if ($png.Count -ne 1 -or $png[0].Length -ne $j.files[0].bytes) { return 'FAIL 运行器输出文件与收据不符' }
+      $decode = @'
+import sys
+from PIL import Image
+with Image.open(sys.argv[1]) as image:
+    image.load()
+    if image.format != "PNG" or image.size != (512, 512) or not any(lo != hi for lo, hi in image.convert("RGB").getextrema()):
+        raise SystemExit(1)
+'@
+      & $comfyPy -c $decode $png[0].FullName 2>&1 | Out-Null
+      if ($LASTEXITCODE -ne 0) { return 'FAIL 输出无法解码为非纯色 512×512 PNG' }
+      "PASS $($j.seconds)s / $([math]::Round($png[0].Length/1KB,0))KB / seed=$seed" } }
 
   @{ id = 'blender'; level = 'Full'; required = $false; desc = 'Blender Cycles OptiX 出图'; run = {
       if (-not $blender -or -not (Test-Path -LiteralPath $blender)) { return 'BLOCKED 未设置 JX_BLENDER' }
       $probe = $env:JX_BLENDER_PROBE
       if (-not $probe -or -not (Test-Path -LiteralPath $probe)) { return 'BLOCKED 未设置 JX_BLENDER_PROBE（渲染脚本）' }
-      $bout = Join-Path $LabRoot 'Outputs\Blender\_verify'
+      $bout = Join-Path $probeRoot 'blender'
       New-Item -ItemType Directory -Force -Path $bout | Out-Null
       $out = & $blender --background --factory-startup --python-exit-code 1 --python $probe -- $bout 2>&1 |
         Select-String -Pattern 'JX_MESH|JX_BLENDER' | Select-Object -Last 1
@@ -161,39 +186,45 @@ print(f"PASS {torch.cuda.get_device_name(0)} | torch {torch.__version__} | err {
       if ($out) { "PASS $($out.Line)" } else { 'FAIL 未捕获到探针输出（JX_MESH/JX_BLENDER）' } } }
 
   @{ id = 'ffmpeg'; level = 'Full'; required = $true; desc = 'FFmpeg 编解码往返'; run = {
-      $tmp = Join-Path $LabRoot 'Outputs\_verify'
+      $tmp = $probeRoot
       New-Item -ItemType Directory -Force -Path $tmp | Out-Null
       $wav = Join-Path $tmp 'tone.wav'; $mp4 = Join-Path $tmp 'tone.mp4'
       & ffmpeg -y -f lavfi -i "sine=frequency=440:duration=1" -ar 48000 -ac 2 $wav 2>&1 | Out-Null
       if ($LASTEXITCODE -ne 0) { return "FAIL 生成 wav 失败（$LASTEXITCODE）" }
       & ffmpeg -y -i $wav -c:a aac -b:a 128k $mp4 2>&1 | Out-Null
       if ($LASTEXITCODE -ne 0) { return "FAIL 转码失败（$LASTEXITCODE）" }
-      $sz = (Get-Item $mp4).Length
+      & ffmpeg -i $mp4 -f null - 2>&1 | Out-Null
+      if ($LASTEXITCODE -ne 0) { return "FAIL 解码失败（$LASTEXITCODE）" }
+      $sz = (Get-Item -LiteralPath $mp4 -ErrorAction Stop).Length
       if ($sz -gt 1000) { "PASS wav+mp4 ($([math]::Round($sz/1KB,1))KB)" } else { 'FAIL 输出异常' } } }
 
   @{ id = 'magick'; level = 'Full'; required = $true; desc = 'ImageMagick 编解码与度量'; run = {
       $exe = Join-Path $tools 'Image\ImageMagick\magick.exe'
       if (-not (Test-Path -LiteralPath $exe)) { return 'BLOCKED magick 不存在' }
-      $tmp = Join-Path $LabRoot 'Outputs\_verify'; New-Item -ItemType Directory -Force -Path $tmp | Out-Null
+      $tmp = $probeRoot; New-Item -ItemType Directory -Force -Path $tmp | Out-Null
       $png = Join-Path $tmp 'magick.png'; $jpg = Join-Path $tmp 'magick.jpg'
       & $exe -size 64x64 gradient:blue-red $png 2>&1 | Out-Null
       if ($LASTEXITCODE -ne 0) { return "FAIL 生成失败（$LASTEXITCODE）" }
       & $exe $png -quality 85 $jpg 2>&1 | Out-Null
       if ($LASTEXITCODE -ne 0) { return "FAIL 转换失败（$LASTEXITCODE）" }
-      & $exe compare -metric RMSE $png $jpg $null 2>&1 | Out-Null
+      $metric = & $exe compare -metric RMSE $png $jpg 'null:' 2>&1
+      if ($LASTEXITCODE -notin 0,1 -or ($metric -join ' ') -notmatch '\(([0-9.]+)\)' -or [double]::Parse($Matches[1], [cultureinfo]::InvariantCulture) -gt 0.1) {
+        return "FAIL PNG/JPEG 归一化 RMSE 超限或无法读取: $($metric -join ' ')"
+      }
       "PASS png→jpg ($((Get-Item $jpg).Length) B)" } }
 
   @{ id = 'ktx'; level = 'Full'; required = $true; desc = 'KTX2 转码 + 校验'; run = {
       $exe = Join-Path $tools 'Image\KTX-Software\bin\ktx.exe'
       if (-not (Test-Path -LiteralPath $exe)) { return 'BLOCKED ktx 不存在' }
-      $tmp = Join-Path $LabRoot 'Outputs\_verify'; New-Item -ItemType Directory -Force -Path $tmp | Out-Null
+      $tmp = $probeRoot; New-Item -ItemType Directory -Force -Path $tmp | Out-Null
       $png = Join-Path $tmp 'ktx_src.png'; $ktx = Join-Path $tmp 'ktx_src.ktx2'
       $mag = Join-Path $tools 'Image\ImageMagick\magick.exe'
       & $mag -size 128x128 plasma:fractal $png 2>&1 | Out-Null
+      if ($LASTEXITCODE -ne 0) { return "FAIL KTX2 测试图片生成失败（$LASTEXITCODE）" }
       & $exe create --format R8G8B8_SRGB --encode basis-lz --generate-mipmap $png $ktx 2>&1 | Out-Null
       if ($LASTEXITCODE -ne 0) { return "FAIL ktx create 退出码 $LASTEXITCODE" }
       $info = & $exe info $ktx 2>&1
-      if ($info -match 'Validation successful') { "PASS $((Get-Item $ktx).Length) B" } else { "FAIL 校验未通过: $($info -join ' ')" } } }
+      if ($LASTEXITCODE -eq 0 -and ($info -match '^Validation successful\.?$')) { "PASS $((Get-Item $ktx).Length) B" } else { "FAIL 校验未通过: $($info -join ' ')" } } }
 
   @{ id = 'gltf'; level = 'Full'; required = $false; desc = 'glTF 结构校验'; run = {
       $exe = Resolve-Tool 'gltf-transform'; if (-not $exe) { return 'BLOCKED gltf-transform 未找到' }
@@ -208,7 +239,9 @@ print(f"PASS {torch.cuda.get_device_name(0)} | torch {torch.__version__} | err {
       $r = & docker exec $c psql -U postgres -d jiuxiao_test -tAc 'select count(*) from e1_probe' 2>&1
       if ($LASTEXITCODE -ne 0) { return "BLOCKED 容器查询失败: $($r -join ' ')" }
       $r2 = & docker exec $c psql -U postgres -d jiuxiao_test -tAc 'select version()' 2>&1
-      if ($r2 -match 'PostgreSQL 17') { "PASS rows=$($r -join '')" } else { 'FAIL 版本不是 17' } } }
+      if ($LASTEXITCODE -ne 0 -or $r2 -notmatch 'PostgreSQL 17[.]') { return 'FAIL PostgreSQL 17 版本查询失败' }
+      if (($r -join '').Trim() -ne '1') { return 'FAIL 预期一条 e1_probe 记录' }
+      'PASS rows=1' } }
 
   @{ id = 'model-integrity'; level = 'Full'; required = $true; desc = 'safetensors 结构完整性'; run = {
       $script = Join-Path $LabRoot 'Management\Scripts\verify-safetensors.py'
@@ -293,7 +326,7 @@ $report = [ordered]@{
   strictViolations = $strictViolations
   checks = $results
 }
-$report | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $ReportPath -Encoding UTF8
+$report | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $ReportPath -Encoding UTF8 -ErrorAction Stop
 
 if (-not $Quiet) {
   Write-Host ""
