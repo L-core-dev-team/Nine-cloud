@@ -1,0 +1,44 @@
+{
+  "fixed_best_choice": "B-月",
+  "fixed_best_mean_match": 1.6398931484951864,
+  "overtake_day": 3,
+  "strategies": [
+    {
+      "strategy": "linear",
+      "final_cumulative": 1835444.6892603082,
+      "mean_efficiency": 0.8202158841414213,
+      "mean_familiarity": 0.4222222222222222,
+      "entropy": 0.0,
+      "used_combinations": 1,
+      "fixed_choice": null
+    },
+    {
+      "strategy": "fixed_best",
+      "final_cumulative": 2049647.9945813701,
+      "mean_efficiency": 0.9032494767479143,
+      "mean_familiarity": 0.4222222222222222,
+      "entropy": 0.0,
+      "used_combinations": 1,
+      "fixed_choice": "B-月"
+    },
+    {
+      "strategy": "random",
+      "final_cumulative": 2248531.7078890232,
+      "mean_efficiency": 1.1907498651412411,
+      "mean_familiarity": 0.9944444444444446,
+      "entropy": 2.1422733482895087,
+      "used_combinations": 9,
+      "fixed_choice": null
+    },
+    {
+      "strategy": "tuned",
+      "final_cumulative": 3187467.5334913502,
+      "mean_efficiency": 1.5737468042402751,
+      "mean_familiarity": 0.7926666666666669,
+      "entropy": 1.7507689663803392,
+      "used_combinations": 9,
+      "fixed_choice": null
+    }
+  ],
+  "note": "数值为候选参数，不是平衡定案。"
+}

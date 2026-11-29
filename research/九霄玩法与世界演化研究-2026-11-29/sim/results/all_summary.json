@@ -1,0 +1,298 @@
+{
+  "exp1_summary": {
+    "fixed_best_choice": "B-月",
+    "fixed_best_mean_match": 1.6398931484951864,
+    "overtake_day": 3,
+    "strategies": [
+      {
+        "strategy": "linear",
+        "final_cumulative": 1835444.6892603082,
+        "mean_efficiency": 0.8202158841414213,
+        "mean_familiarity": 0.4222222222222222,
+        "entropy": 0.0,
+        "used_combinations": 1,
+        "fixed_choice": null
+      },
+      {
+        "strategy": "fixed_best",
+        "final_cumulative": 2049647.9945813701,
+        "mean_efficiency": 0.9032494767479143,
+        "mean_familiarity": 0.4222222222222222,
+        "entropy": 0.0,
+        "used_combinations": 1,
+        "fixed_choice": "B-月"
+      },
+      {
+        "strategy": "random",
+        "final_cumulative": 2248531.7078890232,
+        "mean_efficiency": 1.1907498651412411,
+        "mean_familiarity": 0.9944444444444446,
+        "entropy": 2.1422733482895087,
+        "used_combinations": 9,
+        "fixed_choice": null
+      },
+      {
+        "strategy": "tuned",
+        "final_cumulative": 3187467.5334913502,
+        "mean_efficiency": 1.5737468042402751,
+        "mean_familiarity": 0.7926666666666669,
+        "entropy": 1.7507689663803392,
+        "used_combinations": 9,
+        "fixed_choice": null
+      }
+    ],
+    "note": "数值为候选参数，不是平衡定案。"
+  },
+  "exp2_meta": {
+    "n_players": 1200,
+    "years": 100,
+    "realm_order": [
+      "炼气",
+      "筑基",
+      "结丹",
+      "元婴",
+      "化神"
+    ],
+    "summary": [
+      {
+        "strategy": "adaptive",
+        "mean_realm": 1.8441666666666667,
+        "max_realm": 4,
+        "attempts": 18.930833333333332,
+        "failures": 17.086666666666666,
+        "new_path_rate": 0.5091666666666667,
+        "damage": 10.956666666666667,
+        "xinjing": 3.3241666666666667
+      },
+      {
+        "strategy": "eager",
+        "mean_realm": 1.7433333333333334,
+        "max_realm": 4,
+        "attempts": 27.034166666666668,
+        "failures": 25.29083333333333,
+        "new_path_rate": 0.5408333333333334,
+        "damage": 17.015833333333337,
+        "xinjing": 5.090333333333334
+      },
+      {
+        "strategy": "prepare",
+        "mean_realm": 2.098333333333333,
+        "max_realm": 4,
+        "attempts": 16.524166666666666,
+        "failures": 14.425833333333333,
+        "new_path_rate": 0.5916666666666667,
+        "damage": 9.793333333333333,
+        "xinjing": 2.7361666666666666
+      },
+      {
+        "strategy": "wait",
+        "mean_realm": 2.1425,
+        "max_realm": 4,
+        "attempts": 22.284166666666668,
+        "failures": 20.141666666666666,
+        "new_path_rate": 0.6283333333333333,
+        "damage": 13.825,
+        "xinjing": 4.0304166666666665
+      }
+    ],
+    "primary_outcome": "每个策略的最终境界/尝试次数/失败后新路径比例",
+    "note": "数值为候选参数，不是平衡定案。"
+  },
+  "exp3_meta": {
+    "n_members": 30,
+    "rounds": 120,
+    "multiplier": 1.6,
+    "summary": [
+      {
+        "rule": "宗主制",
+        "final_pool": 240.0,
+        "avg_payoff": 11.399999999999997,
+        "cooperation": 1.0,
+        "gini": 2.220446049250313e-16,
+        "final_members": 30,
+        "collapsed": false
+      },
+      {
+        "rule": "长老会",
+        "final_pool": 153.60000000000002,
+        "avg_payoff": 11.759999999999994,
+        "cooperation": 1.0,
+        "gini": 1.8503717077085943e-16,
+        "final_members": 19,
+        "collapsed": false
+      },
+      {
+        "rule": "共和制",
+        "final_pool": 241.60000000000002,
+        "avg_payoff": 14.3108928132168,
+        "cooperation": 0.9527777777777778,
+        "gini": 0.007476316619159282,
+        "final_members": 28,
+        "collapsed": false
+      },
+      {
+        "rule": "市场制",
+        "final_pool": 147.20000000000002,
+        "avg_payoff": 14.198333333333341,
+        "cooperation": 1.0,
+        "gini": 0.03153033434296718,
+        "final_members": 20,
+        "collapsed": false
+      }
+    ],
+    "note": "数值为候选参数，不是平衡定案。"
+  },
+  "exp4_meta": {
+    "npc": 50,
+    "places": 20,
+    "steps": 70,
+    "trials": 80,
+    "true_place": 7,
+    "summary": [
+      {
+        "strategy": "全知",
+        "avg_trips": 0.0,
+        "success_rate": 1.0,
+        "error_rate": 0.0,
+        "avg_confidence": 1.0,
+        "fake_belief": 0.0
+      },
+      {
+        "strategy": "散布假消息",
+        "avg_trips": 3.65,
+        "success_rate": 0.9375,
+        "error_rate": 0.0625,
+        "avg_confidence": 0.756575,
+        "fake_belief": 0.07014984620072219
+      },
+      {
+        "strategy": "相信传闻",
+        "avg_trips": 1.0,
+        "success_rate": 0.6625,
+        "error_rate": 0.3375,
+        "avg_confidence": 0.9331249999999999,
+        "fake_belief": 0.0
+      },
+      {
+        "strategy": "证物验证",
+        "avg_trips": 3.65,
+        "success_rate": 0.9375,
+        "error_rate": 0.0625,
+        "avg_confidence": 0.756575,
+        "fake_belief": 0.0
+      }
+    ],
+    "coverage_final": 0.8440000000000001,
+    "note": "数值为候选参数，不是平衡定案。"
+  },
+  "exp5_meta": {
+    "n_paths": 2000,
+    "years": 100,
+    "tribulation_year": 80,
+    "summary": [
+      {
+        "strategy": "balanced",
+        "success_rate": 0.513,
+        "prepare": 0.8000000000000006,
+        "transfer": 0.0,
+        "sect_burden": 0.0,
+        "negative_debt": 360.0618882498063,
+        "positive_debt": 240.11324377339542
+      },
+      {
+        "strategy": "borrower",
+        "success_rate": 0.146,
+        "prepare": 0.20000000000000015,
+        "transfer": 0.0,
+        "sect_burden": 0.0,
+        "negative_debt": 350.04374107278363,
+        "positive_debt": 0.0
+      },
+      {
+        "strategy": "guardian",
+        "success_rate": 0.894,
+        "prepare": 0.8000000000000006,
+        "transfer": 0.0,
+        "sect_burden": 0.0,
+        "negative_debt": 29.97921942370094,
+        "positive_debt": 499.81894281647016
+      },
+      {
+        "strategy": "killer",
+        "success_rate": 0.0965,
+        "prepare": 0.20000000000000015,
+        "transfer": 0.0,
+        "sect_burden": 0.0,
+        "negative_debt": 500.06040876313784,
+        "positive_debt": 0.0
+      },
+      {
+        "strategy": "transfer",
+        "success_rate": 0.3535,
+        "prepare": 0.4000000000000003,
+        "transfer": 1.0,
+        "sect_burden": 119.9746076957168,
+        "negative_debt": 400.11130535760117,
+        "positive_debt": 200.04482091083312
+      }
+    ],
+    "outcomes": [
+      {
+        "strategy": "balanced",
+        "outcome": "化凡",
+        "count": 478
+      },
+      {
+        "strategy": "balanced",
+        "outcome": "转世",
+        "count": 496
+      },
+      {
+        "strategy": "balanced",
+        "outcome": "飞升",
+        "count": 1026
+      },
+      {
+        "strategy": "borrower",
+        "outcome": "堕境",
+        "count": 1708
+      },
+      {
+        "strategy": "borrower",
+        "outcome": "飞升",
+        "count": 292
+      },
+      {
+        "strategy": "guardian",
+        "outcome": "化凡",
+        "count": 212
+      },
+      {
+        "strategy": "guardian",
+        "outcome": "飞升",
+        "count": 1788
+      },
+      {
+        "strategy": "killer",
+        "outcome": "兵解",
+        "count": 1807
+      },
+      {
+        "strategy": "killer",
+        "outcome": "飞升",
+        "count": 193
+      },
+      {
+        "strategy": "transfer",
+        "outcome": "堕境",
+        "count": 1293
+      },
+      {
+        "strategy": "transfer",
+        "outcome": "飞升",
+        "count": 707
+      }
+    ],
+    "note": "数值为候选参数，不是平衡定案。"
+  }
+}

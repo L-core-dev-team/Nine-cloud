@@ -1,0 +1,44 @@
+{
+  "n_members": 30,
+  "rounds": 120,
+  "multiplier": 1.6,
+  "summary": [
+    {
+      "rule": "宗主制",
+      "final_pool": 240.0,
+      "avg_payoff": 11.399999999999997,
+      "cooperation": 1.0,
+      "gini": 2.220446049250313e-16,
+      "final_members": 30,
+      "collapsed": false
+    },
+    {
+      "rule": "长老会",
+      "final_pool": 153.60000000000002,
+      "avg_payoff": 11.759999999999994,
+      "cooperation": 1.0,
+      "gini": 1.8503717077085943e-16,
+      "final_members": 19,
+      "collapsed": false
+    },
+    {
+      "rule": "共和制",
+      "final_pool": 241.60000000000002,
+      "avg_payoff": 14.3108928132168,
+      "cooperation": 0.9527777777777778,
+      "gini": 0.007476316619159282,
+      "final_members": 28,
+      "collapsed": false
+    },
+    {
+      "rule": "市场制",
+      "final_pool": 147.20000000000002,
+      "avg_payoff": 14.198333333333341,
+      "cooperation": 1.0,
+      "gini": 0.03153033434296718,
+      "final_members": 20,
+      "collapsed": false
+    }
+  ],
+  "note": "数值为候选参数，不是平衡定案。"
+}

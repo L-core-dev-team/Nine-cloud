@@ -1,0 +1,43 @@
+{
+  "npc": 50,
+  "places": 20,
+  "steps": 70,
+  "trials": 80,
+  "true_place": 7,
+  "summary": [
+    {
+      "strategy": "全知",
+      "avg_trips": 0.0,
+      "success_rate": 1.0,
+      "error_rate": 0.0,
+      "avg_confidence": 1.0,
+      "fake_belief": 0.0
+    },
+    {
+      "strategy": "散布假消息",
+      "avg_trips": 3.65,
+      "success_rate": 0.9375,
+      "error_rate": 0.0625,
+      "avg_confidence": 0.756575,
+      "fake_belief": 0.07014984620072219
+    },
+    {
+      "strategy": "相信传闻",
+      "avg_trips": 1.0,
+      "success_rate": 0.6625,
+      "error_rate": 0.3375,
+      "avg_confidence": 0.9331249999999999,
+      "fake_belief": 0.0
+    },
+    {
+      "strategy": "证物验证",
+      "avg_trips": 3.65,
+      "success_rate": 0.9375,
+      "error_rate": 0.0625,
+      "avg_confidence": 0.756575,
+      "fake_belief": 0.0
+    }
+  ],
+  "coverage_final": 0.8440000000000001,
+  "note": "数值为候选参数，不是平衡定案。"
+}
