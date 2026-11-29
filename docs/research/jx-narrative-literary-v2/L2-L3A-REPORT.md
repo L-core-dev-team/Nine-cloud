@@ -164,6 +164,16 @@ node scripts/experiments/jx-literary-v2/live-runner.mjs --live
 
 **公开后限制**：`frozen-holdout.json` 已随 Draft PR 公开，不再是未公开盲题。用它跑通流程可以；要作为采用证据，须另备新 holdout（本文未创作，避免同一作者既出题又评阅）。
 
+### L3c 接任顺序（拿到授权后照此执行）
+
+1. **先导 12 次**：上表变量 + `JX_LIVE_PAIR=daily-human/1` + `JX_LIVE_MAX_CALLS=12`，跑 `--live`。只判运行有效性：72→12 计数、费用、模型一致、场序连续、首答留存、无重试。**不据文笔改候选**。
+2. **核对回执**：`journal.status=LIVE_COMPLETE_UNREVIEWED`；`sentCalls=12`；`spentCny` 与估算同量级；每行 `servedModel` 一致、`systemFingerprint` 已记；`attempted` 全为 true。
+3. **余下 60 次**：删 `JX_LIVE_PAIR`，`JX_LIVE_MAX_CALLS=72`，同命令续跑。累计 `sentCalls` 应为 72。
+4. **生成盲评包**：`node scripts/experiments/jx-literary-v2/blind-packet.mjs`（默认读 `evidence/live-journal.json` 与 `JX_LIVE_BLIND_KEY_PATH`，写 `evidence/live-packet.json`；标签→blindId 映射写在密钥同目录）。
+5. **独立盲评**：另一模型或真人，按 `evaluation-v2.md` 双遍盲读，只读 packet，不读 journal、不读本报告 §3。
+6. **揭盲与报告**：作者用仓库外映射揭盲，按 `evaluation-v2.md` 预设采用线裁决；`authorized-state` 与 `prose`（若有）分栏，不得合并。结果回写 `evidence/test-results.md`，并把 journal/packet 中的正文作为证据保留。
+7. **停止点**：若任一步出现 `OUTCOME_UNKNOWN`、`CONFIG_DRIFT`、费用超限，停止并记录，不自动补发、不改条件续跑。
+
 **公开后限制**：`frozen-holdout.json` 已随 Draft PR 公开，不再是未公开盲题。本轮用它跑通流程可以；要作为采用证据，须另备新 holdout（本文未创作，避免同一作者既出题又评阅）。
 
 ## 6. 与 R1 的接入边界
