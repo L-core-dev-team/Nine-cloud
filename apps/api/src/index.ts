@@ -55,8 +55,18 @@ const pool = new Pool({ connectionString: databaseUrl, max: 5, connectionTimeout
 configureAccountQuota(pool);
 pool.on('error', () => { console.error('Database connection unavailable.'); });
 const cards = localCardOptions(pool, process.env);
-const installed = (await pool.query("SELECT to_regclass('public.narrative_writer_fence') AS relation")).rows[0].relation;
-if (installed && !t1Enabled) throw Error('LEGACY_WRITER_DISABLED_BY_DURABLE_FENCE');
+// Preserve the liveness endpoint when PostgreSQL is unavailable. The legacy
+// host may dispatch other requests only after it proves there is no T1 fence.
+async function installedWriterFence(): Promise<boolean | undefined> {
+  try {
+    const { rows } = await pool.query("SELECT to_regclass('public.narrative_writer_fence') AS relation");
+    return rows[0].relation !== null;
+  } catch {
+    return undefined;
+  }
+}
+let legacyWriterFence = t1Enabled ? undefined : await installedWriterFence();
+if (legacyWriterFence === true) throw Error('LEGACY_WRITER_DISABLED_BY_DURABLE_FENCE');
 const workerPool = t1Enabled ? new Pool({ connectionString: workerUrl, max: 2, connectionTimeoutMillis: 3000 }) : undefined;
 workerPool?.on('error', () => { console.error('Narrative worker database connection unavailable.'); });
 const erasureUrl = process.env.ACCOUNT_ERASURE_DATABASE_URL;
@@ -131,7 +141,22 @@ const dispatch = v2 ? setInterval(()=>{
   if (!draining) draining=v2.worker.drain().catch(()=>{console.error('Narrative worker unavailable.');})
     .finally(()=>{draining=undefined;});
 },500) : undefined;
-const server = serve({ fetch: app.fetch, port, hostname });
+const unavailableApp = createApp();
+const server = serve({ fetch: async (request, env) => {
+  if (!t1Enabled && legacyWriterFence !== false) {
+    const path = new URL(request.url).pathname;
+    if (path === '/health') return unavailableApp.fetch(request, env);
+    if (legacyWriterFence === undefined) {
+      const proof = await installedWriterFence();
+      legacyWriterFence ??= proof;
+    }
+    if (legacyWriterFence !== false) {
+      if (path === '/ready') return unavailableApp.fetch(request, env);
+      return Response.json({ code: 'SERVICE_UNAVAILABLE', message: '服务暂不可用。' }, { status: 503 });
+    }
+  }
+  return app.fetch(request, env);
+}, port, hostname });
 console.log(`jiuxiao-api listening on ${hostname}:${port}`);
 for (const signal of ['SIGINT', 'SIGTERM'] as const) {
   process.once(signal, () => {
