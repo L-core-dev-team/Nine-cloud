@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>九霄 · 界面形态动效验证</title>
+<style>
+  html,body{margin:0;height:100%;background:#05070a;overflow:hidden}
+  canvas{display:block;width:1280px;height:720px}
+</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<script type="module">
+import { createTimeline, stagger } from '/node_modules/animejs/dist/bundles/anime.esm.js';
+
+const W = 1280, H = 720;
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const rnd = mulberry32(20261129);
+const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
+const easeOut = v => 1 - Math.pow(1 - v, 3);
+
+// ---------- 静态纹理 ----------
+function makeGrain(){
+  const g = document.createElement('canvas'); g.width = g.height = 256;
+  const gx = g.getContext('2d');
+  const im = gx.createImageData(256,256);
+  const r2 = mulberry32(77);
+  for(let i=0;i<im.data.length;i+=4){
+    const v = 128 + (r2()-0.5)*44;
+    im.data[i]=im.data[i+1]=im.data[i+2]=v; im.data[i+3]=255;
+  }
+  gx.putImageData(im,0,0);
+  return g;
+}
+const grain = makeGrain();
+
+function makeGlow(color, size=24){
+  const g = document.createElement('canvas'); g.width=g.height=size;
+  const gx=g.getContext('2d');
+  const gr=gx.createRadialGradient(size/2,size/2,0,size/2,size/2,size/2);
+  gr.addColorStop(0,color); gr.addColorStop(0.35,color.replace(/[\d.]+\)$/,'0.55)')); gr.addColorStop(1,'rgba(0,0,0,0)');
+  gx.fillStyle=gr; gx.fillRect(0,0,size,size);
+  return g;
+}
+const glowIvory = makeGlow('rgba(232,238,228,1)');
+const glowGold  = makeGlow('rgba(216,184,119,1)');
+const glowJade  = makeGlow('rgba(150,214,198,1)');
+
+// ---------- 言：采样字形 ----------
+function sampleGlyph(ch, size, step, ox, oy){
+  const off = document.createElement('canvas'); off.width = 900; off.height = 760;
+  const ox2 = off.getContext('2d');
+  ox2.fillStyle = '#fff';
+  ox2.font = `${size}px KaiTi, "Microsoft YaHei", serif`;
+  ox2.textAlign = 'center'; ox2.textBaseline = 'middle';
+  ox2.fillText(ch, 450, 380);
+  const data = ox2.getImageData(0,0,900,760).data;
+  const pts = [];
+  for(let y=0;y<760;y+=step) for(let x=0;x<900;x+=step){
+    if(data[(y*900+x)*4+3] > 140) pts.push({x:x-450+ox, y:y-380+oy});
+  }
+  return pts;
+}
+const basePts = sampleGlyph('言', 520, 3, 640, 330);
+basePts.sort((a,b)=>a.y-b.y);
+const parts = basePts.map((p,i)=>{
+  const r = rnd(), r3 = rnd();
+  const tone = r3 < 0.86 ? 0 : r3 < 0.98 ? 1 : 2;
+  return {
+    tx: p.x + (r-0.5)*4, ty: p.y + (rnd()-0.5)*4,
+    sx: p.x + (rnd()-0.5)*150, sy: p.y - 430 - rnd()*520,
+    x: 0, y: 0, alpha: 0, s: 1.0 + rnd()*2.1, tone,
+  };
+});
+const N = parts.length;
+for(const p of parts){ p.x = p.sx; p.y = p.sy; }
+
+// ---------- 卷宗状态 ----------
+const scroll = { w: 0, text: 0, seal: 0, lift: 0 };
+const ui = { fadeA: 1, fadeB: 0, fadeC: 0 };
+
+// ---------- 神识状态 ----------
+const RING_N = 7, MER_N = 11;
+const rings = Array.from({length:RING_N},(_,i)=>({ r: 16, a: 0 }));
+const mers = Array.from({length:MER_N},(_,i)=>({ p: 0, ang: (i/MER_N)*Math.PI*2 + 0.18 }));
+const motes = Array.from({length:150},()=>({ ang: rnd()*Math.PI*2, rad: 40+rnd()*330, sp: 0.05+rnd()*0.16, s: 0.6+rnd()*1.7 }));
+
+// ---------- 时间轴 ----------
+const tl = createTimeline({ autoplay: false });
+
+tl.add(parts, { y: p => p.ty, x: p => p.tx, duration: 900, delay: stagger(1250 / N), ease: 'outCubic' }, 180);
+tl.add(parts, { alpha: 1, duration: 240, delay: stagger(1250 / N) }, 180);
+
+tl.add(ui, { fadeA: 0, duration: 420, ease: 'linear' }, 3560);
+tl.add(ui, { fadeB: 1, duration: 420, ease: 'linear' }, 3960);
+tl.add(scroll, { w: 620, duration: 1150, ease: 'inOutCubic' }, 4080);
+tl.add(scroll, { text: 1, duration: 1250, ease: 'linear' }, 4640);
+tl.add(scroll, { seal: 1, duration: 360, ease: 'outBack' }, 7060);
+tl.add(ui, { fadeB: 0, duration: 420, ease: 'linear' }, 7760);
+tl.add(ui, { fadeC: 1, duration: 460, ease: 'linear' }, 8120);
+tl.add(rings, { r: 470, a: 1, duration: 1700, delay: stagger(110), ease: 'outCubic' }, 8080);
+tl.add(rings, { a: 0, duration: 900, delay: stagger(110), ease: 'inCubic' }, 9500);
+tl.add(mers, { p: 1, duration: 900, delay: stagger(70), ease: 'inOutCubic' }, 8200);
+tl.add(scroll, { lift: 1, duration: 1200, ease: 'power2.out' }, 7760);
+
+// ---------- 绘制 ----------
+function bg(t){
+  const g = ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#070a0c'); g.addColorStop(0.55,'#0a0e10'); g.addColorStop(1,'#050708');
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+  const rg = ctx.createRadialGradient(640,340,40,640,340,700);
+  rg.addColorStop(0,'rgba(38,54,52,0.20)'); rg.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle = rg; ctx.fillRect(0,0,W,H);
+  ctx.globalAlpha = 0.045;
+  ctx.fillStyle = ctx.createPattern(grain,'repeat');
+  ctx.fillRect(0,0,W,H);
+  ctx.globalAlpha = 1;
+}
+
+function drawParts(fade){
+  if(fade <= 0.001) return;
+  ctx.save();
+  for(const p of parts){
+    if(p.alpha <= 0.01) continue;
+    const falling = p.y < p.ty - 1.2;
+    if(falling){
+      ctx.globalAlpha = 0.10 * p.alpha * fade;
+      ctx.strokeStyle = '#cfe0d6'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(p.x, p.y - 16); ctx.lineTo(p.x, p.y); ctx.stroke();
+    }
+    ctx.globalAlpha = Math.min(1, p.alpha) * fade;
+    const img = p.tone === 0 ? glowIvory : p.tone === 1 ? glowJade : glowGold;
+    const d = p.s * 5.2;
+    ctx.drawImage(img, p.x - d/2, p.y - d/2, d, d);
+  }
+  ctx.restore();
+}
+
+// 纸张预渲染
+const paper = (()=>{
+  const c = document.createElement('canvas'); c.width = 700; c.height = 470;
+  const g = c.getContext('2d');
+  const gr = g.createLinearGradient(0,0,700,470);
+  gr.addColorStop(0,'#e6dfcf'); gr.addColorStop(0.5,'#ded5c1'); gr.addColorStop(1,'#cfc4ac');
+  g.fillStyle = gr; g.fillRect(0,0,700,470);
+  const r = mulberry32(991);
+  for(let i=0;i<260;i++){
+    g.strokeStyle = `rgba(120,104,78,${0.02+r()*0.05})`;
+    g.lineWidth = 0.6 + r()*0.8;
+    const y = r()*470;
+    g.beginPath(); g.moveTo(0,y); g.bezierCurveTo(180,y+r()*4-2,480,y+r()*4-2,700,y); g.stroke();
+  }
+  g.globalAlpha = 0.05; g.fillStyle = g.createPattern(grain,'repeat'); g.fillRect(0,0,700,470);
+  g.globalAlpha = 1;
+  const vg = g.createLinearGradient(0,0,0,470);
+  vg.addColorStop(0,'rgba(60,45,25,0.20)'); vg.addColorStop(0.12,'rgba(0,0,0,0)');
+  vg.addColorStop(0.88,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(60,45,25,0.24)');
+  g.fillStyle = vg; g.fillRect(0,0,700,470);
+  return c;
+})();
+
+function drawVText(str, x, y, size, gap, alpha, color='#2b2620'){
+  if(alpha <= 0) return;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = color;
+  ctx.font = `${size}px KaiTi, "Microsoft YaHei", serif`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for(let i=0;i<str.length;i++) ctx.fillText(str[i], x, y + i*gap);
+  ctx.restore();
+}
+
+function drawScroll(fade){
+  if(fade <= 0.001) return;
+  const wid = Math.max(1, scroll.w), hei = 396;
+  const x0 = 640 - wid/2, y0 = 360 - hei/2 - 8;
+  ctx.save();
+  ctx.globalAlpha = fade;
+  ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 10;
+  ctx.drawImage(paper, 0, 0, 700, 470, x0, y0, wid, hei);
+  ctx.shadowColor = 'transparent';
+
+  ctx.beginPath(); ctx.rect(x0, y0, wid, hei); ctx.clip();
+
+  const fadeTex = clamp01(scroll.text * 1.6);
+  const cols = [
+    { x: 520, str: '九霄卷宗', size: 62, gap: 76, delay: 0.00 },
+    { x: 414, str: '天光未启玄枢潜行', size: 27, gap: 31, delay: 0.16 },
+    { x: 352, str: '玉衡西指灵潮自生', size: 27, gap: 31, delay: 0.30 },
+    { x: 290, str: '山骨含辉水脉藏声', size: 27, gap: 31, delay: 0.44 },
+    { x: 228, str: '一念既动万象皆明', size: 27, gap: 31, delay: 0.58 },
+  ];
+  for(const c of cols){
+    const a = clamp01((scroll.text - c.delay) * 4.2) * fadeTex;
+    drawVText(c.str, x0 + c.x, y0 + 52 + c.size/2, c.size, c.gap, a);
+  }
+
+  // 朱印
+  if(scroll.seal > 0.001){
+    const s = 0.6 + 0.4 * scroll.seal;
+    ctx.save();
+    ctx.translate(x0 + 158, y0 + 316); ctx.scale(s, s);
+    ctx.globalAlpha = Math.min(1, scroll.seal) * 0.92 * fade;
+    ctx.fillStyle = '#9d3128';
+    ctx.beginPath(); ctx.roundRect(-36,-36,72,72,4); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,230,220,0.35)'; ctx.lineWidth = 2;
+    ctx.strokeRect(-28,-28,56,56);
+    ctx.fillStyle = '#f0e2d2';
+    ctx.font = '26px KaiTi, serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText('九', -14, -10); ctx.fillText('霄', 14, 12);
+    ctx.restore();
+  }
+  ctx.restore();
+
+  // 轴杆
+  const rod = (x)=>{
+    const g = ctx.createLinearGradient(x-6,0,x+14,0);
+    g.addColorStop(0,'#2a2119'); g.addColorStop(0.4,'#6b563c'); g.addColorStop(0.7,'#3a2d20'); g.addColorStop(1,'#1c1611');
+    ctx.globalAlpha = fade;
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.roundRect(x-6, y0-16, 14, hei+32, 7); ctx.fill();
+    ctx.fillStyle = '#8a6f4b';
+    ctx.beginPath(); ctx.arc(x+1, y0-16, 6, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(x+1, y0+hei+16, 6, 0, Math.PI*2); ctx.fill();
+  };
+  rod(x0 - 4); rod(x0 + wid + 4);
+  ctx.globalAlpha = 1;
+}
+
+function qbez(p0,p1,p2,u){
+  const v = 1-u;
+  return { x: v*v*p0.x + 2*v*u*p1.x + u*u*p2.x, y: v*v*p0.y + 2*v*u*p1.y + u*u*p2.y };
+}
+
+function drawMind(fade, t){
+  if(fade <= 0.001) return;
+  const cx = 640, cy = 352;
+  ctx.save();
+  ctx.globalAlpha = fade;
+
+  // 背景星尘
+  for(const m of motes){
+    const ang = m.ang + t * m.sp;
+    const x = cx + Math.cos(ang) * m.rad * 1.18;
+    const y = cy + Math.sin(ang) * m.rad * 0.62;
+    ctx.globalAlpha = fade * (0.10 + 0.22 * (0.5 + 0.5*Math.sin(t*1.7 + m.ang*3)));
+    ctx.fillStyle = '#bfe6e0';
+    ctx.beginPath(); ctx.arc(x, y, m.s*0.7, 0, Math.PI*2); ctx.fill();
+  }
+  ctx.globalAlpha = fade;
+
+  // 扩散环
+  for(const r of rings){
+    if(r.a <= 0.001) continue;
+    ctx.globalAlpha = fade * r.a * 0.55;
+    ctx.strokeStyle = '#7fd8cf'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(cx, cy, r.r, 0, Math.PI*2); ctx.stroke();
+    ctx.globalAlpha = fade * r.a * 0.16;
+    ctx.strokeStyle = '#c9f2e8'; ctx.lineWidth = 4.5;
+    ctx.beginPath(); ctx.arc(cx, cy, r.r, 0, Math.PI*2); ctx.stroke();
+  }
+
+  // 经络
+  for(const m of mers){
+    if(m.p <= 0.001) continue;
+    const R = 330;
+    const p0 = { x: cx, y: cy };
+    const p2 = { x: cx + Math.cos(m.ang) * R, y: cy + Math.sin(m.ang) * R * 0.66 };
+    const p1 = { x: cx + Math.cos(m.ang) * R*0.42 - Math.sin(m.ang) * 62, y: cy + Math.sin(m.ang) * R*0.42*0.66 + Math.cos(m.ang) * 40 };
+    ctx.beginPath();
+    const steps = 42;
+    for(let i=0;i<=steps;i++){
+      const q = qbez(p0,p1,p2,(i/steps)*m.p);
+      i ? ctx.lineTo(q.x,q.y) : ctx.moveTo(q.x,q.y);
+    }
+    ctx.globalAlpha = fade * 0.62;
+    ctx.strokeStyle = '#8fe0d4'; ctx.lineWidth = 1.5;
+    ctx.shadowColor = 'rgba(120,225,210,0.8)'; ctx.shadowBlur = 9;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+    if(m.p > 0.96){
+      ctx.globalAlpha = fade * 0.85;
+      ctx.drawImage(glowJade, p2.x-14, p2.y-14, 28, 28);
+    }
+  }
+
+  // 中心识海
+  const pulse = 0.86 + 0.14 * Math.sin(t*2.4);
+  const g = ctx.createRadialGradient(cx,cy,0,cx,cy,86*pulse);
+  g.addColorStop(0,'rgba(240,255,250,0.98)');
+  g.addColorStop(0.16,'rgba(160,236,224,0.85)');
+  g.addColorStop(0.5,'rgba(60,150,150,0.22)');
+  g.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.globalAlpha = fade;
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx,cy,86*pulse,0,Math.PI*2); ctx.fill();
+
+  // 竖排短句
+  const ta = clamp01((t - 10.4) / 0.8);
+  if(ta > 0){
+    ctx.globalAlpha = fade * ta * 0.88;
+    ctx.fillStyle = '#cfe8df';
+    ctx.font = '30px KaiTi, serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const chars = '神 识 初 开';
+    ctx.fillText(chars, cx, 646);
+    ctx.globalAlpha = fade * ta * 0.45;
+    ctx.fillRect(cx-96, 672, 192*ta, 1);
+  }
+  ctx.restore();
+}
+
+function renderAt(t){
+  tl.seek(Math.max(0, t*1000));
+  ctx.clearRect(0,0,W,H);
+  bg(t);
+  drawParts(ui.fadeA);
+  drawScroll(ui.fadeB);
+  drawMind(ui.fadeC, t);
+  // 顶部极细刻度
+  ctx.globalAlpha = 0.12; ctx.fillStyle = '#cfe0d6';
+  for(let i=0;i<40;i++){ ctx.fillRect(30 + i*31, 690, 1, i%5===0?8:4); }
+  ctx.globalAlpha = 1;
+}
+
+await document.fonts.load('520px KaiTi');
+await document.fonts.ready;
+
+window.jx = {
+  duration: 12,
+  renderAt,
+  info(){
+    return { particles: N, rings: RING_N, meridians: MER_N, tlDuration: tl.duration };
+  }
+};
+window.jxReady = true;
+</script>
+</body>
+</html>
+

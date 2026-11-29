@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>JX materials · TSL jade & bronze</title>
+<style>
+  html,body{margin:0;background:#05080a;overflow:hidden;font-family:"Noto Serif SC","Source Han Serif SC",serif}
+  #stage{position:relative;width:1280px;height:720px;overflow:hidden}
+  canvas{display:block}
+  .cap{position:absolute;left:38px;bottom:30px;color:#cfe8dd;opacity:.62;font-size:13px;letter-spacing:.22em;text-shadow:0 1px 8px #000}
+  .cap b{font-weight:400;color:#8fe6c4}
+  .hint{position:absolute;right:38px;bottom:30px;color:#9fb9b0;opacity:.42;font-size:12px;letter-spacing:.16em}
+  .vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 46%,rgba(0,0,0,.55) 100%)}
+</style>
+<script type="importmap">
+{"imports":{
+  "three":"/node_modules/three/build/three.module.js",
+  "three/webgpu":"/node_modules/three/build/three.webgpu.js",
+  "three/tsl":"/node_modules/three/build/three.tsl.js",
+  "three/addons/":"/node_modules/three/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+<div id="stage">
+  <div class="vignette"></div>
+  <div class="cap"><b>九霄 · 天光</b>　材质研究　玉 / 青铜 / 动态灵纹</div>
+  <div class="hint">JX-VISION-02 · TSL / WebGL2</div>
+</div>
+<script type="module">
+import * as THREE from 'three/webgpu';
+import { pass, uniform, vec3, float } from 'three/tsl';
+import { bloom } from 'three/addons/tsl/display/BloomNode.js';
+import { jadeMaterial, bronzeMaterial, stoneMaterial, skyMaterial } from './lib/materials.js';
+import { mulberry32 } from './lib/terrain.mjs';
+
+const W = 1280, H = 720;
+const params = new URLSearchParams(location.search);
+const useBloom = params.get('bloom') !== '0';
+
+const renderer = new THREE.WebGPURenderer({ antialias: true, forceWebGL: true, preserveDrawingBuffer: true });
+await renderer.init();
+renderer.setSize(W, H);
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.getElementById('stage').prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x030708, 0.055);
+
+// A tiny hand-painted equirect environment: warm key lobe, cool rim lobe,
+// dark ground. This is what gives the bronze actual metal reflections.
+function makeEnvTexture() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 256;
+  const g = c.getContext('2d');
+  const grad = g.createLinearGradient(0, 0, 0, 256);
+  grad.addColorStop(0, '#0a1418');
+  grad.addColorStop(0.52, '#122024');
+  grad.addColorStop(0.56, '#05090a');
+  grad.addColorStop(1, '#020303');
+  g.fillStyle = grad; g.fillRect(0, 0, 512, 256);
+  const blob = (x, y, r, color, a) => {
+    const rg = g.createRadialGradient(x, y, 0, x, y, r);
+    rg.addColorStop(0, color); rg.addColorStop(1, 'rgba(0,0,0,0)');
+    g.globalAlpha = a; g.fillStyle = rg; g.fillRect(x - r, y - r, r * 2, r * 2); g.globalAlpha = 1;
+  };
+  blob(120, 92, 92, '#ffd9a8', 0.95);
+  blob(372, 108, 80, '#7ff0d0', 0.55);
+  blob(250, 40, 120, '#2a4a5a', 0.35);
+  const tex = new THREE.CanvasTexture(c);
+  tex.mapping = THREE.EquirectangularReflectionMapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+const envTex = makeEnvTexture();
+try {
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromEquirectangular(envTex).texture;
+} catch (e) {
+  console.warn('PMREM unavailable, using raw equirect', e.message);
+  scene.environment = envTex;
+}
+scene.environmentIntensity = 0.9;
+
+const sky = new THREE.Mesh(new THREE.SphereGeometry(120, 32, 16), skyMaterial());
+scene.add(sky);
+
+const camera = new THREE.PerspectiveCamera(34, W / H, 0.05, 200);
+const target = new THREE.Vector3(0.0, 0.98, 0);
+
+// ---- lights ----
+scene.add(new THREE.HemisphereLight(0x86a8b6, 0x120d08, 0.26));
+const key = new THREE.DirectionalLight(0xffdcb0, 3.6);
+key.position.set(-4.0, 6.2, 4.2);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.camera.left = -6; key.shadow.camera.right = 6;
+key.shadow.camera.top = 6; key.shadow.camera.bottom = -6;
+key.shadow.camera.near = 1; key.shadow.camera.far = 20;
+key.shadow.bias = -0.0007;
+key.shadow.normalBias = 0.02;
+scene.add(key);
+const rim = new THREE.DirectionalLight(0x4fe6c8, 1.9);
+rim.position.set(4.6, 2.6, -4.2);
+scene.add(rim);
+const bounce = new THREE.DirectionalLight(0xff9d5c, 0.9);
+bounce.position.set(2.4, 1.5, 5.0);
+scene.add(bounce);
+const camFill = new THREE.DirectionalLight(0xffcba0, 1.1);
+camFill.position.set(1.2, 2.0, 6.0);
+scene.add(camFill);
+const back = new THREE.PointLight(0xffc98a, 1.8, 5.0, 2.0);
+back.position.set(-1.55, 1.35, -1.15);
+scene.add(back);
+
+// ---- ground / dais ----
+const stone = stoneMaterial();
+const ground = new THREE.Mesh(new THREE.CircleGeometry(30, 96), stone);
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = -0.015;
+ground.receiveShadow = true;
+scene.add(ground);
+const dais = new THREE.Mesh(new THREE.CylinderGeometry(3.15, 3.32, 0.12, 96), stone);
+dais.position.y = 0.04;
+dais.receiveShadow = true;
+dais.castShadow = true;
+scene.add(dais);
+
+const tUniform = uniform(0.0);
+
+// ---- jade bi ----
+function makeBi() {
+  const shape = new THREE.Shape();
+  shape.absarc(0, 0, 0.80, 0, Math.PI * 2, false);
+  const hole = new THREE.Path();
+  hole.absarc(0, 0, 0.265, 0, Math.PI * 2, true);
+  shape.holes.push(hole);
+  const geo = new THREE.ExtrudeGeometry(shape, {
+    depth: 0.15, bevelEnabled: true, bevelThickness: 0.035, bevelSize: 0.028, bevelSegments: 5, curveSegments: 96,
+  });
+  geo.center();
+  const mesh = new THREE.Mesh(geo, jadeMaterial(tUniform));
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  return mesh;
+}
+const bi = makeBi();
+bi.position.set(-1.02, 1.30, -0.35);
+bi.rotation.set(0.06, -0.22, 0.04);
+scene.add(bi);
+
+const biStand = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.40, 0.52, 48), stone);
+biStand.position.set(-1.02, 0.26, -0.35);
+biStand.castShadow = true; biStand.receiveShadow = true;
+scene.add(biStand);
+const biFoot = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.50, 0.09, 48), stone);
+biFoot.position.set(-1.02, 0.045, -0.35);
+biFoot.castShadow = true; biFoot.receiveShadow = true;
+scene.add(biFoot);
+
+// ---- bronze ding ----
+function makeDing() {
+  const g = new THREE.Group();
+  const prof = [
+    [0.20, 0.00], [0.40, 0.03], [0.53, 0.14], [0.575, 0.30],
+    [0.545, 0.44], [0.565, 0.52], [0.52, 0.555], [0.50, 0.56],
+  ].map(([r, y]) => new THREE.Vector2(r, y));
+  const body = new THREE.Mesh(new THREE.LatheGeometry(prof, 96), bronzeMaterial(tUniform));
+  body.castShadow = true; body.receiveShadow = true;
+  g.add(body);
+
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.535, 0.030, 12, 96), bronzeMaterial(tUniform));
+  rim.rotation.x = Math.PI / 2;
+  rim.position.y = 0.56;
+  rim.castShadow = true;
+  g.add(rim);
+
+  for (let i = 0; i < 3; i++) {
+    const a = (i / 3) * Math.PI * 2 + 0.4;
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.075, 0.44, 20), bronzeMaterial(tUniform));
+    leg.position.set(Math.cos(a) * 0.34, -0.22, Math.sin(a) * 0.34);
+    leg.rotation.z = Math.cos(a) * 0.10;
+    leg.rotation.x = -Math.sin(a) * 0.10;
+    leg.castShadow = true;
+    g.add(leg);
+  }
+  for (const s of [-1, 1]) {
+    const handle = new THREE.Mesh(new THREE.TorusGeometry(0.155, 0.028, 10, 40, Math.PI), bronzeMaterial(tUniform));
+    handle.position.set(s * 0.50, 0.63, 0);
+    handle.rotation.y = Math.PI / 2;
+    handle.rotation.z = s > 0 ? -0.2 : Math.PI + 0.2;
+    handle.castShadow = true;
+    g.add(handle);
+  }
+  return g;
+}
+const ding = makeDing();
+ding.position.set(1.02, 0.44, 0.30);
+ding.rotation.y = -0.55; ding.scale.setScalar(0.94);
+scene.add(ding);
+
+// ---- dust ----
+const rand = mulberry32(20261129);
+const N = 700;
+const pos = new Float32Array(N * 3);
+for (let i = 0; i < N; i++) {
+  pos[i * 3] = (rand() - 0.5) * 11;
+  pos[i * 3 + 1] = rand() * 3.6 + 0.1;
+  pos[i * 3 + 2] = (rand() - 0.5) * 11;
+}
+const dustGeo = new THREE.BufferGeometry();
+dustGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+const dustMat = new THREE.PointsMaterial({ color: 0x9fe8cf, size: 0.018, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending });
+const dust = new THREE.Points(dustGeo, dustMat);
+scene.add(dust);
+
+// ---- render pipeline ----
+let pipeline = null;
+if (useBloom) {
+  pipeline = new THREE.RenderPipeline(renderer);
+  const scenePass = pass(scene, camera);
+  const sceneColor = scenePass.getTextureNode('output');
+  const bloomPass = bloom(sceneColor, 0.55, 0.42, 0.82);
+  pipeline.outputNode = sceneColor.add(bloomPass);
+}
+
+function applyCamera(t) {
+  const u = Math.min(1, Math.max(0, t / 6));
+  const angle = -0.78 + u * 1.95;
+  const radius = 5.45 - 0.55 * u;
+  camera.position.set(
+    target.x + Math.sin(angle) * radius,
+    target.y + 0.86 + 0.30 * Math.sin(u * Math.PI),
+    target.z + Math.cos(angle) * radius,
+  );
+  camera.lookAt(target);
+  camera.fov = 33 + 2.2 * Math.sin(u * Math.PI);
+  camera.updateProjectionMatrix();
+}
+
+function renderAt(t) {
+  tUniform.value = t;
+  applyCamera(t);
+  dust.rotation.y = t * 0.015;
+  if (pipeline) pipeline.render();
+  else renderer.render(scene, camera);
+}
+
+renderAt(0);
+window.jx = {
+  renderAt,
+  info: () => ({
+    bloom: useBloom,
+    revision: THREE.REVISION,
+    drawings: renderer.info.render.drawCalls,
+    triangles: renderer.info.render.triangles,
+    programs: renderer.info.programs?.length ?? null,
+  }),
+};
+</script>
+</body>
+</html>
+
+
+
+

@@ -1,0 +1,31 @@
+{
+  "name": "jx-vision-anim-tools-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "JX-VISION-02 isolated lab: procedural materials, cinematic timeline, interaction motion, physics, original audio, reproducible video export",
+  "scripts": {
+    "render:materials": "node src/render-materials.mjs",
+    "render:cinematic": "node src/render-cinematic.mjs",
+    "render:ui": "node src/render-ui.mjs",
+    "sim:rocks": "node src/physics-sim.mjs",
+    "render:physics": "node src/render-physics.mjs",
+    "render:all": "node src/render-all.mjs",
+    "verify": "node src/render-verify.mjs",
+    "audio": "node src/audio-render.mjs"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "@theatre/core": "0.7.2",
+    "@tweenjs/tween.js": "25.0.0",
+    "animejs": "4.5.0",
+    "culori": "4.0.2",
+    "gsap": "3.15.1",
+    "node-web-audio-api": "2.3.0",
+    "playwright-core": "1.63.0",
+    "three": "0.187.0",
+    "tone": "15.1.22",
+    "tsl-textures": "3.0.5"
+  }
+}
+
