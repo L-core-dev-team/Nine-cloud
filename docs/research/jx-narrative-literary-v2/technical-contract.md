@@ -80,13 +80,16 @@ node scripts/experiments/jx-literary-v2/live-runner.mjs
 
 | 不变量 | 实现 | 负例击穿的错误实现 |
 |---|---|---|
-| 轨迹顺序 | 同一 (track, sample, arm) 内第 N 场只读第 1..N-1 场的已结算事实（产品 `npcMemories` 通道，窗口 6）；`JX_LIVE_CONTEXT_MODE=prose` 时另带同轨迹前文正文 | 跨 arm / 跨 sample 继承、六个独立单场冒充连续实验 |
-| 一次调用 | 每个计划生成恰一次 fetch；失败记 `INVALID_PROVIDER`，不重试 | 失败后自动补发、144 次调用 |
-| 预算 | 每次调用前按 `JX_LIVE_PRICE_*_CNY_PER_MTOK`（须附官方来源 URL 与核验日期，30 日内）做上界估算；累计到线即 `LIVE_BUDGET_STOP_BEFORE_CALL`；供应商未返回 usage 则 `LIVE_COST_UNKNOWN` 停止 | 只记录预算不执行、估算冒充账单 |
-| 调用上限 | `JX_LIVE_MAX_CALLS` ≤ 计划数；超出在 fetch 层拦截并以 `pendingStop` 穿过传输层的 `PROVIDER_UNAVAILABLE` 包装 | 自己的停止码被当成供应商失败 |
-| 模型 | fetch 层捕获响应 `model`，须以 `JX_LIVE_MODEL` 为前缀，否则 `LIVE_MODEL_MISMATCH` | 只记录请求的版本名 |
-| 盲态 | 盲态 id 运行时随机生成；映射写入 `JX_LIVE_BLIND_KEY_PATH`（禁止位于 `docs/research`）；日志与结果不含 arm/track/sample | `-x/-y` 后缀泄露 arm、映射与结果同目录 |
-| 恢复 | `evidence/live-journal.json` 逐行 `CALLING → GENERATED/INVALID`；崩溃遗留的 `CALLING` 在恢复时记 `OUTCOME_UNKNOWN` 并停止，不补发；`NOT_SENT`（上限拦截）可重跑 | 结果未知时自动重发 |
+| 轨迹顺序 | 同一 (track, sample, arm) 内第 N 场只读第 1..N-1 场的已结算事实（产品 `npcMemories` 通道，窗口 6；摘要为"场次+事件+事实"，不含玩家意图）；`JX_LIVE_CONTEXT_MODE=prose` 是反事实通道 | 跨 arm / 跨 sample 继承、六个独立单场冒充连续实验 |
+| 批次顺序 | pair-major：一对 (track, sample) 的六场×2 arm 共 12 次跑完再换下一对；顺序由账本哈希确定，续跑重放同一序列 | 所有轨迹第 1 场先跑，前 6 次不属于任何一对 |
+| 一次调用 | 每个计划生成恰一次 fetch；已发出但无可用响应（网络/超时/HTTP/响应被拒）记 `OUTCOME_UNKNOWN` 并停机，绝不重发 | 失败后自动补发、144 次调用 |
+| 预算 | 在 fetch 层解析**传输层实际要发的请求体**（含文学指导段）算 token 上界，输出上界 = `max_tokens + 推理预算`；累计到线即 `LIVE_BUDGET_STOP_BEFORE_CALL`；供应商未返回 usage 则 `LIVE_COST_UNKNOWN` 停止 | 只记录预算不执行、用未组装的输入估算、漏掉指导段与推理 token |
+| 调用上限 | `JX_LIVE_MAX_CALLS` 与**跨续跑累计**的已发送数比较；超出在 fetch 层拦截并以 `pendingStop` 穿过传输层包装 | 只算本进程调用数，续跑后突破总上限 |
+| 模型 | 响应 `model` 须与 `JX_LIVE_MODEL` 或 `JX_LIVE_MODEL_VERSION` **完全相等**，否则 `LIVE_MODEL_MISMATCH`；无 `model` 字段则 `LIVE_MODEL_UNVERIFIED`；另存 `system_fingerprint` | 前缀匹配冒充版本固定 |
+| 推理参数 | `thinking:{type}` 与 `reasoning_effort` 由运行器写入真实请求体；关闭推理时输出 `completion_tokens` 不超 `max_tokens`，与共享传输层不变量相容 | 只解析环境变量、从不发送 |
+| 条件绑定 | journal 顶层存 `binding`（账本 SHA、候选 SHA、模型、版本、价格、档位、上下文、推理、温度、token 估算比）；续跑不符即 `LIVE_CONFIG_DRIFT` | 续跑换模型/价格/上下文后静默继续 |
+| 盲态 | 盲态 id 运行时随机生成；映射写入 `JX_LIVE_BLIND_KEY_PATH`，按解析后的绝对路径判定必须位于仓库外；日志与结果不含 arm/track/sample | `-x/-y` 后缀泄露 arm、字符串子串判断被 `dist/` 绕过 |
+| 恢复 | `evidence/live-journal.json` 逐行 `CALLING → GENERATED/OUTCOME_UNKNOWN`；崩溃遗留的 `CALLING` 在恢复时记 `OUTCOME_UNKNOWN` 并停止，不补发；`NOT_SENT`（上限/预算拦截）可重跑；`OUTCOME_UNKNOWN` 需显式 `JX_LIVE_ACCEPT_UNKNOWN` | 结果未知时自动重发或自动跳过继续下一场 |
 | 题面 | `frozen-holdout.json` 事件类型已对齐 `PROLOGUE_EVENT_TYPES`，`playerIntent`/`facts` 逐字未改；SHA 记入账本 | 用产品永远不会发出的事件测试场景选择 |
 
 真实实验基线与产品基线的已知差异（必须随结果一起报告）：实验冻结 `outputMaxTokens=700`、`temperature=0.8`；`deployment/narrative.example.json` 为 `4096`、未设温度。700 是预算选择，测的是"约束预算下的文学指导"，不是产品默认条件。

@@ -3,27 +3,35 @@
  *
  * Invariants (each has a negative self-test in live-runner.selftest.mjs):
  *  - A trajectory (track × sample × arm) is sequential: scene N reads only scenes <N of the same trajectory.
- *  - One provider call per planned generation. No retry. A failed call is recorded INVALID and never resent.
- *  - Budget is enforced before every call from declared, sourced prices; unknown usage stops the run.
- *  - The served model is captured from the provider response and must match the requested model.
- *  - Blind ids are random and the key lives outside the repository; results never carry arm names.
- *  - A journal row left in CALLING by a crash becomes OUTCOME_UNKNOWN on resume and halts the run.
+ *  - Pair-major order: one (track, sample) pair's two arms finish before the next pair starts.
+ *  - One provider call per planned generation. No retry, ever. A post-send failure becomes OUTCOME_UNKNOWN and halts.
+ *  - Budget is gated *before* sending, from the serialized request body the transport will actually send,
+ *    plus an explicit output bound that includes reasoning tokens.
+ *  - Thinking mode is written into the real provider body, not merely parsed from the environment.
+ *  - The served model must equal the requested model or the declared version exactly; a fingerprint is kept.
+ *  - Journal and config are bound by a fingerprint; a resume that changes model, price, context or candidate stops.
+ *  - Blind ids are random and the key lives outside the repository (resolved path, not string matching).
+ *  - A journal row left in CALLING by a crash becomes OUTCOME_UNKNOWN on resume and halts.
  *
  * Default invocation (no --live) only prints LIVE_NOT_RUN and makes no network request.
  */
-import { createHash, randomBytes, randomUUID } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
-import { pathToFileURL } from 'node:url';
+import { relative, isAbsolute, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { providerAdapter } from '../../../packages/domain/dist/provider-narrative.js';
 import { literaryProviderAdapter } from '../../../apps/api/dist/narrative-literary/adapter.js';
 
 export const PROTOCOLS = ['openai-chat', 'openai-responses', 'anthropic-messages', 'gemini-content'];
 export const CONTEXT_MODES = ['authorized-state', 'prose'];
+export const REASONING_MODES = ['off', 'high', 'max'];
+export const PRICE_TIERS = ['peak', 'idle'];
 export const AUTHORIZATION = 'AUTHORIZE_72_GENERATIONS';
 const EVIDENCE_DIR = 'docs/research/jx-narrative-literary-v2/evidence';
 const MEMORY_WINDOW = 6;
 
 export const root = new URL('../../../', import.meta.url);
+export const repoRoot = fileURLToPath(root);
 export const ledgerUrl = new URL(`${EVIDENCE_DIR}/experiment-ledger.json`, root);
 export const journalUrl = new URL(`${EVIDENCE_DIR}/live-journal.json`, root);
 
@@ -48,20 +56,35 @@ export function parseConfig(env, ledger, now = new Date()) {
   if (!/^https?:\/\//.test(env.JX_LIVE_PRICE_SOURCE_URL)) fail('LIVE_PRICE_SOURCE_INVALID');
   const verifiedOn = new Date(env.JX_LIVE_PRICE_VERIFIED_ON);
   if (Number.isNaN(verifiedOn.getTime()) || verifiedOn > now || now - verifiedOn > 30 * 86_400_000) fail('LIVE_PRICE_STALE');
-  const blindKeyPath = env.JX_LIVE_BLIND_KEY_PATH.replace(/\\/g, '/');
-  if (blindKeyPath.includes('docs/research') || blindKeyPath.includes('evidence/')) fail('LIVE_BLIND_KEY_INSIDE_REPOSITORY');
+  const blindKeyPath = env.JX_LIVE_BLIND_KEY_PATH;
+  const relativeKey = relative(resolve(repoRoot), resolve(blindKeyPath));
+  if (relativeKey === '' || (!relativeKey.startsWith('..') && !isAbsolute(relativeKey))) fail('LIVE_BLIND_KEY_INSIDE_REPOSITORY');
+  if (!/[\\/]/.test(blindKeyPath)) fail('LIVE_BLIND_KEY_PATH_INVALID');
   const contextMode = env.JX_LIVE_CONTEXT_MODE ?? 'authorized-state';
   if (!CONTEXT_MODES.includes(contextMode)) fail('LIVE_CONTEXT_MODE_INVALID');
-  const maxCalls = env.JX_LIVE_MAX_CALLS === undefined ? ledger.generationCount : Number(env.JX_LIVE_MAX_CALLS);
-  if (!Number.isInteger(maxCalls) || maxCalls < 1 || maxCalls > ledger.generationCount) fail('LIVE_MAX_CALLS_INVALID');
-  const charsPerToken = env.JX_LIVE_INPUT_TOKEN_ESTIMATE_PER_CHAR === undefined ? 1.5 : Number(env.JX_LIVE_INPUT_TOKEN_ESTIMATE_PER_CHAR);
-  if (!(charsPerToken >= 1)) fail('LIVE_TOKEN_ESTIMATE_INVALID');
+  const reasoning = env.JX_LIVE_REASONING.trim().toLowerCase();
+  if (!REASONING_MODES.includes(reasoning)) fail('LIVE_REASONING_INVALID');
+  if (reasoning !== 'off' && env.JX_LIVE_PROTOCOL !== 'openai-chat') fail('LIVE_REASONING_UNSUPPORTED');
+  const reasoningBudgetTokens = reasoning === 'off' ? 0 : Number(env.JX_LIVE_REASONING_BUDGET_TOKENS);
+  if (reasoning !== 'off' && (!Number.isInteger(reasoningBudgetTokens) || reasoningBudgetTokens < 1 || reasoningBudgetTokens > 200_000)) fail('LIVE_REASONING_BUDGET_INVALID');
+  const priceTier = env.JX_LIVE_PRICE_TIER ?? 'peak';
+  if (!PRICE_TIERS.includes(priceTier)) fail('LIVE_PRICE_TIER_INVALID');
+  const timeoutMs = env.JX_LIVE_TIMEOUT_MS === undefined ? 180_000 : Number(env.JX_LIVE_TIMEOUT_MS);
+  if (!Number.isInteger(timeoutMs) || timeoutMs < 10_000 || timeoutMs > 900_000) fail('LIVE_TIMEOUT_INVALID');
+  const maxCalls = env.JX_LIVE_MAX_CALLS === undefined ? null : Number(env.JX_LIVE_MAX_CALLS);
+  if (maxCalls !== null && (!Number.isInteger(maxCalls) || maxCalls < 1)) fail('LIVE_MAX_CALLS_INVALID');
+  const charsPerToken = env.JX_LIVE_INPUT_TOKEN_ESTIMATE_PER_CHAR === undefined ? 1 : Number(env.JX_LIVE_INPUT_TOKEN_ESTIMATE_PER_CHAR);
+  if (!(charsPerToken >= 0.5)) fail('LIVE_TOKEN_ESTIMATE_INVALID');
+  const pairFilter = env.JX_LIVE_PAIR?.trim() || null;
+  if (pairFilter && !/^[\w.-]+\/\d+$/.test(pairFilter)) fail('LIVE_PAIR_INVALID');
+  const acceptUnknown = (env.JX_LIVE_ACCEPT_UNKNOWN ?? '').split(',').map(s => s.trim()).filter(Boolean);
+  if (acceptUnknown.some(id => !/^[0-9a-f]{24}$/.test(id))) fail('LIVE_ACCEPT_UNKNOWN_INVALID');
   return {
     protocol: env.JX_LIVE_PROTOCOL, baseUrl: env.JX_LIVE_BASE_URL, model: env.JX_LIVE_MODEL,
-    modelVersion: env.JX_LIVE_MODEL_VERSION, reasoning: env.JX_LIVE_REASONING, keyEnv: 'NARRATIVE_KEY_STORY',
-    temperature: ledger.temperature, maxCostCny, priceInput, priceOutput, priceSourceUrl: env.JX_LIVE_PRICE_SOURCE_URL,
-    priceVerifiedOn: env.JX_LIVE_PRICE_VERIFIED_ON, blindKeyPath, contextMode, maxCalls, charsPerToken,
-    stopConditions: { maxFailures: 8, maxConsecutiveFailures: 3 },
+    modelVersion: env.JX_LIVE_MODEL_VERSION, reasoning, reasoningBudgetTokens, keyEnv: 'NARRATIVE_KEY_STORY',
+    temperature: ledger.temperature, maxCostCny, priceInput, priceOutput, priceTier, priceSourceUrl: env.JX_LIVE_PRICE_SOURCE_URL,
+    priceVerifiedOn: env.JX_LIVE_PRICE_VERIFIED_ON, blindKeyPath, contextMode, maxCalls, charsPerToken, timeoutMs, pairFilter, acceptUnknown,
+    outputMaxTokens: ledger.outputMaxTokens, outputBound: ledger.outputMaxTokens + reasoningBudgetTokens,
   };
 }
 
@@ -86,7 +109,8 @@ function receiptFor(row, scene) {
 
 /**
  * Build the story RoleInput for one scene from its own trajectory only.
- * `prior` holds earlier scenes of the same (track, sample, arm) with their generated prose.
+ * `authorized-state` mirrors what the product can actually pass: settled events and facts, never generated prose.
+ * `prose` is a counterfactual channel (the product has no verbatim prose memory) and is labelled as such in the journal.
  */
 export function buildTrajectoryInput(row, scene, prior, contextMode, outputMaxTokens) {
   const memories = [];
@@ -94,7 +118,7 @@ export function buildTrajectoryInput(row, scene, prior, contextMode, outputMaxTo
     memories.push({
       npcId: 'authorized_state',
       observations: prior.slice(-MEMORY_WINDOW).map(item => ({
-        summary: `第${item.scene.scene}场已结算：${item.scene.playerIntent} 事实：${item.scene.facts.join('；')}`, accessibility: 1,
+        summary: `第${item.scene.scene}场已结算（${item.scene.event}）：${item.scene.facts.join('；')}`, accessibility: 1,
       })),
     });
   }
@@ -114,71 +138,140 @@ export function buildTrajectoryInput(row, scene, prior, contextMode, outputMaxTo
   return { input, inputSha256: sha256(JSON.stringify(input)) };
 }
 
-/** Group ledger rows into trajectories and order them scene-by-scene so paired arms run close in time. */
+export function trajectoryKey(row) { return `${row.trackId}|${row.sample}|${row.arm}`; }
+export function pairKey(row) { return `${row.trackId}/${row.sample}`; }
+
+/** Restrict the ledger to one pair, so a 12-call pilot can complete a full six-scene pair. */
+export function selectRows(rows, pairFilter) {
+  return pairFilter ? rows.filter(row => pairKey(row) === pairFilter) : rows;
+}
+
+/**
+ * Pair-major order: each (track, sample) pair runs scene 1..N with both arms interleaved, then the next pair.
+ * The first 12 calls therefore complete one whole pair instead of six unrelated scene-1 rows.
+ */
 export function executionOrder(rows, trajectories) {
-  const byTrajectory = new Map();
-  for (const row of rows) {
-    const key = trajectoryKey(row);
-    if (!byTrajectory.has(key)) byTrajectory.set(key, []);
-    byTrajectory.get(key).push(row);
-  }
-  for (const list of byTrajectory.values()) list.sort((a, b) => a.scene - b.scene);
-  const shuffled = [...byTrajectory.keys()];
-  for (let i = shuffled.length - 1; i > 0; i--) { const j = trajectories.next() % (i + 1); [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]; }
+  const byPair = new Map();
+  for (const row of rows) { const key = pairKey(row); if (!byPair.has(key)) byPair.set(key, []); byPair.get(key).push(row); }
+  const pairs = [...byPair.keys()];
+  for (let i = pairs.length - 1; i > 0; i--) { const j = trajectories.next() % (i + 1); [pairs[i], pairs[j]] = [pairs[j], pairs[i]]; }
   const order = [];
-  for (let scene = 1; scene <= Math.max(...rows.map(r => r.scene)); scene++) for (const key of shuffled) { const row = byTrajectory.get(key).find(r => r.scene === scene); if (row) order.push(row); }
+  for (const pair of pairs) {
+    const list = byPair.get(pair);
+    const arms = [...new Set(list.map(r => r.arm))];
+    const maxScene = Math.max(...list.map(r => r.scene));
+    for (let scene = 1; scene <= maxScene; scene++) for (const arm of arms) {
+      const row = list.find(r => r.scene === scene && r.arm === arm); if (row) order.push(row);
+    }
+  }
   return order;
 }
 
-export function trajectoryKey(row) { return `${row.trackId}|${row.sample}|${row.arm}`; }
-
-/** Extract usage and served model from any of the four protocol response shapes. */
+/** Extract usage, served model and backend fingerprint from any of the four protocol response shapes. */
 export function readUsage(body) {
-  if (!body || typeof body !== 'object') return { inputTokens: null, outputTokens: null, servedModel: null };
+  const empty = { inputTokens: null, outputTokens: null, servedModel: null, systemFingerprint: null, cacheHitTokens: null, reasoningTokens: null };
+  if (!body || typeof body !== 'object') return empty;
   const usage = body.usage ?? body.usageMetadata ?? {};
   const inputTokens = usage.prompt_tokens ?? usage.input_tokens ?? usage.promptTokenCount ?? null;
   const outputTokens = usage.completion_tokens ?? usage.output_tokens ?? usage.candidatesTokenCount ?? null;
-  return { inputTokens: typeof inputTokens === 'number' ? inputTokens : null, outputTokens: typeof outputTokens === 'number' ? outputTokens : null, servedModel: typeof body.model === 'string' ? body.model : null };
+  const detail = usage.completion_tokens_details ?? {};
+  return {
+    inputTokens: typeof inputTokens === 'number' ? inputTokens : null,
+    outputTokens: typeof outputTokens === 'number' ? outputTokens : null,
+    servedModel: typeof body.model === 'string' ? body.model : null,
+    systemFingerprint: typeof body.system_fingerprint === 'string' ? body.system_fingerprint : null,
+    cacheHitTokens: typeof usage.prompt_cache_hit_tokens === 'number' ? usage.prompt_cache_hit_tokens : null,
+    reasoningTokens: typeof detail.reasoning_tokens === 'number' ? detail.reasoning_tokens : null,
+  };
 }
 
-/** Cost in CNY from token counts and per-million prices. Returns null when usage is incomplete. */
+/** Exact model identity: the served name must equal the requested id or the declared version. No prefix, no alias. */
+export function modelVerdict(servedModel, config) {
+  if (!servedModel) return 'unverifiable';
+  if (servedModel === config.model || servedModel === config.modelVersion) return 'exact';
+  return 'mismatch';
+}
+
+/** Cost in CNY, pricing every input token at the declared (cache-miss) rate: a deliberate upper bound. */
 export function costCny(usage, price) {
   if (usage.inputTokens === null || usage.outputTokens === null) return null;
   return (usage.inputTokens * price.priceInput + usage.outputTokens * price.priceOutput) / 1_000_000;
 }
 
+/** Everything that must not change between a run and its resume. */
+export function bindingOf(ledger, config, candidateSha) {
+  return {
+    ledgerSha256: sha256(JSON.stringify(ledger)), candidateSha,
+    protocol: config.protocol, baseUrl: config.baseUrl, model: config.model, modelVersion: config.modelVersion,
+    contextMode: config.contextMode, reasoning: config.reasoning, reasoningBudgetTokens: config.reasoningBudgetTokens,
+    temperature: config.temperature, outputMaxTokens: config.outputMaxTokens,
+    priceInput: config.priceInput, priceOutput: config.priceOutput, priceTier: config.priceTier,
+    charsPerToken: config.charsPerToken,
+  };
+}
+
+function bindThinking(body, config) {
+  if (config.protocol !== 'openai-chat') return;
+  body.thinking = { type: config.reasoning === 'off' ? 'disabled' : 'enabled' };
+  if (config.reasoning !== 'off') body.reasoning_effort = config.reasoning;
+  else delete body.reasoning_effort;
+}
+
 /**
- * Run the experiment. `fetchImpl` is the only network entry; the self-test injects a local mock.
+ * Run the experiment. `fetchImpl` is the only network entry; the self-test injects a process-local double.
  * Returns the journal. Throws LIVE_* codes for every stop condition after persisting the journal.
  */
-export async function runExperiment({ ledger, config, env, fetchImpl = fetch, now = () => new Date(), log = () => {}, journalPath = journalUrl, blindKeyPath = config.blindKeyPath }) {
-  // Blind key: fresh random ids per run, persisted outside the repository before any call.
+export async function runExperiment({ ledger, config, env, fetchImpl = fetch, now = () => new Date(), log = () => {}, journalPath = journalUrl, blindKeyPath = config.blindKeyPath, candidateSha = null }) {
+  const rows = selectRows(ledger.generations, config.pairFilter);
+  if (!rows.length) fail('LIVE_PAIR_EMPTY');
+  const maxCalls = config.maxCalls ?? rows.length;
+  if (maxCalls > rows.length) fail('LIVE_MAX_CALLS_INVALID');
+  const binding = bindingOf(ledger, config, candidateSha);
   const blindKey = {};
-  let journal = { schemaVersion: 'jx-literary-live-journal-v2', status: 'LIVE_RUNNING', startedAt: now().toISOString(), rows: {}, stop: null };
+
+  let journal = { schemaVersion: 'jx-literary-live-journal-v3', status: 'LIVE_RUNNING', startedAt: now().toISOString(), rows: {}, stop: null };
   try { journal = JSON.parse(await readFile(journalPath, 'utf8')); } catch (error) { if (error.code !== 'ENOENT') throw error; }
+  if (journal.binding && JSON.stringify(journal.binding) !== JSON.stringify(binding)) fail('LIVE_CONFIG_DRIFT');
+  journal.binding = binding;
   if (Object.keys(journal.rows).length > 0) {
     const blindKeyRaw = await readFile(blindKeyPath, 'utf8').catch(() => null);
     if (!blindKeyRaw) fail('LIVE_BLIND_KEY_MISSING_FOR_RESUME');
     Object.assign(blindKey, JSON.parse(blindKeyRaw));
   }
-  let fetchCalls = 0; let lastUsage = { inputTokens: null, outputTokens: null, servedModel: null }; let pendingStop = null;
+
+  // Cumulative across resumes: only rows that actually reached the provider count.
+  let sentCalls = Object.values(journal.rows).filter(r => r.attempted === true).length;
+  let lastUsage = readUsage(null); let pendingStop = null; let transportError = null; let lastEstimate = null;
   const guardedFetch = async (url, init) => {
-    if (fetchCalls >= config.maxCalls) { pendingStop = 'LIVE_CALL_CAP_REACHED'; throw new Error('LIVE_CALL_CAP_REACHED'); }
-    fetchCalls++;
-    const response = await fetchImpl(url, init);
-    try { lastUsage = readUsage(await response.clone().json()); } catch { lastUsage = { inputTokens: null, outputTokens: null, servedModel: null }; }
+    if (sentCalls >= maxCalls) { pendingStop = { code: 'LIVE_CALL_CAP_REACHED', detail: `${sentCalls} >= ${maxCalls}` }; throw new Error('LIVE_CALL_CAP_REACHED'); }
+    const body = JSON.parse(init.body);
+    bindThinking(body, config);
+    const serialized = JSON.stringify(body);
+    const promptTokens = serialized.length / config.charsPerToken;
+    const estimate = (promptTokens * config.priceInput + config.outputBound * config.priceOutput) / 1_000_000;
+    if (spentCny + estimate > config.maxCostCny) { pendingStop = { code: 'LIVE_BUDGET_STOP_BEFORE_CALL', detail: `spent ${spentCny.toFixed(5)} + estimate ${estimate.toFixed(5)} > ${config.maxCostCny}` }; throw new Error('LIVE_BUDGET_STOP_BEFORE_CALL'); }
+    sentCalls++;
+    lastEstimate = { requestChars: serialized.length, promptTokens: Math.ceil(promptTokens), outputBound: config.outputBound, estimateCny: estimate, reasoning: config.reasoning };
+    const signal = AbortSignal.any([init.signal ?? new AbortController().signal, AbortSignal.timeout(config.timeoutMs)]);
+    let response;
+    try { response = await fetchImpl(url, { ...init, body: serialized, signal }); }
+    catch (error) { transportError = error; throw error; }
+    // Capture usage and the served model from a clone; the transport still reads the original body.
+    try { lastUsage = readUsage(await response.clone().json()); } catch { lastUsage = readUsage(null); }
     return response;
   };
   const adaptersLive = {
     baseline: providerAdapter(config, env, guardedFetch),
     'jx-v2': literaryProviderAdapter(config, { ...env, NARRATIVE_LITERARY_PROFILE: 'jx-v2' }, guardedFetch),
   };
-  const seed = randomBytes(4).readUInt32LE(0); let seedState = seed;
-  const order = executionOrder(ledger.generations, { next: () => (seedState = (seedState * 1664525 + 1013904223) >>> 0) });
-  const trajectoryState = new Map(); // key -> [{scene, prose}]
-  let failures = 0; let consecutiveFailures = 0; let spentCny = Object.values(journal.rows).reduce((sum, r) => sum + (r.costCny ?? 0), 0);
+  // Order is derived from the frozen ledger, not from a per-run random seed: a resume replays the same sequence.
+  const seedState = Number.parseInt(sha256(JSON.stringify(ledger)).slice(0, 8), 16);
+  let seedCursor = seedState;
+  const order = executionOrder(rows, { next: () => (seedCursor = (seedCursor * 1664525 + 1013904223) >>> 0) });
+  const trajectoryState = new Map();
+  let spentCny = Object.values(journal.rows).reduce((sum, r) => sum + (r.costCny ?? 0), 0);
   const persist = async () => { await writeFile(journalPath, JSON.stringify(journal, null, 2) + '\n'); };
-  const stop = async (code, detail) => { journal.status = code; journal.stop = { code, detail: detail ?? null, fetchCalls, spentCny, at: now().toISOString() }; await persist(); fail(code); };
+  const stop = async (code, detail) => { journal.status = code; journal.stop = { code, detail: detail ?? null, sentCalls, spentCny, at: now().toISOString() }; await persist(); fail(code); };
 
   for (const row of order) {
     const key = trajectoryKey(row);
@@ -187,48 +280,48 @@ export async function runExperiment({ ledger, config, env, fetchImpl = fetch, no
     const scene = { scene: row.scene, playerIntent: row.playerIntent ?? row.input.playerIntent, facts: row.facts ?? row.input.facts, event: row.event ?? row.input.event };
     const blindId = blindKey[`${key}|${row.scene}`]?.blindId;
     const recorded = blindId ? journal.rows[blindId] : undefined;
-    if (recorded?.status === 'CALLING') await stop('LIVE_OUTCOME_UNKNOWN', `blind ${blindId} was mid-call when the previous run ended; not resent`);
-    if (recorded && ['GENERATED_UNREVIEWED', 'INVALID_PROVIDER'].includes(recorded.status)) {
+    const accepted = recorded && ['CALLING', 'OUTCOME_UNKNOWN'].includes(recorded.status) && config.acceptUnknown.includes(blindId);
+    if (recorded?.status === 'CALLING' && !accepted) await stop('LIVE_OUTCOME_UNKNOWN', `blind ${blindId} was mid-call when the previous run ended; not resent`);
+    if (recorded?.status === 'OUTCOME_UNKNOWN' && !accepted) await stop('LIVE_OUTCOME_UNKNOWN', `blind ${blindId} has an unknown billing outcome; not resent`);
+    if (recorded && ['GENERATED_UNREVIEWED', 'INVALID_PROVIDER', 'OUTCOME_UNKNOWN', 'ACCEPTED_UNKNOWN'].includes(recorded.status)) {
+      if (accepted) journal.rows[blindId] = { ...recorded, status: 'ACCEPTED_UNKNOWN', acceptedAt: now().toISOString() };
       prior.push({ scene, prose: recorded.status === 'GENERATED_UNREVIEWED' ? recorded.output : null });
       trajectoryState.set(key, prior);
       continue;
     }
     const { input, inputSha256 } = buildTrajectoryInput(row, scene, prior, config.contextMode, ledger.outputMaxTokens);
-    // Pre-call budget gate: conservative upper bound of this call's cost.
-    const promptChars = JSON.stringify(input).length;
-    const estimate = (promptChars * config.charsPerToken * config.priceInput + ledger.outputMaxTokens * config.priceOutput) / 1_000_000;
-    if (spentCny + estimate > config.maxCostCny) await stop('LIVE_BUDGET_STOP_BEFORE_CALL', `spent ${spentCny.toFixed(4)} + estimate ${estimate.toFixed(4)} > ${config.maxCostCny}`);
     const newBlindId = blindId ?? randomBytes(12).toString('hex');
     blindKey[`${key}|${row.scene}`] = { blindId: newBlindId, trackId: row.trackId, sample: row.sample, arm: row.arm, scene: row.scene };
     await writeFile(blindKeyPath, JSON.stringify(blindKey, null, 2) + '\n');
-    journal.rows[newBlindId] = { blindId: newBlindId, scene: row.scene, status: 'CALLING', inputSha256, callStartedAt: now().toISOString(), contextMode: config.contextMode };
+    journal.rows[newBlindId] = { blindId: newBlindId, scene: row.scene, status: 'CALLING', inputSha256, callStartedAt: now().toISOString(), contextMode: config.contextMode, attempted: false };
     await persist();
-    let result;
+    pendingStop = null; transportError = null; lastEstimate = null; lastUsage = readUsage(null);
     try {
       const output = await adaptersLive[row.arm](input, new AbortController().signal);
       const usage = lastUsage; const cost = costCny(usage, config);
-      if (cost === null) { journal.rows[newBlindId] = { ...journal.rows[newBlindId], status: 'COST_UNKNOWN', output: output.text, outputTokens: output.outputTokens, servedModel: usage.servedModel }; await stop('LIVE_COST_UNKNOWN', `provider returned no usage for blind ${newBlindId}; budget cannot be guaranteed`); }
-      if (usage.servedModel && !usage.servedModel.startsWith(config.model)) { journal.rows[newBlindId] = { ...journal.rows[newBlindId], status: 'MODEL_MISMATCH', servedModel: usage.servedModel }; await stop('LIVE_MODEL_MISMATCH', `requested ${config.model}, served ${usage.servedModel}`); }
+      const verdict = modelVerdict(usage.servedModel, config);
+      if (cost === null) { journal.rows[newBlindId] = { ...journal.rows[newBlindId], status: 'COST_UNKNOWN', attempted: true, output: output.text, outputTokens: output.outputTokens, servedModel: usage.servedModel }; await stop('LIVE_COST_UNKNOWN', `provider returned no usage for blind ${newBlindId}; budget cannot be guaranteed`); }
+      if (verdict === 'unverifiable') { journal.rows[newBlindId] = { ...journal.rows[newBlindId], status: 'MODEL_UNVERIFIED', attempted: true, output: output.text, servedModel: usage.servedModel }; await stop('LIVE_MODEL_UNVERIFIED', `provider response carries no model field for blind ${newBlindId}`); }
+      if (verdict === 'mismatch') { journal.rows[newBlindId] = { ...journal.rows[newBlindId], status: 'MODEL_MISMATCH', attempted: true, servedModel: usage.servedModel }; await stop('LIVE_MODEL_MISMATCH', `requested ${config.model} / ${config.modelVersion}, served ${usage.servedModel}`); }
       spentCny += cost;
-      result = { ...journal.rows[newBlindId], status: 'GENERATED_UNREVIEWED', fetchCalls: 1, output: output.text, inputTokens: usage.inputTokens, outputTokens: usage.outputTokens, servedModel: usage.servedModel, costCny: cost, finishedAt: now().toISOString() };
-      consecutiveFailures = 0;
+      journal.rows[newBlindId] = { ...journal.rows[newBlindId], status: 'GENERATED_UNREVIEWED', attempted: true, output: output.text, inputTokens: usage.inputTokens, outputTokens: usage.outputTokens, reasoningTokens: usage.reasoningTokens, servedModel: usage.servedModel, systemFingerprint: usage.systemFingerprint, cacheHitTokens: usage.cacheHitTokens, costCny: cost, estimateCny: lastEstimate?.estimateCny ?? null, finishedAt: now().toISOString() };
     } catch (error) {
-      // Stops raised by our own checks inside the try carry LIVE_ codes and must propagate, not count as provider failures.
-      if (/^LIVE_/.test(error?.message ?? '')) throw error;
-      // The transport masks every fetch-layer error as PROVIDER_UNAVAILABLE; our own stops travel via pendingStop.
-      if (pendingStop) { journal.rows[newBlindId] = { ...journal.rows[newBlindId], status: 'NOT_SENT' }; await stop(pendingStop, 'stop condition raised before the provider call was sent'); }
-      failures++; consecutiveFailures++;
-      result = { ...journal.rows[newBlindId], status: 'INVALID_PROVIDER', fetchCalls: 1, output: null, error: error instanceof Error ? error.message : 'UNKNOWN_PROVIDER_ERROR', finishedAt: now().toISOString() };
+      if (/^LIVE_/.test(error?.message ?? '') && !pendingStop) throw error;
+      if (pendingStop) {
+        journal.rows[newBlindId] = { ...journal.rows[newBlindId], status: 'NOT_SENT', attempted: false };
+        await stop(pendingStop.code, pendingStop.detail);
+      }
+      // Post-send failure: the provider may have generated and billed. Never resend; halt for an explicit decision.
+      journal.rows[newBlindId] = { ...journal.rows[newBlindId], status: 'OUTCOME_UNKNOWN', attempted: true, error: transportError ? 'TRANSPORT_ERROR' : (error instanceof Error ? error.message : 'UNKNOWN_PROVIDER_ERROR'), estimateCny: lastEstimate?.estimateCny ?? null, finishedAt: now().toISOString() };
+      await stop('LIVE_OUTCOME_UNKNOWN', `call ${newBlindId} left without a usable response; not resent. Inspect and, if acceptable, rerun with JX_LIVE_ACCEPT_UNKNOWN=${newBlindId}`);
     }
-    journal.rows[newBlindId] = result; journal.fetchCalls = fetchCalls; journal.spentCny = spentCny; await persist();
-    log(`${result.status} scene ${row.scene} cost ${result.costCny ?? 'n/a'}`);
-    if (result.status === 'GENERATED_UNREVIEWED') prior.push({ scene, prose: result.output });
-    else prior.push({ scene, prose: null });
+    const finalRow = journal.rows[newBlindId];
+    journal.sentCalls = sentCalls; journal.spentCny = spentCny; await persist();
+    log(`${finalRow.status} scene ${row.scene} cost ${finalRow.costCny ?? 'n/a'}`);
+    prior.push({ scene, prose: finalRow.status === 'GENERATED_UNREVIEWED' ? finalRow.output : null });
     trajectoryState.set(key, prior);
-    if (failures >= config.stopConditions.maxFailures) await stop('LIVE_STOP_MAX_FAILURES');
-    if (consecutiveFailures >= config.stopConditions.maxConsecutiveFailures) await stop('LIVE_STOP_CONSECUTIVE_FAILURES');
   }
-  journal.status = 'LIVE_COMPLETE_UNREVIEWED'; journal.fetchCalls = fetchCalls; journal.spentCny = spentCny; journal.finishedAt = now().toISOString();
+  journal.status = 'LIVE_COMPLETE_UNREVIEWED'; journal.sentCalls = sentCalls; journal.spentCny = spentCny; journal.finishedAt = now().toISOString();
   await persist();
   return journal;
 }
@@ -238,8 +331,9 @@ async function main() {
   if (!process.argv.includes('--live')) { console.log(`LIVE_NOT_RUN: ${ledger.generationCount} frozen generations. Run offline-report.mjs to reproduce the plan.`); return; }
   if (ledger.status !== 'LIVE_NOT_RUN' && ledger.status !== 'FROZEN') fail(`LEDGER_NOT_RUNNABLE:${ledger.status}`);
   const config = parseConfig(process.env, ledger);
-  const journal = await runExperiment({ ledger, config, env: process.env, log: line => console.error(line) });
-  console.log(JSON.stringify({ status: journal.status, fetchCalls: journal.fetchCalls, spentCny: journal.spentCny, contextMode: config.contextMode, servedModel: config.model, priceSource: config.priceSourceUrl }, null, 2));
+  const candidateSha = process.env.JX_LIVE_CANDIDATE_SHA ?? null;
+  const journal = await runExperiment({ ledger, config, env: process.env, log: line => console.error(line), candidateSha });
+  console.log(JSON.stringify({ status: journal.status, sentCalls: journal.sentCalls, spentCny: journal.spentCny, contextMode: config.contextMode, model: config.model, priceSource: config.priceSourceUrl }, null, 2));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

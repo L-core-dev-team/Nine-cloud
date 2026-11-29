@@ -58,20 +58,35 @@
 |---|---|---|
 | A. 无轨迹继承 | `context: { npcMemories: [] }`，receipt 只含当前行 | 同 (track, sample, arm) 按场顺序；第 N 场经产品 `npcMemories` 通道读第 1..N-1 场已结算事实；`prose` 模式可带同轨迹前文，须标注为验证 R1 契约而非产品现状 |
 | B. 预算未执行 | `JX_LIVE_MAX_COST_CNY` 只校验 >0 并回显 | 调用前按有来源、30 日内核验的单价做上界估算；到线即停；无 usage 即停 |
-| C. 自动重试 | `for attempt < 2`，72 → 最多 144 | 一次调用；失败记 `INVALID_PROVIDER`；连续 3 / 累计 8 停止 |
-| D1. 模型未核验 | 只记录 env 里的版本名 | fetch 层捕获响应 `model`，前缀不符即停 |
+| C. 自动重试 | `for attempt < 2`，72 → 最多 144 | 零重试；失败/超时/无响应记 `OUTCOME_UNKNOWN` 并立即停机，绝不重发 |
+| D1. 模型未核验 | 只记录 env 里的版本名 | 响应 `model` 必须与请求 id 或声明版本**完全相等**（取消前缀匹配）；另存 `system_fingerprint` |
 | D2. 盲态泄露 | `sha256(track\|scene\|sample)-x/-y`，映射与结果同目录 | 随机 id；映射写仓库外密钥；日志无 arm/track/sample |
 | D3. 题面脱节 | 事件类型在仓库任何规则引擎中不存在 | 对齐 `PROLOGUE_EVENT_TYPES`；intents/facts 逐字未改；SHA 入账本 |
 | D4. 结果不可恢复 | 无日志 | `live-journal.json` 逐行 `CALLING → 结果`；崩溃遗留 `CALLING` 记 `OUTCOME_UNKNOWN` 并停止，不补发 |
 
 自测在开发中实际抓到运行器三个缺陷（`stop()` 被自身 catch 吞、调用上限码被传输层掩盖、`saveId` 按场派生），证明负例不是摆设。最终 10/10 通过，0 unhandled rejection。
 
-**诚实说明**：`authorized-state` 模式下，"六场连续"的连续性来自产品真实的记忆通道（事实），不是前文正文——因为产品今天不给 story 角色前文正文。这不是六个独立单场（第 N 场确实依赖第 N-1 场的已结算事实与资源），但也不是小说意义上的连续叙事。能测哪一种，必须在结果里写清楚。
+**L3a-r2（2026-11-29）九项独立核验**。九项全部成立，无一例外；修复后自测 11/11：
+
+| # | 主张 | 证据（`9ccc1246`） | 裁决与修复 |
+|---|---|---|---|
+| 1 | authorized-state 不足以代表长局；prose 更贴文学连续性 | 产品 `NarrativeContext` 无前文正文字段；`authorized-state` 只传已结算事件+事实 | 部分成立。两者都不是产品原貌：prose 是**反事实通道**。保留双模式，默认 authorized-state（产品真实通道），结果必须分栏报告，不得合并 |
+| 2 | 续跑调用数只算本进程 | `let fetchCalls = 0`，`maxCalls` 同为本进程 | 成立。改为从 journal 累计 `attempted` 行；`maxCalls` 比对累计值 |
+| 3 | 预算未覆盖真实请求、指导段、推理 token | 估算用 `JSON.stringify(input)`，漏掉 `literary_guidance` 与系统提示；`outputMaxTokens` 未含推理 | 成立。改为在 fetch 层解析**实际序列化请求体**，输出上界 = `max_tokens + 推理预算` |
+| 4 | 失败/超时/未知是否真停 | 无超时；传输错误一律记 `INVALID_PROVIDER` 并继续下一场 | 成立。加 `AbortSignal.timeout`（默认 180s）；任何"已发出但无可用响应"记 `OUTCOME_UNKNOWN` 并停机；续跑需显式 `JX_LIVE_ACCEPT_UNKNOWN=<blindId>` |
+| 5 | `JX_LIVE_REASONING` 未进最终请求 | `config.reasoning` 仅存不用；传输层不发 `thinking` | 成立。运行器在 fetch 层把 `thinking:{type}` 与 `reasoning_effort` 写入真实请求体，并有负例断言 |
+| 6 | 精确版本不可核验 | `usage.servedModel.startsWith(config.model)` | 成立。改为完全相等（请求 id 或声明版本），另存 `system_fingerprint` |
+| 7 | 配置/账本/journal 未绑定 | journal 无指纹 | 成立。journal 存 `binding`（账本 SHA、候选 SHA、模型、价格、档位、上下文、推理、温度）；不符即 `LIVE_CONFIG_DRIFT` |
+| 8 | 盲评映射是否真在仓库外 | 仅做 `includes('docs/research')` 子串判断 | 成立（`dist/` 内可绕过）。改为解析绝对路径 + `path.relative(repoRoot,…)` 判定 |
+| 9 | 调用顺序能否先完成一对六场 | `for scene … for all trajectories`，前 6 次是 6 条不同轨迹的第 1 场 | 成立。改为 pair-major：一对 (track,sample) 的 6 场×2 arm 共 12 次跑完再换下一对；顺序由账本哈希确定，续跑重放同一序列 |
+
+**诚实说明**：`authorized-state` 模式下，"六场连续"的连续性来自产品真实的记忆通道（已结算事实），不是前文正文——因为产品今天不给 story 角色前文正文。这不是六个独立单场（第 N 场确实依赖第 N-1 场的已结算事实与资源），但也不是小说意义上的连续叙事。能测哪一种，必须在结果里写清楚。另：运行器直接构造 `RoleInput` 并调用真实适配器，提示词组装与产品同源；但上下文**筛选**（调度器的授权过滤）是模拟的，合成 npcId 不会被真实调度器放行。这是已知残余差异，只影响上下文选择，不影响"文风变量"本身。
 
 ## 4. 测试与 CI
 
 - 文学模块 + 供应商适配：**28 passed**（原 21）。API 全量 **452 passed / 99 skipped / 0 failed**（原 445）；typecheck 通过。
-- `live-runner.selftest.mjs`：**10/10**，不触网。
+- `live-runner.selftest.mjs`（L3a-r2）：**11/11**，不触网，0 unhandled rejection。
+- `blind-packet.mjs`：合成 journal 验证 1 对 × 6 场 × 2 变体，逐场 A/B 互斥，泄漏检测通过。
 - `offline-report`：`defaultOffByteIdentical=true`，`outputContractUnchanged=true`。
 - `live-runner`（默认）：`LIVE_NOT_RUN`，退出 0，无外部请求。
 - 候选基线 `3a73704d` 的 CI `verify` 在 `test:e2e`（`foundation.cjs:244` "返回山门"点击超时）失败；该 PR 不含任何 web/e2e 文件，`main` 与 #127 同工作流通过，判为 e2e 偶发。本轮已重跑；最终状态以 PR 检查页为准，不在此预判。
@@ -83,30 +98,40 @@
 
 **推荐模型**（2026-11-29 核验官方文档 [api-docs.deepseek.com/zh-cn/quick_start/pricing](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)）：
 
-- 模型名 `deepseek-flash`，实际服务 `DeepSeek-V4.1-Flash-1017`。
-- 协议 `openai-chat`，Base URL `https://api.deepseek.com`。仓库 `provider-protocol.ts` 原生支持，无需新适配。
-- 单价（人民币，每百万 token）：输入缓存未命中 空闲 ¥1 / 高峰 ¥2；输出 空闲 ¥4 / 高峰 ¥8。高峰：工作日 01:00–04:00 与 06:00–10:00 UTC，即北京时间 09–12、14–18；周末全天空闲。
-- 思考模式默认开启；仓库传输层不发送推理参数，两 arm 一致。产品 slots 配置亦未设，故与产品默认一致。
+- 模型名 `deepseek-flash`，官方定价页标注的服务版本 `DeepSeek-V4.1-Flash-1017`（旧名 `deepseek-v4-flash` 已下线，请求会由 1017 承接）。协议 `openai-chat`，Base URL `https://api.deepseek.com`，仓库传输层原生支持。
+- 单价（人民币，每百万 token）：输入缓存未命中 空闲 ¥1 / 高峰 ¥2；输入缓存命中 空闲 ¥0.02 / 高峰 ¥0.04；输出 空闲 ¥4 / 高峰 ¥8。**高峰为北京时间周一至周五 9:00–12:00、14:00–18:00（不含法定节假日），其余为全天空闲**（周末整段空闲）。
+- 思考模式官方默认 `enabled`。本轮运行器**显式发送 `thinking:{type:'disabled'}`**，理由有三：一是仓库共享传输层有一条产品不变量"`completion_tokens` 不得超过 `max_tokens`"，推理 token 会被计入 completion，默认开启会让合法响应被判 `INVALID_PROVIDER_OUTPUT`；二是 700 token 的输出预算只有在关闭推理时才真正约束正文长度；三是费用可预测。若要单独研究推理对文风的影响，须另登记条件（`JX_LIVE_REASONING=high` + `JX_LIVE_REASONING_BUDGET_TOKENS`），不得混入同一实验。
 
-**调用次数**：72（3 题 × 6 场 × 2 采样 × 2 arm），恰 72 次 fetch，不重试。
+**调用次数**：72（3 题 × 6 场 × 2 采样 × 2 arm）。先导批为 1 对 = 12 次（`JX_LIVE_PAIR=daily-human/1`）。
 
-**预算**：输出上限 700 token/次；输入 authorized-state 模式 ≤ 约 2,000 token/次，prose 模式 ≤ 约 5,000。按高峰价最坏估算：authorized-state ≈ ¥0.70，prose ≈ ¥1.12。**建议硬上限 ¥5.00**（`JX_LIVE_MAX_COST_CNY=5`），为最坏情况 4 倍以上余量；建议在空闲时段运行。运行器的调用前估算按 1.5 token/字符上界，会比实际保守，¥5 足够。
+**费用上界**（实测组合后的请求体，1 token/字符保守换算，输入全按缓存未命中价）：
 
-**能否用免费额度**：官方文档页未列免费额度；第三方站点称新账号赠 $5，未经官方核验，不作为依据。若作者账号有赠送余额，运行器按同一单价从 ¥0 累计，不区分余额来源。
+| 批次 | 调用 | 请求体字符总量 | 高峰价上界 | 空闲价上界 |
+|---|---|---|---|---|
+| 先导 12 次 | 12 | 21,893 | ¥0.111 | ¥0.055 |
+| 全量 72 次 | 72 | 131,128 | ¥0.666 | ¥0.333 |
 
-**真实失败停止条件**（任一触发即停，不自动恢复）：
+单次最大请求体约 2.2 KB。**建议硬上限 ¥5.00**（`JX_LIVE_MAX_COST_CNY=5`），是先导上界的 45 倍、全量上界的 7.5 倍。实际费用通常更低：输入按未命中价计是故意高估，且正文很少写满 700 token。
+
+**豆包客户端额度 ≠ 外部 API 费用**。本轮无法通过工具查询豆包客户端余额，故不记录、不估算、不虚构任何额度数值。DeepSeek 侧按官方充值/赠送余额扣费，运行器从 ¥0 累计，不区分余额来源。
+
+**能否用免费额度**：官方定价页未列免费额度；第三方站点所称新账号赠额未经官方核验，不作为依据。
+
+**真实失败停止条件**（任一触发即停，不自动恢复、不自动补发）：
 
 | 码 | 条件 | 恢复方式 |
 |---|---|---|
-| `LIVE_BUDGET_STOP_BEFORE_CALL` | 下一次调用上界估算超预算 | 作者提高预算后重跑，已完成行跳过 |
+| `LIVE_BUDGET_STOP_BEFORE_CALL` | 下一次调用的请求体上界超预算 | 提高预算后续跑，已完成行跳过 |
+| `LIVE_CALL_CAP_REACHED` | 累计调用数达上限（跨续跑累计） | 提高 `JX_LIVE_MAX_CALLS` 后续跑 |
 | `LIVE_COST_UNKNOWN` | 供应商未返回 usage | 不恢复；查协议 |
-| `LIVE_MODEL_MISMATCH` | 响应 model 与请求前缀不符 | 不恢复；核验模型名 |
-| `LIVE_STOP_CONSECUTIVE_FAILURES` | 连续 3 次供应商失败 | 作者决定；失败行保留为 INVALID |
-| `LIVE_STOP_MAX_FAILURES` | 累计 8 次失败 | 同上 |
-| `LIVE_OUTCOME_UNKNOWN` | 上次运行在调用中途终止 | 作者裁定该行作废；不补发 |
+| `LIVE_MODEL_MISMATCH` | 响应 model 与请求 id / 版本不完全相等 | 不恢复；核验模型名 |
+| `LIVE_MODEL_UNVERIFIED` | 响应无 model 字段 | 不恢复 |
+| `LIVE_OUTCOME_UNKNOWN` | 调用已发出但无可用响应（网络/超时/HTTP/响应被拒），或上次崩溃遗留 `CALLING` | 由作者读该行后决定：若判定可弃，设 `JX_LIVE_ACCEPT_UNKNOWN=<blindId>` 续跑，该场记 `ACCEPTED_UNKNOWN`（正文为空） |
+| `LIVE_CONFIG_DRIFT` | 续跑时模型/价格/档位/上下文/推理/温度/账本与上次不符 | 不恢复；确需改条件须重新登记实验版本 |
 | `LIVE_TRAJECTORY_GAP` | 轨迹缺前一场 | 不恢复；数据损坏 |
+| `LIVE_BLIND_KEY_MISSING_FOR_RESUME` | 有 journal 但找不到盲态密钥 | 不恢复 |
 
-**执行命令**（环境变量由作者在本机设置，不进仓库）：
+**执行命令**（先导 12 次；环境变量由作者在本机设置，不进仓库）：
 
 ```powershell
 $env:JX_LIVE_AUTHORIZATION='AUTHORIZE_72_GENERATIONS'
@@ -114,20 +139,30 @@ $env:JX_LIVE_PROTOCOL='openai-chat'
 $env:JX_LIVE_BASE_URL='https://api.deepseek.com'
 $env:JX_LIVE_MODEL='deepseek-flash'
 $env:JX_LIVE_MODEL_VERSION='DeepSeek-V4.1-Flash-1017'
-$env:JX_LIVE_REASONING='default-on'
+$env:JX_LIVE_REASONING='off'
 $env:JX_LIVE_MAX_COST_CNY='5'
-$env:JX_LIVE_PRICE_INPUT_CNY_PER_MTOK='2'      # 高峰价，保守
-$env:JX_LIVE_PRICE_OUTPUT_CNY_PER_MTOK='8'     # 高峰价，保守
+$env:JX_LIVE_PRICE_INPUT_CNY_PER_MTOK='2'       # 高峰价；空闲时段可填 1
+$env:JX_LIVE_PRICE_OUTPUT_CNY_PER_MTOK='8'      # 高峰价；空闲时段可填 4
+$env:JX_LIVE_PRICE_TIER='peak'
 $env:JX_LIVE_PRICE_SOURCE_URL='https://api-docs.deepseek.com/zh-cn/quick_start/pricing/'
 $env:JX_LIVE_PRICE_VERIFIED_ON='<运行当日 YYYY-MM-DD>'
-$env:JX_LIVE_CONTEXT_MODE='authorized-state'   # 或 'prose'，须在结果中标明
+$env:JX_LIVE_CONTEXT_MODE='authorized-state'
+$env:JX_LIVE_TIMEOUT_MS='180000'
+$env:JX_LIVE_PAIR='daily-human/1'               # 先导批：一对
+$env:JX_LIVE_MAX_CALLS='12'
 $env:JX_LIVE_BLIND_KEY_PATH='<仓库外绝对路径>\jx-blind-key.json'
+$env:JX_LIVE_CANDIDATE_SHA='<本次运行的 HEAD SHA>'
 $env:NARRATIVE_KEY_STORY='<作者 DeepSeek Key>'
-pnpm --filter @jiuxiao/domain build; pnpm --filter @jiuxiao/api build
 node scripts/experiments/jx-literary-v2/live-runner.mjs --live
 ```
 
-**盲评入口**：评阅者只读 `evidence/live-journal.json`（含 `output`、`scene`、盲态 id，无 arm）。按 `evaluation-v2.md` 双遍盲读评分后，作者用仓库外密钥揭盲。
+先导通过后跑余下 60 次：删去 `JX_LIVE_PAIR`、把 `JX_LIVE_MAX_CALLS` 设为 `72`（或直接删该变量，默认即剩余行数），同一条命令续跑。已完成行按 journal 跳过，`sentCalls` 跨续跑累计。
+
+**key 的最简配置**：只需在本机当前会话设置 `NARRATIVE_KEY_STORY`（PowerShell 如上）；运行器只从 `env` 读取，不落盘、不进仓库、不写日志。若希望在多会话复用，可用 `setx NARRATIVE_KEY_STORY "<key>"` 写入用户环境变量；不要把 key 写进任何 `.env` 或提交文件。作者只需提供 key 本身与"授权 72 次、硬上限 ¥5"这句确认，其余变量照抄上表。
+
+**盲评入口**：评阅者只读 `evidence/live-packet.json`（由 `blind-packet.mjs` 从 journal 生成：含 `output`、场次、随机标签，无 arm/track/sample）。按 `evaluation-v2.md` 双遍盲读评分后，作者用仓库外密钥揭盲。第一批只用于验证运行有效性；不得据其文笔临时改候选再计入同一实验。
+
+**公开后限制**：`frozen-holdout.json` 已随 Draft PR 公开，不再是未公开盲题。用它跑通流程可以；要作为采用证据，须另备新 holdout（本文未创作，避免同一作者既出题又评阅）。
 
 **公开后限制**：`frozen-holdout.json` 已随 Draft PR 公开，不再是未公开盲题。本轮用它跑通流程可以；要作为采用证据，须另备新 holdout（本文未创作，避免同一作者既出题又评阅）。
 
@@ -143,11 +178,12 @@ node scripts/experiments/jx-literary-v2/live-runner.mjs --live
 
 ## 7. 需要作者提供
 
-1. DeepSeek API Key 与 ¥5 预算授权（或指定其他模型并给出官方价格页）。
-2. 运行时段偏好（建议空闲时段）。
-3. `JX_LIVE_CONTEXT_MODE` 选择：`authorized-state`（产品现状）或 `prose`（验证 R1 契约）。
-4. 盲评人：独立模型或真人；作者本人不评。
-5. 若要作为采用证据：授权另备未公开 holdout。
+最少两件事即可开跑：
+
+1. DeepSeek API Key（官方平台，`https://api.deepseek.com`），只设为本机会话环境变量 `NARRATIVE_KEY_STORY`，不进仓库。
+2. 一句预算授权：72 次生成、硬上限 ¥5.00（建议空闲时段运行，实际预计 ¥0.06–0.11 / 12 次）。
+
+可选：指定其他模型（须给官方价格页）；选择 `prose` 上下文模式（须与 authorized-state 分开报告）；指定盲评人（独立模型或真人，作者本人不评）；若要作为采用证据，授权另备未公开 holdout。
 
 ## 8. 本轮未做与不做
 

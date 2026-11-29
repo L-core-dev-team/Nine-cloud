@@ -129,3 +129,29 @@ node scripts/experiments/jx-literary-v2/degradation-probes.mjs
 - 传输层只读 `completion_tokens`，丢弃 `prompt_tokens` 与响应 `model`；现有适配器无法报告输入 token 或核验模型。运行器在 fetch 层捕获，不改共享代码。
 - `blind-mapping.json` 的 id 为 `sha256(track|scene|sample)-x/-y`，后缀直接泄露 arm；已删除。
 - 实验冻结 700 token / 0.8，`deployment/narrative.example.json` 为 4096 / 未设温度；实验基线不是产品基线，须随结果报告。
+
+## L3a-r2 运行器核验与修复（2026-11-29）
+
+九项主张逐条核验，全部成立；修复以负例固定，`node scripts/experiments/jx-literary-v2/live-runner.selftest.mjs` → **SELFTEST_PASSED，11/11，0 unhandled rejection**。
+
+| 新负例 | 击穿的错误实现 |
+|---|---|
+| 前 6 次调用属于同一对（2 个 save × 场序 1,1,2,2,3,3） | 所有轨迹先跑第 1 场 |
+| 预算按序列化请求体计，指导臂估算更高；卡在两者之间时第二臂 `NOT_SENT` | 用未组装输入估算、漏掉文学指导段 |
+| `thinking:{type:'disabled'}` 出现在真实请求体；`high` 时带 `reasoning_effort` 且输出上界含推理预算 | 只解析环境变量、从不发送 |
+| 仅所有输入按缓存未命中价计价的上界 | 用缓存命中价充当实际账单 |
+| 模型须完全等于请求 id 或声明版本；无 model 字段即 `LIVE_MODEL_UNVERIFIED` | 前缀匹配、只记请求名 |
+| 已发出无响应 → `OUTCOME_UNKNOWN` 停机，普通续跑不重发，显式 accept 后才继续 | 失败后继续/补发 |
+| 超时（10s 阈值命中）→ `OUTCOME_UNKNOWN`，恰 1 次调用 | 无限等待或重试 |
+| 续跑 `maxCalls` 与累计发送数比较（4 → 停；提到 6 只多发 2 次） | 只算本进程调用 |
+| 续跑改模型/价格/上下文/推理 → `LIVE_CONFIG_DRIFT` | 静默混条件 |
+| 盲态密钥位于仓库任意子目录（含 `dist/`）被拒；`JX_LIVE_PAIR` 只取 6 行且场序交错 | 子串判断、无法只跑一对 |
+| usage 读取涵盖 DeepSeek `completion_tokens_details.reasoning_tokens`、`prompt_cache_hit_tokens`、`system_fingerprint` | 只读 completion_tokens |
+
+实测费用上界（真实组合后的请求体，1 token/字符，输入全按未命中价）：先导 12 次 ¥0.111 高峰 / ¥0.055 空闲；全量 72 次 ¥0.666 / ¥0.333；单次最大请求体 2.2 KB。
+
+`offline-report.mjs`：账本升级 `jx-literary-live-ledger-v3`，72 条 `LIVE_NOT_RUN`，模型 `deepseek-flash` / `DeepSeek-V4.1-Flash-1017`、`reasoning=off`、`contextMode=authorized-state`；`defaultOffByteIdentical=true`，`outputContractUnchanged=true`，候选 +361 字符。
+
+`blind-packet.mjs`：合成 journal（1 对 × 6 场 × 2 arm）生成 `ANONYMISED_UNREVIEWED` 包，逐场 A/B 互斥，泄漏检测 `leaks=false`，映射写仓库外。
+
+真实生成：**LIVE_NOT_RUN**。未调用任何付费 API。

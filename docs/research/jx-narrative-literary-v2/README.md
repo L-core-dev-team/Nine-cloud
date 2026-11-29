@@ -1,6 +1,6 @@
 # 九霄 JX-NARRATIVE V2
 
-状态：PARTIAL / ACTIVE_GUIDE。独立文学专项，默认关闭，不是生产默认配置，不是 Canon。L2 独立评阅与 L3a 实验修复已完成；L3b 真实生成仍为 `LIVE_NOT_RUN`，见 [L2-L3A-REPORT](L2-L3A-REPORT.md)。
+状态：PARTIAL / ACTIVE_GUIDE / READY_FOR_LIVE。独立文学专项，默认关闭，不是生产默认配置，不是 Canon。L2 独立评阅、L3a-r2 运行器修复与费用测算已完成；L3b 真实生成仍为 `LIVE_NOT_RUN`，等待作者提供 DeepSeek Key 与预算授权，见 [L2-L3A-REPORT](L2-L3A-REPORT.md)。
 
 ## 先读什么
 
