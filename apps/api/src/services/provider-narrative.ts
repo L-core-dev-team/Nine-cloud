@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
-import { providerAdapter,type SlotConfig } from '@jiuxiao/domain/provider-narrative';
+import { type SlotConfig } from '@jiuxiao/domain/provider-narrative';
+import { literaryProviderAdapter } from '../narrative-literary/adapter.js';
 import { narrativeRoles,type NarrativeRole,type RoleSlot } from './narrative-scheduler.js';
 export {providerAdapter} from '@jiuxiao/domain/provider-narrative';
 export async function loadNarrativeSlots(path:string|undefined,env:NodeJS.ProcessEnv):Promise<Partial<Record<NarrativeRole,RoleSlot>>>{
@@ -10,7 +11,7 @@ export async function loadNarrativeSlots(path:string|undefined,env:NodeJS.Proces
  const slots:Partial<Record<NarrativeRole,RoleSlot>>={};
  for(const role of narrativeRoles){const raw=config[role];if(!raw)continue;if(typeof raw.enabled!=='boolean')throw new Error('INVALID_NARRATIVE_SLOT');if(!raw.enabled)continue;
   if((raw.required!==undefined&&typeof raw.required!=='boolean')||(raw.dependencies!==undefined&&(!Array.isArray(raw.dependencies)||raw.dependencies.some(d=>!narrativeRoles.includes(d)))))throw new Error('INVALID_NARRATIVE_SLOT');
-  slots[role]={enabled:true,...(raw.required===undefined?{}:{required:raw.required}),...(raw.dependencies===undefined?{}:{dependencies:raw.dependencies}),timeoutMs:raw.timeoutMs,maxOutputTokens:raw.maxOutputTokens,retries:raw.retries,primary:providerAdapter(raw.primary,env),...(raw.fallback?{fallback:providerAdapter(raw.fallback,env)}:{})};
+  slots[role]={enabled:true,...(raw.required===undefined?{}:{required:raw.required}),...(raw.dependencies===undefined?{}:{dependencies:raw.dependencies}),timeoutMs:raw.timeoutMs,maxOutputTokens:raw.maxOutputTokens,retries:raw.retries,primary:literaryProviderAdapter(raw.primary,env),...(raw.fallback?{fallback:literaryProviderAdapter(raw.fallback,env)}:{})};
  }
  return slots;
 }

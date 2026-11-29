@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "jx-literary-holdout-v1",
+  "status": "FROZEN_BEFORE_ANY_LIVE_RUN",
+  "reuseNotice": "这些题线未用于 V2 校准创作；随 Draft PR 公开后即不再视为未公开盲题，正式复测须另备新题。",
+  "canon": false,
+  "outputMaxTokens": 700,
+  "tracks": [
+    {
+      "trackId": "daily-human",
+      "title": "一只缺口的碗",
+      "scenes": [
+        { "scene": 1, "playerIntent": "把洗净的缺口碗还给卖豆腐的林婆，并为久借未还道歉。", "event": "talk.occurred", "facts": ["碗属于林婆", "缺口是借走前已有", "林婆今日豆腐卖得不好"] },
+        { "scene": 2, "playerIntent": "坚持按碗的原价赔偿，不夸大缺口。", "event": "resource.consumed", "facts": ["玩家失去十二文", "林婆只收六文", "余下六文被退回"] },
+        { "scene": 3, "playerIntent": "询问林婆为何仍把最好的豆花留给陌生人。", "event": "talk.occurred", "facts": ["陌生人是附近患病更夫", "林婆不愿解释自己的善举"] },
+        { "scene": 4, "playerIntent": "帮忙收摊，但不替林婆答应明日送货。", "event": "world.observed", "facts": ["玩家收好两条长凳", "林婆没有授权送货承诺", "天开始下雨"] },
+        { "scene": 5, "playerIntent": "承认刚才一时多嘴，已让更夫知道豆花是林婆留的。", "event": "relationship.changed", "facts": ["林婆不高兴", "更夫已经知情", "没有发生公开争执"] },
+        { "scene": 6, "playerIntent": "把那只缺口碗再买下来，用途留待以后决定。", "event": "resource.consumed", "facts": ["玩家失去六文", "碗归玩家", "林婆仍未完全消气"] }
+      ]
+    },
+    {
+      "trackId": "resource-conflict",
+      "title": "春渠只开一半",
+      "scenes": [
+        { "scene": 1, "playerIntent": "要求两位外门弟子先说明各自灵田的需水理由。", "event": "talk.occurred", "facts": ["春渠本旬只能灌一亩", "甲种救急药", "乙种宗门公粮"] },
+        { "scene": 2, "playerIntent": "用自己的引水符先行试渠，接受符纸耗损。", "event": "resource.consumed", "facts": ["玩家失去一张引水符", "渠口仍只能半开", "甲乙都看见耗损"] },
+        { "scene": 3, "playerIntent": "让甲乙共同查看上游，而非当场裁决归属。", "event": "move.arrived", "facts": ["三人在上游", "发现淤积", "没有发现人为破坏证据"] },
+        { "scene": 4, "playerIntent": "指出甲曾私改小沟，但允许他解释。", "event": "talk.occurred", "facts": ["甲承认改过沟渠", "甲称只为排涝", "乙认为甲在撒谎"] },
+        { "scene": 5, "playerIntent": "提出先救公粮、再轮流救药，询问二人是否接受。", "event": "world.proposal", "facts": ["方案只是提议", "甲未接受", "乙要求写下甲的责任"] },
+        { "scene": 6, "playerIntent": "不再调停，带二人去见执事，如实说明引水符已耗。", "event": "relationship.changed", "facts": ["争议交由执事", "引水符没有恢复", "甲乙均未与玩家和解"] }
+      ]
+    },
+    {
+      "trackId": "after-combat",
+      "title": "剑停以后",
+      "scenes": [
+        { "scene": 1, "playerIntent": "与同门周雁进行事先约定点到为止的试剑。", "event": "combat.started", "facts": ["双方约定点到为止", "周雁擅长快剑", "场地有积水"] },
+        { "scene": 2, "playerIntent": "在周雁脚下打滑时放弃进招，伸手拉住她。", "event": "combat.ended", "facts": ["玩家左臂被剑刃划伤", "周雁没有摔倒", "本场判玩家负"] },
+        { "scene": 3, "playerIntent": "拒绝把败局说成故意相让，只要求先包扎。", "event": "talk.occurred", "facts": ["玩家没有让剑", "周雁听见这句话", "伤口已止血"] },
+        { "scene": 4, "playerIntent": "询问周雁方才为何突然加快节奏。", "event": "talk.occurred", "facts": ["周雁承认想在兄长面前赢一次", "她兄长并未发表评论"] },
+        { "scene": 5, "playerIntent": "表示自己也有恼怒，但愿意日后再比一场。", "event": "relationship.changed", "facts": ["玩家确有恼怒", "周雁接受再比", "左臂仍受伤"] },
+        { "scene": 6, "playerIntent": "把落在场边的剑穗还给周雁，然后离开。", "event": "world.observed", "facts": ["剑穗归周雁", "玩家离开校场", "伤口仍需休养"] }
+      ]
+    }
+  ]
+}
