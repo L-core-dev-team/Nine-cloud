@@ -23,10 +23,14 @@ const receipt: TurnReceipt = {
   decision: { status: 'accepted', nextRevision: 1, events: [{
     id: '22222222-2222-4222-8222-222222222222', saveId: 'mine', type: 'observe.result', source: 'RULES',
     occurredAt: '2026-11-28T08:00:00.000Z', beforeRevision: 0, afterRevision: 1, ruleVersion: 'fixture',
-    payload: { targetId: 'obj_ferry', result: 'none', clueId: 'future-secret', npcPlans: 'future-secret',
+    payload: { targetId: 'obj_ferry', method: 'scan', result: 'none', clueId: 'future-secret', npcPlans: 'future-secret',
       stateDelta: { timeChange: 15, locationChange: null, factChanges: [
         { key: 'stamina', before: { present: true, value: 95 }, after: { present: true, value: 92 } },
         { key: 'npcPlans', before: { present: false }, after: { present: true, value: 'future-secret' } },
+        { key: 'observationLog', before: { present: true, value: [] }, after: { present: true, value: [
+          { targetId: 'obj_ferry', method: 'scan', result: 'none', clueId: 'future-secret' },
+          { targetId: 'future-secret', method: 'study', result: 'found', clueId: 'future-secret' },
+        ] } },
       ] } },
   }] },
 };
@@ -78,7 +82,10 @@ describe('player view HTTP boundaries', () => {
       const result = await send(body);
       expect(result.status).toBe(200);
       const data = await result.json();
-      expect(data.visibleDelta).toMatchObject([{ timeChange: 15, factChanges: [{ key: 'stamina' }] }]);
+      expect(data.visibleDelta).toMatchObject([{ timeChange: 15, factChanges: [
+        { key: 'stamina' },
+        { key: 'observationLog', after: { value: [{ targetId: 'obj_ferry', method: 'scan', result: 'none' }] } },
+      ] }]);
       expect(data.visibleEvents).toHaveLength(1);
       expect(JSON.stringify(data)).not.toMatch(/future[_-]secret|npcPlans/);
       const invalid = 'intent' in body

@@ -171,6 +171,8 @@ async function main() {
     await request('/api/games/' + old.saveId + '/canon', 404);
     const oldFollowUp = intent(oldRead.save, 'observe', { targetId: 'obstacle_rockslide', method: 'scan' });
     assert.equal((await turn(oldFollowUp)).rulesVersion, legacyRule);
+    const oldView = await request('/api/games/' + old.saveId + '/view', 200);
+    assert.deepEqual(oldView.knownFacts, [{ id: 'clue_rockslide', label: '望气台 · 环视' }]);
     const oldAfter = await stored(old);
     for (const key of ['rule_version', 'canon_version', 'canon_artifact_hash', 'memory_policy_version']) {
       assert.equal(oldAfter[key], oldStored[key]);
@@ -189,7 +191,6 @@ async function main() {
     assert.deepEqual(canon.entries, JSON.parse(rawCanon.toString('utf8')).entries);
     const unseen = await request('/api/games/' + fresh.saveId + '/view', 200);
     assert.deepEqual(unseen.knownFacts, []);
-
 
     const freshAction = intent(fresh, 'observe', { targetId: 'obj_ferry', method: 'scan' });
     const freshReceipt = await turn(freshAction);
