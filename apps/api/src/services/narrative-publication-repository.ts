@@ -15,7 +15,28 @@ export type Publication = { sourceId: string; publicationId: string; requestKey:
   revision: number; version: number; bodySha: string; text: string; generatorSource: 'deterministic' };
 export type Presentation = { settlement: 'accepted'; generation: string;
   publication: 'published' | 'pending' | 'failed' | 'legacy-body-unavailable' | 'not_requested' | 'ownership_unknown';
-  source: Publication | null; legacyBody?: {text:string;bodySha:string} };
+  source: Publication | null; legacyBody?: { text: string; bodySha: string; generatorSource: 'model' | 'deterministic' } };
+export type NarrationStatus = { turnId: string } & (
+  | { status: 'not_requested' | 'pending' | 'running' | 'legacy_body_unavailable' | 'ownership_unknown' | 'integrity_failure' | 'status_unavailable' }
+  | { status: 'received'; text: string; source: 'model' | 'deterministic' }
+  | { status: 'failed'; code: 'NARRATIVE_UNAVAILABLE' }
+);
+type ReceiptIdentity = Pick<TurnReceipt, 'requestFingerprint' | 'resultingRevision'>;
+
+export function narrationStatus(turnId: string, presentation: Presentation): NarrationStatus {
+  const body = presentation.source ?? presentation.legacyBody;
+  if (body) return { turnId, status: 'received', text: body.text, source: body.generatorSource };
+  switch (presentation.publication) {
+    case 'pending': return { turnId, status: presentation.generation === 'running' ? 'running' : 'pending' };
+    case 'failed': return { turnId, status: 'failed', code: 'NARRATIVE_UNAVAILABLE' };
+    case 'legacy-body-unavailable': return { turnId, status: 'legacy_body_unavailable' };
+    case 'not_requested':
+    case 'ownership_unknown':
+      return { turnId, status: presentation.publication };
+    case 'published': throw Error('NARRATIVE_MANAGED_INTEGRITY_FAILURE');
+  }
+}
+
 export type NarrativeLease = { generationId: string; attemptId: string; leaseEpoch: number; ownerId: string;
   saveId: string; requestKey: string; context: NarrativeSeed };
 export type BodyLimits = { maxUtf16: number; maxUtf8: number };
@@ -192,7 +213,7 @@ export class NarrativePublicationRepository {
       return { sourceId, publicationId, requestKey: g.request_key, revision: receipt.resultingRevision, version: 1, bodySha: body.sha, text, generatorSource: 'deterministic' };
     });
   }
-  async fail(lease: NarrativeLease): Promise<void> {
+  async fail(lease: NarrativeLease, retry = false): Promise<void> {
     await this.transaction(async c => {
       if (!await this.lockOwner(c, lease.ownerId, lease.saveId)) return;
       const g = await c.query(`SELECT id FROM public.narrative_generation_requests WHERE id=$1 AND save_id=$2 AND request_key=$3
@@ -201,7 +222,12 @@ export class NarrativePublicationRepository {
       await this.requireV2Ownership(c,lease.ownerId,lease.saveId,lease.requestKey,lease.generationId);
       const a = await c.query(`UPDATE public.narrative_attempts SET state='failed' WHERE id=$1 AND generation_id=$2
         AND lease_epoch=$3 AND state='running' AND lease_until>clock_timestamp()`, [lease.attemptId, lease.generationId, lease.leaseEpoch]);
-      if (a.rowCount) await c.query(`UPDATE public.narrative_generation_requests SET state='failed' WHERE id=$1`, [lease.generationId]);
+      if (!a.rowCount) return;
+      const next = retry && lease.leaseEpoch < this.v2.maxAttempts ? 'pending' : 'failed';
+      await c.query('UPDATE public.narrative_generation_requests SET state=$2 WHERE id=$1', [lease.generationId, next]);
+      if (next === 'failed') {
+        await c.query("UPDATE public.narrative_outbox SET state='done' WHERE generation_id=$1 AND kind='generate'", [lease.generationId]);
+      }
     });
   }
   private async requireV2Ownership(c:PoolClient,owner:string,save:string,key:string,generation:string) {
@@ -227,16 +253,19 @@ export class NarrativePublicationRepository {
     return { sourceId: row.source_id, publicationId: row.id, requestKey: row.request_key,
       revision, version: row.version, bodySha: row.body_sha, text, generatorSource: 'deterministic' };
   }
-  async presentation(owner: string, save: string, key: string): Promise<Presentation | null> {
+  async presentation(owner: string, save: string, key: string, expected?: ReceiptIdentity): Promise<Presentation | null> {
     return this.transaction(async c => {
       if (!await this.lockOwner(c, owner, save)) return null;
-      return this.presentationInTransaction(c,owner,save,key);
+      return this.presentationInTransaction(c, owner, save, key, expected);
     });
   }
-  private async presentationInTransaction(c:PoolClient,owner:string,save:string,key:string):Promise<Presentation|null> {
+  private async presentationInTransaction(c: PoolClient, owner: string, save: string, key: string, expected?: ReceiptIdentity): Promise<Presentation | null> {
       const r = (await c.query(`SELECT result FROM public.turn_requests WHERE save_id=$1 AND idempotency_key=$2`, [save, key])).rows[0];
       if (!r || r.result?.decision?.status !== 'accepted') return null;
       const receipt = TurnReceiptSchema.parse(r.result);
+      if (receipt.saveId !== save || receipt.idempotencyKey !== key
+        || (expected && (receipt.requestFingerprint !== expected.requestFingerprint
+          || receipt.resultingRevision !== expected.resultingRevision))) throw Error('NARRATIVE_RECEIPT_MISMATCH');
       const g = (await c.query('SELECT id,state FROM public.narrative_generation_requests WHERE save_id=$1 AND request_key=$2', [save, key])).rows[0];
       const o=(await c.query(`SELECT o.*,o.receipt_sha=encode(sha256(convert_to(r.result::text,'UTF8')),'hex') AS intact
         FROM public.narrative_receipt_ownership o JOIN public.turn_requests r ON r.save_id=o.save_id AND r.idempotency_key=o.request_key
@@ -252,13 +281,17 @@ export class NarrativePublicationRepository {
         return {settlement:'accepted',generation:'not_requested',publication:'not_requested',source:null};
       }
       if(o.ownership==='legacy') {
-        if(g || !o.legacy_inventory_sha)throw Error('NARRATIVE_LEGACY_INTEGRITY_FAILURE');
+        if (g || o.generation_id || o.protocol_version !== 1 || !o.legacy_inventory_sha)
+          throw Error('NARRATIVE_LEGACY_INTEGRITY_FAILURE');
         const result:Presentation={settlement:'accepted',generation:'legacy',publication:'legacy-body-unavailable',source:null};
         if(o.legacy_body) {
           const text=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(o.legacy_body);
           if(createHash('sha256').update(o.legacy_body).digest('hex')!==o.legacy_body_sha
             || !Buffer.from(text).equals(o.legacy_body))throw Error('NARRATIVE_BODY_CORRUPT');
-          result.publication='published';result.legacyBody={text,bodySha:o.legacy_body_sha};
+          const generatorSource = o.legacy_generator_source;
+          if (generatorSource !== 'model' && generatorSource !== 'deterministic') throw Error('NARRATIVE_BODY_CORRUPT');
+          result.publication = 'published';
+          result.legacyBody = { text, bodySha: o.legacy_body_sha, generatorSource };
         }
         return result;
       }
@@ -272,7 +305,11 @@ export class NarrativePublicationRepository {
         throw Error('NARRATIVE_MANAGED_INTEGRITY_FAILURE');
       const p = (await c.query(`SELECT p.*,s.body,s.body_sha,s.utf16_length,s.utf8_length FROM public.narrative_publications p
         JOIN public.narrative_sources s ON s.id=p.source_id WHERE p.generation_id=$1`, [g.id])).rows[0];
-      if (p) return { settlement: 'accepted', generation: 'published', publication: 'published', source: this.decode(p, receipt.resultingRevision) };
+      if (p) {
+        if (g.state !== 'published') throw Error('NARRATIVE_MANAGED_INTEGRITY_FAILURE');
+        return { settlement: 'accepted', generation: 'published', publication: 'published', source: this.decode(p, receipt.resultingRevision) };
+      }
+      if (g.state === 'published') throw Error('NARRATIVE_MANAGED_INTEGRITY_FAILURE');
       return { settlement: 'accepted', generation: g.state, publication: g.state === 'failed' ? 'failed' : 'pending', source: null };
   }
   async source(owner: string, save: string, source: string): Promise<Publication | null> {

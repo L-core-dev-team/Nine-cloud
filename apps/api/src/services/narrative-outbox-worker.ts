@@ -1,6 +1,7 @@
 import type { TurnReceipt } from '@jiuxiao/contracts';
 import type { NarrativeContext } from './narrative-scheduler.js';
 import { ensureP1NarrativeHints } from './p1-narrative-hints.js';
+import { playerReceipt } from './player-world-view.js';
 import { NarrativePublicationRepository, type Publication } from './narrative-publication-repository.js';
 
 export type DeterministicRenderer = (receipt: TurnReceipt, context: NarrativeContext, signal?: AbortSignal) => string | Promise<string>;
@@ -25,18 +26,26 @@ export class NarrativeOutboxWorker {
     if (!lease) return (await this.repository.presentation(owner, save, key))?.source ?? null;
     let timer:ReturnType<typeof setTimeout>|undefined;
     const abort=new AbortController();
+    let retry = false;
     try {
       const render = this.renderers.get(lease.context.rendererVersion);
       if (!render) throw Error('NARRATIVE_RENDERER_VERSION_UNAVAILABLE');
       if (lease.context.hints.memorySnapshotVersion !== 1 || !Array.isArray(lease.context.hints.npcMemories))
         throw Error('NARRATIVE_MEMORY_SNAPSHOT_REQUIRED');
       const { memorySnapshotVersion: _version, memoryPolicyIdentity: _policy, ...context } = lease.context.hints;
+      const receipt = playerReceipt(lease.context.receipt);
+      retry = true;
       const rendered = await Promise.race([
-        Promise.resolve().then(()=>render(structuredClone(lease.context.receipt), structuredClone(context),abort.signal)),
+        Promise.resolve().then(()=>render(structuredClone(receipt), structuredClone(context),abort.signal)),
         new Promise<never>((_,reject)=>{timer=setTimeout(()=>{abort.abort();reject(Error('NARRATIVE_EXECUTION_TIMEOUT'));},this.executionMs);}),
       ]);
-      return await this.repository.publish(lease, ensureP1NarrativeHints(rendered, lease.context.receipt, context));
-    } catch (error) { abort.abort();await this.repository.fail(lease); throw error; }
+      retry = false;
+      return await this.repository.publish(lease, ensureP1NarrativeHints(rendered, receipt, context));
+    } catch (error) {
+      abort.abort();
+      await this.repository.fail(lease, retry);
+      throw error;
+    }
     finally { if(timer)clearTimeout(timer); }
   }
 }
