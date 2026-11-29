@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>九霄 · 落石物理回放</title>
+<style>
+  html,body{margin:0;background:#0a0c0d;overflow:hidden}
+  canvas{display:block}
+  .cap{position:absolute;left:38px;bottom:30px;color:#d7e2e0;opacity:.6;font:13px/1.6 "Noto Serif SC",serif;letter-spacing:.22em;text-shadow:0 1px 8px #000}
+  .cap b{font-weight:400;color:#a8cfc4}
+</style>
+<script type="importmap">
+{"imports":{
+  "three":"/node_modules/three/build/three.module.js",
+  "three/webgpu":"/node_modules/three/build/three.webgpu.js",
+  "three/tsl":"/node_modules/three/build/three.tsl.js",
+  "three/addons/":"/node_modules/three/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+<div class="cap"><b>九霄 · 山骨</b>　落石 · Rapier 确定性刚体</div>
+<script type="module">
+import * as THREE from 'three/webgpu';
+import { pass } from 'three/tsl';
+import { bloom } from 'three/addons/tsl/display/BloomNode.js';
+import { ConvexGeometry } from 'three/addons/geometries/ConvexGeometry.js';
+import { terrainHeight, mulberry32 } from './lib/terrain.mjs';
+import { terrainMaterial } from './lib/materials.js';
+
+const W = 1280, H = 720;
+const renderer = new THREE.WebGPURenderer({ antialias: true, forceWebGL: true });
+renderer.setSize(W, H);
+renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const skyCanvas = document.createElement('canvas');
+skyCanvas.width = 64; skyCanvas.height = 256;
+const sg = skyCanvas.getContext('2d');
+const sgr = sg.createLinearGradient(0, 0, 0, 256);
+sgr.addColorStop(0.0, '#141b1d');
+sgr.addColorStop(0.42, '#39474a');
+sgr.addColorStop(0.52, '#7d8781');
+sgr.addColorStop(0.60, '#4a4f46');
+sgr.addColorStop(1.0, '#151714');
+sg.fillStyle = sgr; sg.fillRect(0, 0, 64, 256);
+const skyTex = new THREE.CanvasTexture(skyCanvas);
+skyTex.mapping = THREE.EquirectangularReflectionMapping;
+skyTex.colorSpace = THREE.SRGBColorSpace;
+scene.background = skyTex;
+scene.fog = new THREE.FogExp2(0x4c554f, 0.011);
+
+const camera = new THREE.PerspectiveCamera(46, W / H, 0.1, 600);
+
+// 天光
+const hemi = new THREE.HemisphereLight(0xa9c0c4, 0x2e2a22, 0.85);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xe6ecea, 2.5);
+sun.position.set(-20, 28, 12);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -30; sun.shadow.camera.right = 30;
+sun.shadow.camera.top = 30; sun.shadow.camera.bottom = -30;
+sun.shadow.camera.near = 1; sun.shadow.camera.far = 90;
+sun.shadow.bias = -0.0006;
+scene.add(sun);
+
+// 地形
+const SIZE = 72, SEG = 160;
+const geo = new THREE.PlaneGeometry(SIZE, SIZE, SEG, SEG);
+geo.rotateX(-Math.PI / 2);
+const pos = geo.attributes.position;
+for (let i = 0; i < pos.count; i++) {
+  const x = pos.getX(i), z = pos.getZ(i);
+  pos.setY(i, terrainHeight(x, z));
+}
+geo.computeVertexNormals();
+const ground = new THREE.Mesh(geo, terrainMaterial());
+ground.receiveShadow = true;
+scene.add(ground);
+
+// 数据
+const meta = await (await fetch('/out/physics/rocks.json')).json();
+const bin = await (await fetch('/out/physics/traj.bin')).arrayBuffer();
+const traj = new Float32Array(bin);
+const N = meta.rocks, FR = meta.frames;
+
+const arche = meta.archetypes.map((flat) => {
+  const pts = [];
+  for (let i = 0; i < flat.length; i += 3) pts.push(new THREE.Vector3(flat[i], flat[i + 1], flat[i + 2]));
+  return new ConvexGeometry(pts);
+});
+
+const groups = [];
+for (let s = 0; s < meta.shapes; s++) {
+  const members = meta.instances.map((it, i) => it.si === s ? i : -1).filter((i) => i >= 0);
+  const mat = new THREE.MeshStandardNodeMaterial({ color: 0x4a443c, roughness: 0.94, metalness: 0.0 });
+  mat.color = new THREE.Color().setHSL(0.085, 0.12, 0.20 + (s % 4) * 0.02);
+  const mesh = new THREE.InstancedMesh(arche[s], mat, members.length);
+  mesh.castShadow = true; mesh.receiveShadow = true; mesh.frustumCulled = false;
+  mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  scene.add(mesh);
+  groups.push({ mesh, members });
+}
+
+const dummy = new THREE.Object3D();
+const tmpQ = new THREE.Quaternion();
+const tmpP = new THREE.Vector3();
+const tmpS = new THREE.Vector3();
+
+function applyFrame(f) {
+  const base = f * N * 7;
+  for (const g of groups) {
+    for (let k = 0; k < g.members.length; k++) {
+      const i = g.members[k];
+      const o = base + i * 7;
+      tmpP.set(traj[o], traj[o + 1], traj[o + 2]);
+      tmpQ.set(traj[o + 3], traj[o + 4], traj[o + 5], traj[o + 6]);
+      const s = meta.instances[i].s;
+      tmpS.set(s, s, s);
+      dummy.position.copy(tmpP); dummy.quaternion.copy(tmpQ); dummy.scale.copy(tmpS);
+      dummy.updateMatrix();
+      g.mesh.setMatrixAt(k, dummy.matrix);
+    }
+    g.mesh.instanceMatrix.needsUpdate = true;
+  }
+}
+
+function setCamera(t) {
+  const u = Math.min(1, t / 8);
+  const e = u * u * (3 - 2 * u);
+  const px = 16 - 7 * e, py = 2.8 + 2.0 * e, pz = 22 - 7 * e;
+  const tx = 0, ty = 4.6 - 2.6 * e, tz = -5 + 2 * e;
+  camera.position.set(px, py, pz);
+  camera.lookAt(tx, ty, tz);
+  camera.fov = 50 + 2 * e;
+  camera.updateProjectionMatrix();
+}
+
+await renderer.init();
+const pipeline = new THREE.RenderPipeline(renderer);
+const scenePass = pass(scene, camera);
+const sceneColor = scenePass.getTextureNode('output');
+pipeline.outputNode = sceneColor.add(bloom(sceneColor, 0.22, 0.3, 0.9));
+
+window.jx = {
+  duration: 8,
+  renderAt(t) {
+    const f = Math.min(FR - 1, Math.round(t * meta.fps));
+    applyFrame(f);
+    setCamera(t);
+    pipeline.render();
+  },
+  info() { return { rocks: N, frames: FR, shapes: meta.shapes }; },
+};
+window.jxReady = true;
+</script>
+</body>
+</html>
+
+
+

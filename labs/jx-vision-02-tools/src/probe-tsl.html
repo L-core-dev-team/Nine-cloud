@@ -1,0 +1,101 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:#0a0d0c;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">
+{"imports":{
+  "three":"/node_modules/three/build/three.module.js",
+  "three/webgpu":"/node_modules/three/build/three.webgpu.js",
+  "three/tsl":"/node_modules/three/build/three.tsl.js",
+  "three/addons/":"/node_modules/three/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three/webgpu';
+import {
+  Fn, vec3, float, positionLocal, normalLocal, mx_fractal_noise_float,
+  time, smoothstep, sin, mix, uniform, pow, max
+} from 'three/tsl';
+
+const W = 640, H = 360;
+const renderer = new THREE.WebGPURenderer({ antialias: true, forceWebGL: true, preserveDrawingBuffer: true });
+await renderer.init();
+renderer.setSize(W, H);
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0a0d0c);
+const camera = new THREE.PerspectiveCamera(35, W / H, 0.1, 100);
+camera.position.set(2.2, 1.4, 3.2);
+camera.lookAt(0, 0, 0);
+
+scene.add(new THREE.HemisphereLight(0x9fb8c8, 0x1a1410, 1.2));
+const key = new THREE.DirectionalLight(0xfff0d8, 2.5); key.position.set(2, 3, 2); scene.add(key);
+const rim = new THREE.DirectionalLight(0x66ffcc, 1.5); rim.position.set(-3, 1, -2); scene.add(rim);
+
+const tUniform = uniform(0.0);
+
+const geo = new THREE.TorusKnotGeometry(0.9, 0.3, 220, 32);
+
+const mat = new THREE.MeshPhysicalNodeMaterial({
+  color: 0x0d3b2e, roughness: 0.28, metalness: 0.0, clearcoat: 0.6, clearcoatRoughness: 0.2,
+});
+
+const veinField = Fn(() => {
+  const p = positionLocal.mul(2.4);
+  const warp = mx_fractal_noise_float(p.mul(0.9), 3, 2.0, 0.5).mul(0.7);
+  return mx_fractal_noise_float(p.add(warp), 6, 2.1, 0.55);
+})();
+
+mat.colorNode = mix(vec3(0.02, 0.11, 0.075), vec3(0.32, 0.62, 0.48), smoothstep(-0.1, 0.55, veinField));
+mat.roughnessNode = mix(float(0.18), float(0.42), smoothstep(0.1, 0.6, veinField));
+const pulse = sin(positionLocal.y.mul(7.0).add(tUniform.mul(1.4)).add(veinField.mul(5.0)));
+const glow = pow(max(pulse, 0.0), 8.0).mul(0.9);
+mat.emissiveNode = vec3(0.05, 0.85, 0.55).mul(glow);
+
+const mesh = new THREE.Mesh(geo, mat);
+scene.add(mesh);
+
+const t0 = performance.now();
+await renderer.compileAsync(scene, camera).catch(() => {});
+const compileMs = performance.now() - t0;
+
+function renderAt(t) {
+  tUniform.value = t;
+  mesh.rotation.y = t * 0.4;
+  mesh.rotation.x = 0.2 + Math.sin(t * 0.3) * 0.1;
+  renderer.render(scene, camera);
+}
+
+renderAt(0);
+
+window.jx = {
+  compileMs,
+  renderAt,
+  canvas: renderer.domElement,
+  pixels() {
+    renderer.render(scene, camera);
+    const gl = renderer.domElement.getContext('webgl2', { preserveDrawingBuffer: true });
+    const w = renderer.domElement.width, h = renderer.domElement.height;
+    const buf = new Uint8Array(w * h * 4);
+    gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+    let sum = 0, nonBlack = 0;
+    for (let i = 0; i < buf.length; i += 4) {
+      const v = buf[i] + buf[i + 1] + buf[i + 2];
+      sum += v;
+      if (v > 24) nonBlack++;
+    }
+    return { width: w, height: h, mean: sum / (w * h) / 3, nonBlackRatio: nonBlack / (w * h) };
+  },
+  tsl: true,
+};
+</script>
+</body>
+</html>

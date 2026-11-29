@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>JX cinematic · camera & multi-track timeline</title>
+<style>
+  html,body{margin:0;background:#000;overflow:hidden;font-family:"Songti SC","Source Han Serif SC","SimSun",serif}
+  #stage{position:relative;width:1280px;height:720px;overflow:hidden;background:#000}
+  canvas{display:block}
+  .title{position:absolute;left:0;right:0;top:132px;text-align:center;color:#e8f2ec;opacity:0;will-change:opacity,transform}
+  .title h1{margin:0;font-size:64px;font-weight:400;letter-spacing:.42em;text-indent:.42em;text-shadow:0 2px 26px rgba(0,0,0,.85)}
+  .title p{margin:18px 0 0;font-size:14px;letter-spacing:.34em;text-indent:.34em;color:#9fc4b6;opacity:.8}
+  .end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;color:#dfece5;background:rgba(0,0,0,.35)}
+  .end h2{margin:0;font-size:30px;font-weight:400;letter-spacing:.36em;text-indent:.36em}
+  .end p{margin:16px 0 0;font-size:12px;letter-spacing:.28em;color:#8fb3a4}
+  .fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+  .vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,rgba(0,0,0,0) 40%,rgba(0,0,0,.62) 100%)}
+</style>
+<script type="importmap">
+{"imports":{
+  "three":"/node_modules/three/build/three.module.js",
+  "three/webgpu":"/node_modules/three/build/three.webgpu.js",
+  "three/tsl":"/node_modules/three/build/three.tsl.js",
+  "three/addons/":"/node_modules/three/examples/jsm/",
+  "gsap":"/node_modules/gsap/index.js"
+}}
+</script>
+</head>
+<body>
+<div id="stage">
+  <div class="vignette"></div>
+  <div class="title"><h1>天光未启</h1><p>九霄 · 序章镜语试验</p></div>
+  <div class="end"><h2>言落之前，先见山河</h2><p>JX-VISION-02 · 镜头 / 时间轴 / 程序化场景</p></div>
+  <div class="fade"></div>
+</div>
+<script type="module">
+import * as THREE from 'three/webgpu';
+import { pass, uniform } from 'three/tsl';
+import { bloom } from 'three/addons/tsl/display/BloomNode.js';
+import gsap from 'gsap';
+import { stoneMaterial, pineMaterial, skyMaterial, terrainMaterial } from './lib/materials.js';
+import { terrainHeight, mulberry32 } from './lib/terrain.mjs';
+
+const W = 1280, H = 720;
+const renderer = new THREE.WebGPURenderer({ antialias: true, forceWebGL: true, preserveDrawingBuffer: true });
+await renderer.init();
+renderer.setSize(W, H);
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.2;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.getElementById('stage').prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x0a1518, 0.026);
+
+const sky = new THREE.Mesh(new THREE.SphereGeometry(160, 32, 16), skyMaterial());
+scene.add(sky);
+
+const camera = new THREE.PerspectiveCamera(30, W / H, 0.05, 400);
+
+// ---- terrain ----
+const geo = new THREE.PlaneGeometry(80, 80, 240, 240);
+geo.rotateX(-Math.PI / 2);
+const pos = geo.attributes.position;
+for (let i = 0; i < pos.count; i++) {
+  const x = pos.getX(i), z = pos.getZ(i);
+  pos.setY(i, terrainHeight(x, z));
+}
+geo.computeVertexNormals();
+const terrain = new THREE.Mesh(geo, terrainMaterial());
+terrain.receiveShadow = true;
+scene.add(terrain);
+
+// ---- lights ----
+scene.add(new THREE.HemisphereLight(0x86a8c6, 0x17120d, 0.95));
+const moonLight = new THREE.DirectionalLight(0xbdd6f2, 2.35);
+moonLight.position.set(16, 20, -28);
+moonLight.castShadow = false;
+moonLight.shadow.mapSize.set(2048, 2048);
+moonLight.shadow.camera.left = -8; moonLight.shadow.camera.right = 8;
+moonLight.shadow.camera.top = 8; moonLight.shadow.camera.bottom = -8;
+moonLight.shadow.camera.near = 1; moonLight.shadow.camera.far = 70;
+moonLight.shadow.bias = -0.0008;
+moonLight.shadow.normalBias = 0.03;
+scene.add(moonLight);
+const lampLight = new THREE.PointLight(0xffa858, 6.5, 7.0, 2.0);
+lampLight.position.set(0, 1.04, 0);
+lampLight.castShadow = false;
+scene.add(lampLight);
+
+// ---- helpers ----
+function radialSprite({ size = 256, inner = 'rgba(255,255,255,1)', outer = 'rgba(255,255,255,0)' }) {
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const g = c.getContext('2d');
+  const rg = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+  rg.addColorStop(0, inner);
+  rg.addColorStop(0.45, 'rgba(255,255,255,.35)');
+  rg.addColorStop(1, outer);
+  g.fillStyle = rg; g.fillRect(0, 0, size, size);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+// ---- moon ----
+const moon = new THREE.Sprite(new THREE.SpriteMaterial({
+  map: radialSprite({ inner: 'rgba(245,250,255,1)' }), color: 0xdce9ff, transparent: true,
+  blending: THREE.AdditiveBlending, depthWrite: false, fog: false, opacity: 0.9,
+}));
+moon.position.set(30, 26, -80);
+moon.scale.set(7, 7, 1);
+scene.add(moon);
+
+// ---- stars ----
+const rand = mulberry32(91129);
+const starN = 1400;
+const sp = new Float32Array(starN * 3);
+for (let i = 0; i < starN; i++) {
+  const r = 90 + rand() * 40;
+  const th = rand() * Math.PI * 2;
+  const ph = Math.acos(rand() * 0.85);
+  sp[i * 3] = r * Math.sin(ph) * Math.cos(th);
+  sp[i * 3 + 1] = r * Math.cos(ph) + 8;
+  sp[i * 3 + 2] = r * Math.sin(ph) * Math.sin(th);
+}
+const starGeo = new THREE.BufferGeometry();
+starGeo.setAttribute('position', new THREE.BufferAttribute(sp, 3));
+const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({
+  color: 0xdfe9f2, size: 0.5, transparent: true, opacity: 0.8, depthWrite: false, fog: false,
+}));
+scene.add(stars);
+
+// ---- stone lantern ----
+function makeLantern() {
+  const g = new THREE.Group();
+  const stone = stoneMaterial();
+  const add = (mesh, y) => { mesh.position.y = y; mesh.castShadow = true; mesh.receiveShadow = true; g.add(mesh); return mesh; };
+  add(new THREE.Mesh(new THREE.CylinderGeometry(0.40, 0.46, 0.16, 6), stone), 0.08);
+  add(new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.62, 8), stone), 0.47);
+  add(new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.34, 0.10, 6), stone), 0.83);
+  const box = add(new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.38, 0.46), stone), 1.07);
+  // warm windows on four sides
+  const winMat = new THREE.MeshBasicNodeMaterial({ color: 0xffb066 });
+  for (let i = 0; i < 4; i++) {
+    const side = new THREE.Group();
+    const a = i * Math.PI / 2;
+    side.position.set(Math.sin(a) * 0.232, 1.07, Math.cos(a) * 0.232);
+    side.rotation.y = a;
+    const w = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.22), winMat);
+    side.add(w);
+    const barGeoV = new THREE.BoxGeometry(0.012, 0.22, 0.012);
+    const barGeoH = new THREE.BoxGeometry(0.26, 0.012, 0.012);
+    for (const dx of [-0.052, 0.052]) {
+      const b = new THREE.Mesh(barGeoV, stone);
+      b.position.set(dx, 0, 0.006);
+      side.add(b);
+    }
+    const bh = new THREE.Mesh(barGeoH, stone);
+    bh.position.set(0, 0, 0.006);
+    side.add(bh);
+    g.add(side);
+  }
+  const roof = add(new THREE.Mesh(new THREE.ConeGeometry(0.46, 0.28, 4), stone), 1.40);
+  roof.rotation.y = Math.PI / 4;
+  add(new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 8), stone), 1.57);
+  return g;
+}
+const lantern = makeLantern();
+lantern.position.set(0, 0, 0);
+scene.add(lantern);
+
+// ---- pines on the ridge ----
+function makePine(scale = 1) {
+  const g = new THREE.Group();
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.08, 1.1, 6), stoneMaterial());
+  trunk.position.y = 0.55; g.add(trunk);
+  const mat = pineMaterial();
+  const tiers = [[0.62, 0.75, 1.05], [0.48, 0.62, 1.55], [0.32, 0.52, 2.02]];
+  for (const [r, h, y] of tiers) {
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(r, h, 8), mat);
+    cone.position.y = y; g.add(cone);
+  }
+  g.scale.setScalar(scale);
+  g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  return g;
+}
+const pineSpots = [[-8.5, -9], [-5.2, -11], [-1.8, -10], [2.4, -12], [5.8, -10.5], [9.5, -13], [-12, -14], [12.5, -16], [0.5, -17]];
+pineSpots.forEach(([x, z], i) => {
+  const p = makePine(1.3 + (i % 3) * 0.45);
+  p.position.set(x, terrainHeight(x, z) - 0.1, z);
+  p.rotation.y = i * 1.7;
+  scene.add(p);
+});
+
+// ---- distant pagoda ----
+function makePagoda() {
+  const g = new THREE.Group();
+  const mat = stoneMaterial();
+  let y = 0;
+  for (let i = 0; i < 3; i++) {
+    const body = new THREE.Mesh(new THREE.BoxGeometry(1.8 - i * 0.35, 0.9, 1.8 - i * 0.35), mat);
+    body.position.y = y + 0.45; g.add(body);
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(1.55 - i * 0.28, 0.45, 4), mat);
+    roof.position.y = y + 1.1; roof.rotation.y = Math.PI / 4; g.add(roof);
+    y += 0.95;
+  }
+  g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  return g;
+}
+const pagoda = makePagoda();
+pagoda.position.set(-11.5, terrainHeight(-11.5, -20), -20);
+pagoda.scale.setScalar(2.4);
+scene.add(pagoda);
+
+// ---- valley mist ----
+const mistTex = radialSprite({ size: 256, inner: 'rgba(210,232,226,.55)' });
+const mists = [];
+for (let i = 0; i < 7; i++) {
+  const m = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: mistTex, color: 0xbfd6cf, transparent: true, opacity: 0.14 + rand() * 0.05,
+    depthWrite: false, fog: true,
+  }));
+  m.position.set(-18 + rand() * 36, -2.2 + rand() * 2.2, -4 - rand() * 22);
+  m.scale.set(16 + rand() * 14, 5 + rand() * 4, 1);
+  scene.add(m);
+  mists.push(m);
+}
+
+// ---- render pipeline ----
+const pipeline = new THREE.RenderPipeline(renderer);
+const scenePass = pass(scene, camera);
+const sceneColor = scenePass.getTextureNode('output');
+const bloomPass = bloom(sceneColor, 0.72, 0.5, 0.62);
+pipeline.outputNode = sceneColor.add(bloomPass);
+
+// ---- multi-track timeline ----
+const cam = { px: 9.2, py: 5.4, pz: 12.4, tx: 0.2, ty: 1.1, tz: -2.0, fov: 29, roll: 0 };
+const grade = { exposure: 1.0, fog: 0.026 };
+const title = { a: 0, y: 16, track: 0.42 };
+const endCard = { a: 0 };
+const fade = { a: 0 };
+const tl = gsap.timeline({ paused: true });
+
+// shot 1 — high wide, drifting down toward the lantern
+tl.to(cam, { px: 3.6, py: 2.5, pz: 6.6, tx: 0.0, ty: 1.0, tz: -1.0, fov: 32, duration: 2.6, ease: 'power2.inOut' }, 0);
+tl.to(grade, { exposure: 1.0, duration: 2.6 }, 0);
+// shot 2 — low lateral move
+tl.to(cam, { px: -3.8, py: 1.52, pz: 4.3, tx: -0.35, ty: 0.92, tz: -1.1, fov: 33, roll: 0.5, duration: 2.4, ease: 'power1.inOut' }, 2.6);
+// shot 3 — crane up to the ridge and moon
+tl.to(cam, { px: -3.2, py: 3.2, pz: 2.4, tx: 12.0, ty: 8.0, tz: -40.0, fov: 28, roll: -0.3, duration: 2.2, ease: 'power2.inOut' }, 5.0);
+tl.to(grade, { fog: 0.031, duration: 2.2 }, 5.0);
+// shot 4 — close on the lantern window
+tl.set(cam, { px: 0.78, py: 1.34, pz: 2.18, tx: 0.0, ty: 1.03, tz: 0.0, fov: 34, roll: 0 }, 7.2);
+tl.to(cam, { px: 0.60, py: 1.30, pz: 1.92, duration: 1.6, ease: 'power1.inOut' }, 7.2);
+tl.to(grade, { exposure: 1.12, duration: 1.6 }, 7.2);
+// shot 5 — pull back wide and fade
+tl.to(cam, { px: 7.8, py: 4.4, pz: 11.2, tx: 0.2, ty: 1.05, tz: -2.2, fov: 30, duration: 1.2, ease: 'power2.inOut' }, 8.8);
+tl.to(grade, { exposure: 0.78, fog: 0.03, duration: 1.2 }, 8.8);
+// title tracks
+tl.to(title, { a: 0.92, y: 0, track: 0.30, duration: 1.15, ease: 'power3.out' }, 0.42);
+tl.to(title, { a: 0, y: -10, duration: 0.5, ease: 'power2.in' }, 2.12);
+tl.to(endCard, { a: 1, duration: 0.9 }, 8.85);
+tl.to(fade, { a: 1, duration: 0.55 }, 9.45);
+
+const titleEl = document.querySelector('.title');
+const endEl = document.querySelector('.end');
+const fadeEl = document.querySelector('.fade');
+
+function applyCamera(t) {
+  let { px, py, pz, tx, ty, tz, fov, roll } = cam;
+  // a breath of handheld only during the close-up
+  const close = Math.min(1, Math.max(0, (t - 7.2) / 0.5)) * Math.min(1, Math.max(0, (8.8 - t) / 0.5));
+  px += Math.sin(t * 13.1) * 0.006 * close;
+  py += Math.cos(t * 17.3) * 0.005 * close;
+  camera.position.set(px, py, pz);
+  camera.up.set(Math.sin(roll * Math.PI / 180), Math.cos(roll * Math.PI / 180), 0);
+  camera.lookAt(tx, ty, tz);
+  camera.fov = fov;
+  camera.updateProjectionMatrix();
+}
+
+function renderAt(t) {
+  tl.time(Math.min(t, 10), false);
+  renderer.toneMappingExposure = grade.exposure;
+  scene.fog.density = grade.fog;
+  titleEl.style.opacity = title.a.toFixed(4);
+  titleEl.style.transform = `translateY(${title.y.toFixed(2)}px)`;
+  titleEl.style.letterSpacing = `${title.track.toFixed(3)}em`;
+  endEl.style.opacity = endCard.a.toFixed(4);
+  fadeEl.style.opacity = fade.a.toFixed(4);
+  mists.forEach((m, i) => { m.position.x += Math.sin(t * 0.07 + i) * 0.006; });  lampLight.intensity = 6.5 + Math.sin(t * 2.1) * 0.30 + Math.sin(t * 6.7) * 0.12;
+  applyCamera(t);
+  pipeline.render();
+}
+
+renderAt(0);
+window.jx = {
+  renderAt,
+  duration: 10,
+  info: () => ({
+    revision: THREE.REVISION,
+    timeline: { cam: { px: cam.px, py: cam.py, pz: cam.pz, tx: cam.tx, ty: cam.ty, tz: cam.tz, fov: cam.fov }, grade: { exposure: grade.exposure, fog: grade.fog } },
+    shots: [0, 2.6, 5.0, 7.2, 8.8, 10],
+  }),
+};
+</script>
+</body>
+</html>
+
+
+
+
+
+

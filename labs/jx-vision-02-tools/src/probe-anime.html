@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>anime probe</title></head>
+<body style="margin:0;background:#111">
+<script type="module">
+import { createTimeline, stagger } from '/node_modules/animejs/dist/bundles/anime.esm.js';
+const box = { x: 0, a: 0 };
+const items = [{ v: 0 }, { v: 0 }, { v: 0 }];
+const tl = createTimeline({ autoplay: false });
+tl.add(box, { x: 100, a: 1, duration: 1000, ease: 'linear' }, 0);
+tl.add(items, { v: 10, duration: 400, delay: stagger(100), ease: 'linear' }, 200);
+const samples = [];
+for (const ms of [0, 250, 500, 750, 1000, 1400]) {
+  tl.seek(ms);
+  samples.push({ ms, x: +box.x.toFixed(2), a: +box.a.toFixed(3), v: items.map(i => +i.v.toFixed(2)) });
+}
+window.jxProbe = { samples, hasSeek: typeof tl.seek === 'function', duration: tl.duration };
+document.title = 'ready';
+</script>
+</body></html>
