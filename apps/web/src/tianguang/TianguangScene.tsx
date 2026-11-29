@@ -29,20 +29,21 @@ function usePlate(spec: SceneSpec, camera:Camera) {
   return {photo,points:projected?.photo===photo?projected.points:{}, ready:projected?.photo===photo};
 }
 
-function ArtSurface({spec,camera,photo,onTier}:{spec:SceneSpec;camera:Camera;photo:string;onTier:(s:string)=>void}) {
+type Quality = 'auto'|'webgl2'|'text';
+function ArtSurface({spec,camera,photo,onTier,quality}:{spec:SceneSpec;camera:Camera;photo:string;quality:Quality;onTier:(s:string)=>void}) {
   const canvas=useRef<HTMLCanvasElement>(null);
   const active=useRef<Awaited<ReturnType<typeof mountTianguangRenderer>> | null>(null);
   const frame={placeId:spec.stand.placeId,camera,cleared:spec.clearance,sublocationId:spec.stand.sublocationId,gameMinute:spec.stand.gameMinute,sun:spec.light.sun};
   const latest=useRef(frame);latest.current=frame;
   useEffect(()=>{
     const controller=new AbortController();
-    if(canvas.current) void mountTianguangRenderer(canvas.current,latest.current,{signal:controller.signal,onTier}).then(engine=>{
+    if(canvas.current) void mountTianguangRenderer(canvas.current,latest.current,{signal:controller.signal,onTier,prefer:quality}).then(engine=>{
       if(controller.signal.aborted) {engine.dispose();return;}
       active.current=engine;
       void engine.update(latest.current);
     }).catch(()=>{if(!controller.signal.aborted)onTier('T0');});
     return ()=>{controller.abort();active.current?.dispose();active.current=null;};
-  },[onTier]);
+  },[onTier,quality]);
   useEffect(()=>{if(active.current) void active.current.update(latest.current);},[photo,spec]);
   return <><img className="tg-plate" src={photo+'.webp'} alt="" draggable={false} onError={e=>{e.currentTarget.style.visibility='hidden';}} onLoad={e=>{e.currentTarget.style.visibility='visible';}}/><canvas ref={canvas} className="tg-canvas" aria-hidden="true"/></>;
 }
@@ -56,6 +57,14 @@ export function TianguangScene({view,camera,mode,setCamera,setMode,add,openJourn
   const scene=useRef<HTMLDivElement>(null);
   const [size,setSize]=useState<[number,number]>([1,1]);
   const [tier,setTier]=useState('T0');
+  const [quality,setQuality]=useState<Quality>(()=>{try{
+    const stored=localStorage.getItem('jx.tianguang.quality');
+    return stored==='text'||stored==='webgl2'?stored:'auto';
+  }catch{return 'auto';}});
+  function changeQuality(next:Quality){
+    setQuality(next);setTier('T0');
+    try{localStorage.setItem('jx.tianguang.quality',next);}catch{/* Session preference still applies. */}
+  }
   const [picking,setPicking]=useState<string|null>(null);
   const [controls,setControls]=useState(false);
   const [skipMotion,setSkipMotion]=useState(false);
@@ -99,9 +108,10 @@ export function TianguangScene({view,camera,mode,setCamera,setMode,add,openJourn
     return ()=>anim.cancel();
   },[cue,ix,iy,inkPoint,skipMotion]);
   const style={'--tg-sweep':(skipMotion?0:duration)+'ms'} as CSSProperties;
-  return <section className="tg-scene" data-testid="tianguang-scene" data-place={spec.stand.placeId} data-revision={spec.stand.revision} data-camera={camera} data-mode={mode} data-tier={tier} style={style}>
+  return <section className="tg-scene" data-testid="tianguang-scene" data-place={spec.stand.placeId} data-revision={spec.stand.revision} data-camera={camera} data-mode={mode} data-tier={tier} data-quality={quality} style={style}>
     <div className="tg-stage" ref={scene} aria-label={spec.fallback.altText}>
-      <div className="tg-frame" style={{width:pw,height:ph,left,top}}><ArtSurface spec={spec} camera={camera} photo={photo} onTier={setTier}/>{photo.startsWith("/tianguang/loc_luhuadu") && view.npcs.some(n=>n.id==="npc_cenjiu") && <img className="tg-character" alt="" src={"/tianguang/loc_luhuadu/"+camera+".cenjiu.webp"} style={{filter:"brightness("+Math.max(.35,1+(spec.light.sun?.altitudeDeg??0)/100)+")"}}/>}</div>
+      <div className="tg-frame" style={{width:pw,height:ph,left,top}}><ArtSurface key={quality} quality={quality} spec={spec} camera={camera} photo={photo} onTier={setTier}/>{photo.startsWith("/tianguang/loc_luhuadu") && view.npcs.some(n=>n.id==="npc_cenjiu") && <img className="tg-character" alt="" src={"/tianguang/loc_luhuadu/"+camera+".cenjiu.webp"} style={{filter:"brightness("+Math.max(.35,1+(spec.light.sun?.altitudeDeg??0)/100)+")"}}/>}</div>
+      <div key={photo} className="tg-cut" aria-hidden="true"/>
       <div className="tg-vignette" aria-hidden="true"/>
       {objects.map(o=>{
         const group=anchors.filter(a=>a.objectId===o.id);if(!group.length)return null;
@@ -124,6 +134,8 @@ export function TianguangScene({view,camera,mode,setCamera,setMode,add,openJourn
     <div className="tg-place"><div className="tg-time">第 {spec.time.day+1} 日 <span>／</span> {spec.time.clock}</div><h1>{spec.stand.sublocationId==='subloc_ferry_berm'?'渡口作业位':spec.stand.sublocationId==='subloc_reef_ledge'?'礁石小径':view.place}</h1></div>
     <div className="tg-tools"><button type="button" aria-expanded={controls} onClick={()=>setControls(!controls)}>镜与声</button>
       {controls&&<div className="tg-tools-panel"><div className="tg-cameras" aria-label="镜头">{spec.cameraFamilies.map(c=><button key={c.id} aria-pressed={camera===c.id} onClick={()=>setCamera(c.id)}>{cameras[c.id]}</button>)}</div>
+      <label className="tg-quality">画面 <select value={quality} onChange={e=>changeQuality(e.target.value as Quality)}>
+        <option value="auto">自动</option><option value="webgl2">兼容图形</option><option value="text">文字</option></select></label>
       {locked&&<button onClick={unlock}>跟随回合切镜</button>}
       <button onClick={()=>{setSkipMotion(true);skip();}}>跳过镜头</button></div>}
       <div hidden={!controls}><Soundscape placeId={spec.stand.placeId} gameMinute={spec.stand.gameMinute}/></div>

@@ -91,17 +91,40 @@ shots={
 "wide":((px-5.4,py-6.4,deck+2.2),(85,-65,1),33),
 "approach":((-33,-41,6.2),(5.5,-1.4,1.1),103),
 "interaction":((px-4,py,deck+1.06),(px+2,py+1.9,deck+.1),38),
-"detail":((4.0,-2.8,1.47),(5.5,-1.4,1.1),57)},
+"detail":((1.3,2.7,1.73),(5.5,-1.4,.82),41)},
 "loc_zheguiping":{
 "wide":((fx-2,fy-5,f+2.9),(18,5,1),37),
 "approach":((fx-5,fy-4,f+2.05),(fx+7,fy+9,f+.7),34),
 "interaction":((fx,fy+1,f+1.5),(fx+7,fy+6,height(fx+7,fy+6)+.6),42),
-"detail":((fx+4,fy+4,height(fx+4,fy+4)+.74),(fx+7,fy+6,height(fx+7,fy+6)+.3),48)}}
+"detail":((fx+7.8,fy+2.2,height(fx+7.8,fy+2.2)+1.67),(fx+8.1,fy+6.1,height(fx+8.1,fy+6.1)+.56),43)}}
 anchors={"obj_ferry":(-.6,3.3,.53),"obj_ferry_gear":(1.75,3.27,.40),"obstacle_rockslide":(5.5,-1.4,1.1)}
+# Match each close-up scan to the extents and orientation of its distant rock.
+# Geometry changes with level of detail, while the occupied space stays fixed.
+from postroad import scanned_fragments
+from mathutils import Matrix
+scan_shapes=scanned_fragments("rock_07")+scanned_fragments("boulder_01")
+rock_lods=[]
+for i,ob in enumerate(sorted((o for o in sc.objects if o.name.startswith("Scree block")),key=lambda o:o.name)):
+    proxy=ob.data
+    fine=scan_shapes[i%len(scan_shapes)].copy()
+    def bounds(data):
+        return [Vector([f(v.co[k] for v in data.vertices) for k in range(3)]) for f in (min,max)]
+    # Use the cached mesh bounds; vertex iteration is only needed once per source mesh.
+    low,high=[Vector(v) for v in (ob.bound_box[0],ob.bound_box[6])]
+    src=scan_shapes[i%len(scan_shapes)]
+    if "jx_low" not in src:
+        bottom,top=bounds(src)
+        src["jx_low"]=list(bottom);src["jx_high"]=list(top)
+    bottom,top=Vector(src["jx_low"]),Vector(src["jx_high"])
+    scale=Matrix.Diagonal(Vector([*(max(.001,high[k]-low[k])/max(.001,top[k]-bottom[k]) for k in range(3)),1]))
+    fine.transform(Matrix.Translation(low) @ scale @ Matrix.Translation(-bottom))
+    rock_lods.append((ob,proxy,fine))
 layer=sc.view_layers[0]
 for place in args.places.split(","):
     out=args.scratch/(place+("-cleared" if args.state=="cleared" else ""));out.mkdir(parents=True,exist_ok=True)
     for camera in args.cameras.split(","):
+        for rock,proxy,fine in rock_lods:
+            rock.data=fine if place=="loc_wangqitai" and camera=="detail" else proxy
         pos,aim,lens=shots[place][camera];cam.location=pos
         cam.rotation_euler=(Vector(aim)-Vector(pos)).to_track_quat("-Z","Y").to_euler()
         cam.data.lens=lens;sc.render.image_settings.media_type="IMAGE";sc.render.image_settings.file_format="PNG";bpy.context.view_layer.update()

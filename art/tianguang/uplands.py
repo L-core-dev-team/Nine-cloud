@@ -30,11 +30,8 @@ def finish(deck, wood, bark, stone):
         z=v.height(x,y)
         h=v.plank("Road stone",(x,y,z+.045),(2.3+rng.random()*.5,.92,.18),stone,1)
         h.rotation_euler.z=rng.uniform(-.15,.12);h.rotation_euler.y=rng.uniform(-.04,.04)
-    for j in range(13):
-        x=fx+6+j*.82; y=fy+6+math.sin(j*.31)*.4
-        for k in range(1+(j%5>1)):
-            h=v.plank("Old dry masonry",(x,y,v.height(x,y)+.14+k*.31),(.91,.85,.39),stone,1)
-            h.rotation_euler.z=.1*rng.uniform(-1,1)
+    from postroad import weathered_road
+    weathered_road(fx,fy,wood)
     # Instance photographic plants from CC0 glTF. Keep original UVs and alpha textures.
     for name,count,height in [('grass_medium_02',335,.55),('fern_02',40,.72)]:
         folder=v.reserve/'03_Models/polyhaven'/name
@@ -53,9 +50,12 @@ def finish(deck, wood, bark, stone):
         corners=[ob.matrix_world @ Vector(p) for ob in imported if ob.type=='MESH' for p in ob.bound_box]
         lo=min(p.z for p in corners)
         size=max(p.z for p in corners)-lo
-        for j in range(count):
+        for j in range(count+210):
             xx,yy=[(fx,fy),(px,py),(0,0)][j%3]
             x=xx+rng.uniform(-30,34);y=yy+rng.uniform(-28,34)
+            if j>=count:
+                xx,yy=fx,fy
+                x=fx+rng.uniform(.8,15);y=fy+rng.uniform(1.4,14)
             if xx==0 and y>v.bank(x)-1:continue
             if xx==fx and yy==fy and abs(x-fx-math.sin((y-fy+13)*.134)*3.1)<1.5:continue
             if abs(x-px)<3.3 and abs(y-py)<2.5:continue

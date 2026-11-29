@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 scratch,reserve=map(Path,sys.argv[1:3])
-public=Path(__file__).resolve().parents[2]/"apps/web/public/tianguang"
+public=Path(__file__).resolve().parents[2]/"art/tianguang/runtime"
 def digest(f):
     return hashlib.sha256(f.read_bytes()).hexdigest()
 sources=[]

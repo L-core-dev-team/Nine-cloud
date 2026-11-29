@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 root = Path(sys.argv[1])
-out = Path(__file__).resolve().parents[3] / "apps/web/public/tianguang/sound"
+out = Path(__file__).resolve().parents[3] / "art/tianguang/runtime/sound"
 out.mkdir(parents=True, exist_ok=True)
 sources = [
     ("river", "water/sea-and-river-wave-sounds", "VistulaShort_0.mp3", 13, 18),

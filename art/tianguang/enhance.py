@@ -16,7 +16,7 @@ url=args.server
 folder=args.scratch/"loc_wangqitai"
 out=args.scratch/"x1b"
 out.mkdir(exist_ok=True)
-public=Path(__file__).resolve().parents[2]/"apps/web/public/tianguang/loc_wangqitai"
+public=Path(__file__).resolve().parents[2]/"art/tianguang/runtime/loc_wangqitai"
 base=Image.open(folder/"detail-0300.png").convert("RGB")
 # Inputs use identical aspect, and depth is inverted to the near-white ControlNet convention.
 depth=np.array(Image.open(public/"detail.depth.png"),dtype=np.float32)

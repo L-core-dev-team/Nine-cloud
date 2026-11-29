@@ -8,6 +8,7 @@ export type View = { spec: SceneSpec; place: string; npcs: {id:string;label:stri
 export type Citation = {factId:string;quoteSpan?:{narrationId:string;start:number;end:number}|undefined};
 
 export function sceneEnabled() {
+  if (!import.meta.env.JIUXIAO_R2_CANDIDATE) return false;
   const query = new URLSearchParams(location.search).get('scene.tianguang');
   if (query === '0' || query === '1') return query === '1';
   try {

@@ -104,3 +104,12 @@
 .tg-scene button.tg-inset {position:relative;display:grid;place-items:end center;width:74px;height:52px;overflow:hidden;border:1px solid #f0dcc0;background:#152820;padding:0;}
 .tg-inset img {position:absolute;width:100%;height:100%;object-fit:cover;}
 .tg-inset span {position:relative;width:100%;background:#12231fed;color:#fff6df;font:11px/1.5 system-ui;}
+.tg-quality {color:#faf2de;align-self:center;padding-inline:6px;font:14px/1.4 system-ui;}
+.tg-quality select {min-height:44px;background:#162b27;color:#faf2de;border:1px solid #6d8076;padding:4px;}
+.tg-scene[data-quality=text] :is(.tg-frame,.tg-inset img) {visibility:hidden;}
+.tg-scene[data-mode=dou] nav>span {display:grid;place-items:center;background:#713b2d;color:white;}
+.tg-cut {position:absolute;inset:0;pointer-events:none;}
+@media(prefers-reduced-motion:no-preference) {
+ .tg-cut {animation:tg-cut min(var(--tg-sweep),420ms) ease-out both;}
+ @keyframes tg-cut {from{background:#16241f8f} to{background:transparent}}
+}

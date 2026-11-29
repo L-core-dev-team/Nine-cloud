@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
@@ -33,6 +34,17 @@ await context.addInitScript(() => {
   };
 });
 const page=await context.newPage();
+const cdp=await browser.newBrowserCDPSession();
+async function gpuMemory() {
+  if(process.platform!=='win32') return null;
+  const {processInfo}=await cdp.send('SystemInfo.getProcessInfo');
+  const gpu=processInfo.find(p=>p.type==='GPU');
+  if(!gpu||!Number.isSafeInteger(gpu.id)) return null;
+  const command = "(Get-CimInstance Win32_PerfFormattedData_GPUPerformanceCounters_GPUProcessMemory | Where-Object Name -like 'pid_" + gpu.id + "_*' | Measure-Object DedicatedUsage -Sum).Sum";
+  const value=execFileSync('powershell.exe',['-NoProfile','-NonInteractive','-Command',command],{encoding:'utf8',windowsHide:true}).trim();
+  return value ? Number(value) : null;
+}
+const gpuBaseline=await gpuMemory();
 const errors=[];
 const diagnostics=[];
 page.on('console',m=>{if(m.type()==='warning'||m.type()==='error')diagnostics.push(m.text().slice(0,350));});
@@ -43,12 +55,17 @@ const request = async (path, data) => {
   return response.json();
 };
 try {
-  await request('/api/auth/guest',{});
-  const {save}=await request('/api/games',{idempotencyKey:randomUUID(),choices:{memoryMode:'continue'}});
+  await page.goto(origin+'/new?scene.tianguang=1');
+  await page.getByRole('button',{name:'下一步'}).click();
+  await page.getByRole('button',{name:'下一步'}).click();
+  const created=page.waitForResponse(r=>r.request().method()==='POST'&&new URL(r.url()).pathname==='/api/games');
+  const entered=performance.now();
+  await page.getByTestId('create-server-game').click();
+  const {save}=await (await created).json();
   let game='/api/games/'+save.saveId;
-  await page.goto(origin+'/game/'+save.saveId+'?scene.tianguang=1');
   const scene=page.getByTestId('tianguang-scene');
   await scene.waitFor();
+  const entryMs=Math.round(performance.now()-entered);
   const action=async(text)=>{
     const before=Number(await scene.getAttribute('data-revision'));
     await page.getByTestId('p2-action-input').fill(text);
@@ -74,11 +91,18 @@ try {
   async function cameras(prefix) {
     for(const [id,label] of [['wide','远望'],['approach','平视'],['interaction','近景'],['detail','细察']]) {
       await scene.getByRole('button',{name:'镜与声'}).click();
+      await page.evaluate(()=>{
+        window.frameIntervals=[]; let prev=performance.now();
+        function sample(t){if(t>prev)window.frameIntervals.push(t-prev);prev=t;window.frameHandle=requestAnimationFrame(sample);}
+        window.frameHandle=requestAnimationFrame(sample);
+      });
       const start=performance.now();
       await scene.getByRole('button',{name:label,exact:true}).click();
       await scene.getByRole('button',{name:'镜与声'}).click();
       await page.locator('[data-testid="tianguang-scene"][data-camera="'+id+'"]:is([data-tier=T1],[data-tier=T2])').waitFor();
-      perf.push({place:prefix,camera:id,clickToReadyMs:Math.round(performance.now()-start)});
+      const clickToReadyMs=Math.round(performance.now()-start);
+      const frameIntervals=await page.evaluate(()=>{cancelAnimationFrame(window.frameHandle);return window.frameIntervals;});
+      perf.push({place:prefix,camera:id,clickToReadyMs,frameIntervals});
       await capture(prefix+'-'+id);
     }
     await scene.getByRole('button',{name:'镜与声'}).click();
@@ -153,8 +177,17 @@ try {
   await action('使用避水符在渡口作业位');
   await action('赶走灰羽鸦');
   assert.equal(await scene.getAttribute('data-mode'),'dou');
+  const gpuResident=await gpuMemory();
   await capture('combat');
+  await scene.getByRole('button',{name:'镜与声'}).click();
+  await scene.getByRole('combobox',{name:'画面'}).selectOption('webgl2');
+  await page.locator('[data-testid=tianguang-scene][data-tier=T1]').waitFor();
+  await scene.getByRole('combobox',{name:'画面'}).selectOption('text');
+  await page.locator('[data-testid=tianguang-scene][data-tier=T0]').waitFor();
+  await scene.getByRole('button',{name:'镜与声'}).click();
   await suggestion('quest');
+  await page.reload();await scene.waitFor();
+  assert.equal(await scene.getAttribute('data-quality'),'text');
   const combatView=await request(game+'/view');
   assert.equal(combatView.quest[0].rewardClaimed,true);
   assert.equal(combatView.sceneSpec.clearance,true);
@@ -164,7 +197,7 @@ try {
   await writeFile(join(out,'accessibility.txt'),ax);
   assert.deepEqual(errors,[]);
   await writeFile(join(out,'journey.json'),JSON.stringify({record,errors,perf,sceneResourceTransferBytes:resources,
-    rollbackRevision:revision,combatReward:true,fixture:'two real local saves, all turns and rewards submitted in the browser'},null,2));
+    rollbackRevision:revision,combatReward:true,entryMs,gpuProcessDedicatedBytes:{blank:gpuBaseline,afterTurns:gpuResident},fixture:'two real local saves, all turns and rewards submitted in the browser'},null,2));
 
 } catch(e) {
   await page.screenshot({path:join(out,'failure.png')}).catch(()=>{});

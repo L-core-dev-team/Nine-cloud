@@ -13,7 +13,7 @@ parser.add_argument("scratch", type=Path)
 parser.add_argument("--phase", choices=["base", "lights", "all"], default="all")
 parser.add_argument("--state",choices=["arrival","cleared"],default="arrival")
 args = parser.parse_args()
-out = Path(__file__).resolve().parents[2] / "apps/web/public/tianguang"
+out = Path(__file__).resolve().parents[2] / "art/tianguang/runtime"
 places = ["loc_luhuadu", "loc_wangqitai", "loc_zheguiping"]
 cameras = ["wide", "approach", "interaction", "detail"]
 
