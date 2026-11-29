@@ -1,0 +1,189 @@
+{
+  "schemaVersion": "jx-literary-live-run-summary-v1",
+  "candidateSha": "abc5438062b8996f50b4a225885c8c79d999d6d9",
+  "holdout": {
+    "holdoutId": "jx-independent-holdout-20261129-v1",
+    "sha256": "6017d0c3919b301fb1595b69fb820cb8fea8ae2b479d6d301bd80edf3bf28f72",
+    "storage": "EXTERNAL_PRIVATE"
+  },
+  "provider": {
+    "model": "deepseek-flash",
+    "modelVersion": "DeepSeek-V4.1-Flash-1017",
+    "protocol": "openai-chat",
+    "baseUrl": "https://api.deepseek.com",
+    "servedModelObserved": "deepseek-flash",
+    "systemFingerprintObserved": "bc19ba97cbe016479903222bb1578db6",
+    "priceVerifiedOn": "2026-11-29",
+    "priceBasis": "CNY/Mtok idle in=1 out=4 (billed tier at run time)"
+  },
+  "totals": {
+    "calls": 294,
+    "costCny": 0.489313
+  },
+  "experiments": [
+    {
+      "label": "main-72",
+      "status": "LIVE_COMPLETE_UNREVIEWED",
+      "planned": null,
+      "calls": 72,
+      "costCny": 0.106231,
+      "inputTokens": 59695,
+      "outputTokens": 11634,
+      "outputMaxTokens": null,
+      "temperature": null,
+      "contextMode": null,
+      "reasoning": null,
+      "latencyAvgSec": 2,
+      "latencyMaxSec": 6.276
+    },
+    {
+      "label": "A-1024",
+      "status": "LIVE_COMPLETE_UNREVIEWED",
+      "planned": 18,
+      "calls": 18,
+      "costCny": 0.033201,
+      "inputTokens": 16757,
+      "outputTokens": 4111,
+      "outputMaxTokens": 1024,
+      "temperature": 0.8,
+      "contextMode": "authorized-state",
+      "reasoning": "off",
+      "latencyAvgSec": 3,
+      "latencyMaxSec": 4.137
+    },
+    {
+      "label": "A-2048",
+      "status": "LIVE_COMPLETE_UNREVIEWED",
+      "planned": 18,
+      "calls": 18,
+      "costCny": 0.034333,
+      "inputTokens": 16757,
+      "outputTokens": 4394,
+      "outputMaxTokens": 2048,
+      "temperature": 0.8,
+      "contextMode": "authorized-state",
+      "reasoning": "off",
+      "latencyAvgSec": 3,
+      "latencyMaxSec": 4.22
+    },
+    {
+      "label": "A-4096",
+      "status": "LIVE_COMPLETE_UNREVIEWED",
+      "planned": 18,
+      "calls": 18,
+      "costCny": 0.031437,
+      "inputTokens": 16757,
+      "outputTokens": 3670,
+      "outputMaxTokens": 4096,
+      "temperature": 0.8,
+      "contextMode": "authorized-state",
+      "reasoning": "off",
+      "latencyAvgSec": 2,
+      "latencyMaxSec": 3.485
+    },
+    {
+      "label": "A-base2048",
+      "status": "LIVE_COMPLETE_UNREVIEWED",
+      "planned": 6,
+      "calls": 6,
+      "costCny": 0.005766,
+      "inputTokens": 4322,
+      "outputTokens": 361,
+      "outputMaxTokens": 2048,
+      "temperature": 0.8,
+      "contextMode": "authorized-state",
+      "reasoning": "off",
+      "latencyAvgSec": 1,
+      "latencyMaxSec": 1.99
+    },
+    {
+      "label": "B-longrun12",
+      "status": "LIVE_COMPLETE_UNREVIEWED",
+      "planned": 24,
+      "calls": 24,
+      "costCny": 0.039044,
+      "inputTokens": 22728,
+      "outputTokens": 4079,
+      "outputMaxTokens": 700,
+      "temperature": 0.8,
+      "contextMode": "authorized-state",
+      "reasoning": "off",
+      "latencyAvgSec": 2,
+      "latencyMaxSec": 4.144
+    },
+    {
+      "label": "B-prose12",
+      "status": "LIVE_COMPLETE_UNREVIEWED",
+      "planned": 12,
+      "calls": 12,
+      "costCny": 0.044337,
+      "inputTokens": 28821,
+      "outputTokens": 3879,
+      "outputMaxTokens": 700,
+      "temperature": 0.8,
+      "contextMode": "prose",
+      "reasoning": "off",
+      "latencyAvgSec": 3,
+      "latencyMaxSec": 4.495
+    },
+    {
+      "label": "C-stability",
+      "status": "LIVE_COMPLETE_UNREVIEWED",
+      "planned": 108,
+      "calls": 108,
+      "costCny": 0.159919,
+      "inputTokens": 89215,
+      "outputTokens": 17676,
+      "outputMaxTokens": 700,
+      "temperature": 0.8,
+      "contextMode": "authorized-state",
+      "reasoning": "off",
+      "latencyAvgSec": 2,
+      "latencyMaxSec": 5.325
+    },
+    {
+      "label": "D-temp11",
+      "status": "LIVE_COMPLETE_UNREVIEWED",
+      "planned": 18,
+      "calls": 18,
+      "costCny": 0.035045,
+      "inputTokens": 16757,
+      "outputTokens": 4572,
+      "outputMaxTokens": 2048,
+      "temperature": 1.1,
+      "contextMode": "authorized-state",
+      "reasoning": "off",
+      "latencyAvgSec": 3,
+      "latencyMaxSec": 5.008
+    },
+    {
+      "label": "D-reason",
+      "status": "LIVE_OUTCOME_UNKNOWN",
+      "planned": 6,
+      "calls": 0,
+      "costCny": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "outputMaxTokens": 2048,
+      "temperature": 0.8,
+      "contextMode": "authorized-state",
+      "reasoning": "high",
+      "latencyAvgSec": 0,
+      "latencyMaxSec": 0
+    }
+  ],
+  "failures": [
+    {
+      "experiment": "D-temp11"
+    },
+    {
+      "experiment": "D-reason",
+      "detail": "first call halted as OUTCOME_UNKNOWN (PROVIDER_UNAVAILABLE) after 15s; not resent; provider returned no usage, recorded cost 0"
+    }
+  ],
+  "notes": [
+    "All figures are recorded usage from provider responses; no estimation is substituted for a missing usage field.",
+    "Zero retries. One planned generation left without a usable response and halted the run (D-reason).",
+    "Generated prose stays private (derived from the private holdout); only counts, cost and hashes are published."
+  ]
+}

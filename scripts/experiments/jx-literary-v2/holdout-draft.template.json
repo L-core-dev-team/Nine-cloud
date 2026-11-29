@@ -1,0 +1,19 @@
+{
+  "_note": "Schema template for an independently prepared holdout. Fill every field; do not copy scenes from reading-draft-v2, original-calibration-v2 or runtime-guidance. The freeze tool rejects a draft that names the implementer as author or omits what the author never read.",
+  "holdoutId": "<short-id>",
+  "disclosure": "PRIVATE",
+  "adoptionEligible": true,
+  "independence": {
+    "preparedBy": "<model or person who wrote these scenes>",
+    "preparedWithout": ["reading-draft-v2", "original-calibration-v2", "runtime-guidance", "literary-manual-v2"],
+    "previouslyPublic": false
+  },
+  "tracks": [
+    {
+      "trackId": "<lowercase-slug>",
+      "scenes": [
+        { "scene": 1, "playerIntent": "<what the player tries to do, one concrete action>", "event": "<one of the 13 PROLOGUE_EVENT_TYPES>", "facts": ["<settled fact>", "<settled fact>"] }
+      ]
+    }
+  ]
+}
