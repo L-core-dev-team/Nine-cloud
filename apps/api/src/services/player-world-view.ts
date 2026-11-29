@@ -28,16 +28,20 @@ function publicFacts(source: SaveEnvelope['state']['facts']) {
   return facts;
 }
 
+export function playerWorldState(state: SaveEnvelope['state']): SaveEnvelope['state'] {
+  return {
+    playerId: state.playerId,
+    locationId: state.locationId,
+    elapsedMinutes: state.elapsedMinutes,
+    facts: publicFacts(state.facts),
+  };
+}
+
 /** Preserve the legacy envelope for old clients while constraining its state projection. */
 export function playerSave(save: SaveEnvelope): SaveEnvelope {
   return {
     ...save,
-    state: {
-      playerId: save.state.playerId,
-      locationId: save.state.locationId,
-      elapsedMinutes: save.state.elapsedMinutes,
-      facts: publicFacts(save.state.facts),
-    },
+    state: playerWorldState(save.state),
   };
 }
 

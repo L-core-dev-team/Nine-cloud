@@ -109,6 +109,7 @@ export function mountGames(
     try {
       const game = await service.read(owner, c.req.param('saveId'));
       if (game.status === 'not_found') return c.json({ code: 'NOT_FOUND' }, 404);
+      if (!worldView(game.save).presentNpcs.some(npc => npc.id === npcId)) return c.json({ recall: null });
       // P4 plan B (2026-10-10): v2 forgetting saves answer through the decay gate.
       // Old v1-artifact forgetting saves cannot upgrade (pinned at creation), so
       // they are still refused honestly instead of silently degrading.
