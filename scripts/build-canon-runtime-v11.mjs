@@ -27,7 +27,7 @@ export function createCanonV11Candidate(previous) {
       return cleanText;
     }
     return {
-      ...entry, canonVersion: version, content: clean(entry.content),
+      ...entry, canonVersion: version, title: clean(entry.title), content: clean(entry.content),
       ...(entry.sections ? { sections: entry.sections.map(section => ({
         title: clean(section.title),
         content: clean(section.content),

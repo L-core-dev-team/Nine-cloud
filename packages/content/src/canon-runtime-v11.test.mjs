@@ -30,6 +30,10 @@ describe('Canon 1.1 compatibility candidate', () => {
   });
 
   it('rejects editorial annotations that appear in an unrelated title or section', () => {
+    const badTitle = structuredClone(previous);
+    badTitle.entries[0].title += ' 【待归属】';
+    expect(() => createCanonV11Candidate(badTitle)).toThrow('CANON_V11_EDITOR_MARKER');
+
     const altered = structuredClone(previous);
     altered.entries[0].sections ??= [];
     altered.entries[0].sections.push({ title: '待核', content: '【待归属】' });
