@@ -83,6 +83,21 @@ try {
       const incremental = (await pool.query("SELECT p.proconfig, EXISTS(SELECT 1 FROM LATERAL aclexplode(coalesce(p.proacl,acldefault('f',p.proowner))) a WHERE a.grantee=0 AND a.privilege_type='EXECUTE') AS public_execute FROM pg_proc p WHERE p.oid='public.verify_turn_event_chain_incremental(text,integer)'::regprocedure")).rows[0];
       assert.ok(incremental?.proconfig?.includes('search_path=pg_catalog, public, pg_temp'), 'verify_turn_event_chain_incremental search_path');
       assert.equal(incremental.public_execute, false, 'verify_turn_event_chain_incremental must not be executable by PUBLIC');
+      if (kind === 'fresh' && journal.entries.at(-1).tag.startsWith('0030_')) {
+        const rollback = readFileSync(resolve(root, 'docs/execution/JX-VISION-02/migrations/rollback-0030.sql'), 'utf8');
+        const client = await pool.connect();
+        try {
+          await client.query("INSERT INTO drizzle.__drizzle_migrations(hash,created_at) VALUES ('later-test-row',1795305600001)");
+          await assert.rejects(client.query(rollback), /Expected reviewed migration 0030/);
+          await client.query('ROLLBACK');
+          assert.equal((await client.query("DELETE FROM drizzle.__drizzle_migrations WHERE hash='later-test-row'")).rowCount, 1);
+          await client.query(rollback);
+          assert.equal((await client.query("SELECT to_regclass('public.turn_event_chain_checkpoints') AS name")).rows[0].name, null);
+        } finally { client.release(); }
+        await migrate(drizzle(pool), { migrationsFolder: migrations });
+        assert.equal((await pool.query('SELECT count(*)::int AS n FROM drizzle.__drizzle_migrations')).rows[0].n, beforeCount);
+        assert.ok((await pool.query("SELECT to_regclass('public.turn_event_chain_checkpoints') AS name")).rows[0].name);
+      }
     } finally { await pool.end(); }
   }
   mkdirSync(resolve(root, 'test-results'), { recursive: true });

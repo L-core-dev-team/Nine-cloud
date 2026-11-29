@@ -27,17 +27,7 @@ API 侧：每个 API 进程对每个存档的第一次加载强制全链审计�
 
 ## 回滚
 
-迁移本身可安全保留在库中（旧 API 不使用它）。如需完全撤销：
-
-```sql
-BEGIN;
-DROP FUNCTION IF EXISTS public.verify_turn_event_chain_incremental(text, integer);
-DROP TABLE IF EXISTS public.turn_event_chain_checkpoints;
-DELETE FROM drizzle.__drizzle_migrations WHERE id = (SELECT max(id) FROM drizzle.__drizzle_migrations);
-COMMIT;
-```
-
-执行前确认最后一行确实对应 0030（比对 `created_at` 与 `packages/db/drizzle/meta/_journal.json` 中 0030 的 `when`）。
+迁移本身可安全保留在库中（旧 API 不使用它）。完全撤销前先切回旧 API、停止写入及所有迁移任务，验证备份可恢复。使用 psql 的 ON_ERROR_STOP 执行 [rollback-0030.sql](rollback-0030.sql)。脚本在同一事务内锁定日志、核对末行时间和 SQL 字节摘要，再撤销对象与对应登记。遇到后续迁移或摘要不符会中止。
 
 ## 验证记录
 
