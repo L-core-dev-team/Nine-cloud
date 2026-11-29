@@ -122,7 +122,8 @@ corepack pnpm -r --filter=!@jiuxiao/scene-studio --filter=!@jiuxiao/scene-gate t
 
 - 分支：`narrative/jx-narrative-l4`
 - 旧 #137 head：`2eb879c91f9d4fe12660215feb119b3844a4a960`
-- 本轮候选 SHA：`（提交后回填）`
+- 本轮代码候选 SHA：`3989e5b09760143db1fd01dbf5b874b8bfccbf1d`
+- 该 SHA 包含代码、测试、13 场景与 12/80/回档证据；本文件的 SHA 回填提交紧随其后，最终 PR head 以 GitHub #137 为准。
 - 远端 PR：`https://github.com/L-core-dev-team/Nine-cloud/pull/137`
 
 ——L4b.1 核验完。
