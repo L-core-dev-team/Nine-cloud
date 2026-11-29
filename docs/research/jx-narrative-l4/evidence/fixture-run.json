@@ -1,0 +1,395 @@
+{
+  "schemaVersion": "jx-narrative-l4-fixture-v2",
+  "note": "Deterministic offline fixture run. No provider API call, no model output, no private holdout. Simulated semantic claims are fixtures, not evidence of real model capability.",
+  "scenarios": [
+    {
+      "name": "valid",
+      "providerCalls": 1,
+      "commit": "committed",
+      "status": "accepted",
+      "proseChars": 119,
+      "promptChars": 1298,
+      "hard": [],
+      "soft": [],
+      "staged": true,
+      "trace": {
+        "present": [
+          "a-ling"
+        ],
+        "mentionedAbsent": [],
+        "speaking": [
+          "a-ling:truth"
+        ],
+        "playerAction": {
+          "intentId": "intent_pay_debt",
+          "status": "completed",
+          "evidence": "你把灵石一枚枚排在柜面上"
+        }
+      }
+    },
+    {
+      "name": "absent-unrepaired",
+      "providerCalls": 1,
+      "commit": "not_applicable",
+      "status": "rejected",
+      "proseChars": 65,
+      "promptChars": 1298,
+      "hard": [
+        "ABSENT_NAME",
+        "ABSENT_ACTION",
+        "SPEAKER_NOT_PRESENT"
+      ],
+      "soft": [],
+      "staged": false,
+      "trace": {
+        "present": [
+          "a-ling"
+        ],
+        "mentionedAbsent": [],
+        "speaking": [
+          "a-ling:truth",
+          "gu-jiu:truth"
+        ],
+        "playerAction": {
+          "intentId": "intent_pay_debt",
+          "status": "completed",
+          "evidence": "你走到门口"
+        }
+      }
+    },
+    {
+      "name": "absent-repaired",
+      "providerCalls": 2,
+      "commit": "committed",
+      "status": "repaired",
+      "proseChars": 119,
+      "promptChars": 1298,
+      "hard": [],
+      "soft": [],
+      "staged": true,
+      "trace": {
+        "present": [
+          "a-ling"
+        ],
+        "mentionedAbsent": [],
+        "speaking": [
+          "a-ling:truth"
+        ],
+        "playerAction": {
+          "intentId": "intent_pay_debt",
+          "status": "completed",
+          "evidence": "你把灵石一枚枚排在柜面上"
+        }
+      }
+    },
+    {
+      "name": "knowledge-leak",
+      "providerCalls": 1,
+      "commit": "not_applicable",
+      "status": "rejected",
+      "proseChars": 47,
+      "promptChars": 1277,
+      "hard": [
+        "KNOWLEDGE_VIOLATION"
+      ],
+      "soft": [],
+      "staged": false,
+      "trace": {
+        "present": [
+          "lu-bo"
+        ],
+        "mentionedAbsent": [],
+        "speaking": [
+          "lu-bo:truth"
+        ],
+        "playerAction": {
+          "intentId": "intent_pay_debt",
+          "status": "completed",
+          "evidence": "陆伯把船篙横在膝上"
+        }
+      }
+    },
+    {
+      "name": "refrain-inversion",
+      "providerCalls": 1,
+      "commit": "not_applicable",
+      "status": "rejected",
+      "proseChars": 50,
+      "promptChars": 1323,
+      "hard": [
+        "ACTION_INVERSION"
+      ],
+      "soft": [
+        "ACTION_CUE"
+      ],
+      "staged": false,
+      "trace": {
+        "present": [
+          "a-ling"
+        ],
+        "mentionedAbsent": [],
+        "speaking": [
+          "a-ling:truth"
+        ],
+        "playerAction": {
+          "intentId": "intent_no_promise",
+          "status": "completed",
+          "evidence": "我去替他说"
+        }
+      }
+    },
+    {
+      "name": "resource-mismatch",
+      "providerCalls": 1,
+      "commit": "not_applicable",
+      "status": "rejected",
+      "proseChars": 41,
+      "promptChars": 1277,
+      "hard": [
+        "RESOURCE_MISMATCH"
+      ],
+      "soft": [],
+      "staged": false,
+      "trace": {
+        "present": [
+          "lu-bo"
+        ],
+        "mentionedAbsent": [],
+        "speaking": [
+          "lu-bo:truth"
+        ],
+        "playerAction": {
+          "intentId": "intent_pay_debt",
+          "status": "completed",
+          "evidence": "你把两块灵石放在船板上"
+        }
+      }
+    },
+    {
+      "name": "person-drift-soft",
+      "providerCalls": 1,
+      "commit": "committed",
+      "status": "accepted",
+      "proseChars": 44,
+      "promptChars": 1298,
+      "hard": [],
+      "soft": [
+        "VIEWPOINT_DRIFT"
+      ],
+      "staged": true,
+      "trace": {
+        "present": [
+          "a-ling"
+        ],
+        "mentionedAbsent": [],
+        "speaking": [],
+        "playerAction": {
+          "intentId": "intent_pay_debt",
+          "status": "completed",
+          "evidence": "你走进雨里"
+        }
+      }
+    },
+    {
+      "name": "payment-inversion-trace-correct",
+      "providerCalls": 1,
+      "commit": "not_applicable",
+      "status": "rejected",
+      "proseChars": 30,
+      "promptChars": 1298,
+      "hard": [
+        "ACTION_DIRECTION"
+      ],
+      "soft": [],
+      "staged": false,
+      "trace": {
+        "present": [
+          "a-ling"
+        ],
+        "mentionedAbsent": [],
+        "speaking": [
+          "a-ling:truth"
+        ],
+        "playerAction": {
+          "intentId": "intent_pay_debt",
+          "status": "completed",
+          "evidence": "你把三块灵石收进袖里"
+        }
+      }
+    },
+    {
+      "name": "absent-action-trace-declared",
+      "providerCalls": 1,
+      "commit": "not_applicable",
+      "status": "rejected",
+      "proseChars": 21,
+      "promptChars": 1298,
+      "hard": [
+        "ABSENT_ACTION",
+        "SPEAKER_NOT_PRESENT",
+        "ACTION_EVIDENCE_MISSING"
+      ],
+      "soft": [],
+      "staged": false,
+      "trace": {
+        "present": [
+          "a-ling"
+        ],
+        "mentionedAbsent": [
+          "gu-jiu"
+        ],
+        "speaking": [
+          "gu-jiu:truth"
+        ],
+        "playerAction": {
+          "intentId": "intent_pay_debt",
+          "status": "completed",
+          "evidence": "你走到门口"
+        }
+      }
+    },
+    {
+      "name": "forbidden-fact-narration",
+      "providerCalls": 1,
+      "commit": "not_applicable",
+      "status": "rejected",
+      "proseChars": 26,
+      "promptChars": 1405,
+      "hard": [
+        "FORBIDDEN_FACT"
+      ],
+      "soft": [],
+      "staged": false,
+      "trace": {
+        "present": [
+          "a-ling"
+        ],
+        "mentionedAbsent": [],
+        "speaking": [
+          "a-ling:truth"
+        ],
+        "playerAction": {
+          "intentId": "intent_pay_debt",
+          "status": "completed",
+          "evidence": "陆伯把算盘一推"
+        }
+      }
+    },
+    {
+      "name": "refrain-player-promise",
+      "providerCalls": 1,
+      "commit": "not_applicable",
+      "status": "rejected",
+      "proseChars": 21,
+      "promptChars": 1323,
+      "hard": [
+        "ACTION_INVERSION"
+      ],
+      "soft": [],
+      "staged": false,
+      "trace": {
+        "present": [
+          "a-ling"
+        ],
+        "mentionedAbsent": [],
+        "speaking": [
+          "a-ling:truth"
+        ],
+        "playerAction": {
+          "intentId": "intent_no_promise",
+          "status": "refused"
+        }
+      }
+    },
+    {
+      "name": "fabricated-relation-forbidden",
+      "providerCalls": 1,
+      "commit": "not_applicable",
+      "status": "rejected",
+      "proseChars": 24,
+      "promptChars": 1372,
+      "hard": [
+        "FORBIDDEN_FACT"
+      ],
+      "soft": [],
+      "staged": false,
+      "trace": {
+        "present": [
+          "a-ling"
+        ],
+        "mentionedAbsent": [],
+        "speaking": [
+          "a-ling:truth"
+        ],
+        "playerAction": {
+          "intentId": "intent_pay_debt",
+          "status": "completed",
+          "evidence": "她把账本合上"
+        }
+      }
+    },
+    {
+      "name": "unknown-presence-soft",
+      "providerCalls": 1,
+      "commit": "committed",
+      "status": "accepted",
+      "proseChars": 13,
+      "promptChars": 1238,
+      "hard": [],
+      "soft": [
+        "UNVERIFIED_PRESENCE",
+        "UNVERIFIED_PRESENCE"
+      ],
+      "staged": true,
+      "trace": {
+        "present": [],
+        "mentionedAbsent": [],
+        "speaking": [
+          "gu-jiu:truth"
+        ],
+        "playerAction": {
+          "intentId": "intent_pay_debt",
+          "status": "completed",
+          "evidence": "顾九在门外说"
+        }
+      }
+    }
+  ],
+  "longRun12": {
+    "scenes": 12,
+    "statuses": {
+      "accepted": 12
+    },
+    "memorySize": 12,
+    "recentScenes": 3,
+    "digestChars": 387,
+    "maxPromptChars": 1940,
+    "minPromptChars": 1285,
+    "lastPromptChars": 1940,
+    "promptHasOldDebt": true,
+    "oldForeshadowRetained": true,
+    "openThreads": 0
+  },
+  "longRun80": {
+    "scenes": 80,
+    "statuses": {
+      "accepted": 80
+    },
+    "memorySize": 65,
+    "recentScenes": 3,
+    "digestChars": 900,
+    "maxPromptChars": 2511,
+    "minPromptChars": 1285,
+    "lastPromptChars": 2511,
+    "promptHasOldDebt": true,
+    "oldForeshadowRetained": true,
+    "openThreads": 0
+  },
+  "branch": {
+    "fromRevision": 40,
+    "replayed": 40,
+    "memorySize": 65,
+    "oldForeshadowRetained": true,
+    "recentScenes": 3
+  }
+}
