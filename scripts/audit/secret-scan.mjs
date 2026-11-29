@@ -52,7 +52,7 @@ if (full) {
     label = `${head.slice(0, 12)} (new ref)`;
   } else {
     const base = git('rev-parse', '--verify', '--end-of-options', `${requestedBase}^{commit}`);
-    if (!base) fail(`base ${requestedBase} is not available; fetch full history (actions/checkout fetch-depth: 0).`);
+    if (!base) fail('base commit is not available; fetch full history (actions/checkout fetch-depth: 0).');
     const mergeBase = git('merge-base', base, head);
     if (!mergeBase) fail('no merge base between the selected commits.');
     logOpts = `${mergeBase}..${head}`;

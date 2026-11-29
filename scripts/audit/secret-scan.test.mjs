@@ -45,15 +45,18 @@ test('the real scanner accepts clean commits and rejects a synthetic credential 
   assert.match(output, /leaks found: 1/);
   assert.match(output, /Secret scan failed/);
 
-  const badBase = run(process.execPath, script, '--base', 'unresolvable-baseline', '--head', 'HEAD');
+  const missingBase = 'unresolvable-baseline-' + process.pid;
+  const badBase = spawnSync(process.execPath, [script, '--head', 'HEAD'], {
+    cwd: root, encoding: 'utf8', env: { ...process.env, SECRET_SCAN_BASE: missingBase },
+  });
   assert.equal(badBase.status, 1);
-  assert.match(badBase.stderr, /base unresolvable-baseline is not available/);
+  assert.match(badBase.stderr, /base commit is not available/);
+  assert.ok(!(badBase.stderr + badBase.stdout).includes(missingBase));
 
   const missingExecutable = 'synthetic-private-environment-value-' + process.pid;
   const badTool = spawnSync(process.execPath, [script, '--base', base, '--head', 'HEAD'], {
     cwd: root, encoding: 'utf8', env: { ...process.env, GITLEAKS_BIN: missingExecutable },
   });
   assert.equal(badTool.status, 1);
-  assert.doesNotMatch(badTool.stderr + badTool.stdout, new RegExp(missingExecutable));
-
+  assert.ok(!(badTool.stderr + badTool.stdout).includes(missingExecutable));
 });
