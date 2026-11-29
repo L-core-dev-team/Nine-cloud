@@ -94,6 +94,49 @@
 
 ## 5. L3b 正式生成：准确执行入口
 
+### 5.0 新题面冻结（正式实验前必须先做）
+
+`frozen-holdout.json` 已随本 Draft PR 公开，**不再具备未公开题面资格**。正式实验改用另一独立模型准备的题面，并由 `holdout-freeze.mjs` 在开跑前一次性冻结题面、配置、候选与评测标准。
+
+**给独立出题者的最小契约**（模板 `scripts/experiments/jx-literary-v2/holdout-draft.template.json`）：3 条题线 × 6 场，每场必须给 `playerIntent`（一个具体动作）、`event`（只能是引擎真实发出的 13 种之一）、`facts`（1 条以上已结算事实），并声明 `independence`（作者是谁、没读过哪些稿件）。不需要写正文，不要参考 `reading-draft-v2`、`original-calibration-v2`、`runtime-guidance`。
+
+**冻结命令**（私有题面必须存放在仓库之外，否则等于公开）：
+
+```powershell
+node scripts/experiments/jx-literary-v2/holdout-freeze.mjs `
+  --draft <仓库外草稿路径>\holdout-draft.json `
+  --candidate-sha <被测候选 SHA> `
+  --model deepseek-flash --model-version DeepSeek-V4.1-Flash-1017 `
+  --reasoning off --temperature 0.8 --output-max-tokens 700 --context-mode authorized-state `
+  --out <仓库外路径>\holdout-v1-frozen.json `
+  --manifest docs/research/jx-narrative-literary-v2/evidence/holdout-v1-manifest.json
+```
+
+仓库内只提交**清单**（哈希、配置、候选、计划、评测线哈希），不提交题面本身。
+
+**冻结时的硬检查**（每条都有负例，`holdout-freeze.selftest.mjs` 7/7）：
+
+| 检查 | 拒绝码 |
+|---|---|
+| 题线 < 3、每线不是 6 场、场次不连续、trackId 重复 | `HOLDOUT_INVALID:TRACK_COUNT` / `.sceneCount` / `.order` / `.duplicateId` |
+| 事件类型不在引擎真实集合内 | `.event:<type>` |
+| 意图过短、事实为空/重复、事实只是复述意图 | `.intent` / `.facts` / `.facts.restatesIntent` |
+| 作者是实现者本人，或未声明没读过被精修的稿件 | `INDEPENDENCE_SELF_AUTHORED` / `INDEPENDENCE_ACCESS_UNDECLARED` |
+| 题面曾公开却仍标 `adoptionEligible: true` | `PUBLIC_CANNOT_BE_ADOPTION_GRADE` / `INDEPENDENCE_ALREADY_PUBLIC` |
+| 私有题面写入仓库 | `HOLDOUT_PRIVATE_INSIDE_REPOSITORY` |
+| 重复冻结但内容不同 | `HOLDOUT_ALREADY_FROZEN`（改题面必须换 version） |
+
+**运行时的四道锁**（`live-runner.selftest.mjs` 12/12）：
+
+- 题面字节变了 → `LIVE_HOLDOUT_CHANGED`；题面不在预期路径 → `LIVE_HOLDOUT_MISSING`；外部题面未给路径 → `LIVE_HOLDOUT_PATH_MISSING`。
+- 「预设采用线」那一节被改 → `LIVE_EVALUATION_CHANGED`（在文末追加新章节不影响哈希）。
+- 环境里的模型/版本/协议/推理/上下文与冻结配置不符 → `LIVE_LEDGER_CONFIG_MISMATCH:<key>`。
+- 账本标为非采用级（公开题面）而未显式 `JX_LIVE_ALLOW_NON_ADOPTION=yes` → `LIVE_HOLDOUT_NOT_ADOPTION_GRADE`。即：公开题面只能跑先导，永远不能当采用证据。
+
+**本仓库现有账本**已如实标为 `disclosure: PUBLIC`、`adoptionEligible: false`：它只能用于流程演练，结论不得作为 L3 采用证据。
+
+### 5.1 模型、价格与调用
+
 **前置**：作者提供 DeepSeek 平台 API Key（`NARRATIVE_KEY_STORY`）与预算授权。本轮未调用任何付费 API、生产服务或他人凭据。
 
 **推荐模型**（2026-11-29 核验官方文档 [api-docs.deepseek.com/zh-cn/quick_start/pricing](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)）：
@@ -131,7 +174,7 @@
 | `LIVE_TRAJECTORY_GAP` | 轨迹缺前一场 | 不恢复；数据损坏 |
 | `LIVE_BLIND_KEY_MISSING_FOR_RESUME` | 有 journal 但找不到盲态密钥 | 不恢复 |
 
-**执行命令**（先导 12 次；环境变量由作者在本机设置，不进仓库）：
+**执行命令**（先导 12 次；环境变量由作者在本机设置，不进仓库）。前置：按 §5.0 冻结新题面，并用 `node scripts/experiments/jx-literary-v2/offline-report.mjs --manifest <manifest> --holdout <私有题面> --out docs/research/jx-narrative-literary-v2/evidence/experiment-ledger.json` 生成账本；否则运行器会以 `LIVE_HOLDOUT_NOT_ADOPTION_GRADE` 拒绝正式运行。
 
 ```powershell
 $env:JX_LIVE_AUTHORIZATION='AUTHORIZE_72_GENERATIONS'
@@ -151,6 +194,7 @@ $env:JX_LIVE_TIMEOUT_MS='180000'
 $env:JX_LIVE_PAIR='daily-human/1'               # 先导批：一对
 $env:JX_LIVE_MAX_CALLS='12'
 $env:JX_LIVE_BLIND_KEY_PATH='<仓库外绝对路径>\jx-blind-key.json'
+$env:JX_LIVE_HOLDOUT_PATH='<仓库外题面路径>\holdout-v1-frozen.json'   # 5.0 冻结产物；仓库内只需提交 manifest
 $env:JX_LIVE_CANDIDATE_SHA='<本次运行的 HEAD SHA>'
 $env:NARRATIVE_KEY_STORY='<作者 DeepSeek Key>'
 node scripts/experiments/jx-literary-v2/live-runner.mjs --live

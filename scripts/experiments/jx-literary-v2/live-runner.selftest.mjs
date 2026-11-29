@@ -215,6 +215,41 @@ await scenario('usage reader covers four protocols and DeepSeek extras', async (
   assert(input.input.context.npcMemories[0].observations[0].summary === '第1场已结算（talk.occurred）：b', 'state projection');
 });
 
+await scenario('frozen inputs: a changed题面, a changed adoption line and a non-adoption ledger stop before any call', async () => {
+  const { createHash } = await import('node:crypto');
+  const { adoptionLineSha } = await import('./holdout-freeze.mjs');
+  const s = await scratch();
+  const { writeFile: write } = await import('node:fs/promises');
+  const holdout = join(s.dir, 'holdout.json'); const evalFile = join(s.dir, 'eval.md');
+  const body = '{"tracks":[{"trackId":"probe","scenes":[]}]}\n'; const evaluation = '## 四、预设采用线\n六对完整轨迹至少四对改善。\n';
+  await write(holdout, body); await write(evalFile, evaluation);
+  const binding = { holdoutPath: holdout, frozenHoldoutSha256: createHash('sha256').update(body).digest('hex'), evaluationPath: evalFile, evaluationSha256: adoptionLineSha(evaluation), adoptionEligible: true };
+  const ledgerOk = { ...miniLedger, ...binding };
+  const ledgerPilot = { ...miniLedger, ...binding, adoptionEligible: false };
+  const mock = mockProvider();
+  try {
+    const clean = await run(mock, s, config({}, ledgerOk), ledgerOk);
+    assert(clean.status === 'LIVE_COMPLETE_UNREVIEWED', 'clean freeze runs');
+    const sent = mock.requests.length;
+    await write(holdout, body.replace('probe', 'probe2'));
+    await assertRejects(run(mock, s, config({}, ledgerOk), ledgerOk), /LIVE_HOLDOUT_CHANGED/);
+    assert(mock.requests.length === sent, '题面 drift sends nothing');
+    await write(holdout, body);
+    await write(evalFile, evaluation.replace('四对', '五对'));
+    await assertRejects(run(mock, s, config({}, ledgerOk), ledgerOk), /LIVE_EVALUATION_CHANGED/);
+    assert(mock.requests.length === sent, 'adoption-line drift sends nothing');
+    await write(evalFile, evaluation);
+    await rm(s.journal).catch(() => {}); await rm(s.key).catch(() => {});
+    await assertRejects(run(mock, s, config({}, ledgerPilot), ledgerPilot), /LIVE_HOLDOUT_NOT_ADOPTION_GRADE/);
+    assert(mock.requests.length === sent, 'non-adoption ledger sends nothing without an explicit flag');
+    await rm(s.journal).catch(() => {}); await rm(s.key).catch(() => {});
+    const pilot = await run(mock, s, config({ JX_LIVE_ALLOW_NON_ADOPTION: 'yes' }, ledgerPilot), ledgerPilot);
+    assert(pilot.status === 'LIVE_COMPLETE_UNREVIEWED', 'explicit pilot flag allows a non-adoption run');
+    let mismatch; try { config({ JX_LIVE_MODEL: 'other-model' }, { ...miniLedger, frozenConfig: { model: 'deepseek-flash' } }); } catch (error) { mismatch = error.message; }
+    assert(mismatch === 'LIVE_LEDGER_CONFIG_MISMATCH:model', `frozen config → ${mismatch}`);
+  } finally { await s.cleanup(); }
+});
+
 const failed = results.filter(r => r.status === 'FAIL');
 console.log(JSON.stringify({ status: failed.length || unhandled ? 'SELFTEST_FAILED' : 'SELFTEST_PASSED', unhandledRejections: unhandled, scenarios: results }, null, 2));
 process.exit(failed.length || unhandled ? 1 : 0);

@@ -1,15 +1,42 @@
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
+import { relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { providerAdapter } from '../../../packages/domain/dist/provider-narrative.js';
 import { literaryProviderAdapter } from '../../../apps/api/dist/narrative-literary/adapter.js';
 
 const root = new URL('../../../', import.meta.url);
+const repoRoot = fileURLToPath(root);
 const require = createRequire(new URL('apps/api/package.json', root));
 const { getEncoding } = require('js-tiktoken');
-const fixtureUrl = new URL('frozen-holdout.json', import.meta.url);
-const frozenRaw = await readFile(fixtureUrl, 'utf8');
+const arg = (name, fallback) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : fallback; };
+const toRepoPath = path => relative(repoRoot, resolve(path)).replace(/\\/g, '/');
+
+/**
+ * A manifest from holdout-freeze.mjs supplies the题面, the frozen configuration and the adoption
+ * line hash. Without one, this script reproduces the legacy plan, which must be read as a
+ * non-adoption pilot: that holdout is already public.
+ */
+const manifestPath = arg('manifest');
+const manifest = manifestPath ? JSON.parse(await readFile(resolve(manifestPath), 'utf8')) : null;
+let frozenUrl;
+if (manifest) {
+  const explicit = arg('holdout') ?? process.env.JX_LIVE_HOLDOUT_PATH ?? null;
+  const target = manifest.holdoutPath ? resolve(repoRoot, manifest.holdoutPath) : explicit ? resolve(explicit) : null;
+  if (!target) throw new Error('HOLDOUT_PATH_REQUIRED');
+  frozenUrl = target;
+} else frozenUrl = new URL('frozen-holdout.json', import.meta.url);
+const frozenRaw = await readFile(frozenUrl, 'utf8');
 const frozen = JSON.parse(frozenRaw);
+if (manifest && createHash('sha256').update(frozenRaw).digest('hex') !== manifest.holdoutSha256) throw new Error('HOLDOUT_SHA_MISMATCH');
+const evaluationPath = arg('evaluation', 'docs/research/jx-narrative-literary-v2/evaluation-v2.md');
+const evaluationText = await readFile(resolve(repoRoot, evaluationPath), 'utf8');
+const adoptionSection = evaluationText.split(/^## /m).find(part => part.startsWith('四、预设采用线'));
+if (!adoptionSection) throw new Error('ADOPTION_LINE_MISSING');
+const evaluationSha256 = createHash('sha256').update(adoptionSection.replace(/\s+/g, ' ').trim()).digest('hex');
+if (manifest && evaluationSha256 !== manifest.evaluation.adoptionLineSha256) throw new Error('ADOPTION_LINE_CHANGED');
+const frozenCfg = manifest?.config ?? { protocol: 'openai-chat', baseUrl: 'https://api.deepseek.com', model: 'deepseek-flash', modelVersion: 'DeepSeek-V4.1-Flash-1017', reasoning: 'off', reasoningBudgetTokens: 0, temperature: 0.8, outputMaxTokens: frozen.outputMaxTokens, contextMode: 'authorized-state' };
 const scene = frozen.tracks[0].scenes[1];
 const input = {
   role: 'story',
@@ -66,18 +93,30 @@ for (const track of frozen.tracks) {
     }
   }
 }
-if (ledger.length !== 72) throw new Error(`LEDGER_SIZE_INVALID:${ledger.length}`);
-const ledgerPath = new URL('docs/research/jx-narrative-literary-v2/evidence/experiment-ledger.json', root);
+const expected = frozen.tracks.length * 6 * 2 * 2;
+if (ledger.length !== expected) throw new Error(`LEDGER_SIZE_INVALID:${ledger.length}`);
+if (manifest && ledger.length !== manifest.plan.generationCount) throw new Error(`LEDGER_PLAN_MISMATCH:${ledger.length}`);
+const ledgerPath = resolve(arg('out', fileURLToPath(new URL('docs/research/jx-narrative-literary-v2/evidence/experiment-ledger.json', root))));
 await writeFile(ledgerPath, JSON.stringify({
   schemaVersion: 'jx-literary-live-ledger-v3',
   status: 'LIVE_NOT_RUN',
   frozenHoldoutSha256: createHash('sha256').update(frozenRaw).digest('hex'),
-  model: 'deepseek-flash',
-  modelVersion: 'DeepSeek-V4.1-Flash-1017',
-  reasoning: 'off',
-  reasoningBudgetTokens: 0,
-  contextMode: 'authorized-state',
-  temperature: 0.8,
+  holdoutPath: manifest ? (manifest.holdoutStorage === 'EXTERNAL' ? null : manifest.holdoutPath) : 'scripts/experiments/jx-literary-v2/frozen-holdout.json',
+  holdoutId: frozen.holdoutId ?? 'frozen-holdout-v2',
+  holdoutStorage: manifest?.holdoutStorage ?? 'REPOSITORY',
+  disclosure: manifest ? manifest.disclosure : 'PUBLIC',
+  adoptionEligible: manifest ? manifest.adoptionEligible : false,
+  frozenManifestSha256: manifest ? createHash('sha256').update(JSON.stringify(manifest)).digest('hex') : null,
+  candidateSha: manifest?.candidateSha ?? null,
+  evaluationPath,
+  evaluationSha256,
+  frozenConfig: frozenCfg,
+  model: frozenCfg.model,
+  modelVersion: frozenCfg.modelVersion,
+  reasoning: frozenCfg.reasoning,
+  reasoningBudgetTokens: config.reasoningBudgetTokens,
+  contextMode: frozenCfg.contextMode,
+  temperature: frozenCfg.temperature,
   outputMaxTokens: frozen.outputMaxTokens,
   timeoutMs: 180000,
   orderPolicy: 'pair-major：同一 (track, sample) 的六场按场序交错跑完 baseline 与 jx-v2 各一场（共 12 次），再进入下一对。顺序由账本哈希确定，续跑重放同一序列。',

@@ -161,3 +161,13 @@ node scripts/experiments/jx-literary-v2/degradation-probes.mjs
 `blind-packet.mjs` 升为 packet v2：轨迹视图 `T1`/`T2` 固定覆盖同一臂 1..6 场（可连续通读，不跨臂混读），逐场视图 `A`/`B` 逐场随机、与 `T` 标签互不对应；两种视图均不含 arm/track/sample。
 
 `blind-packet.selftest.mjs`：**4/4**，纯函数、无文件、无网络。覆盖：每条轨迹恰 6 场且只含一臂；两条轨迹属于不同臂；逐场两变体、标签互斥；缺场被标为 `complete=false` 并给出 `missingScenes`，不并入另一臂；揭盲映射（含显式 `--map`）指向仓库根、`docs/research`、`dist`、仓库根本身均以 `BLIND_MAP_INSIDE_REPOSITORY` 拒绝且不落盘；仓库外路径通过。CLI 实测：仓库内 `--map` → 退出 1、无文件生成；正常路径 → `ANONYMISED_UNREVIEWED`、2 条轨迹、12 变体、`leaks=false`。
+
+### L3b-r3 题面冻结与运行时四道锁（2026-11-29）
+
+公开的 `frozen-holdout.json` 已不具备未公开资格，账本如实降级为 `disclosure: PUBLIC` / `adoptionEligible: false`：只能演练流程，不作采用证据。
+
+新增 `holdout-freeze.mjs`（不创作题面，只做校验与冻结）：校验 3×6 结构、13 种真实事件类型、意图与事实非空且不复述、独立性声明（实现者本人签名或未声明没读过被精修稿即拒）、公开题面不得标采用级、私有题面不得写入仓库、重复冻结内容不同即拒。清单只含哈希、配置、候选与计划。
+
+`holdout-freeze.selftest.mjs`：**7/7**。`live-runner.selftest.mjs`：**12/12**（新增一组：题面字节漂移 `LIVE_HOLDOUT_CHANGED`、采用线漂移 `LIVE_EVALUATION_CHANGED`、非采用账本 `LIVE_HOLDOUT_NOT_ADOPTION_GRADE`、显式演练标记可放行、冻结配置不符 `LIVE_LEDGER_CONFIG_MISMATCH`；四种情况均零调用）。
+
+端到端演练（合成 schema 夹具，非真题面）：`holdout-freeze` → 私有题面写入仓库被拒 → 仓库外冻结（72 次计划、先导 12 次、`storage=EXTERNAL`）→ `offline-report --manifest --holdout` 生成 72 行账本 → 运行器以 `JX_LIVE_PAIR=probe-a/1`、`JX_LIVE_MAX_CALLS=12` 跑完 **12/12 次调用、12 行、¥0.0624**（模拟 usage）→ `blind-packet` 产出 `T1`/`T2` 各 6 场完整、`leaks=false`。全链无真实外网请求。

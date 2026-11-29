@@ -79,13 +79,45 @@ export function parseConfig(env, ledger, now = new Date()) {
   if (pairFilter && !/^[\w.-]+\/\d+$/.test(pairFilter)) fail('LIVE_PAIR_INVALID');
   const acceptUnknown = (env.JX_LIVE_ACCEPT_UNKNOWN ?? '').split(',').map(s => s.trim()).filter(Boolean);
   if (acceptUnknown.some(id => !/^[0-9a-f]{24}$/.test(id))) fail('LIVE_ACCEPT_UNKNOWN_INVALID');
+  // A frozen ledger carries the conditions that were registered before the run; the environment may not renegotiate them.
+  if (ledger.frozenConfig) {
+    for (const key of ['protocol', 'baseUrl', 'model', 'modelVersion', 'reasoning', 'contextMode']) {
+      const declared = ledger.frozenConfig[key];
+      const actual = key === 'protocol' ? env.JX_LIVE_PROTOCOL : key === 'baseUrl' ? env.JX_LIVE_BASE_URL : key === 'model' ? env.JX_LIVE_MODEL : key === 'modelVersion' ? env.JX_LIVE_MODEL_VERSION : key === 'reasoning' ? env.JX_LIVE_REASONING.trim().toLowerCase() : contextMode;
+      if (declared !== undefined && declared !== actual) fail(`LIVE_LEDGER_CONFIG_MISMATCH:${key}`);
+    }
+  }
   return {
     protocol: env.JX_LIVE_PROTOCOL, baseUrl: env.JX_LIVE_BASE_URL, model: env.JX_LIVE_MODEL,
     modelVersion: env.JX_LIVE_MODEL_VERSION, reasoning, reasoningBudgetTokens, keyEnv: 'NARRATIVE_KEY_STORY',
     temperature: ledger.temperature, maxCostCny, priceInput, priceOutput, priceTier, priceSourceUrl: env.JX_LIVE_PRICE_SOURCE_URL,
     priceVerifiedOn: env.JX_LIVE_PRICE_VERIFIED_ON, blindKeyPath, contextMode, maxCalls, charsPerToken, timeoutMs, pairFilter, acceptUnknown,
     outputMaxTokens: ledger.outputMaxTokens, outputBound: ledger.outputMaxTokens + reasoningBudgetTokens,
+    holdoutSha256: ledger.frozenHoldoutSha256 ?? null, adoptionEligible: ledger.adoptionEligible !== false,
+    allowNonAdoption: env.JX_LIVE_ALLOW_NON_ADOPTION === 'yes',
   };
+}
+
+/**
+ * Verify the frozen inputs before the first call: the题面 bytes, the adoption line, and whether this
+ * ledger is allowed to produce adoption evidence at all. A public holdout can only ever be a pilot.
+ */
+export async function verifyFrozenInputs({ ledger, config, env = {} }) {
+  const holdoutPath = ledger.holdoutPath ? resolve(repoRoot, ledger.holdoutPath) : env.JX_LIVE_HOLDOUT_PATH ? resolve(env.JX_LIVE_HOLDOUT_PATH) : null;
+  if (ledger.frozenHoldoutSha256) {
+    if (!holdoutPath) fail('LIVE_HOLDOUT_PATH_MISSING');
+    const raw = await readFile(holdoutPath, 'utf8').catch(() => null);
+    if (raw === null) fail('LIVE_HOLDOUT_MISSING');
+    if (sha256(raw) !== ledger.frozenHoldoutSha256) fail('LIVE_HOLDOUT_CHANGED');
+  }
+  if (ledger.evaluationPath && ledger.evaluationSha256) {
+    const text = await readFile(resolve(repoRoot, ledger.evaluationPath), 'utf8').catch(() => null);
+    if (text === null) fail('LIVE_EVALUATION_MISSING');
+    const section = text.split(/^## /m).find(part => part.startsWith('四、预设采用线'));
+    if (!section) fail('LIVE_EVALUATION_MISSING');
+    if (sha256(section.replace(/\s+/g, ' ').trim()) !== ledger.evaluationSha256) fail('LIVE_EVALUATION_CHANGED');
+  }
+  if (config.adoptionEligible === false && !config.allowNonAdoption) fail('LIVE_HOLDOUT_NOT_ADOPTION_GRADE');
 }
 
 /** Deterministic receipt for one scene. The save is per trajectory; the event is per scene. No arm or sample label. */
@@ -202,6 +234,8 @@ export function costCny(usage, price) {
 export function bindingOf(ledger, config, candidateSha) {
   return {
     ledgerSha256: sha256(JSON.stringify(ledger)), candidateSha,
+    holdoutSha256: ledger.frozenHoldoutSha256 ?? null,
+    adoptionEligible: ledger.adoptionEligible !== false,
     protocol: config.protocol, baseUrl: config.baseUrl, model: config.model, modelVersion: config.modelVersion,
     contextMode: config.contextMode, reasoning: config.reasoning, reasoningBudgetTokens: config.reasoningBudgetTokens,
     temperature: config.temperature, outputMaxTokens: config.outputMaxTokens,
@@ -222,6 +256,7 @@ function bindThinking(body, config) {
  * Returns the journal. Throws LIVE_* codes for every stop condition after persisting the journal.
  */
 export async function runExperiment({ ledger, config, env, fetchImpl = fetch, now = () => new Date(), log = () => {}, journalPath = journalUrl, blindKeyPath = config.blindKeyPath, candidateSha = null }) {
+  await verifyFrozenInputs({ ledger, config, env });
   const rows = selectRows(ledger.generations, config.pairFilter);
   if (!rows.length) fail('LIVE_PAIR_EMPTY');
   const maxCalls = config.maxCalls ?? rows.length;
