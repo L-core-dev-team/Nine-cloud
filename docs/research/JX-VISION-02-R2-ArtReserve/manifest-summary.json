@@ -1,0 +1,40 @@
+{
+  "schema": "jx-art-reserve-public/1.0",
+  "project": "九霄 / JX-VISION-02 R2 艺术资产储备",
+  "generated_at": "2026-11-29T15:13:09+08:00",
+  "asset_count": 93,
+  "by_kind": {
+    "audio": {
+      "count": 18,
+      "bytes": 576429584
+    },
+    "font": {
+      "count": 5,
+      "bytes": 91875201
+    },
+    "hdri": {
+      "count": 12,
+      "bytes": 79990656
+    },
+    "model": {
+      "count": 18,
+      "bytes": 50392285
+    },
+    "reference": {
+      "count": 14,
+      "bytes": 7951786
+    },
+    "texture": {
+      "count": 26,
+      "bytes": 210580654
+    }
+  },
+  "license_counts": {
+    "CC0-1.0": 72,
+    "CC-BY-3.0": 2,
+    "OFL-1.1": 5,
+    "Public domain": 8,
+    "CC0": 6
+  },
+  "note": "公开包只含索引与方法；资产文件、私有参考与模型权重不上传。"
+}
