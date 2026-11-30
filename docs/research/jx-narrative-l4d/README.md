@@ -13,6 +13,7 @@
 6. [匿名化与评分冻结](L4D-ANONYMITY-AND-FREEZE.md)：匿名包、映射分离、冻结、揭盲。
 7. [运行手册](L4D-RUNBOOK.md)：零成本演练与正式运行的命令、断点、停机。
 8. [零成本演练证据](L4D-REHEARSAL-EVIDENCE.md)：本轮实际跑出的摘要、匿名包、auditor 夹具结果；完整 journal 与映射在仓库外。
+9. [工程冻结清单](L4D-ENGINEERING-FREEZE.json)：候选代码/文档 SHA、哈希、已验证命令与外部依赖缺口。
 
 ## 当前冻结
 

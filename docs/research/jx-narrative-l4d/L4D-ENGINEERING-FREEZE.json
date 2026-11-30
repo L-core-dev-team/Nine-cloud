@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "freezeId": "L4D-ENGINEERING-2026-11-30",
+  "status": "ENGINEERING_FROZEN_PENDING_EXTERNAL_INPUT",
+  "generatedAt": "2026-11-30T01:05:00+08:00",
+  "repository": "https://github.com/L-core-dev-team/Nine-cloud",
+  "branch": "narrative/jx-narrative-l4d",
+  "baseCommit": "164b64800a6d97fbec44dd0bfc8dc0f1b4c500c2",
+  "codeCommit": "ca103685",
+  "codeTree": "ac4d2a1b466c0e89877bab82428737a7805aeb11",
+  "docsCommit": "c1dab6e1cc6b7614e6d64444275ebea658fb195b",
+  "docsTree": "7deed0974b8c1d41e1a97062e78f6dcb954ce3f0",
+  "preRegistration": {
+    "path": "docs/research/jx-narrative-l4d/L4D-PREREGISTRATION.md",
+    "sha256": "b6acf344d125f0ab4034b305f5c99e3487ef81d03eefa7e31520130709b16e12"
+  },
+  "auditorVerificationFreeze": {
+    "path": "docs/research/jx-narrative-l4d/L4D-AUDITOR-FREEZE.json",
+    "sha256": "fef3e5b3b5f848a8a82d86cc8c1efc321dc5810a4f1bf6254c8026b98063ca09",
+    "casesSha256": "69f1d18adaf809335e9242d37cfc58710091e865a90f702ea16c5cafc1ca1e5a",
+    "caseCount": 24
+  },
+  "codeFiles": {
+    "apps/api/package.json": "94ee0443a0c9322ff050d782c66e2c7a632414b6bb86b7284946ee5bdf0a2ed9",
+    "apps/api/src/narrative-engine/types.ts": "239f1b8aeb4280212d35f9cb267b45a8290af4b1852ca768ec389636054547b0",
+    "apps/api/src/narrative-engine/engine.ts": "b68e959db9f19503db1bbc18dc9fbb112e1873f08787b8c39d7ecead727467de",
+    "apps/api/src/narrative-engine/semantic.ts": "b49442ac8af462226194c327929a3adc8bbe5d6ceae07aaeac652a8d2128cf3f",
+    "apps/api/src/narrative-engine/experiment/l4d-contract.ts": "0958a0d3bb9de979c817fc761c2d4f261054ef5a20ee9a294e9fe362a5317736",
+    "apps/api/src/narrative-engine/experiment/l4d-recording.ts": "2e86d79448a88c2105e7075fb93bedd67eba511dbf7d6a18b56e2f28ac5ab365",
+    "apps/api/src/narrative-engine/experiment/l4d-semantic-auditor.ts": "d45341b0c666889aa2a0cff4229345e5276c9aa40cdb316e90561d1e4b0d5f75",
+    "apps/api/src/narrative-engine/experiment/l4d-runner.ts": "7b8b2b8a7816e86bfa38562f6fcb0038c59bc09af07a3b6e75d5e1b7963a1e34",
+    "apps/api/src/narrative-engine/experiment/l4d-packet.ts": "252f6effe0dc0b5d28cc01a25232d0a1390721f2eccbef8b937400e96ab2d0d0",
+    "apps/api/src/narrative-engine/experiment/l4d-freeze.ts": "8159af73753f9525de0fe966454513bfccd92f8df5a9e22351bac38194ae58d1",
+    "apps/api/src/narrative-engine/experiment/l4d-mock.ts": "3a5b6e56a564e7ae2732bd6111d32570e91016e7017054a61c1ccb73140cb6ad",
+    "apps/api/src/narrative-engine/experiment/l4d-auditor-cases.ts": "e44799b8263f4c5c6d12b788252db122fb67715bb0678ba86f835c1c9e43594d",
+    "apps/api/src/narrative-engine/experiment/l4d-auditor-eval.ts": "b85b92b90a90351ac2967fcd567a2054098524f7e516f3023f037f70c85de8ce",
+    "apps/api/src/narrative-engine/experiment/l4d-auditor-freeze.ts": "ffb26486b993013777c896e26243c6387928415577ce35d7e7a60cd1fe60f2fb",
+    "apps/api/src/narrative-engine/experiment/l4d-experiment.test.ts": "b32ab0c1919e5636a5ec0f87c93d1bcf74b817cd5769bc64cbb582334237eab1"
+  },
+  "scripts": {
+    "apps/api/scripts/narrative-engine/l4d-rehearse.ts": "7b4d3a4409390040cccd3e0d1ebae31c9051bdd664eb0d59b7c811fe392cda71",
+    "apps/api/scripts/narrative-engine/l4d-audit.ts": "854d5ff995d60e5e2113292a43d66e9a2b210cc10ec6f1581300e55a560aec98",
+    "apps/api/scripts/narrative-engine/l4d-taskset.ts": "85a4f691541e31602af80b190a112519d8c8b7072b1a30791b5dead6828d87ac",
+    "apps/api/scripts/narrative-engine/l4d-run.ts": "ee1876a1fe06c25825783422f70b9d91c4dfd7b18b245627b3a28d09f99e6fc4"
+  },
+  "rehearsalEvidence": {
+    "summarySha256": "1eec6dd05cff0fe6cef5743c81f3a2bcdeae316e419b85023cd9288eae0e2c5c",
+    "packetSha256": "fc368b48d0cc5f6736c1713fbfcf6eaf5d0602c570e1acc969d498370b68c7a9",
+    "longSummarySha256": "edeeef2c8b6525e37996aa3ea265ffebbf6c8b79228a31ef3bb18612b111ab94",
+    "auditorFixtureReportSha256": "6a02fce81f06b4c0b47744860df268498c41f80266b778f67158104cee0cdff2",
+    "fullJournals": "OUTSIDE_REPOSITORY_PRIVATE",
+    "fixtureOnly": true
+  },
+  "verifiedCommands": [
+    "corepack pnpm --filter @jiuxiao/api typecheck",
+    "corepack pnpm --filter @jiuxiao/api build",
+    "corepack pnpm --filter @jiuxiao/api exec vitest run src/narrative-engine",
+    "corepack pnpm --filter @jiuxiao/api exec tsx scripts/narrative-engine/l4d-rehearse.ts"
+  ],
+  "verifiedResult": {
+    "narrativeTestFiles": 14,
+    "narrativeTests": 132,
+    "l4dTests": 6,
+    "mainRows": 48,
+    "longRows": [36, 240, 360],
+    "generationCny": 0,
+    "auditorStatus": "FIXTURE_ONLY"
+  },
+  "formalExperiment": {
+    "status": "NOT_STARTED",
+    "taskset": "NOT_PROVIDED",
+    "taskSetManifest": "NOT_GENERATED",
+    "freezeManifest": "NOT_GENERATED",
+    "paidAuthorizationCny": 0,
+    "apiKeys": "NOT_PROVIDED",
+    "independentAuditorModel": "NOT_PROVIDED",
+    "independentReviewers": "NOT_PROVIDED",
+    "independentOperator": "NOT_PROVIDED"
+  },
+  "notes": [
+    "This freeze covers the engineering candidate only; it is not a claim that the formal experiment ran.",
+    "The mock auditor fixture scores are oracle fixtures, not real model accuracy.",
+    "A/B/C literary superiority is not established.",
+    "Formal task text, API keys, budget authorization, auditor model, reviewers and operator remain external inputs."
+  ]
+}
