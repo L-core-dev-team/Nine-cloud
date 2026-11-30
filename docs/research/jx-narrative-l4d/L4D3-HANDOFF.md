@@ -13,7 +13,7 @@
 - 独立题库：`D:\jx-narrative-l4d-holdout-20261130\`
 - 正式付费运行：**未发生**；已完成 OpenAI/DeepSeek 合成短探测与模型列表核验。Gemini 凭据返回 401，审计链阻塞。
 - 跨 journal 账本已建立：`D:\jx-narrative-l4d-run-input-20261130\L4D3-SPEND-LEDGER.json`；opening spend 已包含两次合成探测。
-- L4d.3 改动已通过本地 typecheck、4 文件 / 46 项 experiment 测试、17 文件 / 172 项 narrative 测试与全 API 67 文件 / 601 通过 / 99 跳过；提交/CI 以 PR 最新记录为准，不以本文件的手写 SHA 为准。
+- L4d.3 改动已通过本地 typecheck、4 文件 / 48 项 experiment 测试、17 文件 / 174 项 narrative 测试与全 API 67 文件 / 601 通过 / 99 跳过；提交/CI 以 PR 最新记录为准，不以本文件的手写 SHA 为准。
 
 ## 2. 模型与预算（已由项目负责人书面授权）
 

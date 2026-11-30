@@ -40,6 +40,15 @@ export type L4dSpendReservationState = {
   at: string;
 };
 
+export type L4dSpendBreach = {
+  at: string;
+  provider: string;
+  kind: 'PROVIDER' | 'TOTAL';
+  capCny: number;
+  actualCny: number;
+  phase: string;
+};
+
 export type L4dSpendLedgerState = {
   schemaVersion: 'jx-narrative-l4d-spend-ledger-v1';
   currency: 'CNY';
@@ -49,6 +58,7 @@ export type L4dSpendLedgerState = {
   providers: Record<string, L4dSpendProviderState>;
   total: L4dSpendProviderState;
   reservations: Record<string, L4dSpendReservationState>;
+  breaches: L4dSpendBreach[];
 };
 
 export type L4dSpendLedger = {
@@ -122,6 +132,7 @@ export async function initSpendLedger(input: {
     providers,
     total,
     reservations: {},
+    breaches: [],
   };
   await mkdir(dirname(path), { recursive: true });
   await writeState(path, state);
@@ -135,6 +146,9 @@ export async function openSpendLedger(path: string, caps?: L4dSpendCaps): Promis
   const openReservations = Object.keys(state.reservations).length;
   if (openReservations > 0) {
     throw new Error(`L4D_SPEND_LEDGER_OPEN_RESERVATIONS:${openReservations}`);
+  }
+  if (state.breaches.length > 0) {
+    throw new Error(`L4D_SPEND_LEDGER_BREACH_PRESENT:${state.breaches.length}`);
   }
   return ledgerFor(path, state.caps);
 }
@@ -171,6 +185,7 @@ function ledgerFor(path: string, caps: L4dSpendCaps): L4dSpendLedger {
     caps,
     reserve: input => withLock(path, async () => {
       const state = await readState(path);
+      if (state.breaches.length > 0) throw new Error(`L4D_SPEND_LEDGER_BREACH_PRESENT:${state.breaches.length}`);
       if (!state.providers[input.provider]) {
         throw new Error(`L4D_SPEND_LEDGER_PROVIDER_UNCONFIGURED:${input.provider}`);
       }
@@ -222,6 +237,7 @@ function ledgerFor(path: string, caps: L4dSpendCaps): L4dSpendLedger {
         provider.spentCny += input.costCny;
         state.total.spentCny += input.costCny;
       }
+      recordBreaches(state, reservation.provider, reservation.phase);
       state.updatedAt = new Date().toISOString();
       await writeState(path, state);
     }),
@@ -236,8 +252,13 @@ function ledgerFor(path: string, caps: L4dSpendCaps): L4dSpendLedger {
       provider.calls += calls;
       state.total.spentCny += input.costCny;
       state.total.calls += calls;
+      recordBreaches(state, input.provider, 'external');
       state.updatedAt = new Date().toISOString();
       await writeState(path, state);
+      const breaches = state.breaches.filter(breach => breach.provider === input.provider && breach.phase === 'external');
+      if (breaches.length > 0) {
+        throw new Error(`L4D_SPEND_LEDGER_EXTERNAL_CAP_EXCEEDED_RECORDED:${input.provider}`);
+      }
     }),
     snapshot: () => readState(path),
     reconcileOpenReservations: () => withLock(path, async () => {
@@ -266,6 +287,32 @@ function emptyUsage(): L4dSpendProviderState {
   return { spentCny: 0, reservedCny: 0, calls: 0, unknownCny: 0, unknownCalls: 0 };
 }
 
+function recordBreaches(state: L4dSpendLedgerState, providerName: string, phase: string): void {
+  const providerCap = state.caps.providers[providerName]!;
+  const provider = state.providers[providerName]!;
+  const at = new Date().toISOString();
+  if (!providerCap.unlimited && providerCap.maxCny !== null && provider.spentCny > providerCap.maxCny) {
+    state.breaches.push({
+      at,
+      provider: providerName,
+      kind: 'PROVIDER',
+      capCny: providerCap.maxCny,
+      actualCny: provider.spentCny,
+      phase,
+    });
+  }
+  if (!state.caps.totalUnlimited && state.caps.totalCny !== null && state.total.spentCny > state.caps.totalCny) {
+    state.breaches.push({
+      at,
+      provider: providerName,
+      kind: 'TOTAL',
+      capCny: state.caps.totalCny,
+      actualCny: state.total.spentCny,
+      phase,
+    });
+  }
+}
+
 function assertCaps(actual: L4dSpendCaps, expected: L4dSpendCaps): void {
   if (JSON.stringify(actual) !== JSON.stringify(expected)) {
     throw new Error('L4D_SPEND_LEDGER_CAPS_MISMATCH');
@@ -279,6 +326,7 @@ async function readState(path: string): Promise<L4dSpendLedgerState> {
     throw new Error('L4D_SPEND_LEDGER_SCHEMA_INVALID');
   }
   if (!state.providers || !state.total || !state.reservations) throw new Error('L4D_SPEND_LEDGER_SCHEMA_INVALID');
+  if (!Array.isArray(state.breaches)) state.breaches = [];
   return state;
 }
 

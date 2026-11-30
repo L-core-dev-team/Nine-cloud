@@ -101,6 +101,41 @@ describe('L4d cross-journal spend ledger', () => {
     }
   });
 
+  it('records an external over-cap charge, then blocks the next run', async () => {
+    const path = await tempPath();
+    try {
+      await initSpendLedger({ path, caps });
+      const ledger = await openSpendLedger(path, caps);
+      await expect(ledger.recordExternal({ provider: 'openai', costCny: 5.5, note: 'external probe overrun' }))
+        .rejects.toThrow('L4D_SPEND_LEDGER_EXTERNAL_CAP_EXCEEDED_RECORDED:openai');
+      const state = await readSpendLedgerState(path);
+      expect(state.providers.openai?.spentCny).toBe(5.5);
+      expect(state.breaches).toHaveLength(1);
+      expect(state.breaches[0]?.kind).toBe('PROVIDER');
+      await expect(openSpendLedger(path, caps)).rejects.toThrow('L4D_SPEND_LEDGER_BREACH_PRESENT:1');
+    } finally {
+      await rm(join(path, '..'), { recursive: true, force: true });
+    }
+  });
+
+  it('records an actual settlement overrun and stops further reservations', async () => {
+    const path = await tempPath();
+    try {
+      await initSpendLedger({ path, caps });
+      const ledger = await openSpendLedger(path, caps);
+      const reservation = await ledger.reserve({ provider: 'openai', estimateCny: 1, phase: 'formal' });
+      await ledger.settle({ id: reservation.id, costCny: 6 });
+      const state = await readSpendLedgerState(path);
+      expect(state.providers.openai?.spentCny).toBe(6);
+      expect(state.breaches).toHaveLength(1);
+      await expect(ledger.reserve({ provider: 'openai', estimateCny: 0.1, phase: 'formal' }))
+        .rejects.toThrow('L4D_SPEND_LEDGER_BREACH_PRESENT:1');
+      await expect(openSpendLedger(path, caps)).rejects.toThrow('L4D_SPEND_LEDGER_BREACH_PRESENT:1');
+    } finally {
+      await rm(join(path, '..'), { recursive: true, force: true });
+    }
+  });
+
   it('rejects a ledger whose frozen caps have drifted', async () => {
     const path = await tempPath();
     try {

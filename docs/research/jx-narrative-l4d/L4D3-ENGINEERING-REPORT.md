@@ -41,6 +41,7 @@
 - 响应后按 usage 结算；`OUTCOME_UNKNOWN` / transport error 按预留上限计入已花费与 `unknownCny`；
 - 文件锁 + 原子替换，防止并发进程同时读取旧余额；
 - 崩溃留下的 reservation 会阻止下一次运行，必须 `reconcile`，不能删账本重置；
+- 实际结算或外部补记超过 provider/total 上限时写入 `breaches`，并阻止同进程后续预留与下一次运行；不能静默超限；
 - caps 不一致直接拒绝；provider 之间不共享额度；
 - 2026-11-30 的 OpenAI/DeepSeek 合成探测费用已作为 opening spend 写入账本。
 
@@ -102,8 +103,8 @@
 本地已验证：
 
 - `tsc -p apps/api/tsconfig.json --noEmit` 通过；
-- `vitest run apps/api/src/narrative-engine/experiment`：**4 文件 / 46 测试通过**（含新增 5 个 spend-ledger 测试与 2 个 recorder 集成测试）；
-- `vitest run src/narrative-engine`：**17 文件 / 172 测试通过**；
+- `vitest run apps/api/src/narrative-engine/experiment`：**4 文件 / 48 测试通过**（含新增 7 个 spend-ledger 测试与 2 个 recorder 集成测试）；
+- `vitest run src/narrative-engine`：**17 文件 / 174 测试通过**；
 - `vitest run packages/domain/src/provider-protocol.test.ts`：**3 测试通过**（OpenAI reasoning、DeepSeek thinking、Gemini thinkingLevel 请求形状）；
 - 全 API 测试：**67 文件 / 601 通过 / 99 跳过**；修复了 provider 协议改动导致既有 Luna card 请求不再发送 `reasoning_effort:"none"` 的回归，保留原行为并允许显式覆盖；
 - 零成本 mock 主实验 48 行、长局 72 行，总费用 0，`COMPLETE_UNREVIEWED`；

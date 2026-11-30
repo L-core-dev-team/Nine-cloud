@@ -71,6 +71,7 @@ $ledger = 'D:\jx-narrative-l4d-run-input-20261130\L4D3-SPEND-LEDGER.json'
 
 - 每次 provider 请求先在账本中预留最坏估算；响应后结算实际 usage，若结果未知则按预留上限记为 `unknown` 已花费。
 - 进程崩溃留下的 reservation 会阻止下一次运行；先运行 `reconcile --path $ledger`，把未知预留转为已花费，禁止直接删账本重跑。
+- 实际结算或外部补记超过 provider/total 上限时，账本写入 `breaches` 并立即阻止同一进程的后续预留与下一次运行；先人工检查，不能删账本掩盖。
 - `--spend-ledger` 是 formal / pilot / long 与 `l4d:audit --live` 的必填参数；缺失即 `L4D_SPEND_LEDGER_REQUIRED`。
 - 共享账本只约束本项目发出的请求；供应商实际账单、税费、汇率和并发侧扣费仍以 provider 为准。
 
