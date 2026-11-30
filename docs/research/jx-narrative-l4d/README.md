@@ -26,7 +26,7 @@
 - 独立题库：`D:\jx-narrative-l4d-holdout-20261130`（34 文件冻结，24+3 题，8 轨迹/50 场，V-dev 12，V-final 12）。
 - 私有运行输入：`D:\jx-narrative-l4d-run-input-20261130`（仓库外）。
 - 旧 v3 冻结候选：`36866b...` 锚定 `4c53276c`，已失效；`b2a0aa...` 锚定 `6e0e108c`，也因 L4d.5 的 prompt 契约修复与 Hydrogen 配置更新而失效。不得用于正式实验。
-- 当前候选：仓库外 `L4D5-FREEZE-CANDIDATE.json` / `L4D5-FREEZE-CANDIDATE-HANDOFF.md`，SHA `7c56e02dd4eb82cf5320ac715ff71a171b32a14116e79e26b20ca0cef4f2192d`，锚定 `e51dcf24`，状态仍为 `CANDIDATE_NOT_APPROVED`；负责人批准前不得运行正式实验。
+- 当前候选：仓库外 `L4D5-FREEZE-CANDIDATE.json` / `L4D5-FREEZE-CANDIDATE-HANDOFF.md`；候选 SHA、`code.commit` 与门禁状态以交接文件为准，负责人批准前保持 `CANDIDATE_NOT_APPROVED`，不得运行正式实验。
 - 跨 journal 预算账本：`D:\jx-narrative-l4d-run-input-20261130\L4D3-SPEND-LEDGER.json`；两次真实合成探测费用与 E4a 探索费用（¥1.302249，100 次）均记录在同一账本，E4a 条目标注 `adoptionEligible=false`，不得把探索费用当作正式实验费用。
 - 正式题面：**已接收并私有适配**；正式主实验：**未发生**。
 - #140 仍为 Draft / UNSTABLE / verify 失败，不得声称已修复。
