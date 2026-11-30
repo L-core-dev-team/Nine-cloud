@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "freezeId": "L4D3-ENGINEERING-2026-11-30",
   "status": "ENGINEERING_READY_PENDING_CREDENTIALS_AND_APPROVAL",
-  "generatedAt": "2026-11-30T12:17:21.526Z",
+  "generatedAt": "2026-11-30T12:24:22.460Z",
   "snapshotOf": "repository files at the commit containing this file; formal freeze candidate is generated after that commit",
   "repository": "https://github.com/L-core-dev-team/Nine-cloud",
   "pullRequest": "https://github.com/L-core-dev-team/Nine-cloud/pull/142",
@@ -119,7 +119,10 @@
       "FREEZE_STATUS",
       "APPROVER_REQUIRED",
       "APPROVAL_TIME_REQUIRED"
-    ]
+    ],
+    "apiTestFiles": 66,
+    "apiTests": 593,
+    "apiSkipped": 99
   },
   "codeFiles": {
     "apps/api/src/narrative-engine/prompt.ts": "f29fd53bf7ce313188c8d96d7da99b09e47ae7d360caba824942691d5f0eba2d",
@@ -133,7 +136,7 @@
     "apps/api/src/narrative-engine/experiment/l4d-semantic-auditor.ts": "08d59d62543f5ffbca5648f92884c219ceacec840b85dd9aa900399832d93dcf",
     "apps/api/scripts/narrative-engine/l4d-run.ts": "935776ad916dcaa01f7816de39b9e919a3430b7163f67d2cc2f66f1a2cd5eff9",
     "packages/domain/src/provider-http.ts": "16e75b142c0e6333281c7618ed47e2664b4992d30ab6fa75da63b96bed64a584",
-    "packages/domain/src/provider-protocol.ts": "549300d195739ca0c4a7fe475b76afca39aea9836d07c453dce97f6ec5bcd47c"
+    "packages/domain/src/provider-protocol.ts": "42ac4d2e6ffa1f6151f170057641b2a12f42f0eb12f0d2d52f125f57f15d0a96"
   },
   "notes": [
     "This freeze covers the engineering candidate only; it is not a claim that the formal experiment ran.",

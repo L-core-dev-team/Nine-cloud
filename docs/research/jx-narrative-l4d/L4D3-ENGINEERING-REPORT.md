@@ -93,6 +93,7 @@
 - `vitest run src/narrative-engine/experiment`：**3 文件 / 38 测试通过**；
 - `vitest run src/narrative-engine`：**16 文件 / 164 测试通过**；
 - `vitest run packages/domain/src/provider-protocol.test.ts`：**3 测试通过**（OpenAI reasoning、DeepSeek thinking、Gemini thinkingLevel 请求形状）；
+- 全 API 测试：**66 文件 / 593 通过 / 99 跳过**；修复了 provider 协议改动导致既有 Luna card 请求不再发送 `reasoning_effort:"none"` 的回归，保留原行为并允许显式覆盖；
 - 零成本 mock 主实验 48 行、长局 72 行，总费用 0，`COMPLETE_UNREVIEWED`；
 - `l4d:admission` 在无 Key 环境返回 `NO_CREDENTIALS`，不发起任何网络请求；报告不含 Key 值；
 - 覆盖新增负例：

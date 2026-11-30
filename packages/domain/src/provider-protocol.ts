@@ -43,7 +43,7 @@ export function createProviderTransport(config:ProviderConfig,env:Record<string,
    else if(config.protocol==='anthropic-messages') body={model:config.model,system:input.system,messages:turns,...sample,max_tokens:input.maxOutputTokens,stream:false};
    else if(config.model==='gpt-6-luna') {
     body={model:config.model,messages:[{role:'developer',content:input.system},...turns],
-     ...(config.reasoning===undefined?{}:{reasoning_effort:config.reasoning}),max_completion_tokens:input.maxOutputTokens,store:false,stream:false};
+     reasoning_effort:config.reasoning??'none',max_completion_tokens:input.maxOutputTokens,store:false,stream:false};
    }
    else body={model:config.model,messages:[{role:'system',content:input.system},...turns],...sample,...thinkingBody,...(config.reasoning===undefined?{}:{reasoning_effort:config.reasoning}),...(config.reasoning===undefined?{max_tokens:input.maxOutputTokens}:{max_completion_tokens:input.maxOutputTokens}),stream:false};
   }
