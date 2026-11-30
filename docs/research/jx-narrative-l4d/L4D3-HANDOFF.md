@@ -12,7 +12,7 @@
 - 私有输入：`D:\jx-narrative-l4d-run-input-20261130\`
 - 独立题库：`D:\jx-narrative-l4d-holdout-20261130\`
 - 正式付费运行：**未授权、未发生**；当前无任何 API Key，`l4d:admission` 未运行。
-- L4d.3 改动已通过本地 typecheck、37 项 experiment 测试与 163 项 narrative 测试；提交/CI 以 PR 最新记录为准，不以本文件的手写 SHA 为准。
+- L4d.3 改动已通过本地 typecheck、38 项 experiment 测试与 164 项 narrative 测试；提交/CI 以 PR 最新记录为准，不以本文件的手写 SHA 为准。
 
 ## 2. 模型与预算（待书面批准）
 
@@ -97,3 +97,10 @@ $env:PATH = 'C:\Program Files\nodejs;' + $env:PATH
 - 模板：`docs/research/jx-narrative-l4d/L4D-FORMAL-CONFIG-TEMPLATE.json`
 
 当前停在 **READY_FOR_CREDENTIALS / READY_FOR_APPROVAL**。实现方不发起未授权付费请求。
+
+## 9. 本轮冻结事实（2026-11-30）
+
+- 代码提交以 PR #142 的最终 head 为准；候选必须锚定该 head，生成后不得再提交任何改动。
+- v3 冻结候选：仓库外私有文件 `L4D3-FREEZE-CANDIDATE.json`，SHA-256、字节数和状态记录在 `L4D3-FREEZE-CANDIDATE-HANDOFF.md`。
+- 候选为 `CANDIDATE_NOT_APPROVED` 时，门禁实测只报 `FREEZE_STATUS,APPROVER_REQUIRED,APPROVAL_TIME_REQUIRED`；无模型、审计器、预注册、题面或 runner 漂移，未发请求、未产生费用。
+- 旧 L4d.2 候选 `c8a3059c...` 只适用于旧 head，不得用于本提交。

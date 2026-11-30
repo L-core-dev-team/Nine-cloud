@@ -81,6 +81,7 @@ describe('L4d formal freeze gate', () => {
     ['prompt drift', (_f: L4dFormalFreeze, a: L4dFormalActual) => { a.promptTemplateSha256 = H('9'); }, 'PROMPT_SHA'],
     ['runner drift', (_f: L4dFormalFreeze, a: L4dFormalActual) => { a.runnerSourceSha256 = H('9'); }, 'RUNNER_SOURCE_SHA'],
     ['model drift', (_f: L4dFormalFreeze, a: L4dFormalActual) => { a.models = [a.models[0]!, { ...a.models[1]!, temperature: 0.1 }]; }, 'MODEL_CONFIG'],
+    ['auditor sampling drift', (_f: L4dFormalFreeze, a: L4dFormalActual) => { a.auditor = { ...a.auditor, temperature: 0.2 }; }, 'AUDITOR_CONFIG'],
     ['budget drift', (_f: L4dFormalFreeze, a: L4dFormalActual) => { a.budget = { ...a.budget, totalCny: 11 }; }, 'BUDGET'],
     ['seed drift', (_f: L4dFormalFreeze, a: L4dFormalActual) => { a.seed = 1; }, 'SEED'],
     ['arm drift', (_f: L4dFormalFreeze, a: L4dFormalActual) => { a.arms = ['A', 'B']; }, 'ARMS'],

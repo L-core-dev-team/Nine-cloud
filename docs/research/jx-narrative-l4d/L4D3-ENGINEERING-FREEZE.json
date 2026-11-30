@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 3,
+  "freezeId": "L4D3-ENGINEERING-2026-11-30",
+  "status": "ENGINEERING_READY_PENDING_CREDENTIALS_AND_APPROVAL",
+  "generatedAt": "2026-11-30T12:17:21.526Z",
+  "snapshotOf": "repository files at the commit containing this file; formal freeze candidate is generated after that commit",
+  "repository": "https://github.com/L-core-dev-team/Nine-cloud",
+  "pullRequest": "https://github.com/L-core-dev-team/Nine-cloud/pull/142",
+  "branch": "narrative/jx-narrative-l4d",
+  "preRegistration": {
+    "path": "docs/research/jx-narrative-l4d/L4D-PREREGISTRATION.md",
+    "sha256": "cbcc8b265e73542a7349a5ded47765614e05a071343065bac0c2edb7e188bc00",
+    "bytes": 14067
+  },
+  "archivePreregistration": {
+    "path": "docs/research/jx-narrative-l4d/L4D-PREREGISTRATION-V2-ARCHIVE.md",
+    "sha256": "c66b1b556aa32d8c51b2fb2f31888378c1de45c18f38d96e37e1bf133cf997f8"
+  },
+  "modelCandidates": {
+    "path": "docs/research/jx-narrative-l4d/L4D-MODEL-CANDIDATES.json",
+    "sha256": "380c470317de89dfe48abe0ca161fabf5f1b486a518c61285df8f913823b7efa"
+  },
+  "auditorCandidate": {
+    "path": "docs/research/jx-narrative-l4d/L4D-AUDITOR-CANDIDATE.json",
+    "sha256": "889b4eea95856ca4c2b57ec0c3412ca84265b260fcac1dbfbf1806139a7d954e"
+  },
+  "formalConfigTemplate": {
+    "path": "docs/research/jx-narrative-l4d/L4D-FORMAL-CONFIG-TEMPLATE.json",
+    "sha256": "f977089b642b45c06c46b82ac7d1e7c892cd74579c37067594e0389e0558fb4d",
+    "status": "DRAFT_NOT_RUNNABLE"
+  },
+  "freezeCandidate": {
+    "location": "OUTSIDE_REPOSITORY_PRIVATE",
+    "file": "L4D3-FREEZE-CANDIDATE.json",
+    "status": "GENERATED_AFTER_COMMIT_NOT_APPROVED",
+    "gateExpectation": "FREEZE_STATUS,APPROVER_REQUIRED,APPROVAL_TIME_REQUIRED_ONLY"
+  },
+  "privateInputs": {
+    "formalTaskset": {
+      "location": "OUTSIDE_REPOSITORY_PRIVATE",
+      "sha256": "d62c2388e241bb169dde43f43f5901695779c64b3a6f15048ce9cd4cbd19fa15",
+      "canonicalSha256": "e844b82bc368c05a93c1ce15633b83c4c4b610cb8f5804c53942339302a39af8",
+      "taskCount": 24
+    },
+    "reserveTaskset": {
+      "location": "OUTSIDE_REPOSITORY_PRIVATE",
+      "sha256": "a2637b9dff9e81cdba2a938b95c9f88544d2f9b5bfd5cf3e0f5b7b16f1a1d6c9",
+      "taskCount": 3
+    },
+    "vdev": {
+      "sha256": "03990e1d7cfaaab725e884af533d3809005fc3a0bdcf4fba3439074698867291",
+      "canonicalSha256": "09c14b27e3e411480af2ec9abe647e5562b5ca7c31ab8676506b97413ee98246"
+    },
+    "vfinal": {
+      "sha256": "c21764edd5aedf46016df48d4febe7b2c56445c97b6f6bd2677647ca07fca438",
+      "canonicalSha256": "5e7e045696eb4cc66f54a819f26d31a4c05f39c0ad58f0748732690d5ed93441"
+    }
+  },
+  "providerBudgets": {
+    "openai": {
+      "currency": "CNY",
+      "maxCny": 5,
+      "maxCalls": null
+    },
+    "deepseek": {
+      "currency": "CNY",
+      "unlimited": true,
+      "maxCny": null,
+      "maxCalls": null
+    },
+    "google": {
+      "currency": "CNY",
+      "maxCny": 5,
+      "maxCalls": null
+    }
+  },
+  "totalBudget": {
+    "currency": "CNY",
+    "maxCny": null,
+    "totalUnlimited": true
+  },
+  "callLimits": {
+    "total": 660,
+    "generation": 300,
+    "runtimeAudit": 180,
+    "evaluationAudit": 180
+  },
+  "credentials": {
+    "status": "NOT_PROVIDED",
+    "expectedEnv": [
+      "NARRATIVE_KEY_L4D_M1",
+      "NARRATIVE_KEY_L4D_M2",
+      "NARRATIVE_KEY_L4D_AUDITOR"
+    ],
+    "inputScript": "scripts/l4d-credentials.ps1"
+  },
+  "paidAuthorizationCny": 0,
+  "formalExperiment": {
+    "status": "NOT_STARTED",
+    "taskset": "PRIVATE_ADAPTED_NOT_RUN",
+    "apiKeys": "NOT_PROVIDED",
+    "independentAuditorModel": "NOT_VERIFIED",
+    "independentReviewers": "NOT_ASSIGNED",
+    "independentOperator": "NOT_ASSIGNED",
+    "independentApprover": "NOT_ASSIGNED"
+  },
+  "verifiedResult": {
+    "typecheck": "PASS",
+    "experimentTestFiles": 3,
+    "experimentTests": 38,
+    "narrativeTestFiles": 16,
+    "narrativeTests": 164,
+    "providerProtocolTests": 3,
+    "mockMainRows": 48,
+    "mockLongRows": 72,
+    "mockAuditorStatus": "COMPLETE_UNREVIEWED",
+    "generationCny": 0,
+    "gateCandidateErrors": [
+      "FREEZE_STATUS",
+      "APPROVER_REQUIRED",
+      "APPROVAL_TIME_REQUIRED"
+    ]
+  },
+  "codeFiles": {
+    "apps/api/src/narrative-engine/prompt.ts": "f29fd53bf7ce313188c8d96d7da99b09e47ae7d360caba824942691d5f0eba2d",
+    "apps/api/src/narrative-engine/semantic.ts": "b49442ac8af462226194c327929a3adc8bbe5d6ceae07aaeac652a8d2128cf3f",
+    "apps/api/src/narrative-engine/engine.ts": "b68e959db9f19503db1bbc18dc9fbb112e1873f08787b8c39d7ecead727467de",
+    "apps/api/src/narrative-engine/experiment/l4d-contract.ts": "c6ce29c0591decc21fb7c08d8389d5ff6bb9285cdce176eaee1bffcac1ad5e53",
+    "apps/api/src/narrative-engine/experiment/l4d-recording.ts": "3bd8dc559f884a525c97ad0e0897a93504e048e553d8afdc580ead49efb7fffa",
+    "apps/api/src/narrative-engine/experiment/l4d-runner.ts": "ca17d649bafd3718f71748f8d4e7a3a7dc103cc52cfbb5cf5435489b4cf24c78",
+    "apps/api/src/narrative-engine/experiment/l4d-freeze.ts": "8159af73753f9525de0fe966454513bfccd92f8df5a9e22351bac38194ae58d1",
+    "apps/api/src/narrative-engine/experiment/l4d-gate.ts": "adf79b35e7acc10df28f773c661b565d2059a7447676f115fff6d2259b12f9a4",
+    "apps/api/src/narrative-engine/experiment/l4d-semantic-auditor.ts": "08d59d62543f5ffbca5648f92884c219ceacec840b85dd9aa900399832d93dcf",
+    "apps/api/scripts/narrative-engine/l4d-run.ts": "935776ad916dcaa01f7816de39b9e919a3430b7163f67d2cc2f66f1a2cd5eff9",
+    "packages/domain/src/provider-http.ts": "16e75b142c0e6333281c7618ed47e2664b4992d30ab6fa75da63b96bed64a584",
+    "packages/domain/src/provider-protocol.ts": "549300d195739ca0c4a7fe475b76afca39aea9836d07c453dce97f6ec5bcd47c"
+  },
+  "notes": [
+    "This freeze covers the engineering candidate only; it is not a claim that the formal experiment ran.",
+    "The mock auditor scores are fixtures, not real model accuracy.",
+    "A/B/C literary superiority is not established.",
+    "Formal task text, API keys, budget authorization, auditor model verification, reviewers and operator remain external inputs.",
+    "The runner gate cannot absolutely control external provider billing; provider-side invoices remain authoritative."
+  ]
+}

@@ -62,7 +62,11 @@
     "narrativeTests": 132,
     "l4dTests": 6,
     "mainRows": 48,
-    "longRows": [36, 240, 360],
+    "longRows": [
+      36,
+      240,
+      360
+    ],
     "generationCny": 0,
     "auditorStatus": "FIXTURE_ONLY"
   },
@@ -82,5 +86,8 @@
     "The mock auditor fixture scores are oracle fixtures, not real model accuracy.",
     "A/B/C literary superiority is not established.",
     "Formal task text, API keys, budget authorization, auditor model, reviewers and operator remain external inputs."
-  ]
+  ],
+  "supersededBy": "docs/research/jx-narrative-l4d/L4D3-ENGINEERING-FREEZE.json",
+  "supersededAt": "2026-11-30T04:20:00Z",
+  "historicalNote": "L4d.1 engineering snapshot retained for history only; use L4D3-ENGINEERING-FREEZE.json for the current L4d.3 commit and hashes."
 }

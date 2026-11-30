@@ -6,7 +6,7 @@
 ## 先读顺序
 
 1. [L4d.3 交接](L4D3-HANDOFF.md)：当前状态、凭据入口、下一步命令与停止点。
-2. [L4d.3 工程报告](L4D3-ENGINEERING-REPORT.md)：模型替换、provider 预算、门禁、负例、未完成项。
+2. [L4d.3 工程报告](L4D3-ENGINEERING-REPORT.md)：模型替换、provider 预算、门禁、负例、未完成项；[工程冻结快照](L4D3-ENGINEERING-FREEZE.json)记录当前 commit 与文件哈希。
 3. [预注册方案 v3](L4D-PREREGISTRATION.md)：臂、题量、P3、ITT、统计、外推边界。
 4. [预注册修订记录](L4D-PREREGISTRATION-REVISION.md)：v1→v2→v3 原因与旧 SHA；[v2 原文存档](L4D-PREREGISTRATION-V2-ARCHIVE.md)。
 5. [成本预算表 v3](L4D-COST-BUDGET.md)：分供应商预算、最低/最坏费用、可行规模、降级方案。
@@ -21,10 +21,11 @@
 ## 当前冻结
 
 - 分支：`narrative/jx-narrative-l4d`（Draft PR #142，stacked 在 `narrative/jx-narrative-l4c-integration` 上，不合并 main）。
-- L4d.2 旧 head：`f5d56da8d1d395fb5ae5d22ea324f17f93eaf536`；L4d.3 提交后将更新。
+- 当前代码提交：以 PR #142 最新 head 为准；L4d.2 旧 head 仅作历史。
 - 独立题库：`D:\jx-narrative-l4d-holdout-20261130`（34 文件冻结，24+3 题，8 轨迹/50 场，V-dev 12，V-final 12）。
 - 私有运行输入：`D:\jx-narrative-l4d-run-input-20261130`（仓库外）。
 - 旧 v2 冻结候选：`c8a3059c...`，只适用于旧 head，**不能**用于 L4d.3。
+- 新 v3 冻结候选：仓库外私有文件，锚定最终 PR head；SHA/字节数见仓库外 `L4D3-FREEZE-CANDIDATE-HANDOFF.md`。status `CANDIDATE_NOT_APPROVED`，门禁只报批准三项，尚未批准。
 - 正式题面：**已接收并私有适配**；正式付费：**未授权、未发生**。
 - #140 仍为 Draft / UNSTABLE / verify 失败，不得声称已修复。
 - #129 仍为 `NOT_ADOPTED`，本阶段未复用其私有题面。

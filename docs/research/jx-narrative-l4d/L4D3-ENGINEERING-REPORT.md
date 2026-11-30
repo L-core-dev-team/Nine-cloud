@@ -90,8 +90,8 @@
 本地已验证：
 
 - `tsc -p apps/api/tsconfig.json --noEmit` 通过；
-- `vitest run src/narrative-engine/experiment`：**3 文件 / 37 测试通过**；
-- `vitest run src/narrative-engine`：**16 文件 / 163 测试通过**；
+- `vitest run src/narrative-engine/experiment`：**3 文件 / 38 测试通过**；
+- `vitest run src/narrative-engine`：**16 文件 / 164 测试通过**；
 - `vitest run packages/domain/src/provider-protocol.test.ts`：**3 测试通过**（OpenAI reasoning、DeepSeek thinking、Gemini thinkingLevel 请求形状）；
 - 零成本 mock 主实验 48 行、长局 72 行，总费用 0，`COMPLETE_UNREVIEWED`；
 - `l4d:admission` 在无 Key 环境返回 `NO_CREDENTIALS`，不发起任何网络请求；报告不含 Key 值；
@@ -105,7 +105,21 @@
   - provider 预算表数量不足被 gate 拒绝；
   - 续跑 binding 包含预算与推理配置，漂移会被拒绝。
 
-尚未完成：全仓测试、真实 CI、真实 Key 准入、18 场先导、V-dev/V-final、正式 144 场。
+### 3.1 v3 冻结候选的“只缺批准”核验
+
+在候选生成后，用正式 runner 的实际参数（同一 taskset、manifest、模型/auditor 配置、V 集、UNLIMITED 总预算、2.5+2.5 阶段预算、660 调用上限）对候选执行门禁，输出**恰好**为：
+
+```text
+L4D_FORMAL_GATE_REJECTED:FREEZE_STATUS,APPROVER_REQUIRED,APPROVAL_TIME_REQUIRED
+```
+
+没有出现 `AUDITOR_CONFIG`、`MODEL_CONFIG`、`PREREGISTRATION`、`RUNNER_SOURCE`、`TASKSET` 等其他漂移错误。这证明候选当前只缺“状态改为批准、批准者、批准时间”三项，模型、审计器、采样、预算、题面、预注册和代码哈希均已对齐。
+
+该核验过程中 runner 在 gate 阶段退出，未读取 API Key、未发起任何网络请求、未产生费用。
+
+**冻结候选的提交锚定规则**：候选必须生成于最终代码提交之后；任何后续 commit 都会改变 HEAD，使候选的 `code.commit` 失效。因此候选文件、其 SHA、字节数与最终 CI 结果记录在仓库外私有交接文件 `L4D3-FREEZE-CANDIDATE-HANDOFF.md`，不再写入本仓库的后续 commit。正式运行必须使用候选所锚定的那个 commit 的干净工作树。
+
+尚未完成：全仓测试、真实 Key 准入、18 场先导、V-dev/V-final、正式 144 场。
 
 ## 4. 与正式实验科学性的关系
 
