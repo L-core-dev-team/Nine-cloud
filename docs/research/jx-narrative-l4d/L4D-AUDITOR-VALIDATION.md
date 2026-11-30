@@ -1,6 +1,7 @@
 # 独立语义 auditor 验证方案
 
-> 状态：内置夹具已冻结；独立出题者交付 V-dev 12 / V-final 12；**尚未进行真实模型验证**。
+> 状态：内置夹具已冻结；独立出题者交付 V-dev 12 / V-final 12；**尚未进行真实模型验证**。2026-11-30 Gemini 凭据返回 `401 UNAUTHENTICATED`，V-dev/V-final 阻塞；不得用 DeepSeek 自审替代。
+> live 运行必须传 `--spend-ledger`，与先导/正式共享 Gemini ¥5 累计上限。
 > 内置夹具报告：[`evidence/auditor-fixture-report.json`](evidence/auditor-fixture-report.json)。
 > 独立 V 集：`D:\jx-narrative-l4d-holdout-20261130\05-语义审查验证集\V-dev.json`、`V-final.json`（仓库外，不入库）。
 

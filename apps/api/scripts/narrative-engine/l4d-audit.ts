@@ -19,6 +19,7 @@ import { L4D_AUDITOR_CASES, fixtureAuditorFor } from '../../src/narrative-engine
 import { freezeAuditorValidation, verifyAuditorFreeze, writeAuditorFreeze } from '../../src/narrative-engine/experiment/l4d-auditor-freeze.js';
 import { convertHoldoutAuditorCases } from '../../src/narrative-engine/experiment/l4d-holdout.js';
 import { assertOutsideRepo } from '../../src/narrative-engine/experiment/l4d-packet.js';
+import { openSpendLedger } from '../../src/narrative-engine/experiment/l4d-spend-ledger.js';
 
 const repoRoot = resolve(fileURLToPath(new URL('../../../../', import.meta.url)));
 const argv = process.argv.slice(2);
@@ -88,6 +89,9 @@ if (flag('live')) {
   const maxCost = Number(value('max-cost') ?? '0');
   if (!Number.isFinite(maxCost) || maxCost <= 0) throw new Error('L4D_AUDITOR_BUDGET_REQUIRED');
   if (!raw.provider || !raw.budget) throw new Error('L4D_AUDITOR_PROVIDER_BUDGET_REQUIRED');
+  const spendLedgerPath = value('spend-ledger');
+  if (!spendLedgerPath) throw new Error('L4D_SPEND_LEDGER_REQUIRED');
+  const sharedSpendLedger = await openSpendLedger(assertOutsideRepo(spendLedgerPath, repoRoot));
   recorder = createCallRecorder({
     price: raw.price,
     maxCostCny: maxCost,
@@ -105,6 +109,7 @@ if (flag('live')) {
         },
       },
     },
+    sharedSpendLedger,
     now: () => new Date(),
   });
   budget = maxCost;

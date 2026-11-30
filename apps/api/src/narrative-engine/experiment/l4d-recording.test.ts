@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createCallRecorder, type L4dBudgetLedger, type L4dPrice } from './l4d-recording.js';
+import type { L4dSpendLedger } from './l4d-spend-ledger.js';
 
 const price: L4dPrice = { inputCnyPerMTok: 1, outputCnyPerMTok: 1, sourceUrl: 'https://example.invalid', verifiedOn: '2026-11-30' };
 const body = (chars: number) => JSON.stringify({ model: 'm', max_tokens: 50, messages: [{ role: 'user', content: 'x'.repeat(chars) }] });
@@ -89,5 +90,74 @@ describe('L4d shared budget ledger', () => {
     await expect(recorder.fetch('https://example.invalid', { method: 'POST', body: body(10) }))
       .rejects.toThrow('L4D_PROVIDER_UNCONFIGURED:openai');
     expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it('reserves and settles against the cross-journal ledger', async () => {
+    const reserve = vi.fn(async () => ({ id: 'r1' }));
+    const settle = vi.fn(async () => undefined);
+    const sharedSpendLedger = {
+      path: 'external',
+      caps: { currency: 'CNY', totalCny: null, totalUnlimited: true, providers: {} },
+      reserve,
+      settle,
+      recordExternal: vi.fn(),
+      snapshot: vi.fn(),
+      reconcileOpenReservations: vi.fn(),
+    } satisfies L4dSpendLedger;
+    const fetchSpy = vi.fn(okFetch());
+    const ledger: L4dBudgetLedger = {
+      spentCny: 0,
+      sentCalls: 0,
+      maxTotalCny: null,
+      maxCalls: null,
+      providers: { openai: { maxCny: 5, maxCalls: null, unlimited: false, spentCny: 0, sentCalls: 0 } },
+    };
+    const recorder = createCallRecorder({
+      fetchImpl: fetchSpy,
+      price,
+      maxCostCny: null,
+      provider: 'openai',
+      ledger,
+      sharedSpendLedger,
+    });
+    await recorder.fetch('https://example.invalid', { method: 'POST', body: body(10) });
+    expect(reserve).toHaveBeenCalledWith(expect.objectContaining({ provider: 'openai', phase: 'generation' }));
+    expect(settle).toHaveBeenCalledWith({ id: 'r1', costCny: 0.00015 });
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it('stops before transport when the cross-journal ledger refuses a reservation', async () => {
+    const reserve = vi.fn(async () => { throw new Error('L4D_SPEND_LEDGER_PROVIDER_BUDGET_STOP:openai'); });
+    const settle = vi.fn(async () => undefined);
+    const sharedSpendLedger = {
+      path: 'external',
+      caps: { currency: 'CNY', totalCny: null, totalUnlimited: true, providers: {} },
+      reserve,
+      settle,
+      recordExternal: vi.fn(),
+      snapshot: vi.fn(),
+      reconcileOpenReservations: vi.fn(),
+    } satisfies L4dSpendLedger;
+    const fetchSpy = vi.fn(okFetch());
+    const ledger: L4dBudgetLedger = {
+      spentCny: 0,
+      sentCalls: 0,
+      maxTotalCny: null,
+      maxCalls: null,
+      providers: { openai: { maxCny: 5, maxCalls: null, unlimited: false, spentCny: 0, sentCalls: 0 } },
+    };
+    const recorder = createCallRecorder({
+      fetchImpl: fetchSpy,
+      price,
+      maxCostCny: null,
+      provider: 'openai',
+      ledger,
+      sharedSpendLedger,
+    });
+    await expect(recorder.fetch('https://example.invalid', { method: 'POST', body: body(10) }))
+      .rejects.toThrow('L4D_SPEND_LEDGER_PROVIDER_BUDGET_STOP:openai');
+    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(recorder.last()?.status).toBe('NOT_SENT');
+    expect(settle).not.toHaveBeenCalled();
   });
 });

@@ -7,6 +7,7 @@
  * OUTCOME_UNKNOWN in the journal; the runner must never silently resend it.
  */
 import { createHash } from 'node:crypto';
+import type { L4dSpendLedger } from './l4d-spend-ledger.js';
 
 export type L4dPrice = {
   inputCnyPerMTok: number;
@@ -136,6 +137,8 @@ export type CallRecorderOptions = {
   charsPerToken?: number;
   /** Optional shared ledger for a global cost/call ceiling across all phases. */
   ledger?: L4dBudgetLedger;
+  /** Optional cross-journal spend ledger; reservations survive a crashed batch. */
+  sharedSpendLedger?: L4dSpendLedger;
   /** Provider key used for the first call; beginPhase may switch it. */
   provider?: string;
   now?: () => Date;
@@ -221,6 +224,19 @@ export function createCallRecorder(options: CallRecorderOptions): CallRecorder {
       if (callCap !== null && options.ledger!.sentCalls + 1 > callCap) {
         stopBeforeCall('L4D_TOTAL_CALL_STOP_BEFORE_CALL');
       }
+      let sharedReservation: { id: string } | null = null;
+      if (options.sharedSpendLedger) {
+        if (!activeProvider) stopBeforeCall('L4D_SPEND_LEDGER_PROVIDER_REQUIRED');
+        try {
+          sharedReservation = await options.sharedSpendLedger.reserve({
+            provider: activeProvider!,
+            estimateCny: estimate,
+            phase,
+          });
+        } catch (error) {
+          stopBeforeCall(error instanceof Error ? error.message : 'L4D_SPEND_LEDGER_RESERVE_FAILED');
+        }
+      }
       if (options.ledger) options.ledger.sentCalls += 1;
       if (providerScope) providerScope.sentCalls += 1;
       ownSentCalls += 1;
@@ -229,6 +245,9 @@ export function createCallRecorder(options: CallRecorderOptions): CallRecorder {
       try {
         response = await fetchImpl(input, init);
       } catch (error) {
+        if (sharedReservation && options.sharedSpendLedger) {
+          await options.sharedSpendLedger.settle({ id: sharedReservation.id, costCny: null }).catch(() => undefined);
+        }
         const failed: L4dCallRecord = {
           sequence: calls.length + 1,
           phase,
@@ -285,6 +304,13 @@ export function createCallRecorder(options: CallRecorderOptions): CallRecorder {
         error: response.ok ? null : `HTTP_${response.status}`,
       };
       calls.push(record);
+      if (sharedReservation && options.sharedSpendLedger) {
+        try {
+          await options.sharedSpendLedger.settle({ id: sharedReservation.id, costCny: cost });
+        } catch {
+          throw new Error('L4D_SPEND_LEDGER_SETTLE_FAILED');
+        }
+      }
       return response;
     },
     calls,

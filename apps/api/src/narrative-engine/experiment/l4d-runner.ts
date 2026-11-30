@@ -40,6 +40,7 @@ import {
   type L4dPrice,
   type L4dProviderBudget,
 } from './l4d-recording.js';
+import type { L4dSpendLedger } from './l4d-spend-ledger.js';
 
 export type L4dMode = 'main' | 'long';
 
@@ -192,6 +193,8 @@ export type L4dRunnerOptions = {
   auditorProvider?: string;
   /** Formal/pilot runs must pass a gate that verifies the frozen manifest first. */
   formalGate?: () => string[];
+  /** Cross-journal cumulative spend ledger; required by paid CLI modes. */
+  sharedSpendLedger?: L4dSpendLedger;
   /** Long-trajectory tracks; ignored in main mode. */
   longTracks?: readonly L4dLongTrack[];
 };
@@ -233,6 +236,7 @@ export async function runL4dExperiment(options: L4dRunnerOptions): Promise<L4dRu
     if (!options.formalGate) throw new Error('L4D_FORMAL_GATE_REQUIRED');
     const gateErrors = options.formalGate();
     if (gateErrors.length) throw new Error(`L4D_FORMAL_GATE_REJECTED:${gateErrors.join(',')}`);
+    if (!options.sharedSpendLedger) throw new Error('L4D_SPEND_LEDGER_REQUIRED');
   }
   const errors = validateTaskSet(options.taskset, taskSetMode);
   if (errors.length) throw new Error(`L4D_TASKSET_INVALID:${errors.join(',')}`);
@@ -293,6 +297,7 @@ export async function runL4dExperiment(options: L4dRunnerOptions): Promise<L4dRu
     maxCostCny: remainingCny(options.maxCostCny, journal.costs.generationCny),
     maxCalls: remainingCalls(options.maxGenerationCalls, journal.costs.generationCalls),
     ledger,
+    ...(options.sharedSpendLedger ? { sharedSpendLedger: options.sharedSpendLedger } : {}),
     ...(options.now ? { now: options.now } : {}),
   });
   const runtimeAuditRecorder = createCallRecorder({
@@ -301,6 +306,7 @@ export async function runL4dExperiment(options: L4dRunnerOptions): Promise<L4dRu
     maxCostCny: remainingCny(options.runtimeAuditBudgetCny, journal.costs.runtimeAuditCny),
     maxCalls: remainingCalls(options.maxRuntimeAuditCalls, journal.costs.runtimeAuditCalls),
     ledger,
+    ...(options.sharedSpendLedger ? { sharedSpendLedger: options.sharedSpendLedger } : {}),
     ...(options.now ? { now: options.now } : {}),
   });
   const evaluationRecorder = createCallRecorder({
@@ -309,6 +315,7 @@ export async function runL4dExperiment(options: L4dRunnerOptions): Promise<L4dRu
     maxCostCny: remainingCny(options.evaluationAuditBudgetCny, journal.costs.evaluationAuditCny),
     maxCalls: remainingCalls(options.maxEvaluationAuditCalls, journal.costs.evaluationAuditCalls),
     ledger,
+    ...(options.sharedSpendLedger ? { sharedSpendLedger: options.sharedSpendLedger } : {}),
     ...(options.now ? { now: options.now } : {}),
   });
 
@@ -480,6 +487,7 @@ async function runLongExperiment(options: L4dRunnerOptions, arms: readonly L4dAr
     maxCostCny: remainingCny(options.maxCostCny, journal.costs.generationCny),
     maxCalls: remainingCalls(options.maxGenerationCalls, journal.costs.generationCalls),
     ledger,
+    ...(options.sharedSpendLedger ? { sharedSpendLedger: options.sharedSpendLedger } : {}),
     ...(options.now ? { now: options.now } : {}),
   });
   const runtimeAuditRecorder = createCallRecorder({
@@ -488,6 +496,7 @@ async function runLongExperiment(options: L4dRunnerOptions, arms: readonly L4dAr
     maxCostCny: remainingCny(options.runtimeAuditBudgetCny, journal.costs.runtimeAuditCny),
     maxCalls: remainingCalls(options.maxRuntimeAuditCalls, journal.costs.runtimeAuditCalls),
     ledger,
+    ...(options.sharedSpendLedger ? { sharedSpendLedger: options.sharedSpendLedger } : {}),
     ...(options.now ? { now: options.now } : {}),
   });
   const evaluationRecorder = createCallRecorder({
@@ -496,6 +505,7 @@ async function runLongExperiment(options: L4dRunnerOptions, arms: readonly L4dAr
     maxCostCny: remainingCny(options.evaluationAuditBudgetCny, journal.costs.evaluationAuditCny),
     maxCalls: remainingCalls(options.maxEvaluationAuditCalls, journal.costs.evaluationAuditCalls),
     ledger,
+    ...(options.sharedSpendLedger ? { sharedSpendLedger: options.sharedSpendLedger } : {}),
     ...(options.now ? { now: options.now } : {}),
   });
 

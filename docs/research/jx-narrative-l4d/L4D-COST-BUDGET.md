@@ -1,6 +1,6 @@
 # L4d.3 分供应商成本预算与授权表（v3）
 
-> 状态：**零成本估算，不是账单；没有 API Key，没有付费调用，没有真实余额。**
+> 状态：**真实准入已发生；预算表仍是估算，不是供应商账单。** OpenAI 与 DeepSeek 已完成合成短探测；Gemini 凭据 401，未生成。OpenAI / Gemini 余额仍未知，DeepSeek 余额查询为 ¥59.48。所有已发生费用记入跨 journal 账本。
 > 价格取自 2026-11-30 可查的公开牌价；实际账单以 provider 为准。正式运行前必须用 18 场先导校准 token、repair 率、缓存命中、推理 token 与失败率；校准后不得无记录地改预算。
 > 人民币按 2026-11-30 参考汇率 **1 USD = 6.7080 CNY** 换算；provider 若以美元结算，另有汇兑、税费和最低消费。
 > L4d.2 的 Claude 预算与授权已作废；本表不继承 L3 的 5 元授权。
@@ -43,6 +43,18 @@
 - 冻结配置、模型身份或费用状态不一致。
 
 **运行器门禁与供应商账单的区别**：运行器只能约束自己发出的请求，不能控制 provider 的实际计价、税费、汇率、缓存判定、最低消费、并发重试或账户侧扣费。`journal` 的费用是运行器按公开价与 usage 计算的审计值，不是 provider 账单；最终以 provider 控制台账单为准。若 provider 已扣费但响应丢失，运行器无法自动知道金额，必须暂停该批并保留回执。
+
+**跨 journal 累计**：正式运行必须传入仓库外 `--spend-ledger`。每次调用先预留最坏估算，再按实际 usage 结算；未知结果按预留上限计入已花费。先导、正式、V-dev/V-final 与续跑共用同一账本，不能各自重新获得 ¥5。账本存在未结算 reservation 时下一次运行拒绝启动，必须由运行者 `reconcile` 后继续。
+
+## 2.1 2026-11-30 真实准入实际费用
+
+| 供应商 | 调用 | 实际/预估费用 | 结果 |
+|---|---|---:|---|
+| OpenAI `gpt-6-luna` | 合成短探测 1 次 | ¥0.000040248 | `PROBE_OK`，served `gpt-6-luna` |
+| DeepSeek `deepseek-flash` | 合成短探测 1 次 | ¥0.0002334384 | `PROBE_OK`，served `deepseek-flash` |
+| Google `gemini-3.1-flash-lite` | 0（401，未生成） | ¥0 | 凭据不可用，正式审计阻塞 |
+
+以上已作为 opening spend 写入 `L4D3-SPEND-LEDGER.json`；不是估算省略项。DeepSeek 账户查询余额为 ¥59.48，但本专项金额仍按 UNLIMITED 授权记录，不能把余额当成无限额度。
 
 ## 3. 预算假设（不是实测）
 
@@ -135,7 +147,7 @@ Pro 只用于同家族上限研究，不替代 M1 的跨家族证据。
 | C. 50 场轨迹（另批） | 300 生成 + 审查 | ¥5 | ¥5（仅评测版）或另批 | UNLIMITED | 另定 |
 | D. DeepSeek 扩展 | E1–E7 分批 | ¥0 | ¥0 | UNLIMITED | 另定 |
 
-A+B 的 OpenAI + Gemini 合计约 ¥6.13，低于 ¥10；DeepSeek 另计。当前书面授权仍为 **0 元**；以上只是待批准上限。
+A+B 的 OpenAI + Gemini 合计约 ¥6.13，低于 ¥10；DeepSeek 另计。项目负责人已于 2026-11-30 书面授权 OpenAI ¥5、Gemini ¥5、DeepSeek UNLIMITED；正式付费调用仍需独立运行者与冻结 gate。Gemini 当前凭据不可用，A+B 中依赖 auditor 的部分阻塞。
 
 ## 7. 降级方案
 

@@ -1,6 +1,6 @@
 # L4d 正式文学实验：入口与当前状态
 
-> 状态：**L4d.3 零成本工程准备。** OpenAI `gpt-6-luna` 替代 Claude；DeepSeek `deepseek-flash` 主力生成；Gemini `gemini-3.1-flash-lite` 独立 auditor。等待三把 API Key、书面预算授权、独立运行者/批准者/评阅者。
+> 状态：**L4d.3 真实准入与跨 journal 预算修复。** OpenAI `gpt-6-luna` 与 DeepSeek `deepseek-flash` 已通过真实合成探测；Gemini `gemini-3.1-flash-lite` 凭据返回 401，正式 auditor 链阻塞。等待可用 Gemini 凭据、新候选冻结与独立运行者。
 > 本目录不含正式留出题正文、事实核验答案、V-final 正文、API Key、真实付费调用或正式采用结论。
 
 ## 先读顺序
@@ -25,8 +25,9 @@
 - 独立题库：`D:\jx-narrative-l4d-holdout-20261130`（34 文件冻结，24+3 题，8 轨迹/50 场，V-dev 12，V-final 12）。
 - 私有运行输入：`D:\jx-narrative-l4d-run-input-20261130`（仓库外）。
 - 旧 v2 冻结候选：`c8a3059c...`，只适用于旧 head，**不能**用于 L4d.3。
-- 新 v3 冻结候选：仓库外私有文件，锚定最终 PR head；SHA/字节数见仓库外 `L4D3-FREEZE-CANDIDATE-HANDOFF.md`。status `CANDIDATE_NOT_APPROVED`，门禁只报批准三项，尚未批准。
-- 正式题面：**已接收并私有适配**；正式付费：**未授权、未发生**。
+- 新 v3 冻结候选：旧 `36866b...` 锚定 `4c53276c`，已因跨 journal 账本修改 runner source 而失效；必须在新的最终 PR head 上重建，SHA/字节数写入仓库外 `L4D3-FREEZE-CANDIDATE-HANDOFF.md`。
+- 跨 journal 预算账本：`D:\jx-narrative-l4d-run-input-20261130\L4D3-SPEND-LEDGER.json`；两次真实合成探测费用已记入。
+- 正式题面：**已接收并私有适配**；正式主实验：**未发生**。
 - #140 仍为 Draft / UNSTABLE / verify 失败，不得声称已修复。
 - #129 仍为 `NOT_ADOPTED`，本阶段未复用其私有题面。
 

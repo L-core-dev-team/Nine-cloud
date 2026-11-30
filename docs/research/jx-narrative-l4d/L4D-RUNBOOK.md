@@ -1,8 +1,9 @@
-# L4d.3 运行手册（v3）
+# L4d.3 运行手册（v3.1）
 
-> 当前只允许零成本模式。正式模式必须在首个网络请求前同时具备：独立题面与 manifest、v3 冻结清单、冻结文件 SHA、三把 API Key、书面预算授权、独立运行者、独立批准者、独立 auditor 配置。缺一项即停。
+> 当前只允许真实准入、工程准备与经批准的受控实验。正式模式必须在首个网络请求前同时具备：独立题面与 manifest、v3 冻结清单、冻结文件 SHA、三把 API Key、书面预算授权、独立运行者、独立批准者、独立 auditor 配置、跨 journal 预算账本。缺一项即停。
 > 本手册不含题面正文、V-final 正文、臂映射、密钥或原始 journal。
 > Claude / Anthropic 已从本轮移除；M1 是 OpenAI `gpt-6-luna`，不是 Claude 等价替代。
+> 2026-11-30 真实准入发现：OpenAI / DeepSeek 有效；Gemini 凭据返回 `401 UNAUTHENTICATED`，在该供应商恢复前不得进入依赖 Gemini auditor 的正式实验。
 
 ## 0. 环境
 
@@ -54,6 +55,25 @@ Set-Location 'D:\Nine-cloud-wt\jx-narrative-l4d'
 - 不把 Key 粘贴到聊天、命令行参数、`.env`、系统环境变量、GitHub Actions 或报告中。
 - 脚本本身不发送任何 API 请求。
 
+## 2.1 跨 journal 预算账本（正式运行必需）
+
+单次 `journal.json` 的预算只覆盖当前批次，不能阻止先导、正式与审计各自重新获得额度。正式运行新增仓库外共享账本：
+
+```powershell
+$ledger = 'D:\jx-narrative-l4d-run-input-20261130\L4D3-SPEND-LEDGER.json'
+# 首次由批准后的运行者创建；已创建时 init 只校验 caps，不重置账本
+& '.\apps\api\node_modules\.bin\tsx.CMD' 'apps\api\scripts\narrative-engine\l4d-spend-ledger.ts' init `
+  --path $ledger --openai-cap 5 --google-cap 5 --deepseek-cap UNLIMITED --total UNLIMITED `
+  --openai-spent 0.000040248 --deepseek-spent 0.0002334384
+# 查看累计与预留
+& '.\apps\api\node_modules\.bin\tsx.CMD' 'apps\api\scripts\narrative-engine\l4d-spend-ledger.ts' show --path $ledger
+```
+
+- 每次 provider 请求先在账本中预留最坏估算；响应后结算实际 usage，若结果未知则按预留上限记为 `unknown` 已花费。
+- 进程崩溃留下的 reservation 会阻止下一次运行；先运行 `reconcile --path $ledger`，把未知预留转为已花费，禁止直接删账本重跑。
+- `--spend-ledger` 是 formal / pilot / long 与 `l4d:audit --live` 的必填参数；缺失即 `L4D_SPEND_LEDGER_REQUIRED`。
+- 共享账本只约束本项目发出的请求；供应商实际账单、税费、汇率和并发侧扣费仍以 provider 为准。
+
 ## 3. 零成本准入（拿到 Key 后）
 
 在凭据会话中执行：
@@ -83,6 +103,16 @@ corepack pnpm --filter @jiuxiao/api l4d:admission -- `
 - 每个候选最多 1 次、单次预算上限 0.1 CNY；不得用它反复试探余额。
 - Gemini 免费档不得接收私有材料；免费档只允许脱敏合成夹具，且需单独同意。
 
+### 3.1 2026-11-30 本机真实准入记录
+
+| 供应商 | 模型列表 | 合成探测 | 结果 |
+|---|---|---|---|
+| OpenAI | HTTP 200，`gpt-6-luna` 在列 | `PROBE_OK`，served `gpt-6-luna` | 可用；费用约 ¥0.000040248 |
+| DeepSeek | HTTP 200，`deepseek-flash` / `deepseek-v4-pro` 在列 | `PROBE_OK`，served `deepseek-flash` | 可用；账户余额 ¥59.48；费用约 ¥0.0002334384 |
+| Google | HTTP 401 `UNAUTHENTICATED` | `PROVIDER_UNAVAILABLE` | 当前凭据不可用；正式 auditor 链阻塞 |
+
+Gemini 错误原文：`API key not valid. Please pass a valid API key.` / `ACCESS_TOKEN_TYPE_UNSUPPORTED`。在供应商返回可用凭据前，不得用 DeepSeek 自审冒充独立语义证据，也不得降低 auditor 阈值。
+
 ## 4. 语义 auditor：内置夹具 vs 独立 V 集
 
 内置夹具只做工程回归：
@@ -99,6 +129,7 @@ corepack pnpm --filter @jiuxiao/api l4d:audit -- `
   --cases D:\jx-narrative-l4d-holdout-20261130\05-语义审查验证集\V-dev.json `
   --subset dev --live `
   --config docs/research/jx-narrative-l4d/L4D-AUDITOR-CANDIDATE.json `
+  --spend-ledger D:\jx-narrative-l4d-run-input-20261130\L4D3-SPEND-LEDGER.json `
   --max-cost 1 --out D:\jx-l4d-private\auditor-vdev-l4d3-01.json
 ```
 
@@ -110,6 +141,7 @@ corepack pnpm --filter @jiuxiao/api l4d:audit -- `
   --subset final --sealed `
   --seal-receipt D:\jx-l4d-private\vfinal-seal-l4d3-01.json `
   --live --config docs/research/jx-narrative-l4d\L4D-AUDITOR-CANDIDATE.json `
+  --spend-ledger D:\jx-narrative-l4d-run-input-20261130\L4D3-SPEND-LEDGER.json `
   --max-cost 1 --out D:\jx-l4d-private\auditor-vfinal-l4d3-01.json
 ```
 
@@ -139,6 +171,7 @@ corepack pnpm --filter @jiuxiao/api l4d:audit -- `
 corepack pnpm --filter @jiuxiao/api l4d:run -- `
   --freeze D:\jx-l4d-private\L4D-FREEZE-v3.json `
   --freeze-sha <FROZEN_FILE_SHA256> `
+  --spend-ledger D:\jx-narrative-l4d-run-input-20261130\L4D3-SPEND-LEDGER.json `
   --taskset D:\jx-narrative-l4d-run-input-20261130\taskset.json `
   --taskset-manifest D:\jx-l4d-private\taskset-manifest.json `
   --models docs/research/jx-narrative-l4d\L4D-MODEL-CANDIDATES.json `
@@ -168,6 +201,7 @@ corepack pnpm --filter @jiuxiao/api l4d:run -- `
 --mode pilot
 --taskset ...\reserve-tasks.json
 --taskset-manifest ...\reserve-manifest.json
+--spend-ledger D:\jx-narrative-l4d-run-input-20261130\L4D3-SPEND-LEDGER.json
 --max-cost 2 --runtime-audit-budget 0.6 --evaluation-audit-budget 0.6
 --max-calls 80 --generation-calls 40 --runtime-audit-calls 20 --evaluation-audit-calls 20
 ```
@@ -183,7 +217,7 @@ pilot 只校准 token、repair 率、延迟、失败率；结果不进入正式�
 - `MODEL_MISMATCH` / `MODEL_UNVERIFIED` / `COST_UNKNOWN` / `PROVIDER_INVALID`：停止整批，修配置或换模型后新开一轮。
 - `L4D_PROVIDER_CREDENTIAL_MISSING`：缺少对应 provider 的 Key；行状态 `NOT_SENT`，未发起请求。补 Key 后新开一轮，不得把已有行当作已发送。
 - `NOT_SENT`：预算/冻结/调用门禁拦截，未发送；补授权或缩计划后新开一轮。
-- 续跑会从已有 journal 的 `costs.totalCny`、provider 调用记录与阶段调用数初始化共享账本；剩余 phase 调用上限自动扣减，不能靠新进程“重置预算”。
+- 续跑仍以当前 `journal.json` 为运行状态；跨 journal 金额由 `--spend-ledger` 累计，不能靠新进程“重置预算”。
 - 长局断点从 `journal.memorySnapshot` 恢复；不得空记忆重跑。
 - 恢复时 binding 不一致（题面/模型/采样/推理配置/预算/代码/模板/auditor）会抛 `L4D_CONFIG_DRIFT`；不得绕过。
 

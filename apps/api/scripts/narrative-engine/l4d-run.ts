@@ -16,6 +16,7 @@ import { createModelSemanticAuditor, type L4dAuditorConfig } from '../../src/nar
 import { MOCK_AUDITOR_CONFIG, MOCK_MODELS, MOCK_PRICE, buildMockLongTrack, buildMockTaskSet, mockFetch } from '../../src/narrative-engine/experiment/l4d-mock.js';
 import type { L4dPrice } from '../../src/narrative-engine/experiment/l4d-recording.js';
 import { assertOutsideRepo } from '../../src/narrative-engine/experiment/l4d-packet.js';
+import { openSpendLedger, type L4dSpendCaps } from '../../src/narrative-engine/experiment/l4d-spend-ledger.js';
 import {
   L4D_FORMAL_RUNNER_SOURCES,
   actualModelRow,
@@ -168,6 +169,16 @@ async function runFormal(): Promise<void> {
   };
   const vdevSha256 = await fileSha(assertOutsideRepo(required('vdev'), repoRoot));
   const vfinalSha256 = await fileSha(assertOutsideRepo(required('vfinal'), repoRoot));
+  const spendCaps: L4dSpendCaps = {
+    currency: 'CNY',
+    totalCny: budget.totalCny,
+    totalUnlimited: budget.totalUnlimited,
+    providers: Object.fromEntries(Object.entries(budget.providers).map(([provider, entry]) => [
+      provider,
+      { maxCny: entry.maxCny, unlimited: entry.unlimited },
+    ])),
+  };
+  const sharedSpendLedger = await openSpendLedger(assertOutsideRepo(required('spend-ledger'), repoRoot), spendCaps);
   const actual: L4dFormalActual = {
     runMode: formalMode,
     experimentKind,
@@ -228,6 +239,7 @@ async function runFormal(): Promise<void> {
     auditorPrice: auditor.price,
     auditorProvider: auditor.provider,
     formalGate: () => gateErrors,
+    sharedSpendLedger,
     runtimeAuditorFactory: ({ recorder }) => createModelSemanticAuditor({ config: auditorRaw, env: process.env, recorder }),
     evaluationAuditorFactory: ({ recorder }) => createModelSemanticAuditor({ config: auditorRaw, env: process.env, recorder }),
     ...(longTracks ? { longTracks } : {}),

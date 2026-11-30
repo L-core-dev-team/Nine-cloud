@@ -12,6 +12,7 @@ export const L4D_FORMAL_RUNNER_SOURCES = [
   'apps/api/src/narrative-engine/engine.ts',
   'apps/api/src/narrative-engine/experiment/l4d-contract.ts',
   'apps/api/src/narrative-engine/experiment/l4d-recording.ts',
+  'apps/api/src/narrative-engine/experiment/l4d-spend-ledger.ts',
   'apps/api/src/narrative-engine/experiment/l4d-runner.ts',
   'apps/api/src/narrative-engine/experiment/l4d-freeze.ts',
   'apps/api/src/narrative-engine/experiment/l4d-gate.ts',
