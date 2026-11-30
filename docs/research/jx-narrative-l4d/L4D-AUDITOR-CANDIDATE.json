@@ -1,64 +1,43 @@
 {
-  "schemaVersion": "jx-narrative-l4d-auditor-candidate-v3",
-  "status": "CANDIDATE_FOR_CAPABILITY_ADMISSION",
+  "schemaVersion": "jx-narrative-l4d-auditor-candidate-v4",
+  "status": "BLOCKED_BY_PROVIDER_LOCATION",
   "auditor": {
-    "id": "google-gemini-3.1-flash-lite",
+    "id": "google-gemini-4-hydrogen",
     "provider": "google",
     "family": "google",
     "protocol": "gemini-content",
     "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
     "keyEnv": "NARRATIVE_KEY_L4D_AUDITOR",
-    "model": "gemini-3.1-flash-lite",
-    "modelVersion": "gemini-3.1-flash-lite",
+    "model": "gemini-4-hydrogen",
+    "modelVersion": "gemini-4-hydrogen",
     "maxOutputTokens": 512,
     "temperature": 0,
     "thinkingLevel": "low",
+    "contextWindowTokens": 1048576,
+    "maximumOutputTokens": 65536,
+    "structuredOutputs": true,
+    "thinkingLevels": ["low", "medium", "high", "xhigh"],
     "budget": {
       "maxCny": 5,
       "maxCalls": null,
       "unlimited": false
     },
     "price": {
-      "inputCnyPerMTok": 1.677,
-      "outputCnyPerMTok": 10.062,
-      "cachedInputCnyPerMTok": 0.1677,
-      "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+      "inputCnyPerMTok": 10.062,
+      "outputCnyPerMTok": 50.31,
+      "cachedInputCnyPerMTok": 0.5031,
+      "sourceUrl": "https://aistudio.google.com/docs/models/gemini-4-hydrogen",
       "verifiedOn": "2026-11-30"
     },
     "priceEvidence": {
-      "usdInputPerMTok": 0.25,
-      "usdOutputPerMTok": 1.5,
-      "usdCachedInputPerMTok": 0.025,
+      "usdInputPerMTok": 1.5,
+      "usdOutputPerMTok": 7.5,
+      "usdCachedInputPerMTok": 0.075,
+      "outputIncludesThinkingTokens": true,
       "freeTier": "available, but free-tier inputs are used to improve Google products",
       "privateDataPolicy": "paid tier only for private holdout prose; free tier may receive only synthetic or explicitly de-identified fixtures with separate user consent"
     }
   },
-  "fallbacks": [
-    {
-      "model": "gemini-3.5-flash-lite",
-      "provider": "google",
-      "status": "FALLBACK_IF_3_1_FAILS_CAPABILITY",
-      "usdInputPerMTok": 0.3,
-      "usdOutputPerMTok": 2.5,
-      "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing"
-    },
-    {
-      "model": "gemini-3.8-flash",
-      "provider": "google",
-      "status": "LAST_RESORT_HIGHER_COST",
-      "usdInputPerMTok": 0.75,
-      "usdOutputPerMTok": 3.75,
-      "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing"
-    },
-    {
-      "model": "gemini-3.1-pro-preview",
-      "provider": "google",
-      "status": "NOT_SELECTED_HIGH_COST",
-      "usdInputPerMTok": 2.0,
-      "usdOutputPerMTok": 12.0,
-      "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing"
-    }
-  ],
   "admission": {
     "minimumHardRecall": 0.9,
     "minimumHardPrecision": 0.95,
@@ -66,6 +45,35 @@
     "maximumAnyFlagFalsePositiveRate": 0.15,
     "requiresStructuredClaims": true,
     "requiresVdevPassBeforeFreeze": true,
-    "vfinalPolicy": "one sealed run only after auditor configuration freeze"
-  }
+    "vfinalPolicy": "one sealed run only after auditor configuration freeze",
+    "credentialCheck": {
+      "checkedAt": "2026-11-30T23:20:00+08:00",
+      "endpoint": "GET https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen",
+      "header": "x-goog-api-key",
+      "httpStatus": 400,
+      "providerStatus": "FAILED_PRECONDITION",
+      "providerMessage": "User location is not supported for the API use.",
+      "interpretation": "The corrected key is accepted by Google authentication; the remaining blocker is the caller's egress region, not key validity. No model metadata or generateContent response was obtained from this host.",
+      "requiredNextEvidence": "Run the same authenticated metadata call and a minimal paid generateContent probe from a Google-supported region. Record HTTP status, served model and usage without exposing the key."
+    }
+  },
+  "fallbacks": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "provider": "google",
+      "status": "CHEAPER_FALLBACK_REQUIRES_NEW_USER_APPROVAL",
+      "usdInputPerMTok": 0.25,
+      "usdOutputPerMTok": 1.5,
+      "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+      "note": "Do not switch silently. It changes the auditor model and the budget model."
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "provider": "google",
+      "status": "FALLBACK_IF_3_1_FAILS_CAPABILITY_REQUIRES_APPROVAL",
+      "usdInputPerMTok": 0.3,
+      "usdOutputPerMTok": 2.5,
+      "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing"
+    }
+  ]
 }

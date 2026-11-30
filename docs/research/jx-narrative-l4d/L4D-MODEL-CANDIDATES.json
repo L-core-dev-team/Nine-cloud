@@ -10,7 +10,7 @@
   "selectionPolicy": {
     "M1": "cheapest currently listed OpenAI text model that passes the minimum capability admission; not a Claude substitute and not a frontier-equivalence claim.",
     "M2": "DeepSeek Flash is the primary product generation model; DeepSeek has no amount cap in this round, but every batch still has a call cap and a stop condition.",
-    "auditor": "Google Gemini low-cost text model; paid tier is mandatory for private holdout material. Free-tier data-use terms are not accepted for private prose."
+    "auditor": "Google Gemini 4 Hydrogen (gemini-4-hydrogen); paid tier is mandatory for private holdout material. The corrected key passes authentication, but the API currently returns FAILED_PRECONDITION for a mainland-China egress. Do not substitute a free tier, a third-party HY service, or a same-family model."
   },
   "models": [
     {

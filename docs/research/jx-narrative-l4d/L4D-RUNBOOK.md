@@ -1,9 +1,9 @@
-# L4d.3 运行手册（v3.1）
+# L4d.5 运行手册（v3.2）
 
-> 当前只允许真实准入、工程准备与经批准的受控实验。正式模式必须在首个网络请求前同时具备：独立题面与 manifest、v3 冻结清单、冻结文件 SHA、三把 API Key、书面预算授权、独立运行者、独立批准者、独立 auditor 配置、跨 journal 预算账本。缺一项即停。
+> 当前只允许真实准入、工程准备与经批准的受控实验。正式模式必须在首个网络请求前同时具备：独立题面与 manifest、v3 冻结清单、冻结文件 SHA、三把 API Key、书面预算授权、独立运行者、独立批准者、独立 auditor 配置、跨 journal 预算账本、支持地区的 Hydrogen 准入证据、预算裁决。缺一项即停。
 > 本手册不含题面正文、V-final 正文、臂映射、密钥或原始 journal。
 > Claude / Anthropic 已从本轮移除；M1 是 OpenAI `gpt-6-luna`，不是 Claude 等价替代。
-> 2026-11-30 真实准入发现：OpenAI / DeepSeek 有效；Gemini 凭据返回 `401 UNAUTHENTICATED`，在该供应商恢复前不得进入依赖 Gemini auditor 的正式实验。
+> 2026-11-30 L4d.5 发现：OpenAI / DeepSeek 有效；更正后的 Gemini Key **认证通过**，但官方 API 从中国大陆出口返回 HTTP 400 `FAILED_PRECONDITION: User location is not supported for the API use.`。这不是 Key 无效，也不能靠改 Header 修复。必须从 Google 支持的地区取得真实 `gemini-4-hydrogen` 元数据与付费探测；不得用代理、VPN、第三方 HY 服务或伪造地区证据绕过。
 
 ## 0. 环境
 
@@ -110,9 +110,18 @@ corepack pnpm --filter @jiuxiao/api l4d:admission -- `
 |---|---|---|---|
 | OpenAI | HTTP 200，`gpt-6-luna` 在列 | `PROBE_OK`，served `gpt-6-luna` | 可用；费用约 ¥0.000040248 |
 | DeepSeek | HTTP 200，`deepseek-flash` / `deepseek-v4-pro` 在列 | `PROBE_OK`，served `deepseek-flash` | 可用；账户余额 ¥59.48；费用约 ¥0.0002334384 |
-| Google | HTTP 401 `UNAUTHENTICATED` | `PROVIDER_UNAVAILABLE` | 当前凭据不可用；正式 auditor 链阻塞 |
+| Google 旧 Key | HTTP 401 `UNAUTHENTICATED` | `PROVIDER_UNAVAILABLE` | 旧 Key 转录错误；不能作为当前结论 |
+| Google 更正 Key | 未取得（HTTP 400 地区拒绝） | 未发送 | 认证通过；`FAILED_PRECONDITION: User location is not supported for the API use.` |
 
-Gemini 错误原文：`API key not valid. Please pass a valid API key.` / `ACCESS_TOKEN_TYPE_UNSUPPORTED`。在供应商返回可用凭据前，不得用 DeepSeek 自审冒充独立语义证据，也不得降低 auditor 阈值。
+旧 Key 的错误原文是 `API key not valid` / `ACCESS_TOKEN_TYPE_UNSUPPORTED`；更正 Key 的错误已变为地区 `FAILED_PRECONDITION`。在支持地区取得真实 Hydrogen 证据前，不得用 DeepSeek 自审冒充独立语义证据，也不得降低 auditor 阈值。
+
+### 3.2 Hydrogen 专用准入顺序
+
+1. 在支持地区的官方网络出口，设置 `NARRATIVE_KEY_L4D_AUDITOR`。
+2. `GET https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen`，Header `x-goog-api-key`；期望 HTTP 200，模型名为 `models/gemini-4-hydrogen`。
+3. 只有第 2 步通过，才允许一次最小付费 `generateContent`；记录 HTTP 状态、served model、usage、费用与响应 SHA，不记录 Key。
+4. 若返回 400 地区错误，立即停止；不得换代理、换第三方服务、换免费档或改报成功。
+5. Hydrogen 的 ¥5 预算不足以覆盖原 288 次审查；在预算裁决与预注册修订完成前，不得跑正式 24 题。
 
 ## 4. 语义 auditor：内置夹具 vs 独立 V 集
 

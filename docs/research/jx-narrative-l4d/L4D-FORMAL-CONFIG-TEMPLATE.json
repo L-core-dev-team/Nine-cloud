@@ -91,8 +91,8 @@
     }
   ],
   "auditor": {
-    "model": "gemini-3.1-flash-lite",
-    "modelVersion": "gemini-3.1-flash-lite",
+    "model": "gemini-4-hydrogen",
+    "modelVersion": "gemini-4-hydrogen",
     "family": "google",
     "provider": "google",
     "budget": { "maxCny": 5, "maxCalls": null, "unlimited": false },
@@ -104,10 +104,10 @@
     "topP": null,
     "thinkingLevel": "low",
     "price": {
-      "inputCnyPerMTok": 1.677,
-      "outputCnyPerMTok": 10.062,
-      "cachedInputCnyPerMTok": 0.1677,
-      "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+      "inputCnyPerMTok": 10.062,
+      "outputCnyPerMTok": 50.31,
+      "cachedInputCnyPerMTok": 0.5031,
+      "sourceUrl": "https://aistudio.google.com/docs/models/gemini-4-hydrogen",
       "verifiedOn": "2026-11-30"
     },
     "independentBilling": true,
@@ -142,6 +142,14 @@
     "maxRepairs": 144,
     "runtimeAuditCallsEstimate": 144,
     "evaluationAuditCalls": 144
+  },
+  "hydrogenBudget": {
+    "decision": "PENDING_APPROVER",
+    "originalAuditCalls": 288,
+    "originalCostAtOptimisticTokensCny": 8.69,
+    "originalCostAtRealisticTokensCny": 13.04,
+    "capCny": 5,
+    "note": "The original 288-call design is not fundable under the 5 CNY Gemini cap. Do not reduce coverage silently. The 156-call and 108-call options require a separate preregistration amendment and explicit loss statement."
   },
   "auditorValidation": {
     "vdevSha256": "03990e1d7cfaaab725e884af533d3809005fc3a0bdcf4fba3439074698867291",

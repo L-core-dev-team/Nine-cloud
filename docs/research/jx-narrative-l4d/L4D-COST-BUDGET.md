@@ -1,9 +1,9 @@
-# L4d.3 分供应商成本预算与授权表（v3）
+# L4d.5 分供应商成本预算与授权表（v4）
 
-> 状态：**真实准入已发生；预算表仍是估算，不是供应商账单。** OpenAI 与 DeepSeek 已完成合成短探测；Gemini 凭据 401，未生成。OpenAI / Gemini 余额仍未知，DeepSeek 余额查询为 ¥59.48。所有已发生费用记入跨 journal 账本。
+> 状态：**真实准入已发生；预算表仍是估算，不是供应商账单。** OpenAI 与 DeepSeek 已完成合成短探测；Gemini 更正后的 Key 已通过认证，但从中国大陆出口返回 HTTP 400 `FAILED_PRECONDITION: User location is not supported for the API use.`，尚未取得 `gemini-4-hydrogen` 的模型元数据或生成结果。OpenAI / Gemini 余额仍未知，DeepSeek 余额查询为 ¥59.48。所有已发生费用记入跨 journal 账本。
 > 价格取自 2026-11-30 可查的公开牌价；实际账单以 provider 为准。正式运行前必须用 18 场先导校准 token、repair 率、缓存命中、推理 token 与失败率；校准后不得无记录地改预算。
 > 人民币按 2026-11-30 参考汇率 **1 USD = 6.7080 CNY** 换算；provider 若以美元结算，另有汇兑、税费和最低消费。
-> L4d.2 的 Claude 预算与授权已作废；本表不继承 L3 的 5 元授权。
+> L4d.2 的 Claude 预算与授权已作废；本表不继承 L3 的 5 元授权。L4d.5 起 auditor 目标改为 `gemini-4-hydrogen`；旧的 Flash-Lite 数字只保留为历史对照，不能作为当前预算结论。
 
 ## 1. 三个供应商与选定模型
 
@@ -11,13 +11,14 @@
 |---|---|---|---|---|---|
 | M1 | 跨模型低成本对照 | `gpt-6-luna` / `openai-chat` | OpenAI | ¥0.6708 / ¥3.354 | **¥5** |
 | M2 | 主力文学生成 | `deepseek-flash` / `openai-chat` | DeepSeek | ¥2.0124 / ¥8.0496（peak）；缓存命中 ¥0.040248 | **UNLIMITED** |
-| Auditor | 独立语义审查 | `gemini-3.1-flash-lite` / `gemini-content` | Google | ¥1.677 / ¥10.062；缓存 ¥0.1677 | **¥5** |
+| Auditor | 独立语义审查 | `gemini-4-hydrogen` / `gemini-content` | Google | ¥10.062 / ¥50.31；缓存 ¥0.5031 | **¥5** |
 
 关键边界：
 
 - `gpt-6-luna` 是**OpenAI 最低成本跨模型参照**，不是 Claude Opus 5.5 的能力等价替代；正式结论只能外推到“OpenAI 低成本模型 vs DeepSeek Flash”。
 - `deepseek-flash` 服务版本按公开资料记为 `DeepSeek-V4.1-Flash-1017`；实际服务端身份必须在准入与先导中核验。`deepseek-v4-pro` 的版本记为 `DeepSeek-V4-Pro-0813`，只作同家族能力上限研究，不能当作跨家族泛化。
-- `gemini-3.1-flash-lite` 使用 `thinkingLevel: low`、`maxOutputTokens: 512`。官方免费档存在，但免费档输入会被用于改进 Google 产品；**私有留出题面与原创正文不得送入免费档**。免费档只允许脱敏合成夹具，且需单独同意。
+- `gemini-4-hydrogen` stable，1,048,576 context，默认 max output 65,536，支持 structured outputs、thinking low/medium/high/xhigh；本专项审查使用 `thinkingLevel: low`、`maxOutputTokens: 512`。官方免费档存在，但免费档输入会被用于改进 Google 产品；**私有留出题面与原创正文不得送入免费档**。免费档只允许脱敏合成夹具，且需单独同意。
+- Hydrogen 的 paid tier 为 USD 1.50 / 7.50 / 0.075 per Mtok（输入 / 输出含 thinking / 缓存）；按 6.7080 折算为 CNY 10.062 / 50.31 / 0.5031。它比旧 Flash-Lite 的输入贵约 6 倍、输出贵约 5 倍，原按 Flash-Lite 做的 ¥5 审查规模不能直接沿用。
 - 以上是公开牌价，不是本项目报价；未计税费、最低消费、额度包、失败重试、人工评阅和汇率波动。
 - OpenAI Flex、Batch、缓存等低价模式会改变 serving mode 或计价条件；未单独预注册前不得混入同一实验。
 
@@ -52,9 +53,11 @@
 |---|---|---:|---|
 | OpenAI `gpt-6-luna` | 合成短探测 1 次 | ¥0.000040248 | `PROBE_OK`，served `gpt-6-luna` |
 | DeepSeek `deepseek-flash` | 合成短探测 1 次 | ¥0.0002334384 | `PROBE_OK`，served `deepseek-flash` |
-| Google `gemini-3.1-flash-lite` | 0（401，未生成） | ¥0 | 凭据不可用，正式审计阻塞 |
+| Google `gemini-4-hydrogen` | 0（认证通过，地区 400，未生成） | ¥0 | Key 被接受；`FAILED_PRECONDITION: User location is not supported for the API use.` 正式审计仍阻塞 |
 
 以上已作为 opening spend 写入 `L4D3-SPEND-LEDGER.json`；不是估算省略项。DeepSeek 账户查询余额为 ¥59.48，但本专项金额仍按 UNLIMITED 授权记录，不能把余额当成无限额度。
+
+2026-11-30 L4d.5 更正 Key 的实测：`GET https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen` + `x-goog-api-key` 从中国大陆出口返回 HTTP 400 `FAILED_PRECONDITION`，不再是旧 Key 的 401。Google 已接受认证，但拒绝该地区使用；没有请求到达模型，因此未产生费用。必须从 Google 支持的地区取得模型元数据与付费 `generateContent` 证据，才能把 auditor 状态从阻塞改为可用。
 
 ## 3. 预算假设（不是实测）
 
@@ -138,6 +141,29 @@ Pro 只用于同家族上限研究，不替代 M1 的跨家族证据。
 - Gemini 免费档：只能用于脱敏合成夹具；私有题面、V-final、正式正文一律走付费档。
 - 免费额度存在不等于本账户享有免费调用；以准入报告和 provider 控制台为准。
 
+### 5.4 L4d.5 Hydrogen 真实价格与 ¥5 审查上限
+
+Hydrogen 的审查调用按 `I_U` 输入 token、`O_U` 输出 token 计；输出价已含 thinking。单次审查成本：
+
+\[
+C_{audit}=\frac{I_U \times 10.062 + O_U \times 50.31}{10^6}\ \text{CNY}
+\]
+
+| 单次审查假设 | 单次成本（CNY） | ¥5 最多调用 | 288 次（原计划） | 144 次（仅评测） | 156 次（V-dev 12 + C 运行时 48 + B/C 评测 96） |
+|---|---:|---:|---:|---:|---:|
+| 1.5k 输入 / 300 输出 | 0.0302 | 165 | 8.69 | 4.35 | 4.71 |
+| 2.5k 输入 / 400 输出 | 0.0453 | 110 | 13.04 | 6.52 | 7.06 |
+| 3.5k 输入 / 600 输出 | 0.0654 | 76 | 18.84 | 9.42 | 10.20 |
+| 5k 输入 / 800 输出 | 0.0906 | 55 | 26.08 | 13.04 | 14.13 |
+
+结论（在正式数据产生前）：
+
+- 原 `144 主生成 + 144 运行时审查 + 144 评测审查 = 288` 的 Gemini 调用，在 Hydrogen 价格下即使按最乐观的 1.5k/300 也需约 ¥8.69，超过 ¥5；按更现实的 2.5k/400 需约 ¥13.04。**原 288 次审查方案在 ¥5 内不可执行。**
+- 仅 144 次评测审查，在 1.5k/300 时约 ¥4.35，已占满 ¥5 的 87%，没有空间做 V-dev 校准与 C 的运行时审查；在 2.5k/400 时已超 ¥5。
+- 156 次方案只有把平均单次成本压到约 ¥0.032 才可能落在 ¥5 内；需要压缩 auditor 投影、限制 claims 输出，并在每次调用前按最坏 token 估算硬门禁。它不是“免费”的；若实际 token 超假设，会在发送前停机。
+- 任何低于 288 次的方案都会改变审计覆盖。最低成本替代必须预注册，并明确写出：哪些臂不做语义审查、哪些只做本地确定性检查、哪些交独立人类评阅；不得把减少审查的版本称为完整三臂语义对照。
+- **当前未选择缩减方案，也未执行正式审计。** 需要负责人在以下三者中明确选择：(a) 追加 Gemini 预算以保留 288 次；(b) 批准 156 次预注册缩减并接受覆盖损失；(c) 暂停正式实验，等待支持地区的 egress 与预算决定。
+
 ## 6. 授权建议
 
 | 阶段 | 内容 | OpenAI 上限 | Gemini 上限 | DeepSeek | 总调用上限 |
@@ -147,12 +173,13 @@ Pro 只用于同家族上限研究，不替代 M1 的跨家族证据。
 | C. 50 场轨迹（另批） | 300 生成 + 审查 | ¥5 | ¥5（仅评测版）或另批 | UNLIMITED | 另定 |
 | D. DeepSeek 扩展 | E1–E7 分批 | ¥0 | ¥0 | UNLIMITED | 另定 |
 
-A+B 的 OpenAI + Gemini 合计约 ¥6.13，低于 ¥10；DeepSeek 另计。项目负责人已于 2026-11-30 书面授权 OpenAI ¥5、Gemini ¥5、DeepSeek UNLIMITED；正式付费调用仍需独立运行者与冻结 gate。Gemini 当前凭据不可用，A+B 中依赖 auditor 的部分阻塞。
+A+B 的 OpenAI + Gemini 合计在旧 Flash-Lite 价格下约 ¥6.13；换 Hydrogen 后，原 288 次审查按最乐观 token 假设已约 ¥8.69，按更现实假设约 ¥13.04，**超过 Gemini ¥5**。项目负责人已于 2026-11-30 书面授权 OpenAI ¥5、Gemini ¥5、DeepSeek UNLIMITED；正式付费调用仍需独立运行者与冻结 gate。Gemini 当前不仅受地区阻塞，预算也不足以覆盖原审查规模；两项都必须先解决。
 
 ## 7. 降级方案
 
 - **OpenAI 无可用余额/模型不可用**：正式双模型实验不成立；可执行独立编号的 DeepSeek-only 子研究，但双模型正式采用证据不完整，必须明确报告。
-- **Gemini 无可用余额/免费档不可用于私有材料**：不得用 DeepSeek 审查 DeepSeek 冒充独立审查；正式实验停在 auditor 阻塞，或另找独立付费 auditor 并重新预注册。
+- **Gemini 无可用余额/免费档不可用于私有材料/地区被拒**：不得用 DeepSeek 审查 DeepSeek 冒充独立审查；正式实验停在 auditor 阻塞，或另找独立付费 auditor 并重新预注册。不得用代理、VPN、第三方 HY 服务或伪造地区证据绕过 Google 的地区限制。
+- **Hydrogen 超出 ¥5**：不得静默缩减审查次数或只审一个臂；必须在正式数据产生前预注册缩减方案并写明统计能力损失，或追加预算，或停止。
 - **DeepSeek Key 不可用**：不得用 OpenAI 冒充 M2；正式实验停在 M2 阻塞；可做 OpenAI-only 工程演练，但不能作为文学采用证据。
 - **余额低于建议上限**：以实际可用额度为约束，缩小样本或停止；不得自动充值、绑卡、购买套餐或提高账户上限。
 - **价格/汇率变化**：任何未知费用按已花上限处理并停机；跨 2027 年必须重算 Gemini 价格。

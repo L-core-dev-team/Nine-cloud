@@ -171,3 +171,30 @@ L4D_FORMAL_GATE_REJECTED:FREEZE_STATUS,APPROVER_REQUIRED,APPROVAL_TIME_REQUIRED
 - 不提前进入 L4e，不部署，不合并 main。
 - 不把私有题面、V-final 正文、原始 journal、Key 或本机绝对路径写入公开包。
 - 不重复已完成且证据仍有效的 L0–L4d.2 工作；旧 L4d.2 冻结候选 `c8a3059c...` 不适用于 L4d.3。
+
+## 7. L4d.5 增量（2026-11-30）
+
+### 7.1 Prompt 与 trace 的 ID 契约缺口
+
+E4a 真实 DeepSeek 试跑发现：生成 prompt 只显示玩家行动的中文摘要、资源的中文标签，却要求 trace 填 `intentId` / 资源 `id`。模型无法知道真实 ID，只能写中文名称，导致 `ACTION_INVERSION`、`RESOURCE_MISMATCH` 等硬拒绝；这不是文学失败，而是 prompt 契约缺口。
+
+修复：
+
+- `prompt.ts` 在玩家/NPC 行动前显示 `[intentId]`，在资源前显示 `（resourceId）`；
+- 明确要求 trace 的 `intentId` 与资源 `id` 逐字使用上方 ID，不得翻译或用名称代替；
+- 新增 `prompt.test.ts` 断言 ID 可见；
+- `l4d-audit.ts` 兼容 `L4D-AUDITOR-CANDIDATE.json` 的 `auditor` 嵌套结构，避免 live audit 读到空配置。
+
+该修复改变 prompt 与 runner source，旧的 `b2a0aa...` 候选（锚定 `6e0e108c`）因此失效；必须在新 commit 上重建候选，不能把旧 SHA 带入正式实验。
+
+### 7.2 Hydrogen 准入与预算
+
+- 更正 Key 认证通过；中国大陆出口返回 HTTP 400 `FAILED_PRECONDITION: User location is not supported for the API use.`；未取得模型元数据或生成结果。
+- Hydrogen paid tier USD 1.50 / 7.50 / 0.075 per Mtok，折 CNY 10.062 / 50.31 / 0.5031；原 288 次审查在 ¥5 下不可行。
+- 预算缩减、追加预算或暂停尚未由负责人选择；预注册未批准任何缩减。
+
+### 7.3 当前边界
+
+- 正式实验仍为 0/18、0/144；V-dev/V-final 未运行；V-final seal 未消耗。
+- E4a 是 `adoptionEligible=false` 的探索研究，使用既有 8 轨/50 场，不是 80+ 长局，也没有 Gemini auditor。
+- 任何 E1–E6 结果都不能替代正式采用证据；E7 必须等待支持地区的 Hydrogen 准入与预算裁决。
