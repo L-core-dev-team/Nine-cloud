@@ -180,8 +180,28 @@ try {
   await capture('combat');
   assert.equal(await scene.locator('[data-state-layer=flock]').count(),0);
   await scene.getByRole('button',{name:'镜与声'}).click();
+  // Force both device loss paths on the real combat screen. The same turn input
+  // and authorized DOM evidence must remain available after the canvas drops out.
+  async function measureLoss(tier) {
+    assert.equal(await scene.getAttribute('data-tier'),tier);
+    const fallbackMs=await scene.evaluate(async (el,tier)=>{
+      const canvas=el.querySelector('.tg-canvas');
+      const start=performance.now();
+      if(tier==='T2') canvas.getContext('webgpu').getConfiguration().device.destroy();
+      else canvas.getContext('webgl2').getExtension('WEBGL_lose_context').loseContext();
+      while(el.dataset.tier!=='T0' && performance.now()-start<1200)
+        await new Promise(resolve=>requestAnimationFrame(resolve));
+      return el.dataset.tier==='T0' ? performance.now()-start : null;
+    },tier);
+    assert.ok(fallbackMs!==null && fallbackMs<=1000,tier+' fallback '+fallbackMs);
+    assert.ok(await page.getByTestId('p2-action-input').isEnabled());
+    return fallbackMs;
+  }
+  const loss={T2:await measureLoss('T2')};
   await scene.getByRole('combobox',{name:'画面'}).selectOption('webgl2');
   await page.locator('[data-testid=tianguang-scene][data-tier=T1]').waitFor();
+  loss.T1=await measureLoss('T1');
+  await writeFile(join(out,'desktop-context-loss.json'),JSON.stringify(loss,null,2));
   await scene.getByRole('combobox',{name:'画面'}).selectOption('text');
   await page.locator('[data-testid=tianguang-scene][data-tier=T0]').waitFor();
   await scene.getByRole('button',{name:'镜与声'}).click();

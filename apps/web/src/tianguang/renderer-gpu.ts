@@ -178,5 +178,11 @@ export async function createPlateRenderer(canvas: HTMLCanvasElement, initial: Ti
     await loading;
   }
   await update(initial);
+  if (!ended && 'isWebGPUBackend' in gpu.backend) {
+    // Three omits deliberate device destruction from its onDeviceLost callback.
+    // The canvas is configured after the first draw. Keep the same text fallback.
+    const context = canvas.getContext('webgpu') as GPUCanvasContext | null;
+    void context?.getConfiguration?.()?.device.lost.then(dispose);
+  }
   return {update,dispose};
 }
