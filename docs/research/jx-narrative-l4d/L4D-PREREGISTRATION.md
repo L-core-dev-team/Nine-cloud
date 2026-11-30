@@ -139,6 +139,17 @@
 
 在上述选择前，`gemini-4-hydrogen` 只可用于合成夹具和 V-dev 校准，不得接收正式 24 题正文，不得创建 V-final seal，不得把探索性结果标为 `adoptionEligible=true`。任何“先跑再补预注册”的顺序都不允许。
 
+### 8.2 M2 输出预算（正式数据前的配置修正）
+
+DeepSeek Flash 的正式配置保留默认 thinking。L4d.5 真实试跑发现：当 `maxOutputTokens=1200/3000` 时，推理 token 会耗尽全部输出预算，返回内容为空，transport 归类为 `PROVIDER_UNAVAILABLE`；这不是文学失败，而是输出预算配置错误。
+
+正式配置因此把单场 `maxOutputTokens` 提高为 **8192**，并在先导中核验：
+
+- 空正文/`PROVIDER_UNAVAILABLE` 比例必须为 0；出现 1 次即停止并重新校准，不得把空输出当作拒绝样本计入文学指标。
+- 记录实际 reasoning/output token、延迟与费用；8192 是上限，不是每场预期输出。
+- 不得为了压成本把上限降回会耗尽推理的数值；若必须降，需在正式数据前另行预注册并说明对输出完整性的影响。
+- 该修正不改变 A/B/C 臂、题量、指标、阈值、统计方法或 auditor 阈值。
+
 ## 9. 采用判断
 
 同时满足才可进入生产候选：

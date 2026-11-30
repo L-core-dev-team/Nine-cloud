@@ -116,7 +116,7 @@
   "arms": ["A", "B", "C"],
   "samples": 1,
   "seed": 20261130,
-  "maxOutputTokens": 1800,
+  "maxOutputTokens": 8192,
   "maxPromptChars": 80000,
   "budget": {
     "currency": "CNY",

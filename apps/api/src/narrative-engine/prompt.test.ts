@@ -12,5 +12,6 @@ describe('buildLiteraryPrompt state ids', () => {
     expect(prompt).toContain(`[${PLAYER_INTENT}]`);
     expect(prompt).toContain('（res_stone）');
     expect(prompt).toContain('trace 中的 intentId 和资源 id 必须逐字使用');
+    expect(prompt).toContain('playerAction.evidence 必须逐字复制正文中连续的一整句');
   });
 });

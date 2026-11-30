@@ -127,6 +127,7 @@ export function buildLiteraryPrompt({ state, memory, sceneType, task, director }
   lines.push('trace 只记录这一场实际用到的状态，不写解释：');
   lines.push('{"present":["在场角色 id"],"mentionedAbsent":["被提到但不在场的角色 id"],"speaking":[{"npcId":"id","mode":"truth|lie|mistake|rumor"}],"knowledgeUsed":[{"npcId":"id","factId":"事实 id","mode":"knows|believes|suspects|does_not_know|unknown"}],"playerAction":{"intentId":"意图 id","status":"completed|attempted|failed|refused|not_done","evidence":"正文中实现该行动的一句原话；refused/not_done 可留空"},"resources":[{"id":"资源 id","before":0,"delta":0,"after":0}],"threads":["线 id"]}');
   lines.push('trace 中的 intentId 和资源 id 必须逐字使用上方方括号或全角括号内的 id；不要翻译、改写或用名称代替。');
+  lines.push('playerAction.evidence 必须逐字复制正文中连续的一整句；不能概括、改写、拼接或加省略号。先选定原句，再原样粘贴。');
   lines.push('正文里不要出现“玩家”“已结算”“回执”“场次”这类系统词；用人物会用的称呼。');
   lines.push('不要输出 JSON 以外的解释，不要在 trace 前后写注释。');
   return lines.join('\n');
