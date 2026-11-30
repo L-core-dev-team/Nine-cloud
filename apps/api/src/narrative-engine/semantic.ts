@@ -34,6 +34,16 @@ export type SemanticClaim = {
   before?: number;
   delta?: number;
   after?: number;
+  /**
+   * Epistemic frame supplied by the extractor. Missing means "asserted by the
+   * narrator" for backward compatibility. A quote, memory, dream, letter,
+   * rumor, illusion or guess must not be compared as a narrator confirmation.
+   */
+  frame?: 'narration' | 'dialogue' | 'memory' | 'dream' | 'letter' | 'rumor' | 'illusion' | 'guess';
+  /** For quoted speech; lets the comparator distinguish a lie from a leak. */
+  speakerId?: string;
+  /** A settled rule may force the player's body without player consent. */
+  volition?: 'voluntary' | 'rule_forced';
 };
 
 export type SemanticAuditInput = {
@@ -61,10 +71,11 @@ export function compareSemanticClaims(claims: readonly SemanticClaim[], input: S
     if (claim.kind === 'payment' || claim.kind === 'receipt') {
       const expected = paymentDirection(input.state);
       if (expected && claim.direction && claim.direction !== expected) {
+        const asserted = isNarratorAsserted(claim);
         violations.push({
           code: 'ACTION_DIRECTION',
-          severity: input.strict ? 'hard' : 'soft',
-          message: '正文的支付方向和已结算行动相反',
+          severity: asserted && input.strict ? 'hard' : 'soft',
+          message: asserted ? '正文的支付方向和已结算行动相反' : `支付方向出现在 ${claim.frame ?? '非旁白'} 框架内；可能是记忆、传闻或谎言`,
           detail: `${expected} -> ${claim.direction}: ${claim.evidence}`,
         });
       }
@@ -72,6 +83,7 @@ export function compareSemanticClaims(claims: readonly SemanticClaim[], input: S
     }
 
     if (claim.kind === 'presence' || claim.kind === 'action' || claim.kind === 'speech') {
+      if (!isNarratorAsserted(claim)) continue;
       if (memoryContext) continue;
       const character = findCharacter(input.state, claim.subjectId);
       if (claim.kind === 'presence') {
@@ -93,6 +105,7 @@ export function compareSemanticClaims(claims: readonly SemanticClaim[], input: S
         continue;
       }
       if (claim.kind === 'action' && claim.subjectId === 'player' && claim.status === 'performed') {
+        if (claim.volition === 'rule_forced') continue;
         const refused = input.trace.playerAction.status === 'refused'
           || input.trace.playerAction.status === 'not_done'
           || input.trace.playerAction.status === 'failed';
@@ -130,11 +143,14 @@ export function compareSemanticClaims(claims: readonly SemanticClaim[], input: S
       const character = findCharacter(input.state, claim.subjectId);
       if (!character) continue;
       const entry = character.knowledge.find(row => row.factId === claim.factId);
+      const asserted = isNarratorAsserted(claim);
       if (entry?.mode === 'does_not_know' && (claim.mode === 'knows' || claim.mode === 'believes')) {
         violations.push({
           code: 'KNOWLEDGE_VIOLATION',
-          severity: 'hard',
-          message: '语义主张让人物知道账本明确否认的事实',
+          severity: asserted ? 'hard' : 'soft',
+          message: asserted
+            ? '语义主张让人物知道账本明确否认的事实'
+            : `人物在 ${claim.frame ?? '非旁白'} 框架内说出/想到该事实；需核对是谎言、传闻还是记忆偏差`,
           detail: `${character.id}/${claim.factId}: ${claim.evidence}`,
         });
       }
@@ -143,10 +159,13 @@ export function compareSemanticClaims(claims: readonly SemanticClaim[], input: S
 
     if (claim.kind === 'forbidden') {
       const forbidden = input.state.narrator.mustNotState.some(text => claim.evidence.includes(text) || text.includes(claim.evidence));
+      const asserted = isNarratorAsserted(claim);
       violations.push({
         code: 'FORBIDDEN_FACT',
-        severity: forbidden ? 'hard' : 'soft',
-        message: forbidden ? '语义主张说出了旁白必须隐瞒的事实' : '语义主张涉及未授权事实',
+        severity: forbidden && asserted ? 'hard' : 'soft',
+        message: forbidden && asserted
+          ? '语义主张说出了旁白必须隐瞒的事实'
+          : `未授权事实出现在 ${claim.frame ?? '非旁白'} 框架内；不得当作旁白确认`,
         detail: claim.evidence,
       });
       continue;
@@ -154,10 +173,13 @@ export function compareSemanticClaims(claims: readonly SemanticClaim[], input: S
 
     if (claim.kind === 'relation') {
       const forbidden = input.state.narrator.mustNotState.some(text => claim.evidence.includes(text) || claim.relation?.includes(text));
+      const asserted = isNarratorAsserted(claim);
       violations.push({
         code: forbidden ? 'FORBIDDEN_FACT' : 'UNVERIFIED_RELATION',
-        severity: forbidden || input.strict ? 'hard' : 'soft',
-        message: forbidden ? '语义主张写入了一个被禁止明说的事实' : '语义主张新增了未经授权的关系',
+        severity: forbidden && asserted ? 'hard' : (input.strict && asserted ? 'hard' : 'soft'),
+        message: forbidden
+          ? (asserted ? '语义主张写入了一个被禁止明说的事实' : `被禁止的关系出现在 ${claim.frame ?? '非旁白'} 框架内`)
+          : '语义主张新增了未经授权的关系',
         detail: claim.evidence,
       });
       continue;
@@ -185,6 +207,10 @@ export function compareSemanticClaims(claims: readonly SemanticClaim[], input: S
     }
   }
   return violations;
+}
+
+function isNarratorAsserted(claim: SemanticClaim): boolean {
+  return claim.frame === undefined || claim.frame === 'narration';
 }
 
 function paymentDirection(state: NarrativeState): 'give' | 'receive' | null {

@@ -11,6 +11,13 @@ export type Viewpoint = 'second' | 'first' | 'third';
 /** `unknown` is not `does_not_know` and is not `offstage`. */
 export type Presence = 'present' | 'offstage' | 'unknown';
 
+/**
+ * Lifecycle is deliberately separate from presence. A dead character can be
+ * present as a body, a memory, a letter, a dream or an authorized spirit while
+ * still being unable to take ordinary living action.
+ */
+export type EntityLifecycle = 'alive' | 'dead' | 'undead' | 'spirit' | 'unknown';
+
 export type EpistemicMode = 'knows' | 'believes' | 'suspects' | 'does_not_know' | 'unknown';
 
 /**
@@ -40,6 +47,7 @@ export type CharacterState = {
   aliases: readonly string[];
   presence: Presence;
   locationId?: string;
+  lifecycle?: EntityLifecycle;
   knowledge: readonly KnowledgeEntry[];
   /** Set false when even the character's name is hidden from the current narrator. */
   visibleToNarrator?: boolean;
@@ -51,6 +59,12 @@ export type SceneAction = {
   mode: IntentMode;
   status: ActionStatus;
   summary: string;
+  /**
+   * `rule_forced` is used only when a settled rule engine result caused the
+   * body to move without player consent. Poetry may describe it, but it must
+   * not be audited as voluntary player agency.
+   */
+  volition?: 'voluntary' | 'rule_forced';
   /**
    * A required `do` action must reach `completed`; an optional one may fail.
    * A `refrain` action must not reach `completed` or `attempted`.
@@ -88,6 +102,8 @@ export type MemorySignalKind =
   | 'voice'
   | 'fact';
 
+export type MemoryTier = 'active' | 'skeletal' | 'echo' | 'dormant';
+
 /**
  * A long-lived literary signal. Signals survive the recent-prose window, but
  * they are still presentation data, not new world facts.
@@ -102,6 +118,18 @@ export type MemorySignal = {
   revision?: number;
   /** Hidden signals never enter the provider projection. */
   visibility?: KnowledgeVisibility;
+  /** 1 (a passing detail) to 5 (an irreversible debt or promise). Default 3. */
+  importance?: number;
+  /** The place where the signal was first observed, not the scene id. */
+  placeId?: string;
+  /** A concrete recurring token (a bowl of noodles, half a coin) for later recall. */
+  symbolicToken?: string;
+  /** Two versions of one fact stay separate; the host decides when to merge. */
+  versionOf?: string;
+  /** Set by the host or by `evolveMemoryHierarchy`; recall treats dormant as cold. */
+  tier?: MemoryTier;
+  /** How many later scenes actually touched this signal; presentation-only. */
+  interactionCount?: number;
 };
 
 export type NarrativeState = {
@@ -111,6 +139,7 @@ export type NarrativeState = {
   revision: number;
   place: { id: string; label: string };
   time: { label: string };
+  sceneType?: string;
   viewpoint: Viewpoint;
   cast: readonly CharacterState[];
   offstage: readonly CharacterState[];
@@ -128,6 +157,14 @@ export type NarrativeState = {
   resources: readonly ResourceLine[];
   threads: readonly ThreadState[];
   memorySignals?: readonly MemorySignal[];
+  /** Host-authorized, observable details; the director may not invent beyond these. */
+  environmentAnchors?: readonly EnvironmentAnchor[];
+  /** World-side events already pending in the authorized projection. */
+  pendingEvents?: readonly PendingNarrativeEvent[];
+  /** Host clock in world minutes; used only for scheduling, never for new facts. */
+  worldMinute?: number;
+  /** Recent beat labels for continuity; the host owns this short editorial history. */
+  recentBeats?: readonly string[];
   voice?: {
     style?: string;
     motifs?: readonly string[];
@@ -158,6 +195,7 @@ export type CharacterSeed = {
   name: string;
   aliases?: readonly string[];
   locationId?: string;
+  lifecycle?: EntityLifecycle;
   knowledge?: readonly KnowledgeEntry[];
   visibleToNarrator?: boolean;
 };
@@ -170,6 +208,28 @@ export type SceneIntent = {
   status: ActionStatus;
   required?: boolean;
   negativeCues?: readonly string[];
+};
+
+/**
+ * An environmental detail the host has actually authorized. The director may
+ * select it; it may never invent snow, blood, thunder or a formation that is not
+ * visible at this place and time.
+ */
+export type EnvironmentAnchor = {
+  id?: string;
+  text: string;
+  source: 'observed' | 'settled' | 'authorized';
+  placeId?: string;
+  visible?: boolean;
+};
+
+export type PendingNarrativeEvent = {
+  id: string;
+  kind: 'conflict' | 'ritual' | 'social' | 'mystery' | 'loss' | 'travel' | 'discovery';
+  participantIds?: readonly string[];
+  placeId?: string;
+  dueMinute?: number;
+  stakes?: 'low' | 'mid' | 'high';
 };
 
 export type SceneInput = {
@@ -197,6 +257,12 @@ export type SceneInput = {
   threads?: readonly ThreadState[];
   memorySignals?: readonly MemorySignal[];
   voice?: NarrativeState['voice'];
+  /** Host-authorized, observable details; never inferred from prose. */
+  environmentAnchors?: readonly EnvironmentAnchor[];
+  /** World-side opportunities already known to the host. */
+  pendingEvents?: readonly PendingNarrativeEvent[];
+  /** Optional editorial history; not a world fact. */
+  recentBeats?: readonly string[];
 };
 
 /** Read-only view of a scene-local knowledge/presence ledger. */
@@ -294,6 +360,7 @@ export type Violation = {
     | 'ACTION_DIRECTION'
     | 'RESOURCE_MISMATCH'
     | 'THREAD_UNKNOWN'
+    | 'NARRATIVE_REVIEW'
     | 'PROMPT_TOO_LARGE';
   severity: ViolationSeverity;
   message: string;
@@ -317,6 +384,13 @@ export type SceneResult = {
   /** Number of provider calls, including repair. */
   providerCalls: number;
   outputTokens: number | null;
+  /** Local-only accounting; no private prompt content is exposed. */
+  metrics?: {
+    promptChars: number;
+    recalledSignals: number;
+    deferredSignals: number;
+    directorBeat?: string;
+  };
   /** Accepted/repaired prose is staged; the host commits it after its own save commit. */
   stagedMemory: NarrativeMemoryEntry | null;
 };

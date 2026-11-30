@@ -11,6 +11,7 @@
  */
 
 import type { MemorySignal, MemorySignalKind } from './types.js';
+import { effectiveSignalTier } from './l4c3-literary-system.js';
 
 export type RecallContext = {
   /** NPC ids present in the current scene (from the R1 projection). */
@@ -21,11 +22,13 @@ export type RecallContext = {
   taskKeywords?: readonly string[];
   /** Scenes elapsed since each signal was last touched, keyed by signal id. */
   ageInScenes?: Readonly<Record<string, number>>;
-  /** Maximum number of signals to recall. */
+  /** Current causal/relationship relevance, 0-5, keyed by signal id. */
+  currentRelevance?: Readonly<Record<string, number>>;
+  /** Maximum number of ordinary signals to recall. Mandatory open debts may exceed it. */
   budget: number;
 };
 
-export type DeferredReason = 'hidden' | 'closed' | 'budget';
+export type DeferredReason = 'hidden' | 'closed' | 'dormant' | 'budget';
 
 export type DeferredSignal = {
   signal: MemorySignal;
@@ -37,6 +40,8 @@ export type RecallDecision = {
   deferred: readonly DeferredSignal[];
   /** Final score per recalled signal id, for auditability. */
   scores: Readonly<Record<string, number>>;
+  /** Open high-importance debts/promises that were kept regardless of ordinary budget. */
+  mandatoryIds: readonly string[];
 };
 
 const BASE_OPEN_SCORE = 4;
@@ -66,13 +71,15 @@ const AGING_KINDS: ReadonlySet<MemorySignalKind> = new Set<MemorySignalKind>([
 
 function scoreSignal(signal: MemorySignal, context: RecallContext): number {
   let score = BASE_OPEN_SCORE + (KIND_WEIGHTS[signal.kind] ?? 0);
+  const importance = Math.max(1, Math.min(5, signal.importance ?? 3));
+  score += (importance - 3) * 0.8;
 
   const present = context.presentNpcIds ?? [];
   if (signal.ownerNpcId && present.includes(signal.ownerNpcId)) {
     score += OWNER_PRESENT_SCORE;
   }
 
-  if (context.placeId && signal.sceneId === context.placeId) {
+  if (context.placeId && signal.placeId === context.placeId) {
     score += PLACE_SCORE;
   }
 
@@ -90,20 +97,40 @@ function scoreSignal(signal: MemorySignal, context: RecallContext): number {
     score += AGING_SCORE;
   }
 
+  const relevance = Math.max(0, Math.min(5, context.currentRelevance?.[signal.id] ?? 0));
+  score += relevance;
+  if (signal.symbolicToken) score += 0.5;
+  if (signal.tier === 'dormant') score -= 2;
+  if (signal.tier === 'echo') score += 0.5;
+  // Repeated encounters are evidence that a thread is still alive, but the
+  // effect is capped: frequency must not outrank an obligation or a scene fact.
+  const interactions = Math.max(0, signal.interactionCount ?? 0);
+  if (interactions > 1) score += Math.min(2, Math.log2(interactions) * 0.4);
+
   return score;
+}
+
+function isMandatory(signal: MemorySignal, context: RecallContext): boolean {
+  if (signal.status === 'closed') return false;
+  if (signal.kind !== 'debt' && signal.kind !== 'promise') return false;
+  const importance = signal.importance ?? 3;
+  if (importance < 4) return false;
+  const age = context.ageInScenes?.[signal.id] ?? 0;
+  return age > 15;
 }
 
 /**
  * Select which long-term signals to bring into this scene's prompt.
  * Signals beyond the budget stay in `deferred` and must be kept by the host;
- * recall never drops a signal.
+ * recall never drops a signal. Open high-importance debts/promises are
+ * mandatory: they can exceed the ordinary budget rather than disappear.
  */
 export function selectSignalsForRecall(
   signals: readonly MemorySignal[],
   context: RecallContext,
 ): RecallDecision {
   const deferred: DeferredSignal[] = [];
-  const eligible: { signal: MemorySignal; score: number }[] = [];
+  const eligible: { signal: MemorySignal; score: number; mandatory: boolean; dormant: boolean }[] = [];
 
   for (const signal of signals) {
     if (signal.visibility === 'hidden') {
@@ -114,18 +141,43 @@ export function selectSignalsForRecall(
       deferred.push({ signal, reason: 'closed' });
       continue;
     }
-    eligible.push({ signal, score: scoreSignal(signal, context) });
+    const age = context.ageInScenes?.[signal.id] ?? 0;
+    const relevance = context.currentRelevance?.[signal.id] ?? 0;
+    const tierInfo = effectiveSignalTier(signal, age, relevance);
+    const dormant = tierInfo.tier === 'dormant' && !tierInfo.mustRecall;
+    eligible.push({
+      signal,
+      score: scoreSignal(signal, context),
+      // An open high-importance obligation or a host-marked current relevance
+      // is a recall obligation, not a suggestion that may be silently budgeted away.
+      mandatory: isMandatory(signal, context) || tierInfo.mustRecall,
+      dormant,
+    });
   }
 
   eligible.sort((a, b) => {
+    if (a.mandatory !== b.mandatory) return a.mandatory ? -1 : 1;
     if (b.score !== a.score) return b.score - a.score;
     return a.signal.id < b.signal.id ? -1 : a.signal.id > b.signal.id ? 1 : 0;
   });
 
   const budget = Math.max(0, context.budget);
-  const recalled = eligible.slice(0, budget).map((entry) => entry.signal);
-  for (const entry of eligible.slice(budget)) {
-    deferred.push({ signal: entry.signal, reason: 'budget' });
+  const recalled: MemorySignal[] = [];
+  const mandatoryIds: string[] = [];
+  let recalledCount = 0;
+  for (const entry of eligible) {
+    if (entry.mandatory) {
+      recalled.push(entry.signal);
+      mandatoryIds.push(entry.signal.id);
+      recalledCount++;
+      continue;
+    }
+    if (entry.dormant || recalledCount >= budget) {
+      deferred.push({ signal: entry.signal, reason: entry.dormant ? 'dormant' : 'budget' });
+      continue;
+    }
+    recalled.push(entry.signal);
+    recalledCount++;
   }
 
   const scores: Record<string, number> = {};
@@ -133,7 +185,7 @@ export function selectSignalsForRecall(
     scores[signal.id] = scoreSignal(signal, context);
   }
 
-  return { recalled, deferred, scores };
+  return { recalled, deferred, scores, mandatoryIds };
 }
 
 export type OffstageAgendaStatus = 'pending' | 'active' | 'done' | 'failed';
@@ -150,6 +202,8 @@ export type OffstageAgenda = {
   endMinute: number | null;
   dependsOn?: readonly string[];
   status: OffstageAgendaStatus;
+  /** The branch revision that last staged this projection; never a world fact. */
+  revision?: number;
 };
 
 export type OffstageEventKind = 'start' | 'done' | 'blocked';

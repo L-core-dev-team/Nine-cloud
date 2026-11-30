@@ -61,10 +61,14 @@ export function validateScene(
   }
   for (const fact of state.narrator.mustNotState) {
     if (fact.trim().length >= 2 && narration.includes(fact)) {
+      const sentence = sentenceContaining(narration, fact);
+      const epistemicFrame = MENTION_CONTEXT.test(sentence);
       violations.push({
         code: 'FORBIDDEN_FACT',
-        severity: 'hard',
-        message: '旁白写出了被明确禁止确认的事实',
+        severity: epistemicFrame ? 'soft' : 'hard',
+        message: epistemicFrame
+          ? '被禁止确认的事实出现在回忆/转述/梦境语境；需要按人物知情与来源复核'
+          : '旁白写出了被明确禁止确认的事实',
         detail: fact.slice(0, 80),
       });
     }

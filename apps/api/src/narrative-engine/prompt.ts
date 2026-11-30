@@ -1,4 +1,5 @@
 import type { MemoryContext } from './memory.js';
+import type { CompiledSceneIntent } from './l4c3-literary-system.js';
 import type { NarrativePromptState, PromptCharacter, SceneAction } from './types.js';
 
 export type PromptInput = {
@@ -6,6 +7,8 @@ export type PromptInput = {
   memory: MemoryContext;
   sceneType?: string | undefined;
   task?: string | undefined;
+  /** Optional editorial brief compiled from settled state; never raw player prose. */
+  director?: CompiledSceneIntent | undefined;
 };
 
 /**
@@ -13,7 +16,7 @@ export type PromptInput = {
  * checklist of banned words. The only hard boundaries are settled facts,
  * presence, knowledge, action ownership and resource arithmetic.
  */
-export function buildLiteraryPrompt({ state, memory, sceneType, task }: PromptInput): string {
+export function buildLiteraryPrompt({ state, memory, sceneType, task, director }: PromptInput): string {
   const lines: string[] = [];
   lines.push('你在写《九霄》的一场正文。读者要读到的是一场正在发生的人生，不是结算报告。');
   lines.push('');
@@ -52,6 +55,25 @@ export function buildLiteraryPrompt({ state, memory, sceneType, task }: PromptIn
   lines.push(state.resources.length
     ? state.resources.map(line => `${line.label}：${line.before}${line.unit} ${line.delta >= 0 ? '+' : ''}${line.delta} = ${line.after}${line.unit}`).join('\n')
     : '（这一场没有资源变化）');
+  if (director) {
+    lines.push('');
+    lines.push('【导演参考｜只是编辑建议，不是世界事实】');
+    lines.push(`本场目标：${director.sceneGoal}`);
+    lines.push(`场型建议：${director.recommendedBeat}。${director.dramaticTask}`);
+    lines.push(`调度依据：${director.beatRationale}`);
+    if (director.sensoryAnchors.length) {
+      lines.push('【可用的可见细节】');
+      lines.push(director.sensoryAnchors.map(anchor => `· ${anchor}`).join('\n'));
+    }
+    lines.push(`感官边界：${director.sensoryPolicy}`);
+    lines.push('自主权边界：');
+    lines.push(director.autonomyGuards.map(guard => `· ${guard}`).join('\n'));
+    if (director.styleAdvisories.length) {
+      lines.push('编辑提醒（可忽略，不构成禁词）：');
+      lines.push(director.styleAdvisories.map(advice => `· ${advice}`).join('\n'));
+    }
+    lines.push('这些建议不能新增结算、地点、天气、阵法或人物行动；与上方状态冲突时，以上方状态为准。');
+  }
   lines.push('');
   lines.push('【必须保住的事实】');
   lines.push(state.narrator.mayState.length ? state.narrator.mayState.map(fact => `· ${fact}`).join('\n') : '（没有额外事实，按在场与行动写）');

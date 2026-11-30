@@ -1,10 +1,16 @@
-import { LiteraryMemory, type MemoryContext, type MemoryCommitResult } from './memory.js';
+import { LiteraryMemory, type MemoryContext, type MemoryCommitResult, type MemoryContextOptions } from './memory.js';
 import { parseSceneOutput } from './parse.js';
 import { buildLiteraryPrompt } from './prompt.js';
 import { projectNarrativeState } from './project.js';
 import { projectForNarrator } from './visibility.js';
 import { hasHardViolation, validateScene, type ValidateOptions } from './validate.js';
 import { compareSemanticClaims, type SemanticAuditor } from './semantic.js';
+import {
+  compileSceneIntent,
+  sceneDirectorStateFromState,
+  type CompiledSceneIntent,
+} from './l4c3-literary-system.js';
+import { auditNarrativeSurface } from './l4c3-audit.js';
 import type {
   NarrativeMemoryEntry,
   NarrativePromptState,
@@ -48,6 +54,12 @@ export type NarrativeEngineOptions = {
   strictActionCues?: boolean;
   strictActionDirection?: boolean;
   strictSemantic?: boolean;
+  /** L4c.3 candidate: compile a scene brief from settled state. Default off. */
+  director?: boolean;
+  /** L4c.3 candidate: budget the long-term signal projection. Default off. */
+  memoryRecall?: { budget?: number };
+  /** L4c.3 candidate: emit soft review findings after generation. Default off. */
+  literaryAudit?: boolean;
 };
 
 export class NarrativeEngine {
@@ -60,6 +72,9 @@ export class NarrativeEngine {
   readonly #maxProviderCalls: number;
   readonly #autoCommit: boolean;
   readonly #strictSemantic: boolean;
+  readonly #director: boolean;
+  readonly #memoryRecallBudget: number | null;
+  readonly #literaryAudit: boolean;
   readonly #validate: ValidateOptions;
 
   constructor(options: NarrativeEngineOptions) {
@@ -72,6 +87,11 @@ export class NarrativeEngine {
     this.#maxProviderCalls = options.maxProviderCalls ?? 2;
     this.#autoCommit = options.autoCommit ?? false;
     this.#strictSemantic = options.strictSemantic ?? false;
+    this.#director = options.director ?? false;
+    this.#memoryRecallBudget = options.memoryRecall
+      ? Math.max(1, options.memoryRecall.budget ?? 24)
+      : null;
+    this.#literaryAudit = options.literaryAudit ?? false;
     this.#validate = {
       requireTrace: options.requireTrace ?? true,
       strictPerson: options.strictPerson ?? false,
@@ -98,13 +118,36 @@ export class NarrativeEngine {
     throwIfAborted(signal);
     const state = projectNarrativeState(input.world, input.scene, input.ledger);
     const promptState = projectForNarrator(state);
-    const memory = this.memory.context(state.threads);
+    const memory = this.memory.context(
+      state.threads,
+      this.#memoryRecallBudget === null
+        ? {}
+        : {
+            recall: {
+              enabled: true,
+              budget: this.#memoryRecallBudget,
+              presentNpcIds: state.cast.map(character => character.id),
+              placeId: state.place.id,
+              taskKeywords: keywordsFromText(input.scene.task ?? ''),
+            },
+          },
+    );
+    const directorBrief = this.#director
+      ? compileSceneIntent(sceneDirectorStateFromState(state))
+      : null;
     const prompt = buildLiteraryPrompt({
       state: promptState,
       memory,
       sceneType: input.scene.sceneType,
       task: input.scene.task,
+      ...(directorBrief ? { director: directorBrief } : {}),
     });
+    const metrics = {
+      promptChars: prompt.length,
+      recalledSignals: memory.signals.length,
+      deferredSignals: memory.deferredSignals?.length ?? 0,
+      ...(directorBrief ? { directorBeat: directorBrief.recommendedBeat } : {}),
+    };
     if (prompt.length > this.#maxPromptChars) {
       return {
         status: 'rejected',
@@ -116,6 +159,7 @@ export class NarrativeEngine {
         violations: [{ code: 'PROMPT_TOO_LARGE', severity: 'hard', message: `prompt ${prompt.length} 超过上限 ${this.#maxPromptChars}` }],
         providerCalls: 0,
         outputTokens: null,
+        metrics,
         stagedMemory: null,
       };
     }
@@ -174,6 +218,7 @@ export class NarrativeEngine {
       violations,
       providerCalls,
       outputTokens,
+      metrics,
       stagedMemory,
     };
   }
@@ -200,8 +245,8 @@ export class NarrativeEngine {
     return validateScene(state, prose, trace, this.#validate);
   }
 
-  buildMemoryContext(state: NarrativeState): MemoryContext {
-    return this.memory.context(state.threads);
+  buildMemoryContext(state: NarrativeState, options: MemoryContextOptions = {}): MemoryContext {
+    return this.memory.context(state.threads, options);
   }
 
   async validateOutput(
@@ -211,7 +256,8 @@ export class NarrativeEngine {
     signal?: AbortSignal,
   ): Promise<Violation[]> {
     const violations = validateScene(state, prose, trace, this.#validate);
-    if (!trace || !this.#auditor) return violations;
+    const review = this.#literaryAudit ? literaryReviewViolations(state, prose) : [];
+    if (!trace || !this.#auditor) return [...violations, ...review];
     const claims = await this.#auditor({ state: projectForNarrator(state), prose, ...(signal ? { signal } : {}) });
     throwIfAborted(signal);
     const semantic = compareSemanticClaims(claims, {
@@ -220,8 +266,33 @@ export class NarrativeEngine {
       trace,
       strict: this.#strictSemantic,
     });
-    return [...violations, ...semantic];
+    return [...violations, ...review, ...semantic];
   }
+}
+
+function literaryReviewViolations(state: NarrativeState, prose: string): Violation[] {
+  const audit = auditNarrativeSurface({
+    prose,
+    entities: [...state.cast, ...state.offstage, ...state.unknown].map(character => ({
+      id: character.id,
+      name: character.name,
+      aliases: character.aliases,
+      presence: character.presence,
+      ...(character.lifecycle ? { lifecycle: character.lifecycle } : {}),
+    })),
+    settledRuleForced: state.actions.some(action => action.actor === 'player' && action.volition === 'rule_forced'),
+  });
+  return audit.findings.map(finding => ({
+    code: 'NARRATIVE_REVIEW',
+    severity: 'soft',
+    message: finding.explanation,
+    detail: `${finding.kind}/${finding.frame}: ${finding.evidence.slice(0, 120)}`,
+  }));
+}
+
+function keywordsFromText(text: string): string[] {
+  const matches = text.match(/[A-Za-z0-9_]{3,}|[\u4e00-\u9fff]{2,6}/gu) ?? [];
+  return [...new Set(matches)].slice(0, 8);
 }
 
 function addTokens(a: number | null, b: number | null): number | null {

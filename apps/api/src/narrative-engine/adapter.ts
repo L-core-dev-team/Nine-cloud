@@ -50,6 +50,9 @@ export type L4RoleAdapterOptions = {
   strictSystemTokens?: boolean;
   strictActionCues?: boolean;
   strictActionDirection?: boolean;
+  director?: boolean;
+  memoryRecall?: { budget?: number };
+  literaryAudit?: boolean;
   maxPromptChars?: number;
   onReject?: (violations: readonly { code: string; severity: string; message: string }[]) => void;
   onError?: (error: unknown) => void;
@@ -86,6 +89,9 @@ export function createL4RoleAdapter(options: L4RoleAdapterOptions): L4RoleAdapte
       ...(options.strictSystemTokens === undefined ? {} : { strictSystemTokens: options.strictSystemTokens }),
       ...(options.strictActionCues === undefined ? {} : { strictActionCues: options.strictActionCues }),
       ...(options.strictActionDirection === undefined ? {} : { strictActionDirection: options.strictActionDirection }),
+      ...(options.director === undefined ? {} : { director: options.director }),
+      ...(options.memoryRecall === undefined ? {} : { memoryRecall: options.memoryRecall }),
+      ...(options.literaryAudit === undefined ? {} : { literaryAudit: options.literaryAudit }),
       ...(options.maxPromptChars === undefined ? {} : { maxPromptChars: options.maxPromptChars }),
     });
 

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { NarrativeEngine, type SceneProvider } from './engine.js';
 import {
+  absentActionDeclaredOutput,
   absentViolationOutput,
   baseScene,
   baseWorld,
@@ -153,6 +154,23 @@ describe('NarrativeEngine', () => {
     await expect(engine.write({ world: baseWorld(['a-ling']), scene: baseScene() }, controller.signal))
       .rejects.toMatchObject({ name: 'AbortError' });
     expect(engine.memory.size).toBe(0);
+  });
+
+  it('rejects when a repair introduces a different hard violation', async () => {
+    let repairs = 0;
+    const engine = new NarrativeEngine({
+      provider: providerOf(absentViolationOutput),
+      repairer: async () => {
+        repairs++;
+        // A repair that swaps one hard absence error for another is still rejected.
+        return { text: absentActionDeclaredOutput, outputTokens: 8 };
+      },
+    });
+    const result = await engine.write({ world: baseWorld(['a-ling']), scene: baseScene() });
+    expect(repairs).toBe(1);
+    expect(result.status).toBe('rejected');
+    expect(result.violations.some(violation => violation.severity === 'hard')).toBe(true);
+    expect(result.stagedMemory).toBeNull();
   });
 
   it('keeps 12 scenes without losing the open thread or replaying all prose', async () => {
