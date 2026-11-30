@@ -60,6 +60,8 @@ export type L4dFreezeAuditor = {
   baseUrl: string;
   keyEnv: string;
   maxOutputTokens: number;
+  temperature: number | null;
+  topP: number | null;
   reasoning?: 'none' | 'low' | 'medium' | 'high' | 'max';
   thinking?: 'enabled' | 'disabled';
   thinkingLevel?: 'low' | 'high';

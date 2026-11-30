@@ -24,7 +24,9 @@ function fixture(): { freeze: L4dFormalFreeze; actual: L4dFormalActual } {
   const auditor = {
     model: 'auditor-model', modelVersion: 'auditor-model-20261130', family: 'family-c', provider: 'google',
     budget: providerBudget(5, false), protocol: 'gemini-content',
-    baseUrl: 'https://example.invalid/v1beta', keyEnv: 'NARRATIVE_KEY_TEST_AUD', maxOutputTokens: 800, price,
+    baseUrl: 'https://example.invalid/v1beta', keyEnv: 'NARRATIVE_KEY_TEST_AUD', maxOutputTokens: 800,
+    temperature: 0, topP: null,
+    price,
     independentBilling: true as const, separateCredential: true as const,
   };
   const budget = {

@@ -101,6 +101,7 @@
     "keyEnv": "NARRATIVE_KEY_L4D_AUDITOR",
     "maxOutputTokens": 512,
     "temperature": 0,
+    "topP": null,
     "thinkingLevel": "low",
     "price": {
       "inputCnyPerMTok": 1.677,

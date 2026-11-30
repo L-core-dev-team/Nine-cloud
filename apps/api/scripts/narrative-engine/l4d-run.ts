@@ -133,6 +133,8 @@ async function runFormal(): Promise<void> {
     baseUrl: auditorRaw.baseUrl,
     keyEnv: auditorRaw.keyEnv,
     maxOutputTokens: auditorRaw.maxOutputTokens,
+    temperature: auditorRaw.temperature ?? null,
+    topP: auditorRaw.top_p ?? null,
     ...(auditorRaw.reasoning ? { reasoning: auditorRaw.reasoning } : {}),
     ...(auditorRaw.thinking ? { thinking: auditorRaw.thinking } : {}),
     ...(auditorRaw.thinkingLevel ? { thinkingLevel: auditorRaw.thinkingLevel } : {}),
