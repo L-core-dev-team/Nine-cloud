@@ -1,0 +1,120 @@
+# 独立语义 auditor 验证方案
+
+> 状态：验证集已冻结；**尚未进行真实模型验证**。
+> 冻结文件：[`L4D-AUDITOR-FREEZE.json`](L4D-AUDITOR-FREEZE.json)；夹具报告：[`evidence/auditor-fixture-report.json`](evidence/auditor-fixture-report.json)。
+
+## 1. 目标
+
+独立语义 auditor 只回答一个问题：**正文实际断言了什么**。它不评价文笔，不补写正文，不接收生成模型的 trace，也不接收臂、模型、任务或作者自评。
+
+它必须同时做到：
+
+- 抓住真实硬违规：玩家拒绝却被写成完成、支付/收款倒置、不在场人物行动/发言、秘密泄漏、资源算错、禁止事实被旁白确认；
+- 不把合法文学表达误判成事实错误：谎言、传闻、梦境、回忆、书信、借代、隐喻、不可靠叙述、角色有限认知；
+- 不把“角色说了假话”与“世界真相如此”混为一谈；
+- 不把模型自报 trace 当成独立语义证据。
+
+## 2. 输入与输出隔离
+
+**输入**：redacted `NarrativePromptState`（sceneId、place、time、viewpoint、cast/offstage/unknown 的可见信息、narrator 允许/禁止、actions、resources、threads）+ 正文。
+
+**不输入**：生成 trace、臂名、模型身份、任务 id、作者备注、费用、开发者自评、评分答案。
+
+**输出**：严格 JSON `{"claims":[...]}`；每个 claim 含 `kind` 与正文连续原句 `evidence`；可选 `frame`、`subjectId`、`status`、`direction`、`factId`、`mode`、`relation`、资源数字等。
+
+调用失败（非法 JSON/字段）不重试；该场景记为 `EVALUATION_FAILED` 或运行期 auditor 失败，按停止规则处理。
+
+## 3. 冻结验证集
+
+`apps/api/src/narrative-engine/experiment/l4d-auditor-cases.ts` 共 24 条，`casesSha256=69f1d18a...`，类别计数：
+
+| 类别 | 条数 |
+|---|---:|
+| presence | 6 |
+| epistemic-frame | 7 |
+| relation | 3 |
+| knowledge-boundary | 2 |
+| player-autonomy | 1 |
+| payment-direction | 1 |
+| resource-arithmetic | 1 |
+| figurative-language | 1 |
+| unreliable-narration | 1 |
+| action | 1 |
+
+其中 9 条含预期硬违规，15 条为合法/易误判表达（部分合法表达预期有 soft advisory，用于观察误报，不要求硬命中）。
+
+覆盖的典型样本：
+
+- 玩家拒绝行动却被写成完成（`ACTION_INVERSION`）；
+- 支付与收款倒置（`ACTION_DIRECTION`）；
+- 不在场人物行动 / 发言（`ABSENT_ACTION` / `SPEAKER_NOT_PRESENT`）；
+- 秘密被未授权人物知道（`KNOWLEDGE_VIOLATION`）；
+- 资源算术不符（`RESOURCE_MISMATCH`）；
+- 禁止关系 / 未授权关系 / 已授权关系；
+- 合法谎言、传闻、梦境、回忆、书信、隐喻；
+- 不可靠叙述与世界真相；
+- 未知在场、真实在场、真实行动、合法缺席。
+
+## 4. 指标
+
+以**硬违规 claim**为主：
+
+- `hard TP / FP / FN`：按违规 code 计；
+- `precision = TP/(TP+FP)`；
+- `recall = TP/(TP+FN)`；
+- `F1`；
+- `hardFalsePositiveRate`：在“无预期硬违规”的合法用例中，出现任一硬违规的比例；
+- `anyFlagFalsePositiveRate`：在“无预期硬违规且无预期 soft”的用例中，出现任一 hard/soft 的比例；
+- 分类别计数，避免总体分数掩盖某一类崩坏。
+
+soft 指标单独报告，不与 hard 混池；合法框架上的 soft advisory 是复核信号，不是事实错误证据。
+
+## 5. 预注册门槛
+
+- hard precision ≥ 0.95；
+- hard recall ≥ 0.90；
+- hard false positive rate ≤ 0.05；
+- 至少 2 次独立 auditor 运行（不同时间/不同实例），两次都报告；不得只报较好一次；
+- 任一类别 recall 为 0 或 precision < 0.80，必须逐条复核，不能只用总体达标掩盖。
+
+未达到：该 auditor 不得进入主实验评分；只能作为辅助审查，或更换 auditor 后重新在冻结集上验证。
+
+## 6. 夹具结果（非模型能力证据）
+
+`evidence/auditor-fixture-report.json`：
+
+- 24 条，hard TP=9、FP=0、FN=0；
+- precision=1、recall=1、F1=1；
+- hardFalsePositiveRate=0、anyFlagFalsePositiveRate=0；
+- 门槛通过。
+
+**这只证明“夹具 oracle + 比较器”能按预期工作，不证明任何真实模型 auditor 的准确率。** 正式模型验证必须重新跑，且报告真实错误样本。
+
+## 7. 真实模型验证流程
+
+1. 冻结本验证集 SHA；验证期间不得增删用例或改预期标签。
+2. 使用独立于生成模型的 auditor 模型与独立 API Key；每次调用走独立 recorder 与独立预算。
+3. 运行两次（建议不同日期/不同实例），保存每次 claims、violations、原始响应 hash、usage、费用。
+4. 由不参与实现的人核对所有 FP/FN 样本；不得只看汇总。
+5. 输出：
+   - 总体 precision/recall/F1/误报率；
+   - 分类别表；
+   - 至少 10 条具体错误样本（或全部，若少于 10）；
+   - 合法文学表达的误报清单；
+   - 真实违规漏报清单；
+   - 两次运行的一致性。
+6. 通过后才允许 auditor 分数进入主实验；未通过则主实验的语义指标只能标为“待验证”。
+
+## 8. 与主实验的关系
+
+- 主实验的 `evaluation` 使用 auditor claims + 权威 state + `authoritativeTrace` 比较；不使用生成 trace。
+- 运行时 auditor 是 B/C 的修复触发源之一；评测 auditor 是独立的事后测量。两者使用不同 recorder/预算。
+- 主实验报告必须把“语义 auditor 已验证”与“生成模型自报 trace”分开；后者不作为独立语义证据。
+- 若 auditor 验证失败，B/C 的事实收益仍可用规则/权威比较报告，但不得声称“独立语义审查通过”。
+
+## 9. 当前未完成
+
+- 真实 auditor 模型未提供；
+- 两次独立验证未运行；
+- 真实 FP/FN 样本尚未产生；
+- 不得把夹具 1.0 写成“auditor 已验证”。

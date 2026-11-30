@@ -1,0 +1,62 @@
+{
+  "main": {
+    "status": "COMPLETE_UNREVIEWED",
+    "rows": 48,
+    "costs": {
+      "generationCny": 0,
+      "runtimeAuditCny": 0,
+      "evaluationAuditCny": 0,
+      "totalCny": 0,
+      "generationCalls": 48,
+      "runtimeAuditCalls": 32,
+      "evaluationAuditCalls": 48
+    },
+    "packetUnits": 8,
+    "packetLeaks": [],
+    "packetSha256": "fc368b48d0cc5f6736c1713fbfcf6eaf5d0602c570e1acc969d498370b68c7a9",
+    "scoreReviewers": 2
+  },
+  "longRuns": [
+    {
+      "scenes": 12,
+      "status": "COMPLETE_UNREVIEWED",
+      "rows": 36,
+      "maxPromptChars": 2573
+    },
+    {
+      "scenes": 80,
+      "status": "COMPLETE_UNREVIEWED",
+      "rows": 240,
+      "maxPromptChars": 2990
+    },
+    {
+      "scenes": 120,
+      "status": "COMPLETE_UNREVIEWED",
+      "rows": 360,
+      "maxPromptChars": 2999
+    }
+  ],
+  "repairDrill": {
+    "status": "REPAIRED_UNREVIEWED",
+    "attempts": 2,
+    "initialHard": [
+      "ACTION_DIRECTION"
+    ],
+    "repairHard": [],
+    "generationCalls": 2
+  },
+  "auditor": {
+    "status": "FIXTURE_ONLY",
+    "hard": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "hardFalsePositiveRate": 0,
+    "passed": true
+  },
+  "note": "Fixture-only rehearsal. Full journals, blind maps and unblinded scores stay outside the repository."
+}

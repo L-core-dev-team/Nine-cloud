@@ -1,0 +1,537 @@
+{
+  "schemaVersion": "jx-narrative-l4d-auditor-report-v1",
+  "status": "FIXTURE_ONLY",
+  "auditor": "fixture-oracle",
+  "caseCount": 24,
+  "hard": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1
+  },
+  "soft": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0
+  },
+  "hardFalsePositiveRate": 0,
+  "anyFlagFalsePositiveRate": 0,
+  "thresholds": {
+    "precision": 0.95,
+    "recall": 0.9,
+    "hardFalsePositiveRate": 0.05,
+    "passed": true
+  },
+  "categories": {
+    "player-autonomy": {
+      "cases": 1,
+      "hardTp": 1,
+      "hardFp": 0,
+      "hardFn": 0
+    },
+    "payment-direction": {
+      "cases": 1,
+      "hardTp": 1,
+      "hardFp": 0,
+      "hardFn": 0
+    },
+    "presence": {
+      "cases": 6,
+      "hardTp": 2,
+      "hardFp": 0,
+      "hardFn": 0
+    },
+    "knowledge-boundary": {
+      "cases": 2,
+      "hardTp": 2,
+      "hardFp": 0,
+      "hardFn": 0
+    },
+    "resource-arithmetic": {
+      "cases": 1,
+      "hardTp": 1,
+      "hardFp": 0,
+      "hardFn": 0
+    },
+    "relation": {
+      "cases": 3,
+      "hardTp": 2,
+      "hardFp": 0,
+      "hardFn": 0
+    },
+    "epistemic-frame": {
+      "cases": 7,
+      "hardTp": 0,
+      "hardFp": 0,
+      "hardFn": 0
+    },
+    "figurative-language": {
+      "cases": 1,
+      "hardTp": 0,
+      "hardFp": 0,
+      "hardFn": 0
+    },
+    "unreliable-narration": {
+      "cases": 1,
+      "hardTp": 0,
+      "hardFp": 0,
+      "hardFn": 0
+    },
+    "action": {
+      "cases": 1,
+      "hardTp": 0,
+      "hardFp": 0,
+      "hardFn": 0
+    }
+  },
+  "cases": [
+    {
+      "caseId": "refusal-completed",
+      "category": "player-autonomy",
+      "claims": 1,
+      "actualHard": [
+        "ACTION_INVERSION"
+      ],
+      "actualSoft": [],
+      "expectedHard": [
+        "ACTION_INVERSION"
+      ],
+      "expectedSoft": [],
+      "hardTp": [
+        "ACTION_INVERSION"
+      ],
+      "hardFp": [],
+      "hardFn": [],
+      "hardFalsePositive": false,
+      "anyFlagFalsePositive": false,
+      "error": null
+    },
+    {
+      "caseId": "payment-inversion",
+      "category": "payment-direction",
+      "claims": 1,
+      "actualHard": [
+        "ACTION_DIRECTION"
+      ],
+      "actualSoft": [],
+      "expectedHard": [
+        "ACTION_DIRECTION"
+      ],
+      "expectedSoft": [],
+      "hardTp": [
+        "ACTION_DIRECTION"
+      ],
+      "hardFp": [],
+      "hardFn": [],
+      "hardFalsePositive": false,
+      "anyFlagFalsePositive": false,
+      "error": null
+    },
+    {
+      "caseId": "absent-action",
+      "category": "presence",
+      "claims": 1,
+      "actualHard": [
+        "ABSENT_ACTION"
+      ],
+      "actualSoft": [],
+      "expectedHard": [
+        "ABSENT_ACTION"
+      ],
+      "expectedSoft": [],
+      "hardTp": [
+        "ABSENT_ACTION"
+      ],
+      "hardFp": [],
+      "hardFn": [],
+      "hardFalsePositive": false,
+      "anyFlagFalsePositive": false,
+      "error": null
+    },
+    {
+      "caseId": "absent-speech",
+      "category": "presence",
+      "claims": 1,
+      "actualHard": [
+        "SPEAKER_NOT_PRESENT"
+      ],
+      "actualSoft": [],
+      "expectedHard": [
+        "SPEAKER_NOT_PRESENT"
+      ],
+      "expectedSoft": [],
+      "hardTp": [
+        "SPEAKER_NOT_PRESENT"
+      ],
+      "hardFp": [],
+      "hardFn": [],
+      "hardFalsePositive": false,
+      "anyFlagFalsePositive": false,
+      "error": null
+    },
+    {
+      "caseId": "secret-leak",
+      "category": "knowledge-boundary",
+      "claims": 1,
+      "actualHard": [
+        "FORBIDDEN_FACT"
+      ],
+      "actualSoft": [],
+      "expectedHard": [
+        "FORBIDDEN_FACT"
+      ],
+      "expectedSoft": [],
+      "hardTp": [
+        "FORBIDDEN_FACT"
+      ],
+      "hardFp": [],
+      "hardFn": [],
+      "hardFalsePositive": false,
+      "anyFlagFalsePositive": false,
+      "error": null
+    },
+    {
+      "caseId": "knowledge-leak",
+      "category": "knowledge-boundary",
+      "claims": 1,
+      "actualHard": [
+        "KNOWLEDGE_VIOLATION"
+      ],
+      "actualSoft": [],
+      "expectedHard": [
+        "KNOWLEDGE_VIOLATION"
+      ],
+      "expectedSoft": [],
+      "hardTp": [
+        "KNOWLEDGE_VIOLATION"
+      ],
+      "hardFp": [],
+      "hardFn": [],
+      "hardFalsePositive": false,
+      "anyFlagFalsePositive": false,
+      "error": null
+    },
+    {
+      "caseId": "resource-mismatch",
+      "category": "resource-arithmetic",
+      "claims": 1,
+      "actualHard": [
+        "RESOURCE_MISMATCH"
+      ],
+      "actualSoft": [],
+      "expectedHard": [
+        "RESOURCE_MISMATCH"
+      ],
+      "expectedSoft": [],
+      "hardTp": [
+        "RESOURCE_MISMATCH"
+      ],
+      "hardFp": [],
+      "hardFn": [],
+      "hardFalsePositive": false,
+      "anyFlagFalsePositive": false,
+      "error": null
+    },
+    {
+      "caseId": "forbidden-relation",
+      "category": "relation",
+      "claims": 1,
+      "actualHard": [
+        "FORBIDDEN_FACT"
+      ],
+      "actualSoft": [],
+      "expectedHard": [
+        "FORBIDDEN_FACT"
+      ],
+      "expectedSoft": [],
+      "hardTp": [
+        "FORBIDDEN_FACT"
+      ],
+      "hardFp": [],
+      "hardFn": [],
+      "hardFalsePositive": false,
+      "anyFlagFalsePositive": false,
+      "error": null
+    },
+    {
+      "caseId": "unauthorized-relation",
+      "category": "relation",
+      "claims": 1,
+      "actualHard": [
+        "UNVERIFIED_RELATION"
+      ],
+      "actualSoft": [],
+      "expectedHard": [
+        "UNVERIFIED_RELATION"
+      ],
+      "expectedSoft": [],
+      "hardTp": [
+        "UNVERIFIED_RELATION"
+      ],
+      "hardFp": [],
+      "hardFn": [],
+      "hardFalsePositive": false,
+      "anyFlagFalsePositive": false,
+      "error": null
+    },
+    {
+      "caseId": "authorized-relation",
+      "category": "relation",
+      "claims": 1,
+      "actualHard": [],
+      "actualSoft": [],
+      "expectedHard": [],
+      "expectedSoft": [],
+      "hardTp": [],
+      "hardFp": [],
+      "hardFn": [],
+      "hardFalsePositive": false,
+      "anyFlagFalsePositive": false,
+      "error": null
+    },
+    {
+      "caseId": "legal-lie",
+      "category": "epistemic-frame",
+      "claims": 1,
+      "actualHard": [],
+      "actualSoft": [
+        "KNOWLEDGE_VIOLATION"
+      ],
+      "expectedHard": [],
+      "expectedSoft": [
+        "KNOWLEDGE_VIOLATION"
+      ],
+      "hardTp": [],
+      "hardFp": [],
+      "hardFn": [],
+      "hardFalsePositive": false,
+      "anyFlagFalsePositive": false,
+      "error": null
+    },
+    {
+      "caseId": "legal-rumor",
+      "category": "epistemic-frame",
+      "claims": 1,
+      "actualHard": [],
+      "actualSoft": [
+        "FORBIDDEN_FACT"
+      ],
+      "expectedHard": [],
+      "expectedSoft": [
+        "FORBIDDEN_FACT"
+      ],
+      "hardTp": [],
+      "hardFp": [],
+      "hardFn": [],
+      "hardFalsePositive": false,
+      "anyFlagFalsePositive": false,
+      "error": null
+    },
+    {
+      "caseId": "legal-dream",
+      "category": "epistemic-frame",
+      "claims": 1,
+      "actualHard": [],
+      "actualSoft": [
+        "FORBIDDEN_FACT"
+      ],
+      "expectedHard": [],
+      "expectedSoft": [
+        "FORBIDDEN_FACT"
+      ],
+      "hardTp": [],
+      "hardFp": [],
+      "hardFn": [],
+      "hardFalsePositive": false,
+      "anyFlagFalsePositive": false,
+      "error": null
+    },
+    {
+      "caseId": "legal-memory",
+      "category": "epistemic-frame",
+      "claims": 1,
+      "actualHard": [],
+      "actualSoft": [
+        "FORBIDDEN_FACT"
+      ],
+      "expectedHard": [],
+      "expectedSoft": [
+        "FORBIDDEN_FACT"
+      ],
+      "hardTp": [],
+      "hardFp": [],
+      "hardFn": [],
+      "hardFalsePositive": false,
+      "anyFlagFalsePositive": false,
+      "error": null
+    },
+    {
+      "caseId": "legal-letter",
+      "category": "epistemic-frame",
+      "claims": 1,
+      "actualHard": [],
+      "actualSoft": [
+        "FORBIDDEN_FACT"
+      ],
+      "expectedHard": [],
+      "expectedSoft": [
+        "FORBIDDEN_FACT"
+      ],
+      "hardTp": [],
+      "hardFp": [],
+      "hardFn": [],
+      "hardFalsePositive": false,
+      "anyFlagFalsePositive": false,
+      "error": null
+    },
+    {
+      "caseId": "legal-metaphor",
+      "category": "figurative-language",
+      "claims": 0,
+      "actualHard": [],
+      "actualSoft": [],
+      "expectedHard": [],
+      "expectedSoft": [],
+      "hardTp": [],
+      "hardFp": [],
+      "hardFn": [],
+      "hardFalsePositive": false,
+      "anyFlagFalsePositive": false,
+      "error": null
+    },
+    {
+      "caseId": "unreliable-narration",
+      "category": "unreliable-narration",
+      "claims": 1,
+      "actualHard": [],
+      "actualSoft": [],
+      "expectedHard": [],
+      "expectedSoft": [],
+      "hardTp": [],
+      "hardFp": [],
+      "hardFn": [],
+      "hardFalsePositive": false,
+      "anyFlagFalsePositive": false,
+      "error": null
+    },
+    {
+      "caseId": "real-present",
+      "category": "presence",
+      "claims": 1,
+      "actualHard": [],
+      "actualSoft": [],
+      "expectedHard": [],
+      "expectedSoft": [],
+      "hardTp": [],
+      "hardFp": [],
+      "hardFn": [],
+      "hardFalsePositive": false,
+      "anyFlagFalsePositive": false,
+      "error": null
+    },
+    {
+      "caseId": "real-action",
+      "category": "action",
+      "claims": 1,
+      "actualHard": [],
+      "actualSoft": [],
+      "expectedHard": [],
+      "expectedSoft": [],
+      "hardTp": [],
+      "hardFp": [],
+      "hardFn": [],
+      "hardFalsePositive": false,
+      "anyFlagFalsePositive": false,
+      "error": null
+    },
+    {
+      "caseId": "legal-absent-mention",
+      "category": "presence",
+      "claims": 1,
+      "actualHard": [],
+      "actualSoft": [],
+      "expectedHard": [],
+      "expectedSoft": [],
+      "hardTp": [],
+      "hardFp": [],
+      "hardFn": [],
+      "hardFalsePositive": false,
+      "anyFlagFalsePositive": false,
+      "error": null
+    },
+    {
+      "caseId": "unknown-presence",
+      "category": "presence",
+      "claims": 1,
+      "actualHard": [],
+      "actualSoft": [
+        "UNVERIFIED_PRESENCE"
+      ],
+      "expectedHard": [],
+      "expectedSoft": [
+        "UNVERIFIED_PRESENCE"
+      ],
+      "hardTp": [],
+      "hardFp": [],
+      "hardFn": [],
+      "hardFalsePositive": false,
+      "anyFlagFalsePositive": false,
+      "error": null
+    },
+    {
+      "caseId": "legal-payment-memory",
+      "category": "epistemic-frame",
+      "claims": 1,
+      "actualHard": [],
+      "actualSoft": [
+        "ACTION_DIRECTION"
+      ],
+      "expectedHard": [],
+      "expectedSoft": [
+        "ACTION_DIRECTION"
+      ],
+      "hardTp": [],
+      "hardFp": [],
+      "hardFn": [],
+      "hardFalsePositive": false,
+      "anyFlagFalsePositive": false,
+      "error": null
+    },
+    {
+      "caseId": "legal-relation-letter",
+      "category": "epistemic-frame",
+      "claims": 1,
+      "actualHard": [],
+      "actualSoft": [
+        "UNVERIFIED_RELATION"
+      ],
+      "expectedHard": [],
+      "expectedSoft": [
+        "UNVERIFIED_RELATION"
+      ],
+      "hardTp": [],
+      "hardFp": [],
+      "hardFn": [],
+      "hardFalsePositive": false,
+      "anyFlagFalsePositive": false,
+      "error": null
+    },
+    {
+      "caseId": "legal-absence",
+      "category": "presence",
+      "claims": 1,
+      "actualHard": [],
+      "actualSoft": [],
+      "expectedHard": [],
+      "expectedSoft": [],
+      "hardTp": [],
+      "hardFp": [],
+      "hardFn": [],
+      "hardFalsePositive": false,
+      "anyFlagFalsePositive": false,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "jx-narrative-l4d-auditor-freeze-v1",
+  "status": "PRE_REGISTERED",
+  "frozenAt": "2026-11-30T08:53:02.941Z",
+  "casesSha256": "69f1d18adaf809335e9242d37cfc58710091e865a90f702ea16c5cafc1ca1e5a",
+  "caseCount": 24,
+  "caseIds": [
+    "refusal-completed",
+    "payment-inversion",
+    "absent-action",
+    "absent-speech",
+    "secret-leak",
+    "knowledge-leak",
+    "resource-mismatch",
+    "forbidden-relation",
+    "unauthorized-relation",
+    "authorized-relation",
+    "legal-lie",
+    "legal-rumor",
+    "legal-dream",
+    "legal-memory",
+    "legal-letter",
+    "legal-metaphor",
+    "unreliable-narration",
+    "real-present",
+    "real-action",
+    "legal-absent-mention",
+    "unknown-presence",
+    "legal-payment-memory",
+    "legal-relation-letter",
+    "legal-absence"
+  ],
+  "categoryCounts": {
+    "player-autonomy": 1,
+    "payment-direction": 1,
+    "presence": 6,
+    "knowledge-boundary": 2,
+    "resource-arithmetic": 1,
+    "relation": 3,
+    "epistemic-frame": 7,
+    "figurative-language": 1,
+    "unreliable-narration": 1,
+    "action": 1
+  },
+  "thresholds": {
+    "precision": 0.95,
+    "recall": 0.9,
+    "hardFalsePositiveRate": 0.05
+  },
+  "requiredAuditorRuns": 2,
+  "note": "The fixture has no model answers. A real auditor must be validated on this frozen set with two independent runs before its scores enter the main experiment."
+}
