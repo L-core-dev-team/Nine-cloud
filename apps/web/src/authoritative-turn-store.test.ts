@@ -5,6 +5,7 @@ import {
   commitLocalAuthoritativeTurn,
   createLocalAuthoritativeSave,
   exportLocalAuthorityArchive,
+  readLocalAuthoritySnapshot,
   readLocalAuthoritativeSave,
   readLocalTurnReceipt,
   restoreLocalAuthorityArchive,
@@ -64,7 +65,11 @@ function fakeIndexedDb(failStore: { name: string | null }) {
             getAll: () => request(() => [...rows.values()]),
             index: (indexName: string) => {
               if (indexName !== 'saveId') throw new Error(`UNKNOWN_INDEX:${indexName}`);
-              return { getAll: (saveId: string) => request(() => [...rows.values()].filter(row => row.saveId === saveId)) };
+              const forSave = (saveId: string) => [...rows.values()].filter(row => row.saveId === saveId);
+              return {
+                getAll: (saveId: string) => request(() => structuredClone(forSave(saveId))),
+                count: (saveId: string) => request(() => forSave(saveId).length),
+              };
             },
             add: (value: Record<string, unknown>) => {
               writes.push({ name, type: 'add', key: keyFor(value), value });
@@ -81,6 +86,10 @@ function fakeIndexedDb(failStore: { name: string | null }) {
       };
       setTimeout(() => {
         if (transaction.aborted) return;
+        if (writes.length === 0) {
+          transaction.oncomplete?.(new Event('complete'));
+          return;
+        }
         const next = new Map([...stores].map(([name, rows]) => [name, new Map(rows)]));
         try {
           for (const write of writes) {
@@ -278,10 +287,71 @@ describe('browser authoritative turn persistence', () => {
     const [key, stored] = [...state.stores.get('turnEvents')!.entries()][0]!;
     state.stores.get('turnEvents')!.set(key, { ...stored, eventHash: '0'.repeat(64) });
 
-    expect(await verifyLocalReplay(initial.saveId, reduce)).toMatchObject({ valid: false, reason: 'event_chain_invalid' });
     expect(await commitLocalAuthoritativeTurn({ intent: intent(staleKey), decide, reduce }))
       .toMatchObject({ status: 'integrity_conflict' });
+    expect(await verifyLocalReplay(initial.saveId, reduce)).toMatchObject({ valid: false, reason: 'event_chain_invalid' });
     expect((await readLocalAuthoritativeSave(initial.saveId))?.revision).toBe(1);
+  });
+
+  it('reuses the verified prefix after a turn and falls back when a different reducer is supplied', async () => {
+    const state = fakeIndexedDb({ name: null });
+    Object.defineProperty(globalThis, 'indexedDB', { configurable: true, value: state.factory as unknown as IDBFactory });
+    const initial = makeSave();
+    const activeReducer = vi.fn(reduce);
+    initial.state.facts.clues = ['original'];
+    await createLocalAuthoritativeSave(initial);
+    const first = await commitLocalAuthoritativeTurn({ intent: intent(), decide, reduce: activeReducer });
+    expect(first.status).toBe('committed');
+    activeReducer.mockClear();
+
+    const snapshot = await readLocalAuthoritySnapshot(initial.saveId, activeReducer);
+    expect(snapshot).toMatchObject({ status: 'verified', save: { revision: 1 } });
+    expect(activeReducer).not.toHaveBeenCalled();
+    if (snapshot.status !== 'verified') throw new Error('expected verified fixture');
+    snapshot.events[0]!.eventHash = '0'.repeat(64);
+    (snapshot.save.state.facts.clues as string[]).push('presentation-only');
+    expect(await readLocalAuthoritySnapshot(initial.saveId, activeReducer))
+      .toMatchObject({ status: 'verified', save: { state: { facts: { clues: ['original'] } } },
+        events: [expect.objectContaining({ eventHash: expect.not.stringMatching(/^0+$/) })] });
+    expect(activeReducer).not.toHaveBeenCalled();
+
+    const otherReducer = vi.fn(reduce);
+    expect(await readLocalAuthoritySnapshot(initial.saveId, otherReducer)).toMatchObject({ status: 'verified' });
+    expect(otherReducer).toHaveBeenCalledTimes(1);
+  });
+
+  it('audits explicit exports and expires cached evidence for a changed interior event', async () => {
+    const state = fakeIndexedDb({ name: null });
+    Object.defineProperty(globalThis, 'indexedDB', { configurable: true, value: state.factory as unknown as IDBFactory });
+    const initial = makeSave();
+    await createLocalAuthoritativeSave(initial);
+    await commitLocalAuthoritativeTurn({ intent: intent(), decide, reduce });
+    const second = await commitLocalAuthoritativeTurn({
+      intent: { ...intent(staleKey), expectedRevision: 1 },
+      decide: (action, save) => {
+        const next = decide(action, save);
+        if (next.status !== 'accepted') throw new Error('expected accepted fixture');
+        return { ...next, events: [{ ...next.events[0]!, id: '55555555-5555-4555-8555-555555555555' }] };
+      },
+      reduce,
+    });
+    expect(second.status).toBe('committed');
+    const events = state.stores.get('turnEvents')!;
+    const [key, original] = [...events.entries()][0]!;
+    const damaged = { ...original, eventHash: '0'.repeat(64) };
+    events.set(key, damaged);
+    await expect(exportLocalAuthorityArchive(initial.saveId, reduce))
+      .rejects.toThrow('LOCAL_AUTHORITY_ARCHIVE_SOURCE_INVALID:event_chain_invalid');
+    expect(await readLocalAuthoritySnapshot(initial.saveId, reduce))
+      .toMatchObject({ status: 'integrity_conflict' });
+
+    events.set(key, original);
+    expect(await readLocalAuthoritySnapshot(initial.saveId, reduce)).toMatchObject({ status: 'verified' });
+    events.set(key, damaged);
+    for (let read = 0; read < 64; read += 1) {
+      expect(await readLocalAuthoritySnapshot(initial.saveId, reduce)).toMatchObject({ status: 'verified' });
+    }
+    expect(await readLocalAuthoritySnapshot(initial.saveId, reduce)).toMatchObject({ status: 'integrity_conflict' });
   });
 
   it('records clarification without advancing the world or writing an event', async () => {

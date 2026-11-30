@@ -1,3 +1,4 @@
+import { prepareNarrativeV2Runtime, eraseNarrativeForOwner } from './services/narrative-v2-runtime.js';
 import { localCardOptions, verifyLocalCardSchema } from './card-import/local-runtime.js';
 import { eraseCardImports } from './card-import/host.js';
 import { ensureP1NarrativeHints } from './services/p1-narrative-hints.js';
@@ -18,7 +19,9 @@ import { createPostgresServerTurnRepository } from './services/postgres-server-t
 import { prepareTurnRuntime } from './services/turn-runtime.js';
 import { loadConfiguredTurnPlugin } from './services/preview-release-runtime.js';
 import {loadNarrativeSlots} from './services/provider-narrative.js';
-import {AuthoritativeGameService} from './services/authoritative-game.js';
+import { AuthoritativeGameService, selectGameRuntime } from './services/authoritative-game.js';
+import { createPrologueV11ReviewPlugin } from './services/prologue-v11-review-plugin.js';
+import { playerReceipt } from './services/player-world-view.js';
 import { connectActionTextRuntime } from './services/gameplay-runtime.js';
 
 const port = Number(process.env.API_PORT ?? 8787);
@@ -30,10 +33,42 @@ const databaseUrl = process.env.DATABASE_URL;
 if (!databaseUrl) throw new Error('DATABASE_URL is required');
 
 if(process.env.NODE_ENV==='production'&&process.env.STORY_ARCHIVE_ENABLED==='true')throw new Error('STORY_ARCHIVE_REQUIRES_SEPARATE_PRODUCTION_APPROVAL');
+const t1Enabled = process.env.NARRATIVE_T1_V2_ENABLED === 'true';
+if (t1Enabled && (!['test', 'development'].includes(process.env.NODE_ENV ?? '') || process.env.STORY_ARCHIVE_ENABLED === 'true'
+    || !process.env.NARRATIVE_WORKER_DATABASE_URL || !process.env.NARRATIVE_RENDERER_VERSION)) {
+  throw Error('NARRATIVE_T1_ISOLATED_PAIRED_RUNTIME_REQUIRED');
+}
+const workerUrl = process.env.NARRATIVE_WORKER_DATABASE_URL;
+if (t1Enabled) {
+  const loopback = (host: string) => ['127.0.0.1', 'localhost', '[::1]', '::1'].includes(host);
+  const isolatedDatabase = (value: string) => {
+    const target = new URL(value);
+    return ['postgres:', 'postgresql:'].includes(target.protocol) && loopback(target.hostname)
+      && /^\/jiuxiao_test(?:_[a-z0-9-]+)?$/i.test(target.pathname) && !target.search && !target.hash;
+  };
+  if (!loopback(hostname) || !isolatedDatabase(databaseUrl) || !isolatedDatabase(workerUrl!)
+    || process.env.JIUXIAO_RELEASE_CHANNEL !== 'preview-1' || process.env.JIUXIAO_PROLOGUE_V11_REVIEW === 'true') {
+    throw Error('NARRATIVE_T1_ISOLATED_PAIRED_RUNTIME_REQUIRED');
+  }
+}
 const pool = new Pool({ connectionString: databaseUrl, max: 5, connectionTimeoutMillis: 3_000 });
 configureAccountQuota(pool);
 pool.on('error', () => { console.error('Database connection unavailable.'); });
 const cards = localCardOptions(pool, process.env);
+// Preserve the liveness endpoint when PostgreSQL is unavailable. The legacy
+// host may dispatch other requests only after it proves there is no T1 fence.
+async function installedWriterFence(): Promise<boolean | undefined> {
+  try {
+    const { rows } = await pool.query("SELECT to_regclass('public.narrative_writer_fence') AS relation");
+    return rows[0].relation !== null;
+  } catch {
+    return undefined;
+  }
+}
+let legacyWriterFence = t1Enabled ? undefined : await installedWriterFence();
+if (legacyWriterFence === true) throw Error('LEGACY_WRITER_DISABLED_BY_DURABLE_FENCE');
+const workerPool = t1Enabled ? new Pool({ connectionString: workerUrl, max: 2, connectionTimeoutMillis: 3000 }) : undefined;
+workerPool?.on('error', () => { console.error('Narrative worker database connection unavailable.'); });
 const erasureUrl = process.env.ACCOUNT_ERASURE_DATABASE_URL;
 if (erasureUrl) {
   if (!['test', 'development'].includes(process.env.NODE_ENV ?? '')) throw Error('LOCAL_ERASURE_HOST_REQUIRED');
@@ -49,6 +84,7 @@ const erasurePool = erasureUrl ? new Pool({connectionString: erasureUrl, max: 2,
 erasurePool?.on('error', () => { console.error('Erasure connection unavailable.'); });
 const emailAuth = createEmailAuthRuntime(pool, process.env, {
   ...(cards ? {beforeDelete: eraseCardImports} : {}), ...(erasurePool ? {erasurePool} : {}),
+  ...(t1Enabled ? {erasurePool:erasurePool ?? null,afterProof:eraseNarrativeForOwner} : {}),
 });
 if (cards) {
   if (!emailAuth) throw new Error('CARD_AUTH_REQUIRED');
@@ -56,14 +92,33 @@ if (cards) {
 }
 if(process.env.AUTH_MAIL_PREFLIGHT==='true')await emailAuth?.verifyMail();
 const plugin=emailAuth?await loadConfiguredTurnPlugin(process.env):undefined;
-const preparedRuntime=plugin?prepareTurnRuntime(plugin,await loadNarrativeSlots(process.env.NARRATIVE_CONFIG_PATH,process.env),Number(process.env.NARRATIVE_OUTPUT_BUDGET||32768)):undefined;
-const runtime=preparedRuntime&&plugin?await connectActionTextRuntime(preparedRuntime,plugin):undefined;
+const v11Review = process.env.JIUXIAO_PROLOGUE_V11_REVIEW === 'true';
+if (v11Review && (!['test', 'development'].includes(process.env.NODE_ENV ?? '') || !plugin)) {
+  throw new Error('PROLOGUE_V11_REQUIRES_REVIEW_RUNTIME');
+}
+const slots = plugin ? await loadNarrativeSlots(process.env.NARRATIVE_CONFIG_PATH, process.env) : {};
+const budget = Number(process.env.NARRATIVE_OUTPUT_BUDGET || 32768);
+const originalRuntime = plugin ? await connectActionTextRuntime(prepareTurnRuntime(plugin, slots, budget), plugin) : undefined;
+const runtime = v11Review && plugin ? prepareTurnRuntime(createPrologueV11ReviewPlugin(plugin), slots, budget) : originalRuntime;
+const compatibility = v11Review && originalRuntime ? [originalRuntime] : [];
+const rulesForSave = runtime ? (save: Parameters<typeof selectGameRuntime>[0]) =>
+  selectGameRuntime(save, runtime, compatibility)?.rules : undefined;
 const dataPolicy=process.env.NODE_ENV==='production'?loadDataPolicy(process.env.ACCOUNT_DATA_POLICY_PATH):undefined;
 const cloudRepository=process.env.NODE_ENV==='production'?new PolicyCloudSaveRepository(pool,dataPolicy):new PostgresCloudSaveRepository(pool,true);
-const turnRepository=createPostgresServerTurnRepository(pool, true,process.env.NODE_ENV==='production'?()=>dataPolicy:undefined);
+if (t1Enabled && (!runtime?.rules || !runtime.narrativeFallback || !emailAuth)) {
+  throw Error('NARRATIVE_AUTHORIZED_RULES_REQUIRED');
+}
+const v2 = workerPool && runtime?.narrativeFallback ? await prepareNarrativeV2Runtime({
+  pool, workerPool, rendererVersion: process.env.NARRATIVE_RENDERER_VERSION!, render: runtime.narrativeFallback,
+  limits: { maxUtf16: Number(process.env.NARRATIVE_MAX_UTF16), maxUtf8: Number(process.env.NARRATIVE_MAX_UTF8) },
+}) : undefined;
+const turnRepository = createPostgresServerTurnRepository(pool, true,
+  process.env.NODE_ENV === 'production' ? () => dataPolicy : undefined, v2?.port);
 const storyArchive=process.env.STORY_ARCHIVE_ENABLED==='true'?new StoryArchive(pool):undefined;
 if(storyArchive)await pool.query('SELECT narrative_text FROM story_narratives LIMIT 0');
-const narrator=runtime?.narrator;
+type Tail<Items extends readonly unknown[]> = Items extends readonly [unknown, ...infer Rest] ? Rest : never;
+const narrator = runtime && ((receipt: Parameters<typeof runtime.narrator>[0],
+  ...args: Tail<Parameters<typeof runtime.narrator>>) => runtime.narrator(playerReceipt(receipt), ...args));
 const fallback=runtime?.narrativeFallback;
 const retainedNarrator=storyArchive&&narrator?((...args:Parameters<typeof narrator>)=>storyArchive.retain(args[0],'model',async()=>ensureP1NarrativeHints(await narrator(...args),args[0],args[2]??{npcMemories:[]}))):narrator;
 const retainedFallback=storyArchive&&fallback?((...args:Parameters<typeof fallback>)=>storyArchive.retain(args[0],'deterministic',()=>ensureP1NarrativeHints(fallback(...args),args[0],args[1]))):fallback;
@@ -73,24 +128,47 @@ const app = createApp({ query: sql => pool.query(sql) }, emailAuth ? {
   auth: { resolveOwnerId: async request => (await emailAuth.service.resolve(sessionToken(request)))?.ownerId || null },
 } : undefined, emailAuth, emailAuth ? {
   // No author rules are bundled: absent host plugin remains fail closed.
-  service: new ServerTurnService(turnRepository,runtime?.rules,retainedNarrator,120_000,retainedFallback),
+  service: new ServerTurnService(turnRepository,rulesForSave,retainedNarrator,120_000,retainedFallback,v2?.port),
   readReceipt: (owner,saveId,key)=>turnRepository.getReceiptForOwner(owner,saveId,key),
-  games: new AuthoritativeGameService(cloudRepository,runtime),
-  ...(storyArchive?{storyArchive}:{}),
+  games: new AuthoritativeGameService(cloudRepository,runtime,compatibility),
+  ...(v2 ? {publication:v2.publication,storyArchive:{read:v2.publication.story.bind(v2.publication)}} : storyArchive ? {storyArchive} : {}),
   auth: { resolveOwnerId: async request => (await emailAuth.service.resolve(sessionToken(request)))?.ownerId || null },
   memoryRecall: turnRepository.recallObservationPage ? { reader: turnRepository.recallObservationPage } : undefined,
 } : undefined, cards);
 
-const server = serve({ fetch: app.fetch, port, hostname });
+let draining:Promise<unknown>|undefined;
+const dispatch = v2 ? setInterval(()=>{
+  if (!draining) draining=v2.worker.drain().catch(()=>{console.error('Narrative worker unavailable.');})
+    .finally(()=>{draining=undefined;});
+},500) : undefined;
+const unavailableApp = createApp();
+const server = serve({ fetch: async (request, env) => {
+  if (!t1Enabled && legacyWriterFence !== false) {
+    const path = new URL(request.url).pathname;
+    if (path === '/health') return unavailableApp.fetch(request, env);
+    if (legacyWriterFence === undefined) {
+      const proof = await installedWriterFence();
+      legacyWriterFence ??= proof;
+    }
+    if (legacyWriterFence !== false) {
+      if (path === '/ready') return unavailableApp.fetch(request, env);
+      return Response.json({ code: 'SERVICE_UNAVAILABLE', message: '服务暂不可用。' }, { status: 503 });
+    }
+  }
+  return app.fetch(request, env);
+}, port, hostname });
 console.log(`jiuxiao-api listening on ${hostname}:${port}`);
 for (const signal of ['SIGINT', 'SIGTERM'] as const) {
-  process.on(signal, () => server.close(() => {
-    void Promise.all([pool.end(), erasurePool?.end()]).then(
-      () => process.exit(0),
-      () => {
-        console.error('Failed to close the database pool cleanly.');
-        process.exit(1);
-      },
-    );
-  }));
+  process.once(signal, () => {
+    clearInterval(dispatch);
+    server.close(() => {
+      void Promise.resolve(draining).then(() => Promise.all([workerPool?.end(), erasurePool?.end(), pool.end()])).then(
+        () => process.exit(0),
+        () => {
+          console.error('Failed to close the database pool cleanly.');
+          process.exit(1);
+        },
+      );
+    });
+  });
 }

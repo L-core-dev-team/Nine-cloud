@@ -46,7 +46,7 @@ export async function prepareNarrativeV2Runtime(input: {
   const budget = { maxAttempts: NARRATIVE_V2_BUDGET.maxAttempts, leaseMs: NARRATIVE_V2_BUDGET.leaseMs };
   const publication = new NarrativePublicationRepository(input.pool,input.limits,budget);
   const workerRepository = new NarrativePublicationRepository(input.workerPool,input.limits,budget);
-  return { publication, port: createNarrativeV2Port(input.pool,input.rendererVersion,publication),
+  return { publication, port: createNarrativeV2Port(input.rendererVersion,publication),
     worker: new NarrativeOutboxWorker(workerRepository,new Map([[input.rendererVersion,input.render]]),
       NARRATIVE_V2_BUDGET.workerExecutionMs) };
 }

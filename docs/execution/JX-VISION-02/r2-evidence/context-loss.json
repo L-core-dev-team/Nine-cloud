@@ -1,0 +1,23 @@
+{
+  "scope": "desktop Edge and RTX 5090 Laptop only",
+  "before": [
+    {
+      "source": "T1",
+      "end": "T0",
+      "ms": 3.8000000002793968
+    },
+    {
+      "source": "T2",
+      "end": "T2",
+      "ms": null
+    }
+  ],
+  "afterMs": {
+    "T2": 1.8999999999068677,
+    "T1": 6
+  },
+  "realCombatScreen": true,
+  "actionInputEnabled": true,
+  "rewardAfterFallback": true,
+  "maximumMs": 1000
+}

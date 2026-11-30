@@ -33,6 +33,8 @@ export const LOCAL_EVENT_CHAIN_VERSION = 'local-event-chain-v1';
 const ZERO_HASH = '0'.repeat(64);
 const MAX_EVENTS_PER_TURN = 1000;
 const RULE_EVENT_ID_CAPACITY = 32;
+const FULL_AUDIT_INTERVAL = 64;
+const MAX_VERIFIED_LOCAL_SAVES = 3;
 
 export type StoredSave = { saveId: string; envelope: SaveEnvelopeV3 };
 export type StoredReceipt = { recordKey: string; saveId: string; receipt: TurnReceipt };
@@ -95,6 +97,23 @@ type HistoryVerification =
   | { valid: false; eventCount: number; reason: 'event_chain_invalid' | 'checkpoint_invalid'
     | 'receipt_invalid' | 'event_receipt_mismatch' | 'projection_mismatch' };
 
+type AuthorityRows = Awaited<ReturnType<typeof readAuthorityArchiveRows>>;
+type VerifiedRows = AuthorityRows & { save: StoredSave; integrity: StoredIntegrity };
+type VerifiedHistory = {
+  rows: VerifiedRows;
+  reduce: EventReducer;
+  checksSinceAudit: number;
+  tailEvents: readonly StoredEvent[];
+  tailReceipt?: StoredReceipt;
+};
+type VerifiedHistoryResult =
+  | { status: 'verified'; history: VerifiedHistory; priorReceipt?: TurnReceipt }
+  | { status: 'not_found' | 'integrity_conflict' };
+
+// A verified prefix belongs to this page and reducer. Persisted checkpoints are
+// replay inputs, so they never grant authority to bypass a full audit on load.
+const verifiedHistories = new WeakMap<IDBFactory, Map<string, VerifiedHistory>>();
+
 /**
  * Creates a new root save in the browser's authoritative store. Legacy LocalSave
  * drafts remain in their separate compatibility store and are never promoted.
@@ -109,7 +128,7 @@ export async function createLocalAuthoritativeSave(input: unknown): Promise<Loca
   }
   const database = await openJiuxiaoDatabase();
   try {
-    return await new Promise((resolve, reject) => {
+    const result = await new Promise<LocalTurnCommitResult>((resolve, reject) => {
       const transaction = database.transaction([AUTHORITATIVE_SAVE_STORE, TURN_INTEGRITY_STORE, TURN_CHECKPOINT_STORE], 'readwrite');
       const saveStore = transaction.objectStore(AUTHORITATIVE_SAVE_STORE);
       const saveRequest = saveStore.add({ saveId: save.saveId, envelope: save } satisfies StoredSave);
@@ -133,6 +152,8 @@ export async function createLocalAuthoritativeSave(input: unknown): Promise<Loca
       transaction.onabort = () => exists ? resolve({ status: 'already_exists' }) : resolve({ status: 'unavailable' });
       transaction.onerror = () => reject(transaction.error ?? new Error('AUTHORITATIVE_SAVE_CREATE_FAILED'));
     });
+    if (result.status === 'created') forgetVerifiedHistory(save.saveId);
+    return result;
   } finally {
     database.close();
   }
@@ -153,6 +174,21 @@ export async function readLocalAuthoritativeSave(saveId: string): Promise<SaveEn
   }
 }
 
+/** Read one verified snapshot for presentation. Explicit exports always audit the whole ledger. */
+export async function readLocalAuthoritySnapshot(saveId: string, reduce: EventReducer) {
+  if (!saveId.trim()) throw new TypeError('INVALID_SAVE_ID');
+  const database = await openJiuxiaoDatabase();
+  try {
+    const verification = await readVerifiedHistory(database, saveId, reduce);
+    if (verification.status !== 'verified') return { status: verification.status };
+    const { save, events, receipts, observations } = verification.history.rows;
+    return { status: 'verified' as const,
+      ...structuredClone({ save: SaveEnvelopeV3Schema.parse(save.envelope), events, receipts, observations }) };
+  } finally {
+    database.close();
+  }
+}
+
 /**
  * Runs a supplied deterministic rules module outside IndexedDB, then commits
  * the resulting snapshot, receipt, event batch, frozen grants and chain head
@@ -168,18 +204,17 @@ export async function commitLocalAuthoritativeTurn(input: {
   const intent = ActionIntentSchema.parse(input.intent);
   const database = await openJiuxiaoDatabase();
   try {
-    const base = await readTurnBase(database, intent.saveId, intent.idempotencyKey);
-    if (!base.save) return { status: 'not_found' };
-    if (!base.integrity || !validIntegrity(base.integrity)) return { status: 'integrity_conflict' };
-    if (base.save.schemaVersion !== 3 || base.save.branchId !== 'root') return { status: 'integrity_conflict' };
-    const history = await readAndVerifyHistory(database, base.save, base.integrity, input.reduce);
-    if (!history.valid) return { status: 'integrity_conflict' };
+    const verification = await readVerifiedHistory(database, intent.saveId, input.reduce, intent.idempotencyKey);
+    if (verification.status !== 'verified') return { status: verification.status };
+    const { history, priorReceipt } = verification;
+    const before = structuredClone(SaveEnvelopeV3Schema.parse(history.rows.save.envelope));
+    const head = history.rows.integrity;
 
     const invocationContext = await createLocalRuleInvocationContext(intent.saveId, intent.idempotencyKey);
     const prepared = await prepareTurn({
       intent,
-      save: base.save,
-      ...(base.priorReceipt ? { priorReceipt: base.priorReceipt } : {}),
+      save: before,
+      ...(priorReceipt ? { priorReceipt } : {}),
       decide: (action, save) => input.decide(action, save, invocationContext),
       reduce: input.reduce,
     });
@@ -194,7 +229,7 @@ export async function commitLocalAuthoritativeTurn(input: {
     }
 
     const accepted = prepared.status === 'prepared';
-    const nextSave = accepted ? SaveEnvelopeV3Schema.parse(prepared.save) : base.save;
+    const nextSave = accepted ? SaveEnvelopeV3Schema.parse(prepared.save) : before;
     const receipt = TurnReceiptSchema.parse(prepared.receipt);
     const events = accepted ? receipt.decision.status === 'accepted'
       ? receipt.decision.events.map(event => DomainEventSchema.parse(event)) : [] : [];
@@ -204,20 +239,24 @@ export async function commitLocalAuthoritativeTurn(input: {
     }
 
     const observations = accepted
-      ? [...(input.authorizeEvents?.(events.map(event => structuredClone(event)), structuredClone(base.save), structuredClone(nextSave)) ?? [])]
+      ? [...(input.authorizeEvents?.(events.map(event => structuredClone(event)), structuredClone(before), structuredClone(nextSave)) ?? [])]
         .map(observation => structuredClone(observation))
       : [];
-    validateCommit(base.save, nextSave, receipt, events, observations, intent.idempotencyKey);
-    const eventRows = await prepareEventRows(base.integrity, intent.idempotencyKey, events);
-    return await writeTurn(database, {
-      before: base.save,
+    validateCommit(before, nextSave, receipt, events, observations, intent.idempotencyKey);
+    const eventRows = await prepareEventRows(head, intent.idempotencyKey, events);
+    const result = await writeTurn(database, {
+      before,
       next: nextSave,
       receipt,
-      expectedIntegrity: base.integrity,
+      expectedIntegrity: head,
       eventRows,
       observations,
       accepted,
     });
+    if (result.status === 'committed' || result.status === 'recorded') {
+      rememberCommittedTurn(history, nextSave, receipt, eventRows, observations, accepted);
+    }
+    return result;
   } finally {
     database.close();
   }
@@ -260,12 +299,17 @@ export async function verifyLocalEventChain(saveId: string): Promise<{
 }> {
   const database = await openJiuxiaoDatabase();
   try {
+    const transaction = database.transaction([TURN_INTEGRITY_STORE, TURN_EVENT_STORE], 'readonly');
     const [integrity, events] = await Promise.all([
-      readOne<StoredIntegrity>(database, TURN_INTEGRITY_STORE, saveId),
-      readAllForSave<StoredEvent>(database, TURN_EVENT_STORE, saveId),
+      requestValue<StoredIntegrity | undefined>(transaction.objectStore(TURN_INTEGRITY_STORE).get(saveId)),
+      requestValue<StoredEvent[]>(transaction.objectStore(TURN_EVENT_STORE).index('saveId').getAll(saveId)),
     ]);
-    if (!integrity || !validIntegrity(integrity)) return { valid: false, eventCount: 0, headHash: '' };
+    if (!integrity || !validIntegrity(integrity)) {
+      forgetVerifiedHistory(saveId);
+      return { valid: false, eventCount: 0, headHash: '' };
+    }
     const chain = await verifyEventRows(saveId, integrity, events);
+    if (!chain.valid) forgetVerifiedHistory(saveId);
     return {
       valid: chain.valid,
       eventCount: events.length,
@@ -289,14 +333,16 @@ export async function verifyLocalReplay(saveId: string, reduce: EventReducer): P
 }> {
   const database = await openJiuxiaoDatabase();
   try {
-    const saveRow = await readOne<StoredSave>(database, AUTHORITATIVE_SAVE_STORE, saveId);
-    if (!saveRow) return { valid: false, revision: null, eventCount: 0, reason: 'save_missing' };
-    const save = SaveEnvelopeV3Schema.parse(saveRow.envelope);
-    const integrity = await readOne<StoredIntegrity>(database, TURN_INTEGRITY_STORE, saveId);
+    const rows = await readAuthorityArchiveRows(database, saveId);
+    if (!rows.save) return { valid: false, revision: null, eventCount: 0, reason: 'save_missing' };
+    const save = SaveEnvelopeV3Schema.parse(rows.save.envelope);
+    const integrity = rows.integrity;
     if (!integrity || !validIntegrity(integrity)) {
+      forgetVerifiedHistory(saveId);
       return { valid: false, revision: save.revision, eventCount: 0, reason: 'integrity_missing' };
     }
-    const history = await readAndVerifyHistory(database, save, integrity, reduce);
+    const history = await verifyHistoryRows(save, integrity, rows, reduce);
+    if (!history.valid) forgetVerifiedHistory(saveId);
     return history.valid
       ? { valid: true, revision: save.revision, eventCount: history.eventCount }
       : { valid: false, revision: save.revision, eventCount: history.eventCount, reason: history.reason };
@@ -318,8 +364,12 @@ export async function exportLocalAuthorityArchive(saveId: string, reduce: EventR
     if (!rows.save || !rows.integrity) return null;
     const save = SaveEnvelopeV3Schema.parse(rows.save.envelope);
     const history = await verifyHistoryRows(save, rows.integrity, rows, reduce);
-    if (!history.valid) throw new Error(`LOCAL_AUTHORITY_ARCHIVE_SOURCE_INVALID:${history.reason}`);
-    validateArchiveObservations(save, rows.events, rows.observations);
+    if (!history.valid) {
+      forgetVerifiedHistory(saveId);
+      throw new Error(`LOCAL_AUTHORITY_ARCHIVE_SOURCE_INVALID:${history.reason}`);
+    }
+    try { validateArchiveObservations(save, rows.events, rows.observations); }
+    catch (error) { forgetVerifiedHistory(saveId); throw error; }
     const payload = {
       format: 'jiuxiao-authoritative-save' as const,
       schemaVersion: 1 as const,
@@ -355,41 +405,137 @@ export async function restoreLocalAuthorityArchive(
 
   const database = await openJiuxiaoDatabase();
   try {
-    return await restoreArchiveRows(database, archive);
+    const result = await restoreArchiveRows(database, archive);
+    if (result.status === 'restored') forgetVerifiedHistory(archive.saveId);
+    return result;
   } finally {
     database.close();
   }
 }
 
-async function readTurnBase(database: IDBDatabase, saveId: string, idempotencyKey: string) {
-  const transaction = database.transaction([AUTHORITATIVE_SAVE_STORE, TURN_RECEIPT_STORE, TURN_INTEGRITY_STORE], 'readonly');
-  const saveRequest = transaction.objectStore(AUTHORITATIVE_SAVE_STORE).get(saveId);
-  const receiptRequest = transaction.objectStore(TURN_RECEIPT_STORE).get(receiptKey(saveId, idempotencyKey));
-  const integrityRequest = transaction.objectStore(TURN_INTEGRITY_STORE).get(saveId);
-  const [saveRow, receiptRow, integrity] = await Promise.all([
-    requestValue<StoredSave | undefined>(saveRequest),
-    requestValue<StoredReceipt | undefined>(receiptRequest),
-    requestValue<StoredIntegrity | undefined>(integrityRequest),
-  ]);
-  if (saveRow && saveRow.saveId !== saveId) throw new Error('LOCAL_SAVE_KEY_MISMATCH');
-  if (receiptRow && (receiptRow.saveId !== saveId || receiptRow.receipt.saveId !== saveId
-    || receiptRow.receipt.idempotencyKey !== idempotencyKey)) throw new Error('LOCAL_RECEIPT_KEY_MISMATCH');
-  if (integrity && integrity.saveId !== saveId) throw new Error('LOCAL_INTEGRITY_KEY_MISMATCH');
-  return {
-    save: saveRow ? SaveEnvelopeV3Schema.parse(saveRow.envelope) : null,
-    priorReceipt: receiptRow ? TurnReceiptSchema.parse(receiptRow.receipt) : undefined,
-    integrity: integrity ?? null,
-  };
+function historyCache() {
+  const factory = globalThis.indexedDB;
+  let cache = verifiedHistories.get(factory);
+  if (!cache) {
+    cache = new Map();
+    verifiedHistories.set(factory, cache);
+  }
+  return cache;
 }
 
-async function readAndVerifyHistory(
-  database: IDBDatabase,
-  currentSave: SaveEnvelopeV3,
-  integrity: StoredIntegrity,
-  reduce: EventReducer,
-): Promise<HistoryVerification> {
-  const { checkpoints, events, receipts } = await readHistoryRows(database, currentSave.saveId);
-  return verifyHistoryRows(currentSave, integrity, { checkpoints, events, receipts }, reduce);
+function forgetVerifiedHistory(saveId: string) {
+  historyCache().delete(saveId);
+}
+
+function cacheHistory(saveId: string, history: VerifiedHistory) {
+  const cache = historyCache();
+  cache.delete(saveId);
+  cache.set(saveId, history);
+  if (cache.size > MAX_VERIFIED_LOCAL_SAVES) cache.delete(cache.keys().next().value!);
+}
+
+async function readVerifiedHistory(
+  database: IDBDatabase, saveId: string, reduce: EventReducer, idempotencyKey?: string,
+): Promise<VerifiedHistoryResult> {
+  const cached = historyCache().get(saveId);
+  const priorKey = idempotencyKey === undefined ? undefined : receiptKey(saveId, idempotencyKey);
+  if (cached?.reduce === reduce && cached.checksSinceAudit < FULL_AUDIT_INTERVAL) {
+    const prior = priorKey === undefined ? undefined : cached.rows.receipts.find(row => row.recordKey === priorKey);
+    if ((!prior || prior === cached.tailReceipt) && await matchesVerifiedHistory(database, cached, priorKey, prior)) {
+      cached.checksSinceAudit += 1;
+      return { status: 'verified', history: cached,
+        ...(prior ? { priorReceipt: structuredClone(TurnReceiptSchema.parse(prior.receipt)) } : {}) };
+    }
+  }
+
+  forgetVerifiedHistory(saveId);
+  const rows = await readAuthorityArchiveRows(database, saveId);
+  if (!rows.save) return { status: 'not_found' };
+  const save = SaveEnvelopeV3Schema.safeParse(rows.save.envelope);
+  if (!rows.integrity || !save.success || rows.save.saveId !== saveId || save.data.saveId !== saveId) {
+    return { status: 'integrity_conflict' };
+  }
+  const verified = await verifyHistoryRows(save.data, rows.integrity, rows, reduce);
+  if (!verified.valid) return { status: 'integrity_conflict' };
+  try { validateArchiveObservations(save.data, rows.events, rows.observations); }
+  catch { return { status: 'integrity_conflict' }; }
+
+  const tail = rows.events.at(-1);
+  const tailReceipt = tail && rows.receipts.find(row => row.receipt.idempotencyKey === tail.idempotencyKey);
+  const history: VerifiedHistory = {
+    rows: { ...rows, save: rows.save, integrity: rows.integrity },
+    reduce, checksSinceAudit: 0,
+    tailEvents: tailReceipt?.receipt.decision.status === 'accepted' ? rows.events.slice(-tailReceipt.receipt.decision.events.length) : [],
+    ...(tailReceipt ? { tailReceipt } : {}),
+  };
+  cacheHistory(saveId, history);
+  const prior = priorKey === undefined ? undefined : rows.receipts.find(row => row.recordKey === priorKey);
+  return { status: 'verified', history, ...(prior ? { priorReceipt: structuredClone(TurnReceiptSchema.parse(prior.receipt)) } : {}) };
+}
+
+async function matchesVerifiedHistory(
+  database: IDBDatabase, cached: VerifiedHistory, priorKey?: string, prior?: StoredReceipt,
+): Promise<boolean> {
+  const { rows, tailEvents, tailReceipt } = cached;
+  const { saveId, envelope } = rows.save;
+  const transaction = database.transaction([
+    AUTHORITATIVE_SAVE_STORE, TURN_INTEGRITY_STORE, TURN_EVENT_STORE, TURN_CHECKPOINT_STORE,
+    TURN_RECEIPT_STORE, AUTHORIZED_OBSERVATION_OUTBOX_STORE,
+  ], 'readonly');
+  const checkpoints = transaction.objectStore(TURN_CHECKPOINT_STORE);
+  const events = transaction.objectStore(TURN_EVENT_STORE);
+  const receipts = transaction.objectStore(TURN_RECEIPT_STORE);
+  const probes: Array<[IDBRequest, unknown]> = [
+    [transaction.objectStore(AUTHORITATIVE_SAVE_STORE).get(saveId), rows.save],
+    [transaction.objectStore(TURN_INTEGRITY_STORE).get(saveId), rows.integrity],
+    [checkpoints.get(checkpointKey(saveId, envelope.revision)), rows.checkpoints.at(-1)],
+    [checkpoints.index('saveId').count(saveId), rows.checkpoints.length],
+    [events.index('saveId').count(saveId), rows.events.length],
+    [receipts.index('saveId').count(saveId), rows.receipts.length],
+    [transaction.objectStore(AUTHORIZED_OBSERVATION_OUTBOX_STORE).index('saveId').count(saveId), rows.observations.length],
+  ];
+  for (const event of tailEvents) probes.push([events.get(event.recordKey), event]);
+  if (tailReceipt) probes.push([receipts.get(tailReceipt.recordKey), tailReceipt]);
+  if (priorKey !== undefined) probes.push([receipts.get(priorKey), prior]);
+  const matches = await Promise.all(probes.map(async ([request, expected]) => {
+    const actual = await requestValue(request);
+    if (actual === expected) return true;
+    if (actual === undefined || expected === undefined) return false;
+    try { return canonical(actual) === canonical(expected); }
+    catch { return false; }
+  }));
+  return matches.every(Boolean);
+}
+
+function rememberCommittedTurn(
+  history: VerifiedHistory, save: SaveEnvelopeV3, receipt: TurnReceipt, eventRows: StoredEvent[],
+  observations: AuthorizedObservationOutboxRecord[], accepted: boolean,
+) {
+  const { saveId } = save;
+  const { rows } = history;
+  // Another writer in this page may have replaced the cache while the transaction waited.
+  if (historyCache().get(saveId) !== history) return;
+  const receiptRow: StoredReceipt = {
+    saveId, recordKey: receiptKey(saveId, receipt.idempotencyKey), receipt: structuredClone(receipt),
+  };
+  const nextRows = { ...rows, receipts: [...rows.receipts, receiptRow] };
+  if (!accepted) {
+    cacheHistory(saveId, { ...history, rows: nextRows });
+    return;
+  }
+  const envelope = structuredClone(save);
+  const storedEvents = structuredClone(eventRows);
+  cacheHistory(saveId, {
+    ...history,
+    rows: {
+      ...nextRows, save: { saveId, envelope }, integrity: advanceIntegrity(rows.integrity, eventRows),
+      checkpoints: [...rows.checkpoints, checkpointRecord(envelope)],
+      events: [...rows.events, ...storedEvents],
+      observations: [...rows.observations, ...observations],
+    },
+    tailEvents: storedEvents,
+    tailReceipt: receiptRow,
+  });
 }
 
 async function verifyHistoryRows(
@@ -590,6 +736,15 @@ async function prepareEventRows(
   return rows;
 }
 
+function advanceIntegrity(head: StoredIntegrity, rows: readonly StoredEvent[]): StoredIntegrity {
+  return {
+    saveId: head.saveId,
+    algorithm: LOCAL_EVENT_CHAIN_VERSION,
+    eventCount: head.eventCount + rows.length,
+    headHash: rows.at(-1)?.eventHash ?? head.headHash,
+  };
+}
+
 async function writeTurn(database: IDBDatabase, input: {
   before: SaveEnvelopeV3;
   next: SaveEnvelopeV3;
@@ -663,14 +818,7 @@ async function writeTurn(database: IDBDatabase, input: {
           for (const row of input.eventRows) eventStore.add(row);
           const outboxStore = transaction.objectStore(AUTHORIZED_OBSERVATION_OUTBOX_STORE);
           for (const observation of input.observations) outboxStore.add(observation);
-          const last = input.eventRows[input.eventRows.length - 1];
-          const integrity: StoredIntegrity = {
-            saveId: input.before.saveId,
-            algorithm: LOCAL_EVENT_CHAIN_VERSION,
-            eventCount: input.expectedIntegrity.eventCount + input.eventRows.length,
-            headHash: last?.eventHash ?? input.expectedIntegrity.headHash,
-          };
-          transaction.objectStore(TURN_INTEGRITY_STORE).put(integrity);
+          transaction.objectStore(TURN_INTEGRITY_STORE).put(advanceIntegrity(input.expectedIntegrity, input.eventRows));
           completionResult = { status: 'committed', receipt: input.receipt, save: input.next };
         } else {
           completionResult = { status: 'recorded', receipt: input.receipt };
@@ -696,33 +844,6 @@ async function writeTurn(database: IDBDatabase, input: {
 async function readOne<T>(database: IDBDatabase, storeName: string, key: IDBValidKey): Promise<T | undefined> {
   const transaction = database.transaction(storeName, 'readonly');
   return requestValue<T | undefined>(transaction.objectStore(storeName).get(key));
-}
-
-async function readAllForSave<T>(database: IDBDatabase, storeName: string, saveId: string): Promise<T[]> {
-  const transaction = database.transaction(storeName, 'readonly');
-  return requestValue<T[]>(transaction.objectStore(storeName).index('saveId').getAll(saveId));
-}
-
-async function readHistoryRows(database: IDBDatabase, saveId: string): Promise<{
-  checkpoints: StoredCheckpoint[];
-  events: StoredEvent[];
-  receipts: StoredReceipt[];
-}> {
-  // One readonly transaction gives all three ledgers the same IndexedDB snapshot.
-  const transaction = database.transaction([
-    TURN_CHECKPOINT_STORE,
-    TURN_EVENT_STORE,
-    TURN_RECEIPT_STORE,
-  ], 'readonly');
-  const checkpoints = transaction.objectStore(TURN_CHECKPOINT_STORE).index('saveId').getAll(saveId);
-  const events = transaction.objectStore(TURN_EVENT_STORE).index('saveId').getAll(saveId);
-  const receipts = transaction.objectStore(TURN_RECEIPT_STORE).index('saveId').getAll(saveId);
-  const [checkpointRows, eventRows, receiptRows] = await Promise.all([
-    requestValue<StoredCheckpoint[]>(checkpoints),
-    requestValue<StoredEvent[]>(events),
-    requestValue<StoredReceipt[]>(receipts),
-  ]);
-  return { checkpoints: checkpointRows, events: eventRows, receipts: receiptRows };
 }
 
 async function readAuthorityArchiveRows(database: IDBDatabase, saveId: string): Promise<{

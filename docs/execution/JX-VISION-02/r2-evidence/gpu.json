@@ -1,0 +1,95 @@
+{
+ "T1": {
+  "medianMs": 0.10000000149011612,
+  "p95Ms": 0.20000000298023224,
+  "maxMs": 0.6000000014901161,
+  "samples": 60,
+  "backing": [
+   960,
+   540
+  ],
+  "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 Laptop GPU (0x00002C58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "browserGpuProcessDedicatedBytes": {
+   "blank": 53067776,
+   "loaded": 64339968
+  }
+ },
+ "T2": {
+  "medianMs": 2.600000001490116,
+  "p95Ms": 3.899999998509884,
+  "maxMs": 3.9000000059604645,
+  "samples": 60,
+  "backing": [
+   960,
+   540
+  ],
+  "adapter": "nvidia",
+  "browserGpuProcessDedicatedBytes": {
+   "blank": 53665792,
+   "loaded": 113922048
+  }
+ },
+ "research136": {
+  "scope": "PR136 isolated scene; desktop only",
+  "browser": "156.0.8078.4",
+  "adapter": {
+   "webgl": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 Laptop GPU (0x00002C58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "webgpu": {
+    "vendor": "nvidia",
+    "architecture": "blackwell",
+    "description": ""
+   }
+  },
+  "viewport": [
+   1280,
+   720
+  ],
+  "results": {
+   "materials": {
+    "info": {
+     "bloom": true,
+     "revision": "187",
+     "drawings": 0,
+     "triangles": 0,
+     "programs": null
+    },
+    "frames": 60,
+    "medianMs": 2.2400000020861626,
+    "p95Ms": 2.5350000001490116,
+    "maxMs": 4.009999997913837
+   },
+   "cinematic": {
+    "info": {
+     "revision": "187",
+     "timeline": {
+      "cam": {
+       "px": 9.118434,
+       "py": 5.357761,
+       "pz": 12.315521,
+       "tx": 0.197087,
+       "ty": 1.098543,
+       "tz": -1.985435,
+       "fov": 29.043696
+      },
+      "grade": {
+       "exposure": 1,
+       "fog": 0.026
+      }
+     },
+     "shots": [
+      0,
+      2.6,
+      5,
+      7.2,
+      8.8,
+      10
+     ]
+    },
+    "frames": 60,
+    "medianMs": 2.1350000016391277,
+    "p95Ms": 5.719999998807907,
+    "maxMs": 13.705000001937151
+   }
+  }
+ }
+}

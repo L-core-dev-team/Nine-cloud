@@ -1,4 +1,5 @@
 import { defineConfig, loadEnv, type Plugin } from 'vite';
+import { candidateMedia } from './tianguang-media.ts';
 import react from '@vitejs/plugin-react';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -49,12 +50,18 @@ export default defineConfig(({ mode }) => {
   const releaseBuild = BUILD_TARGET === 'release';
   if (pagesPreview) requirePublicPreviewApi(loadEnv(mode, webRoot, 'VITE_').VITE_API_BASE_URL);
   return {
-    define: { 'import.meta.env.JIUXIAO_PAGES_PREVIEW': JSON.stringify(pagesPreview), 'import.meta.env.JIUXIAO_PREVIEW_1': JSON.stringify(preview1) },
+    define: { 'import.meta.env.JIUXIAO_R2_CANDIDATE': JSON.stringify(BUILD_TARGET === 'test'), 'import.meta.env.JIUXIAO_PAGES_PREVIEW': JSON.stringify(pagesPreview), 'import.meta.env.JIUXIAO_PREVIEW_1': JSON.stringify(preview1) },
     // Do not copy public/ wholesale into a Pages preview. The preview packager copies
     // only runtime scene media after an explicit public-demo approval flag; release
     // builds continue to use the stricter media receipt gate below.
     publicDir: pagesPreview ? false : 'public',
-    plugins: [react(), { name: 'media-release-gate', apply: 'build', buildStart() {
+    plugins: [react(), ...(BUILD_TARGET === 'test' ? [candidateMedia()] : []), {
+      name: 'tianguang-local-playtest', apply: 'serve',
+      transformIndexHtml() {
+        if (process.env.VITE_JX_TIANGUANG === '1' && ['http://127.0.0.1:18744','http://127.0.0.1:18745'].includes(process.env.JIUXIAO_API_TARGET ?? ''))
+          return [{tag:'meta',attrs:{name:'ninecloud-isolated-playtest',content:'true'},injectTo:'head'}];
+      },
+    }, { name: 'media-release-gate', apply: 'build', buildStart() {
       if (releaseBuild) {
         const publicRoot = fileURLToPath(new URL('./public/', import.meta.url));
         requireReleasedMedia(JSON.parse(readFileSync(new URL('./public/scenes/candidate/asset-manifest.json', import.meta.url), 'utf8')), publicRoot);

@@ -75,6 +75,8 @@ if (process.argv.slice(2).some(argument => argument !== '--check' && argument !=
 if (process.argv.includes('--check')) {
   const current = await readFile(runtimeUrl, 'utf8');
   if (current.replace(/\r\n/g,'\n') !== serialized) throw new Error('Public Canon runtime is stale; run `pnpm worldbook:runtime:write` and review the generated diff.');
+  const { checkCanonV11Candidate } = await import('./build-canon-runtime-v11.mjs');
+  await checkCanonV11Candidate();
   console.log(`Verified public Canon runtime ${runtime.activeVersion}: ${entries.length} confirmed entries; receiptsComplete=${receiptsComplete}; private source metadata excluded.`);
 } else {
   await writeFile(runtimeUrl, serialized, 'utf8');

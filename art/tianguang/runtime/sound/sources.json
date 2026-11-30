@@ -1,0 +1,38 @@
+[
+  {
+    "assetId": "r2-sound-river",
+    "kind": "audio",
+    "source": "https://opengameart.org/content/sea-and-river-wave-sounds",
+    "producer": "RandomMind",
+    "license": "CC0-1.0",
+    "sourceSha256": "8c24607e41edd6f018ec3582a07e5a8dbc57347276339cb68440951a0fb4cfb1",
+    "file": "river.mp3",
+    "seconds": 17.0,
+    "sha256": "16e612eb16412d11730573a5ef1828b08fe65817f435fa29ef1d46dc11b2d830",
+    "aigc": false
+  },
+  {
+    "assetId": "r2-sound-wind",
+    "kind": "audio",
+    "source": "https://opengameart.org/content/wind",
+    "producer": "IgnasD",
+    "license": "CC0-1.0",
+    "sourceSha256": "28a3eeea0a0d76f88ec686b8ff658ce1524e13ee835746cc9bca98ed9972d89b",
+    "file": "wind.mp3",
+    "seconds": 5.655,
+    "sha256": "79d2bdecb76dcda8b534e4295a1c7c174cd5150fe053e3eebb114334f4adbabd",
+    "aigc": false
+  },
+  {
+    "assetId": "r2-sound-leaves",
+    "kind": "audio",
+    "source": "https://opengameart.org/content/20-rustles-dry-leaves",
+    "producer": "qubodup",
+    "license": "CC0-1.0",
+    "sourceSha256": "b7e85badf26220810e38eb9ae37eedaaeb9d743e1251a757c8faedb2a2d80a30",
+    "file": "leaves.mp3",
+    "seconds": 0.994,
+    "sha256": "7edb55bab1f4aaf11479e480a01e0fc1264a20b44d8c4738f92c77062ecd908f",
+    "aigc": false
+  }
+]

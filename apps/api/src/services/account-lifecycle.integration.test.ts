@@ -70,6 +70,9 @@ suite('account lifecycle, isolated PostgreSQL only',()=>{
     sourceMigrationId:null,state:{playerId:'p',locationId:'gate',elapsedMinutes:0,facts:{}}},profile);
   const bundle=await exporter.read(f.owner);
   expect(bundle?.data.saves).toEqual(expect.arrayContaining([expect.objectContaining({id:profileSaveId,character_profile:profile})]));
+  expect(bundle?.data).not.toHaveProperty('npcMemory');
+  expect(bundle?.data).not.toHaveProperty('npcAuthorizedObservations');
+  expect(JSON.stringify(bundle)).not.toContain('authorized fact');
   expect(await repo.getProfileForOwner(b.owner,profileSaveId)).toBeNull();
   const id=await ready(f,'delete');expect(await lifecycle.complete(f.owner,f.hash,id,'DELETE_ACCOUNT')).toMatchObject({status:'account_deleted'});
   expect((await pool.query('SELECT character_profile FROM game_saves WHERE id=$1',[profileSaveId])).rows).toEqual([]);

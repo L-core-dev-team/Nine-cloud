@@ -9,14 +9,75 @@ import type { ReadingPosition } from '../cloud-game-cache';
  * anchoring nudge the column away from it. Re-apply the restore when fonts finish loading,
  * for a short window after mount only, so a later font load never pulls a reader back.
  */
-export function settleAfterFonts(restore: () => void, windowMs = 5000): () => void {
+export function settleAfterFonts(restore: () => void, windowMs = 5000, onStop?: () => void): () => void {
   const fonts = typeof document !== 'undefined' ? document.fonts : undefined;
-  if (!fonts || typeof fonts.addEventListener !== 'function') return () => undefined;
+  const source = typeof fonts?.addEventListener === 'function' ? fonts : undefined;
+  if (!source && !onStop) return () => undefined;
   const settle = () => restore();
-  fonts.addEventListener('loadingdone', settle);
-  const stop = () => { clearTimeout(timer); fonts.removeEventListener('loadingdone', settle); };
+  source?.addEventListener('loadingdone', settle);
+  let stopped = false;
+  const stop = () => {
+    if (stopped) return;
+    stopped = true;
+    clearTimeout(timer);
+    source?.removeEventListener('loadingdone', settle);
+    onStop?.();
+  };
   const timer = setTimeout(stop, windowMs);
   return stop;
+}
+
+const readingInputEvents = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+
+function restoreSavedReadingPosition(reading: HTMLElement, key: string) {
+  let savedTop = 0;
+  try {
+    const saved = Number(sessionStorage.getItem(key));
+    if (Number.isFinite(saved)) savedTop = Math.max(0, saved);
+  } catch { /* Reading position is optional. */ }
+
+  const originalAnchor = reading.style.overflowAnchor;
+  let restoring = true;
+  // Keep browser scroll anchoring from competing with our short, explicit restore.
+  reading.style.overflowAnchor = 'none';
+  reading.scrollTop = savedTop;
+  let appliedTop = reading.scrollTop;
+  const movedSinceRestore = () => {
+    // A viewport change can clamp our own write without user navigation.
+    const scrollLimit = Math.max(0, reading.scrollHeight - reading.clientHeight);
+    return reading.scrollTop !== Math.min(appliedTop, scrollLimit);
+  };
+  const remember = () => {
+    if (restoring && !movedSinceRestore()) {
+      appliedTop = reading.scrollTop;
+      return;
+    }
+    stopSettling();
+    try { sessionStorage.setItem(key, String(reading.scrollTop)); } catch { /* Reading position is optional. */ }
+  };
+  const restore = () => {
+    if (!restoring) return;
+    // A newer scroll can arrive before its event, including during font loading.
+    if (movedSinceRestore()) {
+      remember();
+      return;
+    }
+    reading.scrollTop = savedTop;
+    appliedTop = reading.scrollTop;
+  };
+  const stopSettling = settleAfterFonts(restore, undefined, () => {
+    restoring = false;
+    reading.style.overflowAnchor = originalAnchor;
+  });
+  const animation = requestAnimationFrame(restore);
+  for (const event of readingInputEvents) reading.addEventListener(event, stopSettling, { passive: true });
+  reading.addEventListener('scroll', remember, { passive: true });
+  return () => {
+    cancelAnimationFrame(animation);
+    stopSettling();
+    reading.removeEventListener('scroll', remember);
+    for (const event of readingInputEvents) reading.removeEventListener(event, stopSettling);
+  };
 }
 
 /** Presentation only: callers retain their own save, draft and turn handlers. */
@@ -45,27 +106,14 @@ export function GameShell({ saveId, children, archive, readingReady = true, imme
         const item = items.find(el => el.getBoundingClientRect().bottom > top) ?? items.at(-1);
         if (item?.dataset.readingId) onReadingPositionChange({ entryId: item.dataset.readingId, fraction: Math.max(0, Math.min(1, (top - item.getBoundingClientRect().top) / Math.max(1, item.offsetHeight))) });
       };
-      for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown']) reading.addEventListener(event, interacted, { passive: true });
+      for (const event of readingInputEvents) reading.addEventListener(event, interacted, { passive: true });
       restore(); const animation = requestAnimationFrame(restore);
       const stopSettling = settleAfterFonts(restore);
       reading.addEventListener('scroll', remember, { passive: true });
       return () => { cancelAnimationFrame(animation); stopSettling(); reading.removeEventListener('scroll', remember);
-        for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown']) reading.removeEventListener(event, interacted); };
+        for (const event of readingInputEvents) reading.removeEventListener(event, interacted); };
     }
-    const key = `jiuxiao_1_game_scroll_${saveId}`;
-    let top = 0;
-    try { const saved = Number(sessionStorage.getItem(key)); top = Number.isFinite(saved) ? Math.max(0, saved) : 0; } catch { /* Reading position is optional. */ }
-    let userMoved = false;
-    const interacted = () => { userMoved = true; };
-    const restore = () => { reading.scrollTop = top; };
-    const remember = () => { try { sessionStorage.setItem(key, String(reading.scrollTop)); } catch { /* Never affect the save or action draft. */ } };
-    restore();
-    const animation = requestAnimationFrame(restore);
-    for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown']) reading.addEventListener(event, interacted, { passive: true });
-    const stopSettling = settleAfterFonts(() => { if (!userMoved) restore(); });
-    reading.addEventListener('scroll', remember, { passive: true });
-    return () => { cancelAnimationFrame(animation); stopSettling(); reading.removeEventListener('scroll', remember);
-      for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown']) reading.removeEventListener(event, interacted); };
+    return restoreSavedReadingPosition(reading, `jiuxiao_1_game_scroll_${saveId}`);
   }, [saveId, readingReady, readingScope, onReadingPositionChange]);
   useLayoutEffect(() => {
     const shell = frame.current?.closest<HTMLElement>('.jx-shell');

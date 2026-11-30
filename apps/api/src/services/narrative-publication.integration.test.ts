@@ -13,6 +13,7 @@ import { NarrativePublicationRepository, eraseNarrativeForOwner } from './narrat
 import { NarrativeOutboxWorker } from './narrative-outbox-worker.js';
 import { prepareNarrativeV2Runtime } from './narrative-v2-runtime.js';
 import { mountNarrativePublications } from '../routes/narrative-publications.js';
+import { mountServerTurnRoutes } from '../routes/turns.js';
 import { createP1SaveMemoryPolicy } from './p1-memory-policy.js';
 import { AccountLifecycle } from './account-lifecycle.js';
 import { sessionToken } from '../routes/auth.js';
@@ -33,7 +34,7 @@ describe.skipIf(!adminUrl)('T1 pending protected patch on an isolated synthetic 
   const options={leaseMs:2000,maxAttempts:3};
   const reads=new NarrativePublicationRepository(runtime,limits,options);
   const writes=new NarrativePublicationRepository(worker,limits,options);
-  const port=createNarrativeV2Port(runtime,renderer,reads);
+  const port=createNarrativeV2Port(renderer,reads);
   const actual=createPostgresServerTurnRepository(runtime,true,undefined,port);
   const rules:ServerTurnRules={
     ruleVersion:'synthetic',canonVersion:'synthetic',memoryPolicyVersion:'synthetic',
@@ -55,7 +56,10 @@ describe.skipIf(!adminUrl)('T1 pending protected patch on an isolated synthetic 
   }
   function app(){
     const http=new Hono();
-    mountNarrativePublications(http,{resolveOwnerId:async req=>(await resolver.resolve(sessionToken(req)))?.ownerId??null},reads);
+    const auth = { resolveOwnerId: async (request: Request) =>
+      (await resolver.resolve(sessionToken(request)))?.ownerId ?? null };
+    mountNarrativePublications(http, auth, reads);
+    mountServerTurnRoutes(http, { auth, service });
     return http;
   }
   async function readThroughNewHost(path:string,cookie:string,injectFailure=false){
@@ -80,13 +84,9 @@ describe.skipIf(!adminUrl)('T1 pending protected patch on an isolated synthetic 
     }
   }
   async function heldTurn(f:Awaited<ReturnType<typeof fixture>>,intent=f.intent()){
-    // Abort only the wait, after the same transaction's actual COMMIT has returned.
-    const stop=new AbortController();
-    const proxy={...actual,async commitAcceptedTurn(input:Parameters<typeof actual.commitAcceptedTurn>[0]){
-      const result=await actual.commitAcceptedTurn(input);stop.abort();return result;
-    }};
-    const sender=new ServerTurnService(proxy,rules,undefined,20000,undefined,port);
-    expect(await sender.execute(f.owner,intent,true,stop.signal)).toMatchObject({status:'accepted',narrative:{status:'pending',wait:'cancelled'}});
+    expect(await service.execute(f.owner, intent, true)).toMatchObject({
+      status: 'accepted', narrative: { turnId: intent.idempotencyKey, status: 'pending' },
+    });
     return intent;
   }
   beforeAll(async()=>{
@@ -100,6 +100,9 @@ describe.skipIf(!adminUrl)('T1 pending protected patch on an isolated synthetic 
       GRANT UPDATE(revision,schema_version,canon_version,canon_artifact_hash,rule_version,memory_policy_version,memory_mode,
         memory_policy,branch_id,parent_branch_id,fork_revision,created_policy_version,source_migration_id,snapshot,updated_at) ON game_saves TO ${r};
       GRANT INSERT ON turn_requests,turn_events,npc_memory_journals,npc_authorized_observation_outbox TO ${r};
+      GRANT EXECUTE ON FUNCTION public.verify_turn_event_chain_incremental(text,integer) TO ${r};
+      GRANT SELECT,INSERT,UPDATE(verified_sequence,verified_hash,incremental_checks,full_audit_at,updated_at)
+        ON public.turn_event_chain_checkpoints TO ${r};
       GRANT UPDATE(narrative_updated_at) ON turn_requests TO ${r};
       GRANT UPDATE(schema_version,revision,payload,updated_at) ON npc_memory_journals TO ${r};
       GRANT SELECT,DELETE ON auth_accounts,auth_sessions,auth_challenges,cloud_archive_trash,game_saves,
@@ -115,6 +118,24 @@ describe.skipIf(!adminUrl)('T1 pending protected patch on an isolated synthetic 
     await prepareNarrativeV2Runtime({pool:runtime,workerPool:worker,rendererVersion:renderer,render:()=> 'fixture',limits});
   });
   afterAll(async()=>{await Promise.all(pools.map(pool=>pool.end()));});
+
+  it('verifies the authoritative chain as the native runtime when composing narrative V2',async()=>{
+    const f=await fixture();
+    expect(await actual.loadSave(f.owner,f.saveId)).toMatchObject({revision:0});
+    const checkpoint=async()=>(await admin.query(
+      'SELECT verified_sequence,incremental_checks FROM public.turn_event_chain_checkpoints WHERE save_id=$1',[f.saveId]
+    )).rows[0];
+    expect(await checkpoint()).toEqual({verified_sequence:-1,incremental_checks:0});
+    expect(await service.execute(f.owner,f.intent(),false)).toMatchObject({status:'accepted',narrative:{status:'not_requested'}});
+    expect(await actual.loadSave(f.owner,f.saveId)).toMatchObject({revision:1});
+    expect(await checkpoint()).toEqual({verified_sequence:0,incremental_checks:2});
+    for(const pool of [worker,operator,erasure]){
+      const access=await pool.query(`SELECT
+        has_function_privilege(current_user,'public.verify_turn_event_chain_incremental(text,integer)','EXECUTE') AS verify,
+        has_any_column_privilege(current_user,'public.turn_event_chain_checkpoints','UPDATE') AS write`);
+      expect(access.rows[0]).toEqual({verify:false,write:false});
+    }
+  });
 
   it('rolls back authority events, grant journal, receipt, save revision and outbox on registration failure',async()=>{
     const f=await fixture(), intent=f.intent();
@@ -165,6 +186,126 @@ describe.skipIf(!adminUrl)('T1 pending protected patch on an isolated synthetic 
     const read=await reads.presentation(f.owner,f.saveId,intent.idempotencyKey);
     expect(JSON.stringify(read)).not.toContain('npcMemories');
   });
+  it('returns a stable handle over HTTP and reads only the owning save without claiming work', async () => {
+    const f = await fixture(), foreign = await fixture(), intent = f.intent();
+    const http = app();
+    const request = () => http.request('/api/turns', {
+      method: 'POST', headers: { cookie: f.cookie, 'content-type': 'application/json' },
+      body: JSON.stringify({ intent, requestNarrative: true }),
+    });
+    const first = await request();
+    expect(first.status).toBe(200);
+    const pending = { turnId: intent.idempotencyKey, status: 'pending' };
+    expect(await first.json()).toMatchObject({ status: 'accepted', duplicate: false, narrative: pending });
+    expect(await (await request()).json()).toMatchObject({ duplicate: true, narrative: pending });
+    const statusPath = '/api/games/' + f.saveId + '/turns/' + intent.idempotencyKey + '/narration';
+    const response = await http.request(statusPath, { headers: { cookie: f.cookie } });
+    expect(response.status).toBe(200);
+    expect(response.headers.get('cache-control')).toBe('private, no-store');
+    expect(await response.json()).toEqual(pending);
+    expect((await http.request(statusPath, { headers: { cookie: foreign.cookie } })).status).toBe(404);
+    expect((await http.request(statusPath.replace(f.saveId, foreign.saveId), { headers: { cookie: f.cookie } })).status).toBe(404);
+    expect((await http.request(statusPath.replace(intent.idempotencyKey, 'bad-key'), { headers: { cookie: f.cookie } })).status).toBe(404);
+    expect((await http.request(statusPath, { headers: { cookie: f.cookie, 'x-jiuxiao-account': foreign.owner } })).status).toBe(401);
+    expect((await http.request(statusPath)).status).toBe(401);
+    const persisted = (await admin.query(
+      'SELECT g.id, g.lease_epoch, s.revision FROM narrative_generation_requests g JOIN game_saves s ON s.id=g.save_id WHERE g.save_id=$1',
+      [f.saveId])).rows;
+    expect(persisted).toHaveLength(1);
+    expect(persisted[0]).toMatchObject({ lease_epoch: 0, revision: 1 });
+
+    let renders = 0;
+    let start!: () => void, finish!: () => void;
+    const started = new Promise<void>(resolve => { start = resolve; });
+    const finished = new Promise<void>(resolve => { finish = resolve; });
+    const runner = new NarrativeOutboxWorker(writes, new Map([[renderer, async receipt => {
+      ++renders;
+      start();
+      await finished;
+      expect(receipt.decision).toMatchObject({ events: [{ type: 'turn.committed', payload: {} }] });
+      return 'restricted renderer received a projected receipt';
+    }]]));
+    const writing = runner.run(f.owner, f.saveId, intent.idempotencyKey);
+    try {
+      await Promise.race([started, writing.then(() => { throw Error('EXPECTED_RUNNING_RENDER'); })]);
+      expect(await runner.run(f.owner, f.saveId, intent.idempotencyKey)).toBeNull();
+      expect(await (await http.request(statusPath, { headers: { cookie: f.cookie } })).json()).toEqual({
+        turnId: intent.idempotencyKey, status: 'running',
+      });
+    } finally {
+      finish();
+    }
+    expect(await writing).not.toBeNull();
+    expect(renders).toBe(1);
+    expect(await (await http.request(statusPath, { headers: { cookie: f.cookie } })).json()).toMatchObject({
+      turnId: intent.idempotencyKey, status: 'received', source: 'deterministic',
+    });
+    expect(await (await request()).json()).toMatchObject({ duplicate: true, narrative: {
+      turnId: intent.idempotencyKey, status: 'received',
+    } });
+  });
+
+  it('recovers transient renderer failure on the original task', async () => {
+    const f = await fixture(), intent = await heldTurn(f);
+    let runs = 0;
+    const retrying = new NarrativeOutboxWorker(writes, new Map([[renderer, () => {
+      if (++runs === 1) throw Error('SYNTHETIC_TRANSIENT_FAILURE');
+      return 'recovered presentation';
+    }]]));
+    await expect(retrying.run(f.owner, f.saveId, intent.idempotencyKey)).rejects.toThrow('SYNTHETIC_TRANSIENT_FAILURE');
+    expect((await reads.presentation(f.owner, f.saveId, intent.idempotencyKey))?.generation).toBe('pending');
+    const published = await retrying.run(f.owner, f.saveId, intent.idempotencyKey);
+    expect(published?.text).toBe('recovered presentation');
+    expect(await retrying.run(f.owner, f.saveId, intent.idempotencyKey)).toEqual(published);
+    expect(runs).toBe(2);
+    expect((await actual.loadSave(f.owner, f.saveId))?.revision).toBe(1);
+  });
+
+  it('recovers a rolled-back publication transaction within the original generation', async () => {
+    const f = await fixture(), intent = await heldTurn(f);
+    const runner = new NarrativeOutboxWorker(writes, new Map([[renderer, () => 'retried publication']]));
+    const run = () => runner.run(f.owner, f.saveId, intent.idempotencyKey);
+    // A source has already been inserted when the publication fails inside this transaction.
+    await admin.query(`CREATE FUNCTION t1_abort_publication() RETURNS trigger LANGUAGE plpgsql AS $$
+      BEGIN RAISE EXCEPTION 'fixture serialization failure' USING ERRCODE='40001'; END; $$;
+      CREATE TRIGGER t1_abort_publication BEFORE INSERT ON narrative_publications
+      FOR EACH ROW EXECUTE FUNCTION t1_abort_publication()`);
+    try {
+      await expect(run()).rejects.toMatchObject({ code: '40001' });
+      expect((await reads.presentation(f.owner, f.saveId, intent.idempotencyKey))?.generation).toBe('pending');
+      const sources = await admin.query(`SELECT s.id FROM narrative_sources s
+        JOIN narrative_generation_requests g ON g.id=s.generation_id WHERE g.save_id=$1`, [f.saveId]);
+      expect(sources.rowCount).toBe(0);
+    } finally {
+      await admin.query('DROP TRIGGER t1_abort_publication ON narrative_publications; DROP FUNCTION t1_abort_publication()');
+    }
+    const published = await run();
+    expect(published?.text).toBe('retried publication');
+    expect(await run()).toEqual(published);
+    const generations = await admin.query('SELECT id, lease_epoch FROM narrative_generation_requests WHERE save_id=$1', [f.saveId]);
+    expect(generations.rows).toEqual([{ id: expect.any(String), lease_epoch: 2 }]);
+    expect((await actual.loadSave(f.owner, f.saveId))?.revision).toBe(1);
+  });
+
+  it('retries only within the original generation and settles a repeated failure without another turn', async () => {
+    const f = await fixture(), intent = await heldTurn(f);
+    const poll = async () => await reads.presentation(f.owner, f.saveId, intent.idempotencyKey);
+    const errors = new NarrativeOutboxWorker(writes, new Map([[renderer, () => { throw Error('SYNTHETIC_RENDER_ERROR'); }]]));
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      await expect(errors.run(f.owner, f.saveId, intent.idempotencyKey)).rejects.toThrow('SYNTHETIC_RENDER_ERROR');
+      expect((await poll())?.generation).toBe(attempt < 3 ? 'pending' : 'failed');
+      expect((await actual.loadSave(f.owner, f.saveId))?.revision).toBe(1);
+    }
+    expect(await errors.run(f.owner, f.saveId, intent.idempotencyKey)).toBeNull();
+    expect(await service.execute(f.owner, intent, true)).toMatchObject({ duplicate: true, narrative: {
+      turnId: intent.idempotencyKey, status: 'failed',
+    } });
+    const { rows } = await admin.query('SELECT g.id, count(a.id)::integer AS attempts FROM narrative_generation_requests g '
+      + 'JOIN narrative_attempts a ON a.generation_id=g.id WHERE g.save_id=$1 GROUP BY g.id', [f.saveId]);
+    expect(rows).toHaveLength(1);
+    expect(rows[0].attempts).toBe(3);
+  });
+
   it('durably publishes once, reads with two fresh hosts/cookies, rejects foreign session, paginates and preserves 0024',async()=>{
     const f=await fixture(),other=await fixture(),intent=await heldTurn(f);
     let renders=0;
@@ -213,6 +354,9 @@ describe.skipIf(!adminUrl)('T1 pending protected patch on an isolated synthetic 
     const ignoring=new NarrativeOutboxWorker(writes,new Map([[renderer,async()=>{await late;return 'late';}]]),20);
     try{await expect(ignoring.run(f.owner,f.saveId,i2.idempotencyKey)).rejects.toThrow('NARRATIVE_EXECUTION_TIMEOUT');}
     finally{release();}
+    const rebound = await writes.claim(f.owner, f.saveId, i2.idempotencyKey);
+    if (!rebound) throw Error('EXPECTED_RETRY_AFTER_TIMEOUT');
+    await writes.fail(rebound);
     const i3=await heldTurn(f,f.intent(2));const last=await writes.claim(f.owner,f.saveId,i3.idempotencyKey);if(!last)throw Error('EXPECTED_LEASE');
     const op=randomUUID(), hash=hashToken(f.token);
     await admin.query("INSERT INTO account_operations(id,owner_id,session_hash,operation,old_email,phase,expires_at) SELECT $1,id,$2,'delete',email,'ready',now()+interval '5 minutes' FROM auth_accounts WHERE id=$3",[op,hash,f.owner]);
@@ -250,6 +394,9 @@ describe.skipIf(!adminUrl)('T1 pending protected patch on an isolated synthetic 
     }finally{releaseDelete();await Promise.all([deletion,publishing]);}
     await expect(writes.publish(last,'late after deletion')).rejects.toThrow('NARRATIVE_NOT_FOUND');
     expect(await reads.presentation(f.owner,f.saveId,i3.idempotencyKey)).toBeNull();
+    const erased = await app().request('/api/games/' + f.saveId + '/turns/' + i3.idempotencyKey + '/narration',
+      { headers: { cookie: f.cookie } });
+    expect(erased.status).toBe(401);
   });
   it('lost COMMIT acknowledgement uses the original key and a fresh connection; uncertainty never resubmits',async()=>{
     for(const committed of [true,false]){

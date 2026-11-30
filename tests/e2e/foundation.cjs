@@ -76,6 +76,12 @@ async function ready(url) {
   run(viteFile, ['preview', '--host', '127.0.0.1', '--port', String(webPort), '--strictPort'], webRoot);
   const response = await ready(`http://127.0.0.1:${apiPort}/health`);
   assert.equal((await response.json()).saveSchemaVersion, 3);
+  const unavailable = await fetch(`http://127.0.0.1:${apiPort}/ready`);
+  assert.equal(unavailable.status, 503);
+  assert.deepEqual(await unavailable.json(), { status: 'not_ready', service: 'jiuxiao-api', dependency: 'database' });
+  const unproven = await fetch(`http://127.0.0.1:${apiPort}/api/games`, { method: 'POST' });
+  assert.equal(unproven.status, 503);
+  assert.equal((await unproven.json()).code, 'SERVICE_UNAVAILABLE');
   await ready(`http://127.0.0.1:${webPort}/`);
   const edge = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
   const executablePath = process.env.PLAYWRIGHT_BROWSER_EXECUTABLE ||
@@ -441,6 +447,20 @@ async function ready(url) {
       await page.locator('#player-intent').fill('本地镜像配额失败时仍由 IndexedDB 保全的行动');
       await page.getByRole('button', { name: '收入待处理' }).click();
       await page.locator('.pending-intent').filter({ hasText: '本地镜像配额失败时仍由 IndexedDB 保全的行动' }).waitFor();
+      // Defect 7: navigating away and back while the mirror is stale must keep the
+      // IndexedDB revision on screen, and the next commit must not report a conflict.
+      const mirrorFailureGamePath = new URL(page.url()).pathname;
+      const navigateInApp = path => page.evaluate(target => { history.pushState({}, '', target); dispatchEvent(new PopStateEvent('popstate')); }, path);
+      await navigateInApp('/saves');
+      await page.waitForFunction(() => location.pathname === '/saves');
+      await navigateInApp(mirrorFailureGamePath);
+      await page.locator('.pending-intent').filter({ hasText: '本地镜像配额失败时仍由 IndexedDB 保全的行动' }).waitFor();
+      await page.locator('#player-intent').fill('导航后再次提交的行动');
+      await page.getByRole('button', { name: '收入待处理' }).click();
+      await page.locator('.pending-intent').filter({ hasText: '导航后再次提交的行动' }).waitFor();
+      assert.equal(await page.locator('.pending-intent').filter({ hasText: '本地镜像配额失败时仍由 IndexedDB 保全的行动' }).count(), 1, 'the IndexedDB revision stays visible after navigation');
+      assert.equal(await page.locator('[aria-label="存档冲突处理"]').count(), 0, 'a stale compatibility mirror must not surface as a save conflict');
+      assert.equal(await page.getByText(/另一个?标签页/).count(), 0, 'no conflict notice after navigation');
       await page.evaluate(() => { Storage.prototype.setItem = window.__restoreLocalStorageSetItem; });
       await page.reload();
       await page.locator('.game-topline h1').waitFor();
@@ -1612,14 +1632,18 @@ async function ready(url) {
       assert.equal(await page.locator('.game-topline h1').innerText(), '旧库修士');
       const beforeWorld = await page.locator('.story-reading').evaluate(element => {
         element.scrollTop = 280;
-        return element.scrollTop;
+        const beforeFont = element.scrollTop;
+        // Reproduce the completion event before the browser delivers the scroll event.
+        document.fonts.dispatchEvent(new Event('loadingdone'));
+        return { beforeFont, afterFont: element.scrollTop };
       });
-      assert.ok(beforeWorld > 0, 'the story container should scroll through the full story history');
+      assert.ok(beforeWorld.beforeFont > 0, 'the story container should scroll through the full story history');
+      assert.equal(beforeWorld.afterFont, beforeWorld.beforeFont, 'a late font callback must preserve a newer scroll position');
       await page.locator('.game-tools').getByRole('button', { name: '世界设定' }).evaluate(button => button.click());
       await page.getByRole('button', { name: '返回当前行旅' }).click();
       await page.locator('.story-reading').waitFor();
-      await page.waitForFunction(expected => Math.abs(document.querySelector('.story-reading').scrollTop - expected) <= 2, beforeWorld);
-      assert.ok(Math.abs((await page.locator('.story-reading').evaluate(element => element.scrollTop)) - beforeWorld) <= 2,
+      await page.waitForFunction(expected => Math.abs(document.querySelector('.story-reading').scrollTop - expected) <= 2, beforeWorld.beforeFont);
+      assert.ok(Math.abs((await page.locator('.story-reading').evaluate(element => element.scrollTop)) - beforeWorld.beforeFont) <= 2,
         'worldbook reading should restore the story container scroll position');
       await page.evaluate(() => {
         localStorage.removeItem('jiuxiao_1_local_saves');

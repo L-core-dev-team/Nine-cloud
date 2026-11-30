@@ -1,0 +1,1774 @@
+{
+  "producer": "Nine-cloud R2 / Blender Cycles OptiX",
+  "kind": "interactive scene plates",
+  "characterBase": {
+    "asset": "MakeHuman hm08 head extracted from MPFB2 base.obj",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://github.com/makehumancommunity/mpfb2/blob/d9648f3257a0b9712281d466245f30d656250154/src/mpfb/data/3dobjs/base.obj",
+    "sourceSha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+    "derivedSha256": "e5edd8bfd5756ed38feaa1e7eb12280b1c335edeb6bd30820151764ed88176b2"
+  },
+  "sources": [
+    {
+      "asset": "ph-tex-aerial_grass_rock",
+      "file": "aerial_grass_rock_diff_2k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/aerial_grass_rock",
+      "license": "CC0-1.0",
+      "sha256": "1a2ddfa4652adbe00447b940c40019d46f4b88245bc1b341cdf622c2110b7bc5"
+    },
+    {
+      "asset": "ph-tex-aerial_grass_rock",
+      "file": "aerial_grass_rock_nor_gl_2k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/aerial_grass_rock",
+      "license": "CC0-1.0",
+      "sha256": "c6aa14b042ce243f93a6ca807f46a085711c23ad316b104578e92df7770ee285"
+    },
+    {
+      "asset": "ph-tex-aerial_grass_rock",
+      "file": "aerial_grass_rock_rough_2k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/aerial_grass_rock",
+      "license": "CC0-1.0",
+      "sha256": "fc0fff40e3378f2f54d225db6e3e566a8563bb2c143eef0f09b543c9d4698776"
+    },
+    {
+      "asset": "ph-tex-bark_willow",
+      "file": "bark_willow_diff_2k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/bark_willow",
+      "license": "CC0-1.0",
+      "sha256": "d87e97687eb0abd61031161f2895ab7eafc241c850380e978d011ef98a45a67b"
+    },
+    {
+      "asset": "ph-tex-bark_willow",
+      "file": "bark_willow_nor_gl_2k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/bark_willow",
+      "license": "CC0-1.0",
+      "sha256": "2984fe9d23f2cfb9b235fc50eea85f514b27be3f4addc7c7142afba077c9970e"
+    },
+    {
+      "asset": "ph-tex-bark_willow",
+      "file": "bark_willow_rough_2k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/bark_willow",
+      "license": "CC0-1.0",
+      "sha256": "fc3cc861befbd9dcaec295d7ddb54b41c68ecf153a49a18fc8460c25b3f57c49"
+    },
+    {
+      "asset": "ph-tex-dry_river_pebbles",
+      "file": "dry_river_pebbles_diff_2k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/dry_river_pebbles",
+      "license": "CC0-1.0",
+      "sha256": "f3d3b581bffc78be28b1eb4b73101bff574841944fb6867be901b3bc03d1bda7"
+    },
+    {
+      "asset": "ph-tex-dry_river_pebbles",
+      "file": "dry_river_pebbles_nor_gl_2k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/dry_river_pebbles",
+      "license": "CC0-1.0",
+      "sha256": "d92c80789c6bfc07a5139832a1c4c26014bbb4754b579a1559b3e04efdfd8ad2"
+    },
+    {
+      "asset": "ph-tex-dry_river_pebbles",
+      "file": "dry_river_pebbles_rough_2k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/dry_river_pebbles",
+      "license": "CC0-1.0",
+      "sha256": "f3f39740c59548607ddcfdb5fb0d817bab21e705b7d96ad7aaf1bee56c0d2a2f"
+    },
+    {
+      "asset": "ph-tex-forrest_ground_01",
+      "file": "forrest_ground_01_diff_2k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/forrest_ground_01",
+      "license": "CC0-1.0",
+      "sha256": "e4d557ff61a0b42712a58e8a2e91c6010738977d4e172b7af47abd7d406ae735"
+    },
+    {
+      "asset": "ph-tex-forrest_ground_01",
+      "file": "forrest_ground_01_nor_gl_2k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/forrest_ground_01",
+      "license": "CC0-1.0",
+      "sha256": "aa23fa930c6303490f842f7c016c19d838263e8e4538d42508a9332e3fd76b69"
+    },
+    {
+      "asset": "ph-tex-forrest_ground_01",
+      "file": "forrest_ground_01_rough_2k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/forrest_ground_01",
+      "license": "CC0-1.0",
+      "sha256": "e09258c7f055156a7607f1b21dccf38c7efd847e7d030271d5ffcc4a722df37d"
+    },
+    {
+      "asset": "ph-tex-old_planks_02",
+      "file": "old_planks_02_diff_2k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/old_planks_02",
+      "license": "CC0-1.0",
+      "sha256": "04191d71093db79b378b6b16d0f7c51560294cfd8b7c15d20456d154eb5811d7"
+    },
+    {
+      "asset": "ph-tex-old_planks_02",
+      "file": "old_planks_02_nor_gl_2k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/old_planks_02",
+      "license": "CC0-1.0",
+      "sha256": "4a18fab38628fa7a800f3d3f6aa29bdaea4c01711738718ec6286fb392a1aa1f"
+    },
+    {
+      "asset": "ph-tex-old_planks_02",
+      "file": "old_planks_02_rough_2k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/old_planks_02",
+      "license": "CC0-1.0",
+      "sha256": "dee95674281f907175030c1ba90afbf2f6d2a7a429453bcf295f7fd1bbd93374"
+    },
+    {
+      "asset": "ph-tex-reed_roof_04",
+      "file": "reed_roof_04_diff_2k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/reed_roof_04",
+      "license": "CC0-1.0",
+      "sha256": "1dca21bfddcce2c594619ffe1ce77c44530d43caebbb19a914db72a51f11a85e"
+    },
+    {
+      "asset": "ph-tex-reed_roof_04",
+      "file": "reed_roof_04_nor_gl_2k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/reed_roof_04",
+      "license": "CC0-1.0",
+      "sha256": "dfdeb50539e722fe1c870211cda02b94f142dc7d954cb158c0f831438ce6f507"
+    },
+    {
+      "asset": "ph-tex-reed_roof_04",
+      "file": "reed_roof_04_rough_2k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/reed_roof_04",
+      "license": "CC0-1.0",
+      "sha256": "e96e063dad51aca5dc27ad7ec8e3d05b14491310b03de9c671100e961c438dc2"
+    },
+    {
+      "asset": "ph-tex-rock_face",
+      "file": "rock_face_diff_2k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/rock_face",
+      "license": "CC0-1.0",
+      "sha256": "b989c832327538a9e546cca359417acb9a657d041f300407e8398daaf743f5bc"
+    },
+    {
+      "asset": "ph-tex-rock_face",
+      "file": "rock_face_nor_gl_2k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/rock_face",
+      "license": "CC0-1.0",
+      "sha256": "352b87db2502d54487b0ed8abdfb621fae2abf7d360a281b419f567346178cf0"
+    },
+    {
+      "asset": "ph-tex-rock_face",
+      "file": "rock_face_rough_2k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/rock_face",
+      "license": "CC0-1.0",
+      "sha256": "91517cdc191bf60fdb135929e12041e2ad50dd7343b33f25dae75d87ba61b226"
+    },
+    {
+      "asset": "ph-hdri-cloud_layers",
+      "file": "cloud_layers_2k.hdr",
+      "sourceUrl": "https://polyhaven.com/a/cloud_layers",
+      "license": "CC0-1.0",
+      "sha256": "66f8fbaf7452c332d05ce607e2c785a2f99578e2b3a095a11cfe9fde7e82c275"
+    },
+    {
+      "asset": "ph-hdri-kloofendal_misty_morning",
+      "file": "kloofendal_misty_morning_2k.hdr",
+      "sourceUrl": "https://polyhaven.com/a/kloofendal_misty_morning",
+      "license": "CC0-1.0",
+      "sha256": "ea614884df1cb73321b1a387f755a588593af8a60da694fceb07e929afe1d7eb"
+    },
+    {
+      "asset": "ph-model-boulder_01",
+      "file": "boulder_01.bin",
+      "sourceUrl": "https://polyhaven.com/a/boulder_01",
+      "license": "CC0-1.0",
+      "sha256": "7f5b06503d62bd95bfe9c6b8a354a5cc8ff04a4d271a8cf87a3e3125db4232d7"
+    },
+    {
+      "asset": "ph-model-boulder_01",
+      "file": "boulder_01_1k.gltf",
+      "sourceUrl": "https://polyhaven.com/a/boulder_01",
+      "license": "CC0-1.0",
+      "sha256": "51487934db898b4c24072780a451e34eca5c02e3ada24a62bbc600bbc4019e92"
+    },
+    {
+      "asset": "ph-model-boulder_01",
+      "file": "boulder_01_arm_1k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/boulder_01",
+      "license": "CC0-1.0",
+      "sha256": "c57187c5746b6be913fa53846cb44ff78743e7ca5000f131c9627b99563c2b87"
+    },
+    {
+      "asset": "ph-model-boulder_01",
+      "file": "boulder_01_diff_1k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/boulder_01",
+      "license": "CC0-1.0",
+      "sha256": "c38f0e918f6dc16b8d386ba3cdd89805c78320c119a1ceec85856f82b09a65b8"
+    },
+    {
+      "asset": "ph-model-boulder_01",
+      "file": "boulder_01_nor_gl_1k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/boulder_01",
+      "license": "CC0-1.0",
+      "sha256": "0810cf6e89d89bb6eb065b4d2e2855288f5dcbd2c15c6e40ab90d462021b50aa"
+    },
+    {
+      "asset": "ph-model-dead_tree_trunk_02",
+      "file": "dead_tree_trunk_02.bin",
+      "sourceUrl": "https://polyhaven.com/a/dead_tree_trunk_02",
+      "license": "CC0-1.0",
+      "sha256": "2b1b7ca07d98396ddc1987e367dcff9734df16b62e997c14837512d134687ded"
+    },
+    {
+      "asset": "ph-model-dead_tree_trunk_02",
+      "file": "dead_tree_trunk_02_1k.gltf",
+      "sourceUrl": "https://polyhaven.com/a/dead_tree_trunk_02",
+      "license": "CC0-1.0",
+      "sha256": "b486ab1f0c7f4972e0eec97b19de53b26a34d09f07da5f9c2a70f8621f9e574c"
+    },
+    {
+      "asset": "ph-model-dead_tree_trunk_02",
+      "file": "dead_tree_trunk_02_arm_1k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/dead_tree_trunk_02",
+      "license": "CC0-1.0",
+      "sha256": "ea15561ce36572ebd0db3c997f70d68a76d4bcbfef7efb4f91c8fd3b5f766e62"
+    },
+    {
+      "asset": "ph-model-dead_tree_trunk_02",
+      "file": "dead_tree_trunk_02_diff_1k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/dead_tree_trunk_02",
+      "license": "CC0-1.0",
+      "sha256": "fac23e81ab5639dcde93db605e5dd94c65e0aa2b1fb4a303f37de9afbb9af5b4"
+    },
+    {
+      "asset": "ph-model-dead_tree_trunk_02",
+      "file": "dead_tree_trunk_02_nor_gl_1k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/dead_tree_trunk_02",
+      "license": "CC0-1.0",
+      "sha256": "9b26c29b89afced0ddb91dbe6f917e59038bed5ba6076dfceb8d1b4b00ca04f7"
+    },
+    {
+      "asset": "ph-model-fern_02",
+      "file": "fern_02.bin",
+      "sourceUrl": "https://polyhaven.com/a/fern_02",
+      "license": "CC0-1.0",
+      "sha256": "fe1abb762bcbbc7ad9e86925c8080437a62add257d9280e9142fdc85c226e64c"
+    },
+    {
+      "asset": "ph-model-fern_02",
+      "file": "fern_02_1k.gltf",
+      "sourceUrl": "https://polyhaven.com/a/fern_02",
+      "license": "CC0-1.0",
+      "sha256": "33974295ee19670af4877705fc7d91f33f42d6302f0d44a625e072271223031f"
+    },
+    {
+      "asset": "ph-model-fern_02",
+      "file": "fern_02_arm_1k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/fern_02",
+      "license": "CC0-1.0",
+      "sha256": "ebfb5d76ce9cbdaec20bcd22dce9b755f0b1b8650ef29ca13555e3e6961025d7"
+    },
+    {
+      "asset": "ph-model-fern_02",
+      "file": "fern_02_diff_1k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/fern_02",
+      "license": "CC0-1.0",
+      "sha256": "a828a6e7b4c01c826911e2eac4b3afc7457dab7b3b392a31c681ed88b7d50029"
+    },
+    {
+      "asset": "ph-model-fern_02",
+      "file": "fern_02_nor_gl_1k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/fern_02",
+      "license": "CC0-1.0",
+      "sha256": "45bce132c6e96a0864bc89ab5da51361ab3f4afa83a6669ae499ab5ca811f621"
+    },
+    {
+      "asset": "ph-model-grass_medium_02",
+      "file": "grass_medium_02.bin",
+      "sourceUrl": "https://polyhaven.com/a/grass_medium_02",
+      "license": "CC0-1.0",
+      "sha256": "aa8493bc1544a89e08bf440c7ba361042bfe6ea48b1fefc7e4af2dfff42fdf4a"
+    },
+    {
+      "asset": "ph-model-grass_medium_02",
+      "file": "grass_medium_02_1k.gltf",
+      "sourceUrl": "https://polyhaven.com/a/grass_medium_02",
+      "license": "CC0-1.0",
+      "sha256": "7037f8d2dfc6aeec0bf72f4eeb96cfa3f6b3a5e6c6f0bc5de537c055b2fd5d04"
+    },
+    {
+      "asset": "ph-model-grass_medium_02",
+      "file": "grass_medium_02_arm_1k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/grass_medium_02",
+      "license": "CC0-1.0",
+      "sha256": "f0d57bfd95bff7710526b49d47cf2326ee3796e425639d53b983d1472480b57d"
+    },
+    {
+      "asset": "ph-model-grass_medium_02",
+      "file": "grass_medium_02_diff_1k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/grass_medium_02",
+      "license": "CC0-1.0",
+      "sha256": "91ae99005b449011aceb207a68a937258fd9bfd66ff367d344c50398b1df389c"
+    },
+    {
+      "asset": "ph-model-grass_medium_02",
+      "file": "grass_medium_02_nor_gl_1k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/grass_medium_02",
+      "license": "CC0-1.0",
+      "sha256": "0b464550366ed72a6cad9c357e19ac4c83fc9adc87272771479138129853b300"
+    },
+    {
+      "asset": "ph-model-rock_07",
+      "file": "rock_07.bin",
+      "sourceUrl": "https://polyhaven.com/a/rock_07",
+      "license": "CC0-1.0",
+      "sha256": "e4a532a6d6cf4a08c288f501b790f32cba0528136a29959ce774c3cd39369e7e"
+    },
+    {
+      "asset": "ph-model-rock_07",
+      "file": "rock_07_1k.gltf",
+      "sourceUrl": "https://polyhaven.com/a/rock_07",
+      "license": "CC0-1.0",
+      "sha256": "efcc2dcaa133ff8ad5c865dc2135772e8f5dbc83fa38db2ee2cf25382436b6e6"
+    },
+    {
+      "asset": "ph-model-rock_07",
+      "file": "rock_07_arm_1k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/rock_07",
+      "license": "CC0-1.0",
+      "sha256": "1ed76e9a8542c76bdc6b7b018720ae1f52cd75d9f5ae719f613de3f5032cf4da"
+    },
+    {
+      "asset": "ph-model-rock_07",
+      "file": "rock_07_diff_1k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/rock_07",
+      "license": "CC0-1.0",
+      "sha256": "8ff1965aa1664cc4abcc0131c44ee2b97ab14d6e131d7a51429ff261eeb101c8"
+    },
+    {
+      "asset": "ph-model-rock_07",
+      "file": "rock_07_nor_gl_1k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/rock_07",
+      "license": "CC0-1.0",
+      "sha256": "57cb2210951aeb376164fce5f7c65f03e5599def04873b56cad0f173c275d78d"
+    },
+    {
+      "asset": "ph-model-rock_moss_set_01",
+      "file": "rock_moss_set_01.bin",
+      "sourceUrl": "https://polyhaven.com/a/rock_moss_set_01",
+      "license": "CC0-1.0",
+      "sha256": "de8360e6175879aaf02c171911069cf5f1852547f9ca7f10e440085dbcc3315e"
+    },
+    {
+      "asset": "ph-model-rock_moss_set_01",
+      "file": "rock_moss_set_01_1k.gltf",
+      "sourceUrl": "https://polyhaven.com/a/rock_moss_set_01",
+      "license": "CC0-1.0",
+      "sha256": "c36675aca9c6b2be7785c2534cf413b03ec82a5a2a5407a2b1c0cdb0346c9727"
+    },
+    {
+      "asset": "ph-model-rock_moss_set_01",
+      "file": "rock_moss_set_01_diff_1k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/rock_moss_set_01",
+      "license": "CC0-1.0",
+      "sha256": "40cea65d8aa4ee73a93b04af19963834d061eee9779c3fc2c1cba76eef812ccc"
+    },
+    {
+      "asset": "ph-model-rock_moss_set_01",
+      "file": "rock_moss_set_01_nor_gl_1k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/rock_moss_set_01",
+      "license": "CC0-1.0",
+      "sha256": "eb4aad3f207f1dc5b624d74ae240372171626a66912bd71adf7bd3e518181d6e"
+    },
+    {
+      "asset": "ph-model-rock_moss_set_01",
+      "file": "rock_moss_set_01_rough_1k.jpg",
+      "sourceUrl": "https://polyhaven.com/a/rock_moss_set_01",
+      "license": "CC0-1.0",
+      "sha256": "4d6ec46623abd8e2cdb855f59c7ce31873ad61b36b60e4de579e9e776a497c6b"
+    }
+  ],
+  "files": [
+    {
+      "path": "loc_luhuadu/approach.albedo.webp",
+      "bytes": 72580,
+      "sha256": "c331296f06fe0fb8d7339c797431406d7ea32d26b70c7f3f3af64a0928e2fe48"
+    },
+    {
+      "path": "loc_luhuadu/approach.camera.json",
+      "bytes": 302,
+      "sha256": "33a79980fffd902145e0ed7a4d64a798a7c28b2dec7e8e829b4932d0c8f45a7f"
+    },
+    {
+      "path": "loc_luhuadu/approach.cenjiu.webp",
+      "bytes": 4774,
+      "sha256": "fc8f88911b511a082992901ec54e57151f7f7ebadd40c3ac97893b7a6fe441cd"
+    },
+    {
+      "path": "loc_luhuadu/approach.depth.png",
+      "bytes": 49198,
+      "sha256": "32899250d356413c9b78f79fb8755751924d7f211a77268f50355dce34ac0b65"
+    },
+    {
+      "path": "loc_luhuadu/approach.flock.webp",
+      "bytes": 5540,
+      "sha256": "d936eaa5763d935dda773aa95ae63312c849f107aa6555aa2c3f36981694a757"
+    },
+    {
+      "path": "loc_luhuadu/approach.light-0300.webp",
+      "bytes": 45862,
+      "sha256": "1702390a5357d889414e76aa0ee122142648e459fdeb2872658f9fffa74ebb71"
+    },
+    {
+      "path": "loc_luhuadu/approach.light-0350.webp",
+      "bytes": 45162,
+      "sha256": "912b7d5e6f664fb113276906d70c31540587fee4b9a1a81f798553cc82f67ec5"
+    },
+    {
+      "path": "loc_luhuadu/approach.light-0570.webp",
+      "bytes": 47200,
+      "sha256": "8ffd8907de7fd1bddc3beab12bb5550c0d13096dac2255d65bb66241e91175ac"
+    },
+    {
+      "path": "loc_luhuadu/approach.light-0840.webp",
+      "bytes": 50880,
+      "sha256": "a2cca12512a8d90e91501f25ae794f1f48d0d69241ed42c7ff7d5e838c5e2b83"
+    },
+    {
+      "path": "loc_luhuadu/approach.light-1010.webp",
+      "bytes": 51264,
+      "sha256": "54755b24de1774132a7efdb24969be841ad94bedddcceb200ddb899af47a84bf"
+    },
+    {
+      "path": "loc_luhuadu/approach.light-1055.webp",
+      "bytes": 21682,
+      "sha256": "872678caf1e1eb368e0ca5e71c6c8e1dc559be9db1b2cb4e2ad9355911836e39"
+    },
+    {
+      "path": "loc_luhuadu/approach.light-1170.webp",
+      "bytes": 19500,
+      "sha256": "5c63343e9c39ac4379bc7bd741351e17749ef2355579645bb7aceb2d1d56ee0e"
+    },
+    {
+      "path": "loc_luhuadu/approach.mask.png",
+      "bytes": 17359,
+      "sha256": "61fcd957f7d88556b1896fc0b22617eefba29f9b1645d8103e7018701595ac67"
+    },
+    {
+      "path": "loc_luhuadu/approach.normal.png",
+      "bytes": 362493,
+      "sha256": "52f47c6133f61f42627060e8f7c49809f76a8d02716e0398a3bd12718358ef7b"
+    },
+    {
+      "path": "loc_luhuadu/approach.webp",
+      "bytes": 141692,
+      "sha256": "9fd7e074d5dc634fc794c18c91d84e8195aa099cd2c204cb6efb11100a0d7334"
+    },
+    {
+      "path": "loc_luhuadu/cenjiu-portrait.webp",
+      "bytes": 51380,
+      "sha256": "88cf5a194430d3a1cef056098c76a97d522b4bf042d08ff7c5a5e3a1415a0a15"
+    },
+    {
+      "path": "loc_luhuadu/detail.albedo.webp",
+      "bytes": 27390,
+      "sha256": "ef0ad9bb31143ec60812a71768c74a9c4265bc83e74a185140eacbf81832efda"
+    },
+    {
+      "path": "loc_luhuadu/detail.camera.json",
+      "bytes": 248,
+      "sha256": "43e099601f56b85cf1702758274f1deb6c69a9906b3c4c1fb4ff289ad56bfe5e"
+    },
+    {
+      "path": "loc_luhuadu/detail.cenjiu.webp",
+      "bytes": 4822,
+      "sha256": "b7318b0a9252af4c3bd9f26e3d82d90318ad9f7f7f77b2070556a2ad7df407e2"
+    },
+    {
+      "path": "loc_luhuadu/detail.depth.png",
+      "bytes": 7409,
+      "sha256": "bcfc1142ee5df0372bac10081c4bf70981bf80be6d440051c530d4743f102bd7"
+    },
+    {
+      "path": "loc_luhuadu/detail.flock.webp",
+      "bytes": 1922,
+      "sha256": "4de023bdbbe1b4f15021dac5bc37436493490e35e3a3f6f5676da1fe8469ec6e"
+    },
+    {
+      "path": "loc_luhuadu/detail.light-0300.webp",
+      "bytes": 17464,
+      "sha256": "5978dedd2937663be007bfa21457644ef0b151fc8aadf9da0bfce7c73088524f"
+    },
+    {
+      "path": "loc_luhuadu/detail.light-0350.webp",
+      "bytes": 19338,
+      "sha256": "c9e94d5ef1c838d47bcb0ae7daad5322692737554aab53e13b3846d6646f4568"
+    },
+    {
+      "path": "loc_luhuadu/detail.light-0570.webp",
+      "bytes": 29308,
+      "sha256": "7677eabc6696b4954e1ffd880addd098a3eb8a0962f40d21ce1f68c2aa5eb190"
+    },
+    {
+      "path": "loc_luhuadu/detail.light-0840.webp",
+      "bytes": 30920,
+      "sha256": "09f524f3383d052b098c65b0e23b16e99599e7e190b61b1eed9f4fbeffe8e43e"
+    },
+    {
+      "path": "loc_luhuadu/detail.light-1010.webp",
+      "bytes": 18694,
+      "sha256": "d569862e7860e4819e2b865248b960a3f78f477cf7c9ce489f03b89323b43b69"
+    },
+    {
+      "path": "loc_luhuadu/detail.light-1055.webp",
+      "bytes": 3286,
+      "sha256": "aab0041ab77efd748ae8770494e73e0d67f6f8b3256a156f1a1c02cd8694e593"
+    },
+    {
+      "path": "loc_luhuadu/detail.light-1170.webp",
+      "bytes": 1866,
+      "sha256": "c5ddabc766211006d1252180bc17706b990f29bed0e123d310ce515db1694415"
+    },
+    {
+      "path": "loc_luhuadu/detail.mask.png",
+      "bytes": 1185,
+      "sha256": "bd11583f770ef0a2e4100b30f2a736a8f5c06e073230a6b7d89ee51da8e5d86b"
+    },
+    {
+      "path": "loc_luhuadu/detail.normal.png",
+      "bytes": 327444,
+      "sha256": "b211543b1fe7f8364713324410ff66ebe54c4f32c33193dfc746677768031fc3"
+    },
+    {
+      "path": "loc_luhuadu/detail.webp",
+      "bytes": 50430,
+      "sha256": "a1399a845556bf96d878ab0fc8223b9e4881722c95eafcf62ac568902ff4a84c"
+    },
+    {
+      "path": "loc_luhuadu/interaction.albedo.webp",
+      "bytes": 35354,
+      "sha256": "d62ed375af4e7523dc0960b649b501a248f93a688f8d8229b364d75b40f81c72"
+    },
+    {
+      "path": "loc_luhuadu/interaction.camera.json",
+      "bytes": 301,
+      "sha256": "dc6ca6745c567a8c18b6e51369818ab4b6626c768d0c0cc1bb47691052d15e8f"
+    },
+    {
+      "path": "loc_luhuadu/interaction.cenjiu.webp",
+      "bytes": 7892,
+      "sha256": "0f765bc3f6661fe4ab6c5afc27be7928f5dc81727a0649df24c0f2b15687f5f8"
+    },
+    {
+      "path": "loc_luhuadu/interaction.depth.png",
+      "bytes": 30239,
+      "sha256": "06a35fc5b93b12eec2357eebd8f7ca6e8dcafcd8de5c41d4520f30c89eef7359"
+    },
+    {
+      "path": "loc_luhuadu/interaction.flock.webp",
+      "bytes": 5468,
+      "sha256": "2ad542797c323569ec0466605eaf138f92f0f97318f17cc9922be681dbf38160"
+    },
+    {
+      "path": "loc_luhuadu/interaction.light-0300.webp",
+      "bytes": 35324,
+      "sha256": "5908f2e07d57a9012b9823fd2ed26db8bc1e072b4676ebe3a8ca460a3cb9f354"
+    },
+    {
+      "path": "loc_luhuadu/interaction.light-0350.webp",
+      "bytes": 32800,
+      "sha256": "35c4d4c5c7d93b575ff29449cd32d0d6df4d5ae6aa5e96f279a618d93d29706d"
+    },
+    {
+      "path": "loc_luhuadu/interaction.light-0570.webp",
+      "bytes": 29758,
+      "sha256": "791b5a7d637399529044218cb437a453fe1d24493c244be7920991d4b106dac8"
+    },
+    {
+      "path": "loc_luhuadu/interaction.light-0840.webp",
+      "bytes": 29746,
+      "sha256": "b9529f830d0bbb79b215377aa0370219174bae4139d86439d6fc63b8b80db11f"
+    },
+    {
+      "path": "loc_luhuadu/interaction.light-1010.webp",
+      "bytes": 28556,
+      "sha256": "47434123d862465279357f6cea2b5bf4b250a388a23725a5013564ceb47340b2"
+    },
+    {
+      "path": "loc_luhuadu/interaction.light-1055.webp",
+      "bytes": 11040,
+      "sha256": "9ca733b6fe5f6c77b8200759857720e2bfe36f421848c88d66f74dd424b7b523"
+    },
+    {
+      "path": "loc_luhuadu/interaction.light-1170.webp",
+      "bytes": 8900,
+      "sha256": "ed9c1731d93f164cf487d50d7b71522f728bb5c9b5e53a0518272c2659dddbfd"
+    },
+    {
+      "path": "loc_luhuadu/interaction.mask.png",
+      "bytes": 6815,
+      "sha256": "21e4c28a98f679217ac25d2f1638fda45e4bb4fe61bd6ad10301c9d74e439792"
+    },
+    {
+      "path": "loc_luhuadu/interaction.normal.png",
+      "bytes": 313679,
+      "sha256": "c77702450ae98bcc860b8d454f387b362983ba1f030803d5c4d6207d48954a5d"
+    },
+    {
+      "path": "loc_luhuadu/interaction.webp",
+      "bytes": 112272,
+      "sha256": "eb64f3c100c9b40203e55b582f1cbfdcfbc3aba3ce7ca76f528a427b13a1a86a"
+    },
+    {
+      "path": "loc_luhuadu/wide.albedo.webp",
+      "bytes": 37680,
+      "sha256": "dfacd8b4a181451671169e5be7d1a5b34d803542b972deaa1471dee00956e435"
+    },
+    {
+      "path": "loc_luhuadu/wide.camera.json",
+      "bytes": 356,
+      "sha256": "42894687391c786b1e114df1b8842df025f83206277b941fd376c96668226264"
+    },
+    {
+      "path": "loc_luhuadu/wide.cenjiu.webp",
+      "bytes": 3026,
+      "sha256": "7adbda89821697ca43a068a6bc7facba1fb25cf7802f8a10b09ee9d7b1413cf4"
+    },
+    {
+      "path": "loc_luhuadu/wide.depth.png",
+      "bytes": 17123,
+      "sha256": "624512365b02baa1b4eb96a2dff33e8ca3a319313ce55852c11b80bae69709f9"
+    },
+    {
+      "path": "loc_luhuadu/wide.flock.webp",
+      "bytes": 4528,
+      "sha256": "e75d3b02459e0bc370aa7f452ab7b75fbb331b1fb6ccc19cb7e7f26f27c6fd3f"
+    },
+    {
+      "path": "loc_luhuadu/wide.light-0300.webp",
+      "bytes": 27610,
+      "sha256": "ab842ea778d798a3c2d51454da1c4720cef2a3b7ad5b2a9e68e98735913d76d6"
+    },
+    {
+      "path": "loc_luhuadu/wide.light-0350.webp",
+      "bytes": 27352,
+      "sha256": "b375fbcf54f4df6c4900cc09b0f5d2de9b0b1fc5077384119430164dab36f0b8"
+    },
+    {
+      "path": "loc_luhuadu/wide.light-0570.webp",
+      "bytes": 28430,
+      "sha256": "67a02a885a79a4a90695454790bfa8594350d58b21ad5a9f2ef6db3af70ffc78"
+    },
+    {
+      "path": "loc_luhuadu/wide.light-0840.webp",
+      "bytes": 29418,
+      "sha256": "c3ad5ebf7268d38c30157793a8e83823aec807869ed212a739441b0c0af639e8"
+    },
+    {
+      "path": "loc_luhuadu/wide.light-1010.webp",
+      "bytes": 27778,
+      "sha256": "7045f0c0613816796dd3e37d32c7a4ec76bf06993e57bc9b2f1dd6962e97db03"
+    },
+    {
+      "path": "loc_luhuadu/wide.light-1055.webp",
+      "bytes": 6814,
+      "sha256": "46e96fe1e24fbd5a1f9a2605c06816f6869451399a618ee6fa710c29dc70a0f3"
+    },
+    {
+      "path": "loc_luhuadu/wide.light-1170.webp",
+      "bytes": 4788,
+      "sha256": "f3935f0bd97986999f74f376c98e85c5a1f9edd72ef6168bc013f970ab37ba78"
+    },
+    {
+      "path": "loc_luhuadu/wide.mask.png",
+      "bytes": 7280,
+      "sha256": "e877f838c8f5b070a97611f6632adc32f1e0f26ab62ca54a9b55ef3ced3b469d"
+    },
+    {
+      "path": "loc_luhuadu/wide.normal.png",
+      "bytes": 301858,
+      "sha256": "a5d6a2f303a7e2a50971075725735aaee541e646628765011cd46244034663f5"
+    },
+    {
+      "path": "loc_luhuadu/wide.webp",
+      "bytes": 99900,
+      "sha256": "d21ccd0f794ad8dcb71fe7dc9bc2cb36c1c8c0bf546d2f7e3bbf901f916a3d93"
+    },
+    {
+      "path": "loc_luhuadu-cleared/approach.albedo.webp",
+      "bytes": 73110,
+      "sha256": "b5b0ef196fa88723adfbc6253a62163ce0a944e1d62973d86da4ff90361c1824"
+    },
+    {
+      "path": "loc_luhuadu-cleared/approach.camera.json",
+      "bytes": 302,
+      "sha256": "33a79980fffd902145e0ed7a4d64a798a7c28b2dec7e8e829b4932d0c8f45a7f"
+    },
+    {
+      "path": "loc_luhuadu-cleared/approach.depth.png",
+      "bytes": 49841,
+      "sha256": "8f00e48257ca23f4d5cc837f15977e6e01efcfecef485e8b3730ad06811c88ec"
+    },
+    {
+      "path": "loc_luhuadu-cleared/approach.light-0300.webp",
+      "bytes": 45920,
+      "sha256": "0b91d5705464b43e9f72ad0e0cad1ddc7b20241f918542bc672731979b7e2ad0"
+    },
+    {
+      "path": "loc_luhuadu-cleared/approach.light-0350.webp",
+      "bytes": 44958,
+      "sha256": "ff66cf7ace7a946b723824dc21b76bf76e86257018d37f2485c3e713dbd6228f"
+    },
+    {
+      "path": "loc_luhuadu-cleared/approach.light-0570.webp",
+      "bytes": 46416,
+      "sha256": "c21e8a481caed0b2fea9d3f91e5c74ba3d47c47290a52942e0128af98e299e29"
+    },
+    {
+      "path": "loc_luhuadu-cleared/approach.light-0840.webp",
+      "bytes": 50050,
+      "sha256": "07334ea5f00b53bcaffd03e89d1aa4f29f0739c9e7cc56093fd7b6e2c623c901"
+    },
+    {
+      "path": "loc_luhuadu-cleared/approach.light-1010.webp",
+      "bytes": 50752,
+      "sha256": "2d48c7de5cd965ccd8428bf62d70d3559efa28dcdd02463d097fda6e7bb1f7b4"
+    },
+    {
+      "path": "loc_luhuadu-cleared/approach.light-1055.webp",
+      "bytes": 24142,
+      "sha256": "0ed965541f9a56d7499c68917484c603fafe636b2278c1fa66f991ab3df27e2c"
+    },
+    {
+      "path": "loc_luhuadu-cleared/approach.light-1170.webp",
+      "bytes": 21926,
+      "sha256": "2c60d76f3a988cbbfe323ee8bbd0dcc609094499b7692b489425de3b34abb9d1"
+    },
+    {
+      "path": "loc_luhuadu-cleared/approach.mask.png",
+      "bytes": 16428,
+      "sha256": "14ce8c43c6efbe367211866775fda97d4cebf991083d47547ce3c355cca7e8f1"
+    },
+    {
+      "path": "loc_luhuadu-cleared/approach.normal.png",
+      "bytes": 362797,
+      "sha256": "94665392e37c402397741f8146cfe5d6f46e43d6352090112c3803a634bbb843"
+    },
+    {
+      "path": "loc_luhuadu-cleared/approach.webp",
+      "bytes": 140990,
+      "sha256": "bce1a59e7d4dccdfb4c53547dfa1c5a2a8be32972a4afd304439f12991a5ce8f"
+    },
+    {
+      "path": "loc_luhuadu-cleared/detail.albedo.webp",
+      "bytes": 27332,
+      "sha256": "19dfa7f40f6cd5e91da46b81336efc81019bd160a2d19cbe9b60478dcf7732f7"
+    },
+    {
+      "path": "loc_luhuadu-cleared/detail.camera.json",
+      "bytes": 248,
+      "sha256": "43e099601f56b85cf1702758274f1deb6c69a9906b3c4c1fb4ff289ad56bfe5e"
+    },
+    {
+      "path": "loc_luhuadu-cleared/detail.depth.png",
+      "bytes": 7409,
+      "sha256": "bcfc1142ee5df0372bac10081c4bf70981bf80be6d440051c530d4743f102bd7"
+    },
+    {
+      "path": "loc_luhuadu-cleared/detail.light-0300.webp",
+      "bytes": 17434,
+      "sha256": "9f9dd29764922655ba9913d68c027dc72ae447684e5a37348a5c37fb5e35927c"
+    },
+    {
+      "path": "loc_luhuadu-cleared/detail.light-0350.webp",
+      "bytes": 19474,
+      "sha256": "a691a002031195e06187bee50a53405378e5471a082f0a2039060e57153837ea"
+    },
+    {
+      "path": "loc_luhuadu-cleared/detail.light-0570.webp",
+      "bytes": 29158,
+      "sha256": "1294f3805e3ca1ee84000a55f01c06b70dead2f91d6abc634723aef08a254204"
+    },
+    {
+      "path": "loc_luhuadu-cleared/detail.light-0840.webp",
+      "bytes": 30950,
+      "sha256": "999e48a1bd1afee25fb30846c55218e9289b6905622e04ba6f84304f55bf5d38"
+    },
+    {
+      "path": "loc_luhuadu-cleared/detail.light-1010.webp",
+      "bytes": 18696,
+      "sha256": "7883dc7d5ec69a259f79eeabd03fdaf6406368af02fc1c0d4bcbbccc82c884d0"
+    },
+    {
+      "path": "loc_luhuadu-cleared/detail.light-1055.webp",
+      "bytes": 3290,
+      "sha256": "a06c8cf2643f4d40fc11c2fed12281bcfeec5fc4741a53914bfa68430c418e2e"
+    },
+    {
+      "path": "loc_luhuadu-cleared/detail.light-1170.webp",
+      "bytes": 1862,
+      "sha256": "2e74c615afa2bee9af2d25362c8d3a3bee8e2193e2e77616ac9d15ab63c1cf7a"
+    },
+    {
+      "path": "loc_luhuadu-cleared/detail.mask.png",
+      "bytes": 1185,
+      "sha256": "bd11583f770ef0a2e4100b30f2a736a8f5c06e073230a6b7d89ee51da8e5d86b"
+    },
+    {
+      "path": "loc_luhuadu-cleared/detail.normal.png",
+      "bytes": 328208,
+      "sha256": "08196555814a71588c15ea3ca9fa0897161ffba7462fdda9353d5882a53df689"
+    },
+    {
+      "path": "loc_luhuadu-cleared/detail.webp",
+      "bytes": 49922,
+      "sha256": "e24aad3766a578725d7927f77754481657d8e3187e1ed0bf300b51523d5214b9"
+    },
+    {
+      "path": "loc_luhuadu-cleared/interaction.albedo.webp",
+      "bytes": 38222,
+      "sha256": "95d20def62dd70b0864e2874b97d4b9adb97bd91c4402a715c06c9fe236fdab0"
+    },
+    {
+      "path": "loc_luhuadu-cleared/interaction.camera.json",
+      "bytes": 301,
+      "sha256": "dc6ca6745c567a8c18b6e51369818ab4b6626c768d0c0cc1bb47691052d15e8f"
+    },
+    {
+      "path": "loc_luhuadu-cleared/interaction.depth.png",
+      "bytes": 30353,
+      "sha256": "6fe5a68d50e26010dd3e34d824242345259b7d7008e6d65d625e93d9331eeb43"
+    },
+    {
+      "path": "loc_luhuadu-cleared/interaction.light-0300.webp",
+      "bytes": 37730,
+      "sha256": "53b57a3d4e3d010121c0879df9d5c6dd751be56ffd2064bf5679b98559c5d12c"
+    },
+    {
+      "path": "loc_luhuadu-cleared/interaction.light-0350.webp",
+      "bytes": 36420,
+      "sha256": "111f0b85dbd0c3666543055b98ec3940d3dc9ad00bd45804dfa526d58d12032c"
+    },
+    {
+      "path": "loc_luhuadu-cleared/interaction.light-0570.webp",
+      "bytes": 31614,
+      "sha256": "2b072b332bab19259f6a48711a0e19e2ed619ce849bde91438081518aef96b2e"
+    },
+    {
+      "path": "loc_luhuadu-cleared/interaction.light-0840.webp",
+      "bytes": 31054,
+      "sha256": "b71136522969509d0872a5b5c93e819d2d7aa21c91e60a3681c0fb72b5005fe8"
+    },
+    {
+      "path": "loc_luhuadu-cleared/interaction.light-1010.webp",
+      "bytes": 31872,
+      "sha256": "47f94e2f00866ec556630721f3b6db9c66ede0e3f545c15fc4511bac2edf807e"
+    },
+    {
+      "path": "loc_luhuadu-cleared/interaction.light-1055.webp",
+      "bytes": 11656,
+      "sha256": "4daa14b4909f3e05b42019038c205d6d2c172b8db6e1670ef246c53c37f11cbe"
+    },
+    {
+      "path": "loc_luhuadu-cleared/interaction.light-1170.webp",
+      "bytes": 9342,
+      "sha256": "92d237eef5a49278048bc418784a976d005104b5785ddbc6280dde2b5baf49f9"
+    },
+    {
+      "path": "loc_luhuadu-cleared/interaction.mask.png",
+      "bytes": 6754,
+      "sha256": "7a46b2704e621f680a2209b304cbf88618285870960263fe48f185a1089a2f93"
+    },
+    {
+      "path": "loc_luhuadu-cleared/interaction.normal.png",
+      "bytes": 315565,
+      "sha256": "a60e26a5036504d322bbcfa436207bec9fc77f56a7f4ceb717b732905c6742d0"
+    },
+    {
+      "path": "loc_luhuadu-cleared/interaction.webp",
+      "bytes": 116730,
+      "sha256": "1ec5a496145d5a033af10e94f3f75a5b86ef6106f8b15aa86a97b6b2d5933b17"
+    },
+    {
+      "path": "loc_luhuadu-cleared/wide.albedo.webp",
+      "bytes": 38096,
+      "sha256": "45f6a39df803634b1efdc5a6edecfd0e1a74a279fa71c074f502d0c4d8b6c057"
+    },
+    {
+      "path": "loc_luhuadu-cleared/wide.camera.json",
+      "bytes": 356,
+      "sha256": "42894687391c786b1e114df1b8842df025f83206277b941fd376c96668226264"
+    },
+    {
+      "path": "loc_luhuadu-cleared/wide.depth.png",
+      "bytes": 17114,
+      "sha256": "71c61ba6b9588c54691da4679a3ff6167fad44c447cb0b1336734540bd95c6b7"
+    },
+    {
+      "path": "loc_luhuadu-cleared/wide.light-0300.webp",
+      "bytes": 28226,
+      "sha256": "7a5c84e857b30804a2085da0b7313467f9d4b5bc8c6f952058bd73eb117407ad"
+    },
+    {
+      "path": "loc_luhuadu-cleared/wide.light-0350.webp",
+      "bytes": 26938,
+      "sha256": "fa7647a150eeaeae96082537e3e6fa2fe4dc2155bd02f65a00d9aa180054741e"
+    },
+    {
+      "path": "loc_luhuadu-cleared/wide.light-0570.webp",
+      "bytes": 28296,
+      "sha256": "6e66e6bca09a603f2d28b45318b72e38ffaac9a760bc08532cbe18581c05ad9e"
+    },
+    {
+      "path": "loc_luhuadu-cleared/wide.light-0840.webp",
+      "bytes": 29086,
+      "sha256": "57f41a5e7913b860a07e6efb9967d93da598ca3b0a7ec3dbae54fcfba7c6cada"
+    },
+    {
+      "path": "loc_luhuadu-cleared/wide.light-1010.webp",
+      "bytes": 27538,
+      "sha256": "092a66a83d1771200f2755dafe5f2b5b620cc55e2415d84dc754e3c12d9c8492"
+    },
+    {
+      "path": "loc_luhuadu-cleared/wide.light-1055.webp",
+      "bytes": 6782,
+      "sha256": "680509236f615007b181c951441cf242e2e3115541bd6139f6c4e0cc29292fae"
+    },
+    {
+      "path": "loc_luhuadu-cleared/wide.light-1170.webp",
+      "bytes": 4758,
+      "sha256": "596845af0c3cd429970e02316ad40d24a3b3504b2d5cd200ea7fa4f5723b3598"
+    },
+    {
+      "path": "loc_luhuadu-cleared/wide.mask.png",
+      "bytes": 7289,
+      "sha256": "1ad390d192829002660ff75fd5ef12a84234769841877226675b32de181e68ba"
+    },
+    {
+      "path": "loc_luhuadu-cleared/wide.normal.png",
+      "bytes": 305221,
+      "sha256": "4caf4bd31ff83e2ab2535d87933077ca7d4726b14d46046d4e7266b5aa55af54"
+    },
+    {
+      "path": "loc_luhuadu-cleared/wide.webp",
+      "bytes": 96664,
+      "sha256": "ff562569cd27689ff2c034750874c78abc7c3c01ac5bb573639f2e7db9a111ef"
+    },
+    {
+      "path": "loc_wangqitai/approach.albedo.webp",
+      "bytes": 59136,
+      "sha256": "e7427f052cd19f934ab66153a340598d891493a8e30460d46526fe8d1b59bcba"
+    },
+    {
+      "path": "loc_wangqitai/approach.camera.json",
+      "bytes": 241,
+      "sha256": "355f4c722536e108feb7f22b9f1b57e8828086e9135e1ad1f71f9bcf11b8e5d5"
+    },
+    {
+      "path": "loc_wangqitai/approach.depth.png",
+      "bytes": 26781,
+      "sha256": "f523b1553a7f788838710803cc771ee49047035449af40f88e6dbd98e202c22a"
+    },
+    {
+      "path": "loc_wangqitai/approach.flock.webp",
+      "bytes": 6720,
+      "sha256": "2098729bca07966c458c442ad2ac70ac0040be9e4cbfb2fd78995c97340c7782"
+    },
+    {
+      "path": "loc_wangqitai/approach.light-0300.webp",
+      "bytes": 37898,
+      "sha256": "29e56be595cc4e3c2a942bec0a98041babbd99b57b789c68c6a26980f908a1b1"
+    },
+    {
+      "path": "loc_wangqitai/approach.light-0350.webp",
+      "bytes": 42168,
+      "sha256": "e8143ee203a636d3f37964cd3e86b143757f5a15d963f61a93e02372e55228a7"
+    },
+    {
+      "path": "loc_wangqitai/approach.light-0570.webp",
+      "bytes": 41874,
+      "sha256": "79b43550966cb39e7ea0916d1708008c607572144a29d7b55b7ac75d5c12ab5f"
+    },
+    {
+      "path": "loc_wangqitai/approach.light-0840.webp",
+      "bytes": 42676,
+      "sha256": "0c6381f547e2026ef1c5e1c4b3650c23e850f5f7f25bb4944111025d0f8b07e5"
+    },
+    {
+      "path": "loc_wangqitai/approach.light-1010.webp",
+      "bytes": 38016,
+      "sha256": "8157c8d2088416445723c24881766b76e31f9accdd7c5325c7778b86ea6ce720"
+    },
+    {
+      "path": "loc_wangqitai/approach.light-1055.webp",
+      "bytes": 13272,
+      "sha256": "a4a246bc13c979065ca1a669a0b22260fab5fc5f3d0e4dbf1eec9eccb1facfcb"
+    },
+    {
+      "path": "loc_wangqitai/approach.light-1170.webp",
+      "bytes": 10140,
+      "sha256": "83448e548f5aeed1ae3b282f6dfb09b74fd7396ca1735c5741e4ad62cbc732e8"
+    },
+    {
+      "path": "loc_wangqitai/approach.mask.png",
+      "bytes": 15208,
+      "sha256": "ce230aca20466d9f5b913e47440318f03175fb082a764ae35701851eab99d767"
+    },
+    {
+      "path": "loc_wangqitai/approach.normal.png",
+      "bytes": 366873,
+      "sha256": "c5709f005e224d7927334ba7e2a2433a59956f15b771be879c89991684770e00"
+    },
+    {
+      "path": "loc_wangqitai/approach.webp",
+      "bytes": 125682,
+      "sha256": "bab784f4cf542d79f1245db0e8c12f39ddfe89a4e00fd102fdf615ccbe3dd492"
+    },
+    {
+      "path": "loc_wangqitai/detail.albedo.webp",
+      "bytes": 59490,
+      "sha256": "a7b3e89146a86021c851392236d2d0e9ce0ddb2ecf8b1d9afd074e6f1fbd3dea"
+    },
+    {
+      "path": "loc_wangqitai/detail.camera.json",
+      "bytes": 246,
+      "sha256": "581ea16bfcc67aa9ba1bd971e0cc5c9fef81fb350f323a242f90a86d6986153e"
+    },
+    {
+      "path": "loc_wangqitai/detail.depth.png",
+      "bytes": 19866,
+      "sha256": "7af452b81f0b3810dbe1b12bd12990d6d492f26b0668ca5df98b2794f7d0895a"
+    },
+    {
+      "path": "loc_wangqitai/detail.flock.webp",
+      "bytes": 17338,
+      "sha256": "25643b0f3df522e6a9f31379b366e355aa22ced0e256a875a2cc111d62ae83f1"
+    },
+    {
+      "path": "loc_wangqitai/detail.light-0300.webp",
+      "bytes": 48370,
+      "sha256": "42054b5325dad95857272457ad0cad16ac298bf30f8a0a42ee2d3d4d601ad8a7"
+    },
+    {
+      "path": "loc_wangqitai/detail.light-0350.webp",
+      "bytes": 47134,
+      "sha256": "8d78d8b04c730ef5eecf226b37685aae367faad80391d0b3e48aff99588a55e8"
+    },
+    {
+      "path": "loc_wangqitai/detail.light-0570.webp",
+      "bytes": 54580,
+      "sha256": "51fd2f0113481e900a5bd6d5eba7e0745c6ab26f4c7e0b1db4b4d27b8d58bcb6"
+    },
+    {
+      "path": "loc_wangqitai/detail.light-0840.webp",
+      "bytes": 53836,
+      "sha256": "d2c2326d8ec66e30dc834840b2ad60d1d9bcfa8f50a5bd3f6428966c562b2b25"
+    },
+    {
+      "path": "loc_wangqitai/detail.light-1010.webp",
+      "bytes": 47884,
+      "sha256": "8cb24711222badc15fc34b0af4df1a7f7c6de6e64a19b62edd5276060035e597"
+    },
+    {
+      "path": "loc_wangqitai/detail.light-1055.webp",
+      "bytes": 12112,
+      "sha256": "6a72f8fa7e83de1e42fa79143ac02d5e2edcd1a6e5a6024f96e33de40ccdc17d"
+    },
+    {
+      "path": "loc_wangqitai/detail.light-1170.webp",
+      "bytes": 6628,
+      "sha256": "824933c60d723186b6c4f358724902797550f191973fbc71d8b926c0689d4442"
+    },
+    {
+      "path": "loc_wangqitai/detail.mask.png",
+      "bytes": 5903,
+      "sha256": "aed8eeb41b6c262c35a1a0e1af454fefc7a53595dbd717142845e3fc6fa22253"
+    },
+    {
+      "path": "loc_wangqitai/detail.normal.png",
+      "bytes": 415678,
+      "sha256": "e87889ca019ed54e87398b9be0516ffb3d865f9b22998495aff7e3794fea2fc4"
+    },
+    {
+      "path": "loc_wangqitai/detail.webp",
+      "bytes": 146542,
+      "sha256": "a1f6ed622d6eb802603b5e06ca5e115caf3bce8bfc85504ff86aa18160441265"
+    },
+    {
+      "path": "loc_wangqitai/interaction.albedo.webp",
+      "bytes": 28568,
+      "sha256": "9f1a504309193f28cabd04a03435415f3c3c8c8e086cf19775d2b08fb0671b35"
+    },
+    {
+      "path": "loc_wangqitai/interaction.camera.json",
+      "bytes": 219,
+      "sha256": "e75f1e3632a9a6b5202b7e812c5feaaf19db927c82090debba7238372fe9fd24"
+    },
+    {
+      "path": "loc_wangqitai/interaction.depth.png",
+      "bytes": 9993,
+      "sha256": "3e2cb8bb3a3b2f7e5739f7f986dc5b4ab4ff8b44cecb93a2c34297d2b02f6341"
+    },
+    {
+      "path": "loc_wangqitai/interaction.flock.webp",
+      "bytes": 1922,
+      "sha256": "4de023bdbbe1b4f15021dac5bc37436493490e35e3a3f6f5676da1fe8469ec6e"
+    },
+    {
+      "path": "loc_wangqitai/interaction.light-0300.webp",
+      "bytes": 25546,
+      "sha256": "f68066e41d6ad6ba99849369efd13e4b4dfbbb87678597c0878e6d37860449f9"
+    },
+    {
+      "path": "loc_wangqitai/interaction.light-0350.webp",
+      "bytes": 31558,
+      "sha256": "da438dd41812e3d85332cdf21d993c291dd6fcaeeb0e45e531f2bbe38fa6423f"
+    },
+    {
+      "path": "loc_wangqitai/interaction.light-0570.webp",
+      "bytes": 25448,
+      "sha256": "760eca12c60cd0dc47b91f819fa94b0ebd14e028c26e4f742f8f97b4660b5b9a"
+    },
+    {
+      "path": "loc_wangqitai/interaction.light-0840.webp",
+      "bytes": 23558,
+      "sha256": "21d6d32f5c6c601a5a95151ec8034b48debdb1634d101357e9cb014b6bef280d"
+    },
+    {
+      "path": "loc_wangqitai/interaction.light-1010.webp",
+      "bytes": 21100,
+      "sha256": "82172de3dba80fd5be72254c7cfcaef95c7bfcac0d829263c2acfaddbc2db78e"
+    },
+    {
+      "path": "loc_wangqitai/interaction.light-1055.webp",
+      "bytes": 7178,
+      "sha256": "387667e42b8412373ad5fa9e75f471ee863e985c92b65b010f01b256965b45f1"
+    },
+    {
+      "path": "loc_wangqitai/interaction.light-1170.webp",
+      "bytes": 5332,
+      "sha256": "9b429e646671964feb6100e2f7690f40fb734ffa721de98106f6c63026f8eb84"
+    },
+    {
+      "path": "loc_wangqitai/interaction.mask.png",
+      "bytes": 3468,
+      "sha256": "bd1bf92645de315672eefcb90a06f52e417b77764f74bd6b13b8717eac68fc89"
+    },
+    {
+      "path": "loc_wangqitai/interaction.normal.png",
+      "bytes": 281484,
+      "sha256": "275dee43943f7010cc0d1ee08fbe16a84b19be1bd74a54ad050c8c3ee6cc52e0"
+    },
+    {
+      "path": "loc_wangqitai/interaction.webp",
+      "bytes": 78184,
+      "sha256": "0fdf8262d0e907a117a62a18ae3eace40560a6dce33c6d0d6ae4067ae317f49e"
+    },
+    {
+      "path": "loc_wangqitai/wide.albedo.webp",
+      "bytes": 29704,
+      "sha256": "7d1535f11ad962a25245e4c54115c0b878d192ad53222190a679d039ca796b6b"
+    },
+    {
+      "path": "loc_wangqitai/wide.camera.json",
+      "bytes": 266,
+      "sha256": "7e1f45d72152746a7a50823062e1c885f02899db6d08e2aec05210a75f070eff"
+    },
+    {
+      "path": "loc_wangqitai/wide.depth.png",
+      "bytes": 15862,
+      "sha256": "31a14fb5cd4d308dd4de7126f7ea7a9a036b5afaf1261c76df2877e34d21093e"
+    },
+    {
+      "path": "loc_wangqitai/wide.flock.webp",
+      "bytes": 1922,
+      "sha256": "4de023bdbbe1b4f15021dac5bc37436493490e35e3a3f6f5676da1fe8469ec6e"
+    },
+    {
+      "path": "loc_wangqitai/wide.light-0300.webp",
+      "bytes": 23580,
+      "sha256": "895014eea2f6012db0d2fbf721a88941611702c2030d0f9baf521c742a10017c"
+    },
+    {
+      "path": "loc_wangqitai/wide.light-0350.webp",
+      "bytes": 24188,
+      "sha256": "228aae8e3f7467564b1c36ffac0dbaaee7e0159a7f3cffa147de1835555f6148"
+    },
+    {
+      "path": "loc_wangqitai/wide.light-0570.webp",
+      "bytes": 26666,
+      "sha256": "fb9accc326ae99658da900569539d5d292e9ff5de84520dc3f41887dff8ebb56"
+    },
+    {
+      "path": "loc_wangqitai/wide.light-0840.webp",
+      "bytes": 23214,
+      "sha256": "312c298862f28580c9f430e2605f0719b2b7f9cfa3797a7bfe7bbbcba2de045c"
+    },
+    {
+      "path": "loc_wangqitai/wide.light-1010.webp",
+      "bytes": 21820,
+      "sha256": "b4138e86c326cab48ac3621ce5563705e83b2ca7f9f55a178834b6cc1c6a5f89"
+    },
+    {
+      "path": "loc_wangqitai/wide.light-1055.webp",
+      "bytes": 8220,
+      "sha256": "063a83391f1afc2cd708c4a284cf7ad0fb136e992942163e503821a41250ba85"
+    },
+    {
+      "path": "loc_wangqitai/wide.light-1170.webp",
+      "bytes": 6652,
+      "sha256": "dad3942fdceee260172f23dd5c4d31cf918138557797d86ac4b543d9a7ce3b79"
+    },
+    {
+      "path": "loc_wangqitai/wide.mask.png",
+      "bytes": 5059,
+      "sha256": "c0e314c6b9367bf5d39f729087f93685988189db9460a4d12b2ef2cc01f4e317"
+    },
+    {
+      "path": "loc_wangqitai/wide.normal.png",
+      "bytes": 282710,
+      "sha256": "4f6469c522f4e0893b4f45c54c501488d558c9e097b3916b5c03f50cfbce7fb1"
+    },
+    {
+      "path": "loc_wangqitai/wide.webp",
+      "bytes": 71268,
+      "sha256": "92b8f095958489e4ab5262a5716b4442148b0f047bb3b99525ddd5dcceb28544"
+    },
+    {
+      "path": "loc_wangqitai-cleared/approach.albedo.webp",
+      "bytes": 60294,
+      "sha256": "caac72ffafdd492d94d2bbbe7d34bbe3e9feb5303ef407327d8fedc3c332453d"
+    },
+    {
+      "path": "loc_wangqitai-cleared/approach.camera.json",
+      "bytes": 241,
+      "sha256": "355f4c722536e108feb7f22b9f1b57e8828086e9135e1ad1f71f9bcf11b8e5d5"
+    },
+    {
+      "path": "loc_wangqitai-cleared/approach.depth.png",
+      "bytes": 26445,
+      "sha256": "920531f03e2e5ab5e661ccdca482a5b332129c07ae79036efc349cffcd2f80b8"
+    },
+    {
+      "path": "loc_wangqitai-cleared/approach.light-0300.webp",
+      "bytes": 38054,
+      "sha256": "f7d225f3cfb50ea976bd1fecca67430f79649f8cb7e3ef33fa8c67354324b25b"
+    },
+    {
+      "path": "loc_wangqitai-cleared/approach.light-0350.webp",
+      "bytes": 40812,
+      "sha256": "93fc1c16c376fc575f66d6da735fe8d888f5d1a6f7297500de8d0fcb75a4581d"
+    },
+    {
+      "path": "loc_wangqitai-cleared/approach.light-0570.webp",
+      "bytes": 41992,
+      "sha256": "707b76f44425e39b3dd8d2a02334d38342c53c62361f7beecbdd2c2f11c1fae8"
+    },
+    {
+      "path": "loc_wangqitai-cleared/approach.light-0840.webp",
+      "bytes": 42424,
+      "sha256": "7ca722c94fddabe9903f3d53d10db5000055994ba5ec94a08d3f38101699fd35"
+    },
+    {
+      "path": "loc_wangqitai-cleared/approach.light-1010.webp",
+      "bytes": 38112,
+      "sha256": "526c0b3d096dee1982c8b3d096641a06c0fc84bf6b99031dd66e61c6c3c290d1"
+    },
+    {
+      "path": "loc_wangqitai-cleared/approach.light-1055.webp",
+      "bytes": 13232,
+      "sha256": "44e949c28fc856da35012cbf4fdb51ab9de4c8cc0ff4af93043a2f72f1c0fc56"
+    },
+    {
+      "path": "loc_wangqitai-cleared/approach.light-1170.webp",
+      "bytes": 10200,
+      "sha256": "4c68e0e5497988ee0d81838091356ce27f997d87daa4353c567204f75e16e77c"
+    },
+    {
+      "path": "loc_wangqitai-cleared/approach.mask.png",
+      "bytes": 15008,
+      "sha256": "73db8209dd00088fa2cbcb7032fa8fde0fa4083a75b40496efce141fc544f469"
+    },
+    {
+      "path": "loc_wangqitai-cleared/approach.normal.png",
+      "bytes": 373000,
+      "sha256": "caa3b367809489ba1cf9a67051b119e86ffeb84c8658f8df2fdec9a012088176"
+    },
+    {
+      "path": "loc_wangqitai-cleared/approach.webp",
+      "bytes": 128054,
+      "sha256": "a78fdb3bb67d3528256b1082ac8a9b03db45c5956179ddd2d392f2a80681bad3"
+    },
+    {
+      "path": "loc_wangqitai-cleared/detail.albedo.webp",
+      "bytes": 72206,
+      "sha256": "4fc68fb4d896cda182ccd9979087837357bcc546543a9a4bfe34cfc61af66fc1"
+    },
+    {
+      "path": "loc_wangqitai-cleared/detail.camera.json",
+      "bytes": 246,
+      "sha256": "581ea16bfcc67aa9ba1bd971e0cc5c9fef81fb350f323a242f90a86d6986153e"
+    },
+    {
+      "path": "loc_wangqitai-cleared/detail.depth.png",
+      "bytes": 20928,
+      "sha256": "c7b33730d6543a49a34f76160b81b18eced7b3808a46c1fe301c1f1e175d67ea"
+    },
+    {
+      "path": "loc_wangqitai-cleared/detail.light-0300.webp",
+      "bytes": 55500,
+      "sha256": "8e9bd61ca03f72a31825c549eb4f701f4d38ecacc76c9d46befc75499d8f2ee5"
+    },
+    {
+      "path": "loc_wangqitai-cleared/detail.light-0350.webp",
+      "bytes": 55776,
+      "sha256": "84873b65d009b929fe8d285c5a24179262bc0f7968b51da5c556760630ce5d1c"
+    },
+    {
+      "path": "loc_wangqitai-cleared/detail.light-0570.webp",
+      "bytes": 61286,
+      "sha256": "9b037dd17c01dc493f5be72c4853c4838d1213ebe4fa601d83580d315e59a6ab"
+    },
+    {
+      "path": "loc_wangqitai-cleared/detail.light-0840.webp",
+      "bytes": 63594,
+      "sha256": "775e527fe9128561115cf27277ced5d12024ff0c6eb75f0dcdb7a3107ea25adb"
+    },
+    {
+      "path": "loc_wangqitai-cleared/detail.light-1010.webp",
+      "bytes": 56480,
+      "sha256": "33fc91ef02d12b1dac08cb74fe473eb81b2dc0c0bbcfa6c57853ca39f029e7da"
+    },
+    {
+      "path": "loc_wangqitai-cleared/detail.light-1055.webp",
+      "bytes": 15582,
+      "sha256": "a5909b8fd93b47245212b86220b3adf8cc3be8ed019e265f8846a3e723490fa5"
+    },
+    {
+      "path": "loc_wangqitai-cleared/detail.light-1170.webp",
+      "bytes": 8912,
+      "sha256": "849a3b889603396bdaa6dc4f59e338ff3db56f74ceabf6f7be5f18e8c4fb890b"
+    },
+    {
+      "path": "loc_wangqitai-cleared/detail.mask.png",
+      "bytes": 10099,
+      "sha256": "818c6c477719b3952ee9fa65b08b1cde7af4acac7d0d1b88217f97d05926d067"
+    },
+    {
+      "path": "loc_wangqitai-cleared/detail.normal.png",
+      "bytes": 422543,
+      "sha256": "f31cb7f837a28823b3e0875ce14a8f0b0a1da60a7e0a3fe0a49953b21a0af74b"
+    },
+    {
+      "path": "loc_wangqitai-cleared/detail.webp",
+      "bytes": 174588,
+      "sha256": "932694ecbc178bc6ab0e4ca565bce2acc1827ca22e97baff9ffca251349f1a24"
+    },
+    {
+      "path": "loc_wangqitai-cleared/interaction.albedo.webp",
+      "bytes": 29324,
+      "sha256": "c6010b39918f3ce8fabdb6126bad6ea64561fe7bacc87c1b84c09b953037ae92"
+    },
+    {
+      "path": "loc_wangqitai-cleared/interaction.camera.json",
+      "bytes": 219,
+      "sha256": "e75f1e3632a9a6b5202b7e812c5feaaf19db927c82090debba7238372fe9fd24"
+    },
+    {
+      "path": "loc_wangqitai-cleared/interaction.depth.png",
+      "bytes": 9993,
+      "sha256": "3e2cb8bb3a3b2f7e5739f7f986dc5b4ab4ff8b44cecb93a2c34297d2b02f6341"
+    },
+    {
+      "path": "loc_wangqitai-cleared/interaction.light-0300.webp",
+      "bytes": 25460,
+      "sha256": "04399a2d2ea60e36b399b4663dfed87bfa6ac10e4d556808087c9eb4c0c135b1"
+    },
+    {
+      "path": "loc_wangqitai-cleared/interaction.light-0350.webp",
+      "bytes": 31482,
+      "sha256": "74d9a413c769e03548ba399f1f163c444dd7819ebbc5d8646604b1e1c4b7177f"
+    },
+    {
+      "path": "loc_wangqitai-cleared/interaction.light-0570.webp",
+      "bytes": 25454,
+      "sha256": "bc034ceee93653dc7f15d80a71b828eff227a03f84bb8eb23d6c96f0906dcc62"
+    },
+    {
+      "path": "loc_wangqitai-cleared/interaction.light-0840.webp",
+      "bytes": 23524,
+      "sha256": "ea7930f34c70ea883545b1bca68e420aa068f4b36e04487023405cfecdc804e9"
+    },
+    {
+      "path": "loc_wangqitai-cleared/interaction.light-1010.webp",
+      "bytes": 21078,
+      "sha256": "15bcf358ff5dbf66c5603dd4c5cdfbb154b47be522371098b61a37c82d414d90"
+    },
+    {
+      "path": "loc_wangqitai-cleared/interaction.light-1055.webp",
+      "bytes": 7178,
+      "sha256": "0b9f4462030bbee96e8e87bffa82f0051d92b5f2f83fe19bc383f465c86a4789"
+    },
+    {
+      "path": "loc_wangqitai-cleared/interaction.light-1170.webp",
+      "bytes": 5322,
+      "sha256": "5c6e2fc8f3fd42c2501a7de4d89c4f433694271d6608255453d86a55e7f1e37b"
+    },
+    {
+      "path": "loc_wangqitai-cleared/interaction.mask.png",
+      "bytes": 3468,
+      "sha256": "bd1bf92645de315672eefcb90a06f52e417b77764f74bd6b13b8717eac68fc89"
+    },
+    {
+      "path": "loc_wangqitai-cleared/interaction.normal.png",
+      "bytes": 286293,
+      "sha256": "1296eec877a1cf1f161f07beb5098e68ffa7c19e90927fc1693042bc5ce7c470"
+    },
+    {
+      "path": "loc_wangqitai-cleared/interaction.webp",
+      "bytes": 77908,
+      "sha256": "44c635a074eec5a3dc4d43a5deef612306353d8b68bcb02b76bc9ccb96d08252"
+    },
+    {
+      "path": "loc_wangqitai-cleared/wide.albedo.webp",
+      "bytes": 30218,
+      "sha256": "15b1306170d91041b81ce68e4ca2f855ebc3dda7157afa8ed3fda396164cb2e1"
+    },
+    {
+      "path": "loc_wangqitai-cleared/wide.camera.json",
+      "bytes": 266,
+      "sha256": "7e1f45d72152746a7a50823062e1c885f02899db6d08e2aec05210a75f070eff"
+    },
+    {
+      "path": "loc_wangqitai-cleared/wide.depth.png",
+      "bytes": 15862,
+      "sha256": "31a14fb5cd4d308dd4de7126f7ea7a9a036b5afaf1261c76df2877e34d21093e"
+    },
+    {
+      "path": "loc_wangqitai-cleared/wide.light-0300.webp",
+      "bytes": 22988,
+      "sha256": "c88e4dabd10a6d29be8396b3ff3deace03357482538c8a5186c92699348dcc88"
+    },
+    {
+      "path": "loc_wangqitai-cleared/wide.light-0350.webp",
+      "bytes": 24224,
+      "sha256": "746053fa2dc41a86fd52335df24154df32f668156a488971ce7c26b3fb24a1ea"
+    },
+    {
+      "path": "loc_wangqitai-cleared/wide.light-0570.webp",
+      "bytes": 26618,
+      "sha256": "dedfb14e03416d30fd2133b1a1c8d0265fffaece4b5d04aad0929c95b4cf695f"
+    },
+    {
+      "path": "loc_wangqitai-cleared/wide.light-0840.webp",
+      "bytes": 23184,
+      "sha256": "bc74e74ebff7fe22d2093bedb6b0f359533d707a68aa17ae21a2a35ff48e1f0e"
+    },
+    {
+      "path": "loc_wangqitai-cleared/wide.light-1010.webp",
+      "bytes": 21800,
+      "sha256": "a70ef51134bc1f7b673ef77df3bc9389d18c57a1726c051d7ec167902f9e903f"
+    },
+    {
+      "path": "loc_wangqitai-cleared/wide.light-1055.webp",
+      "bytes": 8220,
+      "sha256": "063a83391f1afc2cd708c4a284cf7ad0fb136e992942163e503821a41250ba85"
+    },
+    {
+      "path": "loc_wangqitai-cleared/wide.light-1170.webp",
+      "bytes": 6646,
+      "sha256": "11338888e7842100336b26d8a9de34954f956e16a8d7d69d5da48be8a0f0fbd3"
+    },
+    {
+      "path": "loc_wangqitai-cleared/wide.mask.png",
+      "bytes": 5059,
+      "sha256": "c0e314c6b9367bf5d39f729087f93685988189db9460a4d12b2ef2cc01f4e317"
+    },
+    {
+      "path": "loc_wangqitai-cleared/wide.normal.png",
+      "bytes": 287320,
+      "sha256": "7b688225f682b5935ff4b761159fdd764d1540d98c273371fb7cd5416130afe7"
+    },
+    {
+      "path": "loc_wangqitai-cleared/wide.webp",
+      "bytes": 70026,
+      "sha256": "9bcd2d8b951d3a54b064a7d9c1d513601f33d9e60c24e5594c0d9bc57f687b01"
+    },
+    {
+      "path": "loc_zheguiping/approach.albedo.webp",
+      "bytes": 53208,
+      "sha256": "437a414fdd0978199087d227c88024f62bfb275af452b0f4b9df81b043976afe"
+    },
+    {
+      "path": "loc_zheguiping/approach.camera.json",
+      "bytes": 215,
+      "sha256": "a123657913b63f38da0c093549bd305650dcf5542f95e4e9f8eeabc01f3a82c9"
+    },
+    {
+      "path": "loc_zheguiping/approach.depth.png",
+      "bytes": 42624,
+      "sha256": "8d890461da7b4385711ef021d9b703b549f24c5b337d801756e49b23674a3815"
+    },
+    {
+      "path": "loc_zheguiping/approach.light-0300.webp",
+      "bytes": 40756,
+      "sha256": "8de6e0697941471a6a94ebf75cc667c3e5458ca01e1d4f2e4ece1540fde7079b"
+    },
+    {
+      "path": "loc_zheguiping/approach.light-0350.webp",
+      "bytes": 41360,
+      "sha256": "b075678cd31447517de6693da7593de926ed09da2766f132221228a2a8b72885"
+    },
+    {
+      "path": "loc_zheguiping/approach.light-0570.webp",
+      "bytes": 47872,
+      "sha256": "ebc50c9ffb56364dd0a198114b9e596009f6a164dbb4456027570d9eb0f068ec"
+    },
+    {
+      "path": "loc_zheguiping/approach.light-0840.webp",
+      "bytes": 48252,
+      "sha256": "b8cef7939017042271e476741523f8433ac5fa4766b1eae203f22d9328b4307d"
+    },
+    {
+      "path": "loc_zheguiping/approach.light-1010.webp",
+      "bytes": 41132,
+      "sha256": "a0db771504181806f683bdd5ab4aa8fe60b64a27b690788f867f89192e0cbdb2"
+    },
+    {
+      "path": "loc_zheguiping/approach.light-1055.webp",
+      "bytes": 17718,
+      "sha256": "3d7c8f192236b84b278693f4d9b443669234682e13bc8c6fc15ad08df156f9e7"
+    },
+    {
+      "path": "loc_zheguiping/approach.light-1170.webp",
+      "bytes": 16022,
+      "sha256": "0c68c57553794aabe9cd993f2acebf61caf54702fd72ec9246facbfca316ab3b"
+    },
+    {
+      "path": "loc_zheguiping/approach.mask.png",
+      "bytes": 6277,
+      "sha256": "2a7b4b4d0b5c08d010eab4e159c58eff3b216f37fc32d81e988f901fd5891f8a"
+    },
+    {
+      "path": "loc_zheguiping/approach.normal.png",
+      "bytes": 389318,
+      "sha256": "a94ee2677b4bc2f7b90b0c582a73574c673d0e2c8d921255a7ac8420a88d642a"
+    },
+    {
+      "path": "loc_zheguiping/approach.webp",
+      "bytes": 127158,
+      "sha256": "c2643a94a7eedb714d30ca3e5c94a29bb33ff997735eef2020130058449b3f4e"
+    },
+    {
+      "path": "loc_zheguiping/detail.albedo.webp",
+      "bytes": 42930,
+      "sha256": "6db8017d38e79bdc3c1656044db4869daf9ba159b23ecfdab8edf264f4b97534"
+    },
+    {
+      "path": "loc_zheguiping/detail.camera.json",
+      "bytes": 224,
+      "sha256": "a20e1ca06fb0149cb463f497070b192149853e6b9d1f4505db624655ad731cf2"
+    },
+    {
+      "path": "loc_zheguiping/detail.depth.png",
+      "bytes": 22341,
+      "sha256": "60e111cdcc2c707f6971189d51b0859e11c350a54c900e76b990daddcc5d9ec1"
+    },
+    {
+      "path": "loc_zheguiping/detail.light-0300.webp",
+      "bytes": 29584,
+      "sha256": "b4edb1ac7281eab00c0e2f0af8bf2db5074f5a25bc689dd3a8c8003a8e986f26"
+    },
+    {
+      "path": "loc_zheguiping/detail.light-0350.webp",
+      "bytes": 32666,
+      "sha256": "aeeaa0743b7b59188c2c85ea221788d7a3656afd825070a899f46a11755946ae"
+    },
+    {
+      "path": "loc_zheguiping/detail.light-0570.webp",
+      "bytes": 49092,
+      "sha256": "1ff07e7c1c3995a2794a230975427db60d908dfd50041473a7893838666564b3"
+    },
+    {
+      "path": "loc_zheguiping/detail.light-0840.webp",
+      "bytes": 51552,
+      "sha256": "e477527c7dec5c05c0b9bb2dc18fdc7a67e528c6eafbfeef6b5d0dc8e0143aec"
+    },
+    {
+      "path": "loc_zheguiping/detail.light-1010.webp",
+      "bytes": 33388,
+      "sha256": "f8d37e3f8aab2c977feec6a249584d5b687153e515cbd1041596d4e686789ffd"
+    },
+    {
+      "path": "loc_zheguiping/detail.light-1055.webp",
+      "bytes": 3496,
+      "sha256": "06cfa8917e761a4f2c523b49083102a3605914172c6a4af9995d62cb27ee0884"
+    },
+    {
+      "path": "loc_zheguiping/detail.light-1170.webp",
+      "bytes": 1714,
+      "sha256": "385bc41c0a1ce7d4b40260f36f513ea9d6d47e890226d8d770410dffaf18b733"
+    },
+    {
+      "path": "loc_zheguiping/detail.mask.png",
+      "bytes": 3277,
+      "sha256": "1b8137dde3d3ccb2057d7b34743a19168bd403732b52be688921a133215b8048"
+    },
+    {
+      "path": "loc_zheguiping/detail.normal.png",
+      "bytes": 460694,
+      "sha256": "36cd106a3c1b65b16f1ac0831f04ffaf5bd92f939d8fc9a612d398328f7250cf"
+    },
+    {
+      "path": "loc_zheguiping/detail.webp",
+      "bytes": 76594,
+      "sha256": "39ee8ab0caac877d838ed65d393a674426eeb94e85b9f76ff7009b443229a9a4"
+    },
+    {
+      "path": "loc_zheguiping/interaction.albedo.webp",
+      "bytes": 56308,
+      "sha256": "1cf3c90a9471f8c33c1020382b8cb0b82962f22752988b36bb1631601748c228"
+    },
+    {
+      "path": "loc_zheguiping/interaction.camera.json",
+      "bytes": 216,
+      "sha256": "715cf0c48d892dda98ce481cf4a717cbe8c2f33c225bb5c3c3bfd6594eec10eb"
+    },
+    {
+      "path": "loc_zheguiping/interaction.depth.png",
+      "bytes": 48167,
+      "sha256": "0ea2dd08417fe11736787b6aa98aff6498cec2068a0e5c7b9cd741fe75e27632"
+    },
+    {
+      "path": "loc_zheguiping/interaction.light-0300.webp",
+      "bytes": 44298,
+      "sha256": "a2b56152ccb17c7b1bbb42f364277b02369e9904afae536dcc43b482d8568d53"
+    },
+    {
+      "path": "loc_zheguiping/interaction.light-0350.webp",
+      "bytes": 49420,
+      "sha256": "31f024f8507ba9b525be2a0f9416b1a7548cfce49ad4744ec78cf0f81dd51200"
+    },
+    {
+      "path": "loc_zheguiping/interaction.light-0570.webp",
+      "bytes": 66304,
+      "sha256": "d31ffa424aaaecb0600b421301ed53104d3fc896a997808637fc0baf800000ac"
+    },
+    {
+      "path": "loc_zheguiping/interaction.light-0840.webp",
+      "bytes": 67770,
+      "sha256": "b2e017f91b60ae372046af3055ee7397331de66786c5456557cfd9c2320124b8"
+    },
+    {
+      "path": "loc_zheguiping/interaction.light-1010.webp",
+      "bytes": 48980,
+      "sha256": "9ed5f9df987031ce34ba18a3d735f9ffec8e4afe9ed2cc0353f1f7b2edb38cc8"
+    },
+    {
+      "path": "loc_zheguiping/interaction.light-1055.webp",
+      "bytes": 12284,
+      "sha256": "d8dea98907c55266cab70b3c8dde8c6552bd912554e24b82760c05a1d2667ad7"
+    },
+    {
+      "path": "loc_zheguiping/interaction.light-1170.webp",
+      "bytes": 10220,
+      "sha256": "3cee54a52847bded3b5758a2dc5808a51fa14dac2ed39a95bdbfd1b47f24ccd1"
+    },
+    {
+      "path": "loc_zheguiping/interaction.mask.png",
+      "bytes": 6168,
+      "sha256": "b21fa6afb614324c9482fabbaea1cf58701bf2a7ab294106f9d456b58499d7b0"
+    },
+    {
+      "path": "loc_zheguiping/interaction.normal.png",
+      "bytes": 518103,
+      "sha256": "3e40e78365fc361cb4a64207cd3d6caae314d678f1d84166dfd6a7471f75a92f"
+    },
+    {
+      "path": "loc_zheguiping/interaction.webp",
+      "bytes": 124466,
+      "sha256": "77cbaee6634dd380a94324212ba0dcadca47738dfd29cce3aa33c0d2fc278ce9"
+    },
+    {
+      "path": "loc_zheguiping/wide.albedo.webp",
+      "bytes": 49824,
+      "sha256": "c5d05eaf9bb2ef0119295a12cbad12b0b6d9f49b712abf512d31d225694e0f7c"
+    },
+    {
+      "path": "loc_zheguiping/wide.camera.json",
+      "bytes": 193,
+      "sha256": "4f3d7b5453cab6b9ded03133a943a492950b45ac8a724dc5de5fd444af313b2f"
+    },
+    {
+      "path": "loc_zheguiping/wide.depth.png",
+      "bytes": 48723,
+      "sha256": "60cc9300971ba059ed36bb4a93418dfd635596e9199bde5965b2b1590f0b2413"
+    },
+    {
+      "path": "loc_zheguiping/wide.light-0300.webp",
+      "bytes": 43414,
+      "sha256": "2cc7f5711cc75a672ecf842dd76ddf653a4eaf426dd1da13d34762a00b3c10b5"
+    },
+    {
+      "path": "loc_zheguiping/wide.light-0350.webp",
+      "bytes": 43474,
+      "sha256": "b55d50c86fdff2e5d48f86dc419b7213cf60d198576e59c294046cc46d9e2f10"
+    },
+    {
+      "path": "loc_zheguiping/wide.light-0570.webp",
+      "bytes": 49122,
+      "sha256": "34dbd10d8b4b3fd727211650566f3bc6ad83624d1aae9e8ae1f682e61cff1e24"
+    },
+    {
+      "path": "loc_zheguiping/wide.light-0840.webp",
+      "bytes": 47330,
+      "sha256": "74242fc7d7186dce56b3301cd6f99589a9b9ac41aeb1734c2992d0b735171542"
+    },
+    {
+      "path": "loc_zheguiping/wide.light-1010.webp",
+      "bytes": 39828,
+      "sha256": "57f7edfa29ca399994f02ed1baba98eaaa62bf6d3f45c6ca9f59d398bce034f8"
+    },
+    {
+      "path": "loc_zheguiping/wide.light-1055.webp",
+      "bytes": 21544,
+      "sha256": "1aae71f21a72515479fcd6133aec593606b4a4dd00d180b7f89d93263ec268c4"
+    },
+    {
+      "path": "loc_zheguiping/wide.light-1170.webp",
+      "bytes": 19992,
+      "sha256": "9d8a9902be031296bf1072acee6428a095cf4ef4ef2789c4a864c0a59a4830af"
+    },
+    {
+      "path": "loc_zheguiping/wide.mask.png",
+      "bytes": 5949,
+      "sha256": "cada9f6b235bfde7a8897a1c72aae7f9c9ea88536661c5e779c731844ca6eaca"
+    },
+    {
+      "path": "loc_zheguiping/wide.normal.png",
+      "bytes": 363520,
+      "sha256": "52c716e6255a5d04a032c666ce97f08f478cfcf8840b70e955657e6d6736a889"
+    },
+    {
+      "path": "loc_zheguiping/wide.webp",
+      "bytes": 143042,
+      "sha256": "a754ae9bf2a608bc5088c362a7ebfe7eeedbb2d7ac9049101c15efaa85c1699d"
+    },
+    {
+      "path": "sound/leaves.mp3",
+      "bytes": 8685,
+      "sha256": "7edb55bab1f4aaf11479e480a01e0fc1264a20b44d8c4738f92c77062ecd908f"
+    },
+    {
+      "path": "sound/river.mp3",
+      "bytes": 136749,
+      "sha256": "16e612eb16412d11730573a5ef1828b08fe65817f435fa29ef1d46dc11b2d830"
+    },
+    {
+      "path": "sound/sources.json",
+      "bytes": 1257,
+      "sha256": "40cdc4274bea5b951523775c2fd51afb692b6a34b9d79060933e480d72c7e435"
+    },
+    {
+      "path": "sound/wind.mp3",
+      "bytes": 45933,
+      "sha256": "79d2bdecb76dcda8b534e4295a1c7c174cd5150fe053e3eebb114334f4adbabd"
+    }
+  ],
+  "soundCredits": "sound/sources.json",
+  "aigc": false,
+  "note": "The separately reviewed X1(b) comparison is kept outside the player bundle."
+}

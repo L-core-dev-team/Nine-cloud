@@ -1,6 +1,8 @@
+import type { NarrativeV2Port } from './narrative-ownership-v2.js';
+import type { NarrationStatus } from './narrative-publication-repository.js';
 import { randomUUID } from 'node:crypto';
 import {
-  ActionIntentSchema, DomainEventSchema, SaveEnvelopeSchema, TurnReceiptSchema,
+  ActionIntentSchema, DomainEventSchema, evidenceFactIds, SaveEnvelopeSchema, TurnReceiptSchema,
   type ActionIntent, type Decision, type SaveEnvelope, type SaveEnvelopeV2, type SaveEnvelopeV3, type TurnReceipt,
 } from '@jiuxiao/contracts';
 import {
@@ -15,6 +17,7 @@ import type {
 import type { NarrativeContext } from './narrative-scheduler.js';
 import { buildNarrativeMemoryContext, type AuthorizedObservationPageReader } from './narrative-memory-context.js';
 import type { AuthorizedRecallPageReader } from './npc-memory-recall.js';
+import { worldView } from './player-world-view.js';
 import { buildP1NarrativeHints, ensureP1NarrativeHints } from './p1-narrative-hints.js';
 
 /** Supplied only by the host's versioned rules and visibility implementation. */
@@ -44,9 +47,10 @@ export type NarrativeResult =
   | { status: 'failed'; code: 'NARRATIVE_UNAVAILABLE' | 'NARRATIVE_TIMEOUT' | 'NARRATIVE_CANCELLED' };
 export type ServerTurnResult =
   | { status: 'not_found' | 'client_archive' | 'rules_not_ready' | 'version_mismatch' | 'idempotency_conflict' | 'clarification_conflict' }
+  | { status: 'evidence_not_known' }
   | { status: 'revision_conflict'; currentRevision: number }
   | { status: 'decision'; receipt: TurnReceipt }
-  | { status: 'accepted'; duplicate: boolean; receipt: TurnReceipt; narrative: NarrativeResult };
+  | { status: 'accepted'; duplicate: boolean; receipt: TurnReceipt; narrative: NarrativeResult | NarrationStatus };
 type Narrator = (receipt: TurnReceipt, signal: AbortSignal, context?: NarrativeContext) => Promise<string>;
 type DeterministicNarrative = (receipt: TurnReceipt, context: NarrativeContext) => string | Promise<string>;
 
@@ -54,10 +58,11 @@ type DeterministicNarrative = (receipt: TurnReceipt, context: NarrativeContext) 
 export class ServerTurnService {
   constructor(
     private readonly repository: ServerTurnRepository,
-    private readonly rules?: ServerTurnRules,
+    private readonly rules?: ServerTurnRules | ((save: SaveEnvelope) => ServerTurnRules | undefined),
     private readonly narrator?: Narrator,
     private readonly narrativeTimeoutMs = 20_000,
     private readonly deterministicNarrative?: DeterministicNarrative,
+    private readonly narrativeV2?: NarrativeV2Port,
   ) {
     if (!Number.isInteger(narrativeTimeoutMs) || narrativeTimeoutMs < 1 || narrativeTimeoutMs > 120_000) {
       throw new TypeError('Invalid narrative timeout');
@@ -67,19 +72,24 @@ export class ServerTurnService {
   async execute(ownerId: string, raw: unknown, requestNarrative = false, cancellation?: AbortSignal): Promise<ServerTurnResult> {
     if (!ownerId.trim() || ownerId.length > 200) throw new TypeError('Authenticated owner is required');
     const intent = ActionIntentSchema.parse(raw);
-    const rules = this.rules;
-    if (!rules) return { status: 'rules_not_ready' };
+    if (!this.rules) return { status: 'rules_not_ready' };
     const current = await this.repository.loadSave(ownerId, intent.saveId);
     if (!current) return { status: 'not_found' };
     const save = SaveEnvelopeSchema.parse(current);
     // A client-uploaded legacy backup must never become an authoritative game by inference.
     if (save.state.facts.archiveKind === 'local-untrusted-v1') return { status: 'client_archive' };
     if (save.state.playerId !== intent.actorId) return { status: 'not_found' };
+    const rules = typeof this.rules === 'function' ? this.rules(save) : this.rules;
+    if (!rules) return { status: 'version_mismatch' };
     const prior = await this.repository.getReceiptForOwner(ownerId, intent.saveId, intent.idempotencyKey);
     if (rules.ruleVersion !== save.ruleVersion || rules.canonVersion !== save.canonVersion ||
         rules.memoryPolicyVersion !== save.memoryPolicyVersion) return { status: 'version_mismatch' };
     if (!prior && intent.expectedRevision !== save.revision) {
       return { status: 'revision_conflict', currentRevision: save.revision };
+    }
+    if (!prior && intent.evidence?.length) {
+      const knownFacts = new Set(worldView(save).knownFacts.map(fact => fact.id));
+      if (evidenceFactIds(intent.evidence).some(id => !knownFacts.has(id))) return { status: 'evidence_not_known' };
     }
     if (!prior && intent.clarificationOf) {
       const priorClarification = await this.repository.getReceiptForOwner(ownerId, intent.saveId, intent.clarificationOf);
@@ -129,7 +139,8 @@ export class ServerTurnService {
     const committed = await this.repository.commitAcceptedTurn({ ownerId, expectedRevision: save.revision,
       receipt: prepared.receipt, save: prepared.save,
       events: committedEvents,
-      previousJournal: journal, nextJournal: next.journal, authorizedObservations: next.authorizedObservations });
+      previousJournal: journal, nextJournal: next.journal, authorizedObservations: next.authorizedObservations,
+      requestNarrative, ...(cancellation ? {cancellation} : {}) });
     if (committed.kind === 'not_found') return { status: 'not_found' };
     if (committed.kind === 'idempotency_conflict') return { status: 'idempotency_conflict' };
     if (committed.kind === 'conflict' || committed.kind === 'memory_conflict') {
@@ -141,6 +152,20 @@ export class ServerTurnService {
   private async completed(ownerId:string, raw: TurnReceipt, duplicate: boolean, requestNarrative: boolean, cancellation?: AbortSignal, save?: SaveEnvelope): Promise<ServerTurnResult> {
     const receipt = TurnReceiptSchema.parse(raw);
     if (receipt.decision.status !== 'accepted') return { status: 'decision', receipt };
+    if (this.narrativeV2) {
+      const turnId = receipt.idempotencyKey;
+      // Returning a fresh settlement needs no rendering or follow-up database lookup.
+      // The transaction made the generation and receipt durable together.
+      if (!duplicate) return { status: 'accepted', duplicate, receipt,
+        narrative: { turnId, status: requestNarrative ? 'pending' : 'not_requested' } };
+      let narrative: NarrationStatus;
+      try { narrative = await this.narrativeV2.read(ownerId, receipt); }
+      catch (error) {
+        narrative = { turnId, status: error instanceof Error && /CORRUPT|INTEGRITY|MISMATCH/.test(error.message)
+          ? 'integrity_failure' : 'status_unavailable' };
+      }
+      return { status: 'accepted', duplicate, receipt, narrative };
+    }
     let narrative: NarrativeResult = { status: 'not_requested' };
     if (requestNarrative) {
       const attemptId=randomUUID();

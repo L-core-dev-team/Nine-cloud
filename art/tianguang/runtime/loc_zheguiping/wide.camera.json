@@ -1,0 +1,16 @@
+{
+  "fromMeters": [
+    -1063,
+    -566,
+    49.80415773255193
+  ],
+  "lookAtMeters": [
+    18,
+    5,
+    1
+  ],
+  "lensMm": 37,
+  "sensorWidthMm": 36.0,
+  "aspect": "16:9",
+  "anchors": {}
+}

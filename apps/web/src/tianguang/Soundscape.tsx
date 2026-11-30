@@ -1,0 +1,120 @@
+import { useEffect, useRef, useState } from 'react';
+
+type PlaceAudio = { river: number; wind: number; reeds: number; pan: number; description: string };
+const field: Record<string, PlaceAudio> = {
+  loc_luhuadu: { river: .82, wind: .27, reeds: .4, pan: -.55, description: '近水，岸边有风' },
+  loc_wangqitai: { river: .25, wind: .73, reeds: .17, pan: .32, description: '风过高台，水声在远处' },
+  loc_zheguiping: { river: .1, wind: .45, reeds: .55, pan: -.25, description: '风吹草叶' },
+};
+
+async function startSceneAudio(ctx: AudioContext, signal: AbortSignal) {
+  const load = async (name: string) => {
+    const response = await fetch('/tianguang/sound/' + name + '.mp3', { signal });
+    if (!response.ok) throw new Error('SOUND_LOAD_FAILED');
+    return ctx.decodeAudioData(await response.arrayBuffer());
+  };
+  const [river, wind, leaves] = await Promise.all(['river','wind','leaves'].map(load));
+  signal.throwIfAborted();
+  const master = ctx.createGain();
+  master.gain.value = 0;
+  master.connect(ctx.destination);
+  const distance = ctx.createBiquadFilter();
+  distance.type = 'lowpass';
+  distance.connect(master);
+  const bank = ctx.createStereoPanner();
+  bank.connect(distance);
+  function bed(buffer: AudioBuffer, destination: AudioNode) {
+    const source = ctx.createBufferSource();
+    const level = ctx.createGain();
+    level.gain.value = 0;
+    source.buffer = buffer;
+    source.loop = true;
+    source.connect(level).connect(destination);
+    source.start();
+    return level;
+  }
+  const waterLevel = bed(river!, bank);
+  const windLevel = bed(wind!, distance);
+  let rustle = 0;
+  let timer: ReturnType<typeof setTimeout>;
+  function stir() {
+    if (signal.aborted) return;
+    if (ctx.state === 'running' && rustle > 0) {
+      const sound = ctx.createBufferSource();
+      const gain = ctx.createGain();
+      const position = ctx.createStereoPanner();
+      position.pan.value = Math.random() * 1.1 - .55;
+      sound.buffer = leaves!;
+      sound.playbackRate.value = .8 + Math.random() * .38;
+      gain.gain.value = rustle;
+      sound.connect(gain).connect(position).connect(distance);
+      sound.onended = () => { sound.disconnect(); gain.disconnect(); position.disconnect(); };
+      sound.start();
+    }
+    timer = setTimeout(stir, 4500 + Math.random() * 7800);
+  }
+  stir();
+  signal.addEventListener('abort', () => clearTimeout(timer), { once: true });
+  return (place: PlaceAudio | undefined, minute: number, volume: number) => {
+    const time = ctx.currentTime;
+    const hour = ((minute % 1440) + 1440) % 1440 / 60;
+    const dusk = hour >= 17 || hour < 5;
+    waterLevel.gain.setTargetAtTime(place?.river ?? 0, time, .55);
+    windLevel.gain.setTargetAtTime((place?.wind ?? 0) * (dusk ? .65 : 1), time, .8);
+    bank.pan.setTargetAtTime(place?.pan ?? 0, time, .45);
+    distance.frequency.setTargetAtTime(dusk ? 1700 : 5600, time, .65);
+    rustle = (place?.reeds ?? 0) * (dusk ? .45 : 1);
+    master.gain.setTargetAtTime(volume / 100, time, .2);
+  };
+}
+
+export function Soundscape({ placeId, gameMinute }: { placeId: string; gameMinute: number }) {
+  const [status, setStatus] = useState<'off'|'loading'|'on'|'failed'>('off');
+  const [volume, setVolume] = useState(54);
+  const audio = useRef<{ ctx: AudioContext; controller: AbortController } | null>(null);
+  const apply = useRef<Awaited<ReturnType<typeof startSceneAudio>> | null>(null);
+  const scene = field[placeId];
+  function stop() {
+    const session = audio.current;
+    audio.current = null;
+    apply.current = null;
+    session?.controller.abort();
+    if (session) void session.ctx.close().catch(() => {});
+  }
+  useEffect(() => {
+    const stopForShell = () => { stop(); setStatus('off'); };
+    const hide = () => { if (document.hidden) stopForShell(); };
+    window.addEventListener('jx:shell-audio-start', stopForShell);
+    document.addEventListener('visibilitychange', hide);
+    return () => {
+      window.removeEventListener('jx:shell-audio-start', stopForShell);
+      document.removeEventListener('visibilitychange', hide);
+      stop();
+    };
+  }, []);
+  useEffect(() => { apply.current?.(scene, gameMinute, volume); }, [scene, gameMinute, volume, status]);
+  async function toggle() {
+    if (audio.current) { stop(); setStatus('off'); return; }
+    try {
+      window.dispatchEvent(new Event('jx:scene-audio-start'));
+      const ctx = new AudioContext();
+      const controller = new AbortController();
+      audio.current = { ctx, controller };
+      setStatus('loading');
+      try {
+        await ctx.resume();
+        const update = await startSceneAudio(ctx, controller.signal);
+        if (controller.signal.aborted) return;
+        apply.current = update;
+        setStatus('on');
+      } catch (error) { if (!controller.signal.aborted) throw error; }
+    } catch { stop(); setStatus('failed'); }
+  }
+  return <div className="tg-sound" data-sound-status={status}>
+    <button type="button" aria-pressed={status === 'on'} onClick={() => void toggle()} disabled={!scene}>
+      {status === 'on' ? '收声' : status === 'loading' ? '取消载入' : '听山水'}
+    </button>
+    {status === 'on' && <label>环境音量 <input aria-label="天光环境音量" type="range" min="0" max="100" value={volume} onChange={e => setVolume(Number(e.target.value))}/></label>}
+    <span role="status">{status === 'on' ? scene?.description : status === 'failed' ? '环境声音暂时不可用' : ''}</span>
+  </div>;
+}

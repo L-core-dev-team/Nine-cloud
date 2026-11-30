@@ -22,6 +22,10 @@
       "types": "./dist/p1-review-candidate.d.ts",
       "default": "./dist/p1-review-candidate.js"
     },
+    "./prologue-v11": {
+      "types": "./dist/prologue-v11.d.ts",
+      "default": "./dist/prologue-v11.js"
+    },
     "./scenes": {
       "types": "./dist/scenes/manifest.d.ts",
       "default": "./dist/scenes/manifest.js"

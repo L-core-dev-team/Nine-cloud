@@ -1,3 +1,4 @@
+import { playerSave } from './player-world-view.js';
 import {createHash} from 'node:crypto';
 import { SaveEnvelopeSchema, type SaveEnvelope } from '@jiuxiao/contracts';
 import { requireLegacyArchiveSave, requirePersistableSave } from './save-storage-contract.js';
@@ -70,14 +71,20 @@ export class CloudSaveService {
   }
 
   async list(ownerId: string): Promise<SaveEnvelope[]> {
-    return this.repository.listForOwner(requireOwnerId(ownerId));
+    const saves = await this.repository.listForOwner(requireOwnerId(ownerId));
+    return saves.map(save => this.playerArchive(save));
   }
 
   async get(ownerId: string, saveId: string): Promise<SaveEnvelope | null> {
     if (!saveId.trim() || saveId !== saveId.trim() || saveId.length > MAX_IDENTIFIER_LENGTH) {
       throw new TypeError('Save ID is invalid.');
     }
-    return this.repository.getForOwner(requireOwnerId(ownerId), saveId);
+    const save = await this.repository.getForOwner(requireOwnerId(ownerId), saveId);
+    return save ? this.playerArchive(save) : null;
+  }
+
+  private playerArchive(save: SaveEnvelope): SaveEnvelope {
+    return this.archiveOnly && save.state.facts.archiveKind !== 'local-untrusted-v1' ? playerSave(save) : save;
   }
 
   async create(ownerId: string, candidate: unknown): Promise<CloudSaveWriteResult> {

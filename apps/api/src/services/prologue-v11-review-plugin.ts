@@ -1,0 +1,103 @@
+import { createHash } from 'node:crypto';
+import { PrologueV1FactsSchema, type WorldState } from '@jiuxiao/contracts';
+import { PROLOGUE_V1, PROLOGUE_V1_ERROR_MESSAGES } from '@jiuxiao/content';
+import {
+  PROLOGUE_V11_CANON_VERSION, PROLOGUE_V11_CONTENT_PACK, PROLOGUE_V11_RULEBOOK, PROLOGUE_V11_RULE_VERSION,
+} from '@jiuxiao/content/prologue-v11';
+import { createPrologueV1EventReducer, createPrologueV1RuleModule, evaluate } from '@jiuxiao/domain';
+import { PROLOGUE_V1_ACTION_TEMPLATES } from '@jiuxiao/domain/nlu/prologue-v1-fixtures';
+import { assertP1SaveMemoryPolicy } from './p1-memory-policy.js';
+import { createP1NluRuntime } from './p1-nlu-runtime.js';
+import { P1_REVIEW_RULE_APPROVAL } from './p1-review-rule-approval.js';
+import type { TurnPlugin } from './turn-runtime.js';
+
+const normalDependencies = {
+  mechanics: PROLOGUE_V1,
+  messages: PROLOGUE_V1_ERROR_MESSAGES,
+  rulebook: PROLOGUE_V11_RULEBOOK,
+};
+const normalModule = createPrologueV1RuleModule(normalDependencies);
+const reduce = createPrologueV1EventReducer(normalDependencies);
+const wardedTargetId = 'npc_shuiyuya';
+const wardedSublocationId = 'subloc_reef_ledge';
+// The same immutable engine still decides reachability, costs and injuries.
+// Extending the prepared area when the flag is active needs no synthetic inventory or event rewrites.
+const wardedModule = createPrologueV1RuleModule({
+  ...normalDependencies,
+  rulebook: {
+    ...PROLOGUE_V11_RULEBOOK,
+    combatTargets: PROLOGUE_V11_RULEBOOK.combatTargets.map(target => target.targetId === wardedTargetId
+      ? { ...target, workSiteSublocationId: wardedSublocationId }
+      : target),
+  },
+});
+
+export function createPrologueV11ReviewPlugin(basePlugin: TurnPlugin): TurnPlugin {
+  if (process.env.NODE_ENV === 'production' || !basePlugin.rules ||
+      basePlugin.reviewApproval?.scope !== P1_REVIEW_RULE_APPROVAL.scope ||
+      basePlugin.rules.ruleVersion !== P1_REVIEW_RULE_APPROVAL.ruleVersion ||
+      basePlugin.rules.canonVersion !== P1_REVIEW_RULE_APPROVAL.canonVersion ||
+      basePlugin.rules.memoryPolicyVersion !== P1_REVIEW_RULE_APPROVAL.memoryPolicyVersion) {
+    throw new Error('PROLOGUE_V11_REQUIRES_REVIEW_RUNTIME');
+  }
+  const { grantsForEvent, policyForNpc, initialState, narrativeFallback } = basePlugin;
+  const nlu = createP1NluRuntime({
+    rulebook: {
+      ...PROLOGUE_V11_RULEBOOK,
+      // The reef is a child of Wangqitai, while the crow is registered at the ferry.
+      // Give the parser the alternate reachable location without adding an NPC or an action.
+      combatTargets: PROLOGUE_V11_RULEBOOK.combatTargets.flatMap(target => target.targetId === wardedTargetId
+        ? [target, { ...target, locationId: 'loc_wangqitai', accessibleFromSublocationIds: [wardedSublocationId] }]
+        : [target]),
+    },
+    contentPack: PROLOGUE_V11_CONTENT_PACK,
+    templates: PROLOGUE_V1_ACTION_TEMPLATES,
+  });
+  return {
+    initialState,
+    grantsForEvent,
+    policyForNpc,
+    ...nlu,
+    ...(narrativeFallback ? { narrativeFallback } : {}),
+    rules: {
+      ruleVersion: PROLOGUE_V11_RULE_VERSION,
+      canonVersion: PROLOGUE_V11_CANON_VERSION,
+      memoryPolicyVersion: P1_REVIEW_RULE_APPROVAL.memoryPolicyVersion,
+      grantsForEvent,
+      policyForNpc,
+      decide(intent, save) {
+        if (save.schemaVersion !== 3) throw new Error('PROLOGUE_V11_ENVELOPE_REQUIRED');
+        assertP1SaveMemoryPolicy(save);
+        const state = omitCreationFingerprint(save.state);
+        const facts = PrologueV1FactsSchema.safeParse(state.facts);
+        const warded = intent.kind === 'combat' && intent.payload.targetId === wardedTargetId &&
+          facts.success && facts.data.currentSublocationId === wardedSublocationId && facts.data.effectFlags.includes('effect_ward_water');
+        const module = warded ? wardedModule : normalModule;
+        return evaluate(intent, { ...save, state }, {
+          occurredAt: new Date().toISOString(),
+          eventIds: Array.from({ length: 32 }, (_, ordinal) => eventId(save.saveId, intent.idempotencyKey, ordinal)),
+          module,
+        });
+      },
+      reduce(state, event) {
+        const projected = reduce(omitCreationFingerprint(state), event);
+        const creationRequestHash = state.facts.creationRequestHash;
+        return typeof creationRequestHash === 'string'
+          ? { ...projected, facts: { ...projected.facts, creationRequestHash } }
+          : projected;
+      },
+    },
+  };
+}
+
+function omitCreationFingerprint(state: WorldState): WorldState {
+  const { creationRequestHash: _creationRequestHash, ...facts } = state.facts;
+  return { ...state, facts };
+}
+
+function eventId(saveId: string, request: string, ordinal: number): string {
+  const hex = createHash('sha256').update(saveId).update('\0').update(request).update('\0').update(String(ordinal)).digest('hex');
+  const variant = ((Number.parseInt(hex[16]!, 16) & 3) | 8).toString(16);
+  return [hex.slice(0, 8), hex.slice(8, 12), '8' + hex.slice(13, 16),
+    variant + hex.slice(17, 20), hex.slice(20, 32)].join('-');
+}

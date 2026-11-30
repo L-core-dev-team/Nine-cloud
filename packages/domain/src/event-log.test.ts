@@ -76,6 +76,24 @@ describe('S3 event log and turn boundary', () => {
     expect(replayed).toEqual(result.save);
   });
 
+  it('binds normalized evidence to idempotency while keeping quote spans out of rule input and storage', async () => {
+    const save = initialSave();
+    const decide = vi.fn((_action, snapshot: SaveEnvelope) => acceptedDecision(snapshot));
+    const evidence = [{ factId: 'clue_b' }, { factId: 'clue_a', quoteSpan: {
+      narrationId: 'c2d3e801-af86-4a48-a828-08dd8eb7c1cf', start: 0, end: 3,
+    } }];
+    const first = await prepareTurn({ intent: { ...intent(), evidence }, save, decide, reduce: reducer });
+    if (first.status !== 'prepared') throw new Error('First request must commit');
+    expect(first.receipt.evidenceFactIds).toEqual(['clue_a', 'clue_b']);
+    expect(JSON.stringify(first.receipt)).not.toContain('quoteSpan');
+    expect(decide.mock.calls[0]![0]).not.toHaveProperty('evidence');
+    const retry = { ...intent(), evidence: [{ factId: 'clue_a' }, { factId: 'clue_a' }, { factId: 'clue_b' }] };
+    const rest = { save: first.save, priorReceipt: first.receipt, decide, reduce: reducer };
+    expect((await prepareTurn({ ...rest, intent: retry })).status).toBe('duplicate');
+    expect((await prepareTurn({ ...rest, intent: { ...retry, evidence: [{ factId: 'clue_c' }] } })).status).toBe('idempotency-conflict');
+    expect(decide).toHaveBeenCalledTimes(1);
+  });
+
   it('stores clarification ancestry in the durable receipt without writing it into world state', async () => {
     const save = initialSave();
     const clarificationOf = '3c4f3c66-69f8-48c4-a2fe-9cf577d78901';

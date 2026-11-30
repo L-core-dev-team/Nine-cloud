@@ -6,7 +6,7 @@ import type { AuthoritativeGameService } from '../services/authoritative-game.js
 import { NPC_MEMORY_RECALL_POLICY } from '../services/npc-memory-recall.js';
 
 const saveId = 'recall-route-save';
-const npcId = 'npc-lin-yue';
+const npcId = 'npc_cenjiu';
 const eventId = '11111111-1111-4111-8111-111111111111';
 const grantId = [saveId, 'root', eventId, npcId].map(part => `${part.length}:${part}`).join('');
 const memoryPolicy = {
@@ -26,7 +26,7 @@ function saveEnvelope(memoryMode: 'continue' | 'forgetting'): SaveEnvelope {
     memoryMode, memoryPolicy: { ...memoryPolicy, mode: memoryMode },
     branchId: 'root', parentBranchId: null, forkRevision: 0,
     createdPolicyVersion: memoryPolicy.policyVersion, sourceMigrationId: null,
-    revision: 2, state: { playerId: 'server-player', locationId: 'origin', elapsedMinutes: 30, facts: { gameMinute: 30 } },
+    revision: 2, state: { playerId: 'server-player', locationId: 'loc_luhuadu', elapsedMinutes: 30, facts: { gameMinute: 30, npcPresence: [npcId] } },
   };
 }
 function observation() {
@@ -55,6 +55,14 @@ it('rejects cross-account recall requests before touching storage', async () => 
   const response = await get(app, '?utterance=%E4%BD%A0%E5%A5%BD', { 'x-jiuxiao-account': 'someone-else' });
   expect(response.status).toBe(401);
   expect(await response.json()).toEqual({ code: 'UNAUTHENTICATED' });
+  expect(reader).not.toHaveBeenCalled();
+});
+
+it('does not read memory for an NPC absent from the current scene', async () => {
+  const save = saveEnvelope('continue');
+  save.state.locationId = 'loc_wangqitai';
+  const { app, reader } = appFor(save);
+  expect(await (await get(app)).json()).toEqual({ recall: null });
   expect(reader).not.toHaveBeenCalled();
 });
 

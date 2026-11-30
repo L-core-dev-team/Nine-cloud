@@ -1,14 +1,18 @@
+import { sceneSpec } from '@jiuxiao/scene';
+import { TurnCommitOutcomeUnknown } from '../services/npc-memory-turn-transaction.js';
 import type { StoryArchive } from '../services/story-archive.js';
 import type { Hono } from 'hono';
 import { ActionIntentSchema, TurnReceiptSchema, type TurnReceipt } from '@jiuxiao/contracts';
+import { PROLOGUE_V1_CONTENT_PACK } from '@jiuxiao/content/p1-review-candidate';
 import { readGameMinute } from '@jiuxiao/domain';
 import { readJson, type CloudSaveRouteAuth } from './saves.js';
-import { serverTurnHttpResponse } from './turn-http.js';
+import { isClarificationId, serverTurnHttpResponse } from './turn-http.js';
 import type { AuthoritativeGameService } from '../services/authoritative-game.js';
 import { consumeAccountQuota } from '../services/account-rate-limit.js';
 import { CloudCapacityError } from '../services/cloud-save-service.js';
 import { NPC_MEMORY_RECALL_POLICY, resolveNpcMemoryRecall, type AuthorizedRecallPageReader } from '../services/npc-memory-recall.js';
 import type { ServerTurnService } from '../services/server-turn.js';
+import { playerReceipt, playerSave, worldView } from '../services/player-world-view.js';
 import { SaveSchemaNotReadyError } from '../services/save-storage-contract.js';
 
 export function mountGames(
@@ -31,7 +35,8 @@ export function mountGames(
       const raw = await readReceipt(owner, game.save.saveId, c.req.param('key'));
       const receipt = raw ? TurnReceiptSchema.parse(raw) : null;
       if (receipt && (receipt.saveId !== game.save.saveId || receipt.idempotencyKey !== c.req.param('key'))) throw Error('INVALID_RECEIPT');
-      return c.json({ status: receipt ? 'confirmed' : 'unknown', receipt, revision: game.save.revision });
+      c.header('Cache-Control', 'private, no-store');
+      return c.json({ status: receipt ? 'confirmed' : 'unknown', receipt: receipt ? playerReceipt(receipt) : null, revision: game.save.revision });
     } catch { return c.json({ code: 'GAME_UNAVAILABLE' }, 503); }
   });
   app.get('/api/games/:saveId', async c => {
@@ -40,7 +45,41 @@ export function mountGames(
     try {
       const result = await service.read(owner, c.req.param('saveId'));
       if (result.status === 'not_found') return c.json({ code: 'NOT_FOUND' }, 404);
-      return c.json({ save: result.save, characterProfile: result.characterProfile, latestReceipt: result.latestReceipt, opening: result.opening, scene: result.scene });
+      c.header('Cache-Control', 'no-store');
+      return c.json({ save: playerSave(result.save), characterProfile: result.characterProfile,
+        latestReceipt: result.latestReceipt ? playerReceipt(result.latestReceipt) : null,
+        opening: result.opening, scene: result.scene, worldView: worldView(result.save) });
+    } catch (error) {
+      if (error instanceof SaveSchemaNotReadyError) return c.json({ code: 'SAVE_SCHEMA_NOT_READY' }, 503);
+      return c.json({ code: 'GAME_UNAVAILABLE' }, 503);
+    }
+  });
+
+  app.get('/api/games/:saveId/canon', async c => {
+    const owner = await resolveOwner(c.req.raw, c.req.header('x-jiuxiao-account'), auth);
+    if (!owner) return c.json({ code: 'UNAUTHENTICATED' }, 401);
+    try {
+      const canon = await service.readCandidateCanon(owner, c.req.param('saveId'));
+      if (!canon) return c.json({ code: 'NOT_FOUND' }, 404);
+      c.header('Cache-Control', 'private, no-store');
+      return c.json(canon);
+    } catch { return c.json({ code: 'CANON_UNAVAILABLE' }, 503); }
+  });
+
+  app.get('/api/games/:saveId/view', async c => {
+    const owner = await resolveOwner(c.req.raw, c.req.header('x-jiuxiao-account'), auth);
+    if (!owner) return c.json({ code: 'UNAUTHENTICATED' }, 401);
+    try {
+      const game = await service.read(owner, c.req.param('saveId'));
+      if (game.status === 'not_found') return c.json({ code: 'NOT_FOUND' }, 404);
+      c.header('Cache-Control', 'no-store');
+      const view = worldView(game.save);
+      // This seed is for presentation only and is derived from an already public save ID.
+      const known = new Set(view.knownFacts.map(fact => fact.id));
+      const factExcerpts = Object.fromEntries(PROLOGUE_V1_CONTENT_PACK.entries.flatMap(entry =>
+        entry.kind === 'clue' && known.has(entry.id) ? [[entry.id, entry.content.text]] : []));
+      return c.json({ ...view, factExcerpts, sceneSpec: view.gameMinute === null ? null :
+        sceneSpec({ ...view, obstacleCleared: view.quest.length > 0 && game.save.state.facts.obstacleState === 'cleared', gameMinute: view.gameMinute }, game.save.saveId) });
     } catch (error) {
       if (error instanceof SaveSchemaNotReadyError) return c.json({ code: 'SAVE_SCHEMA_NOT_READY' }, 503);
       return c.json({ code: 'GAME_UNAVAILABLE' }, 503);
@@ -57,7 +96,8 @@ export function mountGames(
       const result=await service.read(owner,c.req.param('saveId'));
       if(result.status==='not_found')return c.json({code:'NOT_FOUND'},404);
       c.header('Cache-Control','no-store');
-      return c.json(await storyArchive.read(owner,result.save.saveId,result.save.revision,before));
+      const history = await storyArchive.read(owner, result.save.saveId, result.save.revision, before);
+      return c.json({ ...history, items: history.items.map(item => ({ ...item, receipt: playerReceipt(item.receipt) })) });
     }catch{return c.json({code:'STORY_UNAVAILABLE'},503);}
   });
 
@@ -86,6 +126,7 @@ export function mountGames(
     try {
       const game = await service.read(owner, c.req.param('saveId'));
       if (game.status === 'not_found') return c.json({ code: 'NOT_FOUND' }, 404);
+      if (!worldView(game.save).presentNpcs.some(npc => npc.id === npcId)) return c.json({ recall: null });
       // P4 plan B (2026-10-10): v2 forgetting saves answer through the decay gate.
       // Old v1-artifact forgetting saves cannot upgrade (pinned at creation), so
       // they are still refused honestly instead of silently degrading.
@@ -116,11 +157,11 @@ export function mountGames(
     if (!body.ok) return c.json({ code: body.status === 413 ? 'REQUEST_TOO_LARGE' : 'INVALID_TURN' }, body.status);
     const value = body.value as Record<string, unknown> | null;
     if (!value || typeof value !== 'object' || Array.isArray(value)
-      || Object.keys(value).some(key => !['text', 'expectedRevision', 'idempotencyKey', 'clarificationOf', 'requestNarrative'].includes(key))
+      || Object.keys(value).some(key => !['text', 'expectedRevision', 'idempotencyKey', 'clarificationOf', 'requestNarrative', 'evidence'].includes(key))
       || typeof value.text !== 'string' || !value.text.trim() || value.text.length > 8_000
       || !Number.isSafeInteger(value.expectedRevision) || (value.expectedRevision as number) < 0
       || typeof value.idempotencyKey !== 'string'
-      || (value.clarificationOf !== undefined && typeof value.clarificationOf !== 'string')
+      || (value.clarificationOf !== undefined && !isClarificationId(value.clarificationOf))
       || (value.requestNarrative !== undefined && typeof value.requestNarrative !== 'boolean')) {
       return c.json({ code: 'INVALID_TURN' }, 400);
     }
@@ -136,6 +177,7 @@ export function mountGames(
         expectedRevision: value.expectedRevision,
         idempotencyKey: value.idempotencyKey,
         ...(value.clarificationOf ? { clarificationOf: value.clarificationOf } : {}),
+        ...(value.evidence === undefined ? {} : { evidence: value.evidence }),
         payload: { text: value.text },
       });
       if (!intent.success) return c.json({ code: 'INVALID_TURN' }, 400);
@@ -143,6 +185,10 @@ export function mountGames(
       const response = serverTurnHttpResponse(result);
       return c.json(response.body, response.status);
     } catch (error) {
+      if (error instanceof TurnCommitOutcomeUnknown) {
+        return c.json({ code: 'TURN_COMMIT_OUTCOME_UNKNOWN', saveId: error.saveId,
+          requestKey: error.requestKey, recovery: 'query_original_receipt' }, 503);
+      }
       if (error instanceof SaveSchemaNotReadyError) return c.json({ code: 'SAVE_SCHEMA_NOT_READY' }, 503);
       return c.json({ code: 'TURN_UNAVAILABLE' }, 503);
     }
@@ -166,7 +212,7 @@ export function mountGames(
       if (result.status === 'invalid_character_profile') return c.json({ code: 'INVALID_CHARACTER_PROFILE' }, 400);
       if (result.status === 'invalid_memory_mode') return c.json({ code: 'INVALID_MEMORY_MODE' }, 400);
       if (result.status === 'conflict') return c.json({ code: 'IDEMPOTENCY_CONFLICT' }, 409);
-      return c.json(result, result.duplicate ? 200 : 201);
+      return c.json({ ...result, save: playerSave(result.save), worldView: worldView(result.save) }, result.duplicate ? 200 : 201);
     } catch (error) {
       if (error instanceof CloudCapacityError) return c.json({ code: 'CAPACITY_EXCEEDED' }, 413);
       if (error instanceof Error && error.message === 'DATA_POLICY_NOT_READY') return c.json({ code: 'DATA_POLICY_NOT_READY' }, 503);

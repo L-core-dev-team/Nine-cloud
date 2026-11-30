@@ -16,9 +16,7 @@ import {
 import {
   commitLocalAuthoritativeTurn,
   exportLocalAuthorityArchive,
-  readLocalAuthoritativeSave,
-  verifyLocalEventChain,
-  verifyLocalReplay,
+  readLocalAuthoritySnapshot,
 } from '../authoritative-turn-store';
 import { createIdempotencyKey, readActionDraft, writeActionDraft, type LocalSave } from '../storage';
 import { formatReceiptDelta, projectReceiptEvents } from '../receipt-event-view';
@@ -48,8 +46,6 @@ type AuthoritySnapshot = {
   latestAcceptedReceipt: TurnReceipt | null;
   pendingClarificationId?: string;
   eventCount: number;
-  chainValid: boolean;
-  replayValid: boolean;
   previousStopId?: string;
   memoryProjection: CandidateMemoryProjectionSnapshot | null;
   memoryError: string | null;
@@ -79,67 +75,55 @@ function P2ReviewGame({ save, onBack }: { save: LocalSave | undefined; onBack: (
       return null;
     }
     const runtime = runtimeOverride ?? await loadP2ReviewGameplayRuntime();
-    const authoritativeSave = await readLocalAuthoritativeSave(save.saveId);
-    if (!authoritativeSave) {
+    const authority = await readLocalAuthoritySnapshot(save.saveId, runtime.reduce);
+    if (authority.status !== 'verified') {
       setSnapshot(null);
-      setNotice('没有找到对应的本机权威存档。旧版兼容存档不会被提升为规则存档。');
+      setNotice(authority.status === 'not_found'
+        ? '没有找到对应的本机权威存档。旧版兼容存档不会被提升为规则存档。'
+        : '完整性检查未通过，已停止提交新行动。');
       return null;
     }
+    const { save: authoritativeSave, events, receipts, observations } = authority;
     if (authoritativeSave.ruleVersion !== runtime.ruleVersion || authoritativeSave.canonVersion !== runtime.canonVersion) {
       setSnapshot(null);
       setNotice('候选规则或设定版本与建档时不一致，已停止加载。');
       return null;
     }
-    const [chain, replay, archive] = await Promise.all([
-      verifyLocalEventChain(save.saveId),
-      verifyLocalReplay(save.saveId, runtime.reduce),
-      exportLocalAuthorityArchive(save.saveId, runtime.reduce),
-    ]);
-    if (!archive) {
-      setSnapshot(null);
-      setNotice('权威存档历史不可用。');
-      return null;
-    }
-    const latestAcceptedReceipt = archive.receipts.map(row => row.receipt)
+    const latestAcceptedReceipt = receipts.map(row => row.receipt)
       .filter(receipt => receipt.decision.status === 'accepted' && receipt.resultingRevision <= authoritativeSave.revision)
       .sort((left, right) => right.resultingRevision - left.resultingRevision)[0] ?? null;
-    const latestReceipt = archive.receipts.map(row => row.receipt)
+    const latestReceipt = receipts.map(row => row.receipt)
       .filter(receipt => receipt.resultingRevision <= authoritativeSave.revision)
       .sort((left, right) => right.resultingRevision - left.resultingRevision
         || right.idempotencyKey.localeCompare(left.idempotencyKey))[0] ?? null;
-    const resolvedClarifications = new Set(archive.receipts.map(row => row.receipt.clarificationOf)
+    const resolvedClarifications = new Set(receipts.map(row => row.receipt.clarificationOf)
       .filter((value): value is string => typeof value === 'string'));
-    const unresolvedClarifications = archive.receipts.map(row => row.receipt).filter(receipt =>
+    const unresolvedClarifications = receipts.map(row => row.receipt).filter(receipt =>
       receipt.resultingRevision === authoritativeSave.revision && receipt.decision.status === 'clarify'
       && 'interactionId' in receipt.decision && !resolvedClarifications.has(receipt.decision.interactionId));
     const pendingClarificationId = unresolvedClarifications.length === 1 &&
       'interactionId' in unresolvedClarifications[0]!.decision
       ? unresolvedClarifications[0]!.decision.interactionId : undefined;
-    const previousStopId = previousStopFromArchive(archive.events);
+    const previousStopId = previousStopFromArchive(events);
     let memoryProjection: CandidateMemoryProjectionSnapshot | null = null;
     let memoryError: string | null = null;
-    if (chain.valid && replay.valid) {
-      try { memoryProjection = await syncP2CandidateMemoryProjection(authoritativeSave, archive.observations); }
-      catch (error) { memoryError = error instanceof Error ? error.message : 'MEMORY_PROJECTION_UNAVAILABLE'; }
-    }
+    try { memoryProjection = await syncP2CandidateMemoryProjection(authoritativeSave, observations); }
+    catch (error) { memoryError = error instanceof Error ? error.message : 'MEMORY_PROJECTION_UNAVAILABLE'; }
     const next: AuthoritySnapshot = {
       save: authoritativeSave,
       runtime,
       latestReceipt,
       latestAcceptedReceipt,
       ...(pendingClarificationId ? { pendingClarificationId } : {}),
-      eventCount: chain.eventCount,
-      chainValid: chain.valid,
-      replayValid: replay.valid,
+      eventCount: events.length,
       ...(previousStopId ? { previousStopId } : {}),
       memoryProjection,
       memoryError,
     };
     setSnapshot(next);
-    const integrityNotice = chain.valid && replay.valid
-      ? memoryError ? '世界存档、事件链与规则回放已核对；NPC 记忆投影不可用，记忆问答将拒绝读取。'
-        : '世界存档、事件链、规则回放与所选记忆投影均已核对。'
-      : '完整性检查未通过，已停止提交新行动。';
+    const integrityNotice = memoryError
+      ? '世界存档、事件链与规则回放已核对；NPC 记忆投影不可用，记忆问答将拒绝读取。'
+      : '世界存档、事件链、规则回放与所选记忆投影均已核对。';
     setNotice(integrityNotice);
     return next;
   }, [save]);
@@ -171,7 +155,7 @@ function P2ReviewGame({ save, onBack }: { save: LocalSave | undefined; onBack: (
   }, [snapshot?.save.saveId, snapshot?.save.memoryMode, snapshot?.save.revision]);
 
   async function rebuildDigestDraft() {
-    if (!snapshot || digestBusy || !snapshot.chainValid || !snapshot.replayValid) return;
+    if (!snapshot || digestBusy) return;
     setDigestBusy(true);
     setDigestNotice('正在从已提交、玩家可见的规则回执生成零模型摘要草稿……');
     try {
@@ -221,12 +205,12 @@ function P2ReviewGame({ save, onBack }: { save: LocalSave | undefined; onBack: (
   }
 
   async function decideDigest(job: P2CandidateDigestJob, decision: 'approved' | 'rejected') {
-    if (!snapshot || digestBusy || !job.artifact || !job.artifactHash || !snapshot.chainValid || !snapshot.replayValid) return;
+    if (!snapshot || digestBusy || !job.artifact || !job.artifactHash) return;
     setDigestBusy(true);
     setDigestNotice('正在重读来源回执、验证摘要哈希并保存本机审核记录……');
     try {
       const current = await refresh(snapshot.runtime);
-      if (!current || !current.chainValid || !current.replayValid) throw new Error('P6_DIGEST_REVIEW_AUTHORITY_UNAVAILABLE');
+      if (!current) throw new Error('P6_DIGEST_REVIEW_AUTHORITY_UNAVAILABLE');
       const result = await recordP2CandidateDigestReview({
         save: current.save, jobId: job.jobId, expectedArtifactHash: job.artifactHash, decision, reviewedAt: Date.now(),
         resolveSources: refs => resolveP6DigestSources(current.save, current.runtime, refs),
@@ -249,13 +233,13 @@ function P2ReviewGame({ save, onBack }: { save: LocalSave | undefined; onBack: (
 
   async function submitAction(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!snapshot || busy || !snapshot.chainValid || !snapshot.replayValid) return;
+    if (!snapshot || busy) return;
     const text = actionText.trim();
     if (!text) return;
     setBusy(true);
     try {
       const current = await refresh(snapshot.runtime);
-      if (!current || !current.chainValid || !current.replayValid) return;
+      if (!current) return;
       const cue = recognizeAuthorizedMemoryCue(text);
       if (cue) {
         if (current.memoryError || !current.memoryProjection) {
@@ -312,8 +296,8 @@ function P2ReviewGame({ save, onBack }: { save: LocalSave | undefined; onBack: (
       setActionText('');
       const updated = await refresh(current.runtime);
       setCurrentReceipt(result.receipt);
-      const chain = await verifyLocalEventChain(current.save.saveId);
-      setNotice(updated?.chainValid && updated.replayValid && chain.valid
+      if (!updated) return;
+      setNotice(!updated.memoryError
         ? `行动已提交至修订 ${result.save.revision}。记忆观察已写入权威授权账本，并投影至「${memoryModeLabel(result.save.memoryMode)}」。`
         : `修订 ${result.save.revision} 已提交；完整性或记忆投影需要重新核对。`);
     } else if (result.status === 'recorded' || result.status === 'duplicate') {
@@ -347,7 +331,7 @@ function P2ReviewGame({ save, onBack }: { save: LocalSave | undefined; onBack: (
   const receiptEvents = projectReceiptEvents(receipt);
   const receiptRuleVersion = receipt && 'rulesVersion' in receipt && typeof receipt.rulesVersion === 'string'
     ? receipt.rulesVersion : 'candidate receipt';
-  const actionDisabled = busy || !snapshot?.chainValid || !snapshot.replayValid;
+  const actionDisabled = busy || !snapshot;
   // 境界只读本机权威存档里的 prologue-v1 修为；规则引擎写入，界面不推算。
   const realm = realmStatusFromSave(snapshot?.save);
 
@@ -475,7 +459,7 @@ function P2ReviewGame({ save, onBack }: { save: LocalSave | undefined; onBack: (
         </li>)}</ul>
       </section>}
       <p role="status" data-testid="p2-status">{notice}</p>
-      <p aria-label="完整性验证">事件链：{snapshot.chainValid ? '通过' : '失败'}；规则回放：{snapshot.replayValid ? '通过' : '失败'}；记忆投影：{snapshot.memoryError ? '不可用' : '已追平'}</p>
+      <p aria-label="完整性验证">事件链：通过；规则回放：通过；记忆投影：{snapshot.memoryError ? '不可用' : '已追平'}</p>
     </>}
     {!snapshot && <p role="status">{notice}</p>}
     <button type="button" className="secondary" onClick={onBack}>返回山门</button>
@@ -493,14 +477,14 @@ async function resolveP6DigestSources(
   runtime: P2ReviewGameplayRuntime,
   refs: readonly P2CandidateDigestSourceRef[],
 ): Promise<readonly P2CandidateDigestSource[]> {
-  const latestSave = await readLocalAuthoritativeSave(expectedSave.saveId);
-  if (!latestSave || latestSave.memoryMode !== expectedSave.memoryMode
+  const authority = await exportLocalAuthorityArchive(expectedSave.saveId, runtime.reduce);
+  if (!authority) throw new Error('P6_DIGEST_SOURCE_ARCHIVE_MISSING');
+  const { save: latestSave, receipts } = authority;
+  if (latestSave.memoryMode !== expectedSave.memoryMode
     || latestSave.memoryPolicy.policyArtifactHash !== expectedSave.memoryPolicy.policyArtifactHash
     || latestSave.branchId !== expectedSave.branchId) throw new Error('P6_DIGEST_SOURCE_SAVE_CHANGED');
-  const archive = await exportLocalAuthorityArchive(expectedSave.saveId, runtime.reduce);
-  if (!archive) throw new Error('P6_DIGEST_SOURCE_ARCHIVE_MISSING');
   const sources = buildP2CandidateDigestSourcesFromReceipts({
-    save: latestSave, receipts: archive.receipts.map(row => row.receipt), narrate: runtime.narrate,
+    save: latestSave, receipts: receipts.map(row => row.receipt), narrate: runtime.narrate,
   });
   const byId = new Map(sources.map(source => [source.sourceId, source]));
   return refs.map(ref => {

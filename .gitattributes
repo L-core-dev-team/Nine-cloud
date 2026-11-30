@@ -2,3 +2,6 @@
 docs/sources/世界书_保守补全版.md -text whitespace=-trailing-space
 # The release manifest hashes the favicon's original bytes; preserve them on Windows.
 /apps/web/public/favicon.svg -text
+
+# The v1.1 candidate payload is hashed byte-for-byte in save envelopes.
+/packages/content/src/canon-runtime-v1.1-candidate.json -text

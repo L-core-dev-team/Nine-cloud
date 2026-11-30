@@ -1,10 +1,11 @@
 import type { Hono } from 'hono';
+import { TurnCommitOutcomeUnknown } from '../services/npc-memory-turn-transaction.js';
 import { ActionIntentSchema } from '@jiuxiao/contracts';
 import { readJson, type CloudSaveRouteAuth } from './saves.js';
 import type { ServerTurnService } from '../services/server-turn.js';
 import { consumeAccountQuota } from '../services/account-rate-limit.js';
 import { SaveSchemaNotReadyError } from '../services/save-storage-contract.js';
-import { serverTurnHttpResponse } from './turn-http.js';
+import { isClarificationId, serverTurnHttpResponse } from './turn-http.js';
 
 export type ServerTurnRouteDependencies = { service: ServerTurnService; auth: CloudSaveRouteAuth };
 /** Client submits only an intent. Decisions, events, state and visibility stay server-owned. */
@@ -25,12 +26,16 @@ export function mountServerTurnRoutes(app: Hono, { service, auth }: ServerTurnRo
     if (Object.keys(value).some(key => key !== 'intent' && key !== 'requestNarrative') ||
         (value.requestNarrative !== undefined && typeof value.requestNarrative !== 'boolean')) return c.json({ code: 'INVALID_TURN' }, 400);
     const intent = ActionIntentSchema.safeParse(value.intent);
-    if (!intent.success) return c.json({ code: 'INVALID_TURN' }, 400);
+    if (!intent.success || (intent.data.clarificationOf !== undefined && !isClarificationId(intent.data.clarificationOf))) return c.json({ code: 'INVALID_TURN' }, 400);
     try {
       const result = await service.execute(owner, intent.data, value.requestNarrative === true, c.req.raw.signal);
       const response = serverTurnHttpResponse(result);
       return c.json(response.body, response.status);
     } catch (error) {
+      if (error instanceof TurnCommitOutcomeUnknown) {
+        return c.json({ code: 'TURN_COMMIT_OUTCOME_UNKNOWN', saveId: error.saveId,
+          requestKey: error.requestKey, recovery: 'query_original_receipt' }, 503);
+      }
       if (error instanceof SaveSchemaNotReadyError) return c.json({ code: 'SAVE_SCHEMA_NOT_READY' }, 503);
       return c.json({ code: 'TURN_UNAVAILABLE' }, 503);
     }

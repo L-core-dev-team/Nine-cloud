@@ -1,0 +1,21 @@
+{
+  "fromMeters": [
+    1.3,
+    2.7,
+    1.73
+  ],
+  "lookAtMeters": [
+    5.5,
+    -1.4,
+    0.82
+  ],
+  "lensMm": 41,
+  "sensorWidthMm": 36.0,
+  "aspect": "16:9",
+  "anchors": {
+    "obstacle_rockslide": [
+      0.5,
+      0.40499
+    ]
+  }
+}

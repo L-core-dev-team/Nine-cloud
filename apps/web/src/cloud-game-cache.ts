@@ -1,9 +1,10 @@
-import { TurnReceiptSchema, type TurnReceipt } from '@jiuxiao/contracts';
+import { EvidenceSchema, TurnReceiptSchema, type TurnReceipt } from '@jiuxiao/contracts';
 
 /** Display-only data. Never used to reconstruct authoritative state or NPC memory. */
 export type GameCacheScope = { apiBase: string; ownerId: string; saveId: string };
 export type PendingGameAction = {
   text: string; expectedRevision: number; idempotencyKey: string;
+  evidence?: ReturnType<typeof EvidenceSchema.parse>;
   requestNarrative: boolean; clarificationOf?: string;
   action?: {kind:string;payload:Record<string,unknown>};
   draftVersion: number;
@@ -39,6 +40,7 @@ function checkSize(value: GameCache) {
     || typeof value.pending.idempotencyKey !== 'string' || !/^[a-f\d]{8}(-[a-f\d]{4}){3}-[a-f\d]{12}$/i.test(value.pending.idempotencyKey)
     || !Number.isSafeInteger(value.pending.draftVersion) || value.pending.draftVersion < 0
     || (value.pending.delivery !== undefined && !['prepared', 'sent'].includes(value.pending.delivery))
+    || (value.pending.evidence !== undefined && !EvidenceSchema.safeParse(value.pending.evidence).success)
     || typeof value.pending.requestNarrative !== 'boolean')) throw new Error('GAME_CACHE_INVALID');
   if (value.position && (typeof value.position.entryId !== 'string' || !Number.isFinite(value.position.fraction)
     || value.position.fraction < 0 || value.position.fraction > 1)) throw new Error('GAME_CACHE_INVALID');

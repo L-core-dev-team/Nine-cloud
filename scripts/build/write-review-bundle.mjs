@@ -17,7 +17,7 @@ const walk = path => {
     else throw new Error('Unexpected link in review build');
   }
 };
-for (const name of ['apps/web/dist','apps/api/dist','packages/db/dist','packages/contracts/dist','packages/domain/dist','packages/content/dist']) walk(resolve(root, name));
+for (const name of ['apps/web/dist','apps/api/dist','packages/db/dist','packages/contracts/dist','packages/domain/dist','packages/content/dist','packages/world/dist','packages/scene/dist']) walk(resolve(root, name));
 for (const name of ['apps/web/dist/build-manifest.json','apps/api/dist/build-manifest.json','packages/db/dist/build-manifest.json']) {
   const manifest = JSON.parse(readFileSync(resolve(root, name), 'utf8'));
   if (manifest.commit !== commit || manifest.sourceTree !== 'clean') throw new Error('Build provenance does not match clean review commit');

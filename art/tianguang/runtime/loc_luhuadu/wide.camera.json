@@ -1,0 +1,29 @@
+{
+  "fromMeters": [
+    -25,
+    -21,
+    12
+  ],
+  "lookAtMeters": [
+    5,
+    13,
+    0.3
+  ],
+  "lensMm": 32,
+  "sensorWidthMm": 36.0,
+  "aspect": "16:9",
+  "anchors": {
+    "obj_ferry": [
+      0.55457,
+      0.6102
+    ],
+    "obj_ferry_gear": [
+      0.59443,
+      0.59498
+    ],
+    "obstacle_rockslide": [
+      0.74119,
+      0.5797
+    ]
+  }
+}

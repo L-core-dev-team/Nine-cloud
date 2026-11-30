@@ -1,5 +1,5 @@
 import {
-  ActionIntentSchema,
+  ActionIntentSchema, evidenceFactIds,
   DecisionSchema,
   DecisionV2Schema,
   DomainEventSchema,
@@ -95,7 +95,8 @@ export async function prepareTurn(options: {
   if (intent.saveId !== save.saveId) {
     throw new TurnBoundaryError('SAVE_ID_MISMATCH', 'Action and save identifiers do not match.');
   }
-  const requestFingerprint = await fingerprintIntent(intent);
+  const factIds = evidenceFactIds(intent.evidence);
+  const requestFingerprint = await fingerprintIntent(intent, factIds);
   const prior = options.priorReceipt ? TurnReceiptSchema.parse(options.priorReceipt) : undefined;
 
   if (prior?.idempotencyKey === intent.idempotencyKey) {
@@ -108,7 +109,8 @@ export async function prepareTurn(options: {
     return { status: 'revision-conflict', expectedRevision: intent.expectedRevision, actualRevision: save.revision };
   }
 
-  const decision = DecisionSchema.parse(options.decide(intent, SaveEnvelopeSchema.parse(save)));
+  const { evidence: _quoteMetadata, ...ruleIntent } = intent;
+  const decision = DecisionSchema.parse(options.decide(ruleIntent, SaveEnvelopeSchema.parse(save)));
   if (decision.status === 'accepted') {
     if (decision.nextRevision !== save.revision + 1) {
       throw new TurnBoundaryError('INVALID_DECISION_REVISION', 'An accepted turn must advance one revision.');
@@ -122,6 +124,7 @@ export async function prepareTurn(options: {
         idempotencyKey: intent.idempotencyKey,
         saveId: save.saveId,
         requestFingerprint,
+        ...(factIds.length ? { evidenceFactIds: factIds } : {}),
         ...(intent.clarificationOf ? { clarificationOf: intent.clarificationOf } : {}),
         branchId: intent.branchId,
         rulesVersion: save.ruleVersion,
@@ -134,6 +137,7 @@ export async function prepareTurn(options: {
         idempotencyKey: intent.idempotencyKey,
         saveId: save.saveId,
         requestFingerprint,
+        ...(factIds.length ? { evidenceFactIds: factIds } : {}),
         ...(intent.clarificationOf ? { clarificationOf: intent.clarificationOf } : {}),
         decision,
         resultingRevision: nextSave.revision,
@@ -147,6 +151,7 @@ export async function prepareTurn(options: {
       idempotencyKey: intent.idempotencyKey,
       saveId: save.saveId,
       requestFingerprint,
+      ...(factIds.length ? { evidenceFactIds: factIds } : {}),
       ...(intent.clarificationOf ? { clarificationOf: intent.clarificationOf } : {}),
       branchId: intent.branchId,
       rulesVersion: save.ruleVersion,
@@ -159,6 +164,7 @@ export async function prepareTurn(options: {
       idempotencyKey: intent.idempotencyKey,
       saveId: save.saveId,
       requestFingerprint,
+      ...(factIds.length ? { evidenceFactIds: factIds } : {}),
       ...(intent.clarificationOf ? { clarificationOf: intent.clarificationOf } : {}),
       decision,
       resultingRevision: save.revision,
@@ -166,12 +172,13 @@ export async function prepareTurn(options: {
   return { status: 'recorded', receipt };
 }
 
-async function fingerprintIntent(intent: ActionIntent): Promise<string> {
+async function fingerprintIntent(intent: ActionIntent, factIds: readonly string[]): Promise<string> {
   // `branchId: 'root'` is the v2 default. Omitting it from the root hash keeps
   // retries compatible with receipts written before branch identity existed.
-  const fingerprintInput = intent.branchId === 'root'
-    ? Object.fromEntries(Object.entries(intent).filter(([key]) => key !== 'branchId'))
-    : intent;
+  const { evidence: _presentationOnly, ...command } = intent;
+  const fingerprintInput = Object.fromEntries(Object.entries(command).filter(([key]) =>
+    key !== 'branchId' || intent.branchId !== 'root'));
+  if (factIds.length) fingerprintInput.evidenceFactIds = factIds;
   const canonical = canonicalJson(fingerprintInput);
   const digest = await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(canonical));
   return `sha256:v1:${Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('')}`;
