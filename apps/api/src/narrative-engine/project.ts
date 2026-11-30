@@ -64,6 +64,7 @@ export function projectNarrativeState(world: WorldViewLike, scene: SceneInput, l
       aliases: [...new Set(seed.aliases ?? [])],
       presence,
       ...(seed.locationId ? { locationId: seed.locationId } : {}),
+      ...(seed.lifecycle ? { lifecycle: seed.lifecycle } : {}),
       knowledge: mergeKnowledge(seed, ledger),
       ...(seed.visibleToNarrator === false ? { visibleToNarrator: false } : {}),
     };
@@ -126,6 +127,7 @@ export function projectNarrativeState(world: WorldViewLike, scene: SceneInput, l
     revision: world.revision,
     place: { ...world.place },
     time: { label: scene.timeLabel },
+    ...(scene.sceneType ? { sceneType: scene.sceneType } : {}),
     viewpoint: scene.viewpoint ?? 'second',
     cast,
     offstage,
@@ -135,6 +137,13 @@ export function projectNarrativeState(world: WorldViewLike, scene: SceneInput, l
     resources,
     threads: (scene.threads ?? []).map(thread => ({ ...thread })),
     ...(scene.memorySignals ? { memorySignals: scene.memorySignals.map(signal => ({ ...signal })) } : {}),
+    ...(scene.environmentAnchors ? { environmentAnchors: scene.environmentAnchors.map(anchor => ({ ...anchor })) } : {}),
+    ...(scene.pendingEvents ? { pendingEvents: scene.pendingEvents.map(event => ({
+      ...event,
+      ...(event.participantIds ? { participantIds: [...event.participantIds] } : {}),
+    })) } : {}),
+    ...(typeof world.gameMinute === 'number' ? { worldMinute: world.gameMinute } : {}),
+    ...(scene.recentBeats ? { recentBeats: [...scene.recentBeats] } : {}),
     ...(scene.voice ? { voice: { ...scene.voice } } : {}),
   };
 }

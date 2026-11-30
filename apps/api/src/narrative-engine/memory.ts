@@ -1,6 +1,27 @@
 import type { MemorySignal, NarrativeMemoryEntry, ThreadState } from './types.js';
+import {
+  selectSignalsForRecall,
+  stepOffstage as stepOffstageAgendas,
+  type DeferredSignal,
+  type OffstageAgenda,
+  type OffstageStep,
+} from './literary-director.js';
 
 export type MemoryEntry = NarrativeMemoryEntry;
+
+export type MemoryRecallOptions = {
+  /** Default false: existing callers keep the full-signal projection. */
+  enabled?: boolean;
+  budget?: number;
+  presentNpcIds?: readonly string[];
+  placeId?: string;
+  taskKeywords?: readonly string[];
+  currentRelevance?: Readonly<Record<string, number>>;
+};
+
+export type MemoryContextOptions = {
+  recall?: MemoryRecallOptions;
+};
 
 export type MemoryContext = {
   recent: readonly { sceneId: string; prose: string }[];
@@ -10,6 +31,15 @@ export type MemoryContext = {
   openThreads: readonly ThreadState[];
   /** Long-lived signals; open promises/debts/foreshadows survive the recent window. */
   signals: readonly MemorySignal[];
+  /** Present only when recall is enabled; every deferred signal is retained here. */
+  deferredSignals?: readonly DeferredSignal[];
+  recall?: {
+    enabled: boolean;
+    budget: number;
+    recalledCount: number;
+    deferredCount: number;
+    mandatoryIds: readonly string[];
+  };
 };
 
 export type MemoryCommitResult = {
@@ -21,6 +51,8 @@ export type LiteraryMemorySnapshot = {
   version: 1;
   entries: readonly NarrativeMemoryEntry[];
   signals: readonly MemorySignal[];
+  /** Optional for backward compatibility; old snapshots simply have no offstage life. */
+  agendas?: readonly OffstageAgenda[];
 };
 
 export type LiteraryMemoryOptions = {
@@ -44,6 +76,7 @@ export type LiteraryMemoryOptions = {
 export class LiteraryMemory {
   #entries: MemoryEntry[] = [];
   #signals: MemorySignal[] = [];
+  #agendas: OffstageAgenda[] = [];
   readonly #recentScenes: number;
   readonly #digestChars: number;
   readonly #maxEntries: number;
@@ -86,13 +119,16 @@ export class LiteraryMemory {
   /** Roll back a branch view to a revision; later entries/signals are removed. */
   rollbackTo(revision: number): number {
     if (!Number.isSafeInteger(revision) || revision < 0) throw new Error('L4_MEMORY_INVALID: revision');
-    const before = this.#entries.length + this.#signals.length;
+    const before = this.#entries.length + this.#signals.length + this.#agendas.length;
     this.#entries = this.#entries.filter(entry => entry.revision <= revision);
     this.#signals = this.#signals.filter(signal => (signal.revision ?? 0) <= revision);
-    return before - (this.#entries.length + this.#signals.length);
+    // Agendas are host-projected, not world facts. A branch rollback must not
+    // leave a later offstage event visible in an earlier revision.
+    this.#agendas = this.#agendas.filter(agenda => (agenda.revision ?? 0) <= revision);
+    return before - (this.#entries.length + this.#signals.length + this.#agendas.length);
   }
 
-  context(openThreads: readonly ThreadState[] = []): MemoryContext {
+  context(openThreads: readonly ThreadState[] = [], options: MemoryContextOptions = {}): MemoryContext {
     const recentStart = Math.max(0, this.#entries.length - this.#recentScenes);
     const recent = this.#entries.slice(recentStart);
     const older = this.#entries.slice(0, recentStart);
@@ -108,13 +144,41 @@ export class LiteraryMemory {
     }
     const voiceSamples = [...new Set(this.#entries.flatMap(entry => entry.styleNotes ?? []))].slice(-4);
     const facts = [...new Set(this.#entries.flatMap(entry => entry.factLabels))].slice(-32);
+
+    const recall = options.recall;
+    let signals: readonly MemorySignal[] = [...this.#signals].sort(compareSignals);
+    let deferredSignals: readonly DeferredSignal[] | undefined;
+    let recallReceipt: MemoryContext['recall'];
+    if (recall?.enabled) {
+      const ages = this.#signalAges();
+      const decision = selectSignalsForRecall(signals, {
+        budget: Math.max(1, recall.budget ?? 24),
+        presentNpcIds: recall.presentNpcIds ?? [],
+        ...(recall.placeId ? { placeId: recall.placeId } : {}),
+        ...(recall.taskKeywords ? { taskKeywords: recall.taskKeywords } : {}),
+        ageInScenes: ages,
+        ...(recall.currentRelevance ? { currentRelevance: recall.currentRelevance } : {}),
+      });
+      signals = decision.recalled;
+      deferredSignals = decision.deferred;
+      recallReceipt = {
+        enabled: true,
+        budget: Math.max(1, recall.budget ?? 24),
+        recalledCount: decision.recalled.length,
+        deferredCount: decision.deferred.length,
+        mandatoryIds: decision.mandatoryIds,
+      };
+    }
+
     return {
       recent: recent.map(entry => ({ sceneId: entry.sceneId, prose: entry.prose })),
       olderDigest: digest,
       voiceSamples,
       facts,
       openThreads: openThreads.filter(thread => thread.status === 'open'),
-      signals: [...this.#signals].sort(compareSignals),
+      signals,
+      ...(deferredSignals ? { deferredSignals } : {}),
+      ...(recallReceipt ? { recall: recallReceipt } : {}),
     };
   }
 
@@ -126,11 +190,45 @@ export class LiteraryMemory {
     return this.#signals.length;
   }
 
+  get agendas(): readonly OffstageAgenda[] {
+    return this.#agendas.map(agenda => ({ ...agenda, dependsOn: [...(agenda.dependsOn ?? [])] }));
+  }
+
+  /**
+   * Replace the host-projected offstage agenda set. This is a literary
+   * projection, never a new world fact and never a second clock.
+   */
+  stageAgendas(agendas: readonly OffstageAgenda[]): void {
+    const ids = new Set<string>();
+    for (const agenda of agendas) {
+      if (!agenda.id.trim() || !agenda.npcId.trim() || !agenda.goal.trim()) throw new Error('L4_MEMORY_INVALID: agenda');
+      if (ids.has(agenda.id)) throw new Error(`L4_MEMORY_INVALID: duplicate agenda ${agenda.id}`);
+      ids.add(agenda.id);
+    }
+    this.#agendas = agendas.map(agenda => ({
+      ...agenda,
+      dependsOn: [...(agenda.dependsOn ?? [])],
+      ...(agenda.revision === undefined ? { revision: this.#latestRevision() } : {}),
+    }));
+  }
+
+  /** Deterministic offstage step; the caller owns the world clock. */
+  stepOffstage(worldMinute: number, maxEvents = 3): OffstageStep {
+    const step = stepOffstageAgendas(this.#agendas, worldMinute, maxEvents);
+    this.#agendas = step.agendas.map(agenda => ({
+      ...agenda,
+      dependsOn: [...(agenda.dependsOn ?? [])],
+      revision: this.#latestRevision(),
+    }));
+    return { agendas: this.agendas, events: step.events };
+  }
+
   snapshot(): LiteraryMemorySnapshot {
     return {
       version: 1,
       entries: this.#entries.map(copyEntry),
       signals: this.#signals.map(signal => ({ ...signal })),
+      agendas: this.#agendas.map(agenda => ({ ...agenda, dependsOn: [...(agenda.dependsOn ?? [])] })),
     };
   }
 
@@ -140,6 +238,10 @@ export class LiteraryMemory {
     }
     this.#entries = snapshot.entries.map(copyEntry);
     this.#signals = snapshot.signals.map(signal => ({ ...signal }));
+    this.#agendas = (snapshot.agendas ?? []).map(agenda => ({
+      ...agenda,
+      dependsOn: [...(agenda.dependsOn ?? [])],
+    }));
     return this;
   }
 
@@ -152,8 +254,15 @@ export class LiteraryMemory {
         revision: raw.revision ?? entry.revision,
       };
       const index = this.#signals.findIndex(row => row.kind === signal.kind && row.id === signal.id);
-      if (index >= 0) this.#signals[index] = signal;
-      else this.#signals.push(signal);
+      if (index >= 0) {
+        const previous = this.#signals[index]!;
+        this.#signals[index] = {
+          ...signal,
+          interactionCount: Math.max(signal.interactionCount ?? 0, (previous.interactionCount ?? 0) + 1),
+        };
+      } else {
+        this.#signals.push({ ...signal, interactionCount: signal.interactionCount ?? 1 });
+      }
     }
     if (this.#signals.length > this.#maxSignals) {
       const open = this.#signals.filter(signal => signal.status === 'open');
@@ -161,6 +270,21 @@ export class LiteraryMemory {
       const keep = new Set([...open, ...closed.slice(-Math.max(0, this.#maxSignals - open.length))]);
       this.#signals = this.#signals.filter(signal => keep.has(signal));
     }
+  }
+
+  #signalAges(): Record<string, number> {
+    const indexByScene = new Map(this.#entries.map((entry, index) => [entry.sceneId, index]));
+    const latest = Math.max(0, this.#entries.length - 1);
+    const ages: Record<string, number> = {};
+    for (const signal of this.#signals) {
+      const index = indexByScene.get(signal.sceneId);
+      ages[signal.id] = index === undefined ? latest : Math.max(0, latest - index);
+    }
+    return ages;
+  }
+
+  #latestRevision(): number {
+    return this.#entries.reduce((max, entry) => Math.max(max, entry.revision), 0);
   }
 
   #validate(entry: MemoryEntry): void {

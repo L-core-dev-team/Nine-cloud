@@ -8,5 +8,8 @@ export * from './prompt.js';
 export * from './parse.js';
 export * from './validate.js';
 export * from './semantic.js';
+export * from './literary-director.js';
+export * from './l4c3-literary-system.js';
+export * from './l4c3-audit.js';
 export * from './engine.js';
 export * from './adapter.js';

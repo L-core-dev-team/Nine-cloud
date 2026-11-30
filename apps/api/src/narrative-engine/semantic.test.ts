@@ -187,3 +187,46 @@ describe('semantic auditor integration', () => {
     expect(JSON.stringify(seen)).not.toContain('fact_gu_ignorant');
   });
 });
+
+describe('semantic frames and legitimate unreliability', () => {
+  it('downgrades a forbidden fact spoken inside a rumor frame', () => {
+    const state = stateFor(baseScene({ narratorMayState: [], narratorMustNotState: ['药钱已经还清'] }), ['a-ling', 'lu-bo']);
+    const parsed = parseSceneOutput(secretLeakOutput);
+    const violations = compareSemanticClaims([{
+      kind: 'forbidden',
+      evidence: '药钱已经还清',
+      frame: 'rumor',
+    }], { prose: parsed.prose, state, trace: parsed.trace! });
+    expect(violations).toContainEqual(expect.objectContaining({ code: 'FORBIDDEN_FACT', severity: 'soft' }));
+  });
+
+  it('does not hard-flag knowledge inside a quoted lie', () => {
+    const state = stateFor();
+    const parsed = parseSceneOutput(absentActionDeclaredOutput);
+    const violations = compareSemanticClaims([{
+      kind: 'knowledge',
+      subjectId: 'gu-jiu',
+      factId: 'fact_debt_cleared',
+      mode: 'knows',
+      evidence: '账清了',
+      frame: 'dialogue',
+      speakerId: 'gu-jiu',
+    }], { prose: parsed.prose, state, trace: parsed.trace! });
+    expect(violations).toContainEqual(expect.objectContaining({ code: 'KNOWLEDGE_VIOLATION', severity: 'soft' }));
+    expect(violations.some(violation => violation.severity === 'hard')).toBe(false);
+  });
+
+  it('does not treat a rule-forced body as voluntary player action', () => {
+    const scene = baseScene({ intent: { ...baseScene().intent, status: 'failed' } });
+    const state = stateFor(scene);
+    const parsed = parseSceneOutput(absentActionDeclaredOutput);
+    const violations = compareSemanticClaims([{
+      kind: 'action',
+      subjectId: 'player',
+      status: 'performed',
+      evidence: '顾九推门进来',
+      volition: 'rule_forced',
+    }], { prose: parsed.prose, state, trace: { ...parsed.trace!, playerAction: { intentId: 'intent_pay_debt', status: 'failed' } } });
+    expect(violations.some(violation => violation.code === 'ACTION_INVERSION')).toBe(false);
+  });
+});
