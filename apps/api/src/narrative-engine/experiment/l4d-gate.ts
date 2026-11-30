@@ -17,6 +17,8 @@ export const L4D_FORMAL_RUNNER_SOURCES = [
   'apps/api/src/narrative-engine/experiment/l4d-freeze.ts',
   'apps/api/src/narrative-engine/experiment/l4d-gate.ts',
   'apps/api/src/narrative-engine/experiment/l4d-semantic-auditor.ts',
+  'apps/api/src/narrative-engine/experiment/l4d-call-state.ts',
+  'apps/api/scripts/narrative-engine/l4d-audit.ts',
   'apps/api/scripts/narrative-engine/l4d-run.ts',
   'packages/domain/src/provider-http.ts',
   'packages/domain/src/provider-protocol.ts',
