@@ -1,6 +1,7 @@
 /** A presentation-only frame. The API supplies time and the authorized location. */
 export interface TianguangFrame {
   placeId: string;
+  painted?: boolean;
   cleared?: boolean;
   sublocationId?: string | null;
   camera: 'wide' | 'approach' | 'interaction' | 'detail';

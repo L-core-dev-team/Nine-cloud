@@ -48,6 +48,11 @@ function requirePublicPreviewApi(raw: string | undefined) {
 export default defineConfig(({ mode }) => {
   const pagesPreview = BUILD_TARGET === 'cloudflare-preview';
   const releaseBuild = BUILD_TARGET === 'release';
+  const apiTarget = process.env.JIUXIAO_API_TARGET || 'http://127.0.0.1:8787';
+  const revivalSession = process.env.VITE_JX_TIANGUANG === '1' && ({
+    'http://127.0.0.1:18746':'jx_revival_dev_session',
+    'http://127.0.0.1:18747':'jx_revival_qa_session',
+  } as Record<string,string>)[apiTarget];
   if (pagesPreview) requirePublicPreviewApi(loadEnv(mode, webRoot, 'VITE_').VITE_API_BASE_URL);
   return {
     define: { 'import.meta.env.JIUXIAO_R2_CANDIDATE': JSON.stringify(BUILD_TARGET === 'test'), 'import.meta.env.JIUXIAO_PAGES_PREVIEW': JSON.stringify(pagesPreview), 'import.meta.env.JIUXIAO_PREVIEW_1': JSON.stringify(preview1) },
@@ -58,7 +63,7 @@ export default defineConfig(({ mode }) => {
     plugins: [react(), ...(BUILD_TARGET === 'test' ? [candidateMedia()] : []), {
       name: 'tianguang-local-playtest', apply: 'serve',
       transformIndexHtml() {
-        if (process.env.VITE_JX_TIANGUANG === '1' && ['http://127.0.0.1:18744','http://127.0.0.1:18745'].includes(process.env.JIUXIAO_API_TARGET ?? ''))
+        if (revivalSession)
           return [{tag:'meta',attrs:{name:'ninecloud-isolated-playtest',content:'true'},injectTo:'head'}];
       },
     }, { name: 'media-release-gate', apply: 'build', buildStart() {
@@ -68,7 +73,21 @@ export default defineConfig(({ mode }) => {
       }
     } }, ...(pagesPreview ? [pagesApprovedFont] : [])],
     server: { port: 5173, strictPort: true,
-      proxy: { '/api': { target: process.env.JIUXIAO_API_TARGET || 'http://127.0.0.1:8787', changeOrigin: false } },
+      proxy: { '/api': { target: apiTarget, changeOrigin: false, configure(proxy) {
+        if (!revivalSession) return;
+        // Cookies are host-scoped, even when two local candidates use different ports.
+        // Only this candidate's guest session crosses its local review proxy.
+        proxy.on('proxyReq',(upstream,req)=>{
+          const tokens = (req.headers.cookie ?? '').split(';').map(cookie=>cookie.trim())
+            .filter(cookie=>cookie.startsWith(revivalSession+'='));
+          upstream.removeHeader('cookie');
+          if (tokens.length === 1) upstream.setHeader('cookie','jx_session='+tokens[0]!.slice(revivalSession.length+1));
+        });
+        proxy.on('proxyRes',upstream=>{
+          const cookies=upstream.headers['set-cookie'];
+          if (cookies) upstream.headers['set-cookie']=cookies.map(cookie=>cookie.replace(/^jx_session=/,revivalSession+'='));
+        });
+      } } },
     },
   };
 });

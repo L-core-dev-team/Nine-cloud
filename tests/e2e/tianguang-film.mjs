@@ -1,0 +1,156 @@
+import { execFileSync } from 'node:child_process';
+import assert from 'node:assert/strict';
+import { writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { chooseArt, digest, settleFrame } from './tianguang-art-review.mjs';
+
+// Record only the game's Web Audio master, with no microphone or OS loopback access.
+export async function installAudioRecorder(context) {
+  await context.addInitScript(() => {
+  const connect = AudioNode.prototype.connect;
+  AudioNode.prototype.connect = function(...args) {
+    if (args[0] instanceof AudioDestinationNode && !window.stopSceneAudio) {
+      const tap = this.context.createMediaStreamDestination();
+      connect.call(this,tap);
+      const recorder = new MediaRecorder(tap.stream);
+      const chunks = [];
+      recorder.ondataavailable = event => chunks.push(event.data);
+      window.stopSceneAudio = () => new Promise(resolve => {
+        recorder.onstop = async () => {
+          const bytes = new Uint8Array(await new Blob(chunks).arrayBuffer());
+          resolve(Array.from(bytes));
+        };
+        recorder.stop();
+      });
+      window.sceneAudioStartedAt=Date.now();
+      recorder.start();
+    }
+    return Reflect.apply(connect,this,args);
+  };
+});
+}
+
+// A short reference marker before the published cut ties the Playwright
+// video clock to the browser clock used by the game's audio master recorder.
+function muxReview(dir, markerAfterAudioMs, holdMs) {
+  const video=join(dir,'walk-video.webm'), audio=join(dir,'walk-audio.webm');
+  const fps=25;
+  const pixels=execFileSync('ffmpeg',['-v','error','-i',video,'-an','-vf',
+    'fps=25,crop=8:8:1:1,scale=1:1,format=rgb24','-f','rawvideo','pipe:1'],{windowsHide:true});
+  let frame=-1;
+  for(let i=0;i<pixels.length;i+=3) {
+    if(pixels[i]>205 && pixels[i+1]<45 && pixels[i+2]>195) {frame=i/3;break;}
+  }
+  assert.ok(frame>=0,'A/V synchronization marker missing');
+  const trimAfterMarker=(holdMs+220)/1000;
+  const videoCut=frame/fps+trimAfterMarker, audioCut=markerAfterAudioMs/1000+trimAfterMarker;
+  const output=join(dir,'walk.mp4');
+  execFileSync('ffmpeg',['-v','error','-y','-i',video,'-i',audio,'-filter_complex',
+    '[0:v]trim=start='+videoCut+',setpts=PTS-STARTPTS[v];[1:a]atrim=start='+audioCut+',asetpts=PTS-STARTPTS[a]',
+    '-map','[v]','-map','[a]','-c:v','libx264','-crf','22','-pix_fmt','yuv420p','-preset','veryfast',
+    '-c:a','aac','-b:a','128k','-shortest','-movflags','+faststart',output],{windowsHide:true});
+  const streams=JSON.parse(execFileSync('ffprobe',['-v','error','-show_entries',
+    'stream=codec_name,codec_type,width,height,sample_rate,channels,duration','-of','json',output],{encoding:'utf8'})).streams;
+  assert.ok(streams.some(s=>s.codec_type==='video') && streams.some(s=>s.codec_type==='audio'));
+  return {markerFrameAt25fps:frame,markerAfterAudioMs,videoCut,audioCut,streams};
+}
+
+export async function captureFilm(context, origin, out, request) {
+  const film=await context.newPage();
+  const scene=film.getByTestId('tianguang-scene');
+  const panel=scene.getByRole('button',{name:'镜与声'});
+  const takes=[];
+  const video=film.video();
+  let saveId, markerAfterAudioMs, holdMs;
+  try {
+    await film.setViewportSize({width:1600,height:900});
+    await film.goto(origin+'/new?scene.tianguang=1');
+    await film.getByRole('button',{name:'下一步'}).click();
+    await film.getByRole('button',{name:'下一步'}).click();
+    const created=film.waitForResponse(r=>new URL(r.url()).pathname==='/api/games'&&r.request().method()==='POST');
+    await film.getByTestId('create-server-game').click();
+    saveId=(await (await created).json()).save.saveId;
+    await film.waitForURL('**/game/'+saveId+'*');
+    await film.goto(origin+'/game/'+saveId+'?scene.tianguang=1');
+    await scene.waitFor();
+    await panel.click();
+    await scene.getByRole('combobox',{name:'画面'}).selectOption('auto');
+    await scene.getByRole('button',{name:'听山水'}).click();
+    await scene.locator('[data-sound-status=on]').waitFor();
+    await panel.click();
+    await chooseArt(film,'classic');
+    [markerAfterAudioMs,holdMs]=await film.evaluate(async ()=>{
+      const marker=document.createElement('div');
+      marker.style.cssText='position:fixed;top:0;left:0;width:48px;height:48px;background:#ff00ff;z-index:2147483647;pointer-events:none';
+      document.body.append(marker);
+      const start=Date.now();
+      await new Promise(r=>setTimeout(r,700));
+      marker.remove();
+      return [start-window.sceneAudioStartedAt,Date.now()-start];
+    });
+    const game='/api/games/'+saveId;
+    async function take(label,ms=1200) {
+      await settleFrame(film);
+      const view=await request(game+'/view');
+      const timestamp=await film.evaluate(()=>Date.now()-window.sceneAudioStartedAt);
+      takes.push({label,seconds:(timestamp-markerAfterAudioMs-holdMs-220)/1000,
+        place:view.sceneSpec.stand.placeId,minute:view.sceneSpec.stand.gameMinute,revision:view.revision,
+        direction:await scene.getAttribute('data-art'),camera:await scene.getAttribute('data-camera'),
+        stateSha256:digest(JSON.stringify(view))});
+      await film.waitForTimeout(ms);
+    }
+    async function compare(label,ms) {
+      const start=takes.length;
+      for(const direction of ['classic','atlas','scroll']) {
+        await chooseArt(film,direction);
+        await take(label+'-'+direction,ms);
+      }
+      assert.equal(new Set(takes.slice(start).map(t=>t.stateSha256)).size,1,label);
+      await chooseArt(film,'atlas');
+    }
+    async function turn(text) {
+      const revision=Number(await scene.getAttribute('data-revision'));
+      await film.getByTestId('p2-action-input').fill('');
+      await film.getByTestId('p2-action-input').pressSequentially(text,{delay:80});
+      await film.getByTestId('p2-submit-action').click();
+      await film.locator('[data-testid=tianguang-scene][data-revision="'+(revision+1)+'"]').waitFor();
+    }
+    await compare('arrival',1550);
+    await turn('对岑九说：这石头怎么办'); await compare('talk',1400);
+    await turn('去望气台'); await take('travel');
+    await turn('观察落石堵渡'); await compare('flock-and-fact',1000);
+    await scene.locator('[data-anchor-object]').first().click();
+    await scene.locator('[data-fact-id]').first().click();
+    await film.locator('.tg-quote').first().click(); await take('quote');
+    await turn('细察落石堵渡'); await take('receipt',1300);
+    await turn('去芦花渡'); await compare('cleared',950);
+    const {actions}=await request(game+'/action-suggestions');
+    const quest=actions.find(a=>a.kind==='quest');
+    assert.ok(quest);
+    let reward=film.getByRole('button',{name:quest.label,exact:true});
+    if(!await reward.isVisible()){
+      await film.getByRole('button',{name:'更多行动',exact:true}).click();
+      reward=film.getByRole('dialog').getByRole('button',{name:quest.label,exact:true});
+    }
+    const before=Number(await scene.getAttribute('data-revision'));
+    await reward.click();
+    await film.getByTestId('p2-submit-action').click();
+    await film.locator('[data-testid=tianguang-scene][data-revision="'+(before+1)+'"]').waitFor();
+    await take('reward',1000);
+    await chooseArt(film,'scroll');
+    await turn('去望气台'); await take('platform');
+    await turn('去折桂坪'); await compare('ridge',1100);
+    await scene.getByRole('button',{name:'读',exact:true}).click();
+    await compare('reading',1300);
+    await film.getByRole('region',{name:'剧情记录'}).evaluate(el=>el.scrollBy({top:-300,behavior:'smooth'}));
+    await take('read-earlier',1400);
+    await writeFile(join(out,'walk-audio.webm'),Buffer.from(await film.evaluate(()=>window.stopSceneAudio())));
+  } catch (error) {
+    await film.screenshot({path:join(out,'film-failure.png')}).catch(()=>{});
+    console.error('Film stopped after',takes.at(-1)?.label,await film.url(),(await film.locator('body').innerText()).slice(-1400));
+    throw error;
+  } finally {await film.close();}
+  await video.saveAs(join(out,'walk-video.webm'));
+  const recording=muxReview(out,markerAfterAudioMs,holdMs);
+  await writeFile(join(out,'walk.json'),JSON.stringify({viewport:[1600,900],source:'browser game audio master',takes,recording},null,2));
+}

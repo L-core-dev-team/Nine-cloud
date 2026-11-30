@@ -1,5 +1,5 @@
 {
-  "producer": "Nine-cloud R2 / Blender Cycles OptiX",
+  "producer": "Nine-cloud R2-A+ / Blender Cycles OptiX, digital matte painting",
   "kind": "interactive scene plates",
   "characterBase": {
     "asset": "MakeHuman hm08 head extracted from MPFB2 base.obj",
@@ -453,6 +453,11 @@
       "sha256": "52f47c6133f61f42627060e8f7c49809f76a8d02716e0398a3bd12718358ef7b"
     },
     {
+      "path": "loc_luhuadu/approach.paint.webp",
+      "bytes": 203928,
+      "sha256": "7867f2dcac6a534d776ac619f03294c5879622e0f6bf527dc06689ba423ca3fd"
+    },
+    {
       "path": "loc_luhuadu/approach.webp",
       "bytes": 141692,
       "sha256": "9fd7e074d5dc634fc794c18c91d84e8195aa099cd2c204cb6efb11100a0d7334"
@@ -533,6 +538,11 @@
       "sha256": "b211543b1fe7f8364713324410ff66ebe54c4f32c33193dfc746677768031fc3"
     },
     {
+      "path": "loc_luhuadu/detail.paint.webp",
+      "bytes": 61174,
+      "sha256": "f05d7fef5260bffea038a42ff49024dae8ae5f5d0045da05fac46576649a717e"
+    },
+    {
       "path": "loc_luhuadu/detail.webp",
       "bytes": 50430,
       "sha256": "a1399a845556bf96d878ab0fc8223b9e4881722c95eafcf62ac568902ff4a84c"
@@ -606,6 +616,11 @@
       "path": "loc_luhuadu/interaction.normal.png",
       "bytes": 313679,
       "sha256": "c77702450ae98bcc860b8d454f387b362983ba1f030803d5c4d6207d48954a5d"
+    },
+    {
+      "path": "loc_luhuadu/interaction.paint.webp",
+      "bytes": 156270,
+      "sha256": "c427588ae4d182911011f37853df938b99f9aabd5cd2833d8b9b0769e749a50d"
     },
     {
       "path": "loc_luhuadu/interaction.webp",
@@ -683,6 +698,11 @@
       "sha256": "a5d6a2f303a7e2a50971075725735aaee541e646628765011cd46244034663f5"
     },
     {
+      "path": "loc_luhuadu/wide.paint.webp",
+      "bytes": 199604,
+      "sha256": "a50509dc515e72a1ac92a7616e061e2eb7fed6829bd5f4c41c44120cf0722c2f"
+    },
+    {
       "path": "loc_luhuadu/wide.webp",
       "bytes": 99900,
       "sha256": "d21ccd0f794ad8dcb71fe7dc9bc2cb36c1c8c0bf546d2f7e3bbf901f916a3d93"
@@ -746,6 +766,11 @@
       "path": "loc_luhuadu-cleared/approach.normal.png",
       "bytes": 362797,
       "sha256": "94665392e37c402397741f8146cfe5d6f46e43d6352090112c3803a634bbb843"
+    },
+    {
+      "path": "loc_luhuadu-cleared/approach.paint.webp",
+      "bytes": 205496,
+      "sha256": "350101f229f5a5151a886b03f62b33062335ee76bf6e30ce983a38ff3d741603"
     },
     {
       "path": "loc_luhuadu-cleared/approach.webp",
@@ -813,6 +838,11 @@
       "sha256": "08196555814a71588c15ea3ca9fa0897161ffba7462fdda9353d5882a53df689"
     },
     {
+      "path": "loc_luhuadu-cleared/detail.paint.webp",
+      "bytes": 61058,
+      "sha256": "f055ad1ad43027bb0cf2c91ab3b5d5ef97852b1ba6c4640821371a8a55c8f108"
+    },
+    {
       "path": "loc_luhuadu-cleared/detail.webp",
       "bytes": 49922,
       "sha256": "e24aad3766a578725d7927f77754481657d8e3187e1ed0bf300b51523d5214b9"
@@ -878,6 +908,11 @@
       "sha256": "a60e26a5036504d322bbcfa436207bec9fc77f56a7f4ceb717b732905c6742d0"
     },
     {
+      "path": "loc_luhuadu-cleared/interaction.paint.webp",
+      "bytes": 164426,
+      "sha256": "3a2a95fc8a358443bd104bddd9661bd157bd384dbf7211e387f97d9d7d381e3a"
+    },
+    {
       "path": "loc_luhuadu-cleared/interaction.webp",
       "bytes": 116730,
       "sha256": "1ec5a496145d5a033af10e94f3f75a5b86ef6106f8b15aa86a97b6b2d5933b17"
@@ -941,6 +976,11 @@
       "path": "loc_luhuadu-cleared/wide.normal.png",
       "bytes": 305221,
       "sha256": "4caf4bd31ff83e2ab2535d87933077ca7d4726b14d46046d4e7266b5aa55af54"
+    },
+    {
+      "path": "loc_luhuadu-cleared/wide.paint.webp",
+      "bytes": 199018,
+      "sha256": "7b0b7cfb8149a1ddb9b89fd836ffe6bb5eb366c240db2ca112b52760248dcc4a"
     },
     {
       "path": "loc_luhuadu-cleared/wide.webp",
@@ -1013,6 +1053,11 @@
       "sha256": "c5709f005e224d7927334ba7e2a2433a59956f15b771be879c89991684770e00"
     },
     {
+      "path": "loc_wangqitai/approach.paint.webp",
+      "bytes": 201846,
+      "sha256": "b892d277189e51aaff0bacd9bb89bd863422a965b3067586498354dd25577f7b"
+    },
+    {
       "path": "loc_wangqitai/approach.webp",
       "bytes": 125682,
       "sha256": "bab784f4cf542d79f1245db0e8c12f39ddfe89a4e00fd102fdf615ccbe3dd492"
@@ -1081,6 +1126,11 @@
       "path": "loc_wangqitai/detail.normal.png",
       "bytes": 415678,
       "sha256": "e87889ca019ed54e87398b9be0516ffb3d865f9b22998495aff7e3794fea2fc4"
+    },
+    {
+      "path": "loc_wangqitai/detail.paint.webp",
+      "bytes": 174984,
+      "sha256": "1f75e921581a316b5b3380a37b613373087c7c98beee9d9667b7fb2207d27c5f"
     },
     {
       "path": "loc_wangqitai/detail.webp",
@@ -1153,6 +1203,11 @@
       "sha256": "275dee43943f7010cc0d1ee08fbe16a84b19be1bd74a54ad050c8c3ee6cc52e0"
     },
     {
+      "path": "loc_wangqitai/interaction.paint.webp",
+      "bytes": 125286,
+      "sha256": "baa0eff377e7e2d81de73d0d86a115f0cffca88994609f85ce54831dc43dc906"
+    },
+    {
       "path": "loc_wangqitai/interaction.webp",
       "bytes": 78184,
       "sha256": "0fdf8262d0e907a117a62a18ae3eace40560a6dce33c6d0d6ae4067ae317f49e"
@@ -1223,6 +1278,11 @@
       "sha256": "4f6469c522f4e0893b4f45c54c501488d558c9e097b3916b5c03f50cfbce7fb1"
     },
     {
+      "path": "loc_wangqitai/wide.paint.webp",
+      "bytes": 157396,
+      "sha256": "cc3efd85fbbedd725cb76f645bd42d5d88c991039816501c7eee2372cda82e15"
+    },
+    {
       "path": "loc_wangqitai/wide.webp",
       "bytes": 71268,
       "sha256": "92b8f095958489e4ab5262a5716b4442148b0f047bb3b99525ddd5dcceb28544"
@@ -1286,6 +1346,11 @@
       "path": "loc_wangqitai-cleared/approach.normal.png",
       "bytes": 373000,
       "sha256": "caa3b367809489ba1cf9a67051b119e86ffeb84c8658f8df2fdec9a012088176"
+    },
+    {
+      "path": "loc_wangqitai-cleared/approach.paint.webp",
+      "bytes": 200004,
+      "sha256": "d024cfb5cd22f5b13d7fad883e1ee1bda0c6f61963a8df760d3c7413eac6b084"
     },
     {
       "path": "loc_wangqitai-cleared/approach.webp",
@@ -1353,6 +1418,11 @@
       "sha256": "f31cb7f837a28823b3e0875ce14a8f0b0a1da60a7e0a3fe0a49953b21a0af74b"
     },
     {
+      "path": "loc_wangqitai-cleared/detail.paint.webp",
+      "bytes": 205852,
+      "sha256": "5a502fb6d0e55f7ad0bf1ae1b5f69f1a89239048c071eda4c029c982f54ea2e5"
+    },
+    {
       "path": "loc_wangqitai-cleared/detail.webp",
       "bytes": 174588,
       "sha256": "932694ecbc178bc6ab0e4ca565bce2acc1827ca22e97baff9ffca251349f1a24"
@@ -1416,6 +1486,11 @@
       "path": "loc_wangqitai-cleared/interaction.normal.png",
       "bytes": 286293,
       "sha256": "1296eec877a1cf1f161f07beb5098e68ffa7c19e90927fc1693042bc5ce7c470"
+    },
+    {
+      "path": "loc_wangqitai-cleared/interaction.paint.webp",
+      "bytes": 124478,
+      "sha256": "6e31fcfb66ec3c33d01b0089d5b9a1ceae2f81b5d987b8eae1814900286c24a7"
     },
     {
       "path": "loc_wangqitai-cleared/interaction.webp",
@@ -1483,6 +1558,11 @@
       "sha256": "7b688225f682b5935ff4b761159fdd764d1540d98c273371fb7cd5416130afe7"
     },
     {
+      "path": "loc_wangqitai-cleared/wide.paint.webp",
+      "bytes": 156642,
+      "sha256": "355b29513e7d921c071732d6e0e3237edad122b008ef1e020160da616b0ef3f6"
+    },
+    {
       "path": "loc_wangqitai-cleared/wide.webp",
       "bytes": 70026,
       "sha256": "9bcd2d8b951d3a54b064a7d9c1d513601f33d9e60c24e5594c0d9bc57f687b01"
@@ -1546,6 +1626,11 @@
       "path": "loc_zheguiping/approach.normal.png",
       "bytes": 389318,
       "sha256": "a94ee2677b4bc2f7b90b0c582a73574c673d0e2c8d921255a7ac8420a88d642a"
+    },
+    {
+      "path": "loc_zheguiping/approach.paint.webp",
+      "bytes": 258378,
+      "sha256": "0dab8a99bf8eaea3c79a18b7c125a14dc19461ce2e50a82bb8606b67a53e8451"
     },
     {
       "path": "loc_zheguiping/approach.webp",
@@ -1613,6 +1698,11 @@
       "sha256": "36cd106a3c1b65b16f1ac0831f04ffaf5bd92f939d8fc9a612d398328f7250cf"
     },
     {
+      "path": "loc_zheguiping/detail.paint.webp",
+      "bytes": 95324,
+      "sha256": "d9a30e1e095f6661e7335d23020589759a8b4de4ad4db2c28bbf1ddfb3873505"
+    },
+    {
       "path": "loc_zheguiping/detail.webp",
       "bytes": 76594,
       "sha256": "39ee8ab0caac877d838ed65d393a674426eeb94e85b9f76ff7009b443229a9a4"
@@ -1676,6 +1766,11 @@
       "path": "loc_zheguiping/interaction.normal.png",
       "bytes": 518103,
       "sha256": "3e40e78365fc361cb4a64207cd3d6caae314d678f1d84166dfd6a7471f75a92f"
+    },
+    {
+      "path": "loc_zheguiping/interaction.paint.webp",
+      "bytes": 165882,
+      "sha256": "a92d0184ac67556305b875982f6943e96efcef53dacd498a7454215344d0039d"
     },
     {
       "path": "loc_zheguiping/interaction.webp",
@@ -1743,9 +1838,34 @@
       "sha256": "52c716e6255a5d04a032c666ce97f08f478cfcf8840b70e955657e6d6736a889"
     },
     {
+      "path": "loc_zheguiping/wide.paint.webp",
+      "bytes": 335930,
+      "sha256": "c0e8377112f643ae987c263352459075445e5a4eb5b0f5a102c80cc531a69281"
+    },
+    {
       "path": "loc_zheguiping/wide.webp",
       "bytes": 143042,
       "sha256": "a754ae9bf2a608bc5088c362a7ebfe7eeedbb2d7ac9049101c15efaa85c1699d"
+    },
+    {
+      "path": "revival/cenjiu.webp",
+      "bytes": 687614,
+      "sha256": "0ab02a57045423e47f6d4db70162523d0ab5a7061081a340223e9fb79cea73ff"
+    },
+    {
+      "path": "revival/lookout.webp",
+      "bytes": 337446,
+      "sha256": "0a6eb71b15f45be6d76dc15e47609076dfe0d38f8ba6fd3cc437f21035ae719a"
+    },
+    {
+      "path": "revival/river.webp",
+      "bytes": 264458,
+      "sha256": "c9248b8336675af748ff9a8da3c2f59b70f06910068391e583352ea9bfd689b9"
+    },
+    {
+      "path": "revival/road.webp",
+      "bytes": 606216,
+      "sha256": "656f7a3aa19f5ba027f14a61035103ec6c7f434815860180361db57fcd9ff229"
     },
     {
       "path": "sound/leaves.mp3",
@@ -1769,6 +1889,17 @@
     }
   ],
   "soundCredits": "sound/sources.json",
-  "aigc": false,
+  "aigc": true,
+  "generatedArt": {
+    "method": "OpenAI image generation, original actor-free matte and character illustration",
+    "sourceFiles": [
+      "revival/river.webp",
+      "revival/lookout.webp",
+      "revival/road.webp",
+      "revival/cenjiu.webp"
+    ],
+    "derivedSuffix": ".paint.webp",
+    "compositor": "revival/paint.py"
+  },
   "note": "The separately reviewed X1(b) comparison is kept outside the player bundle."
 }

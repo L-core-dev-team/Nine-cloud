@@ -126,3 +126,7 @@ git status --short --branch
 ## 9. R2 可玩候选与独立终审
 
 [试玩、录像、门禁与研究成果去向](r2-tianguang.md)汇集三地十二镜、真实序章存档旅程、六时刻色差以及本机 GPU 测量。[Draft PR #127](https://github.com/L-core-dev-team/Nine-cloud/pull/127) 记录精确候选提交和同提交 CI。下一阶段由原 Plus · Astra Xhigh 独立审查艺术与工程；移动真机、读屏与真人理解度分别验收。
+
+## 10. R2-A+ 三种画境的同档复评
+
+从[艺术复评候选](r2-art-revival.md)进入试玩、三端对照、同机位晨昏、有声走局与工程回执。[艺术遗产审查](revival-heritage.md)记录原始设计、私有参照和基线问题。现阶段交付独立终审所需的候选及证据。

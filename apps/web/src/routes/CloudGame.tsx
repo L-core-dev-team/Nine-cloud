@@ -474,7 +474,7 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
         {!focusedStory&&nextBefore!==null&&<button className="quiet-action" onClick={()=>void loadEarlier()}>读取更早的经历</button>}
         {save&&!focusedStory&&!!opening.length&&<article className="story-prose" data-reading-id="opening" aria-label="故事开场">{opening.map((line,index)=><p key={index}>{line}</p>)}</article>}
         {save&&shownHistory.map(row=><article ref={row.receipt.idempotencyKey===receipt?.idempotencyKey?resultRegion:undefined} className="story-prose story-history-entry" data-reading-id={row.receipt.idempotencyKey} data-story-revision={row.receipt.resultingRevision} key={row.receipt.idempotencyKey}>
-          <span className="story-turn-kind">{turnLabel(row.receipt)}{row.source==='local-cache'?' · 本机保留的原文':row.source==='model'?' · AI 生成':''}</span>
+          <span className="story-turn-kind" data-revision-label={"修订 "+row.receipt.resultingRevision}>{turnLabel(row.receipt)}{row.source==='local-cache'?' · 本机保留的原文':row.source==='model'?' · AI 生成':''}</span>
           {row.text?<div data-testid={row.receipt.idempotencyKey===receipt?.idempotencyKey?'p2-narrative':undefined}>{row.text.split('\n').map((line,index)=><p key={index}>{renderPassage(line,row,row.text!.split('\n').slice(0,index).reduce((n,s)=>n+s.length+1,0))}</p>)}</div>
             :<p className="quiet-note">这段经历的原剧情尚未留存，行动记录仍在。</p>}
         </article>)}
