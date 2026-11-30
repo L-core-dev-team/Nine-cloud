@@ -265,7 +265,7 @@ export async function runL4dExperiment(options: L4dRunnerOptions): Promise<L4dRu
   const recorder = createCallRecorder({
     ...(options.fetchImpl ? { fetchImpl: options.fetchImpl } : {}),
     price: options.models[0]!.price,
-    maxCostCny: options.maxCostCny,
+    maxCostCny: remainingCny(options.maxCostCny, journal.costs.generationCny),
     maxCalls: remainingCalls(options.maxGenerationCalls, journal.costs.generationCalls),
     ledger,
     ...(options.now ? { now: options.now } : {}),
@@ -273,7 +273,7 @@ export async function runL4dExperiment(options: L4dRunnerOptions): Promise<L4dRu
   const runtimeAuditRecorder = createCallRecorder({
     ...(options.fetchImpl ? { fetchImpl: options.fetchImpl } : {}),
     price: options.auditorPrice,
-    maxCostCny: options.runtimeAuditBudgetCny,
+    maxCostCny: remainingCny(options.runtimeAuditBudgetCny, journal.costs.runtimeAuditCny),
     maxCalls: remainingCalls(options.maxRuntimeAuditCalls, journal.costs.runtimeAuditCalls),
     ledger,
     ...(options.now ? { now: options.now } : {}),
@@ -281,7 +281,7 @@ export async function runL4dExperiment(options: L4dRunnerOptions): Promise<L4dRu
   const evaluationRecorder = createCallRecorder({
     ...(options.fetchImpl ? { fetchImpl: options.fetchImpl } : {}),
     price: options.auditorPrice,
-    maxCostCny: options.evaluationAuditBudgetCny,
+    maxCostCny: remainingCny(options.evaluationAuditBudgetCny, journal.costs.evaluationAuditCny),
     maxCalls: remainingCalls(options.maxEvaluationAuditCalls, journal.costs.evaluationAuditCalls),
     ledger,
     ...(options.now ? { now: options.now } : {}),
@@ -442,7 +442,7 @@ async function runLongExperiment(options: L4dRunnerOptions, arms: readonly L4dAr
   const recorder = createCallRecorder({
     ...(options.fetchImpl ? { fetchImpl: options.fetchImpl } : {}),
     price: options.models[0]!.price,
-    maxCostCny: options.maxCostCny,
+    maxCostCny: remainingCny(options.maxCostCny, journal.costs.generationCny),
     maxCalls: remainingCalls(options.maxGenerationCalls, journal.costs.generationCalls),
     ledger,
     ...(options.now ? { now: options.now } : {}),
@@ -450,7 +450,7 @@ async function runLongExperiment(options: L4dRunnerOptions, arms: readonly L4dAr
   const runtimeAuditRecorder = createCallRecorder({
     ...(options.fetchImpl ? { fetchImpl: options.fetchImpl } : {}),
     price: options.auditorPrice,
-    maxCostCny: options.runtimeAuditBudgetCny,
+    maxCostCny: remainingCny(options.runtimeAuditBudgetCny, journal.costs.runtimeAuditCny),
     maxCalls: remainingCalls(options.maxRuntimeAuditCalls, journal.costs.runtimeAuditCalls),
     ledger,
     ...(options.now ? { now: options.now } : {}),
@@ -458,7 +458,7 @@ async function runLongExperiment(options: L4dRunnerOptions, arms: readonly L4dAr
   const evaluationRecorder = createCallRecorder({
     ...(options.fetchImpl ? { fetchImpl: options.fetchImpl } : {}),
     price: options.auditorPrice,
-    maxCostCny: options.evaluationAuditBudgetCny,
+    maxCostCny: remainingCny(options.evaluationAuditBudgetCny, journal.costs.evaluationAuditCny),
     maxCalls: remainingCalls(options.maxEvaluationAuditCalls, journal.costs.evaluationAuditCalls),
     ledger,
     ...(options.now ? { now: options.now } : {}),
@@ -1065,6 +1065,10 @@ function recomputeCosts(journal: L4dJournal): void {
     runtimeAuditCalls,
     evaluationAuditCalls,
   };
+}
+
+function remainingCny(max: number | null, used: number): number | null {
+  return max === null ? null : Math.max(0, max - used);
 }
 
 function remainingCalls(max: number | null | undefined, used: number): number | null {
