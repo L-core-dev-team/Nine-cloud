@@ -18,6 +18,7 @@
     "l4d:audit": "tsx scripts/narrative-engine/l4d-audit.ts",
     "l4d:taskset": "tsx scripts/narrative-engine/l4d-taskset.ts",
     "l4d:adapt": "tsx scripts/narrative-engine/l4d-holdout-adapt.ts",
+    "l4d:admission": "tsx scripts/narrative-engine/l4d-admission.ts",
     "l4d:run": "tsx scripts/narrative-engine/l4d-run.ts",
     "test:s6:integration": "node ../../scripts/assert-test-database.mjs && vitest run src/services/cloud-save-repository.integration.test.ts src/services/email-auth.integration.test.ts src/services/cloud-archive-lifecycle.integration.test.ts src/services/account-lifecycle.integration.test.ts src/services/data-policy.integration.test.ts src/services/runtime-controls.integration.test.ts"
   },

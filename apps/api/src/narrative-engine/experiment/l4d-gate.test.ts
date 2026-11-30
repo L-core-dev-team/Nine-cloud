@@ -8,10 +8,13 @@ import { join } from 'node:path';
 
 const H = (char: string) => char.repeat(64);
 const price = { inputCnyPerMTok: 1, outputCnyPerMTok: 2, sourceUrl: 'https://example.invalid/pricing', verifiedOn: '2026-11-30' };
+const providerBudget = (maxCny: number | null, unlimited: boolean) => ({ maxCny, maxCalls: null, unlimited });
 
 function model(slot: 'M1' | 'M2', id: string, family: string): L4dFreezeModel {
   return {
-    slot, id, family, protocol: 'openai-chat', baseUrl: 'https://example.invalid/v1', keyEnv: `NARRATIVE_KEY_TEST_${slot}`,
+    slot, id, family, provider: slot === 'M1' ? 'openai' : 'deepseek',
+    budget: slot === 'M1' ? providerBudget(5, false) : providerBudget(null, true),
+    protocol: 'openai-chat', baseUrl: 'https://example.invalid/v1', keyEnv: `NARRATIVE_KEY_TEST_${slot}`,
     model: id, modelVersion: `${id}-20261130`, servedModel: `${id}-20261130`, temperature: 0.7, topP: 0.9, price,
   };
 }
@@ -19,16 +22,18 @@ function model(slot: 'M1' | 'M2', id: string, family: string): L4dFreezeModel {
 function fixture(): { freeze: L4dFormalFreeze; actual: L4dFormalActual } {
   const models = [model('M1', 'strong-model', 'family-a'), model('M2', 'cheap-model', 'family-b')];
   const auditor = {
-    model: 'auditor-model', modelVersion: 'auditor-model-20261130', family: 'family-c', protocol: 'gemini-content',
+    model: 'auditor-model', modelVersion: 'auditor-model-20261130', family: 'family-c', provider: 'google',
+    budget: providerBudget(5, false), protocol: 'gemini-content',
     baseUrl: 'https://example.invalid/v1beta', keyEnv: 'NARRATIVE_KEY_TEST_AUD', maxOutputTokens: 800, price,
     independentBilling: true as const, separateCredential: true as const,
   };
   const budget = {
-    currency: 'CNY' as const, totalCny: 10, generationCny: 5, runtimeAuditCny: 2, evaluationAuditCny: 3,
+    currency: 'CNY' as const, totalCny: null, totalUnlimited: true, generationCny: null, runtimeAuditCny: 2, evaluationAuditCny: 3,
+    providers: { openai: providerBudget(5, false), deepseek: providerBudget(null, true), google: providerBudget(5, false) },
     maxCalls: { total: 100, generation: 36, runtimeAudit: 24, evaluationAudit: 36 },
   };
   const freeze: L4dFormalFreeze = {
-    schemaVersion: 'jx-narrative-l4d-freeze-v2', status: 'FROZEN_BEFORE_LIVE', freezeId: 'fixture-freeze',
+    schemaVersion: 'jx-narrative-l4d-freeze-v3', status: 'FROZEN_BEFORE_LIVE', freezeId: 'fixture-freeze',
     frozenAt: '2026-11-30T00:00:00.000Z', operator: 'operator', approvedBy: 'approver', approvedAt: '2026-11-30T00:00:00.000Z',
     runMode: 'PILOT', experimentKind: 'RESERVE_3', tasksetId: 'fixture', tasksetFileSha256: H('1'),
     tasksetCanonicalSha256: H('2'), tasksetManifestSha256: H('3'), tasksetTaskCount: 3,
@@ -38,7 +43,7 @@ function fixture(): { freeze: L4dFormalFreeze; actual: L4dFormalActual } {
       promptTemplatePath: 'apps/api/src/narrative-engine/prompt.ts', promptTemplateSha256: H('4'),
       runnerSourcePaths: L4D_FORMAL_RUNNER_SOURCES, runnerSourceSha256: H('5'),
     },
-    preregistration: { path: 'docs/research/jx-narrative-l4d/L4D-PREREGISTRATION.md', sha256: H('6'), version: 'v2' },
+    preregistration: { path: 'docs/research/jx-narrative-l4d/L4D-PREREGISTRATION.md', sha256: H('6'), version: 'L4D-PREREG-v3' },
     models, auditor, arms: ['A', 'B', 'C'], samples: 1, seed: 20261130, maxOutputTokens: 1800, maxPromptChars: 80000,
     budget,
     plan: { mainGenerations: 18, maxRepairs: 18, runtimeAuditCallsEstimate: 12, evaluationAuditCalls: 18 },
@@ -81,6 +86,11 @@ describe('L4d formal freeze gate', () => {
     ['V-dev drift', (_f: L4dFormalFreeze, a: L4dFormalActual) => { a.vdevSha256 = H('9'); }, 'VDEV'],
     ['plan drift', (f: L4dFormalFreeze) => { f.plan.mainGenerations = 17; }, 'PLAN_GENERATIONS'],
     ['same approver', (f: L4dFormalFreeze) => { f.approvedBy = f.operator; }, 'APPROVER_MUST_BE_INDEPENDENT'],
+    ['M2 not unlimited', (f: L4dFormalFreeze) => { f.models[1] = { ...f.models[1]!, budget: providerBudget(5, false) }; }, 'M2_BUDGET_INVALID'],
+    ['M1 cap over five', (f: L4dFormalFreeze) => { f.models[0] = { ...f.models[0]!, budget: providerBudget(6, false) }; }, 'M1_BUDGET_INVALID'],
+    ['auditor cap over five', (f: L4dFormalFreeze) => { f.auditor = { ...f.auditor, budget: providerBudget(6, false) }; }, 'AUDITOR_BUDGET_INVALID'],
+    ['auditor phase sum over cap', (f: L4dFormalFreeze, a: L4dFormalActual) => { const b = { ...f.budget, runtimeAuditCny: 3, evaluationAuditCny: 3 }; f.budget = b; a.budget = b; }, 'PROVIDER_BUDGET_PHASE_SUM'],
+    ['provider budget count', (f: L4dFormalFreeze) => { f.budget.providers = { openai: providerBudget(5, false), deepseek: providerBudget(null, true) }; }, 'PROVIDER_BUDGET_COUNT'],
   ])('rejects %s', (_name, mutate, code) => {
     const { freeze, actual } = fixture();
     mutate(freeze, actual);

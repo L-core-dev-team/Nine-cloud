@@ -16,15 +16,26 @@ export const L4D_FORMAL_RUNNER_SOURCES = [
   'apps/api/src/narrative-engine/experiment/l4d-freeze.ts',
   'apps/api/src/narrative-engine/experiment/l4d-gate.ts',
   'apps/api/src/narrative-engine/experiment/l4d-semantic-auditor.ts',
+  'apps/api/scripts/narrative-engine/l4d-run.ts',
+  'packages/domain/src/provider-http.ts',
+  'packages/domain/src/provider-protocol.ts',
 ] as const;
 
 export type L4dFormalMode = 'PILOT' | 'MAIN' | 'LONG_TRACKS';
 export type L4dFormalKind = 'RESERVE_3' | 'FORMAL_24' | 'LONG_TRACKS';
 
+export type L4dFreezeProviderBudget = {
+  maxCny: number | null;
+  maxCalls: number | null;
+  unlimited: boolean;
+};
+
 export type L4dFreezeModel = {
   slot: 'M1' | 'M2';
   id: string;
   family: string;
+  provider: string;
+  budget: L4dFreezeProviderBudget;
   protocol: string;
   baseUrl: string;
   keyEnv: string;
@@ -33,6 +44,9 @@ export type L4dFreezeModel = {
   servedModel: string;
   temperature: number | null;
   topP: number | null;
+  reasoning?: 'none' | 'low' | 'medium' | 'high' | 'max';
+  thinking?: 'enabled' | 'disabled';
+  thinkingLevel?: 'low' | 'high';
   price: L4dPrice;
 };
 
@@ -40,17 +54,22 @@ export type L4dFreezeAuditor = {
   model: string;
   modelVersion: string;
   family: string;
+  provider: string;
+  budget: L4dFreezeProviderBudget;
   protocol: string;
   baseUrl: string;
   keyEnv: string;
   maxOutputTokens: number;
+  reasoning?: 'none' | 'low' | 'medium' | 'high' | 'max';
+  thinking?: 'enabled' | 'disabled';
+  thinkingLevel?: 'low' | 'high';
   price: L4dPrice;
   independentBilling: true;
   separateCredential: true;
 };
 
 export type L4dFormalFreeze = {
-  schemaVersion: 'jx-narrative-l4d-freeze-v2';
+  schemaVersion: 'jx-narrative-l4d-freeze-v3';
   status: 'FROZEN_BEFORE_LIVE';
   freezeId: string;
   frozenAt: string;
@@ -85,10 +104,12 @@ export type L4dFormalFreeze = {
   maxPromptChars: number;
   budget: {
     currency: 'CNY';
-    totalCny: number;
-    generationCny: number;
-    runtimeAuditCny: number;
-    evaluationAuditCny: number;
+    totalCny: number | null;
+    totalUnlimited: boolean;
+    generationCny: number | null;
+    runtimeAuditCny: number | null;
+    evaluationAuditCny: number | null;
+    providers: Record<string, L4dFreezeProviderBudget>;
     maxCalls: { total: number; generation: number; runtimeAudit: number; evaluationAudit: number };
   };
   plan: { mainGenerations: number; maxRepairs: number; runtimeAuditCallsEstimate: number; evaluationAuditCalls: number };
@@ -148,6 +169,8 @@ function freezeModelFromModel(model: L4dModel, slot: 'M1' | 'M2', family: string
     slot,
     id: model.id,
     family,
+    provider: model.provider,
+    budget: { ...model.budget },
     protocol: model.protocol,
     baseUrl: model.baseUrl,
     keyEnv: model.keyEnv,
@@ -156,6 +179,9 @@ function freezeModelFromModel(model: L4dModel, slot: 'M1' | 'M2', family: string
     servedModel,
     temperature: model.temperature ?? null,
     topP: model.top_p ?? null,
+    ...(model.reasoning ? { reasoning: model.reasoning } : {}),
+    ...(model.thinking ? { thinking: model.thinking } : {}),
+    ...(model.thinkingLevel ? { thinkingLevel: model.thinkingLevel } : {}),
     price: { ...model.price },
   };
 }
@@ -171,7 +197,7 @@ export function actualModelRow(input: {
 
 export function verifyFormalFreeze(freeze: L4dFormalFreeze, actual: L4dFormalActual): string[] {
   const errors: string[] = [];
-  if (freeze.schemaVersion !== 'jx-narrative-l4d-freeze-v2') errors.push('FREEZE_SCHEMA');
+  if (freeze.schemaVersion !== 'jx-narrative-l4d-freeze-v3') errors.push('FREEZE_SCHEMA');
   if (freeze.status !== 'FROZEN_BEFORE_LIVE') errors.push('FREEZE_STATUS');
   if (!freeze.freezeId.trim()) errors.push('FREEZE_ID');
   if (!freeze.approvedBy.trim()) errors.push('APPROVER_REQUIRED');
@@ -202,8 +228,18 @@ export function verifyFormalFreeze(freeze: L4dFormalFreeze, actual: L4dFormalAct
   if (!sameJson(freeze.models, actual.models)) errors.push('MODEL_CONFIG');
   const families = new Set(freeze.models.map(model => model.family));
   if (families.size !== freeze.models.length) errors.push('MODEL_FAMILIES_NOT_DISTINCT');
+  const providers = new Set(freeze.models.map(model => model.provider));
+  if (providers.size !== freeze.models.length) errors.push('MODEL_PROVIDERS_NOT_DISTINCT');
+  const m1 = freeze.models.find(model => model.slot === 'M1');
+  const m2 = freeze.models.find(model => model.slot === 'M2');
+  if (!m1 || !m2 || m1.provider !== 'openai' || m2.provider !== 'deepseek') errors.push('PROVIDER_SLOT_MISMATCH');
+  if (m1 && (m1.budget.unlimited || m1.budget.maxCny === null || m1.budget.maxCny <= 0 || m1.budget.maxCny > 5)) errors.push('M1_BUDGET_INVALID');
+  if (m2 && (!m2.budget.unlimited || m2.budget.maxCny !== null)) errors.push('M2_BUDGET_INVALID');
   if (!freeze.auditor.family.trim() || families.has(freeze.auditor.family)) errors.push('AUDITOR_NOT_INDEPENDENT_FAMILY');
-  if (freeze.auditor.independentBilling !== true || freeze.auditor.separateCredential !== true) errors.push('AUDITOR_BILLING_SEPARATION');
+  if (freeze.auditor.provider !== 'google') errors.push('AUDITOR_PROVIDER');
+  if (providers.has(freeze.auditor.provider)) errors.push('AUDITOR_PROVIDER_NOT_DISTINCT');
+  if (freeze.auditor.budget.unlimited || freeze.auditor.budget.maxCny === null || freeze.auditor.budget.maxCny <= 0 || freeze.auditor.budget.maxCny > 5) errors.push('AUDITOR_BUDGET_INVALID');
+  if (!freeze.auditor.independentBilling || freeze.auditor.independentBilling !== true || freeze.auditor.separateCredential !== true) errors.push('AUDITOR_BILLING_SEPARATION');
   if (!sameJson(freeze.auditor, actual.auditor)) errors.push('AUDITOR_CONFIG');
   if (!sameJson(freeze.arms, actual.arms)) errors.push('ARMS');
   if (new Set(freeze.arms).size !== freeze.arms.length) errors.push('ARMS_DUPLICATE');
@@ -212,10 +248,39 @@ export function verifyFormalFreeze(freeze: L4dFormalFreeze, actual: L4dFormalAct
   if (freeze.maxOutputTokens !== actual.maxOutputTokens) errors.push('MAX_OUTPUT_TOKENS');
   if (freeze.maxPromptChars !== actual.maxPromptChars) errors.push('MAX_PROMPT_CHARS');
   if (!sameJson(freeze.budget, actual.budget)) errors.push('BUDGET');
-  if (!(freeze.budget.totalCny > 0)) errors.push('TOTAL_BUDGET_REQUIRED');
-  for (const key of ['generationCny', 'runtimeAuditCny', 'evaluationAuditCny'] as const) {
-    if (!(freeze.budget[key] >= 0) || freeze.budget[key] > freeze.budget.totalCny) errors.push(`PHASE_BUDGET:${key}`);
+  if (freeze.budget.currency !== 'CNY') errors.push('BUDGET_CURRENCY');
+  if (freeze.budget.totalUnlimited) {
+    if (freeze.budget.totalCny !== null) errors.push('TOTAL_BUDGET_UNLIMITED_SHAPE');
+  } else if (!(freeze.budget.totalCny !== null && freeze.budget.totalCny > 0)) {
+    errors.push('TOTAL_BUDGET_REQUIRED');
   }
+  for (const key of ['generationCny', 'runtimeAuditCny', 'evaluationAuditCny'] as const) {
+    const value = freeze.budget[key];
+    if (value !== null && (!(value >= 0) || (freeze.budget.totalCny !== null && value > freeze.budget.totalCny))) {
+      errors.push(`PHASE_BUDGET:${key}`);
+    }
+  }
+  const providerBudgets = Object.values(freeze.budget.providers);
+  if (providerBudgets.length !== 3) errors.push('PROVIDER_BUDGET_COUNT');
+  if (providerBudgets.filter(budget => budget.unlimited).length !== 1) errors.push('PROVIDER_UNLIMITED_COUNT');
+  for (const [provider, budget] of Object.entries(freeze.budget.providers)) {
+    if (budget.maxCalls !== null && (!Number.isSafeInteger(budget.maxCalls) || budget.maxCalls < 0)) {
+      errors.push(`PROVIDER_CALL_BUDGET_INVALID:${provider}`);
+    }
+    if (budget.unlimited) {
+      if (budget.maxCny !== null) errors.push(`PROVIDER_BUDGET_INVALID:${provider}`);
+    } else if (budget.maxCny === null || !Number.isFinite(budget.maxCny) || !(budget.maxCny > 0)) {
+      errors.push(`PROVIDER_BUDGET_INVALID:${provider}`);
+    }
+  }
+  for (const model of freeze.models) {
+    if (!sameJson(model.budget, freeze.budget.providers[model.provider])) errors.push(`MODEL_PROVIDER_BUDGET:${model.slot}`);
+  }
+  if (!sameJson(freeze.auditor.budget, freeze.budget.providers[freeze.auditor.provider])) errors.push('AUDITOR_PROVIDER_BUDGET');
+  const googleBudget = freeze.budget.providers.google;
+  const auditPhases = [freeze.budget.runtimeAuditCny, freeze.budget.evaluationAuditCny].filter((value): value is number => value !== null);
+  if (googleBudget?.maxCny !== null && googleBudget?.maxCny !== undefined
+    && auditPhases.reduce((sum, value) => sum + value, 0) > googleBudget.maxCny) errors.push('PROVIDER_BUDGET_PHASE_SUM');
   if (!Number.isSafeInteger(freeze.budget.maxCalls.total) || freeze.budget.maxCalls.total < 1) errors.push('MAX_CALLS_TOTAL');
   const plannedCalls = freeze.plan.mainGenerations + freeze.plan.maxRepairs + freeze.plan.runtimeAuditCallsEstimate + freeze.plan.evaluationAuditCalls;
   if (freeze.experimentKind !== 'LONG_TRACKS'

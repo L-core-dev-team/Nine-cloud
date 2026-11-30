@@ -9,10 +9,13 @@ import { createProviderTransport, type ProviderConfig } from '@jiuxiao/domain/pr
 import type { SemanticAuditor, SemanticClaim } from '../semantic.js';
 import type { NarrativePromptState } from '../types.js';
 import type { CallRecorder } from './l4d-recording.js';
+import type { L4dProviderBudget } from './l4d-recording.js';
 
 export type L4dAuditorConfig = ProviderConfig & {
   modelVersion: string;
   maxOutputTokens: number;
+  provider?: string;
+  budget?: Omit<L4dProviderBudget, 'spentCny' | 'sentCalls'>;
 };
 
 export type L4dAuditor = {
@@ -37,7 +40,7 @@ export function createModelSemanticAuditor(options: {
     options.fetchImpl ?? options.recorder.fetch,
   );
   return async input => {
-    options.recorder.beginPhase('runtime-semantic-audit');
+    options.recorder.beginPhase('runtime-semantic-audit', undefined, options.config.provider);
     const prompt = buildAuditorPrompt(input.state, input.prose);
     const output = await transport({ mode: 'legacy', prompt, maxOutputTokens: options.config.maxOutputTokens }, input.signal ?? new AbortController().signal);
     return parseClaims(output.text);

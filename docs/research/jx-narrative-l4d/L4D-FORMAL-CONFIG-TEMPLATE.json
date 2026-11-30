@@ -1,8 +1,8 @@
 {
   "templateStatus": "NOT_RUNNABLE_TEMPLATE — copy to a private path, replace every <...>, obtain independent approval, then pin its SHA",
-  "schemaVersion": "jx-narrative-l4d-freeze-v2",
+  "schemaVersion": "jx-narrative-l4d-freeze-v3",
   "status": "DRAFT_TEMPLATE",
-  "freezeId": "l4d2-formal-24-template",
+  "freezeId": "l4d3-formal-24-template",
   "frozenAt": "<ISO-8601-UTC>",
   "operator": "<independent-operator>",
   "approvedBy": "<independent-approver-not-operator>",
@@ -31,33 +31,38 @@
       "apps/api/src/narrative-engine/experiment/l4d-runner.ts",
       "apps/api/src/narrative-engine/experiment/l4d-freeze.ts",
       "apps/api/src/narrative-engine/experiment/l4d-gate.ts",
-      "apps/api/src/narrative-engine/experiment/l4d-semantic-auditor.ts"
+      "apps/api/src/narrative-engine/experiment/l4d-semantic-auditor.ts",
+      "apps/api/scripts/narrative-engine/l4d-run.ts",
+      "packages/domain/src/provider-http.ts",
+      "packages/domain/src/provider-protocol.ts"
     ],
     "runnerSourceSha256": "<sha256 of path:sha rows>"
   },
   "preregistration": {
     "path": "docs/research/jx-narrative-l4d/L4D-PREREGISTRATION.md",
-    "sha256": "<L4D-PREREG-v2-SHA>",
-    "version": "L4D-PREREG-v2"
+    "sha256": "cbcc8b265e73542a7349a5ded47765614e05a071343065bac0c2edb7e188bc00",
+    "version": "L4D-PREREG-v3"
   },
   "models": [
     {
       "slot": "M1",
-      "id": "claude-opus-5-5",
-      "family": "anthropic",
-      "protocol": "anthropic-messages",
-      "baseUrl": "https://api.anthropic.com/v1",
+      "id": "openai-gpt-6-luna",
+      "family": "openai",
+      "provider": "openai",
+      "budget": { "maxCny": 5, "maxCalls": null, "unlimited": false },
+      "protocol": "openai-chat",
+      "baseUrl": "https://api.openai.com/v1",
       "keyEnv": "NARRATIVE_KEY_L4D_M1",
-      "model": "claude-opus-5-5",
-      "modelVersion": "claude-opus-5-5",
-      "servedModel": "claude-opus-5-5",
+      "model": "gpt-6-luna",
+      "modelVersion": "gpt-6-luna",
+      "servedModel": "gpt-6-luna",
       "temperature": null,
       "topP": null,
+      "reasoning": "none",
       "price": {
-        "inputCnyPerMTok": 26.832,
-        "outputCnyPerMTok": 134.16,
-        "cachedInputCnyPerMTok": 1.3416,
-        "sourceUrl": "https://docs.claude.com/en/docs/about-claude/pricing",
+        "inputCnyPerMTok": 0.6708,
+        "outputCnyPerMTok": 3.354,
+        "sourceUrl": "https://developers.openai.com/api/docs/pricing",
         "verifiedOn": "2026-11-30"
       }
     },
@@ -65,35 +70,42 @@
       "slot": "M2",
       "id": "deepseek-flash",
       "family": "deepseek",
+      "provider": "deepseek",
+      "budget": { "maxCny": null, "maxCalls": null, "unlimited": true },
       "protocol": "openai-chat",
       "baseUrl": "https://api.deepseek.com",
       "keyEnv": "NARRATIVE_KEY_L4D_M2",
       "model": "deepseek-flash",
       "modelVersion": "DeepSeek-V4.1-Flash-1017",
       "servedModel": "DeepSeek-V4.1-Flash-1017",
-      "temperature": 0.7,
-      "topP": 0.9,
+      "temperature": null,
+      "topP": null,
+      "thinking": "enabled",
       "price": {
-        "inputCnyPerMTok": 2,
-        "outputCnyPerMTok": 8,
-        "cachedInputCnyPerMTok": 0.04,
-        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
+        "inputCnyPerMTok": 2.0124,
+        "outputCnyPerMTok": 8.0496,
+        "cachedInputCnyPerMTok": 0.040248,
+        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing/",
         "verifiedOn": "2026-11-30"
       }
     }
   ],
   "auditor": {
-    "model": "gemini-3.8-flash",
-    "modelVersion": "gemini-3.8-flash",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite",
     "family": "google",
+    "provider": "google",
+    "budget": { "maxCny": 5, "maxCalls": null, "unlimited": false },
     "protocol": "gemini-content",
     "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
     "keyEnv": "NARRATIVE_KEY_L4D_AUDITOR",
-    "maxOutputTokens": 800,
+    "maxOutputTokens": 512,
+    "temperature": 0,
+    "thinkingLevel": "low",
     "price": {
-      "inputCnyPerMTok": 5.031,
-      "outputCnyPerMTok": 25.155,
-      "cachedInputCnyPerMTok": 0.5031,
+      "inputCnyPerMTok": 1.677,
+      "outputCnyPerMTok": 10.062,
+      "cachedInputCnyPerMTok": 0.1677,
       "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
       "verifiedOn": "2026-11-30"
     },
@@ -107,10 +119,16 @@
   "maxPromptChars": 80000,
   "budget": {
     "currency": "CNY",
-    "totalCny": 130,
-    "generationCny": 100,
-    "runtimeAuditCny": 10,
-    "evaluationAuditCny": 20,
+    "totalCny": null,
+    "totalUnlimited": true,
+    "generationCny": null,
+    "runtimeAuditCny": 2.5,
+    "evaluationAuditCny": 2.5,
+    "providers": {
+      "openai": { "maxCny": 5, "maxCalls": null, "unlimited": false },
+      "deepseek": { "maxCny": null, "maxCalls": null, "unlimited": true },
+      "google": { "maxCny": 5, "maxCalls": null, "unlimited": false }
+    },
     "maxCalls": {
       "total": 660,
       "generation": 300,
@@ -132,5 +150,5 @@
     "vfinalSealed": true,
     "access": "DEV_THEN_SEALED_FINAL"
   },
-  "note": "Template only. No task text, labels, keys or secrets. Replace all placeholders and obtain independent approval before pinning the freeze SHA."
+  "note": "Template only. No task text, labels, keys or secrets. Replace all placeholders and obtain independent approval before pinning the freeze SHA. M1 is a low-cost cross-family reference, not a Claude-equivalent claim."
 }

@@ -87,9 +87,24 @@ if (flag('live')) {
   if (!raw.price) throw new Error('L4D_AUDITOR_PRICE_REQUIRED');
   const maxCost = Number(value('max-cost') ?? '0');
   if (!Number.isFinite(maxCost) || maxCost <= 0) throw new Error('L4D_AUDITOR_BUDGET_REQUIRED');
+  if (!raw.provider || !raw.budget) throw new Error('L4D_AUDITOR_PROVIDER_BUDGET_REQUIRED');
   recorder = createCallRecorder({
     price: raw.price,
     maxCostCny: maxCost,
+    provider: raw.provider,
+    ledger: {
+      spentCny: 0,
+      sentCalls: 0,
+      maxTotalCny: maxCost,
+      maxCalls: null,
+      providers: {
+        [raw.provider]: {
+          ...raw.budget,
+          spentCny: 0,
+          sentCalls: 0,
+        },
+      },
+    },
     now: () => new Date(),
   });
   budget = maxCost;

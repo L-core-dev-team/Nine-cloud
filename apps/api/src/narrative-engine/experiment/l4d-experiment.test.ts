@@ -42,12 +42,19 @@ function common(dir: string): Parameters<typeof runL4dExperiment>[0] {
     blindKeyPath: join(dir, 'blind.json'),
     maxOutputTokens: 700,
     maxCostCny: 0,
+    maxTotalCostCny: 0,
+    providerBudgets: {
+      'mock-strong': { maxCny: 1000, maxCalls: null, unlimited: false },
+      'mock-cheap': { maxCny: 1000, maxCalls: null, unlimited: false },
+      'mock-auditor': { maxCny: 1000, maxCalls: null, unlimited: false },
+    },
     runtimeAuditBudgetCny: 0,
     evaluationAuditBudgetCny: 0,
     codeCommit: '164b648',
     operator: 'test',
     auditorModel: MOCK_AUDITOR_CONFIG.modelVersion,
     auditorPrice: MOCK_PRICE,
+    auditorProvider: 'mock-auditor',
     fetchImpl: mockFetch,
     runtimeAuditorFactory: ({ recorder }) => createModelSemanticAuditor({ config: MOCK_AUDITOR_CONFIG, env, recorder }),
     evaluationAuditorFactory: ({ recorder }) => createModelSemanticAuditor({ config: MOCK_AUDITOR_CONFIG, env, recorder }),
@@ -141,6 +148,13 @@ describe('L4d experiment runner', () => {
     const journal = JSON.parse(await readFile(join(dir, 'journal.json'), 'utf8')) as { rows: Record<string, { status: string; calls: unknown[] }> };
     expect(Object.values(journal.rows)[0]?.status).toBe('NOT_SENT');
     expect(Object.values(journal.rows)[0]?.calls).toHaveLength(1);
+  });
+
+  it('rejects a non-finite price before any network call', async () => {
+    const dir = await tempDir();
+    const priced = { ...MOCK_MODELS[0]!, price: { ...MOCK_PRICE, inputCnyPerMTok: Number.NaN } };
+    await expect(runL4dExperiment({ ...common(dir), models: [priced], arms: ['A'] }))
+      .rejects.toThrow('L4D_PRICE_INVALID');
   });
 
   it('passes the frozen fixture through the auditor metrics', async () => {

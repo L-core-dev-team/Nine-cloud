@@ -112,7 +112,7 @@ soft 指标单独报告，不与 hard 混池；合法框架上的 soft advisory 
 ## 7. 真实模型验证流程
 
 1. 冻结本验证集 SHA；验证期间不得增删用例或改预期标签。V-dev 与 V-final 必须分开：V-dev 只用于有限调试，V-final 只在 auditor 配置冻结后跑一次。
-2. 使用独立于生成模型的 auditor 模型与独立 API Key；每次调用走独立 recorder 与独立预算。推荐 `gemini-3.8-flash`（Google 家族，与 Anthropic/DeepSeek 生成模型不同）；具体配置见 `L4D-AUDITOR-CANDIDATE.json`。
+2. 使用独立于生成模型的 auditor 模型与独立 API Key；每次调用走独立 recorder 与独立预算。L4d.3 推荐 `gemini-3.1-flash-lite`（Google 家族，与 OpenAI/DeepSeek 生成模型不同），具体配置与阈值见 `L4D-AUDITOR-CANDIDATE.json`；若最低成本模型达不到本文件 §5 的预注册门槛，报告失败并停，不得降低阈值。
 3. 运行两次（建议不同日期/不同实例），保存每次 claims、violations、原始响应 hash、usage、费用。V-dev 可跑两次；V-final 只跑一次 sealed，不得用 V-final 反复调参。
 4. 由不参与实现的人核对所有 FP/FN 样本；不得只看汇总。
 5. 输出：

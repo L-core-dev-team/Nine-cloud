@@ -1,5 +1,6 @@
 # L4d.2 交接：独立运行者入口
 
+> **历史基线：L4d.2（Claude + DeepSeek + Gemini）。当前执行入口是 [`L4D3-HANDOFF.md`](L4D3-HANDOFF.md)；本文的 Claude 凭据、¥130 预算和旧冻结候选不适用于 L4d.3。**
 > 接收对象：独立运行者 / 独立批准者。实现方已完成零成本准备，不冒充独立审查员。
 > 先读 [`L4D2-INTEGRATION-REPORT.md`](L4D2-INTEGRATION-REPORT.md)、[`L4D2-ADMISSION-AUDIT.md`](L4D2-ADMISSION-AUDIT.md)、[`L4D-RUNBOOK.md`](L4D-RUNBOOK.md)。
 

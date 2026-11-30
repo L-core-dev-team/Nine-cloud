@@ -38,6 +38,7 @@ import {
   type L4dBudgetLedger,
   type L4dCallRecord,
   type L4dPrice,
+  type L4dProviderBudget,
 } from './l4d-recording.js';
 
 export type L4dMode = 'main' | 'long';
@@ -148,6 +149,8 @@ export type L4dModel = ProviderConfig & {
   id: string;
   modelVersion: string;
   price: L4dPrice;
+  provider: string;
+  budget: Omit<L4dProviderBudget, 'spentCny' | 'sentCalls'>;
 };
 
 export type L4dRunnerOptions = {
@@ -166,6 +169,8 @@ export type L4dRunnerOptions = {
   maxCostCny: number | null;
   /** Global ceiling across generation, repair, runtime audit and evaluation. */
   maxTotalCostCny?: number | null;
+  /** Per-provider ceilings; a missing provider is rejected before transport. */
+  providerBudgets?: Readonly<Record<string, Omit<L4dProviderBudget, 'spentCny' | 'sentCalls'>>>;
   maxTotalCalls?: number | null;
   /** Optional phase call ceilings; resumed rows are subtracted before the recorder. */
   maxGenerationCalls?: number | null;
@@ -183,6 +188,8 @@ export type L4dRunnerOptions = {
   evaluationAuditorFactory?: (input: { model: L4dModel; recorder: CallRecorder }) => SemanticAuditor;
   auditorModel: string;
   auditorPrice: L4dPrice;
+  /** Provider key for the auditor; used by per-provider budgets. */
+  auditorProvider?: string;
   /** Formal/pilot runs must pass a gate that verifies the frozen manifest first. */
   formalGate?: () => string[];
   /** Long-trajectory tracks; ignored in main mode. */
@@ -235,8 +242,26 @@ export async function runL4dExperiment(options: L4dRunnerOptions): Promise<L4dRu
   if (options.models.length === 0) throw new Error('L4D_MODELS_EMPTY');
   if (new Set(options.models.map(model => model.id)).size !== options.models.length) throw new Error('L4D_MODELS_DUPLICATE');
   for (const model of options.models) {
-    if (model.price.inputCnyPerMTok < 0 || model.price.outputCnyPerMTok < 0) throw new Error('L4D_PRICE_INVALID');
+    if (![model.price.inputCnyPerMTok, model.price.outputCnyPerMTok].every(value => Number.isFinite(value) && value >= 0)) {
+      throw new Error('L4D_PRICE_INVALID');
+    }
+    if (model.price.cachedInputCnyPerMTok !== undefined
+      && (!Number.isFinite(model.price.cachedInputCnyPerMTok) || model.price.cachedInputCnyPerMTok < 0)) {
+      throw new Error('L4D_PRICE_INVALID');
+    }
     if (!model.keyEnv.startsWith('NARRATIVE_KEY_')) throw new Error('L4D_KEY_ENV_INVALID');
+    if (!model.provider?.trim()) throw new Error('L4D_PROVIDER_REQUIRED');
+    if (model.budget.unlimited && model.budget.maxCny !== null) throw new Error('L4D_PROVIDER_BUDGET_INVALID');
+    if (!model.budget.unlimited
+      && (model.budget.maxCny === null || !Number.isFinite(model.budget.maxCny) || model.budget.maxCny < 0)) {
+      throw new Error('L4D_PROVIDER_BUDGET_INVALID');
+    }
+    if (model.budget.maxCalls !== null && (!Number.isSafeInteger(model.budget.maxCalls) || model.budget.maxCalls < 0)) {
+      throw new Error('L4D_PROVIDER_BUDGET_INVALID');
+    }
+  }
+  if (![options.auditorPrice.inputCnyPerMTok, options.auditorPrice.outputCnyPerMTok].every(value => Number.isFinite(value) && value >= 0)) {
+    throw new Error('L4D_PRICE_INVALID');
   }
   if (!/^[0-9a-f]{7,40}$/.test(options.codeCommit)) throw new Error('L4D_CODE_COMMIT_INVALID');
   if (!options.operator.trim()) throw new Error('L4D_OPERATOR_REQUIRED');
@@ -371,12 +396,14 @@ export async function runL4dExperiment(options: L4dRunnerOptions): Promise<L4dRu
       const message = error instanceof Error ? error.message : 'UNKNOWN';
       const last = recorder.last();
       if (last?.status === 'NOT_SENT') {
+        const gateCode = last.error ?? 'L4D_BUDGET_STOP_BEFORE_CALL';
+        const stopCode = gateCode.startsWith('L4D_PROVIDER_') ? gateCode : 'L4D_BUDGET_STOP_BEFORE_CALL';
         row.status = 'NOT_SENT';
-        row.error = 'L4D_BUDGET_STOP_BEFORE_CALL';
+        row.error = gateCode;
         row.calls = recorder.calls.slice(callStart);
         row.finishedAt = nowIso(options.now);
         await persist(options.journalPath, journal);
-        await stop('L4D_BUDGET_STOP_BEFORE_CALL', last.error);
+        await stop(stopCode, gateCode);
       }
       if (message === 'L4D_MODEL_MISMATCH' || message === 'L4D_MODEL_UNVERIFIED' || message === 'L4D_COST_UNKNOWN' || message === 'L4D_AUDIT_COST_UNKNOWN' || message === 'L4D_PROVIDER_INVALID') {
         row.status = message === 'L4D_MODEL_MISMATCH' ? 'MODEL_MISMATCH'
@@ -626,12 +653,14 @@ async function runLongExperiment(options: L4dRunnerOptions, arms: readonly L4dAr
       const message = error instanceof Error ? error.message : 'UNKNOWN';
       const last = recorder.last();
       if (last?.status === 'NOT_SENT') {
+        const gateCode = last.error ?? 'L4D_BUDGET_STOP_BEFORE_CALL';
+        const stopCode = gateCode.startsWith('L4D_PROVIDER_') ? gateCode : 'L4D_BUDGET_STOP_BEFORE_CALL';
         row.status = 'NOT_SENT';
-        row.error = 'L4D_BUDGET_STOP_BEFORE_CALL';
+        row.error = gateCode;
         row.calls = recorder.calls.slice(callStart);
         row.finishedAt = nowIso(options.now);
         await persist(options.journalPath, journal);
-        await stop('L4D_BUDGET_STOP_BEFORE_CALL', last.error);
+        await stop(stopCode, gateCode);
       }
       if (message === 'L4D_MODEL_MISMATCH' || message === 'L4D_MODEL_UNVERIFIED' || message === 'L4D_COST_UNKNOWN' || message === 'L4D_AUDIT_COST_UNKNOWN' || message === 'L4D_PROVIDER_INVALID') {
         row.status = message === 'L4D_MODEL_MISMATCH' ? 'MODEL_MISMATCH'
@@ -725,16 +754,35 @@ function buildBinding(options: L4dRunnerOptions, arms: readonly L4dArm[], sample
     samples,
     models: options.models.map(model => ({
       id: model.id,
+      provider: model.provider,
+      budget: model.budget,
       protocol: model.protocol,
       baseUrl: model.baseUrl,
       model: model.model,
       modelVersion: model.modelVersion,
       temperature: model.temperature ?? null,
       topP: model.top_p ?? null,
+      reasoning: model.reasoning ?? null,
+      thinking: model.thinking ?? null,
+      thinkingLevel: model.thinkingLevel ?? null,
       price: model.price,
     })),
+    auditor: {
+      model: options.auditorModel,
+      provider: options.auditorProvider ?? null,
+      price: options.auditorPrice,
+    },
     maxOutputTokens: options.maxOutputTokens,
     maxPromptChars: options.maxPromptChars ?? 80_000,
+    maxCostCny: options.maxCostCny,
+    maxTotalCostCny: options.maxTotalCostCny ?? null,
+    providerBudgets: options.providerBudgets ?? null,
+    maxTotalCalls: options.maxTotalCalls ?? null,
+    maxGenerationCalls: options.maxGenerationCalls ?? null,
+    maxRuntimeAuditCalls: options.maxRuntimeAuditCalls ?? null,
+    maxEvaluationAuditCalls: options.maxEvaluationAuditCalls ?? null,
+    runtimeAuditBudgetCny: options.runtimeAuditBudgetCny,
+    evaluationAuditBudgetCny: options.evaluationAuditBudgetCny,
     promptTemplateHash: promptTemplateHash(),
     longTracksSha256: options.mode === 'long' ? sha256(JSON.stringify(options.longTracks ?? [])) : null,
   };
@@ -826,7 +874,7 @@ async function generateRow(
   }
   const state = projectNarrativeState(plan.task.world, plan.task.scene);
   if (!config.useEngine) {
-    recorder.beginPhase('main-generation', plan.model.price);
+    recorder.beginPhase('main-generation', plan.model.price, plan.model.provider);
     const baseline = providerAdapter(plan.model, options.env, recorder.fetch);
     const input = buildBaselineRoleInput(withPriorContext(plan.task, context?.prior ?? []), options.maxOutputTokens);
     const output = await baseline(input, new AbortController().signal);
@@ -856,7 +904,7 @@ async function generateRow(
   const engine = new NarrativeEngine({
     provider,
     repairer,
-    ...(runtimeAuditor ? { semanticAuditor: wrapAuditor(runtimeAuditor, runtimeRecorder) } : {}),
+    ...(runtimeAuditor ? { semanticAuditor: wrapAuditor(runtimeAuditor, runtimeRecorder, options.auditorProvider) } : {}),
     memory,
     maxOutputTokens: options.maxOutputTokens,
     maxProviderCalls: 2,
@@ -932,16 +980,16 @@ function findTask(options: L4dRunnerOptions, taskId: string): L4dTask | undefine
     ?? options.longTracks?.flatMap(track => track.tasks).find(task => task.taskId === taskId);
 }
 
-function createSceneProvider(model: ProviderConfig, recorder: CallRecorder, env: Record<string, string | undefined>, price: L4dPrice): SceneProvider {
+function createSceneProvider(model: L4dModel, recorder: CallRecorder, env: Record<string, string | undefined>, price: L4dPrice): SceneProvider {
   const transport = createProviderTransport(model, env, recorder.fetch);
   return async input => {
-    recorder.beginPhase('main-generation', price);
+    recorder.beginPhase('main-generation', price, model.provider);
     return transport({ mode: 'legacy', prompt: input.prompt, maxOutputTokens: input.maxOutputTokens }, input.signal ?? new AbortController().signal);
   };
 }
 
 function createRepairer(
-  model: ProviderConfig,
+  model: L4dModel,
   recorder: CallRecorder,
   env: Record<string, string | undefined>,
   maxPromptChars: number,
@@ -962,14 +1010,14 @@ function createRepairer(
       '仍然按 <prose> 与 <trace> 输出。',
     ].join('\n');
     if (prompt.length > maxPromptChars) throw new Error('L4D_REPAIR_PROMPT_TOO_LARGE');
-    recorder.beginPhase('repair', price);
+    recorder.beginPhase('repair', price, model.provider);
     return transport({ mode: 'legacy', prompt, maxOutputTokens: input.maxOutputTokens }, input.signal ?? new AbortController().signal);
   };
 }
 
-function wrapAuditor(auditor: SemanticAuditor, recorder: CallRecorder): SemanticAuditor {
+function wrapAuditor(auditor: SemanticAuditor, recorder: CallRecorder, provider?: string): SemanticAuditor {
   return async input => {
-    recorder.beginPhase('runtime-semantic-audit');
+    recorder.beginPhase('runtime-semantic-audit', undefined, provider);
     return auditor(input);
   };
 }
@@ -1009,7 +1057,7 @@ async function evaluateAndPersist(
     model: options.models.find(model => model.id === row.modelId)!,
     recorder,
   });
-  recorder.beginPhase('evaluation-audit');
+  recorder.beginPhase('evaluation-audit', undefined, options.auditorProvider);
   const start = recorder.calls.length;
   const claims = await auditor({ state: projectForNarrator(state), prose: row.output.prose });
   const violations = compareSemanticClaims(claims, {
@@ -1079,12 +1127,46 @@ function remainingCalls(max: number | null | undefined, used: number): number | 
 function createLedger(journal: L4dJournal, options: L4dRunnerOptions): L4dBudgetLedger {
   const costs = journal.costs;
   const sentCalls = costs.generationCalls + costs.runtimeAuditCalls + costs.evaluationAuditCalls;
+  const usage = providerUsageFromJournal(journal, options);
+  const providers: Record<string, L4dProviderBudget> = {};
+  for (const [provider, limit] of Object.entries(options.providerBudgets ?? {})) {
+    providers[provider] = {
+      ...limit,
+      spentCny: usage[provider]?.costCny ?? 0,
+      sentCalls: usage[provider]?.calls ?? 0,
+    };
+  }
   return {
     spentCny: costs.totalCny,
     sentCalls,
     maxTotalCny: options.maxTotalCostCny ?? null,
     maxCalls: options.maxTotalCalls ?? null,
+    providers,
   };
+}
+
+function providerUsageFromJournal(
+  journal: L4dJournal,
+  options: L4dRunnerOptions,
+): Record<string, { costCny: number; calls: number }> {
+  const usage: Record<string, { costCny: number; calls: number }> = {};
+  const add = (provider: string | null | undefined, calls: readonly L4dCallRecord[] | undefined) => {
+    if (!provider || !calls) return;
+    const bucket = usage[provider] ?? { costCny: 0, calls: 0 };
+    for (const call of calls) {
+      if (call.status === 'NOT_SENT') continue;
+      bucket.calls += 1;
+      bucket.costCny += call.costCny ?? 0;
+    }
+    usage[provider] = bucket;
+  };
+  for (const row of Object.values(journal.rows)) {
+    const model = options.models.find(entry => entry.id === row.modelId);
+    for (const call of row.calls ?? []) add(call.provider ?? model?.provider, [call]);
+    for (const call of row.runtimeCalls ?? []) add(call.provider ?? options.auditorProvider, [call]);
+    for (const call of row.evaluation?.calls ?? []) add(call.provider ?? options.auditorProvider, [call]);
+  }
+  return usage;
 }
 
 function lcg(seed: string): () => number {

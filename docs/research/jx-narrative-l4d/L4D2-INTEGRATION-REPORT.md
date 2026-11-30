@@ -1,5 +1,6 @@
 # L4d.2 双侧成果接续报告
 
+> **历史基线：L4d.2。当前模型槽位、预算与冻结已由 L4d.3 取代；以 [`L4D3-ENGINEERING-REPORT.md`](L4D3-ENGINEERING-REPORT.md) 和 [`L4D3-HANDOFF.md`](L4D3-HANDOFF.md) 为准。**
 > 范围：JX-NARRATIVE L4d.2。仅做零成本工程准备、独立题库接收、无损适配、实验有效性修复、冻结/预算门禁、外部 V 集入口与成本估算；未发起付费调用，未合并、未部署、未改生产默认。
 > 本文不含题面、事实核验答案、V-final 正文、臂映射、原始 journal 或密钥。
 

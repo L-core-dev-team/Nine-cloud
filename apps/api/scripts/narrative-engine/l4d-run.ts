@@ -1,7 +1,7 @@
 /**
  * L4d experiment CLI.
  *
- * Mock mode is zero-cost. Formal/pilot/long mode requires a frozen v2 manifest,
+ * Mock mode is zero-cost. Formal/pilot/long mode requires a frozen v3 manifest,
  * an externally pinned freeze SHA, a manifest, V-dev/V-final hashes, explicit
  * budgets and a clean worktree. The gate runs before any provider transport.
  */
@@ -26,6 +26,7 @@ import {
   type L4dFormalMode,
   type L4dFreezeAuditor,
   type L4dFreezeModel,
+  type L4dFreezeProviderBudget,
 } from '../../src/narrative-engine/experiment/l4d-gate.js';
 
 const repoRoot = resolve(fileURLToPath(new URL('../../../../', import.meta.url)));
@@ -66,6 +67,11 @@ async function runMock(): Promise<void> {
     maxPromptChars: Number(value('max-prompt') ?? '80000'),
     maxCostCny: 0,
     maxTotalCostCny: 0,
+    providerBudgets: {
+      'mock-strong': { maxCny: 1000, maxCalls: null, unlimited: false },
+      'mock-cheap': { maxCny: 1000, maxCalls: null, unlimited: false },
+      'mock-auditor': { maxCny: 1000, maxCalls: null, unlimited: false },
+    },
     maxTotalCalls: null,
     runtimeAuditBudgetCny: 0,
     evaluationAuditBudgetCny: 0,
@@ -75,8 +81,9 @@ async function runMock(): Promise<void> {
     fetchImpl: mockFetch,
     auditorModel: MOCK_AUDITOR_CONFIG.modelVersion,
     auditorPrice: MOCK_PRICE,
-    runtimeAuditorFactory: ({ recorder }) => createModelSemanticAuditor({ config: MOCK_AUDITOR_CONFIG, env: { ...process.env, NARRATIVE_KEY_L4D_MOCK: 'mock-auditor-key' }, recorder }),
-    evaluationAuditorFactory: ({ recorder }) => createModelSemanticAuditor({ config: MOCK_AUDITOR_CONFIG, env: { ...process.env, NARRATIVE_KEY_L4D_MOCK: 'mock-auditor-key' }, recorder }),
+    auditorProvider: 'mock-auditor',
+    runtimeAuditorFactory: ({ recorder }) => createModelSemanticAuditor({ config: MOCK_AUDITOR_CONFIG, env: { ...process.env, NARRATIVE_KEY_L4D_MOCK: 'mock-auditor-key', NARRATIVE_KEY_L4D_AUDITOR: 'mock-auditor-key' }, recorder }),
+    evaluationAuditorFactory: ({ recorder }) => createModelSemanticAuditor({ config: MOCK_AUDITOR_CONFIG, env: { ...process.env, NARRATIVE_KEY_L4D_MOCK: 'mock-auditor-key', NARRATIVE_KEY_L4D_AUDITOR: 'mock-auditor-key' }, recorder }),
     ...(runnerMode === 'long' ? { longTracks: [buildMockLongTrack(Number(value('scenes') ?? '12'))] } : {}),
   });
   console.log(JSON.stringify({ status: result.journal.status, mode: modeArg, rows: Object.keys(result.journal.rows).length, costs: result.journal.costs, outDir }, null, 2));
@@ -100,27 +107,42 @@ async function runFormal(): Promise<void> {
   const manifestSha = await fileSha(manifestPath);
   const modelsDocument = JSON.parse(await readFile(resolve(repoRoot, required('models')), 'utf8')) as
     | (L4dModel & { family: string; servedModel: string })[]
-    | { models: (L4dModel & { family: string; servedModel: string })[]; auditor?: L4dAuditorConfig & { price?: L4dPrice; family: string } };
+    | { models: (L4dModel & { family: string; servedModel: string })[]; auditor?: L4dAuditorConfig & { price?: L4dPrice; family: string; provider: string; budget: L4dFreezeProviderBudget } };
   const modelsRaw = Array.isArray(modelsDocument) ? modelsDocument : modelsDocument.models;
   const auditorDocument = JSON.parse(await readFile(resolve(repoRoot, required('auditor-config')), 'utf8')) as
-    | (L4dAuditorConfig & { price?: L4dPrice; family: string })
-    | { auditor: L4dAuditorConfig & { price?: L4dPrice; family: string } };
+    | (L4dAuditorConfig & { price?: L4dPrice; family: string; provider: string; budget: L4dFreezeProviderBudget })
+    | { auditor: L4dAuditorConfig & { price?: L4dPrice; family: string; provider: string; budget: L4dFreezeProviderBudget } };
   const auditorRaw = 'auditor' in auditorDocument ? auditorDocument.auditor : auditorDocument;
   if (!auditorRaw.price) throw new Error('L4D_AUDITOR_PRICE_REQUIRED');
   if (!auditorRaw.family?.trim()) throw new Error('L4D_AUDITOR_FAMILY_REQUIRED');
+  if (!auditorRaw.provider?.trim()) throw new Error('L4D_AUDITOR_PROVIDER_REQUIRED');
+  if (!auditorRaw.budget) throw new Error('L4D_AUDITOR_BUDGET_REQUIRED');
   if (!Array.isArray(modelsRaw) || modelsRaw.length !== 2) throw new Error('L4D_MODEL_COUNT');
+  for (const model of modelsRaw) {
+    if (!model.provider?.trim()) throw new Error('L4D_MODEL_PROVIDER_REQUIRED');
+    if (!model.budget) throw new Error('L4D_MODEL_BUDGET_REQUIRED');
+  }
   const models = modelsRaw.map((model, index) => actualModelRow({ model, slot: index === 0 ? 'M1' : 'M2', family: model.family, servedModel: model.servedModel }));
   const auditor: L4dFreezeAuditor = {
     model: auditorRaw.model,
     modelVersion: auditorRaw.modelVersion,
     family: auditorRaw.family,
+    provider: auditorRaw.provider,
+    budget: auditorRaw.budget,
     protocol: auditorRaw.protocol,
     baseUrl: auditorRaw.baseUrl,
     keyEnv: auditorRaw.keyEnv,
     maxOutputTokens: auditorRaw.maxOutputTokens,
+    ...(auditorRaw.reasoning ? { reasoning: auditorRaw.reasoning } : {}),
+    ...(auditorRaw.thinking ? { thinking: auditorRaw.thinking } : {}),
+    ...(auditorRaw.thinkingLevel ? { thinkingLevel: auditorRaw.thinkingLevel } : {}),
     price: normalizePrice(auditorRaw.price),
     independentBilling: true,
     separateCredential: true,
+  };
+  const providerBudgets = {
+    ...Object.fromEntries(models.map(model => [model.provider, model.budget])),
+    [auditor.provider]: auditor.budget,
   };
 
   const seed = parseInteger('seed');
@@ -129,10 +151,12 @@ async function runFormal(): Promise<void> {
   const maxPromptChars = parseInteger('max-prompt');
   const budget = {
     currency: 'CNY' as const,
-    totalCny: parseMoney('max-cost'),
-    generationCny: parseMoney('generation-budget'),
-    runtimeAuditCny: parseMoney('runtime-audit-budget'),
-    evaluationAuditCny: parseMoney('evaluation-audit-budget'),
+    totalCny: parseMoneyOrUnlimited('max-cost'),
+    totalUnlimited: required('max-cost') === 'UNLIMITED',
+    generationCny: parseOptionalMoneyOrUnlimited('generation-budget'),
+    runtimeAuditCny: parseOptionalMoneyOrUnlimited('runtime-audit-budget'),
+    evaluationAuditCny: parseOptionalMoneyOrUnlimited('evaluation-audit-budget'),
+    providers: providerBudgets,
     maxCalls: {
       total: parseInteger('max-calls'),
       generation: parseInteger('generation-calls'),
@@ -188,6 +212,7 @@ async function runFormal(): Promise<void> {
     maxPromptChars,
     maxCostCny: budget.generationCny,
     maxTotalCostCny: budget.totalCny,
+    providerBudgets,
     maxTotalCalls: budget.maxCalls.total,
     maxGenerationCalls: budget.maxCalls.generation,
     maxRuntimeAuditCalls: budget.maxCalls.runtimeAudit,
@@ -199,6 +224,7 @@ async function runFormal(): Promise<void> {
     seed: String(seed),
     auditorModel: auditor.modelVersion,
     auditorPrice: auditor.price,
+    auditorProvider: auditor.provider,
     formalGate: () => gateErrors,
     runtimeAuditorFactory: ({ recorder }) => createModelSemanticAuditor({ config: auditorRaw, env: process.env, recorder }),
     evaluationAuditorFactory: ({ recorder }) => createModelSemanticAuditor({ config: auditorRaw, env: process.env, recorder }),
@@ -219,8 +245,18 @@ function parseInteger(name: string, fallback?: number): number {
   if (!Number.isSafeInteger(parsed) || parsed < 0) throw new Error(`L4D_ARG_INTEGER_INVALID:${name}`);
   return parsed;
 }
-function parseMoney(name: string): number {
-  const parsed = Number(required(name));
+function parseMoneyOrUnlimited(name: string): number | null {
+  const raw = required(name);
+  if (raw === 'UNLIMITED') return null;
+  const parsed = Number(raw);
+  if (!Number.isFinite(parsed) || parsed <= 0) throw new Error(`L4D_ARG_MONEY_INVALID:${name}`);
+  return parsed;
+}
+function parseOptionalMoneyOrUnlimited(name: string): number | null {
+  const raw = value(name);
+  if (raw === undefined) return null;
+  if (raw === 'UNLIMITED') return null;
+  const parsed = Number(raw);
   if (!Number.isFinite(parsed) || parsed <= 0) throw new Error(`L4D_ARG_MONEY_INVALID:${name}`);
   return parsed;
 }

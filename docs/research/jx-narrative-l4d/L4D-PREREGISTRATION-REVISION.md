@@ -25,6 +25,22 @@
 - 两名不同模型家族评阅者、六候选随机 A–F、评分冻结后揭盲。
 - 不启用生产默认、不合并、不部署。
 
+## v2 → v3（2026-11-30，模型替换，仍无正式数据）
+
+- 旧版本：`L4D-PREREG-v2`，完整内容冻结在 [`L4D-PREREGISTRATION-V2-ARCHIVE.md`](L4D-PREREGISTRATION-V2-ARCHIVE.md)。
+- 新版本：`L4D-PREREG-v3`，SHA-256 `cbcc8b265e73542a7349a5ded47765614e05a071343065bac0c2edb7e188bc00`（由 `L4D-PREREGISTRATION-SHA256.txt` 记录）。
+- 触发原因：作者确认实际可用凭据只有 DeepSeek、OpenAI、Google，Anthropic/Claude API Key 不可获得。Claude 槽位不能继续作为正式依赖；用 OpenAI 模型替代时必须限定外推边界，不能把它称为 Claude Opus 5.5 的等价替代。修订发生在任何正式生成之前。
+
+### 具体变更
+
+1. **M1 槽位**：`claude-opus-5-5` / Anthropic 改为 `gpt-6-luna` / OpenAI `openai-chat`，使用 `reasoning:"none"`，价格按标准价 USD 0.10/0.50 per Mtok 折算 ¥0.6708/¥3.354。
+2. **M2 槽位**：保持 `deepseek-flash` / `DeepSeek-V4.1-Flash-1017`，thinking 默认开启；peak 价 USD 0.30/1.20 per Mtok 折算 ¥2.0124/¥8.0496，缓存命中 ¥0.040248。
+3. **Auditor**：由 `gemini-3.8-flash` 改为最低成本候选 `gemini-3.1-flash-lite`，thinkingLevel low，输出上限 512；若 V-dev 能力准入不通过，按候选顺序尝试 `gemini-3.5-flash-lite`，仍不通过则报告阻塞，不降低预注册门槛。
+4. **预算**：OpenAI 累计硬上限 ¥5、Gemini 累计硬上限 ¥5；DeepSeek 显式 `UNLIMITED`，不得用极大数字伪装。总金额因此为 `UNLIMITED`，但仍保留全局调用上限 660 与分阶段调用上限。
+5. **外推边界**：正式结论只支持“OpenAI 低成本模型 vs DeepSeek Flash”的跨家族比较；不得外推为“Anthropic 前沿模型 vs DeepSeek”，也不得把 DeepSeek Flash/Pro 的同家族比较写成跨家族泛化。
+6. **模型准入**：`gpt-6-luna`、`deepseek-flash`、`gemini-3.1-flash-lite` 都必须先通过官方身份/模型列表/价格/能力最小准入；服务端身份不符、费用未知或能力不达标即停止对应批次，不得静默换模型。
+7. **未改变**：24 题、A/B/C 三臂、144 场主生成、18 场先导、P1/P2/P3 门槛、Holm、ITT、S1–S5、双独立评阅者、评分冻结与揭盲规则全部不变。
+
 ## 当前状态
 
-本轮仍为零成本工程准备，没有正式生成结果，也没有真实评阅数据。v2 的 SHA 在提交后写入冻结候选；任何后续变更必须另开修订并在正式数据前完成。
+本轮仍为零成本工程准备，没有正式生成结果，也没有真实评阅数据。v3 的 SHA 在提交后写入冻结候选；任何后续变更必须另开修订并在正式数据前完成。
