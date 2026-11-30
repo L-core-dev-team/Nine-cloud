@@ -9,19 +9,19 @@
 | 仓库 | `https://github.com/L-core-dev-team/Nine-cloud` |
 | 分支 | `narrative/jx-narrative-l4c-integration` |
 | 工作树 | `D:\Nine-cloud-wt\jx-narrative-l4c-integration` |
-| 代码冻结 SHA | `33ea1f7984582c8e93bfeb54388979c55f715494` |
+| 代码冻结 SHA | `c65f3435d33078ddf85564737a43729f392ef759` |
 | 该 SHA 的父提交 | `53a6e3100d8f45743bae6c0aaf2bb83b8a742877`（#140 head） |
 | Draft PR | `https://github.com/L-core-dev-team/Nine-cloud/pull/141` |
 | PR base | `narrative/jx-narrative-l4c-gemini`（stacked on #140） |
-| PR head | 初始为 `33ea1f7984582c8e93bfeb54388979c55f715494`；本交接文档随后续提交更新 |
-| 恢复命令 | `git fetch origin && git switch narrative/jx-narrative-l4c-integration && git reset --hard 33ea1f7984582c8e93bfeb54388979c55f715494` |
+| PR head | 初始为 `c65f3435d33078ddf85564737a43729f392ef759`；本交接文档随后续提交更新 |
+| 恢复命令 | `git fetch origin && git switch narrative/jx-narrative-l4c-integration && git reset --hard c65f3435d33078ddf85564737a43729f392ef759` |
 
-**注意**：`33ea1f79` 是代码与五篇研究文档的冻结点；`L4D-HANDOFF.md` 本身在后续文档提交中。要完整恢复“代码 + 交接”，以 PR #141 当前 head 为准；要复现代码验证，用 `33ea1f79`。
+**注意**：`c65f3435` 是代码与验证文档的冻结点；`L4D-HANDOFF.md` 本身在后续文档提交中。要完整恢复“代码 + 交接”，以 PR #141 当前 head 为准；要复现代码验证，用 `c65f3435`。
 
 ## 二、本 PR 的实际范围
 
 - 基于 #137 → L4c.1 → #140 的线性提交链，集成分支从 `53a6e310` 起，不复制代码。
-- 27 个文件、约 2,872 行新增、346 行删除（`git show --stat 33ea1f79`）。
+- 28 个文件、3,082 行新增、346 行删除（`git diff --shortstat 53a6e310..c65f3435`）。
 - 未修改 #129、#135、#140 的远端内容；未合并/关闭其他 PR。
 - 未触碰 `D:\九霄 WEB`、R1–R5、JX-VISION-02、Canon、数据库、部署。
 
@@ -141,7 +141,7 @@
 
 1. 确认 #140 与本 PR #141 的 base 关系。
 2. 指定独立出题者、盲评者、运行者、预算审批者。
-3. 冻结 `33ea1f79` 或 PR head，写 `L4D-FREEZE.json`。
+3. 冻结 `c65f3435` 或 PR head，写 `L4D-FREEZE.json`。
 4. 编写新留出题，做 A/B/C（可选 D1/D2）。
 5. 先跑小规模 pilot，确认硬错误、调用量、评审一致性，再扩到正式样本。
 6. 报告硬指标、文学盲评、成本/延迟、失败样本；不达采用线就保留为候选。
