@@ -12,3 +12,24 @@ describe('card parser boundary', () => {
   it('bounds bytes, nesting and base64 decode', () => { expect(()=>parseFile(Buffer.alloc(FILE_LIMIT+1),'card')).toThrow('FILE_SIZE'); expect(()=>base64('!!!!')).toThrow(); let d: unknown={}; for(let i=0;i<50;i++) d={d}; expect(()=>parseFile(bytes(d),'card')).toThrow('JSON_BOUNDS'); });
   it('retains worldbook and treats attachments as opaque downloads', () => { expect(parseFile(bytes({entries:{a:{content:'hello'}}}),'worldbook').kind).toBe('worldbook'); expect(parseFile(Buffer.from('<script>bad()</script>'),'attachment').document).toBeNull(); });
 });
+describe('PNG image chunk structure', () => {
+  const original = png(card);
+  const headerEnd = 33;
+  const imageOffset = original.indexOf(Buffer.from('IDAT')) - 4;
+  const endOffset = original.length - 12;
+  const header = original.subarray(8, headerEnd);
+  const text = original.subarray(headerEnd, imageOffset);
+  const data = original.subarray(imageOffset + 8, endOffset - 4);
+  function image(...chunks: Buffer[]) {
+    return Buffer.concat([original.subarray(0, headerEnd), text, ...chunks, original.subarray(endOffset)]);
+  }
+  it('rejects a second header and missing pixel data', () => {
+    expect(() => parseFile(image(header, chunk('IDAT', data)), 'card')).toThrow('INVALID_PNG');
+    expect(() => parseFile(image(chunk('IDAT', Buffer.alloc(0))), 'card')).toThrow('INVALID_PNG');
+  });
+  it('accepts consecutive split data but rejects interrupted image chunks', () => {
+    const first = chunk('IDAT', data.subarray(0, 2)), last = chunk('IDAT', data.subarray(2));
+    expect(parseFile(image(first, chunk('IDAT', Buffer.alloc(0)), last), 'card').name).toBe(card.name);
+    expect(() => parseFile(image(first, chunk('tEXt', Buffer.from('author\0sample')), last), 'card')).toThrow('INVALID_PNG');
+  });
+});

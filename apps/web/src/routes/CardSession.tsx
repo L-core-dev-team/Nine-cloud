@@ -13,6 +13,7 @@ function CardSessionForOwner({ owner, sessionId, onBack }: Props) {
   const [session, setSession] = useState<SessionItem | null>(null), [history, setHistory] = useState<HistoryItem[]>([]);
   const [members,setMembers]=useState<GroupMember[]|null>(null),[groupHistory,setGroupHistory]=useState<GroupHistoryItem[]>([]),[strategy,setStrategy]=useState<'manual'|'auto'>('manual'),[mode,setMode]=useState<'manual'|'auto'|'multi'>('manual'),[speakers,setSpeakers]=useState<string[]>([]);
   const [model,setModel]=useState<CardModelStatus|null>(null);
+  const [modelError, setModelError] = useState('');
   const [requestModel,setRequestModel]=useState<CardModelStatus|null>(null);
   const [opening, setOpening] = useState('');
   const [text, setText] = useState(''), [pending, setPending] = useState<{ key: string; action: string; revision: number; status: RequestItem['status']; error?: string | null } | null>(null);
@@ -30,27 +31,100 @@ function CardSessionForOwner({ owner, sessionId, onBack }: Props) {
     } catch { /* The option still applies to the current request. */ }
   }
   const clearPending=()=>{try{sessionStorage.removeItem(pendingKey);}catch{/* result can still be queried */}};
-  async function load() {
-    const status=await api.modelStatus();
-    if(!controller.signal.aborted)setModel(status);
+  async function load(restorePreferences = false) {
+    try {
+      const status = await api.modelStatus();
+      if (!controller.signal.aborted) { setModel(status); setModelError(''); }
+    } catch (error) {
+      if (controller.signal.aborted) throw error;
+      setModel(null);
+      setModelError('暂时无法核验模型，已暂停提交。');
+    }
     const current = await api.session(sessionId);
     let group:GroupMember[]|null=null;try{group=await api.group(sessionId);}catch(e){if(!(e instanceof CardHttpError&&e.code==='NOT_GROUP_SESSION'))throw e;}
     let cursor=0;const rows:HistoryItem[]=[];const segments:GroupHistoryItem[]=[];
     if(group){const setting=await api.groupStrategy(sessionId);if(!controller.signal.aborted){
-      setStrategy(setting.strategy);setMode(setting.strategy);setMembers(group);setSpeakers(old=>old.filter(id=>group.some(x=>x.id===id)));
-      try {
-        const saved: unknown = JSON.parse(sessionStorage.getItem(strictKey) ?? 'null');
-        if (Array.isArray(saved) && saved.length <= 3 && saved.every(id => group.some(member => member.id === id))) {
-          setRequireAllSelected(true); setMode('multi'); setSpeakers(saved);
-        }
-      } catch { /* Malformed optional preferences never authorize a request. */ }
+      setStrategy(setting.strategy);setMembers(group);setSpeakers(old=>old.filter(id=>group.some(x=>x.id===id)));
+      if (restorePreferences) {
+        setMode(setting.strategy);
+        try {
+          const saved: unknown = JSON.parse(sessionStorage.getItem(strictKey) ?? 'null');
+          if (Array.isArray(saved) && saved.length <= 3 && saved.every(id => group.some(member => member.id === id))) {
+            setRequireAllSelected(true); setMode('multi'); setSpeakers(saved);
+          }
+        } catch { /* Malformed optional preferences never authorize a request. */ }
+      }
     }
       for(let page=0;page<11;page++){const next=await api.groupHistory(sessionId,cursor);let max=cursor;for(const row of next){if(!Number.isSafeInteger(row.resulting_revision)||row.resulting_revision<=cursor||!group.some(x=>x.id===row.participant_id))throw Error('INVALID_CARD_HISTORY');max=Math.max(max,row.resulting_revision);segments.push(row);}const turns=new Set(next.map(x=>x.resulting_revision)).size;cursor=max;if(turns<100)break;if(page===10)throw Error('INVALID_CARD_HISTORY');}
     }else{if(!controller.signal.aborted)setMembers(null);for(let page=0;page<11;page++){const next=await api.history(sessionId,cursor);for(const row of next){if(!Number.isSafeInteger(row.resulting_revision)||row.resulting_revision<=cursor)throw Error('INVALID_CARD_HISTORY');cursor=row.resulting_revision;rows.push(row);}if(next.length<100)break;if(page===10)throw Error('INVALID_CARD_HISTORY');}}
     const greeting = typeof current.greeting === 'string' ? current.greeting : '';
     if (!controller.signal.aborted) { setSession(current); setHistory(rows);setGroupHistory(segments);setOpening(greeting); }
   }
-  useEffect(() => { void (async()=>{await load(); let saved: {key:string;action:string;revision:number;status:RequestItem['status']}|null=null;try {const raw=sessionStorage.getItem(pendingKey);if(raw){const v=JSON.parse(raw);if(typeof v.key==='string'&&typeof v.action==='string'&&Number.isSafeInteger(v.revision))saved={...v,status:'unknown'};else throw Error();}}catch{if(!controller.signal.aborted)setMessage('无法读取待核实请求，请先核对服务器请求记录。');setRecoveryBlocked(true);return;} if(saved){const status=await api.requestStatus(sessionId,saved.key);if(controller.signal.aborted)return;setRecoveryBlocked(false);if(status.status==='completed'){clearPending();await load();setMessage('已恢复已完成的行动。');}else {setPending({...saved,status:status.status,error:status.error??null});setText(saved.action);setMessage('已恢复原请求，请查询后再操作。');}return;} const recent=await api.requests(sessionId);const waiting=recent.filter(x=>x.status==='pending');if(controller.signal.aborted)return;if(waiting.length===1){setRecoveryBlocked(false);const x=waiting[0]!;setPending({key:x.key,action:x.action,revision:x.expected_revision,status:'pending'});setText(x.action);setMessage('发现待处理请求，请核对原请求。');}else if(waiting.length>1){setRecoveryBlocked(true);setMessage('发现多个待核实请求，请联系管理员核对；请勿重复提交。');}else {setRecoveryBlocked(false);setMessage('会话已读取；如有更早的未知请求，请先核实。');}})().catch(e=>{if(!controller.signal.aborted)setMessage(cardError(e));}); return () => controller.abort(); }, [api, controller, sessionId]);
+  useEffect(() => {
+    async function restore() {
+      await load(true);
+      if (controller.signal.aborted) return;
+      let saved: { key: string; action: string; revision: number; status: 'unknown' } | null = null;
+      try {
+        const raw = sessionStorage.getItem(pendingKey);
+        if (raw) {
+          const value = JSON.parse(raw);
+          if (typeof value.key !== 'string' || typeof value.action !== 'string' || !Number.isSafeInteger(value.revision)) {
+            throw Error('INVALID_PENDING_ACTION');
+          }
+          saved = { key: value.key, action: value.action, revision: value.revision, status: 'unknown' };
+        }
+      } catch {
+        setMessage('无法读取待核实请求，请先核对服务器请求记录。');
+        return;
+      }
+      if (saved) {
+        try {
+          const result = await api.requestStatus(sessionId, saved.key);
+          if (controller.signal.aborted) return;
+          if (result.key !== saved.key || !['unknown','pending','completed','failed'].includes(result.status)) {
+            throw Error('INVALID_CARD_RESPONSE');
+          }
+          if (result.status === 'completed') {
+            await load();
+            if (controller.signal.aborted) return;
+            clearPending();
+            setMessage('已恢复已完成的行动。');
+          } else {
+            setPending({ ...saved, status: result.status, error: result.error ?? null });
+            setText(saved.action);
+            setMessage('已恢复原请求，请查询后再操作。');
+          }
+        } catch (error) {
+          if (controller.signal.aborted) return;
+          if (error instanceof CardHttpError && [401, 403].includes(error.status)) throw error;
+          setPending(saved);
+          setText(saved.action);
+          setMessage(cardError(error) + ' 请查询原请求。');
+        }
+        setRecoveryBlocked(false);
+        return;
+      }
+      const recent = await api.requests(sessionId);
+      if (controller.signal.aborted) return;
+      const waiting = recent.filter(x => x.status === 'pending');
+      if (waiting.length > 1) {
+        setMessage('发现多个待核实请求，请联系管理员核对；请勿重复提交。');
+        return;
+      }
+      const item = waiting[0];
+      if (item) {
+        setPending({ key: item.key, action: item.action, revision: item.expected_revision, status: 'pending' });
+        setText(item.action);
+        setMessage('发现待处理请求，请核对原请求。');
+      } else {
+        setMessage('会话已读取；如有更早的未知请求，请先核实。');
+      }
+      setRecoveryBlocked(false);
+    }
+    void restore().catch(error => { if (!controller.signal.aborted) setMessage(cardError(error)); });
+    return () => controller.abort();
+  }, [api, controller, sessionId]);
   useEffect(() => {
     if (!pending || pending.status === 'failed') return;
     const warn = (event: BeforeUnloadEvent) => { event.preventDefault(); event.returnValue = ''; };
@@ -68,11 +142,12 @@ function CardSessionForOwner({ owner, sessionId, onBack }: Props) {
     const current = { key: crypto.randomUUID(), action: text, revision: session.revision, status: 'unknown' as const, modelBinding:model?.binding };
     try{sessionStorage.setItem(pendingKey,JSON.stringify(current));}catch{setMessage('本机无法保存请求标识，未提交行动。');return;}
     setPending(current); setBusy(true); setMessage('正在提交行动……');
-    try { await apply(members ? await api.groupAction(sessionId,{idempotencyKey:current.key,expectedRevision:current.revision,action:current.action,mode,...(mode==='multi' && requireAllSelected ? {requireAllSelected:true} : {}),participantIds:mode==='auto'?[]:speakers,...(current.modelBinding?{modelBinding:current.modelBinding}:{})}) : await api.action(sessionId, { idempotencyKey: current.key, expectedRevision: current.revision, action: current.action, ...(current.modelBinding?{modelBinding:current.modelBinding}:{}) }), current); }
+    let received = false;
+    try { const result = members ? await api.groupAction(sessionId,{idempotencyKey:current.key,expectedRevision:current.revision,action:current.action,mode,...(mode==='multi' && requireAllSelected ? {requireAllSelected:true} : {}),participantIds:mode==='auto'?[]:speakers,...(current.modelBinding?{modelBinding:current.modelBinding}:{})}) : await api.action(sessionId, { idempotencyKey: current.key, expectedRevision: current.revision, action: current.action, ...(current.modelBinding?{modelBinding:current.modelBinding}:{}) }); received = true; await apply(result, current); }
     catch (e) {
       if (!controller.signal.aborted) {
         // These responses occur before the candidate records a new request.
-        if (e instanceof CardHttpError && ['MODEL_NOT_AUTHORIZED','MODEL_APPROVAL_REQUIRED','MODEL_APPROVAL_EXPIRED','MODEL_CREDENTIAL_MISSING','MODEL_CONFIG_INVALID','MODEL_BINDING_CHANGED','MODEL_NOT_CONFIGURED', 'RATE_LIMITED', 'AUTH_REQUIRED', 'ACCOUNT_MISMATCH', 'ORIGIN_REJECTED', 'REVISION_CONFLICT'].includes(e.code || '')) { clearPending(); setPending(null); setMessage(cardError(e)); if (e.code === 'REVISION_CONFLICT') await load().catch(() => {}); }
+        if (!received && e instanceof CardHttpError && ['MODEL_NOT_AUTHORIZED','MODEL_APPROVAL_REQUIRED','MODEL_APPROVAL_EXPIRED','MODEL_CREDENTIAL_MISSING','MODEL_CONFIG_INVALID','MODEL_BINDING_CHANGED','MODEL_NOT_CONFIGURED', 'RATE_LIMITED', 'SESSION_LIMIT', 'AUTH_REQUIRED', 'ACCOUNT_MISMATCH', 'ORIGIN_REJECTED', 'REVISION_CONFLICT'].includes(e.code || '')) { clearPending(); setPending(null); setMessage(cardError(e)); if (e.code === 'REVISION_CONFLICT') await load().catch(() => {}); }
         else { setMessage(`${cardError(e)} 本次结果未知，请查询原请求。`); }
       }
     } finally { if (!controller.signal.aborted) setBusy(false); }
@@ -99,7 +174,7 @@ function CardSessionForOwner({ owner, sessionId, onBack }: Props) {
   function back() { if (pending && pending.status !== 'failed' && !window.confirm('当前请求尚未确认。原请求标识已保存在本标签页，返回后请查询；离开不会撤销已提交的行动。仍要离开吗？')) return; onBack(); }
   return <GameShell saveId={`card-${sessionId}`} readingReady={!!session} readingScope={`card:${owner}:${sessionId}`} onReadingPositionChange={ignorePosition}>
     <header className="game-topline card-session-heading"><div><h1>{members?'角色卡群聊':'角色卡会话'}</h1><span>独立会话 · 修订 {session?.revision ?? '—'}</span></div>{FOLIO_ENABLED ? <div className="actions"><button type="button" className="secondary" disabled={!session} onClick={openFolio}>成卷</button><button className="secondary" onClick={back}>返回卡库</button></div> : <button className="secondary" onClick={back}>返回卡库</button>}</header>
-    <section className="card card-ui-section" aria-label="角色卡模型状态"><p>{!model?'正在核验宿主模型…':model.mode==='synthetic'?'合成演示（非真实 AI）':model.model?`宿主模型：${model.model} · ${model.protocol} · 输出上限 ${model.maxOutputTokens} tokens`:'宿主模型不可用'}</p>{model?.reason&&<p role="status">{cardError(new CardHttpError(403,model.reason))}</p>}{model?.counting&&<p>本地文本 token 估算并预留余量；不等于供应商账单。剩余调用：{model.remainingCalls??'待授权'}</p>}{requestModel?.model&&<p>最近核实请求固定模型：{requestModel.model}</p>}</section>
+    <section className="card card-ui-section" aria-label="角色卡模型状态"><p>{!model?(modelError || '正在核验宿主模型…'):model.mode==='synthetic'?'合成演示（非真实 AI）':model.model?`宿主模型：${model.model} · ${model.protocol} · 输出上限 ${model.maxOutputTokens} tokens`:'宿主模型不可用'}</p>{model?.reason&&<p role="status">{cardError(new CardHttpError(403,model.reason))}</p>}{model?.counting&&<p>本地文本 token 估算并预留余量；不等于供应商账单。剩余调用：{model.remainingCalls??'待授权'}</p>}{requestModel?.model&&<p>最近核实请求固定模型：{requestModel.model}</p>}</section>
     <div className="game-workspace card-session"><div className={`story-column${members?' card-group-column':''}`}>
       <div className="story-reading" role="region" tabIndex={0} aria-label="角色卡会话历史"><p role="status" className="card-session-status">{message}</p>
         {members && <section className="card card-ui-section" aria-label="群聊参与者"><h2>参与角色</h2><p>{members.map(m=>`${m.display_name||'未命名角色'} · ${m.id.slice(0,8)}`).join('、')}</p><p>默认策略：{strategy==='auto'?'自动轮流':'手动指定'}</p><div className="actions"><button type="button" disabled={busy||!!pending} onClick={()=>void (async()=>{try{const next=strategy==='manual'?'auto':'manual';const saved=await api.setGroupStrategy(sessionId,next);if(!controller.signal.aborted){rememberStrict(false,[]);setStrategy(saved.strategy);setMode(saved.strategy);}}catch(e){if(!controller.signal.aborted)setMessage(cardError(e));}})()}>切换默认策略</button></div></section>}
