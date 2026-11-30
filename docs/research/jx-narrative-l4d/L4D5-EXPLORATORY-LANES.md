@@ -47,8 +47,8 @@
 - 方法：DeepSeek Flash B/C 各一遍；本地硬校验；记录每次拒绝、修复、成本、prompt 长度、人物/资源/知识失败。
 - 输出：逐场结果、按轨迹的连续性代理指标、失败清单、成本。
 - 当前批次：`L4D5-E4A-FLASH-BC-20261130`。
-- 状态：`RUNNING_OR_COMPLETED`（以实际 summary 为准）。
-- 采用资格：否；无 LLM auditor，无独立盲评。
+- 状态：**已完成 100/100 行**；B accepted 26/50，C accepted 27/50；18 对 both-accepted，仅 B 8 对、仅 C 9 对、都拒绝 15 对；已知费用 ¥1.302249；无 LLM auditor。
+- 采用资格：否；无独立盲评，不能据此判断 C 优于 B。
 
 ### E5 失败模式清单
 
