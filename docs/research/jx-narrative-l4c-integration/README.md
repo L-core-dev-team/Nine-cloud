@@ -17,7 +17,7 @@ L4c.3 没有另造一套文学理论。它做了四件事：
 - 新审计：`apps/api/src/narrative-engine/l4c3-audit.ts`
 - 兼容层：`apps/api/src/narrative-engine/l4c2-director-enhancements.ts`（旧名保留，行为已修正；新代码直接使用 L4c.3）
 - 引擎接入：`engine.ts` 的 `director`、`memoryRecall`、`literaryAudit` 三个默认关闭的候选开关
-- 测试：`l4c3-*.test.ts` 与既有 13 个 narrative-engine 测试文件，共 **125 项**通过；全 API 为 **554 passed / 99 skipped**（本机）
+- 测试：`l4c3-*.test.ts` 与既有 13 个 narrative-engine 测试文件，共 **126 项**通过；全 API 为 **555 passed / 99 skipped**（本机）
 - 文档：本目录下的设计、继承裁决、T1–T14 处置、验证、文学方法、L4d 配置与交接
 
 ## 阅读顺序

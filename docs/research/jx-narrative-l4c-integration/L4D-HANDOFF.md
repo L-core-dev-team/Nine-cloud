@@ -70,8 +70,8 @@
 
 - 工作区 typecheck：6 个包通过（排除 scene）。
 - `@jiuxiao/api build`：通过。
-- 全 API vitest：**63 files / 554 tests passed，18 files / 99 integration tests skipped**（无测试库环境）。
-- narrative-engine：**13 files / 125 tests passed**。
+- 全 API vitest：**63 files / 555 tests passed，18 files / 99 integration tests skipped**（无测试库环境）。
+- narrative-engine：**13 files / 126 tests passed**。
 - `narrative:fixture`：13 场景；12 场 accepted 12 / memorySize 12；80 场 accepted 80 / memorySize 65；40 场分支重放保留旧伏笔。
 - 覆盖：场型动态选择、重复惩罚、授权感官、无锚点禁止虚构、玩家原文不进入导演目标、80/100/120 场记忆、义务召回、interactionCount、agenda 快照/回档、多玩家/多存档/分支隔离、并发冲突、乱序 revision、回档、repair 引入新 hard、合法谎言/传闻/回忆/梦境/强制行动、默认关闭不退化。
 - #140 CI 失败已核验：`verify` 在旧 `l4c2-director-enhancements.ts` 第 64、67 行 `TS2322` 失败（run `46366911943`）；本分支兼容层已消除该错误，但 **#140 本身仍未修复**。

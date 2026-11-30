@@ -126,7 +126,8 @@ function actionWeight(action: PlayerActionShape): Partial<Record<BeatKind, numbe
   return { vitality: 1 };
 }
 
-function timeWeight(worldMinute: number): Partial<Record<BeatKind, number>> {
+function timeWeight(worldMinute: number | undefined): Partial<Record<BeatKind, number>> {
+  if (worldMinute === undefined || !Number.isFinite(worldMinute)) return {};
   const minute = ((Math.trunc(worldMinute) % MINUTE_OF_DAY) + MINUTE_OF_DAY) % MINUTE_OF_DAY;
   if (minute < 5 * 60) return { stillness: 2, uncanny: 2 };
   if (minute < 9 * 60) return { vitality: 2, stillness: 1 };
@@ -209,7 +210,7 @@ export function compileSceneIntent(input: SceneCompilerInput): CompiledSceneInte
     reasons.set(beat, []);
   }
 
-  addWeights(scores, reasons, timeWeight(input.worldMinute ?? 12 * 60), 'world time');
+  addWeights(scores, reasons, timeWeight(input.worldMinute), 'world time');
   addWeights(scores, reasons, anchorWeight(input.environmentAnchors), 'authorized environment');
   addWeights(scores, reasons, signalWeight(input.memorySignals ?? []), 'open literary signals');
 
@@ -217,13 +218,16 @@ export function compileSceneIntent(input: SceneCompilerInput): CompiledSceneInte
     const placeMatches = !event.placeId || event.placeId === input.placeId;
     if (!placeMatches) continue;
     const due = event.dueMinute;
+    const now = input.worldMinute;
     const urgency = due === undefined
       ? 1
-      : due <= (input.worldMinute ?? 12 * 60)
-        ? 1.25
-        : due - (input.worldMinute ?? 12 * 60) <= 180
-          ? 1
-          : 0.5;
+      : now === undefined || !Number.isFinite(now)
+        ? 1
+        : due <= now
+          ? 1.25
+          : due - now <= 180
+            ? 1
+            : 0.5;
     const participantMatches = event.participantIds?.some(id => input.presentNpcIds.includes(id)) ?? false;
     const proximity = participantMatches ? 1 : 0.75;
     const weights = EVENT_WEIGHTS[event.kind];

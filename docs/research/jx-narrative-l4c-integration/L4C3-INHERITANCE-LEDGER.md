@@ -199,7 +199,7 @@
 - 实际接入点是 `NarrativeEngine.write()` 内部的 `director` 选项；
 - 不实现伪 span repair；
 - 不把 1200 字／1200 token 当科学结论；
-- 97 tests 的说法改为“125 项 narrative-engine tests 通过 + 全 API 554 项通过 + typecheck 通过”，并注明这是本机、非真实模型证据。
+- 97 tests 的说法改为“126 项 narrative-engine tests 通过 + 全 API 555 项通过 + typecheck 通过”，并注明这是本机、非真实模型证据。
 
 ### 9. 8B/14B“能力转化”没有真实模型证据
 

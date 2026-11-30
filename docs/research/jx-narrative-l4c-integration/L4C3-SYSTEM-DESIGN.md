@@ -92,7 +92,7 @@ R1 WorldView + SceneInput + 回执
 - 玩家已结算行动：refrain 偏 stillness，plan/wish 偏 uncanny，失败/尝试偏 crisis，完成偏 vitality/triumph；
 - 地点锚点：只根据授权可见文本做粗分类，不生成文本；
 - 人物数量：多人偏 vitality，单人偏 stillness/uncanny，空场偏 stillness；
-- 时间：清晨/白天/夜晚只做弱权重；
+- 时间：清晨/白天/夜晚只做弱权重；宿主没有 `worldMinute` 时不做时间权重，**不假设正午**，也不因缺失时钟编造时效；
 - 重复惩罚：最近一次 -3，连续两次再 -4，连续三次再 -6。惩罚不是禁令，高权重事件仍可改写结果。
 
 同分按固定 `BEAT_ORDER` 决胜，保证可复现，不是随机采样。输出同时保留全部 `alternatives` 和每项分数／理由，便于 L4d 审计“为什么选这一拍”。

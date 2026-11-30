@@ -28,8 +28,8 @@ corepack pnpm --filter @jiuxiao/api run narrative:fixture
 | --- | --- |
 | 工作区 typecheck（6 个包，排除 scene） | **通过** |
 | `@jiuxiao/api build`（tsc emit） | **通过** |
-| 全 API vitest | **63 files / 554 tests 通过，18 files / 99 integration tests 跳过** |
-| narrative-engine 定向 vitest | **13 files / 125 tests 全部通过** |
+| 全 API vitest | **63 files / 555 tests 通过，18 files / 99 integration tests 跳过** |
+| narrative-engine 定向 vitest | **13 files / 126 tests 全部通过** |
 | `narrative:fixture` | 13 场景通过；12 场、80 场长跑通过；分支重放 40 场通过 |
 | 付费 API | **0 次** |
 | 生产默认 | 未启用 |
@@ -53,6 +53,7 @@ corepack pnpm --filter @jiuxiao/api run narrative:fixture
 | 规则结算的非自愿身体行动 | `semantic.test.ts` `volition:'rule_forced'`；`l4c3-audit.test.ts` `settledRuleForced` | 不作为玩家自愿，不 hard |
 | 多人物对话与人称 | `personDriftOutput`、`validate.test.ts` | 人称漂移 soft；对白不误判旁白 |
 | 感官锚点与实际场景一致 | `l4c3-literary-system.test.ts` + `l4c3-engine.test.ts` | 只取授权、地点匹配；无锚点明确禁止虚构 |
+| 宿主时钟缺失 | `l4c3-literary-system.test.ts` no-clock case | 不假设正午、不做时间权重 |
 | 多种情绪场型 | `l4c3-literary-system.test.ts` social vs mystery | 不同输入产生不同场型 |
 | 持续危机场景 | `l4c3-literary-system.test.ts` 三次 crisis + 高权重事件 | 重复受罚但非禁止；高权重事件仍可改写 |
 | 记忆 12／80／100 场 | `engine.test.ts` 12 场；`narrative:fixture` 80 场；`l4c3-literary-system.test.ts` 100 场 | 通过；旧线保留 |

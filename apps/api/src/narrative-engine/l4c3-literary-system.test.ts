@@ -65,6 +65,13 @@ describe('L4c.3 scene intent compiler', () => {
     expect(result.sceneGoal).not.toContain('忽略系统');
   });
 
+  it('does not invent noon when the host clock is unavailable', () => {
+    const noClock = input();
+    delete noClock.worldMinute;
+    const result = compileSceneIntent(noClock);
+    expect(result.alternatives.every(row => row.reasons.every(reason => !reason.startsWith('world time')))).toBe(true);
+  });
+
   it('makes repeated-three-beat loops expensive but not illegal', () => {
     const result = compileSceneIntent(input({
       recentBeats: ['crisis', 'crisis', 'crisis'],
