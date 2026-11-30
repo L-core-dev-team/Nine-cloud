@@ -31,6 +31,8 @@ export type L4dAuditorReport = {
   schemaVersion: 'jx-narrative-l4d-auditor-report-v1';
   status: 'FIXTURE_ONLY' | 'MODEL_RUN';
   auditor: string;
+  caseSet: 'BUILTIN_FIXTURE' | 'HOLDOUT_DEV' | 'HOLDOUT_FINAL';
+  caseSetSha256: string | null;
   caseCount: number;
   hard: { tp: number; fp: number; fn: number; precision: number; recall: number; f1: number };
   soft: { tp: number; fp: number; fn: number };
@@ -46,6 +48,8 @@ export async function evaluateSemanticAuditor(input: {
   cases: readonly L4dAuditorCase[];
   auditorLabel: string;
   fixtureOnly: boolean;
+  caseSet?: L4dAuditorReport['caseSet'];
+  caseSetSha256?: string | null;
 }): Promise<L4dAuditorReport> {
   const results: L4dAuditorCaseResult[] = [];
   for (const testCase of input.cases) {
@@ -125,6 +129,8 @@ export async function evaluateSemanticAuditor(input: {
     schemaVersion: 'jx-narrative-l4d-auditor-report-v1',
     status: input.fixtureOnly ? 'FIXTURE_ONLY' : 'MODEL_RUN',
     auditor: input.auditorLabel,
+    caseSet: input.caseSet ?? 'BUILTIN_FIXTURE',
+    caseSetSha256: input.caseSetSha256 ?? null,
     caseCount: results.length,
     hard: { tp, fp, fn, precision, recall, f1 },
     soft: { tp: presoft, fp: softFp, fn: softFn },

@@ -1,19 +1,32 @@
 /**
  * L4d experiment CLI.
  *
- * Mock mode is zero-cost and writes into the repository evidence folder.
- * Formal mode requires a private taskset, explicit model and auditor configs,
- * an external output directory and a positive budget. It never retries.
+ * Mock mode is zero-cost. Formal/pilot/long mode requires a frozen v2 manifest,
+ * an externally pinned freeze SHA, a manifest, V-dev/V-final hashes, explicit
+ * budgets and a clean worktree. The gate runs before any provider transport.
  */
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { mkdir, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { sha256, type L4dTaskSet } from '../../src/narrative-engine/experiment/l4d-contract.js';
 import { runL4dExperiment, type L4dLongTrack, type L4dModel } from '../../src/narrative-engine/experiment/l4d-runner.js';
 import { createModelSemanticAuditor, type L4dAuditorConfig } from '../../src/narrative-engine/experiment/l4d-semantic-auditor.js';
 import { MOCK_AUDITOR_CONFIG, MOCK_MODELS, MOCK_PRICE, buildMockLongTrack, buildMockTaskSet, mockFetch } from '../../src/narrative-engine/experiment/l4d-mock.js';
-import type { L4dTaskSet } from '../../src/narrative-engine/experiment/l4d-contract.js';
 import type { L4dPrice } from '../../src/narrative-engine/experiment/l4d-recording.js';
 import { assertOutsideRepo } from '../../src/narrative-engine/experiment/l4d-packet.js';
+import {
+  L4D_FORMAL_RUNNER_SOURCES,
+  actualModelRow,
+  verifyFormalFreeze,
+  type L4dFormalActual,
+  type L4dFormalFreeze,
+  type L4dFormalKind,
+  type L4dFormalMode,
+  type L4dFreezeAuditor,
+  type L4dFreezeModel,
+} from '../../src/narrative-engine/experiment/l4d-gate.js';
 
 const repoRoot = resolve(fileURLToPath(new URL('../../../../', import.meta.url)));
 const argv = process.argv.slice(2);
@@ -23,75 +36,211 @@ const value = (name: string) => {
 };
 const flag = (name: string) => argv.includes(`--${name}`);
 const mock = flag('mock');
-const mode = (value('mode') ?? 'main') as 'main' | 'long';
-if (mode !== 'main' && mode !== 'long') throw new Error('L4D_MODE_INVALID');
+const modeArg = value('mode') ?? 'main';
+if (!['main', 'pilot', 'long'].includes(modeArg)) throw new Error('L4D_MODE_INVALID');
+const runnerMode = modeArg === 'long' ? 'long' : 'main';
+const formalMode: L4dFormalMode = mock ? 'PILOT' : modeArg === 'pilot' ? 'PILOT' : modeArg === 'long' ? 'LONG_TRACKS' : 'MAIN';
+const experimentKind: L4dFormalKind = mock ? 'RESERVE_3' : modeArg === 'pilot' ? 'RESERVE_3' : modeArg === 'long' ? 'LONG_TRACKS' : 'FORMAL_24';
 
-const taskset: L4dTaskSet = mock
-  ? buildMockTaskSet()
-  : JSON.parse(await readFile(required('taskset'), 'utf8')) as L4dTaskSet;
-const models: readonly L4dModel[] = mock
-  ? MOCK_MODELS
-  : JSON.parse(await readFile(required('models'), 'utf8')) as L4dModel[];
-const auditorRaw: L4dAuditorConfig & { price?: L4dPrice } = mock
-  ? { ...MOCK_AUDITOR_CONFIG, price: MOCK_PRICE }
-  : JSON.parse(await readFile(required('auditor-config'), 'utf8')) as L4dAuditorConfig & { price?: L4dPrice };
-if (!auditorRaw.price) throw new Error('L4D_AUDITOR_PRICE_REQUIRED');
-const outDir = mock
-  ? resolve(repoRoot, value('out') ?? 'docs/research/jx-narrative-l4d/evidence/cli')
-  : assertOutsideRepo(required('out'), repoRoot);
-await mkdir(outDir, { recursive: true });
+if (mock) {
+  await runMock();
+} else {
+  await runFormal();
+}
 
-const arms = (value('arms') ?? (mock ? 'A,B,C' : 'A,B,C')).split(',').map(arm => arm.trim()).filter(Boolean);
-const longTracks: L4dLongTrack[] | undefined = mode === 'long'
-  ? mock
-    ? [buildMockLongTrack(Number(value('scenes') ?? '12'))]
-    : JSON.parse(await readFile(required('long-tracks'), 'utf8')) as L4dLongTrack[]
-  : undefined;
+async function runMock(): Promise<void> {
+  const taskset = buildMockTaskSet();
+  const outDir = resolve(repoRoot, value('out') ?? 'docs/research/jx-narrative-l4d/evidence/cli');
+  await mkdir(outDir, { recursive: true });
+  const result = await runL4dExperiment({
+    mode: runnerMode,
+    taskSetMode: 'mock',
+    taskset,
+    models: MOCK_MODELS,
+    arms: (value('arms') ?? 'A,B,C').split(',').map(arm => arm.trim()).filter(Boolean),
+    samples: Number(value('samples') ?? '1'),
+    env: { ...process.env, NARRATIVE_KEY_L4D_MOCK: 'mock-generation-key', NARRATIVE_KEY_L4D_AUDITOR: 'mock-auditor-key' },
+    journalPath: join(outDir, 'journal.json'),
+    blindKeyPath: join(outDir, 'blind-key.json'),
+    maxOutputTokens: Number(value('max-output') ?? '900'),
+    maxPromptChars: Number(value('max-prompt') ?? '80000'),
+    maxCostCny: 0,
+    maxTotalCostCny: 0,
+    maxTotalCalls: null,
+    runtimeAuditBudgetCny: 0,
+    evaluationAuditBudgetCny: 0,
+    codeCommit: value('commit') ?? '0000000',
+    operator: value('operator') ?? 'mock-rehearsal',
+    seed: value('seed'),
+    fetchImpl: mockFetch,
+    auditorModel: MOCK_AUDITOR_CONFIG.modelVersion,
+    auditorPrice: MOCK_PRICE,
+    runtimeAuditorFactory: ({ recorder }) => createModelSemanticAuditor({ config: MOCK_AUDITOR_CONFIG, env: { ...process.env, NARRATIVE_KEY_L4D_MOCK: 'mock-auditor-key' }, recorder }),
+    evaluationAuditorFactory: ({ recorder }) => createModelSemanticAuditor({ config: MOCK_AUDITOR_CONFIG, env: { ...process.env, NARRATIVE_KEY_L4D_MOCK: 'mock-auditor-key' }, recorder }),
+    ...(runnerMode === 'long' ? { longTracks: [buildMockLongTrack(Number(value('scenes') ?? '12'))] } : {}),
+  });
+  console.log(JSON.stringify({ status: result.journal.status, mode: modeArg, rows: Object.keys(result.journal.rows).length, costs: result.journal.costs, outDir }, null, 2));
+}
 
-const env = mock
-  ? { ...process.env, NARRATIVE_KEY_L4D_MOCK: 'mock-generation-key', NARRATIVE_KEY_L4D_AUDITOR: 'mock-auditor-key' }
-  : process.env;
-const result = await runL4dExperiment({
-  mode,
-  taskSetMode: mock ? 'mock' : 'formal',
-  taskset,
-  models,
-  arms,
-  samples: Number(value('samples') ?? '1'),
-  env,
-  journalPath: join(outDir, 'journal.json'),
-  blindKeyPath: join(outDir, 'blind-key.json'),
-  maxOutputTokens: Number(value('max-output') ?? '900'),
-  maxPromptChars: Number(value('max-prompt') ?? '80000'),
-  maxCostCny: mock ? 0 : NumberRequired('max-cost'),
-  runtimeAuditBudgetCny: mock ? 0 : NumberRequired('runtime-audit-budget'),
-  evaluationAuditBudgetCny: mock ? 0 : NumberRequired('evaluation-audit-budget'),
-  codeCommit: value('commit') ?? '0000000',
-  operator: value('operator') ?? (mock ? 'mock-rehearsal' : ''),
-  seed: value('seed'),
-  fetchImpl: mock ? mockFetch : undefined,
-  auditorModel: auditorRaw.modelVersion,
-  auditorPrice: auditorRaw.price,
-  runtimeAuditorFactory: ({ recorder }) => createModelSemanticAuditor({ config: auditorRaw, env, recorder }),
-  evaluationAuditorFactory: ({ recorder }) => createModelSemanticAuditor({ config: auditorRaw, env, recorder }),
-  ...(longTracks ? { longTracks } : {}),
-});
-console.log(JSON.stringify({
-  status: result.journal.status,
-  mode,
-  rows: Object.keys(result.journal.rows).length,
-  costs: result.journal.costs,
-  outDir,
-}, null, 2));
+async function runFormal(): Promise<void> {
+  const freezePath = resolve(required('freeze'));
+  const freezeText = await readFile(freezePath, 'utf8');
+  const freezeSha = required('freeze-sha');
+  if (sha256(freezeText) !== freezeSha) throw new Error('L4D_FREEZE_FILE_SHA_MISMATCH');
+  const freeze = JSON.parse(freezeText) as L4dFormalFreeze;
+  if (freeze.runMode !== formalMode) throw new Error(`L4D_FREEZE_RUN_MODE:${freeze.runMode}/${formalMode}`);
+  if (freeze.experimentKind !== experimentKind) throw new Error(`L4D_FREEZE_EXPERIMENT_KIND:${freeze.experimentKind}/${experimentKind}`);
+
+  const tasksetPath = assertOutsideRepo(required('taskset'), repoRoot);
+  const manifestPath = assertOutsideRepo(required('taskset-manifest'), repoRoot);
+  const tasksetText = await readFile(tasksetPath, 'utf8');
+  const taskset = JSON.parse(tasksetText) as L4dTaskSet;
+  const tasksetSha = sha256(tasksetText);
+  const canonicalSha = sha256(JSON.stringify(taskset));
+  const manifestSha = await fileSha(manifestPath);
+  const modelsDocument = JSON.parse(await readFile(resolve(repoRoot, required('models')), 'utf8')) as
+    | (L4dModel & { family: string; servedModel: string })[]
+    | { models: (L4dModel & { family: string; servedModel: string })[]; auditor?: L4dAuditorConfig & { price?: L4dPrice; family: string } };
+  const modelsRaw = Array.isArray(modelsDocument) ? modelsDocument : modelsDocument.models;
+  const auditorDocument = JSON.parse(await readFile(resolve(repoRoot, required('auditor-config')), 'utf8')) as
+    | (L4dAuditorConfig & { price?: L4dPrice; family: string })
+    | { auditor: L4dAuditorConfig & { price?: L4dPrice; family: string } };
+  const auditorRaw = 'auditor' in auditorDocument ? auditorDocument.auditor : auditorDocument;
+  if (!auditorRaw.price) throw new Error('L4D_AUDITOR_PRICE_REQUIRED');
+  if (!auditorRaw.family?.trim()) throw new Error('L4D_AUDITOR_FAMILY_REQUIRED');
+  if (!Array.isArray(modelsRaw) || modelsRaw.length !== 2) throw new Error('L4D_MODEL_COUNT');
+  const models = modelsRaw.map((model, index) => actualModelRow({ model, slot: index === 0 ? 'M1' : 'M2', family: model.family, servedModel: model.servedModel }));
+  const auditor: L4dFreezeAuditor = {
+    model: auditorRaw.model,
+    modelVersion: auditorRaw.modelVersion,
+    family: auditorRaw.family,
+    protocol: auditorRaw.protocol,
+    baseUrl: auditorRaw.baseUrl,
+    keyEnv: auditorRaw.keyEnv,
+    maxOutputTokens: auditorRaw.maxOutputTokens,
+    price: normalizePrice(auditorRaw.price),
+    independentBilling: true,
+    separateCredential: true,
+  };
+
+  const seed = parseInteger('seed');
+  const samples = parseInteger('samples', 1);
+  const maxOutputTokens = parseInteger('max-output');
+  const maxPromptChars = parseInteger('max-prompt');
+  const budget = {
+    currency: 'CNY' as const,
+    totalCny: parseMoney('max-cost'),
+    generationCny: parseMoney('generation-budget'),
+    runtimeAuditCny: parseMoney('runtime-audit-budget'),
+    evaluationAuditCny: parseMoney('evaluation-audit-budget'),
+    maxCalls: {
+      total: parseInteger('max-calls'),
+      generation: parseInteger('generation-calls'),
+      runtimeAudit: parseInteger('runtime-audit-calls'),
+      evaluationAudit: parseInteger('evaluation-audit-calls'),
+    },
+  };
+  const vdevSha256 = await fileSha(assertOutsideRepo(required('vdev'), repoRoot));
+  const vfinalSha256 = await fileSha(assertOutsideRepo(required('vfinal'), repoRoot));
+  const actual: L4dFormalActual = {
+    runMode: formalMode,
+    experimentKind,
+    codeCommit: git(['rev-parse', 'HEAD']),
+    branch: git(['rev-parse', '--abbrev-ref', 'HEAD']),
+    worktreeClean: git(['status', '--porcelain']).trim() === '',
+    tasksetFileSha256: tasksetSha,
+    tasksetCanonicalSha256: canonicalSha,
+    tasksetManifestSha256: manifestSha,
+    tasksetTaskCount: taskset.tasks.length,
+    preregistrationSha256: await fileSha(resolve(repoRoot, freeze.preregistration.path)),
+    promptTemplateSha256: await fileSha(resolve(repoRoot, freeze.code.promptTemplatePath)),
+    runnerSourceSha256: await runnerSourceSha(),
+    models,
+    auditor,
+    arms: (value('arms') ?? 'A,B,C').split(',').map(arm => arm.trim()).filter(Boolean),
+    samples,
+    seed,
+    maxOutputTokens,
+    maxPromptChars,
+    budget,
+    vdevSha256,
+    vfinalSha256,
+  };
+  const gateErrors = verifyFormalFreeze(freeze, actual);
+  if (gateErrors.length) throw new Error(`L4D_FORMAL_GATE_REJECTED:${gateErrors.join(',')}`);
+
+  const outDir = assertOutsideRepo(required('out'), repoRoot);
+  await mkdir(outDir, { recursive: true });
+  const longTracks: L4dLongTrack[] | undefined = runnerMode === 'long'
+    ? JSON.parse(await readFile(assertOutsideRepo(required('long-tracks'), repoRoot), 'utf8')) as L4dLongTrack[]
+    : undefined;
+  const result = await runL4dExperiment({
+    mode: runnerMode,
+    taskSetMode: modeArg === 'pilot' ? 'pilot' : 'formal',
+    taskset,
+    models: modelsRaw,
+    arms: actual.arms,
+    samples,
+    env: process.env,
+    journalPath: join(outDir, 'journal.json'),
+    blindKeyPath: join(outDir, 'blind-key.json'),
+    maxOutputTokens,
+    maxPromptChars,
+    maxCostCny: budget.generationCny,
+    maxTotalCostCny: budget.totalCny,
+    maxTotalCalls: budget.maxCalls.total,
+    maxGenerationCalls: budget.maxCalls.generation,
+    maxRuntimeAuditCalls: budget.maxCalls.runtimeAudit,
+    maxEvaluationAuditCalls: budget.maxCalls.evaluationAudit,
+    runtimeAuditBudgetCny: budget.runtimeAuditCny,
+    evaluationAuditBudgetCny: budget.evaluationAuditCny,
+    codeCommit: actual.codeCommit,
+    operator: freeze.operator,
+    seed: String(seed),
+    auditorModel: auditor.modelVersion,
+    auditorPrice: auditor.price,
+    formalGate: () => gateErrors,
+    runtimeAuditorFactory: ({ recorder }) => createModelSemanticAuditor({ config: auditorRaw, env: process.env, recorder }),
+    evaluationAuditorFactory: ({ recorder }) => createModelSemanticAuditor({ config: auditorRaw, env: process.env, recorder }),
+    ...(longTracks ? { longTracks } : {}),
+  });
+  console.log(JSON.stringify({ status: result.journal.status, mode: modeArg, rows: Object.keys(result.journal.rows).length, costs: result.journal.costs, outDir, freezeSha, gateErrors: [] }, null, 2));
+}
 
 function required(name: string): string {
   const found = value(name);
   if (!found) throw new Error(`L4D_ARG_REQUIRED:${name}`);
   return found;
 }
-function NumberRequired(name: string): number {
-  const valueText = required(name);
-  const parsed = Number(valueText);
-  if (!Number.isFinite(parsed) || parsed < 0) throw new Error(`L4D_ARG_NUMBER_INVALID:${name}`);
+function parseInteger(name: string, fallback?: number): number {
+  const text = value(name) ?? (fallback === undefined ? undefined : String(fallback));
+  if (text === undefined) throw new Error(`L4D_ARG_REQUIRED:${name}`);
+  const parsed = Number(text);
+  if (!Number.isSafeInteger(parsed) || parsed < 0) throw new Error(`L4D_ARG_INTEGER_INVALID:${name}`);
   return parsed;
+}
+function parseMoney(name: string): number {
+  const parsed = Number(required(name));
+  if (!Number.isFinite(parsed) || parsed <= 0) throw new Error(`L4D_ARG_MONEY_INVALID:${name}`);
+  return parsed;
+}
+function normalizePrice(price: L4dPrice): L4dPrice {
+  return {
+    inputCnyPerMTok: price.inputCnyPerMTok,
+    outputCnyPerMTok: price.outputCnyPerMTok,
+    ...(price.cachedInputCnyPerMTok === undefined ? {} : { cachedInputCnyPerMTok: price.cachedInputCnyPerMTok }),
+    sourceUrl: price.sourceUrl,
+    verifiedOn: price.verifiedOn,
+  };
+}
+async function fileSha(path: string): Promise<string> {
+  return createHash('sha256').update(await readFile(path)).digest('hex');
+}
+async function runnerSourceSha(): Promise<string> {
+  const rows: string[] = [];
+  for (const path of L4D_FORMAL_RUNNER_SOURCES) rows.push(`${path}:${await fileSha(resolve(repoRoot, path))}`);
+  return sha256(rows.join('\n'));
+}
+function git(args: string[]): string {
+  return execFileSync('git', args, { cwd: repoRoot, encoding: 'utf8' }).trim();
 }

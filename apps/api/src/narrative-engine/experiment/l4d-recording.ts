@@ -52,6 +52,14 @@ export type CallRecorder = {
   last(): L4dCallRecord | null;
 };
 
+/** Shared across generation, repair, runtime audit and evaluation audit. */
+export type L4dBudgetLedger = {
+  spentCny: number;
+  sentCalls: number;
+  maxTotalCny: number | null;
+  maxCalls: number | null;
+};
+
 const EMPTY_USAGE: L4dUsage = {
   inputTokens: null,
   outputTokens: null,
@@ -110,8 +118,12 @@ export type CallRecorderOptions = {
   price: L4dPrice;
   /** Null means no pre-call budget gate (mock rehearsal only). */
   maxCostCny: number | null;
+  /** Optional per-recorder call ceiling, already adjusted for resumed journal rows. */
+  maxCalls?: number | null;
   /** Deliberately conservative: one character counts as one input token. */
   charsPerToken?: number;
+  /** Optional shared ledger for a global cost/call ceiling across all phases. */
+  ledger?: L4dBudgetLedger;
   now?: () => Date;
 };
 
@@ -125,6 +137,7 @@ export function createCallRecorder(options: CallRecorderOptions): CallRecorder {
   const charsPerToken = options.charsPerToken ?? 1;
   const calls: L4dCallRecord[] = [];
   let spentCny = 0;
+  let ownSentCalls = 0;
   let phase = 'generation';
   let activePrice = options.price;
 
@@ -144,7 +157,11 @@ export function createCallRecorder(options: CallRecorderOptions): CallRecorder {
       const outputBound = outputBoundOf(requestBody);
       const estimate = (requestText.length / charsPerToken * activePrice.inputCnyPerMTok
         + outputBound * activePrice.outputCnyPerMTok) / 1_000_000;
-      if (options.maxCostCny !== null && spentCny + estimate > options.maxCostCny) {
+      const priorTotal = options.ledger?.spentCny ?? spentCny;
+      const totalEstimate = priorTotal + estimate;
+      const totalCap = options.ledger?.maxTotalCny ?? null;
+      if ((options.maxCostCny !== null && spentCny + estimate > options.maxCostCny)
+        || (totalCap !== null && totalEstimate > totalCap)) {
         const stopped: L4dCallRecord = {
           sequence: calls.length + 1,
           phase,
@@ -160,11 +177,57 @@ export function createCallRecorder(options: CallRecorderOptions): CallRecorder {
           usage: { ...EMPTY_USAGE },
           budgetEstimateCny: estimate,
           costCny: null,
-          error: 'L4D_BUDGET_STOP_BEFORE_CALL',
+          error: totalCap !== null && totalEstimate > totalCap ? 'L4D_TOTAL_BUDGET_STOP_BEFORE_CALL' : 'L4D_BUDGET_STOP_BEFORE_CALL',
         };
         calls.push(stopped);
-        throw new Error('L4D_BUDGET_STOP_BEFORE_CALL');
+        throw new Error(stopped.error!);
       }
+      const callCap = options.ledger?.maxCalls ?? null;
+      const phaseCallCap = options.maxCalls ?? null;
+      if (phaseCallCap !== null && ownSentCalls + 1 > phaseCallCap) {
+        const stopped: L4dCallRecord = {
+          sequence: calls.length + 1,
+          phase,
+          status: 'NOT_SENT',
+          startedAt: started.toISOString(),
+          latencyMs: 0,
+          requestSha256,
+          requestChars: requestText.length,
+          requestBody,
+          responseSha256: null,
+          httpStatus: null,
+          servedModel: null,
+          usage: { ...EMPTY_USAGE },
+          budgetEstimateCny: estimate,
+          costCny: null,
+          error: 'L4D_PHASE_CALL_STOP_BEFORE_CALL',
+        };
+        calls.push(stopped);
+        throw new Error('L4D_PHASE_CALL_STOP_BEFORE_CALL');
+      }
+      if (callCap !== null && options.ledger!.sentCalls + 1 > callCap) {
+        const stopped: L4dCallRecord = {
+          sequence: calls.length + 1,
+          phase,
+          status: 'NOT_SENT',
+          startedAt: started.toISOString(),
+          latencyMs: 0,
+          requestSha256,
+          requestChars: requestText.length,
+          requestBody,
+          responseSha256: null,
+          httpStatus: null,
+          servedModel: null,
+          usage: { ...EMPTY_USAGE },
+          budgetEstimateCny: estimate,
+          costCny: null,
+          error: 'L4D_TOTAL_CALL_STOP_BEFORE_CALL',
+        };
+        calls.push(stopped);
+        throw new Error('L4D_TOTAL_CALL_STOP_BEFORE_CALL');
+      }
+      if (options.ledger) options.ledger.sentCalls += 1;
+      ownSentCalls += 1;
 
       let response: Response;
       try {
@@ -201,7 +264,10 @@ export function createCallRecorder(options: CallRecorderOptions): CallRecorder {
       }
       const usage = readUsage(responseBody);
       const cost = costCny(usage, activePrice);
-      if (cost !== null) spentCny += cost;
+      if (cost !== null) {
+        spentCny += cost;
+        if (options.ledger) options.ledger.spentCny += cost;
+      }
       const record: L4dCallRecord = {
         sequence: calls.length + 1,
         phase,

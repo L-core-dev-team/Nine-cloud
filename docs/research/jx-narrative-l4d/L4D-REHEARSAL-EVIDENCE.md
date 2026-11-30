@@ -17,6 +17,17 @@
 
 文件：`evidence/rehearsal/rehearsal-summary.json`。完整 journal、blind key、评分与揭盲输出保留在系统临时目录，**不入库**，避免公开仓库提前泄漏臂映射。
 
+### 1.1 L4d.2 CLI 演练（实际 `l4d:run`，不是仅单测）
+
+在 `D:\jx-narrative-l4d-rehearsal-20261130\`（仓库外）实际运行：
+
+| 模式 | 行数 | 生成 / 运行时 / 评测调用 | 费用 | 状态 |
+|---|---:|---:|---:|---|
+| main（8 mock 题×2 模型×3 臂） | 48 | 48 / 32 / 48 | 0 | COMPLETE_UNREVIEWED |
+| long（12 场×3 臂×2 模型） | 72 | 72 / 48 / 72 | 0 | COMPLETE_UNREVIEWED |
+
+journal SHA-256：main `4be3897b852f4a43133024d5e7337299e5cdb75a9951923a420c1de8aa95cbbb`；long `9a0076357c3ba5a7f3644adb97e94aefa6e9045bcd27374128d362f5f112b002`。blind key 同目录，不入库。
+
 ## 2. Repair 演练
 
 单独 1 题、B 臂：
@@ -65,14 +76,17 @@
 
 ## 6. 测试
 
-- `l4d-experiment.test.ts`：6 个测试通过；
+- `l4d-experiment.test.ts`、`l4d-gate.test.ts`、`l4d-recording.test.ts`：**3 个文件 / 28 项通过**（L4d.2 时点）；
   - A/B/C 主实验 48 行、trace/信封/费用；
   - repair 两稿；
   - 长局断点恢复；
   - 预算前停机与 `NOT_SENT`；
   - auditor 夹具；
-  - 评分冻结后改分拒绝。
-- `corepack pnpm --filter @jiuxiao/api typecheck` 通过。
+  - 评分冻结后改分拒绝；
+  - 20 项 freeze gate 负例 + gate 失败时 fetch 0 次；
+  - 2 项共享总预算/总调用负例。
+- `tsc --noEmit` 通过（Node 24）。
+- 新增外部 V 集入口已做 V-dev 结构检查；真实 auditor 未跑，V-final 未读。
 
 ## 7. 不能声称的事
 

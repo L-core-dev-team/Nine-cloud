@@ -35,6 +35,7 @@ import {
   createCallRecorder,
   modelVerdict,
   type CallRecorder,
+  type L4dBudgetLedger,
   type L4dCallRecord,
   type L4dPrice,
 } from './l4d-recording.js';
@@ -163,6 +164,13 @@ export type L4dRunnerOptions = {
   maxOutputTokens: number;
   maxPromptChars?: number;
   maxCostCny: number | null;
+  /** Global ceiling across generation, repair, runtime audit and evaluation. */
+  maxTotalCostCny?: number | null;
+  maxTotalCalls?: number | null;
+  /** Optional phase call ceilings; resumed rows are subtracted before the recorder. */
+  maxGenerationCalls?: number | null;
+  maxRuntimeAuditCalls?: number | null;
+  maxEvaluationAuditCalls?: number | null;
   runtimeAuditBudgetCny: number | null;
   evaluationAuditBudgetCny: number | null;
   codeCommit: string;
@@ -175,6 +183,8 @@ export type L4dRunnerOptions = {
   evaluationAuditorFactory?: (input: { model: L4dModel; recorder: CallRecorder }) => SemanticAuditor;
   auditorModel: string;
   auditorPrice: L4dPrice;
+  /** Formal/pilot runs must pass a gate that verifies the frozen manifest first. */
+  formalGate?: () => string[];
   /** Long-trajectory tracks; ignored in main mode. */
   longTracks?: readonly L4dLongTrack[];
 };
@@ -209,7 +219,14 @@ const TERMINAL_STOP: ReadonlySet<L4dRowStatus> = new Set([
 ]);
 
 export async function runL4dExperiment(options: L4dRunnerOptions): Promise<L4dRunResult> {
-  const taskSetMode = options.taskSetMode ?? ((options.mode === 'long' || options.taskset.status === 'MOCK_ONLY') ? 'mock' : 'formal');
+  const taskSetMode = options.taskSetMode ?? (options.taskset.status === 'MOCK_ONLY'
+    ? 'mock'
+    : options.taskset.adoptionEligible === false ? 'pilot' : 'formal');
+  if (taskSetMode !== 'mock') {
+    if (!options.formalGate) throw new Error('L4D_FORMAL_GATE_REQUIRED');
+    const gateErrors = options.formalGate();
+    if (gateErrors.length) throw new Error(`L4D_FORMAL_GATE_REJECTED:${gateErrors.join(',')}`);
+  }
   const errors = validateTaskSet(options.taskset, taskSetMode);
   if (errors.length) throw new Error(`L4D_TASKSET_INVALID:${errors.join(',')}`);
   const arms = options.arms ?? (options.taskset.status === 'MOCK_ONLY' ? ['A', 'B', 'C'] : L4D_FORMAL_ARMS);
@@ -244,22 +261,29 @@ export async function runL4dExperiment(options: L4dRunnerOptions): Promise<L4dRu
     delete journal.stop;
   }
 
+  const ledger = createLedger(journal, options);
   const recorder = createCallRecorder({
     ...(options.fetchImpl ? { fetchImpl: options.fetchImpl } : {}),
     price: options.models[0]!.price,
     maxCostCny: options.maxCostCny,
+    maxCalls: remainingCalls(options.maxGenerationCalls, journal.costs.generationCalls),
+    ledger,
     ...(options.now ? { now: options.now } : {}),
   });
   const runtimeAuditRecorder = createCallRecorder({
     ...(options.fetchImpl ? { fetchImpl: options.fetchImpl } : {}),
     price: options.auditorPrice,
     maxCostCny: options.runtimeAuditBudgetCny,
+    maxCalls: remainingCalls(options.maxRuntimeAuditCalls, journal.costs.runtimeAuditCalls),
+    ledger,
     ...(options.now ? { now: options.now } : {}),
   });
   const evaluationRecorder = createCallRecorder({
     ...(options.fetchImpl ? { fetchImpl: options.fetchImpl } : {}),
     price: options.auditorPrice,
     maxCostCny: options.evaluationAuditBudgetCny,
+    maxCalls: remainingCalls(options.maxEvaluationAuditCalls, journal.costs.evaluationAuditCalls),
+    ledger,
     ...(options.now ? { now: options.now } : {}),
   });
 
@@ -414,22 +438,29 @@ async function runLongExperiment(options: L4dRunnerOptions, arms: readonly L4dAr
     journal.status = 'RUNNING';
     delete journal.stop;
   }
+  const ledger = createLedger(journal, options);
   const recorder = createCallRecorder({
     ...(options.fetchImpl ? { fetchImpl: options.fetchImpl } : {}),
     price: options.models[0]!.price,
     maxCostCny: options.maxCostCny,
+    maxCalls: remainingCalls(options.maxGenerationCalls, journal.costs.generationCalls),
+    ledger,
     ...(options.now ? { now: options.now } : {}),
   });
   const runtimeAuditRecorder = createCallRecorder({
     ...(options.fetchImpl ? { fetchImpl: options.fetchImpl } : {}),
     price: options.auditorPrice,
     maxCostCny: options.runtimeAuditBudgetCny,
+    maxCalls: remainingCalls(options.maxRuntimeAuditCalls, journal.costs.runtimeAuditCalls),
+    ledger,
     ...(options.now ? { now: options.now } : {}),
   });
   const evaluationRecorder = createCallRecorder({
     ...(options.fetchImpl ? { fetchImpl: options.fetchImpl } : {}),
     price: options.auditorPrice,
     maxCostCny: options.evaluationAuditBudgetCny,
+    maxCalls: remainingCalls(options.maxEvaluationAuditCalls, journal.costs.evaluationAuditCalls),
+    ledger,
     ...(options.now ? { now: options.now } : {}),
   });
 
@@ -1033,6 +1064,22 @@ function recomputeCosts(journal: L4dJournal): void {
     generationCalls,
     runtimeAuditCalls,
     evaluationAuditCalls,
+  };
+}
+
+function remainingCalls(max: number | null | undefined, used: number): number | null {
+  if (max === undefined || max === null) return null;
+  return Math.max(0, max - used);
+}
+
+function createLedger(journal: L4dJournal, options: L4dRunnerOptions): L4dBudgetLedger {
+  const costs = journal.costs;
+  const sentCalls = costs.generationCalls + costs.runtimeAuditCalls + costs.evaluationAuditCalls;
+  return {
+    spentCny: costs.totalCny,
+    sentCalls,
+    maxTotalCny: options.maxTotalCostCny ?? null,
+    maxCalls: options.maxTotalCalls ?? null,
   };
 }
 

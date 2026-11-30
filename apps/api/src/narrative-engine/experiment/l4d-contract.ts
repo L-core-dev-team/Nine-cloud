@@ -35,6 +35,7 @@ export type L4dStratum = (typeof L4D_STRATA)[number];
 
 export const L4D_MIN_TASKS = 24;
 export const L4D_MIN_PER_STRATUM = 3;
+export const L4D_PILOT_TASKS = 3;
 
 export type L4dIndependence = {
   preparedBy: string;
@@ -73,7 +74,7 @@ export type L4dTaskSet = {
   tasks: readonly L4dTask[];
 };
 
-export type L4dTaskSetMode = 'formal' | 'mock';
+export type L4dTaskSetMode = 'formal' | 'pilot' | 'mock';
 
 export type L4dArmConfig = {
   arm: L4dArm;
@@ -265,6 +266,11 @@ export function validateTaskSet(input: unknown, mode: L4dTaskSetMode): string[] 
     if (taskset.disclosure !== 'PRIVATE') errors.push('FORMAL_NOT_PRIVATE');
     if (taskset.adoptionEligible !== true) errors.push('FORMAL_NOT_ADOPTION_ELIGIBLE');
     if (taskset.tasks.length < L4D_MIN_TASKS) errors.push(`TASK_COUNT_LT_${L4D_MIN_TASKS}`);
+  } else if (mode === 'pilot') {
+    if (taskset.status !== 'FROZEN') errors.push('PILOT_NOT_FROZEN');
+    if (taskset.disclosure !== 'PRIVATE') errors.push('PILOT_NOT_PRIVATE');
+    if (taskset.adoptionEligible !== false) errors.push('PILOT_MUST_NOT_BE_ADOPTION_ELIGIBLE');
+    if (taskset.tasks.length !== L4D_PILOT_TASKS) errors.push(`PILOT_TASK_COUNT_NE_${L4D_PILOT_TASKS}`);
   } else if (taskset.status !== 'MOCK_ONLY' && taskset.status !== 'FROZEN') {
     errors.push('MOCK_STATUS');
   }

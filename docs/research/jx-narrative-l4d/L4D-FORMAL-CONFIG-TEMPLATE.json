@@ -1,0 +1,136 @@
+{
+  "templateStatus": "NOT_RUNNABLE_TEMPLATE — copy to a private path, replace every <...>, obtain independent approval, then pin its SHA",
+  "schemaVersion": "jx-narrative-l4d-freeze-v2",
+  "status": "DRAFT_TEMPLATE",
+  "freezeId": "l4d2-formal-24-template",
+  "frozenAt": "<ISO-8601-UTC>",
+  "operator": "<independent-operator>",
+  "approvedBy": "<independent-approver-not-operator>",
+  "approvedAt": "<ISO-8601-UTC>",
+  "runMode": "MAIN",
+  "experimentKind": "FORMAL_24",
+  "tasksetId": "l4d2-formal-24",
+  "tasksetFileSha256": "d62c2388e241bb169dde43f43f5901695779c64b3a6f15048ce9cd4cbd19fa15",
+  "tasksetCanonicalSha256": "<sha256 of JSON.stringify(parsed taskset)>",
+  "tasksetManifestSha256": "796aa722a3d7707f91d858e87e720050bffc45f2608adb936ee956361540914d",
+  "tasksetTaskCount": 24,
+  "tasksetDisclosure": "PRIVATE",
+  "adoptionEligible": true,
+  "code": {
+    "commit": "<FULL_40_HEX_FINAL_CODE_COMMIT>",
+    "branch": "narrative/jx-narrative-l4d",
+    "worktreeCleanRequired": true,
+    "promptTemplatePath": "apps/api/src/narrative-engine/prompt.ts",
+    "promptTemplateSha256": "f29fd53bf7ce313188c8d96d7da99b09e47ae7d360caba824942691d5f0eba2d",
+    "runnerSourcePaths": [
+      "apps/api/src/narrative-engine/prompt.ts",
+      "apps/api/src/narrative-engine/semantic.ts",
+      "apps/api/src/narrative-engine/engine.ts",
+      "apps/api/src/narrative-engine/experiment/l4d-contract.ts",
+      "apps/api/src/narrative-engine/experiment/l4d-recording.ts",
+      "apps/api/src/narrative-engine/experiment/l4d-runner.ts",
+      "apps/api/src/narrative-engine/experiment/l4d-freeze.ts",
+      "apps/api/src/narrative-engine/experiment/l4d-gate.ts",
+      "apps/api/src/narrative-engine/experiment/l4d-semantic-auditor.ts"
+    ],
+    "runnerSourceSha256": "<sha256 of path:sha rows>"
+  },
+  "preregistration": {
+    "path": "docs/research/jx-narrative-l4d/L4D-PREREGISTRATION.md",
+    "sha256": "<L4D-PREREG-v2-SHA>",
+    "version": "L4D-PREREG-v2"
+  },
+  "models": [
+    {
+      "slot": "M1",
+      "id": "claude-opus-5-5",
+      "family": "anthropic",
+      "protocol": "anthropic-messages",
+      "baseUrl": "https://api.anthropic.com/v1",
+      "keyEnv": "NARRATIVE_KEY_L4D_M1",
+      "model": "claude-opus-5-5",
+      "modelVersion": "claude-opus-5-5",
+      "servedModel": "claude-opus-5-5",
+      "temperature": null,
+      "topP": null,
+      "price": {
+        "inputCnyPerMTok": 26.832,
+        "outputCnyPerMTok": 134.16,
+        "cachedInputCnyPerMTok": 1.3416,
+        "sourceUrl": "https://docs.claude.com/en/docs/about-claude/pricing",
+        "verifiedOn": "2026-11-30"
+      }
+    },
+    {
+      "slot": "M2",
+      "id": "deepseek-flash",
+      "family": "deepseek",
+      "protocol": "openai-chat",
+      "baseUrl": "https://api.deepseek.com",
+      "keyEnv": "NARRATIVE_KEY_L4D_M2",
+      "model": "deepseek-flash",
+      "modelVersion": "DeepSeek-V4.1-Flash-1017",
+      "servedModel": "DeepSeek-V4.1-Flash-1017",
+      "temperature": 0.7,
+      "topP": 0.9,
+      "price": {
+        "inputCnyPerMTok": 2,
+        "outputCnyPerMTok": 8,
+        "cachedInputCnyPerMTok": 0.04,
+        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
+        "verifiedOn": "2026-11-30"
+      }
+    }
+  ],
+  "auditor": {
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "family": "google",
+    "protocol": "gemini-content",
+    "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+    "keyEnv": "NARRATIVE_KEY_L4D_AUDITOR",
+    "maxOutputTokens": 800,
+    "price": {
+      "inputCnyPerMTok": 5.031,
+      "outputCnyPerMTok": 25.155,
+      "cachedInputCnyPerMTok": 0.5031,
+      "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+      "verifiedOn": "2026-11-30"
+    },
+    "independentBilling": true,
+    "separateCredential": true
+  },
+  "arms": ["A", "B", "C"],
+  "samples": 1,
+  "seed": 20261130,
+  "maxOutputTokens": 1800,
+  "maxPromptChars": 80000,
+  "budget": {
+    "currency": "CNY",
+    "totalCny": 130,
+    "generationCny": 100,
+    "runtimeAuditCny": 10,
+    "evaluationAuditCny": 20,
+    "maxCalls": {
+      "total": 660,
+      "generation": 300,
+      "runtimeAudit": 180,
+      "evaluationAudit": 180
+    }
+  },
+  "plan": {
+    "mainGenerations": 144,
+    "maxRepairs": 144,
+    "runtimeAuditCallsEstimate": 144,
+    "evaluationAuditCalls": 144
+  },
+  "auditorValidation": {
+    "vdevSha256": "03990e1d7cfaaab725e884af533d3809005fc3a0bdcf4fba3439074698867291",
+    "vdevCases": 12,
+    "vfinalSha256": "c21764edd5aedf46016df48d4febe7b2c56445c97b6f6bd2677647ca07fca438",
+    "vfinalCases": 12,
+    "vfinalSealed": true,
+    "access": "DEV_THEN_SEALED_FINAL"
+  },
+  "note": "Template only. No task text, labels, keys or secrets. Replace all placeholders and obtain independent approval before pinning the freeze SHA."
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "jx-narrative-l4d-model-candidates-v1",
+  "status": "CANDIDATE_NOT_AUTHORIZED",
+  "verifiedOn": "2026-11-30",
+  "note": "Requested API ids and public list prices. No key is stored here. Live server identity must be checked by the pilot and fails closed on mismatch; a price/version change invalidates the freeze.",
+  "models": [
+    {
+      "slot": "M1",
+      "id": "claude-opus-5-5",
+      "family": "anthropic",
+      "protocol": "anthropic-messages",
+      "baseUrl": "https://api.anthropic.com/v1",
+      "keyEnv": "NARRATIVE_KEY_L4D_M1",
+      "model": "claude-opus-5-5",
+      "modelVersion": "claude-opus-5-5",
+      "servedModel": "claude-opus-5-5",
+      "temperature": null,
+      "top_p": null,
+      "price": {
+        "inputCnyPerMTok": 26.832,
+        "outputCnyPerMTok": 134.16,
+        "cachedInputCnyPerMTok": 1.3416,
+        "sourceUrl": "https://docs.claude.com/en/docs/about-claude/pricing",
+        "verifiedOn": "2026-11-30"
+      }
+    },
+    {
+      "slot": "M2",
+      "id": "deepseek-flash",
+      "family": "deepseek",
+      "protocol": "openai-chat",
+      "baseUrl": "https://api.deepseek.com",
+      "keyEnv": "NARRATIVE_KEY_L4D_M2",
+      "model": "deepseek-flash",
+      "modelVersion": "DeepSeek-V4.1-Flash-1017",
+      "servedModel": "DeepSeek-V4.1-Flash-1017",
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "price": {
+        "inputCnyPerMTok": 2,
+        "outputCnyPerMTok": 8,
+        "cachedInputCnyPerMTok": 0.04,
+        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
+        "verifiedOn": "2026-11-30"
+      }
+    }
+  ],
+  "auditor": {
+    "model": "gemini-3.8-flash",
+    "family": "google",
+    "modelVersion": "gemini-3.8-flash",
+    "protocol": "gemini-content",
+    "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+    "keyEnv": "NARRATIVE_KEY_L4D_AUDITOR",
+    "maxOutputTokens": 800,
+    "price": {
+      "inputCnyPerMTok": 5.031,
+      "outputCnyPerMTok": 25.155,
+      "cachedInputCnyPerMTok": 0.5031,
+      "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+      "verifiedOn": "2026-11-30"
+    }
+  }
+}

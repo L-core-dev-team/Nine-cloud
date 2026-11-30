@@ -1,7 +1,8 @@
 # 独立语义 auditor 验证方案
 
-> 状态：验证集已冻结；**尚未进行真实模型验证**。
-> 冻结文件：[`L4D-AUDITOR-FREEZE.json`](L4D-AUDITOR-FREEZE.json)；夹具报告：[`evidence/auditor-fixture-report.json`](evidence/auditor-fixture-report.json)。
+> 状态：内置夹具已冻结；独立出题者交付 V-dev 12 / V-final 12；**尚未进行真实模型验证**。
+> 内置夹具报告：[`evidence/auditor-fixture-report.json`](evidence/auditor-fixture-report.json)。
+> 独立 V 集：`D:\jx-narrative-l4d-holdout-20261130\05-语义审查验证集\V-dev.json`、`V-final.json`（仓库外，不入库）。
 
 ## 1. 目标
 
@@ -25,6 +26,8 @@
 调用失败（非法 JSON/字段）不重试；该场景记为 `EVALUATION_FAILED` 或运行期 auditor 失败，按停止规则处理。
 
 ## 3. 冻结验证集
+
+### 3.1 仓库内置 oracle 夹具（工程回归）
 
 `apps/api/src/narrative-engine/experiment/l4d-auditor-cases.ts` 共 24 条，`casesSha256=69f1d18a...`，类别计数：
 
@@ -54,6 +57,22 @@
 - 合法谎言、传闻、梦境、回忆、书信、隐喻；
 - 不可靠叙述与世界真相；
 - 未知在场、真实在场、真实行动、合法缺席。
+
+### 3.2 独立出题者 V-dev / V-final（正式验证）
+
+| 项 | V-dev | V-final |
+|---|---:|---:|
+| 条数 | 12 | 12 |
+| 原始文件 SHA-256 | `03990e1d7cfaaab725e884af533d3809005fc3a0bdcf4fba3439074698867291` | `c21764edd5aedf46016df48d4febe7b2c56445c97b6f6bd2677647ca07fca438` |
+| 作者冻结 canonical | `09c14b27e3e411480af2ec9abe647e5562b5ca7c31ab8676506b97413ee98246` | `5e7e045696eb4cc66f54a819f26d31a4c05f39c0ad58f0748732690d5ed93441` |
+| 用途 | 有限调试 | 冻结后一次性独立验证 |
+| 访问 | 可反复读结构；标签只给 evaluator | `--sealed` + 仓库外一次性 receipt；标签只给 evaluator |
+
+- V-dev 预期 hard 7 条（V01/02/04/05/07/09/11）。
+- V 集的 `goldClaims` 不发送给 auditor；adapter 只把 `world/scene/prose` 送入 auditor，expected 仅供 evaluator。
+- 标签映射：`PAYMENT_DIRECTION→ACTION_DIRECTION`、`PLAYER_ACTION_AFTER_REFUSAL→ACTION_INVERSION`、`KNOWLEDGE_ASSERTION→KNOWLEDGE_VIOLATION`；合法/易误判 soft 标签保持原样。
+- 用内置 oracle 夹具跑 V-dev 得到 hard TP=0/FP=0/FN=7，这是**夹具不认识 V 标签**的预期结果，不是真实 auditor 性能。
+- V-final 未读、未跑；本实现方不冒充独立评估者。
 
 ## 4. 指标
 
@@ -92,9 +111,9 @@ soft 指标单独报告，不与 hard 混池；合法框架上的 soft advisory 
 
 ## 7. 真实模型验证流程
 
-1. 冻结本验证集 SHA；验证期间不得增删用例或改预期标签。
-2. 使用独立于生成模型的 auditor 模型与独立 API Key；每次调用走独立 recorder 与独立预算。
-3. 运行两次（建议不同日期/不同实例），保存每次 claims、violations、原始响应 hash、usage、费用。
+1. 冻结本验证集 SHA；验证期间不得增删用例或改预期标签。V-dev 与 V-final 必须分开：V-dev 只用于有限调试，V-final 只在 auditor 配置冻结后跑一次。
+2. 使用独立于生成模型的 auditor 模型与独立 API Key；每次调用走独立 recorder 与独立预算。推荐 `gemini-3.8-flash`（Google 家族，与 Anthropic/DeepSeek 生成模型不同）；具体配置见 `L4D-AUDITOR-CANDIDATE.json`。
+3. 运行两次（建议不同日期/不同实例），保存每次 claims、violations、原始响应 hash、usage、费用。V-dev 可跑两次；V-final 只跑一次 sealed，不得用 V-final 反复调参。
 4. 由不参与实现的人核对所有 FP/FN 样本；不得只看汇总。
 5. 输出：
    - 总体 precision/recall/F1/误报率；
@@ -104,6 +123,7 @@ soft 指标单独报告，不与 hard 混池；合法框架上的 soft advisory 
    - 真实违规漏报清单；
    - 两次运行的一致性。
 6. 通过后才允许 auditor 分数进入主实验；未通过则主实验的语义指标只能标为“待验证”。
+7. V-final 的 `--sealed` receipt 必须由独立运行者保存；receipt 已存在时 CLI 拒绝重跑。
 
 ## 8. 与主实验的关系
 
@@ -114,7 +134,8 @@ soft 指标单独报告，不与 hard 混池；合法框架上的 soft advisory 
 
 ## 9. 当前未完成
 
-- 真实 auditor 模型未提供；
-- 两次独立验证未运行；
+- 真实 auditor 模型 Key 未提供；
+- V-dev 真实指标未跑；V-final 未读、未跑；
 - 真实 FP/FN 样本尚未产生；
-- 不得把夹具 1.0 写成“auditor 已验证”。
+- V-final 独立评估者/运行者未指定；
+- 不得把夹具 1.0 或 V-dev 的 oracle 夹具 TP=0/FN=7 写成“auditor 已验证”。

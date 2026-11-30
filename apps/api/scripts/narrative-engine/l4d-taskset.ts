@@ -7,7 +7,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { L4D_STRATA, sha256, validateTaskSet, type L4dTaskSet } from '../../src/narrative-engine/experiment/l4d-contract.js';
+import { L4D_STRATA, sha256, validateTaskSet, type L4dTaskSet, type L4dTaskSetMode } from '../../src/narrative-engine/experiment/l4d-contract.js';
 import { assertOutsideRepo } from '../../src/narrative-engine/experiment/l4d-packet.js';
 
 const repoRoot = resolve(fileURLToPath(new URL('../../../../', import.meta.url)));
@@ -21,8 +21,11 @@ if (!inputPath) throw new Error('L4D_TASKSET_INPUT_REQUIRED');
 assertOutsideRepo(inputPath, repoRoot);
 const text = await readFile(inputPath, 'utf8');
 const parsed = JSON.parse(text) as L4dTaskSet;
+const modeText = value('mode') ?? 'formal';
+if (modeText !== 'formal' && modeText !== 'pilot') throw new Error('L4D_TASKSET_MODE_INVALID');
+const mode = modeText as Extract<L4dTaskSetMode, 'formal' | 'pilot'>;
 const hash = sha256(text);
-const errors = validateTaskSet(parsed, 'formal');
+const errors = validateTaskSet(parsed, mode);
 const counts = Object.fromEntries(L4D_STRATA.map(stratum => [stratum, parsed.tasks.filter(task => task.stratum === stratum).length]));
 if (argv.includes('--sha')) {
   console.log(JSON.stringify({ sha256: hash, bytes: Buffer.byteLength(text), tasks: parsed.tasks.length, errors }, null, 2));
@@ -34,6 +37,7 @@ if (errors.length) {
 }
 const manifest = {
   schemaVersion: 'jx-narrative-l4d-taskset-manifest-v1',
+  mode,
   tasksetSha256: hash,
   bytes: Buffer.byteLength(text),
   taskCount: parsed.tasks.length,

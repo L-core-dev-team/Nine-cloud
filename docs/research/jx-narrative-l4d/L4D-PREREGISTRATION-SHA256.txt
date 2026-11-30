@@ -1,0 +1,6 @@
+L4D-PREREG-v2
+path: docs/research/jx-narrative-l4d/L4D-PREREGISTRATION.md
+sha256: c66b1b556aa32d8c51b2fb2f31888378c1de45c18f38d96e37e1bf133cf997f8
+bytes: 12896
+previous: L4D-PREREG-v1 b6acf344d125f0ab4034b305f5c99e3487ef81d03eefa7e31520130709b16e12
+revision: docs/research/jx-narrative-l4d/L4D-PREREGISTRATION-REVISION.md
