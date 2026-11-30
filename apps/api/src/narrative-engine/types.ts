@@ -373,6 +373,15 @@ export type ParsedScene = {
   traceError?: string;
 };
 
+/** One provider attempt, kept so an experiment can inspect the text before and after repair. */
+export type SceneAttempt = {
+  phase: 'initial' | 'repair';
+  prose: string;
+  trace: NarrativeTrace | null;
+  violations: readonly Violation[];
+  outputTokens: number | null;
+};
+
 export type SceneResult = {
   status: 'accepted' | 'repaired' | 'rejected';
   state: NarrativeState;
@@ -384,12 +393,17 @@ export type SceneResult = {
   /** Number of provider calls, including repair. */
   providerCalls: number;
   outputTokens: number | null;
+  /** Initial generation and, when it happened, the repaired generation. */
+  attempts: readonly SceneAttempt[];
   /** Local-only accounting; no private prompt content is exposed. */
   metrics?: {
     promptChars: number;
     recalledSignals: number;
     deferredSignals: number;
     directorBeat?: string;
+    recallBudget?: number;
+    recallMandatoryIds?: readonly string[];
+    recallBudgetExceeded?: boolean;
   };
   /** Accepted/repaired prose is staged; the host commits it after its own save commit. */
   stagedMemory: NarrativeMemoryEntry | null;

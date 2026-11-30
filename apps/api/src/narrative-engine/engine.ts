@@ -17,6 +17,7 @@ import type {
   NarrativeState,
   NarrativeStateSource,
   SceneInput,
+  SceneAttempt,
   SceneResult,
   Violation,
   WorldViewLike,
@@ -147,6 +148,13 @@ export class NarrativeEngine {
       recalledSignals: memory.signals.length,
       deferredSignals: memory.deferredSignals?.length ?? 0,
       ...(directorBrief ? { directorBeat: directorBrief.recommendedBeat } : {}),
+      ...(memory.recall
+        ? {
+            recallBudget: memory.recall.budget,
+            recallMandatoryIds: [...memory.recall.mandatoryIds],
+            recallBudgetExceeded: memory.recall.recalledCount > memory.recall.budget,
+          }
+        : {}),
     };
     if (prompt.length > this.#maxPromptChars) {
       return {
@@ -159,6 +167,7 @@ export class NarrativeEngine {
         violations: [{ code: 'PROMPT_TOO_LARGE', severity: 'hard', message: `prompt ${prompt.length} 超过上限 ${this.#maxPromptChars}` }],
         providerCalls: 0,
         outputTokens: null,
+        attempts: [],
         metrics,
         stagedMemory: null,
       };
@@ -166,12 +175,20 @@ export class NarrativeEngine {
 
     let providerCalls = 0;
     let outputTokens: number | null = null;
+    const attempts: SceneAttempt[] = [];
     const first = await this.callProvider(prompt, promptState, signal);
     providerCalls++;
     throwIfAborted(signal);
     outputTokens = first.outputTokens;
     let parsed = parseSceneOutput(first.text);
     let violations = await this.validateOutput(state, parsed.prose, parsed.trace, signal);
+    attempts.push({
+      phase: 'initial',
+      prose: parsed.prose,
+      trace: parsed.trace,
+      violations: [...violations],
+      outputTokens: first.outputTokens,
+    });
     throwIfAborted(signal);
 
     if (hasHardViolation(violations) && this.#repairer && providerCalls < this.#maxProviderCalls) {
@@ -189,6 +206,13 @@ export class NarrativeEngine {
         outputTokens = addTokens(outputTokens, repaired.outputTokens ?? null);
         parsed = parseSceneOutput(repaired.text);
         violations = await this.validateOutput(state, parsed.prose, parsed.trace, signal);
+        attempts.push({
+          phase: 'repair',
+          prose: parsed.prose,
+          trace: parsed.trace,
+          violations: [...violations],
+          outputTokens: repaired.outputTokens ?? null,
+        });
         throwIfAborted(signal);
       }
     }
@@ -218,6 +242,7 @@ export class NarrativeEngine {
       violations,
       providerCalls,
       outputTokens,
+      attempts,
       metrics,
       stagedMemory,
     };

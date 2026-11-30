@@ -173,7 +173,10 @@ export function compareSemanticClaims(claims: readonly SemanticClaim[], input: S
 
     if (claim.kind === 'relation') {
       const forbidden = input.state.narrator.mustNotState.some(text => claim.evidence.includes(text) || claim.relation?.includes(text));
+      const relationText = claim.relation ?? claim.evidence;
+      const authorized = input.state.narrator.mayState.some(text => text.includes(relationText) || relationText.includes(text));
       const asserted = isNarratorAsserted(claim);
+      if (authorized && !forbidden) continue;
       violations.push({
         code: forbidden ? 'FORBIDDEN_FACT' : 'UNVERIFIED_RELATION',
         severity: forbidden && asserted ? 'hard' : (input.strict && asserted ? 'hard' : 'soft'),
