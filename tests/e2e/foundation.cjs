@@ -76,6 +76,12 @@ async function ready(url) {
   run(viteFile, ['preview', '--host', '127.0.0.1', '--port', String(webPort), '--strictPort'], webRoot);
   const response = await ready(`http://127.0.0.1:${apiPort}/health`);
   assert.equal((await response.json()).saveSchemaVersion, 3);
+  const unavailable = await fetch(`http://127.0.0.1:${apiPort}/ready`);
+  assert.equal(unavailable.status, 503);
+  assert.deepEqual(await unavailable.json(), { status: 'not_ready', service: 'jiuxiao-api', dependency: 'database' });
+  const unproven = await fetch(`http://127.0.0.1:${apiPort}/api/games`, { method: 'POST' });
+  assert.equal(unproven.status, 503);
+  assert.equal((await unproven.json()).code, 'SERVICE_UNAVAILABLE');
   await ready(`http://127.0.0.1:${webPort}/`);
   const edge = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
   const executablePath = process.env.PLAYWRIGHT_BROWSER_EXECUTABLE ||

@@ -1,12 +1,11 @@
-// Apply the pending authority changes only to disposable API sources. The repository,
-// real signing inputs and the independent historical golden fixtures remain untouched.
+// Exercise the checked-out T1 source with a disposable database and distinct logins.
+// The two pending SQL files are installed explicitly in this fixture only.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
-import { randomBytes } from 'node:crypto';
-import { cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, existsSync, unlinkSync, writeFileSync } from 'node:fs';
+import { createHash, randomBytes } from 'node:crypto';
+import { mkdtempSync, readFileSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { pathToFileURL } from 'node:url';
 import { resolve, join } from 'node:path';
 const root=resolve(import.meta.dirname,'../..');
 const base=new URL(process.env.TEST_DATABASE_URL || '');
@@ -19,25 +18,73 @@ const {drizzle}=require('drizzle-orm/node-postgres');
 const {migrate}=require('drizzle-orm/node-postgres/migrator');
 const suffix=randomBytes(8).toString('hex'), name='jiuxiao_test_t1'+suffix;
 const tmp=mkdtempSync(join(tmpdir(),'jiuxiao-t1-'));
-const admin=new Pool({connectionString:base.href,max:1}), links=[], roles=[];
+const admin=new Pool({connectionString:base.href,max:1}), roles=[];
+const browserAdmission = process.env.T1_ADMISSION_BROWSER === 'true';
+let admission;
 let fixture,created=false,primary;
 const cleanup=[];
 const env={...process.env};
 const roleNames=['runtime','worker','operator','erasure','schema_owner','lock_owner'].map(s=>'jiuxiao_narrative_'+s);
 const run=(cmd,args,cwd)=>execFileSync(cmd,args,{cwd,env,stdio:'inherit',timeout:180000,windowsHide:true});
+async function createLogin(name, url) {
+  const secret = randomBytes(24).toString('hex');
+  await admin.query("CREATE ROLE " + name + " LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEROLE NOCREATEDB PASSWORD '" + secret + "'");
+  roles.push(name);
+  const login = new URL(url);
+  login.username = name;
+  login.password = secret;
+  return login.href;
+}
+async function grantGameAccess(role, legacy) {
+  // Fixture-only grants for the ordinary auth and game paths. Publication rights
+  // come from 0028; the runtime never owns the schema or issues writer proof.
+  await fixture.query(
+    'GRANT SELECT ON auth_accounts,auth_sessions,game_saves,cloud_archive_trash,turn_requests,turn_events,'
+    + 'npc_memory_journals,npc_authorized_observation_outbox,npc_memory_observation_supersessions,story_narratives TO ' + role + ';'
+    + 'GRANT SELECT,INSERT,UPDATE ON account_rate_limits TO ' + role + ';'
+    + 'GRANT UPDATE(last_seen_at) ON auth_accounts TO ' + role + ';'
+    + 'GRANT INSERT ON game_saves,turn_requests,turn_events,npc_memory_journals,npc_authorized_observation_outbox TO ' + role + ';'
+    + 'GRANT UPDATE(revision,schema_version,canon_version,canon_artifact_hash,rule_version,memory_policy_version,memory_mode,'
+    + 'memory_policy,branch_id,parent_branch_id,fork_revision,created_policy_version,source_migration_id,snapshot,updated_at) ON game_saves TO ' + role + ';'
+    + 'GRANT UPDATE(narrative_status,narrative_attempt_id,narrative_updated_at) ON turn_requests TO ' + role + ';'
+    + 'GRANT UPDATE(schema_version,revision,payload,updated_at) ON npc_memory_journals TO ' + role + ';'
+    + 'GRANT EXECUTE ON FUNCTION public.verify_turn_event_chain_incremental(text,integer) TO ' + role + ';'
+    + 'GRANT SELECT,INSERT,UPDATE(verified_sequence,verified_hash,incremental_checks,full_audit_at,updated_at) ON turn_event_chain_checkpoints TO ' + role + ';'
+    + (legacy ? 'GRANT INSERT ON auth_accounts,auth_sessions,story_narratives TO ' + role + ';GRANT DELETE ON auth_sessions TO ' + role + ';' : ''));
+}
+
 try {
   assert.equal((await admin.query('SELECT current_database() db')).rows[0].db,'jiuxiao_test');
   await admin.query('CREATE DATABASE '+name);created=true;
   const url=new URL(base);url.pathname='/'+name;
   fixture=new Pool({connectionString:url.href,max:1});
   await migrate(drizzle(fixture),{migrationsFolder:join(root,'packages/db/drizzle')});
+  const installation = { automaticMigrations: (await fixture.query(
+    'SELECT count(*)::int AS n FROM drizzle.__drizzle_migrations')).rows[0].n,
+    pending: ['0027_narrative_publication.sql', '0028_narrative_ownership.sql'].map(name => ({
+      name, sha256: createHash('sha256').update(readFileSync(join(root, 'packages/db/pending', name))).digest('hex'),
+    })), explicit: true, database: 'disposable fixture' };
   for (const role of roleNames) {
     if (!(await admin.query('SELECT 1 FROM pg_roles WHERE rolname=$1',[role])).rowCount) {
       await admin.query('CREATE ROLE '+role+' NOLOGIN');roles.push(role);
     }
   }
   const retired='t1_retired_'+suffix;
-  await admin.query('CREATE ROLE '+retired+' NOLOGIN');roles.push(retired);
+  if (browserAdmission) {
+    const { openAdmissionCheck } = await import('../../tests/e2e/t1-admission.mjs');
+    const legacyUrl = await createLogin(retired, url);
+    await grantGameAccess(retired, true);
+    admission = await openAdmissionCheck(root, tmp, fixture,
+      resolve(process.env.T1_ADMISSION_EVIDENCE_DIR ?? join(root, 'test-results/t1-admission')),
+      resolve(process.env.T1_ADMISSION_LEGACY_ROOT ?? root));
+    await admission.beforeInstall(legacyUrl);
+    await admin.query('ALTER ROLE ' + retired + ' NOLOGIN');
+    await fixture.query('DROP OWNED BY ' + retired);
+    assert.equal((await admin.query('SELECT count(*)::int AS n FROM pg_stat_activity WHERE usename=$1', [retired])).rows[0].n, 0);
+  } else {
+    await admin.query('CREATE ROLE ' + retired + ' NOLOGIN');
+    roles.push(retired);
+  }
   const cli=await fixture.connect();
   try{
     await cli.query('BEGIN');
@@ -72,50 +119,36 @@ try {
   }catch(error){await cli.query('ROLLBACK');throw error;}finally{cli.release();}
   env.T1_ADMIN_URL=url.href;env.T1_TEST_RETIRED=retired;
   for (const kind of ['operator','runtime','worker','erasure']){
-    const role='t1_'+kind+'_'+suffix, secret=randomBytes(24).toString('hex');
-    await admin.query("CREATE ROLE "+role+" LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEROLE NOCREATEDB PASSWORD '"+secret+"'");roles.push(role);
-    await admin.query('GRANT jiuxiao_narrative_'+kind+' TO '+role);
-    const userUrl=new URL(url);userUrl.username=role;userUrl.password=secret;
-    env['T1_'+kind.toUpperCase()+'_URL']=userUrl.href;
+    const role = 't1_' + kind + '_' + suffix;
+    env['T1_' + kind.toUpperCase() + '_URL'] = await createLogin(role, url);
+    await admin.query('GRANT jiuxiao_narrative_' + kind + ' TO ' + role);
+    if (browserAdmission && kind === 'runtime') await grantGameAccess(role, false);
   }
-  const api=join(tmp,'apps/api');mkdirSync(api,{recursive:true});
-  for(const f of ['package.json','tsconfig.base.json']) cpSync(join(root,f),join(tmp,f));
-  for(const f of ['package.json','src','tsconfig.json']) cpSync(join(root,'apps/api',f),join(api,f),{recursive:true});
-  mkdirSync(join(tmp,'scripts'),{recursive:true});
-  cpSync(join(root,'scripts/p1-rule-semantic-source-digest.mjs'),join(tmp,'scripts/p1-rule-semantic-source-digest.mjs'));
-  for(const f of ['node_modules','apps/api/node_modules','packages']){
-    const link=join(tmp,f);symlinkSync(join(root,f),link,process.platform==='win32'?'junction':'dir');links.push(link);
+  if (browserAdmission) {
+    const operator = new Pool({ connectionString: env.T1_OPERATOR_URL, max: 1 });
+    const renderer = 'isolated-p1-renderer-v2';
+    try {
+      await operator.query("INSERT INTO public.narrative_writer_fence(singleton,protocol_version,phase,fleet_manifest_sha,"
+        + "renderer_version,old_writer_drained,old_role_revoked,valid_until,retired_roles,drain_evidence_sha) "
+        + "VALUES(true,2,'managed',repeat('a',64),$1,true,true,now()+interval '1 hour',ARRAY[$2]::text[],repeat('b',64))",
+        [renderer, retired]);
+    } finally { await operator.end(); }
+    await admission.afterInstall(env, renderer, installation);
+  } else {
+    const build = join(root, 'apps/api/dist/index.js');
+    if (!existsSync(build)) throw Error('T1_CANDIDATE_BUILD_REQUIRED');
+    run(process.execPath,[join(root,'node_modules/vitest/vitest.mjs'),'run',
+      'src/services/narrative-publication.integration.test.ts','--maxWorkers=1'],join(root,'apps/api'));
   }
-  run('git',['apply','--ignore-space-change','--whitespace=nowarn',join(root,'docs/integration/remaining-closeout-20261119/t1-authority.PENDING.patch')],tmp);
-  run(process.execPath,[join(root,'node_modules/typescript/bin/tsc'),'-p','tsconfig.json'],api);
-  const identity=JSON.parse(execFileSync(process.execPath,[join(tmp,'scripts/p1-rule-semantic-source-digest.mjs')],{cwd:tmp,encoding:'utf8'}));
-  const evidence=join(root,'test-results/remaining-closeout');
-  mkdirSync(evidence,{recursive:true});writeFileSync(join(evidence,'t1-pending-implementation.json'),JSON.stringify(identity,null,2)+'\n');
-  const serviceDir=join(api,'dist/services');
-  const plugin=join(serviceDir,'p1-prologue-plugin.js');
-  const loadFile=name=>import(pathToFileURL(join(serviceDir,name+'.js')).href);
-  const {P1_RULE_SEMANTIC_INPUTS}=await loadFile('p1-prologue-plugin');
-  const {createP1RuleSemanticDependencies}=await loadFile('p1-rule-semantic-functions');
-  const {computeRuleSemanticDigest}=await loadFile('rule-semantic-fingerprint');
-  const {P1_REVIEW_RULE_APPROVAL}=await loadFile('p1-review-rule-approval');
-  const {loadTurnPlugin}=await loadFile('turn-runtime');
-  const aggregate=computeRuleSemanticDigest(createP1RuleSemanticDependencies({
-    ...P1_RULE_SEMANTIC_INPUTS,implementationFingerprint:identity.sha256,
-  }));
-  await assert.rejects(loadTurnPlugin(plugin),error=>error.message===
-    `P1_REVIEW_RULE_SEMANTIC_MISMATCH expected=${P1_REVIEW_RULE_APPROVAL.semanticSha256} actual=${aggregate}`);
-  console.log(JSON.stringify({scope:'PENDING_AUTHORITY',implementation:identity.sha256,
-    aggregate,approved:P1_REVIEW_RULE_APPROVAL.semanticSha256,admission:'rejected_by_original_loader'}));
-  run(process.execPath,[join(root,'node_modules/vitest/vitest.mjs'),'run','src/services/narrative-publication.integration.test.ts','--maxWorkers=1'],api);
 } catch(error){primary=error;}
 finally {
   for(const op of [
+    async()=>{await admission?.close();},
     async()=>{if(fixture) await fixture.end();},
     async()=>{if(created) await admin.query('DROP DATABASE '+name);},
     ...roles.reverse().map(role=>async()=>{await admin.query('DROP ROLE '+role);}),
     async()=>admin.end(),
-    ...links.reverse().map(link=>async()=>{if(existsSync(link))unlinkSync(link);}),
-    async()=>{if(links.some(existsSync))throw Error('T1_TEMP_LINK_CLEANUP_FAILED');rmSync(tmp,{recursive:true,force:true});}
+    async()=>rmSync(tmp,{recursive:true,force:true})
   ]) {try{await op();}catch(error){cleanup.push(error);}}
 }
 if(primary || cleanup.length) throw new AggregateError([...(primary?[primary]:[]),...cleanup],'T1 isolated verification or cleanup failed');
