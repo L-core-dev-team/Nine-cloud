@@ -6,7 +6,7 @@
  * expected labels; only the evaluator reads them. V-final additionally requires
  * `--sealed` and a one-shot receipt, so it cannot be reused as a tuning set.
  */
-import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { lstat, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { projectNarrativeState } from '../../src/narrative-engine/project.js';
@@ -20,6 +20,8 @@ import { freezeAuditorValidation, verifyAuditorFreeze, writeAuditorFreeze } from
 import { convertHoldoutAuditorCases } from '../../src/narrative-engine/experiment/l4d-holdout.js';
 import { assertOutsideRepo } from '../../src/narrative-engine/experiment/l4d-packet.js';
 import { openSpendLedger } from '../../src/narrative-engine/experiment/l4d-spend-ledger.js';
+
+import { claimL4dFinalAudit, claimSharedFinalSet, writeL4dCheckpoint } from '../../src/narrative-engine/experiment/l4d-call-state.js';
 
 const repoRoot = resolve(fileURLToPath(new URL('../../../../', import.meta.url)));
 const argv = process.argv.slice(2);
@@ -73,18 +75,20 @@ if (casesPath) {
   }
   if (subset === 'final') {
     sealReceiptPath = assertOutsideRepo(requiredValue('seal-receipt'), repoRoot);
-    if (await access(sealReceiptPath).then(() => true, () => false)) throw new Error('L4D_FINAL_AUDIT_ALREADY_RUN');
   }
 }
 
 let auditor: SemanticAuditor;
 let label = 'fixture-oracle';
 let recorder: CallRecorder | null = null;
+let ledgerPath: string | undefined;
 let budget: number | null = null;
 if (flag('live')) {
   const configPath = value('config');
   if (!configPath) throw new Error('L4D_AUDITOR_CONFIG_REQUIRED');
-  const raw = JSON.parse(await readFile(resolve(repoRoot, configPath), 'utf8')) as L4dAuditorConfig & { price?: L4dPrice };
+  type Candidate = L4dAuditorConfig & { price?: L4dPrice };
+  const document = JSON.parse(await readFile(resolve(repoRoot, configPath), 'utf8')) as Candidate | { auditor: Candidate };
+  const raw = 'auditor' in document ? document.auditor : document;
   if (!raw.price) throw new Error('L4D_AUDITOR_PRICE_REQUIRED');
   const maxCost = Number(value('max-cost') ?? '0');
   if (!Number.isFinite(maxCost) || maxCost <= 0) throw new Error('L4D_AUDITOR_BUDGET_REQUIRED');
@@ -92,6 +96,7 @@ if (flag('live')) {
   const spendLedgerPath = value('spend-ledger');
   if (!spendLedgerPath) throw new Error('L4D_SPEND_LEDGER_REQUIRED');
   const sharedSpendLedger = await openSpendLedger(assertOutsideRepo(spendLedgerPath, repoRoot));
+  ledgerPath = sharedSpendLedger.path;
   recorder = createCallRecorder({
     price: raw.price,
     maxCostCny: maxCost,
@@ -119,6 +124,31 @@ if (flag('live')) {
   auditor = fixtureAuditorFor();
 }
 
+const callsPath = outPath.replace(/\.json$/i, '') + '-calls.json';
+if (sealReceiptPath) {
+  const pathKey = (path: string) => process.platform === 'win32' ? path.toLowerCase() : path;
+  if ([outPath, callsPath, casesPath!].some(path => pathKey(path) === pathKey(sealReceiptPath!))) {
+    throw new Error('L4D_FINAL_AUDIT_SEAL_PATH_COLLISION');
+  }
+  for (const path of recorder ? [outPath, callsPath] : [outPath]) {
+    if (await lstat(path).then(() => true, (error: NodeJS.ErrnoException) => {
+      if (error.code === 'ENOENT') return false;
+      throw error;
+    })) throw new Error('L4D_FINAL_AUDIT_OUTPUT_EXISTS');
+  }
+  await mkdir(dirname(outPath), { recursive: true });
+  // Check the caller's old/final receipt before consuming the shared claim.
+  await claimL4dFinalAudit(sealReceiptPath, {
+    schemaVersion: 'jx-narrative-l4d-final-audit-seal-v1',
+    status: 'FINAL_AUDIT_STARTED',
+    caseSet: 'HOLDOUT_FINAL',
+    caseSetSha256: sha256(caseText),
+    auditor: label,
+    startedAt: new Date().toISOString(),
+  });
+  if (ledgerPath) await claimSharedFinalSet(ledgerPath, sha256(caseText), sealReceiptPath);
+}
+
 const report = await evaluateSemanticAuditor({
   auditor,
   cases,
@@ -128,9 +158,9 @@ const report = await evaluateSemanticAuditor({
   caseSetSha256: casesPath ? sha256(caseText) : null,
 });
 await mkdir(dirname(outPath), { recursive: true });
-await writeFile(outPath, JSON.stringify(report, null, 2) + '\n', 'utf8');
+await writeFile(outPath, JSON.stringify(report, null, 2) + '\n', { encoding: 'utf8', flag: sealReceiptPath ? 'wx' : 'w' });
 if (recorder) {
-  await writeFile(outPath.replace(/\.json$/, '-calls.json'), JSON.stringify(recorder.calls, null, 2) + '\n', 'utf8');
+  await writeFile(callsPath, JSON.stringify(recorder.calls, null, 2) + '\n', { encoding: 'utf8', flag: sealReceiptPath ? 'wx' : 'w' });
 }
 if (sealReceiptPath) {
   const reportText = await readFile(outPath, 'utf8');
@@ -146,7 +176,7 @@ if (sealReceiptPath) {
     runAt: new Date().toISOString(),
     note: 'One-shot final audit. Labels are read only by the evaluator, never sent to the auditor.',
   };
-  await writeFile(sealReceiptPath, JSON.stringify(receipt, null, 2) + '\n', { encoding: 'utf8', flag: 'wx' });
+  await writeL4dCheckpoint(sealReceiptPath, receipt);
 }
 console.log(JSON.stringify({
   status: report.status,
