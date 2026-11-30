@@ -46,6 +46,7 @@ describe('L4c.3 engine integration', () => {
     const result = await engine.write({ world: baseWorld(['a-ling']), scene: scene() });
     expect(result.status).toBe('accepted');
     expect(prompts[0]).toContain('【导演参考');
+    expect(prompts[0]).toContain('本场目标：在渡口镇');
     expect(prompts[0]).toContain('渡口的雨把青石阶洗得发亮');
     expect(prompts[0]).not.toMatch(/羊油|雷云|护山大阵|血腥气/u);
     expect(result.metrics?.directorBeat).toBeTruthy();

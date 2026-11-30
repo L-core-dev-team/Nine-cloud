@@ -58,6 +58,7 @@ export function buildLiteraryPrompt({ state, memory, sceneType, task, director }
   if (director) {
     lines.push('');
     lines.push('【导演参考｜只是编辑建议，不是世界事实】');
+    lines.push(`本场目标：${director.sceneGoal}`);
     lines.push(`场型建议：${director.recommendedBeat}。${director.dramaticTask}`);
     lines.push(`调度依据：${director.beatRationale}`);
     if (director.sensoryAnchors.length) {
