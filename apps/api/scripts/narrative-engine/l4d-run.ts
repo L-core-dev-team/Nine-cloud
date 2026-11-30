@@ -205,6 +205,10 @@ async function runFormal(): Promise<void> {
   };
   const gateErrors = verifyFormalFreeze(freeze, actual);
   if (gateErrors.length) throw new Error(`L4D_FORMAL_GATE_REJECTED:${gateErrors.join(',')}`);
+  if (value('dry-run') === 'true') {
+    console.log(JSON.stringify({ status: 'FORMAL_GATE_PASSED', gateErrors: [], freezeSha, outDir: null }, null, 2));
+    return;
+  }
 
   const outDir = assertOutsideRepo(required('out'), repoRoot);
   await mkdir(outDir, { recursive: true });

@@ -190,7 +190,7 @@ corepack pnpm --filter @jiuxiao/api l4d:run -- `
   --vfinal D:\jx-narrative-l4d-holdout-20261130\05-语义审查验证集\V-final.json `
   --out D:\jx-l4d-private\run-main-l4d3-01 `
   --mode main --arms A,B,C --samples 1 `
-  --max-output 1800 --max-prompt 80000 --seed 20261130 `
+  --max-output 8192 --max-prompt 80000 --seed 20261130 `
   --max-cost UNLIMITED `
   --runtime-audit-budget 2.5 --evaluation-audit-budget 2.5 `
   --max-calls 660 --generation-calls 300 `
@@ -201,6 +201,7 @@ corepack pnpm --filter @jiuxiao/api l4d:run -- `
 - `--max-cost UNLIMITED` 表示总金额不设上限（DeepSeek 金额不限），但 provider 上限仍由 M1 ¥5、Gemini ¥5 与调用上限强制。
 - `--generation-budget` 省略即 `null`；若要给生成阶段设上限，显式传入正数。
 - 任何 gate 错误在首个 transport 前抛出；不会“先跑一半再发现 freeze 不对”。
+- 需要只验门禁、不创建 journal、不发请求时，在同一条命令追加 `--dry-run true`；没有独立的 gate CLI。
 - 主实验和长局不能共用同一个输出目录；`journal.json`/`blind-key.json` 不得复制进仓库。
 
 ### 6.1 先导（18 场）
