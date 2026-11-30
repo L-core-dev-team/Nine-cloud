@@ -181,6 +181,7 @@ pilot 只校准 token、repair 率、延迟、失败率；结果不进入正式�
 - `status=STOPPED`：先读 `journal.stop`，不得删状态重跑。
 - `CALLING` / `OUTCOME_UNKNOWN`：可能已发送但无可用响应；不得自动重发；由独立运行者核对 provider 账单后再决定。
 - `MODEL_MISMATCH` / `MODEL_UNVERIFIED` / `COST_UNKNOWN` / `PROVIDER_INVALID`：停止整批，修配置或换模型后新开一轮。
+- `L4D_PROVIDER_CREDENTIAL_MISSING`：缺少对应 provider 的 Key；行状态 `NOT_SENT`，未发起请求。补 Key 后新开一轮，不得把已有行当作已发送。
 - `NOT_SENT`：预算/冻结/调用门禁拦截，未发送；补授权或缩计划后新开一轮。
 - 续跑会从已有 journal 的 `costs.totalCny`、provider 调用记录与阶段调用数初始化共享账本；剩余 phase 调用上限自动扣减，不能靠新进程“重置预算”。
 - 长局断点从 `journal.memorySnapshot` 恢复；不得空记忆重跑。

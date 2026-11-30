@@ -1,7 +1,7 @@
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   MOCK_AUDITOR_CONFIG,
   MOCK_MODELS,
@@ -148,6 +148,24 @@ describe('L4d experiment runner', () => {
     const journal = JSON.parse(await readFile(join(dir, 'journal.json'), 'utf8')) as { rows: Record<string, { status: string; calls: unknown[] }> };
     expect(Object.values(journal.rows)[0]?.status).toBe('NOT_SENT');
     expect(Object.values(journal.rows)[0]?.calls).toHaveLength(1);
+  });
+
+  it('stops as NOT_SENT when a provider credential is missing', async () => {
+    const dir = await tempDir();
+    const fetchSpy = vi.fn(mockFetch);
+    await expect(runL4dExperiment({
+      ...common(dir),
+      env: { NARRATIVE_KEY_L4D_AUDITOR: 'mock-auditor-key' },
+      maxCostCny: 1,
+      maxTotalCostCny: 1,
+      fetchImpl: fetchSpy,
+      arms: ['A'],
+    })).rejects.toThrow('L4D_PROVIDER_CREDENTIAL_MISSING');
+    const journal = JSON.parse(await readFile(join(dir, 'journal.json'), 'utf8')) as { rows: Record<string, { status: string; calls: unknown[] }> };
+    const row = Object.values(journal.rows)[0];
+    expect(row?.status).toBe('NOT_SENT');
+    expect(row?.calls).toHaveLength(0);
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 
   it('rejects a non-finite price before any network call', async () => {

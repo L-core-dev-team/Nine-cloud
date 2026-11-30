@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "freezeId": "L4D3-ENGINEERING-2026-11-30",
   "status": "ENGINEERING_READY_PENDING_CREDENTIALS_AND_APPROVAL",
-  "generatedAt": "2026-11-30T12:24:22.460Z",
+  "generatedAt": "2026-11-30T12:50:42.220Z",
   "snapshotOf": "repository files at the commit containing this file; formal freeze candidate is generated after that commit",
   "repository": "https://github.com/L-core-dev-team/Nine-cloud",
   "pullRequest": "https://github.com/L-core-dev-team/Nine-cloud/pull/142",
@@ -107,9 +107,9 @@
   "verifiedResult": {
     "typecheck": "PASS",
     "experimentTestFiles": 3,
-    "experimentTests": 38,
+    "experimentTests": 39,
     "narrativeTestFiles": 16,
-    "narrativeTests": 164,
+    "narrativeTests": 165,
     "providerProtocolTests": 3,
     "mockMainRows": 48,
     "mockLongRows": 72,
@@ -121,7 +121,7 @@
       "APPROVAL_TIME_REQUIRED"
     ],
     "apiTestFiles": 66,
-    "apiTests": 593,
+    "apiTests": 594,
     "apiSkipped": 99
   },
   "codeFiles": {
@@ -130,7 +130,7 @@
     "apps/api/src/narrative-engine/engine.ts": "b68e959db9f19503db1bbc18dc9fbb112e1873f08787b8c39d7ecead727467de",
     "apps/api/src/narrative-engine/experiment/l4d-contract.ts": "c6ce29c0591decc21fb7c08d8389d5ff6bb9285cdce176eaee1bffcac1ad5e53",
     "apps/api/src/narrative-engine/experiment/l4d-recording.ts": "3bd8dc559f884a525c97ad0e0897a93504e048e553d8afdc580ead49efb7fffa",
-    "apps/api/src/narrative-engine/experiment/l4d-runner.ts": "ca17d649bafd3718f71748f8d4e7a3a7dc103cc52cfbb5cf5435489b4cf24c78",
+    "apps/api/src/narrative-engine/experiment/l4d-runner.ts": "57f35ae27794740f3c74d94f153ff73cf14e2e30e747521516bb3cf5d9c3b281",
     "apps/api/src/narrative-engine/experiment/l4d-freeze.ts": "8159af73753f9525de0fe966454513bfccd92f8df5a9e22351bac38194ae58d1",
     "apps/api/src/narrative-engine/experiment/l4d-gate.ts": "adf79b35e7acc10df28f773c661b565d2059a7447676f115fff6d2259b12f9a4",
     "apps/api/src/narrative-engine/experiment/l4d-semantic-auditor.ts": "08d59d62543f5ffbca5648f92884c219ceacec840b85dd9aa900399832d93dcf",

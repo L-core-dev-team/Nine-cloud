@@ -414,6 +414,14 @@ export async function runL4dExperiment(options: L4dRunnerOptions): Promise<L4dRu
         await persist(options.journalPath, journal);
         await stop(message, `${rowId}`);
       }
+      if (message === 'PROVIDER_CREDENTIAL_MISSING') {
+        row.status = 'NOT_SENT';
+        row.error = message;
+        row.calls = recorder.calls.slice(callStart);
+        row.finishedAt = nowIso(options.now);
+        await persist(options.journalPath, journal);
+        await stop('L4D_PROVIDER_CREDENTIAL_MISSING', `${rowId}`);
+      }
       row.status = 'OUTCOME_UNKNOWN';
       row.error = message;
       row.calls = recorder.calls.slice(callStart);

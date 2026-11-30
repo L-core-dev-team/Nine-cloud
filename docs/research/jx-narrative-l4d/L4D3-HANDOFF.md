@@ -12,7 +12,7 @@
 - 私有输入：`D:\jx-narrative-l4d-run-input-20261130\`
 - 独立题库：`D:\jx-narrative-l4d-holdout-20261130\`
 - 正式付费运行：**未授权、未发生**；当前无任何 API Key，`l4d:admission` 未运行。
-- L4d.3 改动已通过本地 typecheck、38 项 experiment 测试与 164 项 narrative 测试；提交/CI 以 PR 最新记录为准，不以本文件的手写 SHA 为准。
+- L4d.3 改动已通过本地 typecheck、39 项 experiment 测试与 165 项 narrative 测试；提交/CI 以 PR 最新记录为准，不以本文件的手写 SHA 为准。
 
 ## 2. 模型与预算（待书面批准）
 
@@ -75,6 +75,7 @@ corepack pnpm --filter @jiuxiao/api l4d:admission -- `
 
 - `L4D_FORMAL_GATE_REQUIRED` / `L4D_FORMAL_GATE_REJECTED`：freeze 不完整或漂移；不得绕过。
 - `MODEL_MISMATCH` / `MODEL_UNVERIFIED` / `COST_UNKNOWN` / `PROVIDER_INVALID`：停止整批，不重试。
+- `L4D_PROVIDER_CREDENTIAL_MISSING`：对应 Key 缺失；行状态 `NOT_SENT`，未发送；补 Key 后新开一轮。
 - `L4D_PROVIDER_BUDGET_STOP_BEFORE_CALL:<provider>` / `L4D_PROVIDER_CALL_STOP_BEFORE_CALL:<provider>`：provider 预算/调用门禁拦截，未发送；补授权或缩计划后新开一轮。
 - `OUTCOME_UNKNOWN` / `CALLING`：可能已发送，不得自动重发；核对 provider 账单后再决定。
 - V-final receipt 已存在：拒绝重跑；不得删 receipt 伪装第一次。
