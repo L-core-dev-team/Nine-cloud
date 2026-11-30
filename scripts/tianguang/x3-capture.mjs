@@ -1,3 +1,4 @@
+import { dedicatedBytes, profile } from './profile.mjs';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { resolve, join } from 'node:path';
@@ -25,7 +26,9 @@ try {
   const clocks = [370,500,700,860,1030,1110];
   const frames = clocks.map(gameMinute=>({placeId,camera,gameMinute,sun:sunAtGameMinute(gameMinute,PROLOGUE_PLACES[placeId])}));
   const backends = [];
+  const profileTier=process.argv[6];
   for (const [preference,expected] of [['text','T0'],['webgl2','T1'],['auto','T2']]) {
+    if(profileTier && expected!==profileTier) continue;
     const page = await browser.newPage({viewport:{width:960,height:540},deviceScaleFactor:1});
     const errors = [];
     page.on('pageerror',error=>errors.push(String(error)));
@@ -46,6 +49,7 @@ try {
         return r.fulfill({body:Buffer.from(images[suffixes.indexOf(suffix)],'base64'),contentType:'image/png'});
       });
     }
+    const blankBytes = profileTier ? await dedicatedBytes(browser) : null;
     const tier = await page.evaluate(async({frame,preference})=>{
       const {mountTianguangRenderer}=await import('/src/tianguang/renderer.ts');
       window.stage=await mountTianguangRenderer(document.querySelector('#plate'),frame,
@@ -61,6 +65,7 @@ try {
         },frame);
         await page.screenshot({path:join(out,tier+'-'+frame.gameMinute+'.png')});
       }
+      if(profileTier) await writeFile(join(out,'profile.json'),JSON.stringify(await profile(page,browser,frames,tier,blankBytes),null,2));
       // Changing to an undisclosed or unknown location must clear GPU output immediately.
       assert.equal(await page.evaluate(async frame=>{
         await window.stage.update({...frame,placeId:'unknown'});

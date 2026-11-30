@@ -10,10 +10,11 @@ type Point = [number,number];
 type Projection = Record<string,Point>;
 export type InkCue = {key:string; objectId:string; label:string; phase:'writing'|'landed'|'unknown'|'clarify'};
 
-function usePlate(spec: SceneSpec, camera:Camera) {
+function usePlate(spec: SceneSpec, camera:Camera, textOnly:boolean) {
   const photo = platePath({...spec.stand, camera, cleared:spec.clearance});
   const [projected,setProjected] = useState<{photo:string;points:Projection}>();
   useEffect(()=>{
+    if(textOnly)return;
     const controller = new AbortController();
     void fetch(photo+'.camera.json',{signal:controller.signal}).then(async r=>{
       if (!r.ok) return;
@@ -25,8 +26,8 @@ function usePlate(spec: SceneSpec, camera:Camera) {
       if (!controller.signal.aborted) setProjected({photo,points});
     }).catch(()=>{});
     return ()=>controller.abort();
-  },[photo]);
-  return {photo,points:projected?.photo===photo?projected.points:{}, ready:projected?.photo===photo};
+  },[photo,textOnly]);
+  return {photo,points:!textOnly && projected?.photo===photo?projected.points:{}, ready:textOnly || projected?.photo===photo};
 }
 
 type Quality = 'auto'|'webgl2'|'text';
@@ -68,7 +69,7 @@ export function TianguangScene({view,camera,mode,setCamera,setMode,add,openJourn
   const [picking,setPicking]=useState<string|null>(null);
   const [controls,setControls]=useState(false);
   const [skipMotion,setSkipMotion]=useState(false);
-  const {photo,points,ready}=usePlate(spec,camera);
+  const {photo,points,ready}=usePlate(spec,camera,quality==='text');
   const ink=useRef<HTMLSpanElement>(null);
   useLayoutEffect(()=>{
     if(!scene.current)return;
@@ -77,6 +78,8 @@ export function TianguangScene({view,camera,mode,setCamera,setMode,add,openJourn
     measure();const ro=new ResizeObserver(measure);ro.observe(el);return ()=>ro.disconnect();
   },[]);
   useEffect(()=>{setPicking(null);setSkipMotion(false);},[camera,spec.stand.revision]);
+  const flockVisible=!spec.clearance && (spec.stand.placeId==='loc_wangqitai'||spec.stand.placeId==='loc_luhuadu') &&
+    (view.npcs.some(n=>n.id==='npc_shuiyuya') || view.facts.some(f=>f.id==='clue_rockslide'));
   const objects=spec.visibleObjects.filter(o=>points[o.id]);
   const anchors=spec.anchors.filter(a=>a.kind==='fact');
   // Cover the window where possible. If cropping would hide a fact, pull
@@ -110,7 +113,7 @@ export function TianguangScene({view,camera,mode,setCamera,setMode,add,openJourn
   const style={'--tg-sweep':(skipMotion?0:duration)+'ms'} as CSSProperties;
   return <section className="tg-scene" data-testid="tianguang-scene" data-place={spec.stand.placeId} data-revision={spec.stand.revision} data-camera={camera} data-mode={mode} data-tier={tier} data-quality={quality} style={style}>
     <div className="tg-stage" ref={scene} aria-label={spec.fallback.altText}>
-      <div className="tg-frame" style={{width:pw,height:ph,left,top}}><ArtSurface key={quality} quality={quality} spec={spec} camera={camera} photo={photo} onTier={setTier}/>{photo.startsWith("/tianguang/loc_luhuadu") && view.npcs.some(n=>n.id==="npc_cenjiu") && <img className="tg-character" alt="" src={"/tianguang/loc_luhuadu/"+camera+".cenjiu.webp"} style={{filter:"brightness("+Math.max(.35,1+(spec.light.sun?.altitudeDeg??0)/100)+")"}}/>}</div>
+      {quality!=='text'&&<div className="tg-frame" style={{width:pw,height:ph,left,top}}><ArtSurface key={quality} quality={quality} spec={spec} camera={camera} photo={photo} onTier={setTier}/>{flockVisible&&<img className="tg-character" data-state-layer="flock" src={photo+'.flock.webp'} alt="石上停着灰羽鸦"/>}{photo.startsWith("/tianguang/loc_luhuadu") && view.npcs.some(n=>n.id==="npc_cenjiu") && <img className="tg-character" alt="" src={"/tianguang/loc_luhuadu/"+camera+".cenjiu.webp"} style={{filter:"brightness("+Math.max(.35,1+(spec.light.sun?.altitudeDeg??0)/100)+")"}}/>}</div>}
       <div key={photo} className="tg-cut" aria-hidden="true"/>
       <div className="tg-vignette" aria-hidden="true"/>
       {objects.map(o=>{
@@ -124,13 +127,15 @@ export function TianguangScene({view,camera,mode,setCamera,setMode,add,openJourn
         const ref = platePath({placeId:spec.stand.placeId,cleared:spec.clearance,camera:cut});
         return <button key={o.id} className="tg-inset" data-anchor-object={o.id} aria-label={'查看画外证物 · '+o.label}
           aria-expanded={picking===o.id} onClick={()=>setPicking(picking===o.id?null:o.id)}>
-          <img src={ref+'.webp'} alt=""/><span>{o.label}</span></button>;
+          {quality!=='text'&&<img src={ref+'.webp'} alt=""/>}<span>{o.label}</span></button>;
       })}</div>}
       {cue&&inkPoint&&<span ref={ink} className="tg-word" aria-hidden="true" data-ink-phase={cue.phase} style={{left:ix,top:iy}}>{cue.label}</span>}
       {picking && <div className="tg-facts" aria-label="已知证物">{anchors.filter(a=>a.objectId===picking).map(a=><button key={a.id} data-fact-id={a.factId} onClick={()=>{add({factId:a.factId});setPicking(null);}}>摘取 · {a.label}</button>)}<button onClick={()=>setPicking(null)}>收起</button></div>}
     </div>
     <div className="tg-chrome"><div className="tg-head"><button className="tg-brand" onClick={exit} aria-label="离开此局">九霄</button><span>序 章</span></div>
     <nav aria-label="行旅形态">{(['you','du',...(view.npcs.length?['tan']:[])] as Mode[]).map(value=><button key={value} aria-pressed={mode===value} onClick={()=>setMode(value)}>{{you:'游',du:'读',tan:'谈',dou:'斗'}[value]}</button>)}{mode==='dou'&&<span>斗</span>}<button aria-label="人物与行囊" onClick={openJourney}>囊</button></nav></div>
+    {mode==='tan' && quality!=='text' && spec.stand.placeId==='loc_luhuadu' && view.npcs.some(n=>n.id==='npc_cenjiu') &&
+      <figure className="tg-speaker"><img src="/tianguang/loc_luhuadu/cenjiu-portrait.webp" alt="岑九，浅竹笠下露着晒深的脸，手扶竹篙"/><figcaption>岑九</figcaption></figure>}
     <div className="tg-place"><div className="tg-time">第 {spec.time.day+1} 日 <span>／</span> {spec.time.clock}</div><h1>{spec.stand.sublocationId==='subloc_ferry_berm'?'渡口作业位':spec.stand.sublocationId==='subloc_reef_ledge'?'礁石小径':view.place}</h1></div>
     <div className="tg-tools"><button type="button" aria-expanded={controls} onClick={()=>setControls(!controls)}>镜与声</button>
       {controls&&<div className="tg-tools-panel"><div className="tg-cameras" aria-label="镜头">{spec.cameraFamilies.map(c=><button key={c.id} aria-pressed={camera===c.id} onClick={()=>setCamera(c.id)}>{cameras[c.id]}</button>)}</div>

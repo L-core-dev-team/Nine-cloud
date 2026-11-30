@@ -1,0 +1,1024 @@
+[
+ {
+  "width": 390,
+  "background": "black",
+  "label": "◇",
+  "ratio": 15.289,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "black",
+  "label": "九霄",
+  "ratio": 13.898,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "black",
+  "label": "序 章",
+  "ratio": 11.783,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "black",
+  "label": "游",
+  "ratio": 10.973,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "black",
+  "label": "读",
+  "ratio": 12.617,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "black",
+  "label": "囊",
+  "ratio": 12.644,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "black",
+  "label": "第",
+  "ratio": 12.225,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "black",
+  "label": "1",
+  "ratio": 12.363,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "black",
+  "label": "日",
+  "ratio": 12.5,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "black",
+  "label": "／",
+  "ratio": 5.815,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "black",
+  "label": "05:45",
+  "ratio": 11.432,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "black",
+  "label": "望气台",
+  "ratio": 15.714,
+  "minimum": 3
+ },
+ {
+  "width": 390,
+  "background": "black",
+  "label": "镜与声",
+  "ratio": 14.481,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "black",
+  "label": "观察",
+  "ratio": 6.088,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "black",
+  "label": "台上没有人。木头朽了，踩上去还有声。",
+  "ratio": 7.588,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "black",
+  "label": "渡口一览无余。石从上游下来，堆在渡槽口，最大的那",
+  "ratio": 7.519,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "black",
+  "label": "渡口一览无余。石从上游下来，堆在渡槽口，最大的那",
+  "ratio": 7.593,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "black",
+  "label": "灰羽鸦在石上落着，几十只，一动不动。",
+  "ratio": 7.568,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "black",
+  "label": "前往芦花渡",
+  "ratio": 11.142,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "black",
+  "label": "前往礁石小径",
+  "ratio": 11.028,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "black",
+  "label": "观察落石堵渡",
+  "ratio": 10.849,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "black",
+  "label": "更多行动",
+  "ratio": 10.722,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "black",
+  "label": "接下来，你想怎么做？",
+  "ratio": 5.06,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "black",
+  "label": "落笔",
+  "ratio": 6.801,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "black",
+  "label": "玩法范围与规则记录",
+  "ratio": 11.113,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "white",
+  "label": "◇",
+  "ratio": 15.289,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "white",
+  "label": "九霄",
+  "ratio": 13.898,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "white",
+  "label": "序 章",
+  "ratio": 11.783,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "white",
+  "label": "游",
+  "ratio": 10.973,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "white",
+  "label": "读",
+  "ratio": 12.617,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "white",
+  "label": "囊",
+  "ratio": 12.644,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "white",
+  "label": "第",
+  "ratio": 12.225,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "white",
+  "label": "1",
+  "ratio": 12.363,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "white",
+  "label": "日",
+  "ratio": 12.5,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "white",
+  "label": "／",
+  "ratio": 5.815,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "white",
+  "label": "05:45",
+  "ratio": 11.432,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "white",
+  "label": "望气台",
+  "ratio": 15.714,
+  "minimum": 3
+ },
+ {
+  "width": 390,
+  "background": "white",
+  "label": "镜与声",
+  "ratio": 14.481,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "white",
+  "label": "观察",
+  "ratio": 6.088,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "white",
+  "label": "台上没有人。木头朽了，踩上去还有声。",
+  "ratio": 7.588,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "white",
+  "label": "渡口一览无余。石从上游下来，堆在渡槽口，最大的那",
+  "ratio": 7.519,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "white",
+  "label": "渡口一览无余。石从上游下来，堆在渡槽口，最大的那",
+  "ratio": 7.593,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "white",
+  "label": "灰羽鸦在石上落着，几十只，一动不动。",
+  "ratio": 7.568,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "white",
+  "label": "前往芦花渡",
+  "ratio": 11.142,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "white",
+  "label": "前往礁石小径",
+  "ratio": 11.028,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "white",
+  "label": "观察落石堵渡",
+  "ratio": 10.849,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "white",
+  "label": "更多行动",
+  "ratio": 10.722,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "white",
+  "label": "接下来，你想怎么做？",
+  "ratio": 5.06,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "white",
+  "label": "落笔",
+  "ratio": 6.801,
+  "minimum": 4.5
+ },
+ {
+  "width": 390,
+  "background": "white",
+  "label": "玩法范围与规则记录",
+  "ratio": 11.113,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "black",
+  "label": "◇",
+  "ratio": 15.108,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "black",
+  "label": "九霄",
+  "ratio": 13.898,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "black",
+  "label": "序 章",
+  "ratio": 11.783,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "black",
+  "label": "游",
+  "ratio": 10.832,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "black",
+  "label": "读",
+  "ratio": 12.442,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "black",
+  "label": "囊",
+  "ratio": 12.455,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "black",
+  "label": "第",
+  "ratio": 12.075,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "black",
+  "label": "1",
+  "ratio": 12.244,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "black",
+  "label": "日",
+  "ratio": 12.471,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "black",
+  "label": "／",
+  "ratio": 5.983,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "black",
+  "label": "05:45",
+  "ratio": 12.195,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "black",
+  "label": "望气台",
+  "ratio": 16.019,
+  "minimum": 3
+ },
+ {
+  "width": 834,
+  "background": "black",
+  "label": "镜与声",
+  "ratio": 13.804,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "black",
+  "label": "观察",
+  "ratio": 6.088,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "black",
+  "label": "台上没有人。木头朽了，踩上去还有声。",
+  "ratio": 7.662,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "black",
+  "label": "渡口一览无余。石从上游下来，堆在渡槽口，最大的那",
+  "ratio": 7.588,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "black",
+  "label": "灰羽鸦在石上落着，几十只，一动不动。",
+  "ratio": 7.642,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "black",
+  "label": "前往芦花渡",
+  "ratio": 11.244,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "black",
+  "label": "前往礁石小径",
+  "ratio": 11.135,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "black",
+  "label": "观察落石堵渡",
+  "ratio": 11.106,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "black",
+  "label": "更多行动",
+  "ratio": 11.028,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "black",
+  "label": "接下来，你想怎么做？",
+  "ratio": 5.073,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "black",
+  "label": "落笔",
+  "ratio": 6.801,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "black",
+  "label": "玩法范围与规则记录",
+  "ratio": 11.214,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "white",
+  "label": "◇",
+  "ratio": 15.289,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "white",
+  "label": "九霄",
+  "ratio": 13.898,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "white",
+  "label": "序 章",
+  "ratio": 11.783,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "white",
+  "label": "游",
+  "ratio": 10.832,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "white",
+  "label": "读",
+  "ratio": 12.442,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "white",
+  "label": "囊",
+  "ratio": 12.455,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "white",
+  "label": "第",
+  "ratio": 12.075,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "white",
+  "label": "1",
+  "ratio": 12.244,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "white",
+  "label": "日",
+  "ratio": 12.471,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "white",
+  "label": "／",
+  "ratio": 5.983,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "white",
+  "label": "05:45",
+  "ratio": 12.195,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "white",
+  "label": "望气台",
+  "ratio": 16.019,
+  "minimum": 3
+ },
+ {
+  "width": 834,
+  "background": "white",
+  "label": "镜与声",
+  "ratio": 13.804,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "white",
+  "label": "观察",
+  "ratio": 6.088,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "white",
+  "label": "台上没有人。木头朽了，踩上去还有声。",
+  "ratio": 7.662,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "white",
+  "label": "渡口一览无余。石从上游下来，堆在渡槽口，最大的那",
+  "ratio": 7.588,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "white",
+  "label": "灰羽鸦在石上落着，几十只，一动不动。",
+  "ratio": 7.642,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "white",
+  "label": "前往芦花渡",
+  "ratio": 11.244,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "white",
+  "label": "前往礁石小径",
+  "ratio": 11.135,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "white",
+  "label": "观察落石堵渡",
+  "ratio": 11.106,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "white",
+  "label": "更多行动",
+  "ratio": 11.028,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "white",
+  "label": "接下来，你想怎么做？",
+  "ratio": 5.073,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "white",
+  "label": "落笔",
+  "ratio": 6.801,
+  "minimum": 4.5
+ },
+ {
+  "width": 834,
+  "background": "white",
+  "label": "玩法范围与规则记录",
+  "ratio": 11.214,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "black",
+  "label": "◇",
+  "ratio": 15.289,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "black",
+  "label": "九霄",
+  "ratio": 16.035,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "black",
+  "label": "序 章",
+  "ratio": 13.421,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "black",
+  "label": "游",
+  "ratio": 10.797,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "black",
+  "label": "读",
+  "ratio": 12.442,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "black",
+  "label": "囊",
+  "ratio": 12.442,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "black",
+  "label": "第",
+  "ratio": 12.244,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "black",
+  "label": "1",
+  "ratio": 12.392,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "black",
+  "label": "日",
+  "ratio": 12.115,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "black",
+  "label": "／",
+  "ratio": 5.827,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "black",
+  "label": "05:45",
+  "ratio": 12.086,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "black",
+  "label": "望气台",
+  "ratio": 15.344,
+  "minimum": 3
+ },
+ {
+  "width": 1600,
+  "background": "black",
+  "label": "镜与声",
+  "ratio": 13.768,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "black",
+  "label": "观察",
+  "ratio": 6.033,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "black",
+  "label": "台上没有人。木头朽了，踩上去还有声。",
+  "ratio": 7.707,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "black",
+  "label": "渡口一览无余。石从上游下来，堆在渡槽口，最大的那",
+  "ratio": 7.637,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "black",
+  "label": "灰羽鸦在石上落着，几十只，一动不动。",
+  "ratio": 7.657,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "black",
+  "label": "前往芦花渡",
+  "ratio": 11.028,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "black",
+  "label": "前往礁石小径",
+  "ratio": 11.028,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "black",
+  "label": "观察落石堵渡",
+  "ratio": 10.927,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "black",
+  "label": "更多行动",
+  "ratio": 10.849,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "black",
+  "label": "接下来，你想怎么做？",
+  "ratio": 4.93,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "black",
+  "label": "落笔",
+  "ratio": 6.801,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "black",
+  "label": "玩法范围与规则记录",
+  "ratio": 10.927,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "white",
+  "label": "◇",
+  "ratio": 15.289,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "white",
+  "label": "九霄",
+  "ratio": 16.035,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "white",
+  "label": "序 章",
+  "ratio": 13.421,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "white",
+  "label": "游",
+  "ratio": 10.797,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "white",
+  "label": "读",
+  "ratio": 12.442,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "white",
+  "label": "囊",
+  "ratio": 12.442,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "white",
+  "label": "第",
+  "ratio": 12.244,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "white",
+  "label": "1",
+  "ratio": 12.392,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "white",
+  "label": "日",
+  "ratio": 12.115,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "white",
+  "label": "／",
+  "ratio": 5.827,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "white",
+  "label": "05:45",
+  "ratio": 12.086,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "white",
+  "label": "望气台",
+  "ratio": 15.344,
+  "minimum": 3
+ },
+ {
+  "width": 1600,
+  "background": "white",
+  "label": "镜与声",
+  "ratio": 13.768,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "white",
+  "label": "观察",
+  "ratio": 6.033,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "white",
+  "label": "台上没有人。木头朽了，踩上去还有声。",
+  "ratio": 7.707,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "white",
+  "label": "渡口一览无余。石从上游下来，堆在渡槽口，最大的那",
+  "ratio": 7.637,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "white",
+  "label": "灰羽鸦在石上落着，几十只，一动不动。",
+  "ratio": 7.657,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "white",
+  "label": "前往芦花渡",
+  "ratio": 11.028,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "white",
+  "label": "前往礁石小径",
+  "ratio": 11.028,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "white",
+  "label": "观察落石堵渡",
+  "ratio": 10.927,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "white",
+  "label": "更多行动",
+  "ratio": 10.849,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "white",
+  "label": "接下来，你想怎么做？",
+  "ratio": 4.93,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "white",
+  "label": "落笔",
+  "ratio": 6.801,
+  "minimum": 4.5
+ },
+ {
+  "width": 1600,
+  "background": "white",
+  "label": "玩法范围与规则记录",
+  "ratio": 10.927,
+  "minimum": 4.5
+ }
+]

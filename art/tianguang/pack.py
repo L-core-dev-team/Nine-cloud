@@ -1,7 +1,5 @@
 """Convert multipart Cycles EXR to runtime maps. Requires OpenEXR 3, NumPy and Pillow."""
 import argparse
-import hashlib
-import json
 from pathlib import Path
 
 import numpy as np
@@ -46,9 +44,15 @@ for place in places:
             Image.fromarray(rgb8(z)).resize((640,360),Image.Resampling.NEAREST).save(target / (camera+".depth.png"))
             Image.fromarray(np.clip(mask,0,255).astype(np.uint8)).resize((640,360),Image.Resampling.NEAREST).save(target / (camera+".mask.png"))
             Image.open(base.with_suffix(".png")).convert("RGB").save(target / (camera+".webp"), quality=91,method=6)
+            if place in ("loc_wangqitai","loc_luhuadu"):
+                with Image.open(folder/(camera+"-flock-0300.png")) as birds:
+                    birds.convert("RGBA").save(target/(camera+".flock.webp"),quality=92,method=6)
             if place=="loc_luhuadu":
                 character=Image.open(folder/(camera+"-cenjiu-0300.png")).convert("RGBA")
                 character.save(target/(camera+".cenjiu.webp"),quality=92,method=6)
+                if camera=="interaction":
+                    with Image.open(folder/"interaction-portrait-0300.png") as portrait:
+                        portrait.convert("RGB").save(target/"cenjiu-portrait.webp",quality=91,method=6)
             metadata = (folder / (camera+".camera.json")).read_text(encoding="utf-8")
             (target / (camera+".camera.json")).write_text(metadata,encoding="utf-8",newline="\n")
         if args.phase in ("lights","all"):

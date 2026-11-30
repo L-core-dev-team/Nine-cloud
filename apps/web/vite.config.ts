@@ -1,5 +1,5 @@
 import { defineConfig, loadEnv, type Plugin } from 'vite';
-import { candidateMedia } from './tianguang-media';
+import { candidateMedia } from './tianguang-media.ts';
 import react from '@vitejs/plugin-react';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -58,7 +58,7 @@ export default defineConfig(({ mode }) => {
     plugins: [react(), ...(BUILD_TARGET === 'test' ? [candidateMedia()] : []), {
       name: 'tianguang-local-playtest', apply: 'serve',
       transformIndexHtml() {
-        if (process.env.VITE_JX_TIANGUANG === '1' && process.env.JIUXIAO_API_TARGET === 'http://127.0.0.1:18744')
+        if (process.env.VITE_JX_TIANGUANG === '1' && ['http://127.0.0.1:18744','http://127.0.0.1:18745'].includes(process.env.JIUXIAO_API_TARGET ?? ''))
           return [{tag:'meta',attrs:{name:'ninecloud-isolated-playtest',content:'true'},injectTo:'head'}];
       },
     }, { name: 'media-release-gate', apply: 'build', buildStart() {

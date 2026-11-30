@@ -1,6 +1,13 @@
 {
   "producer": "Nine-cloud R2 / Blender Cycles OptiX",
   "kind": "interactive scene plates",
+  "characterBase": {
+    "asset": "MakeHuman hm08 head extracted from MPFB2 base.obj",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://github.com/makehumancommunity/mpfb2/blob/d9648f3257a0b9712281d466245f30d656250154/src/mpfb/data/3dobjs/base.obj",
+    "sourceSha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+    "derivedSha256": "e5edd8bfd5756ed38feaa1e7eb12280b1c335edeb6bd30820151764ed88176b2"
+  },
   "sources": [
     {
       "asset": "ph-tex-aerial_grass_rock",
@@ -387,13 +394,18 @@
     },
     {
       "path": "loc_luhuadu/approach.cenjiu.webp",
-      "bytes": 35970,
-      "sha256": "c81f45aaa721326ca82c24f9f50874f062abc003add9c0a09cc3cf44e2b0d4a3"
+      "bytes": 4774,
+      "sha256": "fc8f88911b511a082992901ec54e57151f7f7ebadd40c3ac97893b7a6fe441cd"
     },
     {
       "path": "loc_luhuadu/approach.depth.png",
       "bytes": 49198,
       "sha256": "32899250d356413c9b78f79fb8755751924d7f211a77268f50355dce34ac0b65"
+    },
+    {
+      "path": "loc_luhuadu/approach.flock.webp",
+      "bytes": 5540,
+      "sha256": "d936eaa5763d935dda773aa95ae63312c849f107aa6555aa2c3f36981694a757"
     },
     {
       "path": "loc_luhuadu/approach.light-0300.webp",
@@ -446,6 +458,11 @@
       "sha256": "9fd7e074d5dc634fc794c18c91d84e8195aa099cd2c204cb6efb11100a0d7334"
     },
     {
+      "path": "loc_luhuadu/cenjiu-portrait.webp",
+      "bytes": 51380,
+      "sha256": "88cf5a194430d3a1cef056098c76a97d522b4bf042d08ff7c5a5e3a1415a0a15"
+    },
+    {
       "path": "loc_luhuadu/detail.albedo.webp",
       "bytes": 27390,
       "sha256": "ef0ad9bb31143ec60812a71768c74a9c4265bc83e74a185140eacbf81832efda"
@@ -457,13 +474,18 @@
     },
     {
       "path": "loc_luhuadu/detail.cenjiu.webp",
-      "bytes": 4812,
-      "sha256": "1d4f3712eb856bc0a234f94ddacc6a18dbd59723008d8ddb9f222b4488e9005d"
+      "bytes": 4822,
+      "sha256": "b7318b0a9252af4c3bd9f26e3d82d90318ad9f7f7f77b2070556a2ad7df407e2"
     },
     {
       "path": "loc_luhuadu/detail.depth.png",
       "bytes": 7409,
       "sha256": "bcfc1142ee5df0372bac10081c4bf70981bf80be6d440051c530d4743f102bd7"
+    },
+    {
+      "path": "loc_luhuadu/detail.flock.webp",
+      "bytes": 1922,
+      "sha256": "4de023bdbbe1b4f15021dac5bc37436493490e35e3a3f6f5676da1fe8469ec6e"
     },
     {
       "path": "loc_luhuadu/detail.light-0300.webp",
@@ -527,13 +549,18 @@
     },
     {
       "path": "loc_luhuadu/interaction.cenjiu.webp",
-      "bytes": 11052,
-      "sha256": "c0d083603ef3875f48943d6f42536089ff32f0d2aecdeb9d8a90851835a63903"
+      "bytes": 7892,
+      "sha256": "0f765bc3f6661fe4ab6c5afc27be7928f5dc81727a0649df24c0f2b15687f5f8"
     },
     {
       "path": "loc_luhuadu/interaction.depth.png",
       "bytes": 30239,
       "sha256": "06a35fc5b93b12eec2357eebd8f7ca6e8dcafcd8de5c41d4520f30c89eef7359"
+    },
+    {
+      "path": "loc_luhuadu/interaction.flock.webp",
+      "bytes": 5468,
+      "sha256": "2ad542797c323569ec0466605eaf138f92f0f97318f17cc9922be681dbf38160"
     },
     {
       "path": "loc_luhuadu/interaction.light-0300.webp",
@@ -597,13 +624,18 @@
     },
     {
       "path": "loc_luhuadu/wide.cenjiu.webp",
-      "bytes": 21176,
-      "sha256": "0d936c3f1997c23d69f32dc1556d35cab317a6644060f3ce9cc687fd81e64244"
+      "bytes": 3026,
+      "sha256": "7adbda89821697ca43a068a6bc7facba1fb25cf7802f8a10b09ee9d7b1413cf4"
     },
     {
       "path": "loc_luhuadu/wide.depth.png",
       "bytes": 17123,
       "sha256": "624512365b02baa1b4eb96a2dff33e8ca3a319313ce55852c11b80bae69709f9"
+    },
+    {
+      "path": "loc_luhuadu/wide.flock.webp",
+      "bytes": 4528,
+      "sha256": "e75d3b02459e0bc370aa7f452ab7b75fbb331b1fb6ccc19cb7e7f26f27c6fd3f"
     },
     {
       "path": "loc_luhuadu/wide.light-0300.webp",
@@ -931,6 +963,11 @@
       "sha256": "f523b1553a7f788838710803cc771ee49047035449af40f88e6dbd98e202c22a"
     },
     {
+      "path": "loc_wangqitai/approach.flock.webp",
+      "bytes": 6720,
+      "sha256": "2098729bca07966c458c442ad2ac70ac0040be9e4cbfb2fd78995c97340c7782"
+    },
+    {
       "path": "loc_wangqitai/approach.light-0300.webp",
       "bytes": 37898,
       "sha256": "29e56be595cc4e3c2a942bec0a98041babbd99b57b789c68c6a26980f908a1b1"
@@ -994,6 +1031,11 @@
       "path": "loc_wangqitai/detail.depth.png",
       "bytes": 19866,
       "sha256": "7af452b81f0b3810dbe1b12bd12990d6d492f26b0668ca5df98b2794f7d0895a"
+    },
+    {
+      "path": "loc_wangqitai/detail.flock.webp",
+      "bytes": 17338,
+      "sha256": "25643b0f3df522e6a9f31379b366e355aa22ced0e256a875a2cc111d62ae83f1"
     },
     {
       "path": "loc_wangqitai/detail.light-0300.webp",
@@ -1061,6 +1103,11 @@
       "sha256": "3e2cb8bb3a3b2f7e5739f7f986dc5b4ab4ff8b44cecb93a2c34297d2b02f6341"
     },
     {
+      "path": "loc_wangqitai/interaction.flock.webp",
+      "bytes": 1922,
+      "sha256": "4de023bdbbe1b4f15021dac5bc37436493490e35e3a3f6f5676da1fe8469ec6e"
+    },
+    {
       "path": "loc_wangqitai/interaction.light-0300.webp",
       "bytes": 25546,
       "sha256": "f68066e41d6ad6ba99849369efd13e4b4dfbbb87678597c0878e6d37860449f9"
@@ -1124,6 +1171,11 @@
       "path": "loc_wangqitai/wide.depth.png",
       "bytes": 15862,
       "sha256": "31a14fb5cd4d308dd4de7126f7ea7a9a036b5afaf1261c76df2877e34d21093e"
+    },
+    {
+      "path": "loc_wangqitai/wide.flock.webp",
+      "bytes": 1922,
+      "sha256": "4de023bdbbe1b4f15021dac5bc37436493490e35e3a3f6f5676da1fe8469ec6e"
     },
     {
       "path": "loc_wangqitai/wide.light-0300.webp",

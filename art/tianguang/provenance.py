@@ -18,6 +18,10 @@ for rel in json.loads((scratch/"sources.json").read_text(encoding="utf8")):
 files=[dict(path=f.relative_to(public).as_posix(),bytes=f.stat().st_size,sha256=digest(f))
        for f in sorted(public.rglob("*")) if f.is_file() and f.parent!=public]
 data={"producer":"Nine-cloud R2 / Blender Cycles OptiX", "kind":"interactive scene plates",
+      "characterBase":{"asset":"MakeHuman hm08 head extracted from MPFB2 base.obj","license":"CC0-1.0",
+      "sourceUrl":"https://github.com/makehumancommunity/mpfb2/blob/d9648f3257a0b9712281d466245f30d656250154/src/mpfb/data/3dobjs/base.obj",
+      "sourceSha256":"8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+      "derivedSha256":digest(Path(__file__).with_name("cenjiu-head.json.gz"))},
       "sources":sources,"files":files,"soundCredits":"sound/sources.json",
       "aigc":False,"note":"The separately reviewed X1(b) comparison is kept outside the player bundle."}
 (Path(__file__).parent/"manifest.json").write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf8",newline="\n")

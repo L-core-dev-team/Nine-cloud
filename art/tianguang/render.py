@@ -20,7 +20,7 @@ args=argparse.ArgumentParser()
 args.add_argument("--scratch",type=Path,required=True)
 args.add_argument("--places",default="loc_luhuadu,loc_wangqitai,loc_zheguiping")
 args.add_argument("--cameras",default="approach,wide,interaction,detail")
-args.add_argument("--mode",choices=["preview","plates","lights","twilight","character","truth"],default="plates")
+args.add_argument("--mode",choices=["preview","plates","lights","twilight","character","flock","portrait","truth"],default="plates")
 args.add_argument("--width",type=int,default=1440)
 args.add_argument("--samples",type=int,default=20)
 args.add_argument("--state",choices=["arrival","cleared"],default="arrival")
@@ -48,13 +48,22 @@ if args.state=="cleared":
         rock.location.y-=3+math.cos(i*.77)
         rock.location.z=height(rock.location.x,rock.location.y)-.22
 
-if args.mode=="character":
+if args.mode in ("character","flock"):
     # Original scenery acts as an occluding holdout. Only authorized character pixels ship.
-    for ob in sc.objects:
-        if ob.type in ("MESH","CURVE"): ob.is_holdout=True
+    # Include unlinked source collections too: their mesh instances also reach the camera.
+    for ob in bpy.data.objects:
+        ob.is_holdout=True
+    if args.mode=="character":
+        import ferryman
+        ferryman.build()
+    sc.render.film_transparent=True
+if args.mode=="portrait":
     import ferryman
     ferryman.build()
-    sc.render.film_transparent=True
+    # A broad neutral bounce card lifts facial details under the woven brim for this reverse shot.
+    bpy.ops.object.light_add(type="AREA", location=(3.7,1.1,2.6))
+    bounce=bpy.context.object;bounce.data.energy=27;bounce.data.shape="DISK";bounce.data.size=1.9
+    bounce.rotation_euler=(Vector((2.38,3.27,1.74))-bounce.location).to_track_quat("-Z","Y").to_euler()
 world=bpy.data.worlds.new("River dawn");world.use_nodes=True;sc.world=world
 nodes,links=world.node_tree.nodes,world.node_tree.links
 background=nodes.get("Background");hdri=nodes.new("ShaderNodeTexEnvironment")
@@ -125,7 +134,15 @@ for place in args.places.split(","):
     for camera in args.cameras.split(","):
         for rock,proxy,fine in rock_lods:
             rock.data=fine if place=="loc_wangqitai" and camera=="detail" else proxy
-        pos,aim,lens=shots[place][camera];cam.location=pos
+        if args.mode=="flock":
+            import flock
+            prior=bpy.data.objects.get("Perched grey flock")
+            if prior: bpy.data.objects.remove(prior,do_unlink=True)
+            bpy.context.view_layer.update()
+            flock.make_flock(rock_lods)
+        pos,aim,lens=shots[place][camera]
+        if args.mode=="portrait":pos,aim,lens=(3.05,1.80,2.14),(2.37,3.25,1.88),46
+        cam.location=pos
         cam.rotation_euler=(Vector(aim)-Vector(pos)).to_track_quat("-Z","Y").to_euler()
         cam.data.lens=lens;sc.render.image_settings.media_type="IMAGE";sc.render.image_settings.file_format="PNG";bpy.context.view_layer.update()
         projected={}
@@ -133,8 +150,8 @@ for place in args.places.split(","):
             uv=world_to_camera_view(sc,cam,Vector(pt))
             if .025<uv.x<.975 and .025<uv.y<.975 and uv.z>0 and (place=="loc_luhuadu" or (tag=="obstacle_rockslide" and place=="loc_wangqitai" and camera in ("approach","detail","wide"))):
                 projected[tag]=[round(uv.x,5),round(1-uv.y,5)]
-        (out/(camera+".camera.json")).write_text(json.dumps(dict(fromMeters=pos,lookAtMeters=aim,lensMm=lens,sensorWidthMm=cam.data.sensor_width,aspect="16:9",anchors=projected),indent=2)+"\n")
-        for minute in {"preview":[300],"plates":[300],"lights":[570,840,1170],"twilight":[350,1010,1055],"character":[300],"truth":[370,500,700,860,1030,1110]}[args.mode]:
+        if args.mode!="portrait":(out/(camera+".camera.json")).write_text(json.dumps(dict(fromMeters=pos,lookAtMeters=aim,lensMm=lens,sensorWidthMm=cam.data.sensor_width,aspect="16:9",anchors=projected),indent=2)+"\n")
+        for minute in {"preview":[300],"plates":[300],"lights":[570,840,1170],"twilight":[350,1010,1055],"character":[300],"flock":[300],"portrait":[300],"truth":[370,500,700,860,1030,1110]}[args.mode]:
             solar=sun_table[place][str(minute)]
             alt,az=map(math.radians,[solar["altitudeDeg"],solar["azimuthDeg"]])
             direction=Vector((math.sin(az)*math.cos(alt),math.cos(az)*math.cos(alt),math.sin(alt)))
@@ -157,7 +174,7 @@ for place in args.places.split(","):
             sc.view_settings.exposure=1.12-.76*daylight
             folder=args.scratch/"truth"/place if args.mode=="truth" else out
             folder.mkdir(parents=True,exist_ok=True)
-            base=folder/(camera+("-cenjiu-" if args.mode=="character" else "-")+format(minute,"04"))
+            base=folder/(camera+("-cenjiu-" if args.mode=="character" else "-flock-" if args.mode=="flock" else "-portrait-" if args.mode=="portrait" else "-")+format(minute,"04"))
             for name in ("use_pass_normal","use_pass_z","use_pass_diffuse_color","use_pass_object_index"):
                 setattr(layer,name,args.mode=="plates")
             if args.mode=="plates":

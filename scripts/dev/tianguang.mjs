@@ -19,12 +19,15 @@ function run(file, args, extra = {}) {
   return job.stdout?.trim() ?? '';
 }
 
-const name = 'jx-tianguang-r2-pg';
+const verify = process.argv[2] === '--verify';
+const webPort = verify ? '15175' : '15174';
+const apiPort = verify ? '18745' : '18744';
+const name = verify ? 'jx-tianguang-qa-' + randomBytes(6).toString('hex') : 'jx-tianguang-r2-pg';
 const label = 'org.jiuxiao.stage';
 const exists = run('docker', ['ps', '-aq', '--filter', 'name=^/' + name + '$']);
 if (!exists) {
   const password = randomBytes(24).toString('hex');
-  run('docker', ['run', '-d', '--label', label + '=r2-local', '--name', name,
+  run('docker', ['run', '-d', ...(verify ? ['--rm'] : []), '--label', label + '=r2-local', '--name', name,
     '--env', 'POSTGRES_PASSWORD', '--env', 'POSTGRES_DB=jiuxiao_test', '-p', '127.0.0.1::5432', 'postgres:17-alpine'],
     { env: { ...env, POSTGRES_PASSWORD: password } });
 }
@@ -43,16 +46,16 @@ for (let n = 0; n < 40; n++) {
 const database = 'postgresql://postgres:' + pass + '@127.0.0.1:' + port + '/jiuxiao_test';
 run(process.execPath, [pnpm, '--filter', '@jiuxiao/api...', 'build'], { stdio: 'inherit' });
 run(process.execPath, [pnpm, '--filter', '@jiuxiao/db', 'db:migrate'], { stdio: 'inherit', env: { ...env, DATABASE_URL: database } });
-const origin = 'http://127.0.0.1:15174';
-const apiOrigin = 'http://127.0.0.1:18744';
+const origin = 'http://127.0.0.1:'+webPort;
+const apiOrigin = 'http://127.0.0.1:'+apiPort;
 const api = spawn(process.execPath, ['apps/api/dist/index.js'], { ...options, stdio: 'inherit', env: {
-  ...env, NODE_ENV: 'test', API_HOST: '127.0.0.1', API_PORT: '18744', AUTH_ENABLED: 'true',
+  ...env, NODE_ENV: 'test', API_HOST: '127.0.0.1', API_PORT: apiPort, AUTH_ENABLED: 'true',
   STORY_ARCHIVE_ENABLED:'true', AUTH_PUBLIC_ORIGIN: origin, AUTH_SECRET: randomBytes(32).toString('hex'), DATABASE_URL: database,
   AUTH_MAIL_FROM: 'r2@example.invalid', AUTH_MAILER: 'smtp', SMTP_URL: 'smtp://127.0.0.1:1',
   TURN_RULES_MODULE: join(root, 'apps/api/dist/services/p1-prologue-plugin.js'), JIUXIAO_PROLOGUE_V11_REVIEW: 'true',
 } });
-let web;
-const stop = () => { api.kill(); web?.kill(); };
+let web, journey;
+const stop = () => { api.kill(); web?.kill(); journey?.kill(); };
 process.once('SIGINT', stop);
 process.once('SIGTERM', stop);
 async function ready(url, child) {
@@ -64,10 +67,19 @@ async function ready(url, child) {
 }
 try {
   await ready(apiOrigin + '/ready', api);
-  web = spawn(process.execPath, ['node_modules/vite/bin/vite.js','--host','127.0.0.1','--port','15174','--strictPort'],
+  web = spawn(process.execPath, ['node_modules/vite/bin/vite.js','--host','127.0.0.1','--port',webPort,'--strictPort'],
     { ...options, cwd: join(root,'apps/web'), stdio: 'inherit', env: { ...env, VITE_JX_TIANGUANG:'1', JIUXIAO_API_TARGET: apiOrigin } });
   await ready(origin + '/api/auth/providers', web);
   console.log('R2 local playtest: ' + origin + '/new?scene.tianguang=1');
-  const [code] = await Promise.race([once(api,'exit'), once(web,'exit')]);
+  const exits=[once(api,'exit'),once(web,'exit')];
+  if (verify) {
+    journey=spawn(process.execPath,['tests/e2e/tianguang-journey.mjs',process.argv[3] || 'test-results/tianguang',origin],
+      {...options,stdio:'inherit',env:{...env,PLAYWRIGHT_BROWSER_EXECUTABLE:process.env.PLAYWRIGHT_BROWSER_EXECUTABLE}});
+    exits.push(once(journey,'exit'));
+  }
+  const [code] = await Promise.race(exits);
   process.exitCode = code ?? 0;
-} finally { stop(); }
+} finally {
+  stop();
+  if(verify) run('docker',['stop',name]);
+}

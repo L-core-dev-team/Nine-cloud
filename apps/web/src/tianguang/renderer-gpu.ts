@@ -62,7 +62,13 @@ function shading(maps: Texture[], placeId: PlaceId) {
   const gains = minutes.map(() => uniform(0));
   const basis = minutes.map(t => sunVector(sunAtGameMinute(t, PROLOGUE_PLACES[placeId])));
   const basisLight = (i: number) => rgb(i + 5).mul(gains[i]!);
-  const indirectAndShadow = minutes.slice(1).reduce((sum,_,index)=>sum.add(basisLight(index+1)),basisLight(0));
+  const objectLight = minutes.slice(1).reduce((sum,_,index)=>sum.add(basisLight(index+1)),basisLight(0));
+  // The solar disc fades faster than the luminous sky. Preserve sky radiance
+  // on the dome, distant slopes and water as the near geometry loses its sun.
+  const skyRestore = uniform(0);
+  const skyFraction = max(clamp(depth.sub(.68).div(.24),0,1),clamp(float(1).sub(mask.mul(255).sub(2).abs()),0,1));
+  const evening = minutes.indexOf(1010) + 5;
+  const indirectAndShadow = objectLight.add(rgb(evening).sub(rgb(evening+1)).mul(skyRestore).mul(skyFraction));
   // Spatial detail from the full-resolution plate is transferred only within a bounded
   // gain. This is a display-referred approximation of low-frequency light transport.
   const detail = clamp(rgb(0).add(.004).div(rgb(5).add(.004)), .45, 2.1);
@@ -78,6 +84,8 @@ function shading(maps: Texture[], placeId: PlaceId) {
   material.depthWrite = material.depthTest = false;
   material.toneMapped = false;
   return { material, crop, update(frame: TianguangFrame) {
+    const phase = (frame.gameMinute % 1440 - 1010)/45;
+    skyRestore.value = phase>0 && phase<1 ? 1-(1-phase)**1.9-phase : 0;
     weights(frame.gameMinute).forEach((weight, i) => { gains[i]!.value = weight; });
     if (frame.sun) sun.value.copy(sunVector(frame.sun));
   } };
@@ -104,6 +112,7 @@ export async function createPlateRenderer(canvas: HTMLCanvasElement, initial: Ti
     active.maps.forEach(map => map.dispose());
     active = undefined;
   }
+  const drawingSize = {width:0,height:0,dpr:0};
   function draw() {
     if (!active || ended) return;
     const width = canvas.clientWidth, height = canvas.clientHeight;
@@ -111,8 +120,11 @@ export async function createPlateRenderer(canvas: HTMLCanvasElement, initial: Ti
     const image = active.maps[0]!.image as HTMLImageElement;
     const ratio = width / height / (image.width / image.height);
     active.shader.crop.value.set(Math.min(1,ratio), Math.min(1,1/ratio));
-    const dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(2_500_000/(width*height)));
-    gpu.setDrawingBufferSize(width,height,dpr);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2, image.width/width, image.height/height);
+    if(width!==drawingSize.width || height!==drawingSize.height || dpr!==drawingSize.dpr) {
+      gpu.setDrawingBufferSize(width,height,dpr);
+      Object.assign(drawingSize,{width,height,dpr});
+    }
     gpu.render(scene,camera);
     options.onTier('isWebGPUBackend' in gpu.backend ? 'T2' : 'T1');
   }

@@ -122,3 +122,7 @@ git status --short --branch
 ## 8. 独立终审与 R2 入口
 
 从[独立终审记录](r1-independent-review.md)恢复。先核对 [PR #127](https://github.com/L-core-dev-team/Nine-cloud/pull/127) 与其同提交的 verify、CodeQL 及终审回执。作者切换模型并下达 R2 命令后，从 X1(b)、X2、X3 开始。
+
+## 9. R2 可玩候选与独立终审
+
+[试玩、录像、门禁与研究成果去向](r2-tianguang.md)汇集三地十二镜、真实序章存档旅程、六时刻色差以及本机 GPU 测量。[Draft PR #127](https://github.com/L-core-dev-team/Nine-cloud/pull/127) 记录精确候选提交和同提交 CI。下一阶段由原 Plus · Astra Xhigh 独立审查艺术与工程；移动真机、读屏与真人理解度分别验收。

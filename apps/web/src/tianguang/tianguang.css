@@ -113,3 +113,13 @@
  .tg-cut {animation:tg-cut min(var(--tg-sweep),420ms) ease-out both;}
  @keyframes tg-cut {from{background:#16241f8f} to{background:transparent}}
 }
+.tg-scene[data-quality=text] .tg-insets {right:auto;left:clamp(18px,4.5vw,72px);top:34%;flex-wrap:wrap;}
+.tg-scene[data-quality=text] button.tg-inset {width:auto;height:auto;padding:7px 12px;place-items:center;}
+.tg-scene[data-quality=text] .tg-inset span {font:15px/1.5 system-ui;}
+.tg-head {background:#14231fe8;padding-right:10px;}
+.game-frame:has(.tg-scene) .story-composer .primary:disabled {opacity:1;background:#535e51;color:#fff;cursor:default;}
+.tg-speaker {position:absolute;right:clamp(18px,4vw,64px);top:clamp(62px,12%,104px);margin:0;width:clamp(150px,23vw,350px);border:1px solid #cebc99;box-shadow:0 5px 20px #0b151f55;background:#172925;pointer-events:none;}
+.tg-speaker img {display:block;width:100%;height:auto;}
+.tg-speaker figcaption {position:absolute;bottom:0;left:0;margin:0;padding:4px 9px;background:#192c26eb;color:#fff3d8;font:500 .9rem/1.4 serif;letter-spacing:.13em;}
+@media(max-width:600px) {.tg-speaker {width:clamp(119px,32vw,155px);right:12px;top:66px;}}
+@media(max-height:520px) {.tg-speaker {display:none;}}

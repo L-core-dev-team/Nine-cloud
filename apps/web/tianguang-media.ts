@@ -9,7 +9,8 @@ type RecordEntry = {path:string; sha256:string; bytes:number};
 
 export function candidateMedia(): Plugin {
   const directory = realpathSync(fileURLToPath(new URL('../../art/tianguang/runtime/',import.meta.url)));
-  const manifest = JSON.parse(readFileSync(new URL('../../art/tianguang/manifest.json',import.meta.url),'utf8')) as {files:RecordEntry[]};
+  const manifestFile=fileURLToPath(new URL('../../art/tianguang/manifest.json',import.meta.url));
+  const manifest = JSON.parse(readFileSync(manifestFile,'utf8')) as {files:RecordEntry[]};
   const media = new Map<string,Buffer>();
   for (const file of manifest.files) {
     const source = realpathSync(resolve(directory,file.path));
@@ -21,6 +22,8 @@ export function candidateMedia(): Plugin {
   return {
     name:'tianguang-candidate-media',
     configureServer(server) {
+      server.watcher.add(manifestFile);
+      server.watcher.on('change',path=>{if(resolve(path)===manifestFile) void server.restart();});
       server.middlewares.use((req,res,next)=>{
         const path=req.url?.split('?')[0] ?? '';
         if(!path.startsWith('/tianguang/')) return next();

@@ -1,14 +1,18 @@
-import { execFileSync } from 'node:child_process';
+import { dedicatedBytes } from '../../scripts/tianguang/profile.mjs';
+import { contrastFrames } from './tianguang-contrast.mjs';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { chromium } from 'playwright';
 
-const origin = 'http://127.0.0.1:15174';
+const origin = process.argv[3] || 'http://127.0.0.1:15174';
+assert.ok(['http://127.0.0.1:15174','http://127.0.0.1:15175'].includes(origin));
 const out = resolve(process.argv[2] || 'test-results/tianguang');
 await mkdir(out,{recursive:true});
-const browser = await chromium.launch({executablePath:process.env.PLAYWRIGHT_BROWSER_EXECUTABLE,
+const executablePath = process.env.PLAYWRIGHT_BROWSER_EXECUTABLE;
+const browser = await chromium.launch({executablePath,
+  channel: process.platform==='win32' && !executablePath ? 'msedge' : undefined,
   args: process.platform==='win32'?['--use-angle=d3d11','--force_high_performance_gpu']:[]});
 const context = await browser.newContext({viewport:{width:1600,height:900},recordVideo:{dir:out,size:{width:1280,height:720}}});
 // Record only the game's Web Audio master, with no microphone or OS loopback access.
@@ -28,23 +32,14 @@ await context.addInitScript(() => {
         };
         recorder.stop();
       });
+      window.sceneAudioStartedAt=Date.now();
       recorder.start();
     }
     return Reflect.apply(connect,this,args);
   };
 });
 const page=await context.newPage();
-const cdp=await browser.newBrowserCDPSession();
-async function gpuMemory() {
-  if(process.platform!=='win32') return null;
-  const {processInfo}=await cdp.send('SystemInfo.getProcessInfo');
-  const gpu=processInfo.find(p=>p.type==='GPU');
-  if(!gpu||!Number.isSafeInteger(gpu.id)) return null;
-  const command = "(Get-CimInstance Win32_PerfFormattedData_GPUPerformanceCounters_GPUProcessMemory | Where-Object Name -like 'pid_" + gpu.id + "_*' | Measure-Object DedicatedUsage -Sum).Sum";
-  const value=execFileSync('powershell.exe',['-NoProfile','-NonInteractive','-Command',command],{encoding:'utf8',windowsHide:true}).trim();
-  return value ? Number(value) : null;
-}
-const gpuBaseline=await gpuMemory();
+const gpuBaseline=await dedicatedBytes(browser);
 const errors=[];
 const diagnostics=[];
 page.on('console',m=>{if(m.type()==='warning'||m.type()==='error')diagnostics.push(m.text().slice(0,350));});
@@ -61,7 +56,9 @@ try {
   const created=page.waitForResponse(r=>r.request().method()==='POST'&&new URL(r.url()).pathname==='/api/games');
   const entered=performance.now();
   await page.getByTestId('create-server-game').click();
-  const {save}=await (await created).json();
+  const createResponse=await created;
+  assert.ok(createResponse.ok(),'game creation HTTP '+createResponse.status());
+  const {save}=await createResponse.json();
   let game='/api/games/'+save.saveId;
   const scene=page.getByTestId('tianguang-scene');
   await scene.waitFor();
@@ -126,6 +123,7 @@ try {
       if(anchors) assert.ok(hits.length,'Expected at least one authorized fact anchor');
       for(const h of hits) assert.ok(h.w>=44&&h.h>=44&&h.x>=22&&h.x<=width-22&&h.y>=22&&h.y<=height-22&&h.reachable,JSON.stringify(h));
       await page.screenshot({path:join(out,label+'-'+width+'.png')});
+      if(label==='overlook') await contrastFrames(page,out);
       record.push({label,width,height,stand,mode:await scene.getAttribute('data-mode'),tier:await scene.getAttribute('data-tier'),hits});
     }
   }
@@ -140,6 +138,7 @@ try {
   await action('去望气台');
   await action('观察落石堵渡');
   await capture('overlook',true);
+  await scene.locator('[data-state-layer=flock]').waitFor();
   await cameras('platform');
   await scene.locator('[data-anchor-object]').first().click();
   await scene.locator('[data-fact-id]').first().click();
@@ -177,8 +176,9 @@ try {
   await action('使用避水符在渡口作业位');
   await action('赶走灰羽鸦');
   assert.equal(await scene.getAttribute('data-mode'),'dou');
-  const gpuResident=await gpuMemory();
+  const gpuResident=await dedicatedBytes(browser);
   await capture('combat');
+  assert.equal(await scene.locator('[data-state-layer=flock]').count(),0);
   await scene.getByRole('button',{name:'镜与声'}).click();
   await scene.getByRole('combobox',{name:'画面'}).selectOption('webgl2');
   await page.locator('[data-testid=tianguang-scene][data-tier=T1]').waitFor();
@@ -195,6 +195,37 @@ try {
   const ax=await page.locator('main').ariaSnapshot();
   assert.ok(ax.includes('接下来，你想怎么做'));
   await writeFile(join(out,'accessibility.txt'),ax);
+  // Separate normal-speed, fixed-viewport replay on the same authorized save.
+  // Keep the evidence video and the game sound as independent recordings.
+  const filmStart=Date.now();
+  const film=await context.newPage();
+  await film.setViewportSize({width:1600,height:900});
+  await film.goto(origin+'/game/'+save.saveId+'?scene.tianguang=1');
+  const filmScene=film.getByTestId('tianguang-scene');
+  const panel=filmScene.getByRole('button',{name:'镜与声'});
+  await panel.click();
+  await filmScene.getByRole('combobox',{name:'画面'}).selectOption('auto');
+  await filmScene.getByRole('button',{name:'听山水'}).click();
+  await filmScene.locator('[data-sound-status=on]').waitFor();
+  await panel.click();
+  const filmOffsetMs=await film.evaluate(()=>window.sceneAudioStartedAt)-filmStart;
+  for(const [name,place] of [['去望气台','loc_wangqitai'],['去芦花渡','loc_luhuadu']]){
+    await film.waitForTimeout(2200);
+    await film.getByTestId('p2-action-input').pressSequentially(name,{delay:190});
+    await film.getByTestId('p2-submit-action').click();
+    await film.locator('[data-testid=tianguang-scene][data-place="'+place+'"]').waitFor();
+  }
+  await film.waitForTimeout(2700);
+  await film.getByTestId('p2-action-input').fill('对岑九说：这石头怎么办');
+  await film.getByTestId('p2-submit-action').click();
+  await film.locator('[data-testid=tianguang-scene][data-mode=tan]').waitFor();
+  await film.waitForTimeout(2400);
+  const demoAudio=await film.evaluate(()=>window.stopSceneAudio());
+  await writeFile(join(out,'walk-audio.webm'),Buffer.from(demoAudio));
+  const video=film.video();
+  await film.close();
+  await video.saveAs(join(out,'walk-video.webm'));
+  await writeFile(join(out,'walk.json'),JSON.stringify({audioOffsetMs:filmOffsetMs},null,2));
   assert.deepEqual(errors,[]);
   await writeFile(join(out,'journey.json'),JSON.stringify({record,errors,perf,sceneResourceTransferBytes:resources,
     rollbackRevision:revision,combatReward:true,entryMs,gpuProcessDedicatedBytes:{blank:gpuBaseline,afterTurns:gpuResident},fixture:'two real local saves, all turns and rewards submitted in the browser'},null,2));

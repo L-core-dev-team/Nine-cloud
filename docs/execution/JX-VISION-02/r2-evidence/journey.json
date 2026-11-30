@@ -1,0 +1,1163 @@
+{
+  "record": [
+    {
+      "label": "arrival",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "arrival",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "arrival",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "ferry-wide",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "ferry-wide",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "ferry-wide",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "ferry-approach",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "ferry-approach",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "ferry-approach",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "ferry-interaction",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "ferry-interaction",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "ferry-interaction",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "ferry-detail",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "ferry-detail",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "ferry-detail",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "talk",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 1,
+        "gameMinute": 315
+      },
+      "mode": "tan",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "talk",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 1,
+        "gameMinute": 315
+      },
+      "mode": "tan",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "talk",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 1,
+        "gameMinute": 315
+      },
+      "mode": "tan",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "overlook",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 148.53125,
+          "y": 215.40625,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "label": "overlook",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 351.1875,
+          "y": 305.078125,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "label": "overlook",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 702.75,
+          "y": 306.84375,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "label": "platform-wide",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 148.53125,
+          "y": 215.40625,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "label": "platform-wide",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 351.1875,
+          "y": 305.078125,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "label": "platform-wide",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 702.75,
+          "y": 306.84375,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "label": "platform-approach",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 195,
+          "y": 215,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "label": "platform-approach",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 417,
+          "y": 304.5,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "label": "platform-approach",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 800,
+          "y": 306,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "label": "platform-interaction",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 74,
+          "h": 52,
+          "x": 341,
+          "y": 91,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "label": "platform-interaction",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 74,
+          "h": 52,
+          "x": 785,
+          "y": 99.0625,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "label": "platform-interaction",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 74,
+          "h": 52,
+          "x": 1551,
+          "y": 99.4375,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "label": "platform-detail",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 195,
+          "y": 174.140625,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "label": "platform-detail",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 417,
+          "y": 246.625,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "label": "platform-detail",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 800,
+          "y": 220.484375,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "label": "ridge",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "ridge",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "ridge",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "settlement-wide",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "settlement-wide",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "settlement-wide",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "settlement-approach",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "settlement-approach",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "settlement-approach",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "settlement-interaction",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "settlement-interaction",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "settlement-interaction",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "settlement-detail",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "settlement-detail",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "settlement-detail",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "combat",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": "subloc_ferry_berm",
+        "branchId": "root",
+        "revision": 5,
+        "gameMinute": 390
+      },
+      "mode": "dou",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "combat",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": "subloc_ferry_berm",
+        "branchId": "root",
+        "revision": 5,
+        "gameMinute": 390
+      },
+      "mode": "dou",
+      "tier": "T2",
+      "hits": []
+    },
+    {
+      "label": "combat",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": "subloc_ferry_berm",
+        "branchId": "root",
+        "revision": 5,
+        "gameMinute": 390
+      },
+      "mode": "dou",
+      "tier": "T2",
+      "hits": []
+    }
+  ],
+  "errors": [],
+  "perf": [
+    {
+      "place": "ferry",
+      "camera": "wide",
+      "clickToReadyMs": 93,
+      "frameIntervals": [
+        0.8999999999068677,
+        3.699999999999818,
+        4,
+        4.200000000000273,
+        4.199999999999818,
+        4,
+        4.200000000000273,
+        4.199999999999818,
+        4.300000000000182,
+        4.099999999999909,
+        29.09999999999991,
+        4.699999999999818,
+        3.700000000000273,
+        4.199999999999818,
+        4.099999999999909,
+        4.200000000000273,
+        4.099999999999909
+      ]
+    },
+    {
+      "place": "ferry",
+      "camera": "approach",
+      "clickToReadyMs": 83,
+      "frameIntervals": [
+        1.8000000000929504,
+        3.800000000000182,
+        4.199999999999818,
+        4.100000000000364,
+        4.299999999999727,
+        4,
+        4.200000000000273,
+        4.599999999999454,
+        37.100000000000364,
+        4.199999999999818,
+        4.100000000000364,
+        4.199999999999818
+      ]
+    },
+    {
+      "place": "ferry",
+      "camera": "interaction",
+      "clickToReadyMs": 86,
+      "frameIntervals": [
+        1.6000000000003638,
+        3.5999999999994543,
+        4.199999999999818,
+        4.100000000000364,
+        4.199999999999818,
+        4.600000000000364,
+        3.699999999999818,
+        4.199999999999818,
+        29.100000000000364,
+        8.399999999999636,
+        4.600000000000364,
+        3.699999999999818,
+        4.199999999999818,
+        4.100000000000364
+      ]
+    },
+    {
+      "place": "ferry",
+      "camera": "detail",
+      "clickToReadyMs": 72,
+      "frameIntervals": [
+        2,
+        4,
+        4.199999999999818,
+        4.100000000000364,
+        4.199999999999818,
+        4.699999999999818,
+        3.699999999999818,
+        4.300000000000182,
+        20.600000000000364,
+        4.199999999999818,
+        4.100000000000364,
+        4.199999999999818,
+        4.199999999999818,
+        4.100000000000364
+      ]
+    },
+    {
+      "place": "platform",
+      "camera": "wide",
+      "clickToReadyMs": 44,
+      "frameIntervals": [
+        1.8000000000938599,
+        4,
+        4.099999999998545,
+        4.200000000000728,
+        4.200000000000728,
+        4.099999999998545,
+        4.200000000000728,
+        4.200000000000728,
+        4.199999999998909,
+        4.100000000000364,
+        4.200000000000728
+      ]
+    },
+    {
+      "place": "platform",
+      "camera": "approach",
+      "clickToReadyMs": 83,
+      "frameIntervals": [
+        2.000000000185537,
+        4.100000000000364,
+        4.300000000001091,
+        4.099999999998545,
+        4.200000000000728,
+        4.200000000000728,
+        4.099999999998545,
+        4.200000000000728,
+        4.200000000000728,
+        33.399999999999636,
+        4,
+        4.299999999999272,
+        4.100000000000364
+      ]
+    },
+    {
+      "place": "platform",
+      "camera": "interaction",
+      "clickToReadyMs": 89,
+      "frameIntervals": [
+        3.3999999998140993,
+        4.299999999999272,
+        3.899999999999636,
+        4.200000000000728,
+        4.200000000000728,
+        4.099999999998545,
+        4.800000000001091,
+        3.600000000000364,
+        4.599999999998545,
+        33,
+        4,
+        4.200000000000728,
+        4.100000000000364,
+        4.199999999998909
+      ]
+    },
+    {
+      "place": "platform",
+      "camera": "detail",
+      "clickToReadyMs": 89,
+      "frameIntervals": [
+        1.3999999999996362,
+        4.100000000000364,
+        4.200000000000728,
+        4.199999999998909,
+        4.200000000000728,
+        4.699999999998909,
+        3.7000000000007276,
+        4,
+        37.600000000000364,
+        4.199999999998909,
+        4.100000000000364,
+        4.200000000000728,
+        4.199999999998909,
+        4.100000000000364
+      ]
+    },
+    {
+      "place": "settlement",
+      "camera": "wide",
+      "clickToReadyMs": 91,
+      "frameIntervals": [
+        1.999999999814463,
+        3,
+        4.399999999999636,
+        3.899999999999636,
+        4.700000000000728,
+        3.599999999998545,
+        4.200000000000728,
+        4.100000000000364,
+        4.199999999998909,
+        34,
+        3.5,
+        4.100000000000364,
+        4.200000000000728,
+        4.199999999998909,
+        4.200000000000728
+      ]
+    },
+    {
+      "place": "settlement",
+      "camera": "approach",
+      "clickToReadyMs": 87,
+      "frameIntervals": [
+        0.9999999999072315,
+        3.600000000000364,
+        4.199999999998909,
+        4.300000000001091,
+        4,
+        4.799999999999272,
+        3.600000000000364,
+        4.199999999998909,
+        37.70000000000073,
+        4.100000000000364,
+        4.299999999999272,
+        4.100000000000364,
+        4.200000000000728
+      ]
+    },
+    {
+      "place": "settlement",
+      "camera": "interaction",
+      "clickToReadyMs": 98,
+      "frameIntervals": [
+        2.3000000001866283,
+        4.199999999998909,
+        4.200000000000728,
+        4.200000000000728,
+        4.199999999998909,
+        4.100000000000364,
+        4.399999999999636,
+        4,
+        4,
+        42.399999999999636,
+        7.700000000000728,
+        4.700000000000728,
+        3.599999999998545,
+        4.100000000000364
+      ]
+    },
+    {
+      "place": "settlement",
+      "camera": "detail",
+      "clickToReadyMs": 74,
+      "frameIntervals": [
+        0.49999999990541255,
+        4.200000000000728,
+        4.100000000002183,
+        4.299999999999272,
+        4.200000000000728,
+        5.299999999999272,
+        2.899999999997817,
+        4.700000000000728,
+        28.600000000002183,
+        4.19999999999709,
+        4.200000000000728,
+        4.200000000000728
+      ]
+    }
+  ],
+  "sceneResourceTransferBytes": 0,
+  "rollbackRevision": "8",
+  "combatReward": true,
+  "entryMs": 982,
+  "gpuProcessDedicatedBytes": {
+    "blank": 87576576,
+    "afterTurns": 753614848
+  },
+  "fixture": "two real local saves, all turns and rewards submitted in the browser"
+}
