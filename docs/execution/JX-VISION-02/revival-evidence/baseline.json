@@ -1,0 +1,33 @@
+{
+  "baselineSha": "b20b19a775d5e8e3bc83a2fe17f5e8bac400cd83",
+  "checkedSources": {
+    "tianguang/TianguangScene.tsx": "8a4956039f89241ae6f45fa449d336a00c63abdfe58a43bccbfd7c13ebe967b9",
+    "tianguang/tianguang.css": "2041e982959a1e45a53a64f0cbd393f36a829a5a1f1318b596f91d2f2ea5b5a3",
+    "tianguang/renderer.ts": "061ebfa251c7ff1cfe0997dfb5bc74a3f6826733db1784917ec2b00a035a679f",
+    "tianguang/director.ts": "cfd9769489274a91cdfde476c1c31d3bab63c83fece1f54c96b0459fd5dc1bd1",
+    "tianguang/Soundscape.tsx": "79c13a73f5a3e1583a987cd4e575f24b1d7cdb86629b8c16a2c87c024ad435d7",
+    "routes/CloudGame.tsx": "a5d3618fcb63946d53038ea84854910cad235f45c6d535c38a8ec859f480beea",
+    "components/GameShell.tsx": "a7004a58d9958953b6f828d90580997d14f274200523730be457fcf95c91167a",
+    "components/game-shell.css": "6c2f986051418d188125f7d4ebad60ce147d5a6c48e6bf5c3e0d7e3c11c36cec",
+    "components/story-first.css": "f2e2aeeadae0ac1421ea67db6ce0ef2e2c179eb9bf4fd33b4dfa829b2d823257"
+  },
+  "plate": {
+    "path": "/tianguang/loc_luhuadu/approach.webp",
+    "sha256": "9fd7e074d5dc634fc794c18c91d84e8195aa099cd2c204cb6efb11100a0d7334"
+  },
+  "stand": {
+    "placeId": "loc_luhuadu",
+    "sublocationId": null,
+    "branchId": "root",
+    "revision": 0,
+    "gameMinute": 300
+  },
+  "camera": "approach",
+  "reads": [
+    "/api/auth/session",
+    "/api/games/<review-save>",
+    "/api/games/<review-save>/action-suggestions",
+    "/api/games/<review-save>/story",
+    "/api/games/<review-save>/view"
+  ]
+}
