@@ -195,6 +195,7 @@ jobs:
             test-results/turns/
             test-results/card-pg/
             test-results/card-real-play/*/receipt.json
+            test-results/card-real-play/*/story-*.png
             test-results/remaining-closeout/t1-pending-implementation.json
       - name: Preserve CI installation and test diagnostics
         if: always()

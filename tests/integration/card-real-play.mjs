@@ -1,3 +1,4 @@
+import { verifyStoryVolumes } from './card-story-volumes.mjs';
 // Real TCP/Cookie/PG + local protocol server. Never connects to a model vendor.
 import assert from 'node:assert/strict';
 import { verifyHistoryRecall } from './card-history-recall.mjs';
@@ -101,6 +102,7 @@ run('pg_ctl',['-D',join(dir,'pg'),'-l',join(dir,'pg.log'),'-o',`-c unix_socket_d
  // Verify the ordinary compiled Node entry on the same durable login, with a
  // synthetic provider and no inherited credentials or remote mail connections.
  const nodePort=await port(), nodeOrigin='http://127.0.0.1:'+nodePort;
+ const startNodeHost=async()=>{
  nodeHost=spawn(process.execPath,[join(root,'apps/api/dist/index.js')],{cwd:root,windowsHide:true,stdio:'ignore',env:{
    ...Object.fromEntries(Object.entries(process.env).filter(([k])=>/^(PATH|SYSTEMROOT|WINDIR|TEMP|TMP)$/i.test(k))),
    NODE_ENV:'test',DATABASE_URL:url.href,API_HOST:'127.0.0.1',API_PORT:String(nodePort),CARD_LOCAL_MODE:'synthetic',
@@ -113,6 +115,8 @@ run('pg_ctl',['-D',join(dir,'pg'),'-l',join(dir,'pg.log'),'-o',`-c unix_socket_d
    if(mounted)break;await new Promise(r=>setTimeout(r,100));
  }
  assert.ok(mounted,'ordinary Node entry did not mount local cards');
+ };
+ await startNodeHost();
  assert.equal((await fetch(nodeOrigin+'/api/card-import/cards',{headers:{cookie:a.cookie}})).status,200);
  assert.equal((await fetch(nodeOrigin+'/api/card-import/cards')).status,401);
  mark('ordinary Node entry accepts actual session and denies anonymous library read');
@@ -305,7 +309,8 @@ run('pg_ctl',['-D',join(dir,'pg'),'-l',join(dir,'pg.log'),'-o',`-c unix_socket_d
  mark('account closure concurrent with reservation prevents debit and send');
  // Browser steps exercise an independent synthetic account. Deliberate denial,
  // cancellation and replay cases above already exercise the per-account play limit.
- const ui=await login(`browser-${randomUUID()}@example.invalid`);
+ const uiEmail=`browser-${randomUUID()}@example.invalid`;
+ const ui=await login(uiEmail);
  const uiCard=await makeCard('Browser A',ui,null),uiCard2=await makeCard('Browser B',ui,null);
  const uiId=await session(uiCard,ui,null),uiGroupId=randomUUID();
  assert.equal((await http(prefix+'/group-sessions','POST',{id:uiGroupId,cardIds:[uiCard,uiCard2],personaVersionId:null,recursiveWorldbook:false},ui.cookie)).status,200);
@@ -349,6 +354,8 @@ run('pg_ctl',['-D',join(dir,'pg'),'-l',join(dir,'pg.log'),'-o',`-c unix_socket_d
  assert.equal(sent, callsBeforeReplay);
  mark('group original-key lookup and replay add zero protocol requests and zero history');
  await page.screenshot({path:join(dir,'browser.png'),fullPage:true});mark('browser 390 UI -> local HTTP protocol -> PG -> refresh');
+ const restartNodeHost=async()=>{const exited=once(nodeHost,'exit');nodeHost.kill();await exited;await startNodeHost();};
+ await verifyStoryVolumes({restartNodeHost,nodeOrigin,page,context,origin,uiId,uiGroupId,ui,uiEmail,dir,http,login,pool,mark,other:b,setReply:value=>{plainReply=value;}});
  try {
    await verifyStrictMulti({pool, http, page, context, origin, login, makeCard, config, mount, seen, mark,
      other: b, setReply: reply => { multiFixtureReply = reply; }});

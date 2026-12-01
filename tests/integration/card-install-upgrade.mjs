@@ -32,6 +32,7 @@ const exe=(bin,cmd)=>join(bin,cmd+(process.platform==='win32'?'.exe':''));
 const sqlDir=join(root,'packages/db/drizzle');
 const install=await readFile(join(sqlDir,'0025_card_install_upgrade.sql'),'utf8');
 const governance=await readFile(join(sqlDir,'0026_account_recovery_governance.sql'),'utf8');
+const sessionVolumes=await readFile(join(sqlDir,'0031_card_session_volumes.sql'),'utf8');
 const acl=await readFile(join(root,'packages/db/permissions/card-access.sql'),'utf8');
 const evidence=[],instances=[],pools=[];
 const ok=name=>{evidence.push(name);console.log('PASS',name);};
@@ -226,7 +227,7 @@ async function upgradeCases(first,second) {
     await assert.rejects(()=>installLegacy(p,injected),/TEST_ONLY_AFTER_CARD_UPGRADE/);
     assert.deepEqual(await records(p),before);
     assert.equal((await p.query("SELECT to_regnamespace('jx_0025_expected') AS n")).rows[0].n,null);
-    await installLegacy(p);await p.query(governance);await p.query(acl);
+    await installLegacy(p);await p.query(governance);await p.query(sessionVolumes);await p.query(acl);
     const after=await records(p);
     checkConservation(before,after);
     await verifyRestricted(first.db,name);
@@ -276,7 +277,7 @@ try {
   if(!process.argv.includes('--m3-only'))await upgradeCases(first,second);
   const name='jiuxiao_test_reconciliation';
   const source=await createBase(first,name);
-  await source.query(install);await source.query(governance);await source.query(acl);
+  await source.query(install);await source.query(governance);await source.query(sessionVolumes);await source.query(acl);
   const archive=join(dir,'m3-synthetic.dump');
   const url=new URL(`postgresql://fixture_installer@127.0.0.1:${second.db.port}/postgres`);
   url.password=password;

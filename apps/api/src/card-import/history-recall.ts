@@ -25,22 +25,23 @@ function declaration(topic: Topic, group: boolean) {
   return group ? '^(' + marked + ')' : '^[“「"]?(' + marked + '|' + personal[topic] + ')';
 }
 
-type Candidate = Omit<HistoryQuote, 'sessionId' | 'quote'> & { quote: string | null; prefix: string };
+type Candidate = Omit<HistoryQuote, 'sessionId' | 'quote'> & { sessionId?: string; quote: string | null; prefix: string };
 export async function historyCandidates(pool: Pool, owner: string, sessionId: string, revision: number, action: string, group: boolean) {
   const patterns = topics.map(topic => declaration(topic, group));
   // Pick the latest declaration before applying any size or withdrawal filter:
   // an unquotable replacement must never cause an older promise to reappear.
   const {rows} = await pool.query<Candidate>(`
-    SELECT DISTINCT ON (t.topic) t.topic, r.key, r.resulting_revision AS revision, s.source,
+    WITH RECURSIVE volumes(id,depth) AS (SELECT $2::uuid,0 UNION ALL SELECT s.previous_id,v.depth+1 FROM volumes v JOIN card_import.sessions s ON s.owner_id=$1 AND s.id=v.id WHERE s.previous_id IS NOT NULL)
+    SELECT DISTINCT ON (t.topic) t.topic, r.session_id AS "sessionId", r.key, r.resulting_revision AS revision, s.source,
            left(s.body, 16) AS prefix,
            CASE WHEN octet_length(s.body) <= 512 AND s.body !~ '[[:cntrl:]]' THEN s.body END AS quote
-    FROM card_import.requests r
+    FROM card_import.requests r JOIN volumes v ON v.id=r.session_id
     CROSS JOIN LATERAL (VALUES ('player', r.action), ('character', r.narrative)) s(source,body)
     CROSS JOIN unnest($4::text[], $5::text[]) t(topic,pattern)
-    WHERE r.owner_id=$1 AND r.session_id=$2 AND r.status='completed' AND r.resulting_revision <= $3
+    WHERE r.owner_id=$1  AND r.status='completed' AND (v.depth>0 OR r.resulting_revision <= $3)
       AND (NOT $6::boolean OR s.source='player') AND s.body ~ t.pattern
       AND s.body !~ '[?？]'
-    ORDER BY t.topic, r.resulting_revision DESC, (s.source='player') DESC`,
+    ORDER BY t.topic, v.depth, r.resulting_revision DESC, (s.source='player') DESC`,
     [owner, sessionId, revision, topics, patterns, group]);
   // The current action is already visible. Suppress the old value on the
   // correction turn itself, before that action has become a completed source.
@@ -62,13 +63,13 @@ export function chooseHistoryQuotes<T>(sessionId: string, candidates: Candidate[
     let reason: RecallDecision['reason'] = 'budget';
     if (withdrawn.test(row.prefix.replace(/^[“「"]/, ''))) reason = 'withdrawn';
     else if (!row.quote) reason = 'unquotable';
-    else if (recentKeys.slice(dropped).includes(row.key)) {
+    else if ((row.sessionId ?? sessionId) === sessionId && recentKeys.slice(dropped).includes(row.key)) {
       reason = 'in_history';
       maxDrop = Math.min(maxDrop, recentKeys.indexOf(row.key));
     }
     else {
       const {revision, key, source, topic, quote} = row;
-      const entry = {sessionId, revision, key, source, topic, quote};
+      const entry = {sessionId: row.sessionId ?? sessionId, revision, key, source, topic, quote};
       const proposed = [...quotes, entry];
       if (Buffer.byteLength(JSON.stringify(proposed)) <= maxRecallBytes) {
         for (let drop = dropped; drop <= maxDrop; drop++) {

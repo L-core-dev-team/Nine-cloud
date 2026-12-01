@@ -17,7 +17,11 @@ const app = createCardImportRouter(service,{ resolveOwnerId:async r => ({'Bearer
 async function call(path: string, method='GET', data?: unknown, account='A') { return app.request(path,{method,headers:{authorization:'Bearer '+account,Origin:'http://card.test','Content-Type':'application/json'},...(data===undefined?{}:{body:JSON.stringify(data)})}); }
 async function setup(s=service, owner='test-A', suffix=randomUUID()) { const p=await s.preview(owner,'test.json','card',raw({...card,name:suffix})); const c=await s.confirm(owner,{importId:p.id,parentId:null,source:'synthetic',notes:'',links:[]}); const session=await s.createSession(owner,randomUUID(),c.id); return {p,c,session}; }
 describe.skipIf(!enabled)('real PG card isolation with injected model/auth', () => {
- beforeAll(async()=>{ await pool.query(await readFile(new URL('./schema.sql',import.meta.url),'utf8')); await pool.query('CREATE TABLE public.native_test_sentinel (value text); INSERT INTO public.native_test_sentinel VALUES (\'unchanged\')'); });
+ beforeAll(async()=>{
+   await pool.query(await readFile(new URL('./schema.sql',import.meta.url),'utf8'));
+   const old=await setup();
+   await pool.query(await readFile(new URL('../../../../packages/db/drizzle/0031_card_session_volumes.sql',import.meta.url),'utf8'));
+   expect(await service.sessionWithGreeting('test-A',old.session.id)).toMatchObject({title:'',archived:false,previous_id:null,greeting:'你好'}); await pool.query('CREATE TABLE public.native_test_sentinel (value text); INSERT INTO public.native_test_sentinel VALUES (\'unchanged\')'); });
  afterAll(async()=>{ await pool.end(); });
  it('imports, confirms, downloads exact bytes and restores independent session/history through HTTP',async()=>{
    const original=raw(card); const p=await (await call('/imports','POST',{filename:'card.json',kind:'card',bytesBase64:original.toString('base64'),rightsConfirmed:true})).json();
@@ -34,6 +38,48 @@ describe.skipIf(!enabled)('real PG card isolation with injected model/auth', () 
    expect((await call('/imports/'+p.id+'/original','GET',undefined,'B')).status).toBe(404);
    expect((await call('/sessions/'+id+'/requests/'+action.idempotencyKey,'GET',undefined,'B')).status).toBe(404);
    expect((await call('/sessions/'+id+'/actions','POST',{...action,action:'different'})).status).toBe(409);
+ });
+ it('continues one immutable volume at its limit, recovers the same child and recalls corrected source text',async()=>{
+   const inputs: import('./service.js').CardModelInput[]=[];
+   const local=new CardImportService(pool,async input=>{inputs.push(input);return '合成回复';});
+   const {session}=await setup(local);
+   const owner='test-A';
+   const first=randomUUID();
+   await local.act(owner,session.id,first,0,'承诺：七夕归还铜铃');
+   await pool.query('UPDATE card_import.sessions SET revision=1000 WHERE owner_id=$1 AND id=$2',[owner,session.id]);
+   const path='/sessions/'+session.id;
+   expect((await call(path+'/continue','POST',{expectedRevision:1000},'B')).status).toBe(404);
+   expect((await call(path+'/settings','PUT',{title:'偷改'},'B')).status).toBe(404);
+   await pool.query("INSERT INTO card_import.requests(owner_id,session_id,key,fingerprint,expected_revision,action,status,expires_at) VALUES($1,$2,$3,'fixture',1000,'等候','pending',now())",[owner,session.id,randomUUID()]);
+   await expect(local.continueVolume(owner,session.id,1000)).rejects.toThrow('REQUEST_PENDING');
+   await pool.query("UPDATE card_import.requests SET status='failed' WHERE owner_id=$1 AND session_id=$2 AND status='pending'",[owner,session.id]);
+   const [next,replay]=await Promise.all([local.continueVolume(owner,session.id,1000),local.continueVolume(owner,session.id,1000)]);
+   expect(next).toEqual(replay);
+   expect(await new CardImportService(pool).continueVolume(owner,session.id,1000)).toEqual(next);
+   expect(await local.sessionWithGreeting(owner,next.id)).toMatchObject({previous_id:session.id,greeting:'',card_id:session.card_id,revision:0});
+   await local.act(owner,next.id,randomUUID(),0,'最初的约定呢？');
+   const wire=JSON.stringify(inputs.at(-1)!.messages);
+   expect(wire).toContain('七夕归还铜铃');expect(wire).toContain(session.id);expect(wire).toContain(first);
+   await local.act(owner,next.id,randomUUID(),1,'更正承诺：中秋归还玉笛');
+   const third=await local.continueVolume(owner,next.id,2);
+   await local.act(owner,third.id,randomUUID(),0,'承诺是什么？');
+   expect(JSON.stringify(inputs.at(-1)!.messages)).toContain('中秋归还玉笛');
+   expect(JSON.stringify(inputs.at(-1)!.messages)).not.toContain('七夕归还铜铃');
+   expect(await local.history(owner,session.id,0)).toHaveLength(1);
+ });
+ it('continues fixed group membership and only recalls shared player statements',async()=>{
+   const inputs: import('./service.js').CardModelInput[]=[];
+   const local=new CardImportService(pool,async input=>{inputs.push(input);return '承诺：秘密地点';});
+   const one=await setup(local),two=await setup(local),owner='test-A';
+   const group=await local.createSession(owner,randomUUID(),one.c.id,-1,null,[one.c.id,two.c.id]);
+   const members=await local.groupInfo(owner,group.id);
+   const manual={mode:'manual' as const,participantIds:[members[0]!.id]};
+   await local.act(owner,group.id,randomUUID(),0,'共同目标：修好渡船',undefined,manual);
+   const next=await local.continueVolume(owner,group.id,1);
+   expect((await local.groupInfo(owner,next.id)).map(r=>r.id)).toEqual(members.map(r=>r.id));
+   await local.act(owner,next.id,randomUUID(),0,'目标是什么？',undefined,{...manual,participantIds:[members[1]!.id]});
+   const wire=JSON.stringify(inputs.at(-1)!.messages);
+   expect(wire).toContain('修好渡船');expect(wire).not.toContain('秘密地点');
  });
  it('requires authentication, exact origin, valid IDs and explicit rights',async()=>{
    expect((await app.request('/cards')).status).toBe(401);

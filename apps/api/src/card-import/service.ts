@@ -55,7 +55,42 @@ export class CardImportService {
     });
   }
   async imports(owner: string) { return (await this.pool.query('SELECT id,sha256,kind,filename,error,created_at FROM card_import.imports WHERE owner_id=$1 ORDER BY created_at,id LIMIT 100', [owner])).rows; }
-  async sessions(owner: string) { return (await this.pool.query('SELECT id,card_id,revision,created_at FROM card_import.sessions WHERE owner_id=$1 ORDER BY created_at,id LIMIT 100', [owner])).rows; }
+  async sessions(owner: string) {
+    return (await this.pool.query(`SELECT s.id,s.card_id,s.revision,s.title,s.archived,s.previous_id,
+      COALESCE(i.parsed->>'name','') AS character_name,
+      ARRAY(SELECT display_name FROM card_import.group_participants WHERE owner_id=s.owner_id AND session_id=s.id ORDER BY ordinal) AS members,
+      COALESCE(MAX(r.created_at) FILTER (WHERE r.status='completed'),s.created_at) AS last_played,
+      COUNT(r.key)::int AS request_count
+      FROM card_import.sessions s JOIN card_import.cards c ON (c.owner_id,c.id)=(s.owner_id,s.card_id)
+      JOIN card_import.imports i ON (i.owner_id,i.id)=(c.owner_id,c.import_id)
+      LEFT JOIN card_import.requests r ON (r.owner_id,r.session_id)=(s.owner_id,s.id)
+      WHERE s.owner_id=$1 GROUP BY s.owner_id,s.id,i.parsed->>'name' ORDER BY last_played DESC,s.id`,[owner])).rows;
+  }
+  async manageSession(owner:string,id:string,title:string|null,archived:boolean|null) {
+    return this.transaction(owner, async c => {
+      const row=await c.query('UPDATE card_import.sessions SET title=COALESCE($3,title),archived=COALESCE($4,archived) WHERE owner_id=$1 AND id=$2 RETURNING id',[owner,id,title,archived]);
+      if (!row.rowCount) throw new CardError('NOT_FOUND',404);
+      return row.rows[0];
+    });
+  }
+  async continueVolume(owner:string,id:string,revision:number) {
+    return this.transaction(owner, async c=>{
+      await this.lock(c,owner);
+      const source=(await c.query('SELECT * FROM card_import.sessions WHERE owner_id=$1 AND id=$2 FOR UPDATE',[owner,id])).rows[0];
+      if(!source) throw new CardError('NOT_FOUND',404);
+      const existing=(await c.query('SELECT id FROM card_import.sessions WHERE owner_id=$1 AND previous_id=$2',[owner,id])).rows[0];
+      if(existing) return existing;
+      if(source.revision!==revision) throw new CardError('REVISION_CONFLICT',409);
+      if((await c.query("SELECT 1 FROM card_import.requests WHERE owner_id=$1 AND session_id=$2 AND status='pending'",[owner,id])).rowCount) throw new CardError('REQUEST_PENDING',409);
+      if((await c.query('SELECT count(*)::int AS n FROM card_import.sessions WHERE owner_id=$1',[owner])).rows[0].n>=100) throw new CardError('SESSION_QUOTA',413);
+      const next=randomUUID();
+      await c.query('INSERT INTO card_import.sessions(owner_id,id,card_id,previous_id,title,greeting_index,recursive_worldbook) VALUES($1,$2,$3,$4,$5,$6,$7)',[owner,next,source.card_id,id,source.title,source.greeting_index,source.recursive_worldbook]);
+      for(const [table,columns] of [['session_personas','version_id'],['session_worldbooks','import_id'],['group_settings','strategy'],['group_participants','id,card_id,ordinal,display_name'],['group_participant_worldbooks','participant_id,import_id']]) {
+        await c.query(`INSERT INTO card_import.${table}(owner_id,session_id,${columns}) SELECT owner_id,$3,${columns} FROM card_import.${table} WHERE owner_id=$1 AND session_id=$2`,[owner,id,next]);
+      }
+      return {id:next};
+    });
+  }
   async readImport(owner: string, id: string): Promise<ImportRow> {
     const row = (await this.pool.query('SELECT * FROM card_import.imports WHERE owner_id=$1 AND id=$2', [owner, id])).rows[0];
     if (!row) throw new CardError('NOT_FOUND', 404); return row;
@@ -188,7 +223,8 @@ export class CardImportService {
     const parsed = card.parsed as ParsedFile;
     const data = record(parsed.document?.data) ? parsed.document.data : parsed.document!;
     const persona=(await this.pool.query('SELECT v.id,v.name,v.description,v.extensions FROM card_import.session_personas s JOIN card_import.persona_versions v ON v.owner_id=s.owner_id AND v.id=s.version_id WHERE s.owner_id=$1 AND s.session_id=$2',[owner,id])).rows[0]??null;
-    return { ...session, greeting: greeting(data, session.greeting_index ?? -1),persona };
+    const info=(await this.pool.query('SELECT (SELECT count(*)::int FROM card_import.requests WHERE owner_id=$1 AND session_id=$2) AS request_count,(SELECT id FROM card_import.sessions WHERE owner_id=$1 AND previous_id=$2) AS next_id',[owner,id])).rows[0];
+    return { ...session, ...info, character_name:card.parsed.name, greeting: session.previous_id ? '' : greeting(data, session.greeting_index ?? -1),persona };
   }
   async createSession(owner: string, id: string, cardId: string, greetingIndex = -1, personaVersion?:string|null, participantCards?:string[], recursiveWorldbook = false) {
     if (participantCards && (participantCards.length < 2 || participantCards.length > 3 || new Set(participantCards).size !== participantCards.length || participantCards[0] !== cardId)) throw new CardError('INVALID_PARTICIPANTS');
@@ -264,6 +300,7 @@ export class CardImportService {
       if (!session) throw new CardError('NOT_FOUND', 404);
       const old = (await c.query('SELECT * FROM card_import.requests WHERE owner_id=$1 AND session_id=$2 AND key=$3', [owner, id, key])).rows[0];
       if (old) { if (old.fingerprint !== fingerprint) throw new CardError('IDEMPOTENCY_CONFLICT', 409); return false; }
+      if ((await c.query('SELECT id FROM card_import.sessions WHERE owner_id=$1 AND previous_id=$2',[owner,id])).rowCount) throw new CardError('VOLUME_CONTINUED',409);
       const participants=(await c.query('SELECT id,card_id,ordinal,display_name FROM card_import.group_participants WHERE owner_id=$1 AND session_id=$2 ORDER BY ordinal',[owner,id])).rows;
       if (Boolean(participants.length)!==Boolean(group)) throw new CardError('INVALID_SESSION_MODE',409);
       let selected:string[]=[];
@@ -294,7 +331,7 @@ export class CardImportService {
       const data = record(parsed.document?.data) ? parsed.document.data : parsed.document!;
       const character: Record<string, unknown> = {};
       for (const field of ['name', 'description', 'personality', 'scenario', 'first_mes', 'mes_example', 'alternate_greetings', 'system_prompt', 'post_history_instructions']) if (data[field] !== undefined) character[field] = data[field];
-      character.first_mes = greeting(data, session.greeting_index ?? -1);
+      character.first_mes = session.previous_id ? '' : greeting(data, session.greeting_index ?? -1);
       const books = (await this.pool.query("SELECT i.parsed FROM card_import.imports i WHERE i.owner_id=$1 AND i.kind='worldbook' AND (EXISTS (SELECT 1 FROM card_import.links l WHERE l.owner_id=i.owner_id AND l.import_id=i.id AND l.card_id=$2) OR EXISTS (SELECT 1 FROM card_import.session_worldbooks s WHERE s.owner_id=i.owner_id AND s.import_id=i.id AND s.session_id=$3)) ORDER BY i.id", [owner, card.id,id])).rows.map(r => r.parsed.document);
       if (!group && record(data.character_book)) books.unshift(data.character_book);
       if(group) books.splice(0,books.length,...(await this.pool.query("SELECT i.parsed FROM card_import.session_worldbooks s JOIN card_import.imports i ON i.owner_id=s.owner_id AND i.id=s.import_id WHERE s.owner_id=$1 AND s.session_id=$2 ORDER BY i.id",[owner,id])).rows.map(r=>r.parsed.document));
@@ -351,7 +388,7 @@ export class CardImportService {
         else throw new CardError(this.modelAccess?'MODEL_CONTEXT_LIMIT':'CONTEXT_TOO_LARGE',413);
         input = fit(context.history);
       }
-      if (context.history.length < revision) {
+      if (session.previous_id || context.history.length < revision) {
         const candidates = await historyCandidates(this.pool, owner, id, revision, action, Boolean(group));
         const keys = recent.slice(recent.length - context.history.length).map(turn => turn.key);
         const recall = chooseHistoryQuotes(id, candidates, keys, input,
