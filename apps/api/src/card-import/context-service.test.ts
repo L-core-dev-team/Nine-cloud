@@ -5,6 +5,7 @@ import { CardImportService, type CardModelInput } from './service.js';
 it('sends selected lore and card prompts to the injected model, not whole books', async () => {
   let captured: CardModelInput | undefined;
   const query = async (sql: string) => {
+    if (sql.startsWith('SELECT id FROM card_import.sessions WHERE owner_id=$1 AND previous_id=')) return {rows:[],rowCount:0};
     if (sql.startsWith('SELECT * FROM card_import.sessions')) return {rows:[{id:'session',card_id:'card',revision:0}],rowCount:1};
     if (sql.startsWith('SELECT revision FROM card_import.sessions')) return {rows:[{revision:0}],rowCount:1};
     if (sql.startsWith('SELECT * FROM card_import.requests')) return {rows:[],rowCount:0};
