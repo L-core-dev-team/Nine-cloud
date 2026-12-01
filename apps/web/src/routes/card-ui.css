@@ -47,3 +47,15 @@
 .game-frame .card-session .story-reading { gap: .5rem; }
 
 }
+
+@layer jx.pages {
+  /* Story tools may expand beyond a phone viewport. Keep the history and
+     speaker controls in separate rows and allow the whole page to scroll. */
+  .game-frame:has(> .card-session) { overflow-y: auto; }
+  .game-frame:has(> .card-session) > * { flex-shrink: 0; }
+  .game-frame > .game-workspace.card-session { display: block; flex: 1 0 auto; }
+  .game-frame .card-session .story-column { display: flex; flex-direction: column; }
+  .game-frame .card-session .story-reading { flex: none; height: clamp(12rem, 42dvh, 32rem); }
+  .game-frame .card-session .card-group-controls,
+  .game-frame .card-session .intent-composer { flex: none; position: static; }
+}
