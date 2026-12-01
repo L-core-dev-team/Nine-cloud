@@ -129,7 +129,7 @@ Gemini 官方 API 因地区准入问题无法使用，Gemini Hydrogen 的审查�
 ## 6. 当前状态
 
 - 真实准入：`ADMISSION_OK`，费用 ¥0.068724，余额 ¥58.49。
-- 共享账本：deepseek ¥2.141867790672，total ¥2.141908038672，calls 104，reservations 0，breaches 0。
+- 共享账本：当前 total `3.254641638672`，calls `116`，reservations `0`，breaches `0`；其中第一轮 V-dev 约 ¥1.1127336。该数值是 L4d.7-R1 开始时的历史状态，后续只增不减。
 - 正式实验：0/18、0/144；V-final 未运行、seal 未创建/未消耗。
-- L4d.6 冻结候选：待生成；保持 `CANDIDATE_NOT_APPROVED`，`approvedBy`/`approvedAt` 为空。
+- L4d.6 冻结候选与正式冻结：曾在 `6edc3261` 上生成，第一轮 V-dev 失败后已失效；新状态见 `L4D7-R1-FREEZE-INVALIDATION.md`，不得复用旧候选或旧批准。
 - 本记录不批准任何冻结文件，不授权正式请求。

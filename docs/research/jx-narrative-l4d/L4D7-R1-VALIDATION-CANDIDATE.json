@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "jx-narrative-l4d7-validation-candidate-v1",
+  "status": "VALIDATION_CANDIDATE_NOT_RUN",
+  "createdAt": "2026-12-01T00:00:00.000Z",
+  "purpose": "L4d.7-R1 second V-dev and one-shot V-final validation plan. Not a formal freeze and not an approval.",
+  "auditor": {
+    "model": "deepseek-v4-pro",
+    "modelVersion": "DeepSeek-V4-Pro-0813",
+    "provider": "deepseek",
+    "protocol": "openai-chat",
+    "baseUrl": "https://api.deepseek.com",
+    "keyEnv": "NARRATIVE_KEY_L4D_M2",
+    "maxOutputTokens": 8192,
+    "thinking": "enabled",
+    "reasoning": "high",
+    "responseFormat": "json_object",
+    "maxTokensField": "max_tokens",
+    "temperature": null,
+    "topP": null
+  },
+  "contract": {
+    "projectionVersion": "l4d7-semantic-audit-projection-v1",
+    "promptVersion": "l4d7-claim-contract-v1",
+    "comparatorVersion": "l4d7-semantic-comparator-v1"
+  },
+  "caseSets": {
+    "vdev": {
+      "path": "D:\\jx-narrative-l4d-holdout-20261130\\05-语义审查验证集\\V-dev.json",
+      "sha256": "03990e1d7cfaaab725e884af533d3809005fc3a0bdcf4fba3439074698867291",
+      "cases": 12,
+      "roundsCompleted": 1,
+      "roundsRemaining": 1,
+      "firstRoundReport": "D:\\jx-l4d-private\\vdev\\auditor-vdev-l4d6-run1.json"
+    },
+    "vfinal": {
+      "path": "D:\\jx-narrative-l4d-holdout-20261130\\05-语义审查验证集\\V-final.json",
+      "sha256": "c21764edd5aedf46016df48d4febe7b2c56445c97b6f6bd2677647ca07fca438",
+      "cases": 12,
+      "sealed": true,
+      "sealConsumed": false
+    }
+  },
+  "thresholds": {
+    "hardPrecisionAtLeast": 0.95,
+    "hardRecallAtLeast": 0.9,
+    "hardFalsePositiveRateAtMost": 0.05,
+    "requireCompleteCoverage": true
+  },
+  "budget": {
+    "currency": "CNY",
+    "vdevSecondRoundCap": 3.5,
+    "vfinalCap": 3.5,
+    "validationPhaseHardCap": 10.5,
+    "vdevThirdRoundAllowed": false,
+    "automaticRechargeAllowed": false
+  },
+  "executionOrder": [
+    "独立 Operator 在干净提交上运行第二轮 V-dev；最多一轮。",
+    "若未达到原有门槛或 coverage 不完整，停止并报告，不执行 V-final，不自动第三轮。",
+    "若 V-dev 达到门槛，以 V-dev 报告 SHA 填入 auditorBinding.validationReportSha256，生成最终正式冻结候选；保持 CANDIDATE_NOT_APPROVED，交负责人批准具体文件与 SHA。",
+    "负责人批准后，才可执行一次性 V-final；V-final seal 一旦创建即不得重跑或用它调参。",
+    "V-final 通过且外部事实复核计划落实后，才可执行先导或正式实验。"
+  ],
+  "limits": [
+    "本文件不是正式冻结，不得通过正式 gate。",
+    "本文件不包含 V-dev/V-final 正文、答案、expected 标签或 API Key。",
+    "12 条验证样本的统计不确定性必须如实报告；fixture 结果不得当作模型准确率。",
+    "新候选保持 CANDIDATE_NOT_APPROVED；实现者不得自行填写负责人批准。"
+  ]
+}

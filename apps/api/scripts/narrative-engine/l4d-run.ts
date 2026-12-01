@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { sha256, type L4dTaskSet } from '../../src/narrative-engine/experiment/l4d-contract.js';
 import { runL4dExperiment, type L4dLongTrack, type L4dModel } from '../../src/narrative-engine/experiment/l4d-runner.js';
 import { createModelSemanticAuditor, type L4dAuditorConfig } from '../../src/narrative-engine/experiment/l4d-semantic-auditor.js';
+import { auditorBindingFor } from '../../src/narrative-engine/experiment/l4d-auditor-contract.js';
 import { MOCK_AUDITOR_CONFIG, MOCK_MODELS, MOCK_PRICE, buildMockLongTrack, buildMockTaskSet, mockFetch } from '../../src/narrative-engine/experiment/l4d-mock.js';
 import type { L4dPrice } from '../../src/narrative-engine/experiment/l4d-recording.js';
 import { assertOutsideRepo } from '../../src/narrative-engine/experiment/l4d-packet.js';
@@ -142,7 +143,7 @@ async function runFormal(): Promise<void> {
     keyEnv: auditorRaw.keyEnv,
     maxOutputTokens: auditorRaw.maxOutputTokens,
     temperature: auditorRaw.temperature ?? null,
-    topP: auditorRaw.top_p ?? null,
+    topP: auditorRaw.top_p ?? auditorRaw.topP ?? null,
     ...(auditorRaw.reasoning ? { reasoning: auditorRaw.reasoning } : {}),
     ...(auditorRaw.thinking ? { thinking: auditorRaw.thinking } : {}),
     ...(auditorRaw.thinkingLevel ? { thinkingLevel: auditorRaw.thinkingLevel } : {}),
@@ -212,6 +213,10 @@ async function runFormal(): Promise<void> {
     ])),
   };
   const sharedSpendLedger = await openSpendLedger(assertOutsideRepo(required('spend-ledger'), repoRoot), spendCaps);
+  const validationReportPath = value('auditor-validation-report');
+  const auditorValidationReportSha256 = validationReportPath
+    ? await fileSha(assertOutsideRepo(validationReportPath, repoRoot))
+    : null;
   const actual: L4dFormalActual = {
     runMode: formalMode,
     experimentKind,
@@ -227,6 +232,7 @@ async function runFormal(): Promise<void> {
     runnerSourceSha256: await runnerSourceSha(),
     models,
     auditor,
+    auditorBinding: auditorBindingFor(auditorRaw, { validationReportSha256: auditorValidationReportSha256 }),
     arms: (value('arms') ?? 'A,B,C').split(',').map(arm => arm.trim()).filter(Boolean),
     samples,
     seed,

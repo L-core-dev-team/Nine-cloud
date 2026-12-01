@@ -99,6 +99,7 @@ export function projectNarrativeState(world: WorldViewLike, scene: SceneInput, l
         mode: scene.intent.mode,
         status: scene.intent.status,
         summary: scene.intent.text,
+        ...(scene.intent.direction ? { direction: scene.intent.direction } : {}),
         required: scene.intent.required ?? (scene.intent.mode === 'do' || scene.intent.mode === 'attempt' || scene.intent.mode === 'refrain'),
         ...(scene.intent.negativeCues ? { negativeCues: [...scene.intent.negativeCues] } : {}),
       }];

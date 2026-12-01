@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createProviderTransport } from './provider-protocol.js';
+import { createProviderTransport, effectiveProviderTransportConfig } from './provider-protocol.js';
 
 const signal = new AbortController().signal;
 const env = { NARRATIVE_KEY_TEST: 'test-key' };
@@ -98,5 +98,44 @@ describe('provider protocol L4d.3 request shapes', () => {
     await transport({ mode: 'legacy', prompt: 'synthetic', maxOutputTokens: 16 }, signal);
     const body = calls[0]!.body;
     expect(body.generationConfig).toMatchObject({ maxOutputTokens: 16, thinkingConfig: { thinkingLevel: 'low' } });
+  });
+
+  it('treats null temperature/topP as unset without changing thinking or max_tokens', async () => {
+    const { calls, fetcher } = capture({
+      model: 'deepseek-v4-pro',
+      choices: [{ message: { content: '{"claims":[]}' }, finish_reason: 'stop' }],
+      usage: { prompt_tokens: 1, completion_tokens: 1 },
+    });
+    const transport = createProviderTransport({
+      protocol: 'openai-chat', baseUrl: 'https://api.deepseek.com', model: 'deepseek-v4-pro',
+      keyEnv: 'NARRATIVE_KEY_TEST', thinking: 'enabled', reasoning: 'high',
+      maxTokensField: 'max_tokens',
+      temperature: null, topP: null,
+    } as unknown as Parameters<typeof createProviderTransport>[0], env, fetcher);
+    await transport({ mode: 'legacy', prompt: 'synthetic', maxOutputTokens: 8192 }, signal);
+    const body = calls[0]!.body;
+    expect(body).not.toHaveProperty('temperature');
+    expect(body).not.toHaveProperty('top_p');
+    expect(body.thinking).toEqual({ type: 'enabled' });
+    expect(body.max_tokens).toBe(8192);
+    expect(effectiveProviderTransportConfig({
+      protocol: 'openai-chat', baseUrl: 'https://api.deepseek.com', model: 'deepseek-v4-pro',
+      keyEnv: 'NARRATIVE_KEY_TEST', thinking: 'enabled', reasoning: 'high',
+    })).toEqual(effectiveProviderTransportConfig({
+      protocol: 'openai-chat', baseUrl: 'https://api.deepseek.com', model: 'deepseek-v4-pro',
+      keyEnv: 'NARRATIVE_KEY_TEST', thinking: 'enabled', reasoning: 'high',
+      temperature: null, topP: null,
+    } as unknown as Parameters<typeof createProviderTransport>[0]));
+  });
+
+  it('rejects non-numeric or conflicting sampling values instead of silently ignoring them', () => {
+    expect(() => createProviderTransport({
+      protocol: 'openai-chat', baseUrl: 'https://api.deepseek.com', model: 'deepseek-v4-pro',
+      keyEnv: 'NARRATIVE_KEY_TEST', temperature: '0' as unknown as number,
+    }, env, vi.fn() as unknown as typeof fetch)).toThrow('INVALID_PROVIDER_PARAMETER');
+    expect(() => createProviderTransport({
+      protocol: 'openai-chat', baseUrl: 'https://api.deepseek.com', model: 'deepseek-v4-pro',
+      keyEnv: 'NARRATIVE_KEY_TEST', top_p: 0.5, topP: 0.6,
+    } as unknown as Parameters<typeof createProviderTransport>[0], env, vi.fn() as unknown as typeof fetch)).toThrow('INVALID_PROVIDER_PARAMETER');
   });
 });

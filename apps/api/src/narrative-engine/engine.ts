@@ -2,7 +2,7 @@ import { LiteraryMemory, type MemoryContext, type MemoryCommitResult, type Memor
 import { parseSceneOutput } from './parse.js';
 import { buildLiteraryPrompt } from './prompt.js';
 import { projectNarrativeState } from './project.js';
-import { projectForNarrator } from './visibility.js';
+import { projectForAuditor, projectForNarrator } from './visibility.js';
 import { hasHardViolation, validateScene, type ValidateOptions } from './validate.js';
 import { compareSemanticClaims, type SemanticAuditor } from './semantic.js';
 import {
@@ -282,13 +282,13 @@ export class NarrativeEngine {
   ): Promise<Violation[]> {
     const violations = validateScene(state, prose, trace, this.#validate);
     const review = this.#literaryAudit ? literaryReviewViolations(state, prose) : [];
-    if (!trace || !this.#auditor) return [...violations, ...review];
-    const claims = await this.#auditor({ state: projectForNarrator(state), prose, ...(signal ? { signal } : {}) });
+    if (!this.#auditor) return [...violations, ...review];
+    const claims = await this.#auditor({ state: projectForAuditor(state), prose, ...(signal ? { signal } : {}) });
     throwIfAborted(signal);
     const semantic = compareSemanticClaims(claims, {
       prose,
       state,
-      trace,
+      ...(trace ? { trace } : {}),
       strict: this.#strictSemantic,
     });
     return [...violations, ...review, ...semantic];

@@ -2,6 +2,13 @@
   "schemaVersion": "jx-narrative-l4d-auditor-candidate-v5",
   "status": "CANDIDATE_NOT_APPROVED",
   "updatedAt": "2026-12-01T00:00:00.000Z",
+  "auditorContract": {
+    "projectionVersion": "l4d7-semantic-audit-projection-v1",
+    "promptVersion": "l4d7-claim-contract-v1",
+    "comparatorVersion": "l4d7-semantic-comparator-v1",
+    "bindingType": "L4dAuditorBinding",
+    "bindingSource": "apps/api/src/narrative-engine/experiment/l4d-auditor-contract.ts"
+  },
   "auditor": {
     "model": "deepseek-v4-pro",
     "modelVersion": "DeepSeek-V4-Pro-0813",

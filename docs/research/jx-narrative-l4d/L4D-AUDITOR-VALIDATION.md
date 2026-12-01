@@ -1,6 +1,8 @@
 # 独立语义 auditor 验证方案
 
 > 状态：内置夹具已冻结；独立出题者交付 V-dev 12 / V-final 12。2026-12-01 L4d.6 已改用 DeepSeek 官方 `deepseek-v4-pro` 作为语义 auditor；合成夹具真实准入通过，**V-dev/V-final 真实运行仍未开始**。DeepSeek Flash 与 DeepSeek V4 Pro 同供应商、同模型家族，因此本阶段不再声称跨家族独立语义审查；非 DeepSeek 家族的独立事实复核是文学采用的前置条件。
+>
+> **L4d.7-R1 更新：** 第一轮 V-dev 因审查管线投影/契约缺陷失败（TP0/FP1/FN7，约 ¥1.1127）；本轮已建立独立 `projectForAuditor`、严格 Claim 契约和确定性比较器，并把三条审查路径统一到同一版本。当前新验证候选仍未运行，旧 L4d.6 冻结已失效。以 `L4D7-R1-REVISION-RECORD.md`、`L4D7-R1-AUDITOR-CONTRACT.md` 和 `L4D7-R1-OPERATOR-PROMPT.md` 为准。
 > live 运行必须传 `--spend-ledger`，与先导/正式共享同一供应商累计账本。DeepSeek 金额授权为 UNLIMITED，但每次运行仍有调用上限、阶段预算和实际余额停止条件；任何审查缩减必须先预注册。
 > 内置夹具报告：[`evidence/auditor-fixture-report.json`](evidence/auditor-fixture-report.json)。
 > 独立 V 集：`D:\jx-narrative-l4d-holdout-20261130\05-语义审查验证集\V-dev.json`、`V-final.json`（仓库外，不入库）。

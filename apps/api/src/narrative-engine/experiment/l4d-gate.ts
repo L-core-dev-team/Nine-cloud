@@ -5,11 +5,19 @@
  */
 import type { L4dModel } from './l4d-runner.js';
 import type { L4dPrice } from './l4d-recording.js';
+import {
+  auditorBindingFor,
+  type L4dAuditorBinding,
+} from './l4d-auditor-contract.js';
 
 export const L4D_FORMAL_RUNNER_SOURCES = [
   'apps/api/src/narrative-engine/prompt.ts',
   'apps/api/src/narrative-engine/semantic.ts',
+  'apps/api/src/narrative-engine/types.ts',
+  'apps/api/src/narrative-engine/visibility.ts',
   'apps/api/src/narrative-engine/engine.ts',
+  'apps/api/src/narrative-engine/experiment/l4d-auditor-contract.ts',
+  'apps/api/src/narrative-engine/experiment/l4d-auditor-eval.ts',
   'apps/api/src/narrative-engine/experiment/l4d-contract.ts',
   'apps/api/src/narrative-engine/experiment/l4d-recording.ts',
   'apps/api/src/narrative-engine/experiment/l4d-spend-ledger.ts',
@@ -21,6 +29,7 @@ export const L4D_FORMAL_RUNNER_SOURCES = [
   'apps/api/scripts/narrative-engine/l4d-audit.ts',
   'apps/api/scripts/narrative-engine/l4d-run.ts',
   'packages/domain/src/provider-http.ts',
+  'packages/domain/src/provider-narrative.ts',
   'packages/domain/src/provider-protocol.ts',
 ] as const;
 
@@ -139,6 +148,8 @@ export type L4dFormalFreeze = {
   preregistration: { path: string; sha256: string; version: string };
   models: readonly L4dFreezeModel[];
   auditor: L4dFreezeAuditor;
+  /** Binds projection, prompt, comparator and effective transport configuration. */
+  auditorBinding: L4dAuditorBinding;
   arms: readonly string[];
   samples: number;
   seed: number;
@@ -181,6 +192,7 @@ export type L4dFormalActual = {
   runnerSourceSha256: string;
   models: readonly L4dFreezeModel[];
   auditor: L4dFreezeAuditor;
+  auditorBinding: L4dAuditorBinding;
   arms: readonly string[];
   samples: number;
   seed: number;
@@ -354,6 +366,20 @@ export function verifyFormalFreeze(freeze: L4dFormalFreeze, actual: L4dFormalAct
     errors.push('AUDITOR_INDEPENDENCE_MODE');
   }
   if (!sameJson(freeze.auditor, actual.auditor)) errors.push('AUDITOR_CONFIG');
+  const binding = freeze.auditorBinding;
+  if (!binding) errors.push('AUDITOR_BINDING_REQUIRED');
+  else {
+    for (const key of ['projectionSchemaSha256', 'promptTemplateSha256', 'comparatorContractSha256', 'transportConfigSha256'] as const) {
+      if (!HEX64.test(binding[key])) errors.push(`AUDITOR_BINDING_SHA:${key}`);
+    }
+    if (!binding.validationReportSha256 || !HEX64.test(binding.validationReportSha256)) {
+      errors.push('AUDITOR_VALIDATION_REPORT_REQUIRED');
+    }
+    const expected = auditorBindingFor(actual.auditor, {
+      validationReportSha256: binding.validationReportSha256,
+    });
+    if (!sameJson(binding, expected) || !sameJson(actual.auditorBinding, expected)) errors.push('AUDITOR_BINDING_DRIFT');
+  }
   if (!sameJson(freeze.arms, actual.arms)) errors.push('ARMS');
   if (new Set(freeze.arms).size !== freeze.arms.length) errors.push('ARMS_DUPLICATE');
   if (freeze.samples !== actual.samples) errors.push('SAMPLES');

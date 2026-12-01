@@ -65,6 +65,8 @@ export type SceneAction = {
    * not be audited as voluntary player agency.
    */
   volition?: 'voluntary' | 'rule_forced';
+  /** Explicit settlement direction for payment/receipt; never inferred from prose. */
+  direction?: 'give' | 'receive';
   /**
    * A required `do` action must reach `completed`; an optional one may fail.
    * A `refrain` action must not reach `completed` or `attempted`.
@@ -206,6 +208,8 @@ export type SceneIntent = {
   mode: IntentMode;
   /** Status already settled by the receipt; never inferred from prose. */
   status: ActionStatus;
+  /** Explicit payment/receipt direction, when the settlement provides one. */
+  direction?: 'give' | 'receive';
   required?: boolean;
   negativeCues?: readonly string[];
 };
@@ -324,6 +328,60 @@ export type NarrativePromptState = {
   voice?: NarrativeState['voice'];
 };
 
+/**
+ * Semantic-auditor projection. This is deliberately a separate, minimal,
+ * versioned contract from `NarrativePromptState`: the generator projection
+ * withholds exactly the facts the auditor must check. It contains no generation
+ * trace, arm, model identity, expected label, or future plot.
+ */
+export type SemanticAuditKnowledge = {
+  factId: string;
+  mode: EpistemicMode;
+};
+
+export type SemanticAuditCharacter = {
+  id: string;
+  name: string;
+  aliases: readonly string[];
+  presence: Presence;
+  locationId?: string;
+  lifecycle?: EntityLifecycle;
+  /** Fact IDs and modes only; hints and sources are not audit evidence. */
+  knowledge: readonly SemanticAuditKnowledge[];
+  visibleToNarrator: boolean;
+};
+
+export type SemanticAuditForbiddenFact = {
+  /** Stable scene-local ID referenced by a forbidden claim. */
+  id: string;
+  text: string;
+};
+
+export type SemanticAuditState = {
+  schemaVersion: 1;
+  projectionVersion: 'l4d7-semantic-audit-projection-v1';
+  sceneId: string;
+  turnId: string;
+  revision: number;
+  place: { id: string; label: string };
+  time: { label: string };
+  sceneType?: string;
+  viewpoint: Viewpoint;
+  cast: readonly SemanticAuditCharacter[];
+  offstage: readonly SemanticAuditCharacter[];
+  unknown: readonly SemanticAuditCharacter[];
+  narrator: {
+    mayState: readonly string[];
+    /** The auditor needs the forbidden text, unlike the generator projection. */
+    mustNotState: readonly SemanticAuditForbiddenFact[];
+    withheldFactIds?: readonly string[];
+    hiddenCharacterCount: number;
+  };
+  actions: readonly SceneAction[];
+  resources: readonly ResourceLine[];
+  environmentAnchors?: readonly EnvironmentAnchor[];
+};
+
 export type NarrativeMemoryEntry = {
   commitId: string;
   sceneId: string;
@@ -359,6 +417,8 @@ export type Violation = {
     | 'ACTION_CUE'
     | 'ACTION_DIRECTION'
     | 'RESOURCE_MISMATCH'
+    | 'AUDIT_INCONCLUSIVE'
+    | 'CLAIM_INCOMPLETE'
     | 'THREAD_UNKNOWN'
     | 'NARRATIVE_REVIEW'
     | 'PROMPT_TOO_LARGE';

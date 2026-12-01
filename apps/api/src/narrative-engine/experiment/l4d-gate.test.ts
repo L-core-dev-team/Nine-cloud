@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { runL4dExperiment } from './l4d-runner.js';
 import { L4D_FORMAL_RUNNER_SOURCES, verifyFormalFreeze, type L4dFormalActual, type L4dFormalFreeze, type L4dFreezeModel } from './l4d-gate.js';
+import { auditorBindingFor } from './l4d-auditor-contract.js';
 import { MOCK_AUDITOR_CONFIG, MOCK_MODELS, MOCK_PRICE, buildMockTaskSet, mockFetch } from './l4d-mock.js';
 import { mkdtemp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -39,6 +40,7 @@ function fixture(): { freeze: L4dFormalFreeze; actual: L4dFormalActual } {
     providers: { openai: providerBudget(5, false), deepseek: providerBudget(null, true), google: providerBudget(5, false) },
     maxCalls: { total: 100, generation: 36, runtimeAudit: 24, evaluationAudit: 36 },
   };
+  const auditorBinding = auditorBindingFor(auditor, { validationReportSha256: H('b') });
   const freeze: L4dFormalFreeze = {
     schemaVersion: 'jx-narrative-l4d-freeze-v4', status: 'FROZEN_BEFORE_LIVE', freezeId: 'fixture-freeze',
     frozenAt: '2026-11-30T00:00:00.000Z', operator: 'operator', approvedBy: 'approver', approvedAt: '2026-11-30T00:00:00.000Z',
@@ -52,7 +54,7 @@ function fixture(): { freeze: L4dFormalFreeze; actual: L4dFormalActual } {
       runnerSourcePaths: L4D_FORMAL_RUNNER_SOURCES, runnerSourceSha256: H('5'),
     },
     preregistration: { path: 'docs/research/jx-narrative-l4d/L4D-PREREGISTRATION.md', sha256: H('6'), version: 'L4D-PREREG-v3' },
-    models, auditor, arms: ['A', 'B', 'C'], samples: 1, seed: 20261130, maxOutputTokens: 1800, maxPromptChars: 80000,
+    models, auditor, auditorBinding, arms: ['A', 'B', 'C'], samples: 1, seed: 20261130, maxOutputTokens: 1800, maxPromptChars: 80000,
     budget,
     plan: { mainGenerations: 18, maxRepairs: 18, runtimeAuditCallsEstimate: 12, evaluationAuditCalls: 18 },
     auditorValidation: { vdevSha256: H('7'), vdevCases: 12, vfinalSha256: H('8'), vfinalCases: 12, vfinalSealed: true, access: 'DEV_THEN_SEALED_FINAL' },
@@ -63,7 +65,7 @@ function fixture(): { freeze: L4dFormalFreeze; actual: L4dFormalActual } {
     worktreeClean: true, tasksetFileSha256: freeze.tasksetFileSha256, tasksetCanonicalSha256: freeze.tasksetCanonicalSha256,
     tasksetManifestSha256: freeze.tasksetManifestSha256, tasksetTaskCount: freeze.tasksetTaskCount,
     preregistrationSha256: freeze.preregistration.sha256, promptTemplateSha256: freeze.code.promptTemplateSha256,
-    runnerSourceSha256: freeze.code.runnerSourceSha256, models, auditor, arms: freeze.arms, samples: freeze.samples, seed: freeze.seed,
+    runnerSourceSha256: freeze.code.runnerSourceSha256, models, auditor, auditorBinding, arms: freeze.arms, samples: freeze.samples, seed: freeze.seed,
     maxOutputTokens: freeze.maxOutputTokens, maxPromptChars: freeze.maxPromptChars, budget,
     vdevSha256: freeze.auditorValidation.vdevSha256, vfinalSha256: freeze.auditorValidation.vfinalSha256,
     evidenceTier: freeze.evidenceTier, adoptionCondition: freeze.adoptionCondition,
@@ -118,6 +120,8 @@ function sameFamilyFixture(): { freeze: L4dFormalFreeze; actual: L4dFormalActual
   freeze.adoptionCondition = 'EXTERNAL_FACT_REVIEW_REQUIRED';
   actual.models = freeze.models;
   actual.auditor = freeze.auditor;
+  freeze.auditorBinding = auditorBindingFor(freeze.auditor, { validationReportSha256: H('b') });
+  actual.auditorBinding = freeze.auditorBinding;
   actual.budget = freeze.budget;
   actual.evidenceTier = freeze.evidenceTier;
   actual.adoptionCondition = freeze.adoptionCondition;
@@ -142,6 +146,9 @@ describe('L4d formal freeze gate', () => {
     ['runner drift', (_f: L4dFormalFreeze, a: L4dFormalActual) => { a.runnerSourceSha256 = H('9'); }, 'RUNNER_SOURCE_SHA'],
     ['model drift', (_f: L4dFormalFreeze, a: L4dFormalActual) => { a.models = [a.models[0]!, { ...a.models[1]!, temperature: 0.1 }]; }, 'MODEL_CONFIG'],
     ['auditor sampling drift', (_f: L4dFormalFreeze, a: L4dFormalActual) => { a.auditor = { ...a.auditor, temperature: 0.2 }; }, 'AUDITOR_CONFIG'],
+    ['auditor binding drift', (_f: L4dFormalFreeze, a: L4dFormalActual) => { a.auditorBinding = { ...a.auditorBinding, promptTemplateSha256: H('9') }; }, 'AUDITOR_BINDING_DRIFT'],
+    ['auditor binding absent', (f: L4dFormalFreeze) => { (f as unknown as { auditorBinding?: unknown }).auditorBinding = undefined; }, 'AUDITOR_BINDING_REQUIRED'],
+    ['auditor validation report missing', (f: L4dFormalFreeze) => { f.auditorBinding = { ...f.auditorBinding, validationReportSha256: null }; }, 'AUDITOR_VALIDATION_REPORT_REQUIRED'],
     ['budget drift', (_f: L4dFormalFreeze, a: L4dFormalActual) => { a.budget = { ...a.budget, totalCny: 11 }; }, 'BUDGET'],
     ['seed drift', (_f: L4dFormalFreeze, a: L4dFormalActual) => { a.seed = 1; }, 'SEED'],
     ['arm drift', (_f: L4dFormalFreeze, a: L4dFormalActual) => { a.arms = ['A', 'B']; }, 'ARMS'],

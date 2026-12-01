@@ -6,8 +6,44 @@ export type ProviderMessage={role:'user'|'assistant';content:string};
 type ProviderInput={mode:'legacy';prompt:string;maxOutputTokens:number}|{mode:'card';system:string;messages:readonly ProviderMessage[];maxOutputTokens:number};
 const protocols=['openai-chat','openai-responses','anthropic-messages','gemini-content'];
 
+/**
+ * Freeze files use null for "unset" sampling parameters, while the transport
+ * uses undefined. Normalize exactly those nulls, accept the freeze-side `topP`
+ * spelling, and reject conflicting or non-numeric values rather than dropping
+ * them. The returned object can be hashed to reproduce the effective config.
+ */
+export function normalizeProviderConfig(config:ProviderConfig):ProviderConfig{
+ if(!config||typeof config!=='object')throw new Error('INVALID_PROVIDER_CONFIG');
+ const raw=config as unknown as Record<string,unknown>;
+ const normalized={...raw};
+ const temperature=raw.temperature;
+ const topPUnderscore=raw.top_p;
+ const topPAlias=raw.topP;
+ if(temperature===null)delete normalized.temperature;
+ else if(temperature!==undefined&&(typeof temperature!=='number'||!Number.isFinite(temperature)))throw new Error('INVALID_PROVIDER_PARAMETER');
+ for(const value of [topPUnderscore,topPAlias]){
+  if(value!==undefined&&value!==null&&(typeof value!=='number'||!Number.isFinite(value)))throw new Error('INVALID_PROVIDER_PARAMETER');
+ }
+ if(topPUnderscore!==undefined&&topPUnderscore!==null&&topPAlias!==undefined&&topPAlias!==null&&topPUnderscore!==topPAlias)throw new Error('INVALID_PROVIDER_PARAMETER');
+ if(topPUnderscore===null||topPUnderscore===undefined){if(topPAlias===null||topPAlias===undefined)delete normalized.top_p;else normalized.top_p=topPAlias;}
+ delete normalized.topP;
+ return normalized as unknown as ProviderConfig;
+}
+
+export function effectiveProviderTransportConfig(config:ProviderConfig):Record<string,unknown>{
+ const normalized=normalizeProviderConfig(config);
+ return {protocol:normalized.protocol,baseUrl:normalized.baseUrl,model:normalized.model,keyEnv:normalized.keyEnv,temperature:normalized.temperature??null,topP:normalized.top_p??null,reasoning:normalized.reasoning??null,thinking:normalized.thinking??null,thinkingLevel:normalized.thinkingLevel??null,responseFormat:normalized.responseFormat??null,maxTokensField:normalized.maxTokensField??null,samplingOmitted:providerSamplingOmitted(normalized)};
+}
+
+/** True when the transport will omit temperature/top_p for this model/provider mode. */
+export function providerSamplingOmitted(config:ProviderConfig):boolean{
+ return ['claude-opus-5-5','claude-sonnet-5','claude-sonnet-5-5','gemini-3.8-flash'].includes(config.model.trim().toLowerCase())||config.reasoning!==undefined;
+}
+
+
 /** Shared protocol construction and parsing; no game or card semantics. */
 export function createProviderTransport(config:ProviderConfig,env:Record<string,string|undefined>,fetcher:typeof fetch=fetch) {
+ config=normalizeProviderConfig(config);
  if(!config||!protocols.includes(config.protocol)||typeof config.model!=='string'||!config.model.trim()||config.model.length>200||/[\r\n\0]/.test(config.model)||typeof config.keyEnv!=='string'||!/^NARRATIVE_KEY_[A-Z0-9_]+$/.test(config.keyEnv))throw new Error('INVALID_PROVIDER_CONFIG');
  const url=new URL(config.baseUrl);
  if(url.protocol!=='https:'||url.username||url.password||url.search||url.hash)throw new Error('PROVIDER_HTTPS_REQUIRED');
@@ -21,7 +57,7 @@ export function createProviderTransport(config:ProviderConfig,env:Record<string,
  return async(input:ProviderInput,signal:AbortSignal)=>{
   const endpoint=new URL(url);let path=url.pathname.replace(/\/+$/,'').replace(/\/(chat\/completions|responses|messages)$/,'');
   const headers:Record<string,string>={'content-type':'application/json'};let body:unknown;
-  const omitSampling=['claude-opus-5-5','claude-sonnet-5','claude-sonnet-5-5','gemini-3.8-flash'].includes(config.model.trim().toLowerCase())||config.reasoning!==undefined;
+  const omitSampling=providerSamplingOmitted(config);
   const sample={...(omitSampling||config.temperature===undefined?{}:{temperature:config.temperature}),...(omitSampling||config.top_p===undefined?{}:{top_p:config.top_p})};
   const thinkingBody=config.thinking===undefined?{}:{thinking:{type:config.thinking}};
   const geminiThinking=config.thinkingLevel===undefined?{}:{thinkingConfig:{thinkingLevel:config.thinkingLevel}};

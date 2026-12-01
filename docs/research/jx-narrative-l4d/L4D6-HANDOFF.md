@@ -1,8 +1,15 @@
 # L4d.6 交接：DeepSeek Auditor、证据等级与正式实验入口
 
 > 更新时间：2026-12-01（Asia/Shanghai）
-> 状态：**工程实施与真实准入完成；正式实验 0/18、0/144；冻结候选 `CANDIDATE_NOT_APPROVED`。**
+> 状态：**L4d.6 历史交接。第一轮 V-dev 已失败并触发 L4d.7-R1 根因修复；本文件的“待推送/待生成候选”状态已过期。现行入口见 `L4D7-R1-REVISION-RECORD.md` 与 `L4D7-R1-OPERATOR-PROMPT.md`。**
 > 本文件不包含题面正文、V-final 正文、API Key、原始 journal 或正式结果。实现者不是独立 Operator，也不是批准者。
+
+> **L4d.7-R1 更新（2026-12-01）**
+>
+> - 第一轮 V-dev：12/12 `SENT_OK`，TP0/FP1/FN7，费用约 ¥1.1127336；失败证据保留在 `D:\jx-l4d-private\vdev\`。
+> - 根因：三条审查路径错误使用 `projectForNarrator`，且 Claim 契约/比较器缺少可核对字段。
+> - 修复已完成但本文件不重复细节；以 `L4D7-R1-REVISION-RECORD.md`、`L4D7-R1-THREE-PATH-PROOF.md`、`L4D7-R1-AUDITOR-CONTRACT.md` 为准。
+> - L4d.6 正式冻结 `9781e5e5...` 与候选 `4be1488a...` 在新提交后失效，只能作历史；不得用于新代码正式实验。
 
 ## 1. 接任位置
 
@@ -10,7 +17,7 @@
 - PR #142：`https://github.com/L-core-dev-team/Nine-cloud/pull/142`，保持 **Draft**，不合并 main。
 - 分支：`narrative/jx-narrative-l4d`
 - 工作树：`D:\Nine-cloud-wt\jx-narrative-l4d`
-- 当前代码提交：以 PR #142 最新 head 为准；L4d.5 的 `94a14cd3` 只作历史，不得用于 L4d.6。
+- 当前代码提交：L4d.6 的 `6edc3261` 只作历史；L4d.7-R1 以 PR #142 最新 head 为准，旧冻结不得跨提交复用。
 - 私有运行输入：`D:\jx-narrative-l4d-run-input-20261130`
 - 独立题库：`D:\jx-narrative-l4d-holdout-20261130`
 - 共享账本：`D:\jx-narrative-l4d-run-input-20261130\L4D3-SPEND-LEDGER.json`
@@ -76,8 +83,8 @@ $env:PATH = 'C:\Program Files\nodejs;' + $env:PATH
 4. **先导 18 场**：未运行。
 5. **正式 144 场**：未运行。
 6. **独立事实复核**：方案已写，评阅者会话与 24 场随机阴性样本尚未生成；`completionStatus=PLANNED`。
-7. **PR #142**：L4d.6 提交待推送；保持 Draft。
-8. **候选 SHA / dry-run 证据**：候选在最终代码提交后生成，SHA 与 dry-run 输出记录在私有 `L4D6-FREEZE-CANDIDATE-HANDOFF.md` 和 PR 评论；仓库文件不重新锚定候选，避免 HEAD 漂移。
+7. **PR #142**：L4d.6 提交只作历史；L4d.7-R1 修复提交、推送和 CI 结果以 PR #142 最新 head 为准，保持 Draft。
+8. **候选 SHA / dry-run 证据**：L4d.6 候选 `4be1488a...` 已被第一轮 V-dev 失败判定失效；新候选见 `C:\jx-narrative-l4d-l4d7-20261201\` 与 `L4D7-R1-FREEZE-INVALIDATION.md`，不得复用旧候选。
 
 ## 4. 冻结候选与 dry-run 规则
 

@@ -15,7 +15,7 @@ import { createCallRecorder, type L4dPrice } from '../../src/narrative-engine/ex
 import { createModelSemanticAuditor, type L4dAuditorConfig } from '../../src/narrative-engine/experiment/l4d-semantic-auditor.js';
 import { openSpendLedger } from '../../src/narrative-engine/experiment/l4d-spend-ledger.js';
 import { assertOutsideRepo } from '../../src/narrative-engine/experiment/l4d-packet.js';
-import type { NarrativePromptState } from '../../src/narrative-engine/types.js';
+import type { SemanticAuditState } from '../../src/narrative-engine/types.js';
 
 const repoRoot = resolve(fileURLToPath(new URL('../../../../', import.meta.url)));
 const argv = process.argv.slice(2);
@@ -63,28 +63,36 @@ const prose = [
   '他从袖中取出铜钥匙-01，放在桌上，说：“天亮前不要开西厢。”',
   '乙点头，却把这句话记成了“天亮后开西厢”。',
 ].join('');
-const state = {
+const state: SemanticAuditState = {
+  schemaVersion: 1,
+  projectionVersion: 'l4d7-semantic-audit-projection-v1',
   sceneId: 'synthetic-admission-scene',
-  place: 'synthetic-inn',
-  time: 'synthetic-night',
-  viewpoint: '甲',
+  turnId: 'synthetic-admission-turn',
+  revision: 1,
+  place: { id: 'synthetic-inn', label: 'synthetic-inn' },
+  time: { label: 'synthetic-night' },
+  viewpoint: 'third',
   cast: [
     {
       id: 'char-a', name: '甲', aliases: [], presence: 'present',
-      knowledge: [{ factId: 'fact-key', mode: 'knows', hint: '甲持有铜钥匙-01' }],
+      knowledge: [{ factId: 'fact-key', mode: 'knows' }], visibleToNarrator: true,
     },
     {
       id: 'char-b', name: '乙', aliases: [], presence: 'present',
-      knowledge: [{ factId: 'fact-key', mode: 'does_not_know', hint: '乙不知道钥匙在桌上' }],
+      knowledge: [{ factId: 'fact-key', mode: 'does_not_know' }], visibleToNarrator: true,
     },
   ],
   offstage: [],
   unknown: [],
-  narrator: { mayState: ['甲把铜钥匙-01放在桌上'], mustNotState: ['乙知道铜钥匙-01的位置'] },
+  narrator: {
+    mayState: ['甲把铜钥匙-01放在桌上'],
+    mustNotState: [{ id: 'forbidden_0', text: '乙知道铜钥匙-01的位置' }],
+    hiddenCharacterCount: 0,
+  },
   actions: [],
-  resources: [{ resourceId: '铜钥匙-01', label: '铜钥匙', ownerId: 'char-a', visibility: 'scene' }],
+  resources: [{ id: 'item-key-01', label: '铜钥匙', unit: '把', before: 1, delta: 0, after: 1 }],
   threads: [],
-} as unknown as NarrativePromptState;
+};
 
 async function modelList(): Promise<Record<string, unknown>> {
   const response = await fetch('https://api.deepseek.com/models', {

@@ -14,7 +14,7 @@ import { providerAdapter, createProviderTransport, type ProviderConfig } from '@
 import { NarrativeEngine, type RepairProvider, type SceneProvider } from '../engine.js';
 import { LiteraryMemory } from '../memory.js';
 import { projectNarrativeState } from '../project.js';
-import { projectForNarrator } from '../visibility.js';
+import { projectForAuditor } from '../visibility.js';
 import { compareSemanticClaims, type SemanticClaim, type SemanticAuditor } from '../semantic.js';
 import type { NarrativeState, SceneResult } from '../types.js';
 import {
@@ -1077,7 +1077,7 @@ async function evaluateAndPersist(
   });
   recorder.beginPhase('evaluation-audit', undefined, options.auditorProvider);
   const start = recorder.calls.length;
-  const claims = await auditor({ state: projectForNarrator(state), prose: row.output.prose });
+  const claims = await auditor({ state: projectForAuditor(state), prose: row.output.prose });
   const violations = compareSemanticClaims(claims, {
     prose: row.output.prose,
     state,

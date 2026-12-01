@@ -10,6 +10,9 @@ import { lstat, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { projectNarrativeState } from '../../src/narrative-engine/project.js';
+import { SEMANTIC_AUDIT_PROJECTION_VERSION } from '../../src/narrative-engine/visibility.js';
+import { SEMANTIC_COMPARATOR_VERSION } from '../../src/narrative-engine/semantic.js';
+import { SEMANTIC_AUDITOR_PROMPT_VERSION } from '../../src/narrative-engine/experiment/l4d-semantic-auditor.js';
 import { sha256 } from '../../src/narrative-engine/experiment/l4d-contract.js';
 import { createCallRecorder, type CallRecorder, type L4dPrice } from '../../src/narrative-engine/experiment/l4d-recording.js';
 import type { SemanticAuditor } from '../../src/narrative-engine/semantic.js';
@@ -156,6 +159,11 @@ const report = await evaluateSemanticAuditor({
   fixtureOnly: !flag('live'),
   caseSet,
   caseSetSha256: casesPath ? sha256(caseText) : null,
+  contract: {
+    projectionVersion: SEMANTIC_AUDIT_PROJECTION_VERSION,
+    promptVersion: SEMANTIC_AUDITOR_PROMPT_VERSION,
+    comparatorVersion: SEMANTIC_COMPARATOR_VERSION,
+  },
 });
 await mkdir(dirname(outPath), { recursive: true });
 await writeFile(outPath, JSON.stringify(report, null, 2) + '\n', { encoding: 'utf8', flag: sealReceiptPath ? 'wx' : 'w' });
@@ -171,6 +179,7 @@ if (sealReceiptPath) {
     caseSetSha256: sha256(caseText),
     caseCount: cases.length,
     auditor: label,
+    auditorContract: report.auditorContract,
     reportSha256: sha256(reportText),
     reportPath: outPath,
     runAt: new Date().toISOString(),

@@ -1,6 +1,6 @@
 import type { NarrativeRole, RoleAdapter } from './narrative-scheduler.js';
 import { createProviderTransport, type ProviderConfig } from './provider-protocol.js';
-export { createProviderTransport } from './provider-protocol.js';
+export { createProviderTransport, effectiveProviderTransportConfig, normalizeProviderConfig } from './provider-protocol.js';
 export type { ProviderConfig } from './provider-protocol.js';
 export type SlotConfig={enabled:boolean;required?:boolean;dependencies?:NarrativeRole[];timeoutMs:number;maxOutputTokens:number;retries:number;primary:ProviderConfig;fallback?:ProviderConfig};
 export function providerAdapter(config:ProviderConfig,env:Record<string,string|undefined>,fetcher:typeof fetch=fetch):RoleAdapter {

@@ -175,6 +175,26 @@ describe('L4d experiment runner', () => {
       .rejects.toThrow('L4D_PRICE_INVALID');
   });
 
+  it('uses the versioned auditor projection in the formal evaluation path', async () => {
+    const dir = await tempDir();
+    let seen: { projectionVersion?: string; narrator?: { mustNotState?: unknown } } | null = null;
+    const result = await runL4dExperiment({
+      ...common(dir),
+      models: MOCK_MODELS.slice(0, 1),
+      arms: ['B'],
+      evaluationAuditorFactory: ({ recorder }) => {
+        const auditor = createModelSemanticAuditor({ config: MOCK_AUDITOR_CONFIG, env, recorder });
+        return async input => {
+          seen = input.state as unknown as typeof seen;
+          return auditor(input);
+        };
+      },
+    });
+    expect(result.journal.status).toBe('COMPLETE_UNREVIEWED');
+    expect(seen?.projectionVersion).toBe('l4d7-semantic-audit-projection-v1');
+    expect(seen?.narrator?.mustNotState).toBeDefined();
+  });
+
   it('passes the frozen fixture through the auditor metrics', async () => {
     const report = await evaluateSemanticAuditor({
       auditor: fixtureAuditorFor(),

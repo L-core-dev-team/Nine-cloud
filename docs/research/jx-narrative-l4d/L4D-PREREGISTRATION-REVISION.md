@@ -62,3 +62,10 @@
 ## 当前状态
 
 截至 2026-12-01，DeepSeek V4 Pro 已完成真实合成夹具准入；正式实验仍为 0/18、0/144；V-final 未运行、seal 未创建/未消耗；无正式 journal、匿名包、评分、揭盲或文学采用结论。v3.3 的 SHA 在提交后写入 `L4D-PREREGISTRATION-SHA256.txt`；任何后续变更必须另开修订并在正式数据前完成。
+
+## L4d.7-R1（2026-12-01，工程修复，不改预注册门槛）
+
+- 第一轮 V-dev 因审查投影/契约缺陷失败（12/12 响应成功，TP0/FP1/FN7，约 ¥1.1127），失败证据与费用保留。
+- 本轮只修复工程契约：独立 `projectForAuditor`、`l4d7-claim-contract-v1`、`l4d7-semantic-comparator-v1`、固定 binding。
+- **未改变**：V-dev 12、V-final 12、A/B/C、18 场先导、144 场主生成、P1/P2/P3、ITT、S1–S5、Holm、bootstrap、ICC、Precision≥0.95、Recall≥0.90、hardFPR≤0.05 全部不变。
+- 旧 L4d.6 冻结/候选在新提交后失效；新候选仍为 `CANDIDATE_NOT_APPROVED`，第二轮 V-dev/V-final 未执行。
