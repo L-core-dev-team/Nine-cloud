@@ -78,7 +78,7 @@ export async function captureFilm(context, origin, out, request) {
     await scene.getByRole('button',{name:'听山水'}).click();
     await scene.locator('[data-sound-status=on]').waitFor();
     await panel.click();
-    await chooseArt(film,'classic');
+    await chooseArt(film,'fidelity');
     [markerAfterAudioMs,holdMs]=await film.evaluate(async ()=>{
       const marker=document.createElement('div');
       marker.style.cssText='position:fixed;top:0;left:0;width:48px;height:48px;background:#ff00ff;z-index:2147483647;pointer-events:none';
@@ -101,12 +101,12 @@ export async function captureFilm(context, origin, out, request) {
     }
     async function compare(label,ms) {
       const start=takes.length;
-      for(const direction of ['classic','atlas','scroll']) {
+      for(const direction of ['atlas','fidelity','afterlight']) {
         await chooseArt(film,direction);
         await take(label+'-'+direction,ms);
       }
       assert.equal(new Set(takes.slice(start).map(t=>t.stateSha256)).size,1,label);
-      await chooseArt(film,'atlas');
+      await chooseArt(film,'fidelity');
     }
     async function turn(text) {
       const revision=Number(await scene.getAttribute('data-revision'));
@@ -137,7 +137,7 @@ export async function captureFilm(context, origin, out, request) {
     await film.getByTestId('p2-submit-action').click();
     await film.locator('[data-testid=tianguang-scene][data-revision="'+(before+1)+'"]').waitFor();
     await take('reward',1000);
-    await chooseArt(film,'scroll');
+    await chooseArt(film,'afterlight');
     await turn('去望气台'); await take('platform');
     await turn('去折桂坪'); await compare('ridge',1100);
     await scene.getByRole('button',{name:'读',exact:true}).click();
@@ -145,6 +145,7 @@ export async function captureFilm(context, origin, out, request) {
     await film.getByRole('region',{name:'剧情记录'}).evaluate(el=>el.scrollBy({top:-300,behavior:'smooth'}));
     await take('read-earlier',1400);
     await writeFile(join(out,'walk-audio.webm'),Buffer.from(await film.evaluate(()=>window.stopSceneAudio())));
+    await film.reload();await scene.waitFor();assert.equal(await scene.getAttribute('data-place'),'loc_zheguiping');
   } catch (error) {
     await film.screenshot({path:join(out,'film-failure.png')}).catch(()=>{});
     console.error('Film stopped after',takes.at(-1)?.label,await film.url(),(await film.locator('body').innerText()).slice(-1400));
