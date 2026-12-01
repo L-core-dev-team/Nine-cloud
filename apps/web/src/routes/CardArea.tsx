@@ -39,6 +39,6 @@ function AuthenticatedCardArea({sessionId,onBack,onSession,onLogin}:CardAreaProp
   // A changed owner key or failed verification still destroys the old private view.
   return <>{checking&&<section className="card"><p role="status">正在核对账号…</p></section>}
     <div hidden={checking} inert={checking} style={checking?undefined:{display:'contents'}}>
-      {sessionId?<CardSession key={`${owner}:${sessionId}`} owner={owner} sessionId={sessionId} onBack={onBack}/>:<CardLibrary key={owner} owner={owner} onSession={onSession} onBack={onBack}/>}
+      {sessionId?<CardSession onSession={onSession} key={`${owner}:${sessionId}`} owner={owner} sessionId={sessionId} onBack={onBack}/>:<CardLibrary key={owner} owner={owner} onSession={onSession} onBack={onBack}/>}
     </div></>;
 }

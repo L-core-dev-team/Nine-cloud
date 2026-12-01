@@ -40,7 +40,7 @@ export function localCardOptions(pool: Pool, env: NodeJS.ProcessEnv): CardImport
 
 export async function verifyLocalCardSchema(pool: Pool): Promise<void> {
   // Read-only preflight. The separately reviewed test installer owns DDL.
-  await pool.query('SELECT greeting_index, recursive_worldbook FROM card_import.sessions LIMIT 0');
+  await pool.query('SELECT previous_id,title,archived,greeting_index, recursive_worldbook FROM card_import.sessions LIMIT 0');
   await pool.query('SELECT * FROM card_import.group_settings LIMIT 0');
   await pool.query('SELECT model_snapshot FROM card_import.requests LIMIT 0');
   await pool.query('SELECT used,binding FROM card_import.model_allowances LIMIT 0');

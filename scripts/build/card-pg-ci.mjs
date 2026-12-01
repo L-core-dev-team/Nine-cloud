@@ -24,7 +24,9 @@ function suite(files,env){
 }
 try{
   if(localData && await realpath((await admin.query('SHOW data_directory')).rows[0].data_directory)!==await realpath(localData))throw Error('Incorrect local fixture cluster');
-  for(const name of [host,joint])await admin.query(`CREATE DATABASE ${name}`);
+  const volumes=`jiuxiao_test_card_import_${suffix}`;
+  for(const name of [host,joint,volumes])await admin.query(`CREATE DATABASE ${name}`);
+  suite(['src/card-import/card-import.integration.test.ts'],{CARD_IMPORT_TEST_DATABASE_URL:url(volumes)});
   suite(['src/card-import/host.integration.test.ts'],{CARD_IMPORT_HOST_TEST_DATABASE_URL:url(host)});
   suite(['src/card-import/joint-host.integration.test.ts'],{JOINT_TEST_DATABASE_URL:url(joint)});
   await admin.query(`CREATE DATABASE ${main} TEMPLATE ${host}`);

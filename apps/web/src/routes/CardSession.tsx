@@ -5,9 +5,9 @@ import { Folio, type FolioBook, type FolioTurn } from '../ui/Folio';
 import { FOLIO_ENABLED } from '../ui/folio-flag';
 import './card-ui.css';
 
-type Props = { owner: string; sessionId: string; onBack: () => void };
+type Props = { owner: string; sessionId: string; onSession:(id:string)=>void; onBack: () => void };
 export function CardSession(props: Props) { return <CardSessionForOwner key={`${props.owner}:${props.sessionId}`} {...props} />; }
-function CardSessionForOwner({ owner, sessionId, onBack }: Props) {
+function CardSessionForOwner({ owner, sessionId, onBack, onSession }: Props) {
   const controller = useMemo(() => new AbortController(), []);
   const api = useMemo(() => new CardImportClient(owner, controller.signal), [owner, controller]);
   const [session, setSession] = useState<SessionItem | null>(null), [history, setHistory] = useState<HistoryItem[]>([]);
@@ -137,7 +137,7 @@ function CardSessionForOwner({ owner, sessionId, onBack }: Props) {
     else { const latest=await api.modelStatus().catch(()=>null);if(!controller.signal.aborted)setModel(latest); setPending({ ...current, status: result.status, error: result.error ?? null }); setMessage(result.status === 'failed' ? `行动未完成：${result.error ? cardError(new CardHttpError(400,result.error)) : '生成失败'} 可由你决定是否重新提交。` : result.status === 'unknown' ? '服务端尚未确认这次请求；请保留当前页面并继续查询，不要创建新请求。' : '行动仍在处理；请继续查询。'); }
   }
   async function submit(event: FormEvent) {
-    event.preventDefault(); if (!session || pending || busy || recoveryBlocked || !model?.available || !text.trim()) return;
+    event.preventDefault(); if (!session || pending || busy || recoveryBlocked || !!session?.next_id || !model?.available || !text.trim()) return;
     if(members && ((mode==='manual'&&speakers.length!==1)||(mode==='multi'&&(speakers.length<2||speakers.length>3)))){setMessage('请选择所需的群聊参与角色。');return;}
     const current = { key: crypto.randomUUID(), action: text, revision: session.revision, status: 'unknown' as const, modelBinding:model?.binding };
     try{sessionStorage.setItem(pendingKey,JSON.stringify(current));}catch{setMessage('本机无法保存请求标识，未提交行动。');return;}
@@ -147,7 +147,7 @@ function CardSessionForOwner({ owner, sessionId, onBack }: Props) {
     catch (e) {
       if (!controller.signal.aborted) {
         // These responses occur before the candidate records a new request.
-        if (!received && e instanceof CardHttpError && ['MODEL_NOT_AUTHORIZED','MODEL_APPROVAL_REQUIRED','MODEL_APPROVAL_EXPIRED','MODEL_CREDENTIAL_MISSING','MODEL_CONFIG_INVALID','MODEL_BINDING_CHANGED','MODEL_NOT_CONFIGURED', 'RATE_LIMITED', 'SESSION_LIMIT', 'AUTH_REQUIRED', 'ACCOUNT_MISMATCH', 'ORIGIN_REJECTED', 'REVISION_CONFLICT'].includes(e.code || '')) { clearPending(); setPending(null); setMessage(cardError(e)); if (e.code === 'REVISION_CONFLICT') await load().catch(() => {}); }
+        if (!received && e instanceof CardHttpError && ['MODEL_NOT_AUTHORIZED','MODEL_APPROVAL_REQUIRED','MODEL_APPROVAL_EXPIRED','MODEL_CREDENTIAL_MISSING','MODEL_CONFIG_INVALID','MODEL_BINDING_CHANGED','MODEL_NOT_CONFIGURED', 'RATE_LIMITED', 'SESSION_LIMIT', 'VOLUME_CONTINUED', 'AUTH_REQUIRED', 'ACCOUNT_MISMATCH', 'ORIGIN_REJECTED', 'REVISION_CONFLICT'].includes(e.code || '')) { clearPending(); setPending(null); setMessage(cardError(e)); if (e.code === 'REVISION_CONFLICT' || e.code === 'VOLUME_CONTINUED') await load().catch(() => {}); }
         else { setMessage(`${cardError(e)} 本次结果未知，请查询原请求。`); }
       }
     } finally { if (!controller.signal.aborted) setBusy(false); }
@@ -157,6 +157,27 @@ function CardSessionForOwner({ owner, sessionId, onBack }: Props) {
     try { await apply(recover ? await api.recover(sessionId, pending.key) : await api.requestStatus(sessionId, pending.key), pending); }
     catch (e) { if (!controller.signal.aborted) setMessage(cardError(e)); }
     finally { if (!controller.signal.aborted) setBusy(false); }
+  }
+  async function exportStory(format:'json'|'md') {
+    if(!session) return;
+    try {
+      const current=await api.session(sessionId);
+      if(controller.signal.aborted)return;
+      if(current.revision!==session.revision) throw new CardHttpError(409,'REVISION_CONFLICT');
+      const turns=new Map<number,{revision:number;action:string;replies:{participantId:string;name:string;text:string}[]}>();
+      for(const row of members?groupHistory:history) {
+        const revision=row.resulting_revision;
+        const turn=turns.get(revision)??{revision,action:row.action,replies:[]};
+        const participantId='participant_id' in row?row.participant_id:session.card_id;
+        turn.replies.push({participantId,name:members?.find(m=>m.id===participantId)?.display_name??current.character_name??'角色',text:'body' in row?row.body:row.narrative});
+        turns.set(revision,turn);
+      }
+      if(turns.size!==current.revision) throw Error('INCOMPLETE_HISTORY');
+      const story={version:1,sessionId,previousId:current.previous_id??null,cardVersion:session.card_id,title:current.title||current.character_name||'会话',opening,openingSpeaker:members?.find(m=>m.card_id===session.card_id)?.id??session.card_id,participants:(members??[]).map(m=>({id:m.id,name:m.display_name,cardVersion:m.card_id})),turns:[...turns.values()]};
+      const content=format==='json'?JSON.stringify(story,null,2):['# '+story.title,opening&&((current.character_name||'角色')+' · 开场\n\n'+opening),...story.turns.flatMap(t=>['## 第 '+t.revision+' 回合','玩家\n\n'+t.action,...t.replies.map(r=>r.name+'\n\n'+r.text)])].filter(Boolean).join('\n\n');
+      const url=URL.createObjectURL(new Blob([content],{type:format==='json'?'application/json':'text/markdown;charset=utf-8'}));
+      const link=document.createElement('a');link.href=url;link.download='story-'+sessionId+'.'+format;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    } catch(error) { if(!controller.signal.aborted)setMessage(cardError(error)); }
   }
   const [folio, setFolio] = useState<FolioBook | null>(null);
   /** 成卷: re-typeset what is already loaded; the only extra read is the card name for the title. */
@@ -175,6 +196,19 @@ function CardSessionForOwner({ owner, sessionId, onBack }: Props) {
   return <GameShell saveId={`card-${sessionId}`} readingReady={!!session} readingScope={`card:${owner}:${sessionId}`} onReadingPositionChange={ignorePosition}>
     <header className="game-topline card-session-heading"><div><h1>{members?'角色卡群聊':'角色卡会话'}</h1><span>独立会话 · 修订 {session?.revision ?? '—'}</span></div>{FOLIO_ENABLED ? <div className="actions"><button type="button" className="secondary" disabled={!session} onClick={openFolio}>成卷</button><button className="secondary" onClick={back}>返回卡库</button></div> : <button className="secondary" onClick={back}>返回卡库</button>}</header>
     <section className="card card-ui-section" aria-label="角色卡模型状态"><p>{!model?(modelError || '正在核验宿主模型…'):model.mode==='synthetic'?'合成演示（非真实 AI）':model.model?`宿主模型：${model.model} · ${model.protocol} · 输出上限 ${model.maxOutputTokens} tokens`:'宿主模型不可用'}</p>{model?.reason&&<p role="status">{cardError(new CardHttpError(403,model.reason))}</p>}{model?.counting&&<p>本地文本 token 估算并预留余量；不等于供应商账单。剩余调用：{model.remainingCalls??'待授权'}</p>}{requestModel?.model&&<p>最近核实请求固定模型：{requestModel.model}</p>}</section>
+    {session&&<section className="card card-ui-section" aria-label="故事卷册">
+      <h2>{session.title||session.character_name||'故事卷册'}</h2>
+      {(session.revision>=950||(session.request_count??0)>=1900)&&<p>本卷接近容量上限，可以另开续卷。</p>}
+      <div className="actions"><button onClick={()=>void exportStory('md')}>导出 Markdown</button><button onClick={()=>void exportStory('json')}>导出 JSON</button>
+      {session.previous_id&&<button onClick={()=>onSession(session.previous_id!)}>阅读前卷</button>}
+      <button disabled={busy||!!pending||recoveryBlocked} onClick={()=>void (async()=>{
+        if(session.next_id){onSession(session.next_id);return;}
+        if(!window.confirm('开启续卷后，本卷将保留供阅读。继续吗？'))return;
+        setBusy(true);
+        try {const next=await api.continueVolume(sessionId,session.revision);if(!controller.signal.aborted)onSession(next.id);}
+        catch(e){if(!controller.signal.aborted)setMessage(cardError(e));}
+        finally{if(!controller.signal.aborted)setBusy(false);}
+      })()}>{session.next_id?'进入续卷':'开启续卷'}</button></div></section>}
     <div className="game-workspace card-session"><div className={`story-column${members?' card-group-column':''}`}>
       <div className="story-reading" role="region" tabIndex={0} aria-label="角色卡会话历史"><p role="status" className="card-session-status">{message}</p>
         {members && <section className="card card-ui-section" aria-label="群聊参与者"><h2>参与角色</h2><p>{members.map(m=>`${m.display_name||'未命名角色'} · ${m.id.slice(0,8)}`).join('、')}</p><p>默认策略：{strategy==='auto'?'自动轮流':'手动指定'}</p><div className="actions"><button type="button" disabled={busy||!!pending} onClick={()=>void (async()=>{try{const next=strategy==='manual'?'auto':'manual';const saved=await api.setGroupStrategy(sessionId,next);if(!controller.signal.aborted){rememberStrict(false,[]);setStrategy(saved.strategy);setMode(saved.strategy);}}catch(e){if(!controller.signal.aborted)setMessage(cardError(e));}})()}>切换默认策略</button></div></section>}
@@ -204,7 +238,7 @@ function CardSessionForOwner({ owner, sessionId, onBack }: Props) {
               }}/>{member.display_name||'未命名角色'} · {member.id.slice(0,8)}
           </label>)}</div>}
       </div>}
-      <form className="intent-composer" onSubmit={e => void submit(e)}><label htmlFor="card-action">你要做什么？</label><textarea id="card-action" aria-label="角色卡行动" value={text} maxLength={8000} onChange={e => setText(e.target.value)} disabled={!session || busy || !!pending || recoveryBlocked} /><button className="primary" type="submit" disabled={!session || busy || !!pending || recoveryBlocked || !model?.available || !text.trim()}>{busy ? '处理中…' : '提交行动'}</button></form>
+      <form className="intent-composer" onSubmit={e => void submit(e)}><label htmlFor="card-action">你要做什么？</label><textarea id="card-action" aria-label="角色卡行动" value={text} maxLength={8000} onChange={e => setText(e.target.value)} disabled={!session || busy || !!pending || recoveryBlocked} /><button className="primary" type="submit" disabled={!session || busy || !!pending || recoveryBlocked || !!session?.next_id || !model?.available || !text.trim()}>{busy ? '处理中…' : '提交行动'}</button></form>
     </div></div>
   {folio && <Folio book={folio} onClose={() => setFolio(null)} />}</GameShell>;
 }
