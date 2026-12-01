@@ -4,6 +4,7 @@ import { base64, CardError, record } from './parser.js';
 import { CardImportService, type GroupAction } from './service.js';
 import { exportCard } from './export.js';
 import { THUMBNAIL_VERSION, ThumbnailRenderer } from './thumbnail.js';
+import { backupLimit, openArchive } from './story-backup.js';
 const uuid = (v: unknown): string => {
   if (typeof v !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v)) throw new CardError('INVALID_ID');
   return v;
@@ -92,6 +93,20 @@ export function createCardImportRouter(service: CardImportService, auth: CloudSa
     const b=await body(c.req.raw);
     if(b.archived!==undefined && typeof b.archived!=='boolean') throw new CardError('INVALID_SETTING');
     return c.json(await service.manageSession(c.get('owner'),uuid(c.req.param('id')),b.title===undefined?null:str(b.title,120).trim(),b.archived??null));
+  });
+  app.get('/sessions/:id/backup',async c=>c.json(await service.backup(c.get('owner'),uuid(c.req.param('id')),c.req.query('scope')!=='lineage')));
+  for(const path of ['preview','restore'] as const) app.post('/story-backups/'+path,async c=>{
+    const result=await readJson(c.req.raw,backupLimit);
+    if(!result.ok)throw new CardError('INVALID_STORY_BACKUP',result.status);
+    if(path==='restore')return c.json(await service.restore(c.get('owner'),result.value));
+    const {archive:{story,sha256}}=openArchive(result.value);
+    return c.json({sha256,title:story.volumes.find(v=>v.id===story.root)?.title,volumes:story.volumes.length,turns:story.volumes.reduce((n,v)=>n+v.turns.length,0),files:story.files.length});
+  });
+  app.post('/sessions/:id/branch',async c=>{
+    const b=await body(c.req.raw);
+    const title=str(b.title,120).trim();
+    if(!title) throw new CardError('INVALID_TEXT');
+    return c.json(await service.branch(c.get('owner'),uuid(c.req.param('id')),uuid(b.key),integer(b.revision),title));
   });
   app.post('/sessions/:id/continue',async c=>{
     const b=await body(c.req.raw);

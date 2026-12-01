@@ -21,7 +21,49 @@ describe.skipIf(!enabled)('real PG card isolation with injected model/auth', () 
    await pool.query(await readFile(new URL('./schema.sql',import.meta.url),'utf8'));
    const old=await setup();
    await pool.query(await readFile(new URL('../../../../packages/db/drizzle/0031_card_session_volumes.sql',import.meta.url),'utf8'));
+   await pool.query(await readFile(new URL('../../../../packages/db/drizzle/0032_card_story_branches.sql',import.meta.url),'utf8'));
    expect(await service.sessionWithGreeting('test-A',old.session.id)).toMatchObject({title:'',archived:false,previous_id:null,greeting:'你好'}); await pool.query('CREATE TABLE public.native_test_sentinel (value text); INSERT INTO public.native_test_sentinel VALUES (\'unchanged\')'); });
+ it('branches at a completed turn, independently plays both paths and restores a bounded graph',async()=>{
+   const wire:string[]=[];
+   const s=new CardImportService(pool,async input=>{wire.push(JSON.stringify(input.messages));return '此路尚通';});
+   const owner='test-A', {session}=await setup(s,owner), id=session.id;
+   for(let n=0;n<10;n++)await s.act(owner,id,randomUUID(),n,n===0?'承诺：归还铜铃':'等候 '+n);
+   const key=randomUUID();
+   const [a,replay,b]=await Promise.all([s.branch(owner,id,key,10,'东路'),s.branch(owner,id,key,10,'东路'),s.branch(owner,id,randomUUID(),10,'西路')]);
+   expect(a.id).toBe(replay.id);expect(a.id).not.toBe(b.id);
+   await s.act(owner,id,randomUUID(),10,'更正：未来归还银灯');
+   await s.act(owner,a.id,randomUUID(),10,'走东路探花');
+   await s.act(owner,b.id,randomUUID(),10,'去西路看雪');
+   expect(wire.at(-1)).not.toMatch(/走东路探花|未来归还银灯/);
+   expect((await s.history(owner,b.id,0)).length).toBe(11);
+   const next=await s.continueVolume(owner,id,11);
+   const early=await s.branch(owner,id,randomUUID(),1,'旧卷岔路');
+   await s.act(owner,early.id,randomUUID(),1,'那件承诺呢？');
+   expect(wire.at(-1)).toContain('归还铜铃');expect(wire.at(-1)).not.toContain('未来归还银灯');
+   await s.act(owner,next.id,randomUUID(),0,'旧卷续接');
+   const late=await s.branch(owner,next.id,randomUUID(),0,'续卷起点');
+   await s.act(owner,late.id,randomUUID(),0,'承诺是什么？');
+   expect(wire.at(-1)).not.toContain('旧卷续接');
+   expect(await s.branch(owner,id,key,10,'东路')).toEqual(a);
+   await expect(s.remove(owner,'sessions',id)).rejects.toMatchObject({code:'RESOURCE_IN_USE'});
+   await expect(s.branch('test-B',id,randomUUID(),1,'越界')).rejects.toMatchObject({code:'NOT_FOUND'});
+   await expect(s.backup('test-B',id,true)).rejects.toMatchObject({code:'NOT_FOUND'});
+   const archive=await s.backup(owner,a.id,true);
+   const before=wire.length;
+   const [copy,dup]=await Promise.all([s.restore(owner,archive),s.restore(owner,archive)]);
+   expect(copy.id).toBe(dup.id);expect(copy.id).not.toBe(id);expect(wire.length).toBe(before);
+   expect((await s.backup(owner,copy.id,true)).story.volumes.length).toBe(6);
+   const {hash}=await import('./parser.js');
+   for(const damage of ['digest','file','path','version','owner','zip']){
+     const broken=structuredClone(archive);
+     if(damage==='file')broken.story.files=[];
+     if(damage==='path')broken.story.files[0]!.filename='../outside';
+     if(damage==='version')Object.assign(broken,{version:9});
+     if(damage==='owner')Object.assign(broken.story,{owner:'forged'});
+     broken.sha256=damage==='digest'?'0'.repeat(64):hash(JSON.stringify(broken.story));
+     await expect(s.restore(owner,damage==='zip'?'PK':broken)).rejects.toMatchObject({code:'INVALID_STORY_BACKUP'});
+   }
+ });
  afterAll(async()=>{ await pool.end(); });
  it('imports, confirms, downloads exact bytes and restores independent session/history through HTTP',async()=>{
    const original=raw(card); const p=await (await call('/imports','POST',{filename:'card.json',kind:'card',bytesBase64:original.toString('base64'),rightsConfirmed:true})).json();
@@ -80,6 +122,11 @@ describe.skipIf(!enabled)('real PG card isolation with injected model/auth', () 
    await local.act(owner,next.id,randomUUID(),0,'目标是什么？',undefined,{...manual,participantIds:[members[1]!.id]});
    const wire=JSON.stringify(inputs.at(-1)!.messages);
    expect(wire).toContain('修好渡船');expect(wire).not.toContain('秘密地点');
+   const fork=await local.branch(owner,next.id,randomUUID(),0,'群聊分支');
+   await local.act(owner,fork.id,randomUUID(),0,'目标是什么？',undefined,{...manual,participantIds:[members[1]!.id]});
+   const branchInput=JSON.stringify(inputs.at(-1)!.messages);
+   expect(branchInput).toContain('修好渡船');expect(branchInput).not.toContain('秘密地点');
+   expect(inputs.at(-1)!.character.current_speakers).toEqual([members[1]!.id]);
  });
  it('requires authentication, exact origin, valid IDs and explicit rights',async()=>{
    expect((await app.request('/cards')).status).toBe(401);
@@ -104,6 +151,7 @@ describe.skipIf(!enabled)('real PG card isolation with injected model/auth', () 
    const s=new CardImportService(pool,async()=>{n++;started();return new Promise<string>(r=>{release=r;});}); const {session}=await setup(s); const key=randomUUID();
    const first=s.act('test-A',session.id,key,0,'action'); await ready;
    expect((await s.act('test-A',session.id,key,0,'action')).status).toBe('pending');
+   await expect(s.branch('test-A',session.id,randomUUID(),0,'等待结果')).rejects.toMatchObject({code:'REQUEST_PENDING'});
    await expect(s.act('test-A',session.id,randomUUID(),0,'other')).rejects.toThrow('REQUEST_PENDING');
    expect((await s.request('test-A',session.id,randomUUID())).status).toBe('unknown'); expect(n).toBe(1);
    release('response'); await first; await expect(s.act('test-A',session.id,randomUUID(),0,'old')).rejects.toThrow('REVISION_CONFLICT');

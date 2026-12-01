@@ -158,6 +158,33 @@ function CardSessionForOwner({ owner, sessionId, onBack, onSession }: Props) {
     catch (e) { if (!controller.signal.aborted) setMessage(cardError(e)); }
     finally { if (!controller.signal.aborted) setBusy(false); }
   }
+  const [forkRetry,setForkRetry]=useState(()=>{try{return !!sessionStorage.getItem(pendingKey+':branch');}catch{return false;}});
+  const [related,setRelated]=useState<SessionItem[]>([]);
+  async function loadRelated(){
+    try{const list=await api.sessions();if(controller.signal.aborted)return;
+      const family=new Set([sessionId]);
+      for(let i=0;i<list.length;i++){const size=family.size;for(const v of list){
+        const parent=v.previous_id??v.fork_source;if(parent&&(family.has(parent)||family.has(v.id))){family.add(parent);family.add(v.id);}
+      }if(size===family.size)break;}
+      setRelated(list.filter(v=>family.has(v.id)));
+    }catch(e){if(!controller.signal.aborted)setMessage(cardError(e));}
+  }
+  const [forkTurn,setForkTurn]=useState(0);
+  const [forkName,setForkName]=useState('');
+  async function createBranch(){
+    if(!session||busy||pending||recoveryBlocked)return;
+    setBusy(true);
+    try {
+      const storageKey=pendingKey+':branch';
+      const saved=sessionStorage.getItem(storageKey);
+      const attempt=saved?JSON.parse(saved):{key:crypto.randomUUID(),title:forkName.trim(),revision:forkTurn};
+      if(!attempt.title)throw Error('EMPTY_TITLE');
+      sessionStorage.setItem(storageKey,JSON.stringify(attempt));setForkRetry(true);
+      const result=await api.branch(sessionId,attempt.key,attempt.revision,attempt.title);
+      if(!controller.signal.aborted){sessionStorage.removeItem(storageKey);onSession(result.id);}
+    } catch(e){if(!controller.signal.aborted){if(e instanceof CardHttpError&&[400,413].includes(e.status)){sessionStorage.removeItem(pendingKey+':branch');setForkRetry(false);}setMessage(cardError(e));}}
+    finally{if(!controller.signal.aborted)setBusy(false);}
+  }
   async function exportStory(format:'json'|'md') {
     if(!session) return;
     try {
@@ -198,8 +225,10 @@ function CardSessionForOwner({ owner, sessionId, onBack, onSession }: Props) {
     <section className="card card-ui-section" aria-label="角色卡模型状态"><p>{!model?(modelError || '正在核验宿主模型…'):model.mode==='synthetic'?'合成演示（非真实 AI）':model.model?`宿主模型：${model.model} · ${model.protocol} · 输出上限 ${model.maxOutputTokens} tokens`:'宿主模型不可用'}</p>{model?.reason&&<p role="status">{cardError(new CardHttpError(403,model.reason))}</p>}{model?.counting&&<p>本地文本 token 估算并预留余量；不等于供应商账单。剩余调用：{model.remainingCalls??'待授权'}</p>}{requestModel?.model&&<p>最近核实请求固定模型：{requestModel.model}</p>}</section>
     {session&&<section className="card card-ui-section" aria-label="故事卷册">
       <h2>{session.title||session.character_name||'故事卷册'}</h2>
+      <details onToggle={e=>{if(e.currentTarget.open)void loadRelated();}}><summary>切换故事分支</summary><ul>{related.map(v=><li key={v.id}><button disabled={v.id===sessionId} onClick={()=>onSession(v.id)}>{v.title||v.character_name}{v.fork_source?' · 第 '+v.fork_revision+' 回合分叉':v.previous_id?' · 续卷':' · 原故事'}{v.id===sessionId?'（当前）':''}</button></li>)}</ul></details>
       {(session.revision>=950||(session.request_count??0)>=1900)&&<p>本卷接近容量上限，可以另开续卷。</p>}
       <div className="actions"><button className="secondary" onClick={()=>void exportStory('md')}>导出 Markdown</button><button className="secondary" onClick={()=>void exportStory('json')}>导出 JSON</button>
+      {session.fork_source&&<button className="secondary" onClick={()=>onSession(session.fork_source!)}>查看分支来源 · 第 {session.fork_revision} 回合</button>}
       {session.previous_id&&<button className="secondary" onClick={()=>onSession(session.previous_id!)}>阅读前卷</button>}
       <button className="secondary" disabled={busy||!!pending||recoveryBlocked} onClick={()=>void (async()=>{
         if(session.next_id){onSession(session.next_id);return;}
@@ -208,7 +237,7 @@ function CardSessionForOwner({ owner, sessionId, onBack, onSession }: Props) {
         try {const next=await api.continueVolume(sessionId,session.revision);if(!controller.signal.aborted)onSession(next.id);}
         catch(e){if(!controller.signal.aborted)setMessage(cardError(e));}
         finally{if(!controller.signal.aborted)setBusy(false);}
-      })()}>{session.next_id?'进入续卷':'开启续卷'}</button></div></section>}
+      })()}>{session.next_id?'进入续卷':'开启续卷'}</button></div><details><summary>从此处开启新故事</summary><label>分叉回合<select value={forkTurn} onChange={e=>setForkTurn(Number(e.target.value))}><option value={0}>开场</option>{Array.from({length:session.revision},(_,i)=><option key={i+1} value={i+1}>第 {i+1} 回合之后</option>)}</select></label><label>分支名称<input value={forkName} maxLength={120} onChange={e=>setForkName(e.target.value)}/></label><button disabled={busy||!!pending||recoveryBlocked||(!forkName.trim()&&!forkRetry)} onClick={()=>void createBranch()}>建立或核实分支</button></details></section>}
     <div className="game-workspace card-session"><div className={`story-column${members?' card-group-column':''}`}>
       <div className="story-reading" role="region" tabIndex={0} aria-label="角色卡会话历史"><p role="status" className="card-session-status">{message}</p>
         {members && <section className="card card-ui-section" aria-label="群聊参与者"><h2>参与角色</h2><p>{members.map(m=>`${m.display_name||'未命名角色'} · ${m.id.slice(0,8)}`).join('、')}</p><p>默认策略：{strategy==='auto'?'自动轮流':'手动指定'}</p><div className="actions"><button type="button" disabled={busy||!!pending} onClick={()=>void (async()=>{try{const next=strategy==='manual'?'auto':'manual';const saved=await api.setGroupStrategy(sessionId,next);if(!controller.signal.aborted){rememberStrict(false,[]);setStrategy(saved.strategy);setMode(saved.strategy);}}catch(e){if(!controller.signal.aborted)setMessage(cardError(e));}})()}>切换默认策略</button></div></section>}

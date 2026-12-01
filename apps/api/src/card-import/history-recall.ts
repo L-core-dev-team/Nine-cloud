@@ -31,7 +31,7 @@ export async function historyCandidates(pool: Pool, owner: string, sessionId: st
   // Pick the latest declaration before applying any size or withdrawal filter:
   // an unquotable replacement must never cause an older promise to reappear.
   const {rows} = await pool.query<Candidate>(`
-    WITH RECURSIVE volumes(id,depth) AS (SELECT $2::uuid,0 UNION ALL SELECT s.previous_id,v.depth+1 FROM volumes v JOIN card_import.sessions s ON s.owner_id=$1 AND s.id=v.id WHERE s.previous_id IS NOT NULL)
+    WITH RECURSIVE volumes(id,depth) AS (SELECT $2::uuid,0 UNION ALL SELECT COALESCE(s.previous_id,s.inherited_volume),v.depth+1 FROM volumes v JOIN card_import.sessions s ON s.owner_id=$1 AND s.id=v.id WHERE COALESCE(s.previous_id,s.inherited_volume) IS NOT NULL)
     SELECT DISTINCT ON (t.topic) t.topic, r.session_id AS "sessionId", r.key, r.resulting_revision AS revision, s.source,
            left(s.body, 16) AS prefix,
            CASE WHEN octet_length(s.body) <= 512 AND s.body !~ '[[:cntrl:]]' THEN s.body END AS quote

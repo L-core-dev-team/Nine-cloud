@@ -204,6 +204,13 @@
       "when": 1795392000000,
       "tag": "0031_card_session_volumes",
       "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1795478400000,
+      "tag": "0032_card_story_branches",
+      "breakpoints": true
     }
   ]
 }
