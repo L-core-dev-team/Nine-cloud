@@ -199,9 +199,9 @@ function CardSessionForOwner({ owner, sessionId, onBack, onSession }: Props) {
     {session&&<section className="card card-ui-section" aria-label="故事卷册">
       <h2>{session.title||session.character_name||'故事卷册'}</h2>
       {(session.revision>=950||(session.request_count??0)>=1900)&&<p>本卷接近容量上限，可以另开续卷。</p>}
-      <div className="actions"><button onClick={()=>void exportStory('md')}>导出 Markdown</button><button onClick={()=>void exportStory('json')}>导出 JSON</button>
-      {session.previous_id&&<button onClick={()=>onSession(session.previous_id!)}>阅读前卷</button>}
-      <button disabled={busy||!!pending||recoveryBlocked} onClick={()=>void (async()=>{
+      <div className="actions"><button className="secondary" onClick={()=>void exportStory('md')}>导出 Markdown</button><button className="secondary" onClick={()=>void exportStory('json')}>导出 JSON</button>
+      {session.previous_id&&<button className="secondary" onClick={()=>onSession(session.previous_id!)}>阅读前卷</button>}
+      <button className="secondary" disabled={busy||!!pending||recoveryBlocked} onClick={()=>void (async()=>{
         if(session.next_id){onSession(session.next_id);return;}
         if(!window.confirm('开启续卷后，本卷将保留供阅读。继续吗？'))return;
         setBusy(true);

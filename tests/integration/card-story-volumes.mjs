@@ -29,7 +29,7 @@ export async function verifyStoryVolumes({restartNodeHost,nodeOrigin,page,contex
   await page.getByLabel('查看归档').uncheck();
   await row.waitFor();
   await page.setViewportSize({width:1280,height:800});
-  await page.screenshot({path:join(dir,'story-library.png'),fullPage:true});
+  await page.getByRole('region',{name:'我的故事'}).screenshot({path:join(dir,'story-library.png')});
   const volumes=(await http('/api/card-import/sessions','GET',undefined,ui.cookie)).body;
   assert.equal(volumes[0].id,uiGroupId);
   const longReply='岸边的药师收起账簿。'.repeat(120);
