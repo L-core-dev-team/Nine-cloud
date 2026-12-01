@@ -23,17 +23,42 @@ export function validateLocalProvider(value: unknown): LocalProviderConfig {
  return structuredClone(value) as LocalProviderConfig;
 }
 
+function configBinding(config:LocalProviderConfig){
+ return createHash('sha256').update(JSON.stringify(config)).digest('hex');
+}
+
 /** No hot reload, no env autodetection, no browser-owned config. Injectable factory is test-only code, not a configuration switch. */
 export function localProviderOptions(pool: Pool, raw: unknown, env: Record<string,string|undefined>, factory= createCardProvider): CardImportHostOptions {
+ if(Array.isArray(raw)) {
+  if(!raw.length || raw.length>8)throw new CardError('MODEL_CONFIG_INVALID',503);
+  const configs=raw.map(validateLocalProvider);
+  if(new Set(configs.map(p=>p.approvalId)).size!==configs.length)throw new CardError('MODEL_CONFIG_INVALID',503);
+  const hosts=configs.map(config=>localProviderOptions(pool,config,env,factory));
+  const bindings=new Map(configs.map((config,index)=>[configBinding(config),hosts[index]!]));
+  const selected=(binding?:string)=>{
+   const host=binding && bindings.get(binding);
+   if(!host)throw new CardError('MODEL_BINDING_CHANGED',409);
+   return host;
+  };
+  return {pool,modelAccess:{
+   async status(owner){
+    const statuses=await Promise.all(hosts.map(h=>h.modelAccess!.status(owner)));
+    const choices=statuses.filter(s=>s.binding);
+    return {...(choices[0]??statuses[0]!),choices};
+   },
+   admit:(client,owner,binding)=>selected(binding).modelAccess!.admit(client,owner,binding),
+   fits:(input,binding)=>selected(binding).modelAccess!.fits(input),
+  },model:(input,signal,call)=>selected(call?.binding).model!(input,signal,call)};
+ }
  const config=validateLocalProvider(raw);
- const binding=createHash('sha256').update(JSON.stringify(config)).digest('hex');
+ const binding=configBinding(config);
  const credential=config.approved ? env[config.keyEnv] : undefined;
  const provider=config.approved && credential ? factory(config,{[config.keyEnv]:credential},{allowedHosts:['api.openai.com']},config.maxOutputTokens) : undefined;
  const denial=(owner:string):string|undefined=> !config.allowedOwners.includes(owner)?'MODEL_NOT_AUTHORIZED':!config.approved?'MODEL_APPROVAL_REQUIRED':Date.now()>=Date.parse(config.expiresAt)?'MODEL_APPROVAL_EXPIRED':!provider?'MODEL_CREDENTIAL_MISSING':undefined;
  const publicStatus=(owner:string):ModelStatus=> {
   const reason=denial(owner);
   if(reason==='MODEL_NOT_AUTHORIZED')return {mode:'provider',available:false,reason};
-  return {mode:'provider',available:!reason,...(reason?{reason}:{}),binding,model:config.model,protocol:config.protocol,contextWindow:config.contextWindow,maxOutputTokens:config.maxOutputTokens,counting:config.model==='gpt-6-luna'?LUNA_TOKEN_METHOD:CARD_TOKEN_METHOD};
+  return {mode:'provider',available:!reason,...(reason?{reason}:{}),binding,baseUrl:config.baseUrl,model:config.model,protocol:config.protocol,contextWindow:config.contextWindow,maxOutputTokens:config.maxOutputTokens,counting:config.model==='gpt-6-luna'?LUNA_TOKEN_METHOD:CARD_TOKEN_METHOD};
  };
  const requireOwner=(owner:string)=>{const reason=denial(owner);if(reason)throw new CardError(reason,403);};
  return {pool, modelAccess:{

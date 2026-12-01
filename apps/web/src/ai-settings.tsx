@@ -175,6 +175,15 @@ function readConfig(): AiConfig {
   } catch { /* malformed settings are replaced only after the user saves */ }
   return base;
 }
+export function savedTavernModels() {
+  const {roles}=readConfig();
+  return roleMeta.flatMap(({id,title})=>{
+    const role=roles[id];
+    if(!role.enabled || !role.model.trim() || !role.baseUrl.trim()) return [];
+    return [{id,title,model:role.model.trim(),protocol:role.adapter,baseUrl:role.baseUrl.trim().replace(/\/$/,'')}];
+  });
+}
+
 function safeConfig(config: AiConfig): Omit<AiConfig, 'version'> & { version: 3 } {
   return { ...config, version: 3 };
 }

@@ -8,7 +8,7 @@ export class CardHttpError extends Error {
 export type ParsedCardFile = { kind: string; format: string; document: Record<string, unknown> | null; name: string; warnings: string[]; assetRefs: string[] };
 export type ImportItem = { id: string; filename: string; kind: string; error: string | null; sha256: string; parsed?: ParsedCardFile | null; duplicate?: boolean };
 export type CardItem = { name?: string; id: string; import_id: string; parent_id: string | null; metadata: { source: string; notes: string; links: { importId: string; uri: string }[] }; parsed?: ParsedCardFile };
-export type CardModelStatus = {mode:'synthetic'|'provider';available:boolean;reason?:string;binding?:string;model?:string;protocol?:string;contextWindow?:number;maxOutputTokens?:number;counting?:string;remainingCalls?:number};
+export type CardModelStatus = {mode:'synthetic'|'provider';available:boolean;reason?:string;choices?:CardModelStatus[];baseUrl?:string;binding?:string;model?:string;protocol?:string;contextWindow?:number;maxOutputTokens?:number;counting?:string;remainingCalls?:number};
 export type SessionItem = { id: string; card_id: string; revision: number; title?:string; archived?:boolean; character_name?:string; members?:string[]; last_played?:string; previous_id?:string|null; fork_source?:string|null; fork_revision?:number|null; next_id?:string|null; request_count?:number; greeting?: string };
 export type PersonaItem = { id: string; version_id: string; name: string; is_default: boolean };
 export type GroupMember = {id:string;card_id:string;ordinal:number;display_name:string};

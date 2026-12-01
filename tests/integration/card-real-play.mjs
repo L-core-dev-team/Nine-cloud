@@ -325,6 +325,89 @@ run('pg_ctl',['-D',join(dir,'pg'),'-l',join(dir,'pg.log'),'-o',`-c unix_socket_d
  await page.getByLabel('角色卡模型状态').filter({hasText:'gpt-6-luna'}).waitFor({timeout:15000});
  await page.getByLabel('角色卡行动').fill('forest browser');await page.getByRole('button',{name:'提交行动',exact:true}).click();await page.getByText('行动已完成，历史已更新。',{exact:true}).waitFor({timeout:15000});
  await page.reload();await page.getByText('forest browser',{exact:true}).waitFor();
+ // A fresh story uses two existing owner-scoped grants and one saved Bluebird role at a time.
+ const bridgeId=await session(uiCard,ui,null);
+ const alternate={...config,model:'gpt-4o-2024-08-06',approvalId:'bridge-'+randomUUID()};
+ app=createApp(undefined,undefined,{service:auth,origin},undefined,
+   localProviderOptions(pool,[config,alternate],{NARRATIVE_KEY_CARD_LOCAL:'synthetic-not-a-vendor-key'},factory));
+ await page.evaluate(({baseUrl,protocol,model,other})=>{
+   const role={enabled:true,baseUrl,adapter:protocol,model};
+   sessionStorage.setItem('jx10_ai_config_v2',JSON.stringify({version:3,roles:{
+     story:role,director:{...role,model:other},archive:{...role,baseUrl:'https://invalid.example/v1'}
+   }}));
+ },{baseUrl:config.baseUrl,protocol:config.protocol,model:config.model,other:alternate.model});
+ await page.goto(origin+'/settings/ai');
+ await page.getByRole('button',{name:'进入专业模式',exact:true}).click();
+ const canary='synthetic-page-key-never-transported';
+ const pageLeaks=[];
+ page.on('request',r=>{if((r.postData()||'').includes(canary)||JSON.stringify(r.headers()).includes(canary))pageLeaks.push(r.method());});
+ page.on('console',m=>{if(m.text().includes(canary))pageLeaks.push('console');});
+ if(!await page.locator('.role-panel input[type=password]').first().isVisible())await page.locator('.role-panel summary').first().click();
+ await page.locator('input[type=password]:visible').first().fill(canary);
+ await page.getByRole('button',{name:'保存配置',exact:true}).click();
+ await page.locator('.ai-feedback .success').waitFor();
+ await page.goto(origin+'/cards/session/'+bridgeId);
+ const picker=page.getByLabel('本次游玩的模型');
+ const beforeBridge=sent;
+ for(const [role,model] of [['story',config.model],['director',alternate.model]]){
+   expectedWireModel=model;
+   await picker.selectOption(role);
+   await page.getByLabel('角色卡行动').fill('bridge '+role);
+   const posted=page.waitForRequest(r=>r.method()==='POST'&&r.url().endsWith('/actions'));
+   await page.getByRole('button',{name:'提交行动',exact:true}).click();
+   assert.deepEqual(Object.keys((await posted).postDataJSON()).sort(),['action','expectedRevision','idempotencyKey','modelBinding'].sort());
+   await page.getByText('行动已完成，历史已更新。',{exact:true}).waitFor();
+   await page.reload();
+   await page.getByText('bridge '+role,{exact:true}).waitFor();
+   assert.equal(await picker.inputValue(),role);
+ }
+ assert.equal(sent,beforeBridge+2);
+ const backup=await http(prefix+'/sessions/'+bridgeId+'/backup','GET',undefined,ui.cookie);
+ assert.equal(backup.status,200);
+ assert.ok(!JSON.stringify(backup.body).includes(canary));
+ assert.ok(!await page.evaluate(k=>JSON.stringify(sessionStorage).includes(k)||JSON.stringify(localStorage).includes(k),canary));
+ assert.deepEqual(pageLeaks,[]);
+ await picker.selectOption('archive');
+ assert.equal(await page.getByRole('button',{name:'提交行动',exact:true}).isDisabled(),true);
+ await page.getByText('此青鸟配置未获当前宿主授权，已暂停生成。',{exact:true}).waitFor();
+ const stored=await pool.query('SELECT model_snapshot FROM card_import.requests WHERE session_id=$1 ORDER BY resulting_revision',[bridgeId]);
+ assert.deepEqual(stored.rows.map(r=>r.model_snapshot.model),[config.model,alternate.model]);
+ mount();
+ mark('Bluebird saved roles switch two authorized bindings in one story; unmatched endpoint pauses and reload sends nothing');
+ // Exercise the other shared protocols through browser, authenticated action and PostgreSQL.
+ // Only the synthetic host below authorizes fixture.invalid. It has no real credentials or sockets.
+ for(const [protocolName,wireReply] of [
+   ['openai-responses',{output:[{type:'message',content:[{type:'output_text',text:'fixture responses'}]}]}],
+   ['anthropic-messages',{content:[{type:'text',text:'fixture anthropic'}]}],
+   ['gemini-content',{candidates:[{content:{parts:[{text:'fixture gemini'}]}}]}],
+ ]){
+   const status={mode:'provider',available:true,binding:'fixture-'+protocolName,model:'fixture',
+     protocol:protocolName,baseUrl:'https://fixture.invalid',remainingCalls:1};
+   let calls=0;
+   const transport=createProviderTransport({protocol:protocolName,baseUrl:status.baseUrl,model:'fixture',keyEnv:'NARRATIVE_KEY_FIXTURE'},
+     {NARRATIVE_KEY_FIXTURE:'synthetic'},async (url,init)=>{
+       assert.equal(new URL(url).hostname,'fixture.invalid');
+       assert.ok(String(init.body).includes('exercise '+protocolName));
+       calls++;return Response.json(wireReply);
+     });
+   app=createApp(undefined,undefined,{service:auth,origin},undefined,{pool,model:createCardModel(transport,128),
+     modelAccess:{status:async owner=>owner===ui.owner?status:{mode:'provider',available:false},
+       admit:async(_client,owner,binding)=>{assert.equal(owner,ui.owner);assert.equal(binding,status.binding);return status;},fits:()=>true}});
+   await page.evaluate(s=>{
+     const saved=JSON.parse(sessionStorage.getItem('jx10_ai_config_v2'));
+     saved.roles.story={...saved.roles.story,enabled:true,model:s.model,adapter:s.protocol,baseUrl:s.baseUrl};
+     sessionStorage.setItem('jx10_ai_config_v2',JSON.stringify(saved));
+   },status);
+   await page.reload();
+   await picker.selectOption('story');
+   await page.getByLabel('角色卡行动').fill('exercise '+protocolName);
+   await page.getByRole('button',{name:'提交行动',exact:true}).click();
+   await page.getByText('行动已完成，历史已更新。',{exact:true}).waitFor();
+   await page.reload();await page.getByText('exercise '+protocolName,{exact:true}).waitFor();
+   assert.equal(calls,1);
+ }
+ mount();
+ mark('Responses, Anthropic and Gemini simulated card transport through authenticated browser action, saved history and refresh');
  // Group UI consumes the same fixed model and protocol path.
  await page.goto(origin+`/cards/session/${uiGroupId}`);await page.getByLabel('角色卡行动').waitFor();await page.getByLabel('角色卡行动').fill('forest group browser');await page.getByLabel('本次发言方式').selectOption('auto');await page.getByRole('button',{name:'提交行动',exact:true}).click();await page.getByText('行动已完成，历史已更新。',{exact:true}).waitFor();mark('group browser automatic speaker uses protocol');
  const uiMembers = (await http(prefix+`/sessions/${uiGroupId}/group`, 'GET', undefined, ui.cookie)).body;

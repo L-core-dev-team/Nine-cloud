@@ -132,8 +132,9 @@ process.stdin.setEncoding('utf8');process.stdin.on('data',value=>{if(value.trim(
 const providerEnv=providerPath?{CARD_LOCAL_MODE:'provider',CARD_LOCAL_CONFIG:providerPath}:{};
 if(providerPath){
   let config;try{const raw=await readFile(providerPath,'utf8');if(raw.length>16000)throw Error();config=JSON.parse(raw);}catch{throw Error('Invalid local provider configuration');}
-  if(config.keyEnv!=='NARRATIVE_KEY_CARD_LOCAL')throw Error('Unsupported local credential variable');
-  if(config.approved===true && process.env.NARRATIVE_KEY_CARD_LOCAL)providerEnv.NARRATIVE_KEY_CARD_LOCAL=process.env.NARRATIVE_KEY_CARD_LOCAL;
+  const profiles=Array.isArray(config)?config:[config];
+  if(!profiles.length||profiles.length>8||profiles.some(p=>p?.keyEnv!=='NARRATIVE_KEY_CARD_LOCAL'))throw Error('Unsupported local credential variable');
+  if(profiles.some(p=>p.approved===true) && process.env.NARRATIVE_KEY_CARD_LOCAL)providerEnv.NARRATIVE_KEY_CARD_LOCAL=process.env.NARRATIVE_KEY_CARD_LOCAL;
 }
 // The subprocess receives the restricted login, trusted local ports and synthetic
 // session secret. Installer credentials stay in the launcher-owned state file.

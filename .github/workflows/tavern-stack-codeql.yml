@@ -1,7 +1,7 @@
 name: Tavern stacked candidate CodeQL
 on:
   pull_request:
-    branches: [codex/jx-tavern-bug-hunt-01, codex/jx-tavern-session-01]
+    branches: [codex/jx-tavern-bug-hunt-01, codex/jx-tavern-session-01, codex/jx-tavern-session-02]
 permissions:
   contents: read
 jobs:
