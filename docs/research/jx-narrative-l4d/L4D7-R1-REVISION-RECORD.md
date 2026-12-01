@@ -1,7 +1,7 @@
 # L4d.7-R1 修订记录：语义审查管线根因修复
 
 > 更新时间：2026-12-01（Asia/Shanghai）
-> 状态：**工程修复完成，待提交/推送与 CI；未执行第二轮 V-dev、V-final、先导或正式实验；未发生新的付费模型调用。**
+> 状态：**工程修复完成，代码修复提交 `07de6a38f4ed6ceda1a8168d8136a8031334881e` 已推送，CI run `46673428431` 已成功；未执行第二轮 V-dev、V-final、先导或正式实验；未发生新的付费模型调用。最终冻结候选锚定包含本状态更新的最终提交（以 `git rev-parse HEAD` 为准），候选 SHA 见仓库外私有交接。**
 > 角色：本记录由实现者编写，不是独立 Operator，也不是负责人批准文件。新候选必须保持 `CANDIDATE_NOT_APPROVED`。
 
 ## 1. 授权与边界
@@ -148,6 +148,21 @@
 
 **fixture 不是模型准确率。** 24 条 fixture 是确定性 oracle，只证明代码契约和比较器行为；不能证明 DeepSeek Pro 在 V-dev 上的真实抽取能力。第一轮费用、失败报告、调用记录和账本未删除、未重算、未追溯修改。
 
+### 5.1 CI 与门禁 dry-run
+
+- 代码修复提交：`07de6a38f4ed6ceda1a8168d8136a8031334881e`（`fix(narrative): repair L4d.7 auditor projection and semantic contract`）。
+- PR #142：OPEN、Draft，base `narrative/jx-narrative-l4c-integration`，head 为该提交。
+- CI run `46673428431`：`completed/success`，job `verify` 成功。
+- 新候选 dry-run：被 `FREEZE_STATUS,APPROVER_REQUIRED,APPROVAL_TIME_REQUIRED,WORKTREE_NOT_CLEAN,AUDITOR_VALIDATION_REPORT_REQUIRED` 拒绝。前四项分别对应候选未批准、实现者不冒充负责人、用户未跟踪目录、以及第二轮 V-dev 尚未产生验证报告。
+- 旧 L4d.6 冻结 dry-run：被 `CODE_COMMIT,WORKTREE_NOT_CLEAN,RUNNER_SOURCE_LIST,RUNNER_SOURCE_SHA,AUDITOR_BINDING_REQUIRED` 拒绝，证明旧冻结不能跨到新代码。
+- 两次 dry-run 均零成本、未发送 provider 请求；共享账本保持 total `3.254641638672`、calls `116`。证据见 `D:\jx-l4d-private\dryrun\L4D7-R1-DRYRUN-EVIDENCE.md`。
+
+### 5.2 磁盘
+
+- 开始基线：C Used `407722504192`、Free `21775269888`；D Used `1299587710976`、Free `316735565824`。
+- 结束时实测：C Used `407886757888`、Free `21611016192`（20.13 GiB）；D Used `1299645571072`、Free `316677705728`（294.93 GiB）。
+- 未清理用户数据、其他工作树、艺术资产、GPU 模型、原始实验数据或备份。
+
 ## 6. 版本清单
 
 | 对象 | 版本 / 位置 |
@@ -163,10 +178,10 @@
 
 ## 7. 未完成事项（交独立 Operator）
 
-1. 本轮提交/推送/CI 完成后，由独立 Operator 在全新会话接任；实现者不再执行正式验证。
+1. 实现者已完成代码修复提交、推送和 CI；由独立 Operator 在全新会话接任；实现者不再执行正式验证。
 2. 第二轮 V-dev（最多一次，预算上限 ¥3.5），必须写入共享账本，不得重置调用计数。
 3. 若第二轮 V-dev 达到原有门槛，才可执行 V-final 一次性完整验证（预算上限 ¥3.5）；若未达到，停止并报告，不自动第三轮。
-4. 由独立 Operator 生成验证报告和最终正式冻结候选，填入 `auditorBinding.validationReportSha256`；负责人批准具体 SHA 前保持 `CANDIDATE_NOT_APPROVED`。
+4. 由独立 Operator 生成验证报告和最终正式冻结候选，填入 `auditorBinding.validationReportSha256`；负责人批准具体 SHA 前保持 `CANDIDATE_NOT_APPROVED`。本实现者只生成“验证前候选”，其 `code.commit` 锚定包含本状态更新的最终提交，候选 SHA 记录在私有交接，不在后续提交中改写。
 5. V-final seal 未消耗；Pilot/Main 仍为 0/18、0/144。
 
 ## 8. 不能声称的结论

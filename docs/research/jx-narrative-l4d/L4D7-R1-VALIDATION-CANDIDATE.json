@@ -3,6 +3,13 @@
   "status": "VALIDATION_CANDIDATE_NOT_RUN",
   "createdAt": "2026-12-01T00:00:00.000Z",
   "purpose": "L4d.7-R1 second V-dev and one-shot V-final validation plan. Not a formal freeze and not an approval.",
+  "codeBaseline": {
+    "branch": "narrative/jx-narrative-l4d",
+    "repairCommit": "07de6a38f4ed6ceda1a8168d8136a8031334881e",
+    "repairCiRun": 46673428431,
+    "repairCiConclusion": "success",
+    "anchoring": "最终冻结候选必须锚定包含本文件状态更新的最终提交；具体 code.commit 和候选 SHA 记录在仓库外私有交接，不在后续提交中改写。"
+  },
   "auditor": {
     "model": "deepseek-v4-pro",
     "modelVersion": "DeepSeek-V4-Pro-0813",

@@ -21,7 +21,7 @@
 
 ## 3. 重新批准顺序
 
-1. 实现者完成 L4d.7-R1 提交、推送、CI，形成新的代码 SHA。
+1. 实现者已完成 L4d.7-R1 代码修复提交、推送和 CI（代码修复提交 `07de6a38f4ed6ceda1a8168d8136a8031334881e`，CI run `46673428431` success）；最终候选锚定包含状态更新的最终提交，具体 SHA 见私有交接。
 2. 独立 Operator 在同一干净提交上执行第二轮 V-dev（最多一次，¥3.5 上限），生成 validation report；报告失败或 coverage 不完整即停止。
 3. 若 V-dev 达到原有门槛，独立 Operator 执行 V-final 一次性验证（¥3.5 上限），生成最终 validation report SHA。
 4. Operator 生成新的正式冻结候选，填入 `auditorBinding.validationReportSha256`，保持 `CANDIDATE_NOT_APPROVED`。

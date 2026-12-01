@@ -1,7 +1,7 @@
 # L4d.7-R1 独立 Operator 接任任务书
 
 > 接任对象：独立 Operator（全新会话；不得由实现者或同一会话冒充）
-> 代码基线：PR #142 最新 head，分支 `narrative/jx-narrative-l4d`，工作树 `D:\Nine-cloud-wt\jx-narrative-l4d`
+> 代码基线：PR #142 最新 head，分支 `narrative/jx-narrative-l4d`；必须使用候选 `code.commit` 的干净 clone/worktree，不得直接使用实现者的 dirty 工作树
 > 当前候选：`CANDIDATE_NOT_APPROVED`；实现者未批准任何正式冻结，也未执行第二轮 V-dev
 > 预算：第二轮 V-dev 上限 ¥3.5；V-final 上限 ¥3.5；验证阶段累计硬上限 ¥10.5
 
@@ -22,8 +22,10 @@
 
 ## 1. 接任核验（只读）
 
+不要直接在实现者当前的 `D:\Nine-cloud-wt\jx-narrative-l4d` 工作树运行正式实验：该工作树有用户未跟踪目录 `tests/experiments/p6-longmem-05b/evidence/manual/`，`git status --porcelain` 非空。必须从最终候选的 `code.commit` 创建干净 clone/worktree，再执行以下核验：
+
 ```powershell
-Set-Location 'D:\Nine-cloud-wt\jx-narrative-l4d'
+Set-Location '<clean clone of the candidate code.commit>'
 git status --porcelain
 git rev-parse HEAD
 git log -1 --oneline
@@ -35,7 +37,7 @@ gh pr view 142 --json number,state,isDraft,headRefOid,baseRefName,statusCheckRol
 - 工作树干净；
 - HEAD 等于候选 `code.commit`，且等于 PR #142 head；
 - PR 仍为 Draft，base 为 `narrative/jx-narrative-l4c-integration`；
-- CI 真实结果可读；不得把“已推送”当作 CI 通过；
+- CI 真实结果可读且为该 HEAD 的 success；不得把“已推送”当作 CI 通过；
 - `D:\jx-narrative-l4d-run-input-20261130\L4D3-SPEND-LEDGER.json` 无未结算 reservation/breach；
 - C/D 盘余量满足已批准的空间预警/停止策略。
 
