@@ -30,6 +30,8 @@ export type L4dUsage = {
 export type L4dCallRecord = {
   sequence: number;
   phase: string;
+  /** Logical role, not a second budget ledger. */
+  role: string | null;
   provider: string | null;
   status: 'SENT_OK' | 'HTTP_ERROR' | 'TRANSPORT_ERROR' | 'NOT_SENT' | 'RESPONSE_UNREADABLE';
   startedAt: string;
@@ -50,7 +52,7 @@ export type CallRecorder = {
   fetch: typeof fetch;
   calls: L4dCallRecord[];
   spentCny: number;
-  beginPhase(phase: string, price?: L4dPrice, provider?: string): void;
+  beginPhase(phase: string, price?: L4dPrice, provider?: string, role?: string): void;
   last(): L4dCallRecord | null;
 };
 
@@ -158,6 +160,7 @@ export function createCallRecorder(options: CallRecorderOptions): CallRecorder {
   let phase = 'generation';
   let activePrice = options.price;
   let activeProvider = options.provider ?? null;
+  let activeRole: string | null = null;
 
   const recorder: CallRecorder = {
     fetch: async (input, init) => {
@@ -183,6 +186,7 @@ export function createCallRecorder(options: CallRecorderOptions): CallRecorder {
         const stopped: L4dCallRecord = {
           sequence: calls.length + 1,
           phase,
+          role: activeRole,
           provider: activeProvider,
           status: 'NOT_SENT',
           startedAt: started.toISOString(),
@@ -251,6 +255,7 @@ export function createCallRecorder(options: CallRecorderOptions): CallRecorder {
         const failed: L4dCallRecord = {
           sequence: calls.length + 1,
           phase,
+          role: activeRole,
           provider: activeProvider,
           status: 'TRANSPORT_ERROR',
           startedAt: started.toISOString(),
@@ -288,6 +293,7 @@ export function createCallRecorder(options: CallRecorderOptions): CallRecorder {
       const record: L4dCallRecord = {
         sequence: calls.length + 1,
         phase,
+        role: activeRole,
         provider: activeProvider,
         status: response.ok ? (responseBody === null ? 'RESPONSE_UNREADABLE' : 'SENT_OK') : 'HTTP_ERROR',
         startedAt: started.toISOString(),
@@ -315,10 +321,11 @@ export function createCallRecorder(options: CallRecorderOptions): CallRecorder {
     },
     calls,
     get spentCny() { return spentCny; },
-    beginPhase(next: string, price?: L4dPrice, provider?: string) {
+    beginPhase(next: string, price?: L4dPrice, provider?: string, role?: string) {
       phase = next;
       if (price) activePrice = price;
       if (provider) activeProvider = provider;
+      if (role) activeRole = role;
     },
     last() { return calls.at(-1) ?? null; },
   };

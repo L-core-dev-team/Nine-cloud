@@ -3,7 +3,9 @@
  *
  * It receives only the redacted narrator projection and the prose. It never
  * receives the generation trace, the arm name, the model identity, or the task
- * notes. The caller owns a separate credential and a separate cost ledger.
+ * notes. The caller owns a separate logical recorder and cost ledger. Credential
+ * separation is declared explicitly by the frozen auditor configuration; a
+ * same-family auditor may share the provider key but must not claim otherwise.
  */
 import { createProviderTransport, type ProviderConfig } from '@jiuxiao/domain/provider-narrative';
 import type { SemanticAuditor, SemanticClaim } from '../semantic.js';
@@ -16,6 +18,8 @@ export type L4dAuditorConfig = ProviderConfig & {
   maxOutputTokens: number;
   provider?: string;
   budget?: Omit<L4dProviderBudget, 'spentCny' | 'sentCalls'>;
+  /** Audit role selects a distinct journal phase and recorder role. */
+  auditRole?: 'runtime' | 'evaluation' | 'admission' | 'validation';
 };
 
 export type L4dAuditor = {
@@ -40,7 +44,14 @@ export function createModelSemanticAuditor(options: {
     options.fetchImpl ?? options.recorder.fetch,
   );
   return async input => {
-    options.recorder.beginPhase('runtime-semantic-audit', undefined, options.config.provider);
+    const phase = options.config.auditRole === 'evaluation'
+      ? 'evaluation-audit'
+      : options.config.auditRole === 'admission'
+        ? 'auditor-admission'
+        : options.config.auditRole === 'validation'
+          ? 'auditor-validation'
+          : 'runtime-semantic-audit';
+    options.recorder.beginPhase(phase, undefined, options.config.provider, options.config.auditRole ?? 'runtime-auditor');
     const prompt = buildAuditorPrompt(input.state, input.prose);
     const output = await transport({ mode: 'legacy', prompt, maxOutputTokens: options.config.maxOutputTokens }, input.signal ?? new AbortController().signal);
     return parseClaims(output.text);

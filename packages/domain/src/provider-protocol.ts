@@ -1,7 +1,7 @@
 import { providerHttp } from './provider-http.js';
 
 type Protocol='openai-chat'|'openai-responses'|'anthropic-messages'|'gemini-content';
-export type ProviderConfig={protocol:Protocol;baseUrl:string;model:string;keyEnv:string;temperature?:number;top_p?:number;reasoning?:'none'|'low'|'medium'|'high'|'max';thinking?:'enabled'|'disabled';thinkingLevel?:'low'|'high'};
+export type ProviderConfig={protocol:Protocol;baseUrl:string;model:string;keyEnv:string;temperature?:number;top_p?:number;reasoning?:'none'|'low'|'medium'|'high'|'max';thinking?:'enabled'|'disabled';thinkingLevel?:'low'|'high';responseFormat?:'json_object';maxTokensField?:'max_tokens'|'max_completion_tokens'};
 export type ProviderMessage={role:'user'|'assistant';content:string};
 type ProviderInput={mode:'legacy';prompt:string;maxOutputTokens:number}|{mode:'card';system:string;messages:readonly ProviderMessage[];maxOutputTokens:number};
 const protocols=['openai-chat','openai-responses','anthropic-messages','gemini-content'];
@@ -16,6 +16,8 @@ export function createProviderTransport(config:ProviderConfig,env:Record<string,
  if(config.reasoning!==undefined&&!['none','low','medium','high','max'].includes(config.reasoning))throw new Error('INVALID_PROVIDER_PARAMETER');
  if(config.thinking!==undefined&&!['enabled','disabled'].includes(config.thinking))throw new Error('INVALID_PROVIDER_PARAMETER');
  if(config.thinkingLevel!==undefined&&!['low','high'].includes(config.thinkingLevel))throw new Error('INVALID_PROVIDER_PARAMETER');
+ if(config.responseFormat!==undefined&&config.responseFormat!=='json_object')throw new Error('INVALID_PROVIDER_PARAMETER');
+ if(config.maxTokensField!==undefined&&!['max_tokens','max_completion_tokens'].includes(config.maxTokensField))throw new Error('INVALID_PROVIDER_PARAMETER');
  return async(input:ProviderInput,signal:AbortSignal)=>{
   const endpoint=new URL(url);let path=url.pathname.replace(/\/+$/,'').replace(/\/(chat\/completions|responses|messages)$/,'');
   const headers:Record<string,string>={'content-type':'application/json'};let body:unknown;
@@ -23,6 +25,8 @@ export function createProviderTransport(config:ProviderConfig,env:Record<string,
   const sample={...(omitSampling||config.temperature===undefined?{}:{temperature:config.temperature}),...(omitSampling||config.top_p===undefined?{}:{top_p:config.top_p})};
   const thinkingBody=config.thinking===undefined?{}:{thinking:{type:config.thinking}};
   const geminiThinking=config.thinkingLevel===undefined?{}:{thinkingConfig:{thinkingLevel:config.thinkingLevel}};
+  // DeepSeek uses max_tokens even in thinking mode; OpenAI reasoning models use max_completion_tokens.
+  const maxTokensField=config.maxTokensField??(config.reasoning===undefined?'max_tokens':'max_completion_tokens');
   // Adjacent messages of the same role are joined with explicit boundaries for providers requiring alternation.
   const turns:ProviderMessage[]=[];
   if(input.mode==='card') for(const m of input.messages) {
@@ -38,14 +42,14 @@ export function createProviderTransport(config:ProviderConfig,env:Record<string,
    endpoint.pathname=path+(config.protocol==='openai-chat'?'/chat/completions':config.protocol==='openai-responses'?'/responses':'/messages');
    if(config.protocol==='anthropic-messages'){headers['x-api-key']=key;headers['anthropic-version']='2023-06-01';}
    else headers.authorization=`Bearer ${key}`;
-   if(input.mode==='legacy') body=config.protocol==='openai-responses'?{model:config.model,input:input.prompt,...sample,...(config.reasoning===undefined?{}:{reasoning:{effort:config.reasoning}}),max_output_tokens:input.maxOutputTokens,store:false,stream:false}:{model:config.model,messages:[{role:'user',content:input.prompt}],...sample,...thinkingBody,...(config.reasoning===undefined?{}:{reasoning_effort:config.reasoning}),...(config.reasoning===undefined?{max_tokens:input.maxOutputTokens}:{max_completion_tokens:input.maxOutputTokens}),stream:false};
+   if(input.mode==='legacy') body=config.protocol==='openai-responses'?{model:config.model,input:input.prompt,...sample,...(config.reasoning===undefined?{}:{reasoning:{effort:config.reasoning}}),max_output_tokens:input.maxOutputTokens,store:false,stream:false}:{model:config.model,messages:[{role:'user',content:input.prompt}],...sample,...thinkingBody,...(config.reasoning===undefined?{}:{reasoning_effort:config.reasoning}),...(config.responseFormat==='json_object'?{response_format:{type:'json_object'}}:{}),[maxTokensField]:input.maxOutputTokens,stream:false};
    else if(config.protocol==='openai-responses') body={model:config.model,input:[{role:'system',content:input.system},...turns],...sample,...(config.reasoning===undefined?{}:{reasoning:{effort:config.reasoning}}),max_output_tokens:input.maxOutputTokens,store:false,stream:false};
    else if(config.protocol==='anthropic-messages') body={model:config.model,system:input.system,messages:turns,...sample,max_tokens:input.maxOutputTokens,stream:false};
    else if(config.model==='gpt-6-luna') {
     body={model:config.model,messages:[{role:'developer',content:input.system},...turns],
      reasoning_effort:config.reasoning??'none',max_completion_tokens:input.maxOutputTokens,store:false,stream:false};
    }
-   else body={model:config.model,messages:[{role:'system',content:input.system},...turns],...sample,...thinkingBody,...(config.reasoning===undefined?{}:{reasoning_effort:config.reasoning}),...(config.reasoning===undefined?{max_tokens:input.maxOutputTokens}:{max_completion_tokens:input.maxOutputTokens}),stream:false};
+   else body={model:config.model,messages:[{role:'system',content:input.system},...turns],...sample,...thinkingBody,...(config.reasoning===undefined?{}:{reasoning_effort:config.reasoning}),...(config.responseFormat==='json_object'?{response_format:{type:'json_object'}}:{}),[maxTokensField]:input.maxOutputTokens,stream:false};
   }
   try{
    const data=await providerHttp(fetcher,endpoint,headers,body,signal) as any;

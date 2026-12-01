@@ -118,7 +118,7 @@ if (flag('live')) {
     now: () => new Date(),
   });
   budget = maxCost;
-  auditor = createModelSemanticAuditor({ config: raw, env: process.env, recorder });
+  auditor = createModelSemanticAuditor({ config: { ...raw, auditRole: 'validation' }, env: process.env, recorder });
   label = `${raw.modelVersion}@${raw.protocol}`;
 } else {
   auditor = fixtureAuditorFor();

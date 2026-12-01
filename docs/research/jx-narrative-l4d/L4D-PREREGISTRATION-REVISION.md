@@ -41,6 +41,24 @@
 6. **模型准入**：`gpt-6-luna`、`deepseek-flash`、`gemini-3.1-flash-lite` 都必须先通过官方身份/模型列表/价格/能力最小准入；服务端身份不符、费用未知或能力不达标即停止对应批次，不得静默换模型。
 7. **未改变**：24 题、A/B/C 三臂、144 场主生成、18 场先导、P1/P2/P3 门槛、Holm、ITT、S1–S5、双独立评阅者、评分冻结与揭盲规则全部不变。
 
+## v3 → v3.3（2026-12-01，DeepSeek 同家族 Auditor 替代，仍无正式数据）
+
+- 旧版本：`L4D-PREREG-v3`，SHA-256 `cbcc8b265e73542a7349a5ded47765614e05a071343065bac0c2edb7e188bc00`。
+- 新版本：`L4D-PREREG-v3.3`，SHA 在提交后由 `L4D-PREREGISTRATION-SHA256.txt` 记录。
+- 触发原因：Gemini 官方 API 从中国大陆出口返回 HTTP 400 `FAILED_PRECONDITION`；负责人 2026-12-01 明确批准停止 Gemini 正式调用，改用 DeepSeek 官方 `deepseek-v4-pro` 作为语义 auditor，保留原有实验规模与审查覆盖。
+- 本修订发生在任何正式生成、先导、V-final 之前；已有 E4a 仅为探索性。
+
+### 具体变更
+
+1. **Auditor**：`gemini-4-hydrogen` 改为 `deepseek-v4-pro`（`DeepSeek-V4-Pro-0813`），官方 `https://api.deepseek.com`，OpenAI-compatible chat，thinking enabled，`reasoning_effort=high`，JSON Output，`max_tokens=8192`。Gemini 正式调用为 0，不通过代理/VPN/第三方绕过地区限制。
+2. **证据等级**：新增 `SAME_FAMILY_WITH_EXTERNAL_FACT_REVIEW`。DeepSeek Flash 与 Pro 同供应商/同家族，不得称为跨家族独立审查，不得把 Pro 判断当客观真值；必须保留原 `CROSS_FAMILY_INDEPENDENT` 模式，两个模式不得混用证据等级。
+3. **三层机制**：确定性权威事实校验 + DeepSeek Pro 语义 claims + 非 DeepSeek 家族独立事实复核；复核覆盖全部 144 场，至少覆盖严重违规、主要分歧、安全风险和预先冻结的 24 场随机阴性样本。未完成复核时只能形成同家族限制候选。
+4. **审查调用矩阵修正**：原“288 次审查”把 A 臂也按运行时审查计算，属于错误口径。A 臂无运行时语义 auditor；真实为 B/C × 24 题 × 2 模型 = 96 次运行时 + 144 次评测 = 240 次语义审查。不是缩减 B/C，也不是删除 A 的评测审查。
+5. **预算**：OpenAI 维持 ¥5；Gemini 历史 ¥5 保留在账本但 0 次正式调用；DeepSeek 金额 UNLIMITED。DeepSeek Pro 采用官方 CNY 峰时价 ¥9.0/¥27.0/¥0.30 每 Mtok，高于 USD 换算值；阶段预算建议运行时 ¥20、评测 ¥30，触顶即停。
+6. **共享凭据**：若复用 M2 的 DeepSeek Key，候选必须如实写 `credentialSeparation=SHARED_WITH_GENERATION`、`independentBilling=false`、`separateCredential=false`；不得伪称独立凭据或独立计费。
+7. **未改变**：V-dev 12、V-final 12、18 场先导、24 题 × 3 臂 × 2 模型 = 144 场正式主生成、A/B/C 定义、P1/P2/P3、ITT、S1–S5、Holm–Bonferroni、task 聚类 bootstrap、ICC 与 auditor 门槛（precision ≥0.95、recall ≥0.90、FPR ≤0.05）全部不变。
+8. **冻结**：新候选保持 `CANDIDATE_NOT_APPROVED`，直到负责人批准具体文件及 SHA；实现者不得冒充独立 Operator 或填写批准签名。
+
 ## 当前状态
 
-本轮仍为零成本工程准备，没有正式生成结果，也没有真实评阅数据。v3 的 SHA 在提交后写入冻结候选；任何后续变更必须另开修订并在正式数据前完成。
+截至 2026-12-01，DeepSeek V4 Pro 已完成真实合成夹具准入；正式实验仍为 0/18、0/144；V-final 未运行、seal 未创建/未消耗；无正式 journal、匿名包、评分、揭盲或文学采用结论。v3.3 的 SHA 在提交后写入 `L4D-PREREGISTRATION-SHA256.txt`；任何后续变更必须另开修订并在正式数据前完成。

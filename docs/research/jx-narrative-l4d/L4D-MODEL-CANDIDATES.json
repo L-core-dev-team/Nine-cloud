@@ -10,7 +10,7 @@
   "selectionPolicy": {
     "M1": "cheapest currently listed OpenAI text model that passes the minimum capability admission; not a Claude substitute and not a frontier-equivalence claim.",
     "M2": "DeepSeek Flash is the primary product generation model; DeepSeek has no amount cap in this round, but every batch still has a call cap and a stop condition.",
-    "auditor": "Google Gemini 4 Hydrogen (gemini-4-hydrogen); paid tier is mandatory for private holdout material. The corrected key passes authentication, but the API currently returns FAILED_PRECONDITION for a mainland-China egress. Do not substitute a free tier, a third-party HY service, or a same-family model."
+    "auditor": "DeepSeek V4 Pro (deepseek-v4-pro, official API, OpenAI-compatible chat, thinking enabled, JSON Output) replaces Gemini after the Google location block. This is a same-provider/same-family auditor, not a cross-family independent audit. A non-DeepSeek external fact review remains required before any literature adoption claim."
   },
   "models": [
     {
@@ -105,12 +105,12 @@
     {
       "model": "deepseek-v4-pro",
       "provider": "deepseek",
-      "status": "UPPER_BOUND_RESEARCH_ONLY",
+      "status": "SELECTED_AS_SAME_FAMILY_AUDITOR_WITH_EXTERNAL_FACT_REVIEW",
       "family": "deepseek",
       "usdInputPeakPerMTok": 1.32,
       "usdOutputPeakPerMTok": 3.96,
       "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing/",
-      "note": "Same family as Flash; never used as cross-family generalization evidence."
+      "note": "Selected semantic auditor in L4d.6. Same family as Flash; never treated as cross-family generalization evidence."
     }
   ],
   "rejected": [

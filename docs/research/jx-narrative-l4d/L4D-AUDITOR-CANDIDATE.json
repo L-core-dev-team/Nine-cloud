@@ -1,79 +1,92 @@
 {
-  "schemaVersion": "jx-narrative-l4d-auditor-candidate-v4",
-  "status": "BLOCKED_BY_PROVIDER_LOCATION",
+  "schemaVersion": "jx-narrative-l4d-auditor-candidate-v5",
+  "status": "CANDIDATE_NOT_APPROVED",
+  "updatedAt": "2026-12-01T00:00:00.000Z",
   "auditor": {
-    "id": "google-gemini-4-hydrogen",
-    "provider": "google",
-    "family": "google",
-    "protocol": "gemini-content",
-    "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
-    "keyEnv": "NARRATIVE_KEY_L4D_AUDITOR",
-    "model": "gemini-4-hydrogen",
-    "modelVersion": "gemini-4-hydrogen",
-    "maxOutputTokens": 512,
-    "temperature": 0,
-    "thinkingLevel": "low",
-    "contextWindowTokens": 1048576,
-    "maximumOutputTokens": 65536,
-    "structuredOutputs": true,
-    "thinkingLevels": ["low", "medium", "high", "xhigh"],
+    "model": "deepseek-v4-pro",
+    "modelVersion": "DeepSeek-V4-Pro-0813",
+    "family": "deepseek",
+    "provider": "deepseek",
     "budget": {
-      "maxCny": 5,
+      "maxCny": null,
       "maxCalls": null,
-      "unlimited": false
+      "unlimited": true
     },
+    "protocol": "openai-chat",
+    "baseUrl": "https://api.deepseek.com",
+    "keyEnv": "NARRATIVE_KEY_L4D_M2",
+    "maxOutputTokens": 8192,
+    "temperature": null,
+    "topP": null,
+    "thinking": "enabled",
+    "reasoning": "high",
+    "responseFormat": "json_object",
+    "maxTokensField": "max_tokens",
     "price": {
-      "inputCnyPerMTok": 10.062,
-      "outputCnyPerMTok": 50.31,
-      "cachedInputCnyPerMTok": 0.5031,
-      "sourceUrl": "https://aistudio.google.com/docs/models/gemini-4-hydrogen",
-      "verifiedOn": "2026-11-30"
+      "inputCnyPerMTok": 9.0,
+      "outputCnyPerMTok": 27.0,
+      "cachedInputCnyPerMTok": 0.3,
+      "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+      "verifiedOn": "2026-12-01"
     },
-    "priceEvidence": {
-      "usdInputPerMTok": 1.5,
-      "usdOutputPerMTok": 7.5,
-      "usdCachedInputPerMTok": 0.075,
-      "outputIncludesThinkingTokens": true,
-      "freeTier": "available, but free-tier inputs are used to improve Google products",
-      "privateDataPolicy": "paid tier only for private holdout prose; free tier may receive only synthetic or explicitly de-identified fixtures with separate user consent"
+    "independenceMode": "SAME_FAMILY_WITH_EXTERNAL_FACT_REVIEW",
+    "independenceVersion": "l4d6-auditor-independence-v1",
+    "logicalClientIsolation": true,
+    "roleLedgerId": "auditor",
+    "credentialSeparation": "SHARED_WITH_GENERATION",
+    "credentialSharedWith": "M2",
+    "independentBilling": false,
+    "separateCredential": false,
+    "authorization": {
+      "authorizedBy": "PROJECT_OWNER_COMMAND_2026-12-01:刘佑林",
+      "authorizedAt": "2026-12-01T00:00:00.000Z",
+      "scope": "DEEPSEEK_AUDITOR_REPLACEMENT_L4D6",
+      "basis": "RECORDED_FROM_PROJECT_OWNER_COMMAND",
+      "evidencePath": "D:\\jx-narrative-l4d-l4d6-20261201\\L4D6-AUTHORIZATION.md",
+      "evidenceSha256": "f369386ae5e7f28ee488147295b132debc50939296851a05e7bcdaf70736d71d"
+    },
+    "externalFactReview": {
+      "required": true,
+      "reviewerFamilyConstraint": "NON_DEEPSEEK",
+      "coverage": "ALL_144",
+      "severeViolationCoverage": true,
+      "majorDisagreementCoverage": true,
+      "safetyRiskCoverage": true,
+      "randomNegativeSample": true,
+      "completionStatus": "PLANNED"
     }
   },
-  "admission": {
-    "minimumHardRecall": 0.9,
-    "minimumHardPrecision": 0.95,
-    "maximumHardFalsePositiveRate": 0.05,
-    "maximumAnyFlagFalsePositiveRate": 0.15,
-    "requiresStructuredClaims": true,
-    "requiresVdevPassBeforeFreeze": true,
-    "vfinalPolicy": "one sealed run only after auditor configuration freeze",
-    "credentialCheck": {
-      "checkedAt": "2026-11-30T23:20:00+08:00",
-      "endpoint": "GET https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen",
-      "header": "x-goog-api-key",
-      "httpStatus": 400,
-      "providerStatus": "FAILED_PRECONDITION",
-      "providerMessage": "User location is not supported for the API use.",
-      "interpretation": "The corrected key is accepted by Google authentication; the remaining blocker is the caller's egress region, not key validity. No model metadata or generateContent response was obtained from this host.",
-      "requiredNextEvidence": "Run the same authenticated metadata call and a minimal paid generateContent probe from a Google-supported region. Record HTTP status, served model and usage without exposing the key."
-    }
-  },
-  "fallbacks": [
-    {
-      "model": "gemini-3.1-flash-lite",
-      "provider": "google",
-      "status": "CHEAPER_FALLBACK_REQUIRES_NEW_USER_APPROVAL",
-      "usdInputPerMTok": 0.25,
-      "usdOutputPerMTok": 1.5,
-      "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
-      "note": "Do not switch silently. It changes the auditor model and the budget model."
+  "validation": {
+    "vdevCases": 12,
+    "vfinalCases": 12,
+    "thresholds": {
+      "hardPrecisionAtLeast": 0.95,
+      "hardRecallAtLeast": 0.9,
+      "hardFalsePositiveRateAtMost": 0.05
     },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "provider": "google",
-      "status": "FALLBACK_IF_3_1_FAILS_CAPABILITY_REQUIRES_APPROVAL",
-      "usdInputPerMTok": 0.3,
-      "usdOutputPerMTok": 2.5,
-      "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing"
-    }
+    "vdevSha256": "03990e1d7cfaaab725e884af533d3809005fc3a0bdcf4fba3439074698867291",
+    "vfinalSha256": "c21764edd5aedf46016df48d4febe7b2c56445c97b6f6bd2677647ca07fca438",
+    "vfinalSealed": true,
+    "access": "DEV_THEN_SEALED_FINAL"
+  },
+  "admissionEvidence": {
+    "schemaVersion": "jx-narrative-l4d6-auditor-admission-v1",
+    "status": "ADMISSION_OK",
+    "fixture": "SYNTHETIC_DESENSITISED_ONLY",
+    "holdoutUsed": false,
+    "path": "D:\\jx-narrative-l4d-l4d6-20261201\\deepseek-pro-code-path-admission.json",
+    "servedModel": "deepseek-v4-pro",
+    "declaredVersion": "DeepSeek-V4-Pro-0813",
+    "jsonClaimsParsed": true,
+    "thinkingReasoningTokensObserved": true,
+    "costCny": 0.068724,
+    "balanceCnyAfter": 58.49,
+    "note": "Real official API call through the production auditor transport and recorder. Synthetic fixture only. Earlier failed admission attempts and their actual costs remain in the shared ledger."
+  },
+  "limitations": [
+    "DeepSeek Flash and DeepSeek V4 Pro are the same provider and model family; this is not a cross-family independent audit.",
+    "The same DeepSeek key is used for M2 generation and the auditor; no independent credential or independent billing account is claimed.",
+    "DeepSeek Pro is not treated as objective ground truth; a non-DeepSeek external fact review is required before any literature adoption claim.",
+    "This candidate does not approve any freeze file, does not authorize formal requests and does not enable a literature candidate."
   ]
 }

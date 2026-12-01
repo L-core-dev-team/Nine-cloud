@@ -44,16 +44,34 @@ describe('sealed final CLI with synthetic transport', () => {
           SENDS:path('sends'),REPORT:path(name+'.json'),STOP:stop}});
         const results=await Promise.allSettled([run('first'),run('second')]);
         const expected=stop==='sent'?1:12;
-        const sends=async()=>(await readFile(path('sends'),'utf8')).trim().split('\n').length;
-        expect(await sends()).toBe(expected);
+        const sends=async()=>{
+          try { return (await readFile(path('sends'),'utf8')).trim().split('\n').filter(Boolean).length; }
+          catch (error) {
+            if ((error as NodeJS.ErrnoException).code === 'ENOENT') return 0;
+            throw error;
+          }
+        };
+        // Child processes exit after their last synchronous append, but Windows
+        // file visibility can lag the process close under parallel load. Wait
+        // for the expected count without weakening the exact-count assertion.
+        const waitForSends=async()=>{
+          const deadline=Date.now()+3000;
+          let count=await sends();
+          while (count<expected && Date.now()<deadline) {
+            await new Promise(resolve=>setTimeout(resolve,25));
+            count=await sends();
+          }
+          return count;
+        };
+        expect(await waitForSends()).toBe(expected);
         expect(results.filter(row=>row.status==='fulfilled')).toHaveLength(stop==='complete'?1:0);
         const before=await readSpendLedgerState(ledger);
         expect(Object.keys(before.reservations)).toHaveLength(stop==='sent'?1:0);
         expect(before.total.spentCny>0).toBe(stop!=='sent');
         for(const name of ['first','renamed']) await expect(run(name)).rejects.toThrow();
-        expect(await sends()).toBe(expected);
+        expect(await waitForSends()).toBe(expected);
         expect(await readSpendLedgerState(ledger)).toEqual(before);
-      } finally {await rm(dir,{recursive:true,force:true});}
+      } finally { await rm(dir,{recursive:true,force:true}); }
     }, 30000);
   }
 });

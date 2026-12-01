@@ -1,9 +1,10 @@
-# L4d.5 运行手册（v3.2）
+# L4d.6 运行手册（v4）
 
-> 当前只允许真实准入、工程准备与经批准的受控实验。正式模式必须在首个网络请求前同时具备：独立题面与 manifest、v3 冻结清单、冻结文件 SHA、三把 API Key、书面预算授权、独立运行者、独立批准者、独立 auditor 配置、跨 journal 预算账本、支持地区的 Hydrogen 准入证据、预算裁决。缺一项即停。
+> 当前只允许真实准入、工程准备与经批准的受控实验。正式模式必须在首个网络请求前同时具备：独立题面与 manifest、v4 冻结清单、冻结文件 SHA、OpenAI/DeepSeek 两把 Key、书面预算授权、独立运行者、独立批准者、独立 auditor 配置、跨 journal 预算账本、DeepSeek V4 Pro 准入证据、同家族授权与外部事实复核计划。缺一项即停。
 > 本手册不含题面正文、V-final 正文、臂映射、密钥或原始 journal。
 > Claude / Anthropic 已从本轮移除；M1 是 OpenAI `gpt-6-luna`，不是 Claude 等价替代。
-> 2026-11-30 L4d.5 发现：OpenAI / DeepSeek 有效；更正后的 Gemini Key **认证通过**，但官方 API 从中国大陆出口返回 HTTP 400 `FAILED_PRECONDITION: User location is not supported for the API use.`。这不是 Key 无效，也不能靠改 Header 修复。必须从 Google 支持的地区取得真实 `gemini-4-hydrogen` 元数据与付费探测；不得用代理、VPN、第三方 HY 服务或伪造地区证据绕过。
+> 2026-12-01 L4d.6：Gemini 正式调用停止；语义 auditor 改为 DeepSeek 官方 `deepseek-v4-pro`。DeepSeek Flash 与 Pro 同家族，不得称为跨家族独立审查；必须保留非 DeepSeek 家族独立事实复核。DeepSeek 金额授权 UNLIMITED，但阶段预算、调用上限、实际余额与停止条件仍然有效。
+> 历史：2026-11-30 Gemini 更正 Key 认证通过，但中国大陆出口返回 HTTP 400 `FAILED_PRECONDITION`；不得用代理、VPN、第三方 HY 或伪造地区证据绕过。该阻塞不再作为 L4d.6 前置条件。
 
 ## 0. 环境
 
@@ -31,7 +32,7 @@ $env:PATH = 'C:\Program Files\nodejs;' + $env:PATH
   --validate 'D:\jx-narrative-l4d-run-input-20261130\reserve-tasks.json' --mode pilot
 ```
 
-期望：typecheck 通过；experiment 3 文件全部通过；formal 24 / pilot 3 均 `VALID`。
+期望：typecheck 通过；experiment 全量测试通过；formal 24 / pilot 3 均 `VALID`。
 
 零成本 mock（输出必须仓库外）：
 
@@ -75,7 +76,9 @@ $ledger = 'D:\jx-narrative-l4d-run-input-20261130\L4D3-SPEND-LEDGER.json'
 - `--spend-ledger` 是 formal / pilot / long 与 `l4d:audit --live` 的必填参数；缺失即 `L4D_SPEND_LEDGER_REQUIRED`。
 - 共享账本只约束本项目发出的请求；供应商实际账单、税费、汇率和并发侧扣费仍以 provider 为准。
 
-## 3. 零成本准入（拿到 Key 后）
+## 3. 零成本准入（历史入口）
+
+> L4d.6 不再需要 Gemini；`l4d:admission` 的三供应商探测只作历史/回归用途，不得因此发送 Google 正式请求。DeepSeek Pro 使用 §3.2 的 `l4d6-admission.ts`。
 
 在凭据会话中执行：
 
@@ -115,13 +118,36 @@ corepack pnpm --filter @jiuxiao/api l4d:admission -- `
 
 旧 Key 的错误原文是 `API key not valid` / `ACCESS_TOKEN_TYPE_UNSUPPORTED`；更正 Key 的错误已变为地区 `FAILED_PRECONDITION`。在支持地区取得真实 Hydrogen 证据前，不得用 DeepSeek 自审冒充独立语义证据，也不得降低 auditor 阈值。
 
-### 3.2 Hydrogen 专用准入顺序
+### 3.2 L4d.6 DeepSeek V4 Pro 语义 auditor 准入
 
-1. 在支持地区的官方网络出口，设置 `NARRATIVE_KEY_L4D_AUDITOR`。
-2. `GET https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen`，Header `x-goog-api-key`；期望 HTTP 200，模型名为 `models/gemini-4-hydrogen`。
-3. 只有第 2 步通过，才允许一次最小付费 `generateContent`；记录 HTTP 状态、served model、usage、费用与响应 SHA，不记录 Key。
-4. 若返回 400 地区错误，立即停止；不得换代理、换第三方服务、换免费档或改报成功。
-5. Hydrogen 的 ¥5 预算不足以覆盖原 288 次审查；在预算裁决与预注册修订完成前，不得跑正式 24 题。
+前置：`NARRATIVE_KEY_L4D_M2` 已由凭据脚本注入；共享账本存在且无 reservation/breach。
+
+```powershell
+Set-Location 'D:\Nine-cloud-wt\jx-narrative-l4d'
+$env:PATH = 'C:\Program Files\nodejs;' + $env:PATH
+
+& '.\apps\api\node_modules\.bin\tsx.CMD' 'apps\api\scripts\narrative-engine\l4d6-admission.ts' `
+  --out 'D:\jx-narrative-l4d-l4d6-20261201\deepseek-pro-code-path-admission.json' `
+  --spend-ledger 'D:\jx-narrative-l4d-run-input-20261130\L4D3-SPEND-LEDGER.json'
+```
+
+成功条件（缺一即停）：
+
+- `/models` HTTP 200，`deepseek-v4-pro` 在列；
+- 真实调用 HTTP 200，`servedModel=deepseek-v4-pro`；
+- JSON claims 可解析，evidence 为正文连续子句；
+- `reasoning_tokens > 0`，`output_tokens <= 8192`，正文非空；
+- usage、费用、延迟、余额均记录；
+- 未使用 V-dev/V-final/正式题面；未记录 Key。
+
+2026-12-01 实际结果：`ADMISSION_OK`，输出 2326 tokens、推理 2233 tokens、claims 4 条、费用 ¥0.068724、余额 ¥58.49。前两次失败尝试（`max_completion_tokens` 未被 DeepSeek 硬限流）费用 ¥0.428859 / ¥0.2318946 已入账；修复为 `maxTokensField="max_tokens"`。详见预注册 §8.4 与成本表 §3。
+
+### 3.3 同家族审查限制
+
+- DeepSeek Pro 对 Flash 的审查不是跨家族独立审查。
+- 必须保留非 DeepSeek 家族独立事实复核；未完成时只能标记同家族限制候选。
+- 若复用 M2 Key，冻结配置必须写 `credentialSeparation=SHARED_WITH_GENERATION`、`independentBilling=false`、`separateCredential=false`；不得伪称独立凭据或独立计费。
+- 不得降低 hard precision ≥0.95 / recall ≥0.90 / FPR ≤0.05。
 
 ## 4. 语义 auditor：内置夹具 vs 独立 V 集
 
@@ -157,29 +183,33 @@ corepack pnpm --filter @jiuxiao/api l4d:audit -- `
 
 - auditor 只收到 redacted state + prose，不收到 trace、臂、模型身份或 expected。
 - V-final 正确标签不发送给 auditor；不得用 V-final 反复调参后宣称独立验证。
-- 若最低成本 Gemini 达不到预注册准入阈值，报告失败并停；不得降低标准、不得用 DeepSeek 自审冒充。
+- `L4D-AUDITOR-CANDIDATE.json` 当前为 DeepSeek V4 Pro 同家族模式；不得把 `--live` 结果称为跨家族独立审查。
+- 若 auditor 达不到预注册准入阈值，报告失败并停；不得降低标准、不得用其他 DeepSeek 会话冒充独立复核。
+- V-dev/V-final 的调用数与费用单独记账，不塞进主实验 660 上限。
 
-## 5. 构造 v3 freeze
+## 5. 构造 v4 freeze
 
 模板：`docs/research/jx-narrative-l4d/L4D-FORMAL-CONFIG-TEMPLATE.json`（`status=DRAFT_TEMPLATE`，不可直接跑）。
 
-1. 复制模板到仓库外私有路径，填所有 `<...>`：最终代码 commit（40 位）、预注册 v3 SHA、runner source SHA、canonical taskset SHA、时间、operator、独立 approver。
+1. 复制模板到仓库外私有路径，填所有 `<...>`：最终代码 commit（40 位）、预注册 v3.3 SHA、runner source SHA、canonical taskset SHA、时间、operator、独立 approver。
 2. 由独立运行者在干净工作树、最终 commit 上计算并写入 `tasksetFileSha256`、`tasksetCanonicalSha256`、`tasksetManifestSha256`、V-dev/V-final raw SHA；不得手填猜测。
 3. `approvedBy` 必须存在且与 `operator` 不同；`status` 改为 `FROZEN_BEFORE_LIVE`；`runMode`/`experimentKind` 与要跑的模式一致。
-4. 记录模板旧版本、修订原因、新 SHA；把最终 freeze 放仓库外，计算其文件字节 SHA 并离线钉住。
-5. `git status --porcelain` 必须为空，否则 gate 拒绝。
+4. 同家族模式必须填 `independenceMode=SAME_FAMILY_WITH_EXTERNAL_FACT_REVIEW`、授权证据路径/SHA、`externalFactReview`；缺少任一项 gate 拒绝。严格跨家族模式填 `CROSS_FAMILY_INDEPENDENT`，不得混用。
+5. 复用 M2 Key 时如实填 `credentialSeparation=SHARED_WITH_GENERATION`、false/false；独立 Key 才可填 true/true。
+6. 记录模板旧版本、修订原因、新 SHA；把最终 freeze 放仓库外，计算其文件字节 SHA 并离线钉住。
+7. `git status --porcelain` 必须为空，否则 gate 拒绝。
 
 `freeze-sha` 是**文件字节的 SHA-256**，不是 git commit；两者都要冻结。正式命令用 `--freeze-sha` 传入。
 
 ## 6. 正式主实验（未授权前禁止）
 
-前置：freeze 已由独立批准者签署；题面/manifest/V 集在仓库外；三把 Key 已由凭据脚本注入；预算书面批准；pilot 已校准；工作树干净；独立运行者执行。
+前置：freeze 已由独立批准者签署；题面/manifest/V 集在仓库外；OpenAI/DeepSeek Key 已由凭据脚本注入；预算书面批准；pilot 已校准；工作树干净；独立运行者执行。
 
 命令形状（预算以最终批准为准）：
 
 ```powershell
 corepack pnpm --filter @jiuxiao/api l4d:run -- `
-  --freeze D:\jx-l4d-private\L4D-FREEZE-v3.json `
+  --freeze D:\jx-l4d-private\L4D6-FREEZE-v4.json `
   --freeze-sha <FROZEN_FILE_SHA256> `
   --spend-ledger D:\jx-narrative-l4d-run-input-20261130\L4D3-SPEND-LEDGER.json `
   --taskset D:\jx-narrative-l4d-run-input-20261130\taskset.json `
@@ -188,17 +218,19 @@ corepack pnpm --filter @jiuxiao/api l4d:run -- `
   --auditor-config docs/research/jx-narrative-l4d\L4D-AUDITOR-CANDIDATE.json `
   --vdev D:\jx-narrative-l4d-holdout-20261130\05-语义审查验证集\V-dev.json `
   --vfinal D:\jx-narrative-l4d-holdout-20261130\05-语义审查验证集\V-final.json `
-  --out D:\jx-l4d-private\run-main-l4d3-01 `
+  --out D:\jx-l4d-private\run-main-l4d6-01 `
   --mode main --arms A,B,C --samples 1 `
   --max-output 8192 --max-prompt 80000 --seed 20261130 `
   --max-cost UNLIMITED `
-  --runtime-audit-budget 2.5 --evaluation-audit-budget 2.5 `
+  --google-budget 5 `
+  --runtime-audit-budget 20 --evaluation-audit-budget 30 `
   --max-calls 660 --generation-calls 300 `
   --runtime-audit-calls 180 --evaluation-audit-calls 180 `
   --operator <independent-operator>
 ```
 
-- `--max-cost UNLIMITED` 表示总金额不设上限（DeepSeek 金额不限），但 provider 上限仍由 M1 ¥5、Gemini ¥5 与调用上限强制。
+- `--max-cost UNLIMITED` 表示总金额不设上限（DeepSeek 金额不限），但 provider 上限仍由 M1 ¥5、Google 历史 ¥5（0 次正式调用）与调用上限强制。
+- `--google-budget 5` 只保留历史三供应商账本；不得新增 Google 请求。若冻结文件把 Google 设为 0，则按冻结文件执行并同步账本，不能一半 0 一半 5。
 - `--generation-budget` 省略即 `null`；若要给生成阶段设上限，显式传入正数。
 - 任何 gate 错误在首个 transport 前抛出；不会“先跑一半再发现 freeze 不对”。
 - 需要只验门禁、不创建 journal、不发请求时，在同一条命令追加 `--dry-run true`；没有独立的 gate CLI。
@@ -213,8 +245,9 @@ corepack pnpm --filter @jiuxiao/api l4d:run -- `
 --taskset ...\reserve-tasks.json
 --taskset-manifest ...\reserve-manifest.json
 --spend-ledger D:\jx-narrative-l4d-run-input-20261130\L4D3-SPEND-LEDGER.json
---max-cost 2 --runtime-audit-budget 0.6 --evaluation-audit-budget 0.6
---max-calls 80 --generation-calls 40 --runtime-audit-calls 20 --evaluation-audit-calls 20
+--google-budget 5
+--max-cost 10 --runtime-audit-budget 5 --evaluation-audit-budget 7
+--max-calls 120 --generation-calls 72 --runtime-audit-calls 24 --evaluation-audit-calls 36
 ```
 
 pilot 只校准 token、repair 率、延迟、失败率；结果不进入正式主统计。不得用正式 24 题做 pilot。
@@ -239,7 +272,7 @@ pilot 只校准 token、repair 率、延迟、失败率；结果不进入正式�
 3. `freezeScores` 冻结 packet SHA + 两个评分文件 SHA。
 4. 揭盲前 `unblind` 校验 SHA；改分/改包即拒绝。
 5. 揭盲输出仓库外；公开报告只写聚合与匿名样本。
-6. ITT：失败/空正文/repair 失败/缺失评阅按预注册 v3 计数，不得删分母。
+6. ITT：失败/空正文/repair 失败/缺失评阅按预注册 v3.3 计数，不得删分母。
 7. GLM 5.4 已参与本轮出题，不担任正式独立文学评阅者；参与 L4c 创作、候选融合、题面设计的会话不得冒充独立盲评。
 
 ## 9. 运行后必须报告
@@ -255,10 +288,13 @@ pilot 只校准 token、repair 率、延迟、失败率；结果不进入正式�
 
 ## 10. 恢复入口
 
-- 当前交接：`docs/research/jx-narrative-l4d/L4D3-HANDOFF.md`
-- L4d.3 工程报告：`docs/research/jx-narrative-l4d/L4D3-ENGINEERING-REPORT.md`
-- 预注册 v3：`docs/research/jx-narrative-l4d/L4D-PREREGISTRATION.md`
-- 成本：`docs/research/jx-narrative-l4d/L4D-COST-BUDGET.md`
+- 当前交接：`docs/research/jx-narrative-l4d/L4D6-HANDOFF.md`
+- L4d.3 工程报告：`docs/research/jx-narrative-l4d/L4D3-ENGINEERING-REPORT.md`（历史）
+- 预注册 v3.3：`docs/research/jx-narrative-l4d/L4D-PREREGISTRATION.md`
+- 成本 v5：`docs/research/jx-narrative-l4d/L4D-COST-BUDGET.md`
+- Auditor 验证：`docs/research/jx-narrative-l4d/L4D-AUDITOR-VALIDATION.md`
+- 外部事实复核：`docs/research/jx-narrative-l4d/L4D6-INDEPENDENT-FACT-REVIEW.md`
+- 修订记录：`docs/research/jx-narrative-l4d/L4D6-REVISION-RECORD.md`
 - 扩展计划：`docs/research/jx-narrative-l4d/L4D-DEEPSEEK-EXTENSION-PLAN.md`
 - 冻结模板：`docs/research/jx-narrative-l4d/L4D-FORMAL-CONFIG-TEMPLATE.json`
 - PR #142：`https://github.com/L-core-dev-team/Nine-cloud/pull/142`

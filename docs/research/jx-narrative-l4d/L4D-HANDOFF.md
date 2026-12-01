@@ -1,6 +1,7 @@
 # L4d 交接与恢复断点
 
 > 更新时间：2026-11-30（Asia/Shanghai）
+> **2026-12-01 更新：本文件是 L4d.0/.2 历史交接。当前状态以 [`L4D6-HANDOFF.md`](L4D6-HANDOFF.md) 为准；Gemini 已停止，auditor 改为 DeepSeek V4 Pro 同家族模式。**
 > L4d.2 状态：独立题库已接收并私有适配；T1–T6 门禁已修复并跑负例；仍停在 **API 凭据 + 预算授权 + 独立运行者/批准者入口**。
 > 最新交接：[`L4D2-HANDOFF.md`](L4D2-HANDOFF.md)；本轮报告：[`L4D2-INTEGRATION-REPORT.md`](L4D2-INTEGRATION-REPORT.md)；准入审计：[`L4D2-ADMISSION-AUDIT.md`](L4D2-ADMISSION-AUDIT.md)。
 > 本阶段没有发起任何真实付费调用。

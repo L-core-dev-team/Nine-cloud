@@ -333,7 +333,26 @@ async function readState(path: string): Promise<L4dSpendLedgerState> {
 async function writeState(path: string, state: L4dSpendLedgerState): Promise<void> {
   const temp = `${path}.${process.pid}.${Date.now()}.tmp`;
   await writeFile(temp, JSON.stringify(state, null, 2) + '\n', 'utf8');
-  await rename(temp, path);
+  // On Windows a concurrent reader can briefly hold the destination open and
+  // make rename fail with EPERM/EACCES/EBUSY. The write lock serialises writers,
+  // but readers do not take that lock; retry the atomic replace instead of
+  // turning a transient file-visibility race into a NOT_SENT call.
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      await rename(temp, path);
+      return;
+    } catch (error) {
+      if (!isTransientRenameError(error) || attempt >= 100) {
+        await unlink(temp).catch(() => undefined);
+        throw error;
+      }
+      await new Promise(resolve => setTimeout(resolve, 20));
+    }
+  }
+}
+
+function isTransientRenameError(error: unknown): boolean {
+  return isNodeError(error) && (error.code === 'EPERM' || error.code === 'EACCES' || error.code === 'EBUSY');
 }
 
 async function withLock<T>(path: string, action: () => Promise<T>): Promise<T> {

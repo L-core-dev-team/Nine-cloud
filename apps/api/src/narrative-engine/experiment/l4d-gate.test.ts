@@ -27,7 +27,12 @@ function fixture(): { freeze: L4dFormalFreeze; actual: L4dFormalActual } {
     baseUrl: 'https://example.invalid/v1beta', keyEnv: 'NARRATIVE_KEY_TEST_AUD', maxOutputTokens: 800,
     temperature: 0, topP: null,
     price,
-    independentBilling: true as const, separateCredential: true as const,
+    independenceMode: 'CROSS_FAMILY_INDEPENDENT' as const,
+    independenceVersion: 'l4d6-auditor-independence-v1' as const,
+    logicalClientIsolation: true as const,
+    roleLedgerId: 'auditor',
+    credentialSeparation: 'INDEPENDENT' as const,
+    independentBilling: true, separateCredential: true,
   };
   const budget = {
     currency: 'CNY' as const, totalCny: null, totalUnlimited: true, generationCny: null, runtimeAuditCny: 2, evaluationAuditCny: 3,
@@ -35,11 +40,12 @@ function fixture(): { freeze: L4dFormalFreeze; actual: L4dFormalActual } {
     maxCalls: { total: 100, generation: 36, runtimeAudit: 24, evaluationAudit: 36 },
   };
   const freeze: L4dFormalFreeze = {
-    schemaVersion: 'jx-narrative-l4d-freeze-v3', status: 'FROZEN_BEFORE_LIVE', freezeId: 'fixture-freeze',
+    schemaVersion: 'jx-narrative-l4d-freeze-v4', status: 'FROZEN_BEFORE_LIVE', freezeId: 'fixture-freeze',
     frozenAt: '2026-11-30T00:00:00.000Z', operator: 'operator', approvedBy: 'approver', approvedAt: '2026-11-30T00:00:00.000Z',
     runMode: 'PILOT', experimentKind: 'RESERVE_3', tasksetId: 'fixture', tasksetFileSha256: H('1'),
     tasksetCanonicalSha256: H('2'), tasksetManifestSha256: H('3'), tasksetTaskCount: 3,
     tasksetDisclosure: 'PRIVATE', adoptionEligible: false,
+    evidenceTier: 'CROSS_FAMILY_INDEPENDENT', adoptionCondition: 'NONE',
     code: {
       commit: 'a'.repeat(40), branch: 'narrative/jx-narrative-l4d', worktreeCleanRequired: true,
       promptTemplatePath: 'apps/api/src/narrative-engine/prompt.ts', promptTemplateSha256: H('4'),
@@ -60,7 +66,61 @@ function fixture(): { freeze: L4dFormalFreeze; actual: L4dFormalActual } {
     runnerSourceSha256: freeze.code.runnerSourceSha256, models, auditor, arms: freeze.arms, samples: freeze.samples, seed: freeze.seed,
     maxOutputTokens: freeze.maxOutputTokens, maxPromptChars: freeze.maxPromptChars, budget,
     vdevSha256: freeze.auditorValidation.vdevSha256, vfinalSha256: freeze.auditorValidation.vfinalSha256,
+    evidenceTier: freeze.evidenceTier, adoptionCondition: freeze.adoptionCondition,
   };
+  return { freeze, actual };
+}
+
+function sameFamilyFixture(): { freeze: L4dFormalFreeze; actual: L4dFormalActual } {
+  const { freeze, actual } = fixture();
+  freeze.models = [freeze.models[0]!, { ...freeze.models[1]!, family: 'deepseek', provider: 'deepseek', model: 'deepseek-flash' }];
+  freeze.auditor = {
+    ...freeze.auditor,
+    model: 'deepseek-v4-pro',
+    modelVersion: 'DeepSeek-V4-Pro-0813',
+    family: 'deepseek',
+    provider: 'deepseek',
+    budget: providerBudget(null, true),
+    protocol: 'openai-chat',
+    baseUrl: 'https://api.deepseek.com',
+    keyEnv: 'NARRATIVE_KEY_L4D_M2',
+    maxOutputTokens: 8192,
+    thinking: 'enabled',
+    reasoning: 'high',
+    responseFormat: 'json_object',
+    maxTokensField: 'max_tokens',
+    independenceMode: 'SAME_FAMILY_WITH_EXTERNAL_FACT_REVIEW',
+    credentialSeparation: 'SHARED_WITH_GENERATION',
+    credentialSharedWith: 'M2',
+    independentBilling: false,
+    separateCredential: false,
+    authorization: {
+      authorizedBy: 'project-owner',
+      authorizedAt: '2026-12-01T00:00:00.000Z',
+      scope: 'DEEPSEEK_AUDITOR_REPLACEMENT_L4D6',
+      basis: 'RECORDED_FROM_PROJECT_OWNER_COMMAND',
+      evidencePath: 'D:\\private\\L4D6-AUTHORIZATION.md',
+      evidenceSha256: H('a'),
+    },
+    externalFactReview: {
+      required: true,
+      reviewerFamilyConstraint: 'NON_DEEPSEEK',
+      coverage: 'ALL_144',
+      severeViolationCoverage: true,
+      majorDisagreementCoverage: true,
+      safetyRiskCoverage: true,
+      randomNegativeSample: true,
+      completionStatus: 'PLANNED',
+    },
+  };
+  freeze.budget.providers.deepseek = providerBudget(null, true);
+  freeze.evidenceTier = 'SAME_FAMILY_SEMANTIC_PLUS_EXTERNAL_FACT_REVIEW';
+  freeze.adoptionCondition = 'EXTERNAL_FACT_REVIEW_REQUIRED';
+  actual.models = freeze.models;
+  actual.auditor = freeze.auditor;
+  actual.budget = freeze.budget;
+  actual.evidenceTier = freeze.evidenceTier;
+  actual.adoptionCondition = freeze.adoptionCondition;
   return { freeze, actual };
 }
 
@@ -105,6 +165,37 @@ describe('L4d formal freeze gate', () => {
     const same = { ...freeze.auditor, family: freeze.models[0]!.family };
     freeze.auditor = same;
     actual.auditor = same;
+    expect(verifyFormalFreeze(freeze, actual)).toContain('AUDITOR_NOT_INDEPENDENT_FAMILY');
+  });
+
+  it('accepts an explicitly authorized same-family pilot with external fact review', () => {
+    const { freeze, actual } = sameFamilyFixture();
+    expect(verifyFormalFreeze(freeze, actual)).toEqual([]);
+  });
+
+  it.each([
+    ['missing authorization', (f: L4dFormalFreeze) => { delete f.auditor.authorization; }, 'AUDITOR_AUTHORIZATION_REQUIRED'],
+    ['operator self-authorizes', (f: L4dFormalFreeze) => { f.auditor.authorization!.authorizedBy = f.operator; }, 'AUDITOR_AUTHORIZER_MUST_BE_INDEPENDENT'],
+    ['missing external fact review', (f: L4dFormalFreeze) => { delete f.auditor.externalFactReview; }, 'EXTERNAL_FACT_REVIEW_REQUIRED'],
+    ['shared key falsely called separate', (f: L4dFormalFreeze) => { f.auditor.separateCredential = true; }, 'AUDITOR_SHARED_CREDENTIAL_FALSE_CLAIM'],
+    ['provider identity spoof', (f: L4dFormalFreeze) => { f.auditor.provider = 'google'; }, 'AUDITOR_PROVIDER'],
+    ['model identity spoof', (f: L4dFormalFreeze) => { f.auditor.model = 'deepseek-flash'; }, 'AUDITOR_MODEL'],
+    ['evidence tier mismatch', (f: L4dFormalFreeze) => { f.evidenceTier = 'CROSS_FAMILY_INDEPENDENT'; }, 'AUDITOR_EVIDENCE_TIER_MISMATCH'],
+    ['pilot runtime audit inflated to 288-style count', (f: L4dFormalFreeze) => { f.plan.runtimeAuditCallsEstimate = 18; }, 'PILOT_PLAN_RUNTIME_AUDITS'],
+  ])('rejects same-family %s', (_name, mutate, code) => {
+    const { freeze, actual } = sameFamilyFixture();
+    mutate(freeze);
+    expect(verifyFormalFreeze(freeze, actual)).toContain(code);
+  });
+
+  it('rejects an unauthorized same-family auditor under the strict cross-family mode', () => {
+    const { freeze, actual } = sameFamilyFixture();
+    freeze.auditor.independenceMode = 'CROSS_FAMILY_INDEPENDENT';
+    freeze.evidenceTier = 'CROSS_FAMILY_INDEPENDENT';
+    freeze.adoptionCondition = 'NONE';
+    actual.auditor = freeze.auditor;
+    actual.evidenceTier = freeze.evidenceTier;
+    actual.adoptionCondition = freeze.adoptionCondition;
     expect(verifyFormalFreeze(freeze, actual)).toContain('AUDITOR_NOT_INDEPENDENT_FAMILY');
   });
 

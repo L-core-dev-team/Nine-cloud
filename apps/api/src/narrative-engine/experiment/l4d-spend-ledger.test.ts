@@ -65,6 +65,31 @@ describe('L4d cross-journal spend ledger', () => {
     }
   });
 
+  it('does not reset a provider cap between generation and same-provider audit roles', async () => {
+    const path = await tempPath();
+    const sharedCaps: L4dSpendCaps = {
+      currency: 'CNY',
+      totalCny: 5,
+      totalUnlimited: false,
+      providers: { deepseek: { maxCny: 1, unlimited: false } },
+    };
+    try {
+      await initSpendLedger({ path, caps: sharedCaps });
+      const generation = await openSpendLedger(path, sharedCaps);
+      const first = await generation.reserve({ provider: 'deepseek', estimateCny: 0.9, phase: 'generation' });
+      await generation.settle({ id: first.id, costCny: 0.9 });
+
+      const audit = await openSpendLedger(path, sharedCaps);
+      await expect(audit.reserve({ provider: 'deepseek', estimateCny: 0.2, phase: 'runtime-semantic-audit' }))
+        .rejects.toThrow('L4D_SPEND_LEDGER_PROVIDER_BUDGET_STOP:deepseek');
+      const state = await readSpendLedgerState(path);
+      expect(state.providers.deepseek?.spentCny).toBeCloseTo(0.9, 12);
+      expect(state.providers.deepseek?.calls).toBe(1);
+    } finally {
+      await rm(join(path, '..'), { recursive: true, force: true });
+    }
+  });
+
   it('does not let one provider consume another provider budget', async () => {
     const path = await tempPath();
     try {

@@ -1,11 +1,12 @@
 # L4d 预注册实验方案
 
-> 版本：`L4D-PREREG-v3`（2026-11-30 修订；上一版 `v2` SHA 见 [`L4D-PREREGISTRATION-V2-ARCHIVE.md`](L4D-PREREGISTRATION-V2-ARCHIVE.md)，`v1` SHA `b6acf344d125f0ab4034b305f5c99e3487ef81d03eefa7e31520130709b16e12`）
-> 本次修订只替换模型配置与研究外推边界；实验臂、题量、指标、阈值、统计方法和 ITT 规则没有放宽。修订见 [`L4D-PREREGISTRATION-REVISION.md`](L4D-PREREGISTRATION-REVISION.md)。
+> 版本：`L4D-PREREG-v3.3`（2026-12-01 修订；上一版 `v3.2` SHA 见 [`L4D-PREREGISTRATION-REVISION.md`](L4D-PREREGISTRATION-REVISION.md)，`v2` SHA 见 [`L4D-PREREGISTRATION-V2-ARCHIVE.md`](L4D-PREREGISTRATION-V2-ARCHIVE.md)，`v1` SHA `b6acf344d125f0ab4034b305f5c99e3487ef81d03eefa7e31520130709b16e12`）
+> 本次修订只替换语义 auditor 的供应商/家族、预算与证据等级，并修正原 288 次审查矩阵中的运行时计数；实验臂、题量、主要指标、阈值、统计方法和 ITT 规则没有放宽。
 > 修订发生在任何正式生成结果产生之前。本文件中的门槛、指标、统计方法在看到正式实验结果前不得下调、替换或事后追加。
-> 本阶段已完成零成本工程与真实供应商准入；**没有正式主实验数据**。2026-11-30 的 OpenAI / DeepSeek 合成短探测费用已记入跨 journal 账本。
+> 本阶段已完成 DeepSeek V4 Pro 合成夹具真实准入；**没有正式主实验数据**。2026-11-30 的 OpenAI / DeepSeek 合成短探测费用与 2026-12-01 的 L4d.6 准入费用已记入跨 journal 账本。
 > `v3.1`（2026-11-30，真实运行前）：只增加跨 journal 累计预算账本与真实准入记录；实验臂、题量、指标、阈值、统计方法和 ITT 规则不变。
 > `v3.2`（2026-11-30，L4d.5，正式数据前）：auditor 目标由 `gemini-3.1-flash-lite` 改为 `gemini-4-hydrogen`；新 Key 已通过 Google 认证，但从中国大陆出口返回 HTTP 400 `FAILED_PRECONDITION: User location is not supported for the API use.`。Hydrogen 价格使原 288 次审查在 ¥5 下不可行。**本修订没有批准任何审查缩减**；156/108 次等替代方案仍是待负责人选择的提案，只有另一次明确的预注册修订才能生效。
+> `v3.3`（2026-12-01，L4d.6，正式数据前）：项目负责人批准以 DeepSeek 官方 `deepseek-v4-pro` 替代 Gemini 语义 auditor；停止 Gemini 正式调用，不使用代理/VPN/第三方转发。DeepSeek Flash 与 Pro 同家族，因此本版把证据等级显式改为“同家族语义审查 + 非 DeepSeek 独立事实复核”，并保留原严格跨家族模式作为可选、不可混淆的另一种模式。原“288 次审查”中的运行时计数 144 是错误口径；A 臂没有运行时语义 auditor，真实计划为 **96 次运行时 + 144 次评测 = 240 次语义审查**，不是缩减 B/C 覆盖，也不是删除 A 臂。详见 §8.1–§8.4 与 [`L4D6-INDEPENDENT-FACT-REVIEW.md`](L4D6-INDEPENDENT-FACT-REVIEW.md)。
 
 ## 1. 实验问题
 
@@ -121,23 +122,19 @@
 ## 8. 成本与停止规则
 
 - 生成、repair、运行时语义审查、评测语义审查、续跑、断点恢复、额外诊断、评阅成本全部进入**同一个跨 journal 全局账本**；分项预算之和不得超过总授权，任何未知费用按“已花上限”处理并停机。
-- 分供应商账本：OpenAI 累计硬上限 **¥5**、Gemini 累计硬上限 **¥5**、DeepSeek 金额 **UNLIMITED** 但仍有批次调用上限和停止条件。不得跨供应商挪用预算；DeepSeek 的“不限金额”不等于“无限调用”。正式运行必须使用仓库外 `--spend-ledger`，先导、正式、审计与续跑共享累计金额，不能按 journal 重置。
-- 正式主实验上限：144 主生成 + ≤144 repair + 运行时/评测审查调用；总调用数硬上限 660。正式 144 场不等于只有 144 次 API 请求。
+- 分供应商账本：OpenAI 累计硬上限 **¥5**、Gemini 历史上限 **¥5（L4d.6 起停止正式调用，保留历史账本，不再新增请求）**、DeepSeek 金额 **UNLIMITED** 但仍有批次调用上限、阶段预算、实际余额检查和停止条件。不得跨供应商挪用预算；DeepSeek 的“不限金额”不等于“无限调用”。正式运行必须使用仓库外 `--spend-ledger`，先导、正式、审计与续跑共享累计金额，不能按 journal 重置。
+- 正式主实验上限：144 主生成 + ≤144 repair + 96 次运行时语义审查 + 144 次评测语义审查 = 计划 528 次请求；主实验总调用数硬上限保持 **660**。另有 V-dev 12、V-final 12、先导 18+≤18 repair+12 运行时+18 评测，均单独记账，不塞进主实验 660 上限，也不得省略。
 - 先导：**3 道备用题 × 3 臂 × 2 模型 = 18 场**（最多 18 repair，审查另计），校准平均 token、repair 率、P95 延迟与失败率，再锁定正式预算；不得从正式 24 题抽题。
 - 实际请求前核验 provider、模型版本、可用性、真实输入/输出计费、缓存计费、额度限制；服务端返回身份与冻结身份不一致即停机。
 - 任一调用费用未知、模型身份不明、预算将超、评分冻结破坏、跨臂污染：立即停机，不重试。
-- 本轮已获得项目负责人刘佑林的书面预算与实验授权；OpenAI 与 DeepSeek 已完成真实模型列表与合成短探测。Gemini 更正 Key 后认证通过，但官方 API 从中国大陆出口返回 `FAILED_PRECONDITION` 地区错误；且 Hydrogen 价格下原 288 次审查超过 ¥5。正式冻结仍须独立运行者、支持地区的真实 Hydrogen 证据、预算裁决与批准后文件 SHA，不能以授权回执替代 gate。
+- 本轮已获得项目负责人刘佑林的书面预算与实验授权；OpenAI 与 DeepSeek 已完成真实模型列表与合成短探测。L4d.5 的 Gemini 更正 Key 虽通过认证，但官方 API 从中国大陆出口返回 `FAILED_PRECONDITION` 地区错误；负责人已在 L4d.6 批准停止 Gemini 正式调用并改用 DeepSeek V4 Pro。正式冻结仍须独立运行者、真实 V-dev/V-final 证据、预算裁决与批准后文件 SHA，不能以授权回执替代 gate。
 - 全局预算、分项预算和 provider 上限必须写入 `L4D-FREEZE.json`，由 `l4d-gate.ts` 在首次网络请求前验证；只在文档写“有预算”不算门禁。
 
-### 8.1 Hydrogen 审查覆盖（待裁决，未生效）
+### 8.1 Hydrogen 审查覆盖（历史，已被 L4d.6 替代）
 
-原设计假设 Gemini 可承担 288 次审查（144 运行时 + 144 评测）。按 Hydrogen 的公开 paid tier 与保守 token 假设，288 次在 ¥5 下不可行；144 次评测审查在 1.5k 输入 / 300 输出时已约 ¥4.35，在 2.5k / 400 时约 ¥6.52。因此在任何正式数据产生前，必须由负责人明确选择：
+> 状态：**SUPERSEDED / NOT EFFECTIVE**。Gemini 正式调用已于 2026-12-01 停止；以下保留为 L4d.5 阻塞记录，不得作为当前运行依据。
 
-1. **保留 288 次**：追加 Gemini 预算，或降低其他成本但不得跨供应商挪用；预注册不变。
-2. **批准缩减**：例如 V-dev 12 + C 运行时 48 + B/C 评测 96 = 156 次，但仅在平均单次 ≤ ¥0.032 时可能落在 ¥5 内；A 不做语义审查，B/C 仍做评测审查。必须新增修订，写明 A 的语义证据缺失、三臂语义对照不再完整、统计能力下降。
-3. **暂停正式实验**：保留现有 0/18、0/144 状态，等待支持地区 egress 与预算决定。
-
-在上述选择前，`gemini-4-hydrogen` 只可用于合成夹具和 V-dev 校准，不得接收正式 24 题正文，不得创建 V-final seal，不得把探索性结果标为 `adoptionEligible=true`。任何“先跑再补预注册”的顺序都不允许。
+原设计假设 Gemini 可承担 288 次审查（144 运行时 + 144 评测）。按 Hydrogen 的公开 paid tier 与保守 token 假设，288 次在 ¥5 下不可行；144 次评测审查在 1.5k 输入 / 300 输出时已约 ¥4.35，在 2.5k / 400 时约 ¥6.52。L4d.5 曾提出保留 288、156/108 缩减或暂停三种选择；156/108 从未批准，也未写入生效预注册。
 
 ### 8.2 M2 输出预算（正式数据前的配置修正）
 
@@ -149,6 +146,66 @@ DeepSeek Flash 的正式配置保留默认 thinking。L4d.5 真实试跑发现�
 - 记录实际 reasoning/output token、延迟与费用；8192 是上限，不是每场预期输出。
 - 不得为了压成本把上限降回会耗尽推理的数值；若必须降，需在正式数据前另行预注册并说明对输出完整性的影响。
 - 该修正不改变 A/B/C 臂、题量、指标、阈值、统计方法或 auditor 阈值。
+
+### 8.3 L4d.6 Auditor 替代、证据等级与调用矩阵
+
+**替代决定**：语义 auditor 使用 DeepSeek 官方 `deepseek-v4-pro`（`DeepSeek-V4-Pro-0813`），Base URL `https://api.deepseek.com`，OpenAI-compatible Chat Completions，thinking enabled，`reasoning_effort=high`，JSON Output，`max_tokens=8192`。Gemini 正式调用停止；不使用代理/VPN/第三方 HY。
+
+**同家族限制**：DeepSeek Flash 与 DeepSeek V4 Pro 同供应商、同模型家族。不得称为跨家族独立审查；不同 Key/prompt/会话不等于家族独立；不得伪造 provider/family；不得把 Pro 判断直接当客观真值。正式证据等级固定为 `SAME_FAMILY_SEMANTIC_PLUS_EXTERNAL_FACT_REVIEW`，采用条件固定为 `EXTERNAL_FACT_REVIEW_REQUIRED`。
+
+**三层机制**：
+
+1. 确定性权威事实校验；
+2. DeepSeek V4 Pro 语义 claims；
+3. 非 DeepSeek 家族、未参与实现/出题/运行的独立事实复核；覆盖全部 144 场，至少覆盖所有严重违规、主要分歧、关键安全风险和预先冻结的 24 场随机阴性样本。
+
+**真实调用矩阵（正式主实验）**：
+
+| 角色 | 计划次数 | 说明 |
+|---|---:|---|
+| 主生成 | 144 | 24 题 × 3 臂 × 2 模型 × 1 |
+| repair 上限 | ≤144 | 每场最多 1 次；实际触发另记 |
+| 运行时语义审查 | 96 | B/C 各 24 题 × 2 模型；A 臂按定义不触发，不得为凑数改 A 臂 |
+| 评测语义审查 | 144 | 全部 144 场；A 臂也做评测审查 |
+| 计划请求合计 | 528 | 144 + 144 + 96 + 144 |
+| 主实验硬上限 | 660 | 保留既有上限；不得用未触发额度扩大实验 |
+
+**独立阶段调用**：
+
+| 阶段 | 计划次数 | 上限/说明 |
+|---|---:|---|
+| V-dev | 12 | 有限校准；真实模型验证 |
+| V-final | 12 | 最终配置冻结后一次性 sealed；不得重跑 |
+| 先导主生成 | 18 | 3 题 × 3 臂 × 2 模型 |
+| 先导 repair | ≤18 | 每场最多 1 次 |
+| 先导运行时审查 | 12 | B/C × 3 题 × 2 模型 |
+| 先导评测审查 | 18 | 全部先导场 |
+| 先导计划合计 | 66 | 18+18+12+18 |
+| L4d.6 准入（已发生） | 4 | 1 次直接合成探测 + 3 次代码路径尝试（含 2 次失败）；真实费用见 §8.4 |
+
+**口径区分**：计划覆盖、运行时实际触发、正式评测调用、验证集调用、额外独立复核、全部请求累计上限必须分别记账。主实验 660 只覆盖主实验；V-dev/V-final/先导/准入不得塞进 660 冒充“未超上限”，也不得因它们存在而扩大主实验规模。
+
+### 8.4 L4d.6 真实准入与费用
+
+- DeepSeek 官方模型列表返回 `deepseek-flash`、`deepseek-v4-pro`；目标在列。
+- 成功准入：HTTP 200，`servedModel=deepseek-v4-pro`，`finish_reason=stop`，输出 2326 tokens，推理 2233 tokens，claims 4 条，evidence 均为正文连续子句，费用 ¥0.068724，调用后余额 ¥58.49。
+- 失败准入：两次代码路径尝试分别输出 15671/8541 tokens，被 transport 以 `INVALID_PROVIDER_OUTPUT` 拒绝；实际费用 ¥0.428859 / ¥0.2318946 已入账，未删除。根因是 `max_completion_tokens` 未被 DeepSeek 用作硬上限；修复为显式 `maxTokensField="max_tokens"`。
+- 直接合成探测费用 ¥0.109908。L4d.6 准入合计 ¥0.8393856；共享账本累计（含 E4a）见 `L4D-COST-BUDGET.md`。
+- 价格按 DeepSeek 官方 CNY 峰时页保守取：未缓存输入 ¥9.0/Mtok、缓存命中 ¥0.30/Mtok、输出 ¥27.0/Mtok；不默认谷时折扣。美元快照 USD 1.32/0.044/3.96 仅作交叉核对。
+- 余额不是无限：运行前必须读取 `/user/balance`；不足即停，不自动充值。余额快照只作准入证据，不作为冻结金额。
+
+### 8.5 同家族模式的授权与不可冒充
+
+- 同家族模式必须由 `auditor.independenceMode=SAME_FAMILY_WITH_EXTERNAL_FACT_REVIEW` 显式选择，并带项目负责人命令授权记录、证据路径与 SHA；缺少授权、证据或外部复核计划的冻结文件由 gate 拒绝。
+- 若复用 M2 的 DeepSeek Key，必须登记 `credentialSeparation=SHARED_WITH_GENERATION`、`independentBilling=false`、`separateCredential=false`；不得伪称独立凭据/独立计费。
+- 原严格跨家族模式保留为 `CROSS_FAMILY_INDEPENDENT`，仍要求 auditor 家族/供应商独立、Google、预算 ≤¥5、独立计费与独立凭据；两模式不得混用证据等级。
+- 同家族结果不得冒充原严格跨家族实验；未完成独立事实复核时只能标为同家族限制候选。
+
+### 8.6 V-dev / V-final 与预算
+
+- V-dev 12 条可用于有限校准；V-final 12 条在最终 Auditor 配置冻结后由独立 Operator 一次性执行，`--sealed` + 一次性 receipt，不得反复调参。
+- Auditor 门槛不降低：hard precision ≥0.95、hard recall ≥0.90、hard false positive rate ≤0.05；同时报告样本量、置信区间、分类型错误、实际 FP/FN 与运行间一致性。
+- 正式阶段预算由冻结文件显式写入；DeepSeek 供应商金额 UNLIMITED，但运行时/评测阶段仍设保守上限（建议 20/30 CNY，按实际 token 与余额复核），任一阶段触顶即停并登记，不得静默缩减覆盖。
 
 ## 9. 采用判断
 

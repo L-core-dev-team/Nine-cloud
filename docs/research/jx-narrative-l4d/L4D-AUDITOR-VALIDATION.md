@@ -1,9 +1,10 @@
 # 独立语义 auditor 验证方案
 
-> 状态：内置夹具已冻结；独立出题者交付 V-dev 12 / V-final 12；**尚未进行真实模型验证**。2026-11-30 L4d.5 更正 Key 后认证通过，但中国大陆出口返回 HTTP 400 `FAILED_PRECONDITION: User location is not supported for the API use.`；V-dev/V-final 仍阻塞，且 Hydrogen 价格下 ¥5 不足以覆盖原 288 次审查。不得用 DeepSeek 自审替代。
-> live 运行必须传 `--spend-ledger`，与先导/正式共享 Gemini ¥5 累计上限；任何审查缩减必须先预注册。
+> 状态：内置夹具已冻结；独立出题者交付 V-dev 12 / V-final 12。2026-12-01 L4d.6 已改用 DeepSeek 官方 `deepseek-v4-pro` 作为语义 auditor；合成夹具真实准入通过，**V-dev/V-final 真实运行仍未开始**。DeepSeek Flash 与 DeepSeek V4 Pro 同供应商、同模型家族，因此本阶段不再声称跨家族独立语义审查；非 DeepSeek 家族的独立事实复核是文学采用的前置条件。
+> live 运行必须传 `--spend-ledger`，与先导/正式共享同一供应商累计账本。DeepSeek 金额授权为 UNLIMITED，但每次运行仍有调用上限、阶段预算和实际余额停止条件；任何审查缩减必须先预注册。
 > 内置夹具报告：[`evidence/auditor-fixture-report.json`](evidence/auditor-fixture-report.json)。
 > 独立 V 集：`D:\jx-narrative-l4d-holdout-20261130\05-语义审查验证集\V-dev.json`、`V-final.json`（仓库外，不入库）。
+> 真实准入证据：`D:\jx-narrative-l4d-l4d6-20261201\deepseek-pro-code-path-admission.json`（合成夹具，非留出题）。
 
 ## 1. 目标
 
@@ -113,7 +114,7 @@ soft 指标单独报告，不与 hard 混池；合法框架上的 soft advisory 
 ## 7. 真实模型验证流程
 
 1. 冻结本验证集 SHA；验证期间不得增删用例或改预期标签。V-dev 与 V-final 必须分开：V-dev 只用于有限调试，V-final 只在 auditor 配置冻结后跑一次。
-2. 使用独立于生成模型的 auditor 模型与独立 API Key；每次调用走独立 recorder 与独立预算。L4d.5 目标为 `gemini-4-hydrogen`（Google 家族，与 OpenAI/DeepSeek 生成模型不同），具体配置与阈值见 `L4D-AUDITOR-CANDIDATE.json`；若最低成本模型达不到本文件 §5 的预注册门槛，报告失败并停，不得降低阈值。
+2. 使用独立逻辑客户端、独立请求上下文、独立 recorder 和角色级账本；优先独立 API Key。L4d.6 目标为 `deepseek-v4-pro`（DeepSeek 家族，与 M2 同家族；与 M1 OpenAI 不同家族），具体配置见 `L4D-AUDITOR-CANDIDATE.json`。若最低成本模型达不到本文件 §5 的预注册门槛，报告失败并停，不得降低阈值。若只能复用 M2 的 DeepSeek Key，必须登记 `credentialSeparation=SHARED_WITH_GENERATION`，不得声称独立凭据或独立计费账户。
 3. 运行两次（建议不同日期/不同实例），保存每次 claims、violations、原始响应 hash、usage、费用。V-dev 可跑两次；V-final 只跑一次 sealed，不得用 V-final 反复调参。
 4. 由不参与实现的人核对所有 FP/FN 样本；不得只看汇总。
 5. 输出：
@@ -140,3 +141,43 @@ soft 指标单独报告，不与 hard 混池；合法框架上的 soft advisory 
 - 真实 FP/FN 样本尚未产生；
 - V-final 独立评估者/运行者未指定；
 - 不得把夹具 1.0 或 V-dev 的 oracle 夹具 TP=0/FN=7 写成“auditor 已验证”。
+
+## 10. L4d.6 同家族替代的证据等级（2026-12-01）
+
+### 10.1 真实准入结果
+
+- 模型列表：`GET https://api.deepseek.com/models` 返回 `deepseek-flash`、`deepseek-v4-pro`；目标在列。
+- 真实调用：`POST https://api.deepseek.com/chat/completions`，请求 `deepseek-v4-pro`，thinking enabled，`reasoning_effort=high`，`response_format={"type":"json_object"}`，`max_tokens=8192`。
+- 响应：HTTP 200，`servedModel=deepseek-v4-pro`，`finish_reason=stop`，`usage.outputTokens=2326`，`reasoningTokens=2233`，`cacheHitTokens=0`，内容非空，claims 可解析，4 条 claims，evidence 均为正文连续子串。
+- 费用：¥0.068724；调用后余额 ¥58.49。
+- 失败记录：前两次代码路径准入分别因 `max_completion_tokens` 未被 DeepSeek 限流、输出 15671/8541 tokens 而被 transport 拒绝；实际费用 ¥0.428859 / ¥0.2318946 已进入共享账本，未删除。修复为显式 `maxTokensField="max_tokens"` 后才通过。
+
+### 10.2 同家族限制
+
+- `deepseek-flash` 与 `deepseek-v4-pro` 同供应商、同模型家族；不得称为跨家族独立审查。
+- 不同 Key、不同 prompt、不同会话不等于家族独立。
+- 不得把 provider/family 伪造成 Google 或其他第三方。
+- 不得把 DeepSeek Pro 的判断直接定义为客观事实真值。
+- 同家族相关误差不得假定为零；必须报告同家族限制。
+
+### 10.3 三层机制
+
+1. 确定性权威事实校验：九霄世界状态、规则、行动结果、资源变化、知识边界和可见性契约。
+2. DeepSeek V4 Pro 语义 auditor：独立抽取可核验 claims，处理梦境、回忆、传闻、不可靠叙述、隐喻、玩家自主权和人物知识边界。
+3. 非 DeepSeek 家族独立事实复核：见 [`L4D6-INDEPENDENT-FACT-REVIEW.md`](L4D6-INDEPENDENT-FACT-REVIEW.md)。复核者不得参与实现、出题或运行，匿名依据权威状态及正文证据复核。
+
+### 10.4 验证门槛不变
+
+- hard precision ≥ 0.95；
+- hard recall ≥ 0.90；
+- hard false positive rate ≤ 0.05；
+- 至少 2 次独立运行，报告全部结果、样本量、置信区间、分类型错误、实际 FP/FN 与运行间一致性；
+- 不得只报告最好的一次；
+- V-dev 可有限校准；V-final 在最终 Auditor 配置冻结后由独立 Operator 一次性执行。
+
+### 10.5 采用限制
+
+- 正式 144 场的语义结果只能标记为“同家族语义审查 + 外部事实复核”证据。
+- 若外部事实复核未完成，只能形成具有同家族限制的实验候选，不得宣称原跨家族独立语义审查要求已经满足。
+- 外部复核优先覆盖全部 144 场；至少覆盖所有严重违规、主要分歧、关键安全风险，并保留预先冻结的随机阴性样本。
+- 主要事实指标的证据来源、复核覆盖和裁决规则必须在正式数据产生前冻结。

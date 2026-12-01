@@ -1,7 +1,7 @@
 /**
  * L4d experiment CLI.
  *
- * Mock mode is zero-cost. Formal/pilot/long mode requires a frozen v3 manifest,
+ * Mock mode is zero-cost. Formal/pilot/long mode requires a frozen v4 manifest,
  * an externally pinned freeze SHA, a manifest, V-dev/V-final hashes, explicit
  * budgets and a clean worktree. The gate runs before any provider transport.
  */
@@ -111,13 +111,20 @@ async function runFormal(): Promise<void> {
     | { models: (L4dModel & { family: string; servedModel: string })[]; auditor?: L4dAuditorConfig & { price?: L4dPrice; family: string; provider: string; budget: L4dFreezeProviderBudget } };
   const modelsRaw = Array.isArray(modelsDocument) ? modelsDocument : modelsDocument.models;
   const auditorDocument = JSON.parse(await readFile(resolve(repoRoot, required('auditor-config')), 'utf8')) as
-    | (L4dAuditorConfig & { price?: L4dPrice; family: string; provider: string; budget: L4dFreezeProviderBudget })
-    | { auditor: L4dAuditorConfig & { price?: L4dPrice; family: string; provider: string; budget: L4dFreezeProviderBudget } };
-  const auditorRaw = 'auditor' in auditorDocument ? auditorDocument.auditor : auditorDocument;
+    | (L4dAuditorConfig & Partial<L4dFreezeAuditor> & { price?: L4dPrice })
+    | { auditor: L4dAuditorConfig & Partial<L4dFreezeAuditor> & { price?: L4dPrice } };
+  const auditorRaw = ('auditor' in auditorDocument ? auditorDocument.auditor : auditorDocument) as
+    L4dAuditorConfig & Partial<L4dFreezeAuditor> & { price?: L4dPrice };
   if (!auditorRaw.price) throw new Error('L4D_AUDITOR_PRICE_REQUIRED');
   if (!auditorRaw.family?.trim()) throw new Error('L4D_AUDITOR_FAMILY_REQUIRED');
   if (!auditorRaw.provider?.trim()) throw new Error('L4D_AUDITOR_PROVIDER_REQUIRED');
   if (!auditorRaw.budget) throw new Error('L4D_AUDITOR_BUDGET_REQUIRED');
+  for (const key of ['independenceMode', 'independenceVersion', 'credentialSeparation'] as const) {
+    if (!auditorRaw[key]) throw new Error(`L4D_AUDITOR_INDEPENDENCE_REQUIRED:${key}`);
+  }
+  if (typeof auditorRaw.independentBilling !== 'boolean' || typeof auditorRaw.separateCredential !== 'boolean') {
+    throw new Error('L4D_AUDITOR_BILLING_DECLARATION_REQUIRED');
+  }
   if (!Array.isArray(modelsRaw) || modelsRaw.length !== 2) throw new Error('L4D_MODEL_COUNT');
   for (const model of modelsRaw) {
     if (!model.provider?.trim()) throw new Error('L4D_MODEL_PROVIDER_REQUIRED');
@@ -127,9 +134,9 @@ async function runFormal(): Promise<void> {
   const auditor: L4dFreezeAuditor = {
     model: auditorRaw.model,
     modelVersion: auditorRaw.modelVersion,
-    family: auditorRaw.family,
-    provider: auditorRaw.provider,
-    budget: auditorRaw.budget,
+    family: auditorRaw.family!,
+    provider: auditorRaw.provider!,
+    budget: auditorRaw.budget!,
     protocol: auditorRaw.protocol,
     baseUrl: auditorRaw.baseUrl,
     keyEnv: auditorRaw.keyEnv,
@@ -139,14 +146,40 @@ async function runFormal(): Promise<void> {
     ...(auditorRaw.reasoning ? { reasoning: auditorRaw.reasoning } : {}),
     ...(auditorRaw.thinking ? { thinking: auditorRaw.thinking } : {}),
     ...(auditorRaw.thinkingLevel ? { thinkingLevel: auditorRaw.thinkingLevel } : {}),
-    price: normalizePrice(auditorRaw.price),
-    independentBilling: true,
-    separateCredential: true,
+    ...(auditorRaw.responseFormat ? { responseFormat: auditorRaw.responseFormat } : {}),
+    ...(auditorRaw.maxTokensField ? { maxTokensField: auditorRaw.maxTokensField } : {}),
+    price: normalizePrice(auditorRaw.price!),
+    independenceMode: auditorRaw.independenceMode!,
+    independenceVersion: auditorRaw.independenceVersion!,
+    logicalClientIsolation: true,
+    roleLedgerId: auditorRaw.roleLedgerId ?? 'auditor',
+    credentialSeparation: auditorRaw.credentialSeparation!,
+    ...(auditorRaw.credentialSharedWith ? { credentialSharedWith: auditorRaw.credentialSharedWith } : {}),
+    independentBilling: auditorRaw.independentBilling!,
+    separateCredential: auditorRaw.separateCredential!,
+    ...(auditorRaw.authorization ? { authorization: auditorRaw.authorization } : {}),
+    ...(auditorRaw.externalFactReview ? { externalFactReview: auditorRaw.externalFactReview } : {}),
   };
-  const providerBudgets = {
-    ...Object.fromEntries(models.map(model => [model.provider, model.budget])),
-    [auditor.provider]: auditor.budget,
+  const providerBudgets: Record<string, L4dFreezeProviderBudget> = {};
+  const setProviderBudget = (provider: string, next: L4dFreezeProviderBudget): void => {
+    const prior = providerBudgets[provider];
+    if (prior && JSON.stringify(prior) !== JSON.stringify(next)) {
+      throw new Error(`L4D_PROVIDER_BUDGET_CONFLICT:${provider}`);
+    }
+    providerBudgets[provider] = next;
   };
+  for (const model of models) setProviderBudget(model.provider, model.budget);
+  setProviderBudget(auditor.provider, auditor.budget);
+  if (!providerBudgets.google) {
+    const googleCap = Number(value('google-budget') ?? '5');
+    const googleCallsRaw = value('google-calls');
+    if (!Number.isFinite(googleCap) || googleCap <= 0 || googleCap > 5) throw new Error('L4D_GOOGLE_BUDGET_INVALID');
+    setProviderBudget('google', {
+      maxCny: googleCap,
+      maxCalls: googleCallsRaw === undefined ? null : Number(googleCallsRaw),
+      unlimited: false,
+    });
+  }
 
   const seed = parseInteger('seed');
   const samples = parseInteger('samples', 1);
@@ -202,6 +235,12 @@ async function runFormal(): Promise<void> {
     budget,
     vdevSha256,
     vfinalSha256,
+    evidenceTier: auditor.independenceMode === 'SAME_FAMILY_WITH_EXTERNAL_FACT_REVIEW'
+      ? 'SAME_FAMILY_SEMANTIC_PLUS_EXTERNAL_FACT_REVIEW'
+      : 'CROSS_FAMILY_INDEPENDENT',
+    adoptionCondition: auditor.independenceMode === 'SAME_FAMILY_WITH_EXTERNAL_FACT_REVIEW'
+      ? 'EXTERNAL_FACT_REVIEW_REQUIRED'
+      : 'NONE',
   };
   const gateErrors = verifyFormalFreeze(freeze, actual);
   if (gateErrors.length) throw new Error(`L4D_FORMAL_GATE_REJECTED:${gateErrors.join(',')}`);
@@ -244,8 +283,8 @@ async function runFormal(): Promise<void> {
     auditorProvider: auditor.provider,
     formalGate: () => gateErrors,
     sharedSpendLedger,
-    runtimeAuditorFactory: ({ recorder }) => createModelSemanticAuditor({ config: auditorRaw, env: process.env, recorder }),
-    evaluationAuditorFactory: ({ recorder }) => createModelSemanticAuditor({ config: auditorRaw, env: process.env, recorder }),
+    runtimeAuditorFactory: ({ recorder }) => createModelSemanticAuditor({ config: { ...auditorRaw, auditRole: 'runtime' }, env: process.env, recorder }),
+    evaluationAuditorFactory: ({ recorder }) => createModelSemanticAuditor({ config: { ...auditorRaw, auditRole: 'evaluation' }, env: process.env, recorder }),
     ...(longTracks ? { longTracks } : {}),
   });
   console.log(JSON.stringify({ status: result.journal.status, mode: modeArg, rows: Object.keys(result.journal.rows).length, costs: result.journal.costs, outDir, freezeSha, gateErrors: [] }, null, 2));
