@@ -42,7 +42,7 @@ export type ParsedFile = { kind: 'card' | 'worldbook' | 'attachment'; format: st
 const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 function pngDocument(bytes: Buffer): Record<string, unknown> {
   if (!bytes.subarray(0, 8).equals(signature)) throw new CardError('INVALID_PNG');
-  let offset = 8, chunks = 0, ended = false, imageData = false;
+  let offset = 8, chunks = 0, ended = false, imageBytes = 0, imageChunksClosed = false, seenImageChunk = false;
   const cards = new Map<string, Buffer>();
   while (offset < bytes.length) {
     if (++chunks > 2048 || offset + 12 > bytes.length) throw new CardError('INVALID_PNG');
@@ -51,7 +51,14 @@ function pngDocument(bytes: Buffer): Record<string, unknown> {
     const type = bytes.toString('ascii', offset + 4, offset + 8), data = bytes.subarray(offset + 8, end - 4);
     if (crc32(bytes.subarray(offset + 4, end - 4)) !== bytes.readUInt32BE(end - 4)) throw new CardError('PNG_CRC');
     if (chunks === 1 && (type !== 'IHDR' || size !== 13 || data.readUInt32BE(0) === 0 || data.readUInt32BE(4) === 0)) throw new CardError('INVALID_PNG');
-    if (type === 'IDAT') imageData = true;
+    if (type === 'IHDR' && chunks !== 1) throw new CardError('INVALID_PNG');
+    if (type === 'IDAT') {
+      if (imageChunksClosed) throw new CardError('INVALID_PNG');
+      seenImageChunk = true;
+      imageBytes += size;
+    } else if (seenImageChunk) {
+      imageChunksClosed = true;
+    }
     if (type === 'tEXt') {
       const separator = data.indexOf(0), key = data.subarray(0, separator).toString('latin1');
       if (separator > 0 && (key === 'chara' || key === 'ccv3')) {
@@ -62,7 +69,7 @@ function pngDocument(bytes: Buffer): Record<string, unknown> {
     offset = end;
     if (type === 'IEND') { if (size || offset !== bytes.length) throw new CardError('INVALID_PNG'); ended = true; break; }
   }
-  if (!ended || !imageData) throw new CardError('INVALID_PNG');
+  if (!ended || !imageBytes) throw new CardError('INVALID_PNG');
   const content = cards.get('ccv3') ?? cards.get('chara');
   if (!content) throw new CardError('PNG_CARD_METADATA_NOT_SUPPORTED');
   const parsed = json(content);

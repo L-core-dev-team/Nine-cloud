@@ -145,6 +145,9 @@ jobs:
           node tests/integration/card-real-play.mjs
       - name: Verify card entry mounting capability (mock API browser display)
         run: node tests/e2e/card-availability.cjs
+      - name: Verify card session outage recovery and group selection
+        timeout-minutes: 3
+        run: node --test tests/e2e/card-session-outage.cjs
       # This name is part of write-closeout-packets.mjs's evidence contract.
       - name: Run pnpm test:e2e
         timeout-minutes: 20

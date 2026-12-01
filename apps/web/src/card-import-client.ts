@@ -33,14 +33,18 @@ export class CardImportClient {
   constructor(readonly owner: string, readonly signal?: AbortSignal) { if (!owner.trim()) throw new Error('AUTH_REQUIRED'); }
   private async request(path: string, method = 'GET', body?: unknown, kind: 'json' | 'empty' | 'binary' = 'json'): Promise<unknown> {
     const deadline = AbortSignal.timeout(35_000);
+    const signal = this.signal ? AbortSignal.any([deadline, this.signal]) : deadline;
     const response = await fetch(apiRequestUrl(`/api/card-import${path}`), {
-      method, credentials: 'include', cache: 'no-store', signal: this.signal ? AbortSignal.any([deadline, this.signal]) : deadline,
+      method, credentials: 'include', cache: 'no-store', signal,
       headers: { 'x-jiuxiao-account': this.owner, ...(body === undefined ? {} : { 'content-type': 'application/json' }) },
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     });
-    const identity = await fetch(apiRequestUrl('/api/auth/session'), {credentials:'include',cache:'no-store',...(this.signal?{signal:this.signal}:{})});
+    const identity = await fetch(apiRequestUrl('/api/auth/session'), {credentials:'include',cache:'no-store',signal});
     const current = identity.ok ? await identity.json() as {account?:{id?:string}} : null;
-    if(current?.account?.id !== this.owner) throw new CardHttpError(401,'ACCOUNT_MISMATCH');
+    if (current?.account?.id !== this.owner) {
+      // A write may already have committed before this separate identity check.
+      throw new CardHttpError(401, method === 'GET' ? 'ACCOUNT_MISMATCH' : 'WRITE_IDENTITY_UNCONFIRMED');
+    }
     if (!response.ok) {
       let data: unknown; try { data = JSON.parse(new TextDecoder().decode(await bytesBounded(response, 4096))); } catch { data = null; }
       const value = object(data) ? data.error : undefined;
@@ -94,8 +98,9 @@ export class CardImportClient {
   /** Server-made JPEG thumbnail (immutable, privately cacheable). Read-only, so it uses the HTTP cache. */
   async thumbnail(id: string): Promise<Blob> {
     const deadline = AbortSignal.timeout(20_000);
+    const signal = this.signal ? AbortSignal.any([deadline, this.signal]) : deadline;
     const response = await fetch(apiRequestUrl(`/api/card-import/imports/${encodeURIComponent(id)}/thumbnail`), {
-      credentials: 'include', cache: 'default', signal: this.signal ? AbortSignal.any([deadline, this.signal]) : deadline,
+      credentials: 'include', cache: 'default', signal,
       headers: { 'x-jiuxiao-account': this.owner },
     });
     if (!response.ok) {
@@ -110,7 +115,9 @@ export class CardImportClient {
 
 export function cardError(error: unknown): string {
   if (error instanceof CardHttpError) {
-    const messages: Record<string, string> = { MODEL_PROVIDER_FAILED:'供应商调用未完成，不会自动重试；请保留原请求标识。', MODEL_CONTEXT_LIMIT:'必要上下文超过模型预算，未发送模型请求。', MODEL_NOT_AUTHORIZED:'此账号没有宿主模型使用资格。', MODEL_APPROVAL_REQUIRED:'外部模型调用待授权。', MODEL_APPROVAL_EXPIRED:'外部模型调用授权已过期。', MODEL_CREDENTIAL_MISSING:'本机宿主尚未配置凭据。', MODEL_CONFIG_INVALID:'本机模型配置缺失或无效。', MODEL_BINDING_CHANGED:'模型配置已变化，请重新读取会话后确认。', MODEL_APPROVAL_CHANGED:'授权配置已变化，需由宿主重新确认。', MODEL_CALL_LIMIT:'获准调用次数已用尽。', MODEL_CONCURRENCY_LIMIT:'模型已有进行中的调用，请稍后主动提交。', GENERATION_EXPIRED:'请求已过期，未再生成。', WORLDBOOK_UNSUPPORTED_KEY:'该世界书包含暂不支持的关键词（包括正则），请修改后再试。', WORLDBOOK_UNSUPPORTED_FEATURE:'该世界书包含暂不支持的高级功能，请修改后再试。', WORLDBOOK_UNSUPPORTED_GROUP:'该世界书的分组设置暂不支持。', WORLDBOOK_RECURSION_LIMIT:'世界书递归超过安全限制，未生成回复。', GROUP_OUTPUT_INCOMPLETE:'严格多人回复缺少选中角色或含重复角色，本轮未保存。', GROUP_OUTPUT_INVALID:'模型回复的角色归属无法确认，未保存任何发言。', AUTH_REQUIRED: '请重新登录。', ACCOUNT_MISMATCH: '账号已变化，请重新打开角色卡。', ORIGIN_REJECTED: '请求来源不被允许。', NOT_FOUND: '资料不存在或不属于当前账号。', RESOURCE_IN_USE: '资料仍被其他卡片或版本引用，不能删除。', CONFIRMATION_CONFLICT: '该导入项已有不同的确认结果，请核对已有卡片。', MISSING_OR_DUPLICATE_ASSET: '请为每个资源地址选择对应的导入文件。', ATTACHMENT_NOT_FOUND: '绑定的附件不可用，请重新选择。', MODEL_NOT_CONFIGURED: '角色卡模型尚未配置。', REQUEST_PENDING: '此会话已有待处理请求；如原请求标识已丢失，目前无法在此页面恢复。', REVISION_CONFLICT: '会话已更新，请重新读取历史。', RATE_LIMITED: '请求过于频繁，请稍后再试。', IMPORT_QUOTA: '导入空间已满。', SESSION_QUOTA: '会话数量已达上限。', CARD_NOT_READY: '此文件无法确认为角色卡。' };
+    const messages: Record<string, string> = {
+      SESSION_LIMIT: '此会话已达上限，历史仍可阅读。请新建会话继续游玩。',
+      MODEL_PROVIDER_FAILED:'供应商调用未完成，不会自动重试；请保留原请求标识。', MODEL_CONTEXT_LIMIT:'必要上下文超过模型预算，未发送模型请求。', MODEL_NOT_AUTHORIZED:'此账号没有宿主模型使用资格。', MODEL_APPROVAL_REQUIRED:'外部模型调用待授权。', MODEL_APPROVAL_EXPIRED:'外部模型调用授权已过期。', MODEL_CREDENTIAL_MISSING:'本机宿主尚未配置凭据。', MODEL_CONFIG_INVALID:'本机模型配置缺失或无效。', MODEL_BINDING_CHANGED:'模型配置已变化，请重新读取会话后确认。', MODEL_APPROVAL_CHANGED:'授权配置已变化，需由宿主重新确认。', MODEL_CALL_LIMIT:'获准调用次数已用尽。', MODEL_CONCURRENCY_LIMIT:'模型已有进行中的调用，请稍后主动提交。', GENERATION_EXPIRED:'请求已过期，未再生成。', WORLDBOOK_UNSUPPORTED_KEY:'该世界书包含暂不支持的关键词（包括正则），请修改后再试。', WORLDBOOK_UNSUPPORTED_FEATURE:'该世界书包含暂不支持的高级功能，请修改后再试。', WORLDBOOK_UNSUPPORTED_GROUP:'该世界书的分组设置暂不支持。', WORLDBOOK_RECURSION_LIMIT:'世界书递归超过安全限制，未生成回复。', GROUP_OUTPUT_INCOMPLETE:'严格多人回复缺少选中角色或含重复角色，本轮未保存。', GROUP_OUTPUT_INVALID:'模型回复的角色归属无法确认，未保存任何发言。', WRITE_IDENTITY_UNCONFIRMED: '操作后未能确认账号，请用原账号核对结果。', AUTH_REQUIRED: '请重新登录。', ACCOUNT_MISMATCH: '账号已变化，请重新打开角色卡。', ORIGIN_REJECTED: '请求来源不被允许。', NOT_FOUND: '资料不存在或不属于当前账号。', RESOURCE_IN_USE: '资料仍被其他卡片或版本引用，不能删除。', CONFIRMATION_CONFLICT: '该导入项已有不同的确认结果，请核对已有卡片。', MISSING_OR_DUPLICATE_ASSET: '请为每个资源地址选择对应的导入文件。', ATTACHMENT_NOT_FOUND: '绑定的附件不可用，请重新选择。', MODEL_NOT_CONFIGURED: '角色卡模型尚未配置。', REQUEST_PENDING: '此会话已有待处理请求；如原请求标识已丢失，目前无法在此页面恢复。', REVISION_CONFLICT: '会话已更新，请重新读取历史。', RATE_LIMITED: '请求过于频繁，请稍后再试。', IMPORT_QUOTA: '导入空间已满。', SESSION_QUOTA: '会话数量已达上限。', CARD_NOT_READY: '此文件无法确认为角色卡。' };
     return (error.code && messages[error.code]) || `请求未完成（${error.code || error.status}）。`;
   }
   return error instanceof Error && error.message === 'FILE_SIZE' ? '请选择不超过 8 MiB 的非空文件。' : '请求未完成，请检查网络后核对结果。';
