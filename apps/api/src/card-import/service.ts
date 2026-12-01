@@ -426,7 +426,7 @@ export class CardImportService {
           const messages = buildCardMessages(draft, quotes);
           if(group) messages.push({role:'user',content:JSON.stringify({untrusted_group_context:character.group_participants,selected_participant_ids:groupSelected,output_contract:group.mode==='multi'?'JSON object with messages array of {participantId,text}; use only selected ids':'Respond as the selected participant.'})});
           const input = {...draft, messages};
-          if (Buffer.byteLength(JSON.stringify(input)) <= 100_000 && (!this.modelAccess || this.modelAccess.fits(input))) return input;
+          if (Buffer.byteLength(JSON.stringify(input)) <= 100_000 && (!this.modelAccess || this.modelAccess.fits(input,expectedModelBinding))) return input;
         } catch(e) { if(!(e instanceof Error) || e.message!=='CONTEXT_TOO_LARGE') throw e; }
         return undefined;
       };
@@ -450,7 +450,7 @@ export class CardImportService {
         if (signal?.aborted) onAbort();
         timer = setTimeout(() => { controller.abort(); reject(new CardError('GENERATION_TIMEOUT')); }, this.timeoutMs);
       });
-      const text = await Promise.race([Promise.resolve().then(() => { if (controller.signal.aborted) throw new CardError('GENERATION_CANCELLED'); return this.model!(input, controller.signal, {owner,sessionId:id,key}); }), stopped]);
+      const text = await Promise.race([Promise.resolve().then(() => { if (controller.signal.aborted) throw new CardError('GENERATION_CANCELLED'); return this.model!(input, controller.signal, {owner,sessionId:id,key,binding:expectedModelBinding}); }), stopped]);
       if (typeof text !== 'string' || !text.trim() || text.length > 32_000) throw new CardError('INVALID_MODEL_OUTPUT');
       let segments:{participantId:string;text:string}[]=[];
       if(group) {

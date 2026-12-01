@@ -3,6 +3,7 @@ import { CardHttpError, CardImportClient, cardError, type HistoryItem, type Requ
 import { GameShell } from '../components/GameShell';
 import { Folio, type FolioBook, type FolioTurn } from '../ui/Folio';
 import { FOLIO_ENABLED } from '../ui/folio-flag';
+import { savedTavernModels } from '../ai-settings';
 import './card-ui.css';
 
 type Props = { owner: string; sessionId: string; onSession:(id:string)=>void; onBack: () => void };
@@ -12,7 +13,7 @@ function CardSessionForOwner({ owner, sessionId, onBack, onSession }: Props) {
   const api = useMemo(() => new CardImportClient(owner, controller.signal), [owner, controller]);
   const [session, setSession] = useState<SessionItem | null>(null), [history, setHistory] = useState<HistoryItem[]>([]);
   const [members,setMembers]=useState<GroupMember[]|null>(null),[groupHistory,setGroupHistory]=useState<GroupHistoryItem[]>([]),[strategy,setStrategy]=useState<'manual'|'auto'>('manual'),[mode,setMode]=useState<'manual'|'auto'|'multi'>('manual'),[speakers,setSpeakers]=useState<string[]>([]);
-  const [model,setModel]=useState<CardModelStatus|null>(null);
+  const [hostModel,setModel]=useState<CardModelStatus|null>(null);
   const [modelError, setModelError] = useState('');
   const [requestModel,setRequestModel]=useState<CardModelStatus|null>(null);
   const [opening, setOpening] = useState('');
@@ -21,6 +22,13 @@ function CardSessionForOwner({ owner, sessionId, onBack, onSession }: Props) {
   const [busy, setBusy] = useState(false), [message, setMessage] = useState('正在读取会话……');
   const ignorePosition = useCallback(() => {}, []);
   const pendingKey=`jx-card-pending:${location.origin}:${import.meta.env.VITE_API_BASE_URL||'/api'}:${owner}:${sessionId}`;
+  const preferenceKey=pendingKey+':bluebird';
+  const [choice,setChoice]=useState(()=>{try{return sessionStorage.getItem(preferenceKey) || '';}catch{return '';}});
+  const options=useMemo(savedTavernModels,[]);
+  const preset=options.find(option=>option.id===choice);
+  const matched=preset && (hostModel?.choices??(hostModel?[hostModel]:[])).find(item=>
+    item.protocol===preset.protocol && item.model===preset.model && item.baseUrl===preset.baseUrl);
+  const model=choice ? matched : hostModel;
   const [requireAllSelected, setRequireAllSelected] = useState(false);
   const strictKey = pendingKey + ':strict-multi';
   function rememberStrict(enabled: boolean, ids: string[]) {
@@ -222,7 +230,13 @@ function CardSessionForOwner({ owner, sessionId, onBack, onSession }: Props) {
   function back() { if (pending && pending.status !== 'failed' && !window.confirm('当前请求尚未确认。原请求标识已保存在本标签页，返回后请查询；离开不会撤销已提交的行动。仍要离开吗？')) return; onBack(); }
   return <GameShell saveId={`card-${sessionId}`} readingReady={!!session} readingScope={`card:${owner}:${sessionId}`} onReadingPositionChange={ignorePosition}>
     <header className="game-topline card-session-heading"><div><h1>{members?'角色卡群聊':'角色卡会话'}</h1><span>独立会话 · 修订 {session?.revision ?? '—'}</span></div>{FOLIO_ENABLED ? <div className="actions"><button type="button" className="secondary" disabled={!session} onClick={openFolio}>成卷</button><button className="secondary" onClick={back}>返回卡库</button></div> : <button className="secondary" onClick={back}>返回卡库</button>}</header>
-    <section className="card card-ui-section" aria-label="角色卡模型状态"><p>{!model?(modelError || '正在核验宿主模型…'):model.mode==='synthetic'?'合成演示（非真实 AI）':model.model?`宿主模型：${model.model} · ${model.protocol} · 输出上限 ${model.maxOutputTokens} tokens`:'宿主模型不可用'}</p>{model?.reason&&<p role="status">{cardError(new CardHttpError(403,model.reason))}</p>}{model?.counting&&<p>本地文本 token 估算并预留余量；不等于供应商账单。剩余调用：{model.remainingCalls??'待授权'}</p>}{requestModel?.model&&<p>最近核实请求固定模型：{requestModel.model}</p>}</section>
+    <section className="card card-ui-section" aria-label="角色卡模型状态"><label>本次游玩的模型<select value={choice} disabled={busy||!!pending||recoveryBlocked} onChange={e=>{
+      const value=e.target.value;
+      setChoice(value);
+      try{if(value)sessionStorage.setItem(preferenceKey,value);else sessionStorage.removeItem(preferenceKey);}catch{/* Applies for this visit. */}
+    }}><option value="">宿主默认</option>{options.map(option=><option key={option.id} value={option.id}>青鸟 · {option.title} · {option.model}</option>)}
+    {choice&&!preset&&<option value={choice}>先前选择的青鸟配置已移除</option>}</select></label>
+    {!options.length&&<small>在青鸟设置中保存启用的模型，即可在此选择。</small>}<p>{!model?(modelError || (choice&&hostModel?'此青鸟配置未获当前宿主授权，已暂停生成。':'正在核验宿主模型…')):model.mode==='synthetic'?'合成演示（非真实 AI）':model.model?`宿主模型：${model.model} · ${model.protocol} · 输出上限 ${model.maxOutputTokens} tokens`:'宿主模型不可用'}</p>{model?.reason&&<p role="status">{cardError(new CardHttpError(403,model.reason))}</p>}{model?.counting&&<p>本地文本 token 估算并预留余量；不等于供应商账单。剩余调用：{model.remainingCalls??'待授权'}</p>}{requestModel?.model&&<p>最近核实请求固定模型：{requestModel.model}</p>}</section>
     {session&&<section className="card card-ui-section" aria-label="故事卷册">
       <h2>{session.title||session.character_name||'故事卷册'}</h2>
       <details onToggle={e=>{if(e.currentTarget.open)void loadRelated();}}><summary>切换故事分支</summary><ul>{related.map(v=><li key={v.id}><button disabled={v.id===sessionId} onClick={()=>onSession(v.id)}>{v.title||v.character_name}{v.fork_source?' · 第 '+v.fork_revision+' 回合分叉':v.previous_id?' · 续卷':' · 原故事'}{v.id===sessionId?'（当前）':''}</button></li>)}</ul></details>
