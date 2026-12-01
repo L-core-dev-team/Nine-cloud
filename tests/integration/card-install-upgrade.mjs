@@ -263,10 +263,14 @@ async function upgradeCases(first,second) {
       assert.deepEqual((await restoredPool.query('SELECT used,binding FROM card_import.model_allowances')).rows,[{used:1,binding:'old-binding'}]);
       await expectSql(()=>restoredRuntime.query('DELETE FROM card_import.model_calls'),'42501');
       await restoredPool.query(await readFile(join(root,'packages/db/permissions/card-local-auth.sql'),'utf8'));
-      const books=new CardImportService(connection(first.db,name,'cards_demo_app'));
-      await books.branch('a',legacyIds.session,randomUUID(),2,'隔离迁移分支');
-      await books.continueVolume('a',legacyIds.session,2);
-      const archiveFile=await books.backup('a',legacyIds.session,true);
+      const books=new CardImportService(connection(first.db,name,'cards_demo_app'),async()=> '已保存的测试回复');
+      await assert.rejects(()=>books.branch('a',legacyIds.session,randomUUID(),2,'未知额度'),e=>e.code==='MODEL_OUTCOME_UNKNOWN');
+      await assert.rejects(()=>books.backup('a',legacyIds.session,true),e=>e.code==='MODEL_OUTCOME_UNKNOWN');
+      const sourceStory=await books.createSession('a',randomUUID(),legacyIds.card,-1,legacyIds.pv);
+      await books.act('a',sourceStory.id,randomUUID(),0,'再访渡口');await books.act('a',sourceStory.id,randomUUID(),1,'整理行囊');
+      await books.branch('a',sourceStory.id,randomUUID(),2,'隔离迁移分支');
+      await books.continueVolume('a',sourceStory.id,2);
+      const archiveFile=await books.backup('a',sourceStory.id,true);
       await restoredHttp(restoredRuntime,JSON.parse(JSON.stringify(archiveFile)));
       ok('second cluster: cookie login, preview and concurrent restoration reuse the new story, continued turn and foreign owner denied');
       ok('second data directory: exact logical contents, quota, grants, restricted TCP/Cookie login, history, continuation and account isolation');

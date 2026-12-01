@@ -122,6 +122,11 @@ describe.skipIf(!enabled)('real PG card isolation with injected model/auth', () 
    await local.act(owner,next.id,randomUUID(),0,'目标是什么？',undefined,{...manual,participantIds:[members[1]!.id]});
    const wire=JSON.stringify(inputs.at(-1)!.messages);
    expect(wire).toContain('修好渡船');expect(wire).not.toContain('秘密地点');
+   const fork=await local.branch(owner,next.id,randomUUID(),0,'群聊分支');
+   await local.act(owner,fork.id,randomUUID(),0,'目标是什么？',undefined,{...manual,participantIds:[members[1]!.id]});
+   const branchInput=JSON.stringify(inputs.at(-1)!.messages);
+   expect(branchInput).toContain('修好渡船');expect(branchInput).not.toContain('秘密地点');
+   expect(inputs.at(-1)!.character.current_speakers).toEqual([members[1]!.id]);
  });
  it('requires authentication, exact origin, valid IDs and explicit rights',async()=>{
    expect((await app.request('/cards')).status).toBe(401);
@@ -146,6 +151,7 @@ describe.skipIf(!enabled)('real PG card isolation with injected model/auth', () 
    const s=new CardImportService(pool,async()=>{n++;started();return new Promise<string>(r=>{release=r;});}); const {session}=await setup(s); const key=randomUUID();
    const first=s.act('test-A',session.id,key,0,'action'); await ready;
    expect((await s.act('test-A',session.id,key,0,'action')).status).toBe('pending');
+   await expect(s.branch('test-A',session.id,randomUUID(),0,'等待结果')).rejects.toMatchObject({code:'REQUEST_PENDING'});
    await expect(s.act('test-A',session.id,randomUUID(),0,'other')).rejects.toThrow('REQUEST_PENDING');
    expect((await s.request('test-A',session.id,randomUUID())).status).toBe('unknown'); expect(n).toBe(1);
    release('response'); await first; await expect(s.act('test-A',session.id,randomUUID(),0,'old')).rejects.toThrow('REVISION_CONFLICT');

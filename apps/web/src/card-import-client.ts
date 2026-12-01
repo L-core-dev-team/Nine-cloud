@@ -128,6 +128,7 @@ export class CardImportClient {
 export function cardError(error: unknown): string {
   if (error instanceof CardHttpError) {
     const messages: Record<string, string> = {
+      MODEL_OUTCOME_UNKNOWN:'此卷仍有供应商结果待核实，暂时不能分叉、续卷或制作可恢复备份。请保留原请求键。',
       INVALID_STORY_BACKUP:'备份版本、完整性或故事引用不符合要求。仅支持完整故事备份。', STORY_BACKUP_TOO_LARGE:'备份超过 64 MiB，请选择分支单线备份。',
       VOLUME_CONTINUED:'本卷已续写，请进入续卷继续。',
       SESSION_LIMIT: '此会话已达上限，历史仍可阅读。请新建会话继续游玩。',

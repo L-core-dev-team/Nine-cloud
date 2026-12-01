@@ -81,6 +81,8 @@ export class CardImportService {
       if(!source) throw new CardError('NOT_FOUND',404);
       const existing=(await c.query('SELECT id FROM card_import.sessions WHERE owner_id=$1 AND previous_id=$2',[owner,id])).rows[0];
       if(existing) return existing;
+      if((await c.query("SELECT 1 FROM card_import.model_calls WHERE owner_id=$1 AND session_id=$2 AND outcome='unknown' LIMIT 1",[owner,id])).rowCount)
+        throw new CardError('MODEL_OUTCOME_UNKNOWN',409);
       if(source.revision!==revision) throw new CardError('REVISION_CONFLICT',409);
       if((await c.query("SELECT 1 FROM card_import.requests WHERE owner_id=$1 AND session_id=$2 AND status='pending'",[owner,id])).rowCount) throw new CardError('REQUEST_PENDING',409);
       if((await c.query('SELECT count(*)::int AS n FROM card_import.sessions WHERE owner_id=$1',[owner])).rows[0].n>=100) throw new CardError('SESSION_QUOTA',413);
@@ -119,6 +121,8 @@ export class CardImportService {
         return {id:key};
       }
       if(revision>source.revision) throw new CardError('INVALID_REVISION');
+      if((await c.query("SELECT 1 FROM card_import.model_calls WHERE owner_id=$1 AND session_id=$2 AND outcome='unknown' LIMIT 1",[owner,id])).rowCount)
+        throw new CardError('MODEL_OUTCOME_UNKNOWN',409);
       if((await c.query("SELECT 1 FROM card_import.requests WHERE owner_id=$1 AND session_id=$2 AND status='pending'",[owner,id])).rowCount) throw new CardError('REQUEST_PENDING',409);
       if((await c.query('SELECT count(*)::int AS n FROM card_import.sessions WHERE owner_id=$1',[owner])).rows[0].n>=100) throw new CardError('SESSION_QUOTA',413);
       await c.query(`INSERT INTO card_import.sessions(owner_id,id,card_id,title,revision,fork_source,fork_revision,fork_title,inherited_volume,greeting_index,recursive_worldbook)

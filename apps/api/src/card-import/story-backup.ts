@@ -142,6 +142,7 @@ export async function packStory(c:PoolClient,owner:string,id:string,whole:boolea
   for(const s of selected){
     const load=(sql:string)=>rows(sql,[s.id]);
     if((await load("SELECT 1 FROM card_import.requests WHERE owner_id=$1 AND session_id=$2 AND status='pending'")).length)throw new CardError('REQUEST_PENDING',409);
+    if((await load("SELECT 1 FROM card_import.model_calls WHERE owner_id=$1 AND session_id=$2 AND outcome='unknown' LIMIT 1")).length)throw new CardError('MODEL_OUTCOME_UNKNOWN',409);
     const books=(await load('SELECT import_id FROM card_import.session_worldbooks WHERE owner_id=$1 AND session_id=$2 ORDER BY import_id')).map(x=>x.import_id);
     const members=await load('SELECT id,card_id AS card,display_name AS name,ARRAY(SELECT import_id FROM card_import.group_participant_worldbooks b WHERE (b.owner_id,b.session_id,b.participant_id)=(p.owner_id,p.session_id,p.id) ORDER BY import_id) AS books FROM card_import.group_participants p WHERE owner_id=$1 AND session_id=$2 ORDER BY ordinal');
     const persona=(await load('SELECT version_id FROM card_import.session_personas WHERE owner_id=$1 AND session_id=$2'))[0]?.version_id??null;
