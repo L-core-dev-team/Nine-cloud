@@ -57,6 +57,10 @@ BEGIN
   GRANT INSERT(owner_id,id,import_id,parent_id,metadata),UPDATE(metadata) ON card_import.cards TO jiuxiao_card_runtime;
   GRANT INSERT(owner_id,card_id,import_id,uri) ON card_import.links TO jiuxiao_card_runtime;
   GRANT INSERT(owner_id,id,card_id,greeting_index,recursive_worldbook),UPDATE(revision) ON card_import.sessions TO jiuxiao_card_runtime;
+  IF EXISTS (SELECT 1 FROM pg_attribute WHERE attrelid='card_import.sessions'::regclass AND attname='fork_source' AND NOT attisdropped) THEN
+    GRANT INSERT(title,previous_id,fork_source,fork_revision,fork_title,inherited_volume,backup_digest,archived,revision),UPDATE(title,archived) ON card_import.sessions TO jiuxiao_card_runtime;
+    GRANT INSERT(narrative,resulting_revision) ON card_import.requests TO jiuxiao_card_runtime;
+  END IF;
   GRANT INSERT(owner_id,id),UPDATE(is_default) ON card_import.personas TO jiuxiao_card_runtime;
   GRANT INSERT(owner_id,id,persona_id,name,description,extensions) ON card_import.persona_versions TO jiuxiao_card_runtime;
   GRANT INSERT(owner_id,session_id,version_id) ON card_import.session_personas TO jiuxiao_card_runtime;

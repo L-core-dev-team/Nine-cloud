@@ -25,7 +25,8 @@
     "js-tiktoken": "1.0.21",
     "nodemailer": "10.1.4",
     "pg": "8.23.1",
-    "pngjs": "7.0.0"
+    "pngjs": "7.0.0",
+    "zod": "4.6.6"
   },
   "devDependencies": {
     "@types/nodemailer": "8.0.2",

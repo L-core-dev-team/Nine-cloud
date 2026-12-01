@@ -10,6 +10,7 @@ import { once } from 'node:events';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { restoreQuarantined } from '../../scripts/dev/cards-restore-quarantine.mjs';
+import { checkMigrationMatrix } from './card-migration-matrix.mjs';
 import { runReconciliationCases } from './m3-reconciliation-pg.mjs';
 import { eraseCardImports } from '../../apps/api/dist/card-import/host.js';
 import { createApp } from '../../apps/api/dist/app.js';
@@ -32,7 +33,7 @@ const exe=(bin,cmd)=>join(bin,cmd+(process.platform==='win32'?'.exe':''));
 const sqlDir=join(root,'packages/db/drizzle');
 const install=await readFile(join(sqlDir,'0025_card_install_upgrade.sql'),'utf8');
 const governance=await readFile(join(sqlDir,'0026_account_recovery_governance.sql'),'utf8');
-const sessionVolumes=await readFile(join(sqlDir,'0031_card_session_volumes.sql'),'utf8');
+const sessionVolumes=(await Promise.all(['0031_card_session_volumes.sql','0032_card_story_branches.sql'].map(file=>readFile(join(sqlDir,file),'utf8')))).join('\n');
 const acl=await readFile(join(root,'packages/db/permissions/card-access.sql'),'utf8');
 const evidence=[],instances=[],pools=[];
 const ok=name=>{evidence.push(name);console.log('PASS',name);};
@@ -129,7 +130,7 @@ async function installLegacy(p,text=install){
     await c.query('COMMIT');
   }catch(e){await c.query('ROLLBACK');throw e;}finally{c.release();}
 }
-async function restoredHttp(pool){
+async function restoredHttp(pool,archive){
   const secret=randomBytes(32).toString('hex');
   const codes=new Map();
   const auth=new EmailAuthService(new PostgresEmailAuthRepository(pool,secret),async(email,code)=>{codes.set(email,code);},secret);
@@ -148,6 +149,24 @@ async function restoredHttp(pool){
     const a=await login('fixture-a@example.invalid'),b=await login('fixture-b@example.invalid');
     const path='/api/card-import/sessions/'+legacyIds.session;
     assert.equal((await call(path+'/history',null,b)).status,404);
+    const preview=await call('/api/card-import/story-backups/preview',archive,a);
+    assert.equal(preview.status,200);
+    const restore=()=>call('/api/card-import/story-backups/restore',archive,a).then(async r=>{assert.equal(r.status,200);return (await r.json()).id;});
+    const [restored,replayed]=await Promise.all([restore(),restore()]);
+    assert.equal(restored,replayed);assert.notEqual(restored,legacyIds.session);
+    const stories=await (await call('/api/card-import/sessions',null,a)).json();
+    const branch=stories.find(s=>s.fork_source===restored && s.fork_revision===2);
+    const sequel=stories.find(s=>s.previous_id===restored);
+    assert.ok(branch&&sequel);
+    const imported='/api/card-import/sessions/'+branch.id;
+    assert.equal((await call(imported+'/backup',null,b)).status,404);
+    const restoredHistory=await (await call(imported+'/history',null,a)).json();
+    assert.equal(restoredHistory.length,2);
+    const current=await (await call(imported,null,a)).json();
+    assert.equal(current.persona.name,'demo');
+
+    assert.equal((await call(imported+'/actions',{expectedRevision:2,idempotencyKey:randomUUID(),action:'继续恢复的故事'},a)).status,200);
+    assert.equal((await (await call(imported+'/history',null,a)).json()).length,3);
     assert.equal((await (await call(path+'/history',null,a)).json()).length,2);
     const result=await call(path+'/actions',{idempotencyKey:randomUUID(),expectedRevision:2,action:'restored HTTP continuation'},a);
     assert.equal(result.status,200);assert.equal((await result.json()).status,'completed');
@@ -244,7 +263,12 @@ async function upgradeCases(first,second) {
       assert.deepEqual((await restoredPool.query('SELECT used,binding FROM card_import.model_allowances')).rows,[{used:1,binding:'old-binding'}]);
       await expectSql(()=>restoredRuntime.query('DELETE FROM card_import.model_calls'),'42501');
       await restoredPool.query(await readFile(join(root,'packages/db/permissions/card-local-auth.sql'),'utf8'));
-      await restoredHttp(restoredRuntime);
+      const books=new CardImportService(connection(first.db,name,'cards_demo_app'));
+      await books.branch('a',legacyIds.session,randomUUID(),2,'隔离迁移分支');
+      await books.continueVolume('a',legacyIds.session,2);
+      const archiveFile=await books.backup('a',legacyIds.session,true);
+      await restoredHttp(restoredRuntime,JSON.parse(JSON.stringify(archiveFile)));
+      ok('second cluster: cookie login, preview and concurrent restoration reuse the new story, continued turn and foreign owner denied');
       ok('second data directory: exact logical contents, quota, grants, restricted TCP/Cookie login, history, continuation and account isolation');
       // This is now a stale backup. Restore it only through the offline quarantine.
       // Changing these synthetic source records models later consumption and erasure.
@@ -274,7 +298,10 @@ async function upgradeCases(first,second) {
 let primaryError;
 try {
   const first=await cluster('first'),second=await cluster('second');
-  if(!process.argv.includes('--m3-only'))await upgradeCases(first,second);
+  if(!process.argv.includes('--m3-only')){
+    await upgradeCases(first,second);
+    await checkMigrationMatrix({root,dir,first,connection,password,ok});
+  }
   const name='jiuxiao_test_reconciliation';
   const source=await createBase(first,name);
   await source.query(install);await source.query(governance);await source.query(sessionVolumes);await source.query(acl);

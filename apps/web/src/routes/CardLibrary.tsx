@@ -42,6 +42,19 @@ function CardLibraryForOwner({ owner, onSession, onBack }: Props) {
   async function refresh() { const [a, b, c, d] = await Promise.all([api.imports(), api.library(query), api.sessions(),api.personas()]); if(controller.signal.aborted)return; setImports(a); setCards(b.items);setNextCursor(b.nextCursor); setSessions(c); setPersonas(d); }
   useEffect(() => { void refresh().then(() => setMessage('角色卡资料已读取。')).catch(e => { if (!controller.signal.aborted) setMessage(cardError(e)); }); return () => controller.abort(); }, [api, controller]);
   async function run(task: () => Promise<void>) { if (busy) return; setBusy(true); try { await task(); } catch (e) { if (!controller.signal.aborted) setMessage(cardError(e)); } finally { if (!controller.signal.aborted) setBusy(false); } }
+  const [restore,setRestore]=useState<{file:unknown;summary:string}|null>(null);
+  function lineage(s:SessionItem){
+    const names:string[]=[];const seen=new Set<string>();
+    let node:SessionItem|undefined=s;
+    while(node&&!seen.has(node.id)){names.unshift(node.title||node.character_name||'未命名故事');seen.add(node.id);
+      const parent:string|null|undefined=node.previous_id??node.fork_source;node=sessions.find(x=>x.id===parent);}
+    return names.join(' › ');
+  }
+  async function saveBackup(id:string,whole:boolean){
+    const archive=await api.backup(id,whole);
+    const url=URL.createObjectURL(new Blob([JSON.stringify(archive)],{type:'application/json'}));
+    const link=document.createElement('a');link.href=url;link.download='story-'+id+'.jxstory.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
   function select(item: ImportItem) { setSelected(item); setSource(''); setNotes(''); setParent(''); setBindings({}); setExtraImport(''); setExtraUri(''); }
   function upload(event: FormEvent) { event.preventDefault(); if (!file || !rights) return; void run(async () => { const item = await api.upload(file, kind); select(item); await refresh(); setMessage(item.error ? `文件已保存，但识别失败：${item.error}` : item.duplicate ? '相同文件已存在，已显示原导入结果。' : '文件已保存，请核对识别结果。'); }); }
   function confirm() { if (!selected?.parsed || selected.kind !== 'card') return; void run(async () => {
@@ -53,7 +66,7 @@ function CardLibraryForOwner({ owner, onSession, onBack }: Props) {
     if (new Set(links.map(link => link.uri)).size !== links.length) { setMessage('绑定名称不能重复。'); return; }
     await api.confirm({ importId: selected.id, parentId: parent || null, source, notes, links }); await refresh(); setMessage('角色卡版本已确认保存。');
   }); }
-  function remove(type: 'imports' | 'cards' | 'sessions', id: string) { if (!window.confirm(type==='sessions'?'永久删除这卷故事的开场、全部行动和回复？无法撤销。已有续卷引用时无法删除。':'确定删除这项资料？无法撤销。')) return; void run(async () => { await api.remove(type, id); if (selected?.id === id) setSelected(null); if (detail?.id === id) setDetail(null); await refresh(); setMessage('已删除。'); }); }
+  function remove(type: 'imports' | 'cards' | 'sessions', id: string) { if (!window.confirm(type==='sessions'?'永久删除这卷故事的开场、全部行动和回复？无法撤销。被续卷或分支引用的故事须保留。':'确定删除这项资料？无法撤销。')) return; void run(async () => { await api.remove(type, id); if (selected?.id === id) setSelected(null); if (detail?.id === id) setDetail(null); await refresh(); setMessage('已删除。'); }); }
   function create(cardId: string) { if (sealing || (pendingSession && pendingSession.cardId !== cardId)) return; const attempt = pendingSession ?? { id: crypto.randomUUID(), cardId, options:{personaVersionId:persona||null,greetingIndex,recursiveWorldbook:recursive} }; setPendingSession(attempt); void run(async () => { const session = await api.createSession(attempt.id, attempt.cardId, attempt.options); if (!controller.signal.aborted) { setPendingSession(null); enter(session.id); } }); }
   /** 落印：会话建立后，品牌印落下一次再入卷；减少动态效果时直接进入。 */
   function enter(id: string) {
@@ -70,17 +83,20 @@ function CardLibraryForOwner({ owner, onSession, onBack }: Props) {
     <header className="card-ui-heading"><div><h1>角色卡资料库</h1><p>导入、核对并保存角色卡，或继续独立会话。</p></div><button className="secondary" onClick={onBack}>返回</button></header>
     <p role="status" className="card-ui-status">{message}</p>
     <section className="card card-ui-section card-ui-form" aria-label="我的故事"><h2>我的故事</h2>
+      <details><summary>恢复完整故事备份</summary><label>选择故事备份<input type="file" accept=".json" disabled={busy} onChange={e=>{const f=e.target.files?.[0];e.target.value='';setRestore(null);if(f)void run(async()=>{if(f.size>64*1024*1024)throw Error('FILE_SIZE');const file:unknown=JSON.parse(await f.text());const p=await api.previewBackup(file);setRestore({file,summary:(p.title||'未命名故事')+' · '+p.volumes+' 卷 · '+p.turns+' 回合 · '+p.files+' 份素材'});});}}/></label>{restore&&<div><p>已核对文件完整性。{restore.summary}</p><button disabled={busy} onClick={()=>void run(async()=>{const next=await api.restoreBackup(restore.file);await refresh();onSession(next.id);})}>恢复为新故事</button></div>}</details>
       <label>搜索会话或角色<input value={sessionSearch} onChange={e=>setSessionSearch(e.target.value)} /></label>
       <label className="card-ui-check"><input type="checkbox" checked={archive} onChange={e=>setArchive(e.target.checked)} />查看归档</label>
       <ul className="card-ui-list">{sessions.filter(s=>Boolean(s.archived)===archive &&
         [s.title,s.character_name,...(s.members??[])].join(' ').toLocaleLowerCase().includes(sessionSearch.trim().toLocaleLowerCase())).map(s=>
         <li key={s.id}><strong>{s.title||s.character_name||'未命名故事'}</strong>
+          {(s.previous_id||s.fork_source)&&<small>{lineage(s)}{s.fork_source?' · 分叉于第 '+s.fork_revision+' 回合':''}</small>}
           <span>{s.members?.length?s.members.join('、'):s.character_name} · {s.revision} 回合{s.previous_id?' · 续卷':''}</span>
           {s.last_played&&<small>最近游玩 {new Date(s.last_played).toLocaleString()}</small>}
           <div className="actions"><button disabled={busy} onClick={()=>onSession(s.id)}>继续</button>
           <button disabled={busy} onClick={()=>{const title=window.prompt('会话名称（最多 120 字）',s.title??'');if(title!==null)void run(async()=>{await api.settings(s.id,{title});await refresh();});}}>重命名</button>
           <button disabled={busy} onClick={()=>void run(async()=>{await api.settings(s.id,{archived:!archive});await refresh();})}>{archive?'恢复归档':'归档'}</button>
-          <button disabled={busy} onClick={()=>remove('sessions',s.id)}>删除</button></div></li>)}</ul></section>
+          <details><summary>备份与删除</summary><button disabled={busy} onClick={()=>void run(()=>saveBackup(s.id,true))}>备份整个故事</button><button disabled={busy} onClick={()=>void run(()=>saveBackup(s.id,false))}>仅备份本线及来源卷</button>
+          <button disabled={busy} onClick={()=>remove('sessions',s.id)}>删除</button></details></div></li>)}</ul></section>
     <section className="card card-ui-section"><h2>导入文件</h2><p>提交后原文件会保存到服务器；请先确认你有权使用。每个文件最多 8 MiB。</p>
       <form onSubmit={upload} className="card-ui-form"><label>文件类型<select value={kind} onChange={e => { setKind(e.target.value as typeof kind); setFile(null); setRights(false); }} disabled={busy}><option value="card">角色卡 PNG / JSON</option><option value="worldbook">世界书 JSON</option><option value="attachment">附件</option></select></label>
       <label>选择文件<input key={kind} type="file" accept={kind === 'card' ? '.png,.json' : kind === 'worldbook' ? '.json' : undefined} onChange={e => { setFile(e.currentTarget.files?.[0] ?? null); setRights(false); }} disabled={busy} /></label>
