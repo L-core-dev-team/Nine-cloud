@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "round": 4,
+  "userDate": "2026-12-02",
+  "userTimezone": "America/Los_Angeles",
+  "recordedAtUtc": "2026-12-02 15:44:38 UTC",
+  "mainDeliveryBase": "10df973dff066fe98df28a5e2e9b45f53c5f6ddc",
+  "mainDeliveryTree": "59d6aba3d5c414625be795ba2d699603673ec0ef",
+  "mainRuntime": {
+    "commit": "79dedeeac185d84abdf39c21a492ed048fbd87fd",
+    "tree": "b02395d4c4136814121cbe17f38a99df57afd04c",
+    "intent": "Reuse the existing runtime without changing its source, rules, receipts or engineering identity."
+  },
+  "yingjieBase": "4cd24e013b645a1396972493466111746457a08a",
+  "yingjieTree": "8d1b5f32b5f0aded9f796d31832608003c9cd18e",
+  "references": [
+    {
+      "repository": "L-core-dev-team/Nine-cloud",
+      "number": 153,
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/153",
+      "state": "open",
+      "merged": false,
+      "draft": true,
+      "base": "transcendence/r02-observation-consistency",
+      "base_sha": "7e4d7ae1d2a7bd2eb65b597910e344fee1ee23cd",
+      "head": "transcendence/r03-integrated-runtime",
+      "head_sha": "10df973dff066fe98df28a5e2e9b45f53c5f6ddc"
+    },
+    {
+      "repository": "L-core-dev-team/Nine-cloud",
+      "number": 152,
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/152",
+      "state": "open",
+      "merged": false,
+      "draft": true,
+      "base": "claude/jx-exec-r1",
+      "base_sha": "177d60f0584606e22e44ecfbef2099e322e373bf",
+      "head": "transcendence/r02-observation-consistency",
+      "head_sha": "7e4d7ae1d2a7bd2eb65b597910e344fee1ee23cd"
+    },
+    {
+      "repository": "L-core-dev-team/Nine-cloud",
+      "number": 150,
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/150",
+      "state": "open",
+      "merged": false,
+      "draft": true,
+      "base": "main",
+      "base_sha": "684aced90726dc9366cb0f156629a992c5e756a4",
+      "head": "transcendence/r01-evidence-and-correctness",
+      "head_sha": "6b3dff58570b1f2be8fd963b2a87816848c07baa"
+    },
+    {
+      "repository": "L-core-dev-team/Nine-cloud",
+      "number": 127,
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/127",
+      "state": "open",
+      "merged": false,
+      "draft": true,
+      "base": "main",
+      "base_sha": "684aced90726dc9366cb0f156629a992c5e756a4",
+      "head": "claude/jx-exec-r1",
+      "head_sha": "177d60f0584606e22e44ecfbef2099e322e373bf"
+    },
+    {
+      "repository": "L-core-dev-team/Nine-cloud-Yingjie",
+      "number": 4,
+      "url": "https://github.com/L-core-dev-team/Nine-cloud-Yingjie/pull/4",
+      "state": "open",
+      "merged": false,
+      "draft": true,
+      "base": "transcendence/r01-yingjie",
+      "base_sha": "4d359921032866ed280137803401fd24be02ff3f",
+      "head": "transcendence/r03-authoritative-companion",
+      "head_sha": "4cd24e013b645a1396972493466111746457a08a"
+    },
+    {
+      "repository": "L-core-dev-team/Nine-cloud-Yingjie",
+      "number": 3,
+      "url": "https://github.com/L-core-dev-team/Nine-cloud-Yingjie/pull/3",
+      "state": "open",
+      "merged": false,
+      "draft": true,
+      "base": "codex/yj-p05-visual-repair-01",
+      "base_sha": "d7891dc7439640cc836be19baa26c81064f823c1",
+      "head": "transcendence/r01-yingjie",
+      "head_sha": "4d359921032866ed280137803401fd24be02ff3f"
+    },
+    {
+      "repository": "L-core-dev-team/Nine-cloud-Genesis-of-Destiny",
+      "number": 2,
+      "url": "https://github.com/L-core-dev-team/Nine-cloud-Genesis-of-Destiny/pull/2",
+      "state": "open",
+      "merged": false,
+      "draft": true,
+      "base": "main",
+      "base_sha": "05ee00f10f46a7bcb84b1da4f5f2617d645ea72e",
+      "head": "transcendence/r01-observation-equivalence",
+      "head_sha": "375e1b1e6ac4f71a3ee966f4060702bd29c69e6e"
+    }
+  ],
+  "round3FinalDeliveryCI": {
+    "head": "10df973dff066fe98df28a5e2e9b45f53c5f6ddc",
+    "run": 46840399320,
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "recoveryDifference": "All specified PR heads are unchanged and still draft/unmerged. R03 final delivery CI 46840399320 is now completed/success; earlier pending evidence remains historical.",
+  "productionBuildSha": "UNVERIFIED"
+}
