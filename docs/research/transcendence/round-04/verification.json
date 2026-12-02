@@ -16,7 +16,14 @@
       "intent": "Reuse the existing runtime without changing its source, rules, receipts or engineering identity."
     },
     "deliveryHead": "Resolve the actual PR/branch head; this file does not self-reference its containing commit.",
-    "remoteCI": "Query the precise delivery head; R03 CI is historical and is not a substitute."
+    "remoteCI": "Query the precise delivery head; R03 CI is historical and is not a substitute.",
+    "pr": "https://github.com/L-core-dev-team/Nine-cloud/pull/154",
+    "reportCheckpoint": {
+      "remote": "2b23e4d830ae546b74b74cfff59c83cae072f9ee",
+      "local": "c43d8d7856fb0efde563cbe06e876f324fedf164",
+      "tree": "e770eda43867a518bed64d21fc9dbbc5617eefb4",
+      "note": "The continuity README and Round 5 startup prompt follow this report checkpoint. Fetch actual latest PR head before proceeding."
+    }
   },
   "yingjie": {
     "pr": "https://github.com/L-core-dev-team/Nine-cloud-Yingjie/pull/5",
