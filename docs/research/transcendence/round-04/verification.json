@@ -1,0 +1,411 @@
+{
+  "schemaVersion": 1,
+  "round": 4,
+  "status": "SCOPED_CANDIDATE_VERIFIED_WITH_RETAINED_LIMITATIONS",
+  "userDate": "2026-12-02",
+  "userTimezone": "America/Los_Angeles",
+  "recordedAtUtc": "2026-12-02T16:23:45.649300+00:00",
+  "main": {
+    "branch": "transcendence/r04-visual-evidence",
+    "base": "10df973dff066fe98df28a5e2e9b45f53c5f6ddc",
+    "baseTree": "59d6aba3d5c414625be795ba2d699603673ec0ef",
+    "changeScope": "DOCUMENTATION_ONLY",
+    "runtimeUnchanged": {
+      "commit": "79dedeeac185d84abdf39c21a492ed048fbd87fd",
+      "tree": "b02395d4c4136814121cbe17f38a99df57afd04c",
+      "intent": "Reuse the existing runtime without changing its source, rules, receipts or engineering identity."
+    },
+    "deliveryHead": "Resolve the actual PR/branch head; this file does not self-reference its containing commit.",
+    "remoteCI": "Query the precise delivery head; R03 CI is historical and is not a substitute.",
+    "pr": "https://github.com/L-core-dev-team/Nine-cloud/pull/154",
+    "reportCheckpoint": {
+      "remote": "2b23e4d830ae546b74b74cfff59c83cae072f9ee",
+      "local": "c43d8d7856fb0efde563cbe06e876f324fedf164",
+      "tree": "e770eda43867a518bed64d21fc9dbbc5617eefb4",
+      "note": "The continuity README and Round 5 startup prompt follow this report checkpoint. Fetch actual latest PR head before proceeding."
+    }
+  },
+  "yingjie": {
+    "pr": "https://github.com/L-core-dev-team/Nine-cloud-Yingjie/pull/5",
+    "branch": "transcendence/r04-authoritative-visual",
+    "target": "transcendence/r03-authoritative-companion",
+    "base": "4cd24e013b645a1396972493466111746457a08a",
+    "execution": {
+      "localExecutedCommit": "9d58084815454cc27706c539de3cd4806657252e",
+      "remoteCodeCommit": "00ac87298502a94bc376739b57d86bd3df311e72",
+      "identicalTree": "626ecafa6f349e8ffe30e3a1aee8b17c80176c12",
+      "base": "4cd24e013b645a1396972493466111746457a08a"
+    },
+    "delivery": {
+      "remoteHead": "83cdeb196ea500dff5463c00b5ff45f3d6309789",
+      "localHead": "2c93c7a32f8be8f4b19b500a1e5c7827fc9a6496",
+      "tree": "23aa980d527769d5754849fe501a89eed3589527",
+      "gitFetchAndTreeComparison": "PASS",
+      "incrementFromExecution": "REPORTS_AND_ORIGINAL_EVIDENCE_ONLY"
+    },
+    "detailedVerification": "https://github.com/L-core-dev-team/Nine-cloud-Yingjie/blob/83cdeb196ea500dff5463c00b5ff45f3d6309789/packages/playable-loop/companion-r04/verification.json",
+    "evidenceIndex": "https://github.com/L-core-dev-team/Nine-cloud-Yingjie/blob/83cdeb196ea500dff5463c00b5ff45f3d6309789/packages/playable-loop/companion-r04/evidence/index.json",
+    "ciObservation": {
+      "head": "83cdeb196ea500dff5463c00b5ff45f3d6309789",
+      "returnedPrTriggeredRuns": 0,
+      "meaning": "No runs returned by first-page PR-triggered workflow API at recovery; not an all-checks PASS.",
+      "observedAtUtc": "2026-12-02T16:23:45.649312+00:00"
+    },
+    "secretScan": {
+      "tool": "gitleaks 8.30.1",
+      "localRange": "4cd24e013b645a1396972493466111746457a08a..2c93c7a32f8be8f4b19b500a1e5c7827fc9a6496",
+      "remoteRange": "4cd24e013b645a1396972493466111746457a08a..83cdeb196ea500dff5463c00b5ff45f3d6309789",
+      "localStatus": "PASS",
+      "remoteStatus": "PASS",
+      "newAllowlist": false,
+      "logs": [
+        "evidence/r04-yj-final-gitleaks.log",
+        "evidence/r04-yj-remote-gitleaks.log"
+      ]
+    }
+  },
+  "results": {
+    "components": {
+      "pass": 67,
+      "fail": 0,
+      "skip": 0,
+      "retainedR03": 31,
+      "newImplementerR04": 25,
+      "newIndependentR04": 11,
+      "command": "See README.md component reproduction; actual local variables point to Nine-cloud-r03-pinned, Nine-cloud-Yingjie-r04 and r04-visual-build-final.",
+      "log": "evidence/root-components-fixed-checkpoint.log",
+      "level": "Real pinned readView/sceneSpec/session/policy/controller and local HTTP; controlled DOM/GPU/decode doubles where declared; not 67 end-to-end browser cases.",
+      "firstRootRun": "SETUP_FAILURE: R04_RENDERER_BUILD omitted; preserved separately.",
+      "duplicatesNotAdded": [
+        "implementer 56 replay",
+        "independent 11 replay",
+        "cross-review host 4 subset",
+        "previous R03 independent 5 included in retained 31"
+      ]
+    },
+    "browser": {
+      "executor": "/root",
+      "status": "PASS",
+      "pass": 12,
+      "acceptedUiActions": 7,
+      "screenshots": 9,
+      "pageErrors": [],
+      "browser": "158.0.8127.0",
+      "postgres": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+      "sameAuthenticatedAccountTwoSaves": true,
+      "crossAccountBrowserMatrix": "NOT_RUN",
+      "head": "79dedeeac185d84abdf39c21a492ed048fbd87fd",
+      "tree": "b02395d4c4136814121cbe17f38a99df57afd04c",
+      "scriptSha256": "35e1b27930f51e710c22d2f39788866e8bbacf851bef9b6437d31dc653f9216e",
+      "checks": [
+        "Unknown rockslide at the real observation platform stays text-only",
+        "The real first rockslide observation authorizes an actual GPU obstruction image",
+        "Legal clearance changes current prose, current facts and the actual GPU plate together",
+        "A byte-identical late historical image cannot replace the current GPU frame",
+        "An explicitly selected captured historical obstruction is still allowed",
+        "A late bird layer tied to the old blocked-stone coordinates cannot overlay the clear terrain frame",
+        "Same-revision authorized refresh retains the existing rendered canvas",
+        "After reload uncaptured historical prose does not reconstruct a picture",
+        "An old save's genuine late decoded image cannot appear in another save",
+        "The second actual save displays its own image and survives reload",
+        "A genuine unavailable-save response removes the prior picture and prose",
+        "Both real pages completed without uncaught browser errors"
+      ],
+      "evidence": "evidence/browser/final-green/browser-result.json",
+      "ownershipAndArtifacts": "evidence/browser/final-green/owned-result.json",
+      "cleanup": true,
+      "delayedImageBoundary": {
+        "basePlates": {
+          "count": 2,
+          "actualWireBytes": true,
+          "afterReleaseGpuRemainedCurrent": true,
+          "TextureLoaderOnLoadDirectlyObserved": false
+        },
+        "flock": {
+          "count": 1,
+          "actualWireBytes": true,
+          "HTMLImageElementDecodeFulfilledObserved": true,
+          "oldLayerNotPresented": true
+        }
+      },
+      "note": "Raw base-image check labels include decoded wording; the measured boundary is real byte-identical response release and stable GPU presentation, not a direct TextureLoader decode hook."
+    },
+    "build": {
+      "upstreamInstall": "PASS_FROZEN_LOCKFILE",
+      "initialOfflineInstall": "SETUP_FAILURE_SUPPLY_CHAIN_METADATA_MISSING",
+      "upstreamFreshBuild": "PASS",
+      "upstreamFilesHashed": 1088,
+      "upstreamBuildDigest": "8950cd8c1f3609528a49089b2164861e89c80f4aa8c520977fdac73f052fad7c",
+      "visualBuildManifestSha256": "5eefa239ade938e58c850b5cab1e9e57a64b6ad008b5c6ce515293f09d12b98c",
+      "visualBundleCount": 3,
+      "servedMediaFiles": 25,
+      "sourcePinIsFullSupplyChainProof": false
+    },
+    "independent": {
+      "executor": "/root/r04_independent",
+      "role": "nonimplementing adversary",
+      "finalGroups": 11,
+      "initialEight": {
+        "pass": 8,
+        "assetSemanticCounterexampleCovered": false
+      },
+      "I9": {
+        "redFail": 1,
+        "greenPass": 1,
+        "sameTestBytes": true,
+        "scriptSha256": "15fd512cffb51e8b14138eb9f2384cb34d931c1da0651089efb0370028983b7a"
+      },
+      "F1F2": {
+        "redPass": 1,
+        "redFail": 1,
+        "greenPass": 2,
+        "sameTestBytes": true,
+        "scriptSha256": "03af853e3bc8d986b2197361352d12a23c340f152da61eb80d01ffce4d4bcbb7"
+      },
+      "actualIndependentBrowser": "NOT_RUN",
+      "reports": [
+        "evidence/independent/INDEPENDENT-REVIEW.md",
+        "evidence/independent/FLOCK-ADDENDUM.md",
+        "evidence/independent/FINAL-EVIDENCE-REVIEW.md"
+      ],
+      "finalEvidenceReview": {
+        "verdict": "ACCEPT_WITH_LIMITATIONS",
+        "sourceFiles": 23,
+        "upstreamBuiltFiles": 1088,
+        "rendererBundles": 3,
+        "indexedFilesAtReview": 138,
+        "finalScreenshots": 9,
+        "ownedClusterCleanupChecked": 6,
+        "audit": "evidence/independent/final-evidence-audit.json",
+        "reviewedVerification": "evidence/independent/reviewed-verification.json",
+        "reviewedIndex": "evidence/independent/reviewed-index-138.json",
+        "notANewBrowserRun": true
+      }
+    },
+    "crossReview": {
+      "executor": "/root/r04_reachability",
+      "actualDistinctImagesViewed": 28,
+      "basePlatesViewed": 13,
+      "selectedLightFilesViewed": 14,
+      "flockFilesViewed": 1,
+      "manifestFilesHashChecked": 277,
+      "hashCheckIsSemanticReview": false,
+      "hostTestsReplayed": 4,
+      "pathControls": 5,
+      "report": "evidence/reachability/CROSS-REVIEW.md"
+    },
+    "runOutcomes": [
+      {
+        "evidence": "evidence/browser/first-journey-assumption",
+        "classification": "FIXTURE_PATH_ASSUMPTION",
+        "status": "FAIL",
+        "browserStatus": "FAIL",
+        "checksPass": 2,
+        "turns": 4,
+        "screenshotsGenerated": 5,
+        "pageErrors": 0,
+        "scriptSha256": "a59d130d79f1fc3bb61e40dca4fcd96dd7f899be2c7840a036ab85c307a986d7",
+        "cleanup": true,
+        "completedAtUtc": "2026-12-02T15:51:20.613Z",
+        "failure": {
+          "phase": "hold-historical-image-during-real-clearance",
+          "name": "Error",
+          "code": "UI_ACTION_NOT_ACCEPTED_AT_NEXT_REVISION",
+          "messageSha256": "2c27b6af7a1dfeeadfa72641fe61c8fa8389d46a87688cd5d763ef0ee035011b"
+        }
+      },
+      {
+        "evidence": "evidence/browser/second-hidden-button",
+        "classification": "FIXTURE_HIDDEN_BUTTON",
+        "status": "FAIL",
+        "browserStatus": "FAIL",
+        "checksPass": 6,
+        "turns": 5,
+        "screenshotsGenerated": 8,
+        "pageErrors": 0,
+        "scriptSha256": "660df1b484e36a809939025d67d25b9618574134cd8fb1402f57011d9c8d4a5a",
+        "cleanup": true,
+        "completedAtUtc": "2026-12-02T15:55:51.674Z",
+        "failure": {
+          "phase": "same-revision-refresh-does-not-reload-image",
+          "name": "TimeoutError",
+          "code": "BROWSER_OR_IO_FAILURE",
+          "messageSha256": "2fbef688fc7145ec1fceb67a76286f0f69c74d924f0cf97e2e073b4730c43506"
+        }
+      },
+      {
+        "evidence": "evidence/browser/third-unbounded-finished",
+        "classification": "UNBOUNDED_RESPONSE_FINISHED_WAIT",
+        "status": "FAIL",
+        "browserStatus": "FAIL",
+        "checksPass": 10,
+        "turns": 7,
+        "screenshotsGenerated": 8,
+        "pageErrors": 0,
+        "scriptSha256": "0848dcd9df0726e7dd58ce8e569edf73237e156b1c93208191eedca29e88dac9",
+        "cleanup": true,
+        "completedAtUtc": "2026-12-02T16:03:17.293Z",
+        "failure": {
+          "phase": "real-unavailable-save-clears-the-visible-picture",
+          "name": "Error",
+          "code": "BROWSER_OR_IO_FAILURE",
+          "messageSha256": "9db8d3c3fab6de81d48447ad95e896f1ea1a44983db60405da1b77710d10a2f8"
+        }
+      },
+      {
+        "evidence": "evidence/browser/denial-probe",
+        "classification": "NARROW_REAL_PROBE",
+        "status": "PASS",
+        "browserStatus": "PASS",
+        "checksPass": 1,
+        "turns": 2,
+        "screenshotsGenerated": 1,
+        "pageErrors": 0,
+        "scriptSha256": "60ab5a1a22dfeb0d6080302830cfb59b7c5ef57234da673459558a296fa65d33",
+        "cleanup": true,
+        "completedAtUtc": "2026-12-02T16:01:18.022Z",
+        "failure": null
+      },
+      {
+        "evidence": "evidence/browser/final-green",
+        "classification": "FINAL_FIXED_CODE",
+        "status": "PASS",
+        "browserStatus": "PASS",
+        "checksPass": 12,
+        "turns": 7,
+        "screenshotsGenerated": 9,
+        "pageErrors": 0,
+        "scriptSha256": "35e1b27930f51e710c22d2f39788866e8bbacf851bef9b6437d31dc653f9216e",
+        "cleanup": true,
+        "completedAtUtc": "2026-12-02T16:03:42.391Z",
+        "failure": null
+      },
+      {
+        "evidence": "evidence/browser/serve-control",
+        "classification": "OWNED_MANUAL_SERVER_CONTROL",
+        "status": "PASS",
+        "browserStatus": null,
+        "checksPass": 0,
+        "turns": 0,
+        "screenshotsGenerated": 0,
+        "pageErrors": 0,
+        "scriptSha256": "35e1b27930f51e710c22d2f39788866e8bbacf851bef9b6437d31dc653f9216e",
+        "cleanup": true,
+        "completedAtUtc": "2026-12-02T16:04:34.802Z",
+        "failure": null
+      }
+    ],
+    "retainedFail": {
+      "case": "H3B2S false admission",
+      "status": "FAIL",
+      "expectedFacts": 0,
+      "actualFacts": 1,
+      "diagnosticExit": 1,
+      "verifierExit": 1,
+      "diagnosticStdoutSha256": "8b6ec449bb835e9ae2a9519edcaafd3edf2628a35fae4ce53dcb2afc06000218",
+      "currentPlayerReachability": "NO_PATH_FOUND_IN_FIXED_TRACKED_SOURCE; NOT_FORMAL_UNREACHABILITY_PROOF"
+    }
+  },
+  "evidencePathsInResults": "Paths beginning evidence/ in results resolve under the immutable Yingjie companion-r04 directory, not this main documentation directory.",
+  "evidenceInterpretation": {
+    "denialProbe": "1 check / 2 turns only. Raw levels inherited the full-run template; three delayed images were NOT run by the probe. finished() timed out, DOM cleared and double rAF passed.",
+    "firstJourneyScript": "Runtime SHA retained; original script bytes not saved. Later failed scripts preserved from exact commits and hash matched.",
+    "thirdRun": "FAIL retained; do not call r04-visual-owned-final a final pass based on directory name.",
+    "screenshots": "All 9 final screenshots archived. Files named *-canvas.png capture the composite visual stage, including authorized layers, not only the bare GPU canvas.",
+    "previousEvidence": "No old result was rewritten to PASS."
+  },
+  "round3CiRecoveredThisRound": {
+    "head": "10df973dff066fe98df28a5e2e9b45f53c5f6ddc",
+    "run": 46840399320,
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "implementedAndVerified": [
+    "one reviewed public-fact-scoped detail camera",
+    "actual pinned renderer and existing asset allowlist",
+    "current versus captured historical visual selection",
+    "asynchronous old result rejection",
+    "same-revision renderer retention",
+    "failed authorized read clears stale presentation",
+    "two real saves and reload",
+    "owned disposable local playable server"
+  ],
+  "researchJudgments": [
+    "Offline H3B2S work deferred because no current player route was found; this is revisable."
+  ],
+  "unfinished": [
+    "same admission boundary in original main action-page renderer",
+    "complete post-clearance crow position continuity",
+    "other places and cameras",
+    "persistent historical image capture across reload",
+    "story pagination beyond existing returned window"
+  ],
+  "notRun": [
+    "external models",
+    "image generation",
+    "production deployment or production database",
+    "human literary/gameplay comparison",
+    "full mobile/performance/accessibility validation",
+    "real cross-account auth matrix",
+    "R04 rerun of complete upstream unit and official PG suites"
+  ],
+  "notSupportedInTestedRuntime": [
+    "re-blocking",
+    "late acquisition of an earlier event fact",
+    "non-root main-world branch"
+  ],
+  "unverified": [
+    "production build SHA",
+    "complete dependency and binary supply-chain authenticity",
+    "zero visual contradictions",
+    "literary/gameplay superiority"
+  ],
+  "genesis": {
+    "change": "NONE",
+    "pr": "https://github.com/L-core-dev-team/Nine-cloud-Genesis-of-Destiny/pull/2",
+    "head": "375e1b1e6ac4f71a3ee966f4060702bd29c69e6e",
+    "base": "05ee00f10f46a7bcb84b1da4f5f2617d645ea72e",
+    "playableRuntime": "NOT_IMPLEMENTED"
+  },
+  "remainingRoundsAfterThis": 9,
+  "budget": {
+    "nextDefaultMainConsumerIntegration": 1,
+    "reservedFinalIntegrationAndIndependentAcceptance": 2,
+    "unfrozen": 6
+  },
+  "nonActions": [
+    "no merge",
+    "no deployment",
+    "no production access",
+    "no paid model or image generation",
+    "no destructive DB",
+    "no licensing or commercialization changes"
+  ],
+  "documentationCrossReview": {
+    "reviewer": "/root/r04_reachability",
+    "mode": "READ_ONLY_REPORT_AND_CANDIDATE_IDENTITY_REVIEW",
+    "finding": "No new factual or role-attribution correction requested; no new experiment or acceptance layer."
+  },
+  "localEvidence": [
+    {
+      "path": "evidence/r04-yj-final-gitleaks.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "evidence/r04-yj-final-gitleaks.log",
+      "sha256": "4fcb94d9598b7a3f4a03a2527eaf137f45e5369fe1f6d33a724566899f479a7b",
+      "bytes": 112
+    },
+    {
+      "path": "evidence/r04-yj-remote-gitleaks.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "evidence/r04-yj-remote-gitleaks.log",
+      "sha256": "f494a332d734636d492c086a91534121efd85166a59f5c94dd596fd1ab95e3fb",
+      "bytes": 112
+    }
+  ]
+}

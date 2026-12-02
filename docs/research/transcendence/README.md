@@ -1,41 +1,46 @@
 # PROJECT TRANSCENDENCE — 连续研发记录
 
-第 3 轮：已证实的修复进入同一工程候选，并完成一个真实跨仓公开投影消费闭环。共 13 轮，本轮结束后剩余 10 轮。开始用户日期为 2026-12-01，收尾为 2026-12-02（America/Los_Angeles）；机器证据使用 UTC。
+**第 4 轮已交付一个实跑的局部视觉候选，仍未合并、未部署。** 共 13 轮，本轮结束后剩余 9 轮。用户日期 2026-12-02（America/Los_Angeles）；机器证据使用 UTC。
 
-- [第 3 轮报告与机会分配](round-03/REPORT.md)
-- [机器可读验证、计数与限制](round-03/verification.json)
-- [实际恢复起点](round-03/baseline.json)
-- [候选身份和批准边界](round-03/candidate-identity.md)
-- [固定代码、可玩旅程与复现](round-03/REPRODUCE.md)
-- [独立对抗审查综合附录](round-03/r03-independent-summary.md)
-- [最后 URL/历史时点修复只读复核](round-03/r03-independent-url-label-review.md)
-- [主仓 Draft PR153](https://github.com/L-core-dev-team/Nine-cloud/pull/153)
-- [映界 Draft PR4](https://github.com/L-core-dev-team/Nine-cloud-Yingjie/pull/4)
-- [完整第 4 轮启动提示词](NEXT-ROUND.md)
+- [第 4 轮报告与机会分配](round-04/REPORT.md)
+- [机器可读验证、计数与限制](round-04/verification.json)
+- [实际恢复起点](round-04/baseline.json)
+- [候选身份与批准边界](round-04/candidate-identity.md)
+- [复现与本地试玩](round-04/REPRODUCE.md)
+- [主仓 Draft PR154：仅文档](https://github.com/L-core-dev-team/Nine-cloud/pull/154)
+- [映界 Draft PR5：实际局部视觉候选](https://github.com/L-core-dev-team/Nine-cloud-Yingjie/pull/5)
+- [完整第 5 轮启动提示词](NEXT-ROUND.md)
 
 ## 目前真正交付的对象
 
-主仓固定运行代码远端 `79dedeeac185d84abdf39c21a492ed048fbd87fd`，与本地 `b6ca59b9e0003203615e504c76c6b8cfd4eb5ac5` 同树 `b02395d4c4136814121cbe17f38a99df57afd04c`。R01 配额锁已在这个 R02 派生候选中前移；重新实跑官方 PG 58 项、独立五组和原 R02 九组/十八行动的真实浏览器旅程，不再只是两个分支结果拼接。
+主仓实际运行仍是 `79dedeeac185d84abdf39c21a492ed048fbd87fd` / tree `b02395d4c4136814121cbe17f38a99df57afd04c`。R04 用干净检出 frozen install / fresh build 和真实 owned PG/浏览器运行，未改规则、Canon、正文、回执、数据库或 R03 工程身份；未把 R03 的完整 unit/PG 历史成绩算成本轮重新执行。
 
-映界 PR4 代码与原始证据检查点为远端 `e6076a79e7f52d87a3cb0a691e266f8d715bae6b`，tree `66e42405765c70c647225c04d6b51fbd6a44909d`；最后两份文字说明修正的 head 为 `4cd24e013b645a1396972493466111746457a08a`，tree `8d1b5f32b5f0aded9f796d31832608003c9cd18e`。新增只读伴随入口通过真实认证、主仓自己的 readView、当前修订边界的 story 和浏览器消费，完成九组/六行动闭环。它是文字锚点预览，不是旧 native 画面批准；H3B2S false admission 仍为已知 FAIL。
+映界执行代码远端 `00ac87298502a94bc376739b57d86bd3df311e72` 与本地 `9d58084815454cc27706c539de3cd4806657252e` 同 tree `626ecafa6f349e8ffe30e3a1aee8b17c80176c12`。最终报告与原始证据远端 `83cdeb196ea500dff5463c00b5ff45f3d6309789` 与本地 `2c93c7a32f8be8f4b19b500a1e5c7827fc9a6496` 同 tree `23aa980d527769d5754849fe501a89eed3589527`。PR5 叠在 PR4 `4cd24e013b645a1396972493466111746457a08a` 上，不是 main。
 
-映界固定的是上述主仓完整运行树。后来只增加报告的主仓分支仍会有不同 tree，复现应建精确代码 worktree，不能偷偷改 pin 来让最新分支进入。全部候选未合并、未部署，生产 SHA 仍未知。主仓代码检查点的 CI46836246573 已 completed/success；后续交付 head 的 CI 独立记录。
+新入口只接受望气台 detail 近景。未知回退文字；落石当前线索/目标/锚点一致后可见堵塞及灰鸦；清障公开见证一致后可见清后地形；捕获的正确历史可回看，重载后的未捕获历史只有原文。当前/历史、身份、scope 与修订约束真实 renderer 生命周期，迟到图像与旧层不能跨选择复活。同修订正文补齐保持画面。
 
-## 继续保持的授权和责任
+真实最终浏览器 **12 PASS / 7 行动 / 9 截图 / 0 页面错误**；组件 **67 PASS = R03 保留 31 + R04 实现者 25 + R04 独立 11**。非实现者的最终证据复核为 ACCEPT_WITH_LIMITATIONS，不是另跑完整浏览器。实际两档在同一认证会话，不能扩成完整跨账户矩阵。
 
-用户授权自主研究、真实子代理、隔离可逆修改、实验和候选提交；不重复申请日常许可。保护生产和用户数据、其他研发成果、刘佑林（LYL-Z）与宋俊豪（quakhiak34568-lang）的权益。真实费用、生产部署、破坏性数据操作、不可恢复删除、许可证与正式商业化仍需相应权限。
+**三项限制继续醒目保留：** H3B2S expected 0 / actual 1 的旧语义 FAIL；清障后鸟群位置未实现，只有局部地形呈现；主仓原天光消费者尚未使用本轮准入。两张底片延迟检查直接观察原字节响应释放后的 GPU 稳定，只有鸟层另外记录真实 decode 完成。三次失败旅程、窄探针模板误标签、设置失败与原始日志均保存。
 
-每轮先 fetch 实际 head/合并状态/CI，再读取本轮 verification 和 identity。批准与 PASS 只适用于其实际对象。R03 工程 identity 不冒称作者签名，不继承 production/host-preview；历史 T1 浏览器正例在 R03 是 NOT_RUN_ON_R03。源码摘要不是全部二进制或供应链的形式化安全证明。
+## 身份、授权与交付边界
 
-## 历史证据保持原位
+映界 pin 指向主仓完整运行树。后来只增加报告的主仓 head 仍是不同 tree，不能直接替代运行 pin，也不能偷偷改旧 pin 放行。R04 新视觉候选状态仍为 `UNAPPROVED_INTEGRATION_CANDIDATE`；旧 native 的 sceneEligible/send/dispatch 限制不改，旧作者批准不成为新摘要签名。生产 SHA 仍未知。
 
-- [R02 报告](round-02/REPORT.md)、[验证记录](round-02/verification.json)、[身份边界](round-02/candidate-identity.md)、[独立审查](round-02/independent-review.md)。R02 PR152 的 head `7e4d7ae1d2a7bd2eb65b597910e344fee1ee23cd` 和 CI46830806358 在本轮已观察到 completed/success；历史文件当时的待定状态不回写。
-- [R01 全部证据入口](https://github.com/L-core-dev-team/Nine-cloud/blob/6b3dff58570b1f2be8fd963b2a87816848c07baa/docs/research/transcendence/README.md)、[R01 报告](https://github.com/L-core-dev-team/Nine-cloud/blob/6b3dff58570b1f2be8fd963b2a87816848c07baa/docs/research/transcendence/round-01/REPORT.md)、[PR150](https://github.com/L-core-dev-team/Nine-cloud/pull/150)。保留其原分支和正式审查关系。
-- 映界 PR3 仍基于 `codex/yj-p05-visual-repair-01@d7891dc7439640cc836be19baa26c81064f823c1`，不把 192 提交研发史误并入 main；PR4 只叠在 PR3 上。
-- 万象生 PR2 `375e1b1e6ac4f71a3ee966f4060702bd29c69e6e`，仍为研究/设计阶段。TV=1/3→0 的有限探针不等于通用非干涉或完整运行时。
+用户授权自主研究、真实子代理、隔离可逆修改、实验和候选提交，不重复申请日常许可。保护生产、真实数据、其他研发成果以及刘佑林（LYL-Z）与宋俊豪（quakhiak34568-lang）的权益；真实费用、部署、破坏性数据操作、不可恢复删除、许可证和正式商业化仍需相应权限。
 
-## 当前判断与剩余十轮
+每轮先 fetch 实际 head、合并状态与精确提交的 CI，再读 verification。R03 最终交付 `10df973dff066fe98df28a5e2e9b45f53c5f6ddc` 的 CI46840399320 在 R04 已确认 completed/success；历史 pending 不回写，不借给新 head。R04 的最终 PR/CI 以实际提交和查询为准。源码摘要、构建产物和受控进程证据不是全部供应链形式化证明。
 
-真实反例表明应按 scope + 权威修订控制当前呈现，独立处理同修订正文增补和捕获历史。现有回执/投影足以证明最短闭环，尚无依据扩建通用事实图。
+## 历史证据保留原位
 
-第 4 轮暂定优先核实旧 false admission 的真实影响，并打通一条服从公开事实的正式视觉呈现路径；依据新证据可改变。保留两轮给最终整合和独立验收，其余七轮不冻结。文学、玩法与主动立愿方向需要受控可玩对照和真人体验，模型自评分不能代替；未实现的再次堵塞、迟到知情和非 root 世界，不用合成测试冒充现成能力。
+- [R03 报告](round-03/REPORT.md)、[验证记录](round-03/verification.json)、[身份](round-03/candidate-identity.md)、[复现](round-03/REPRODUCE.md)、[PR153](https://github.com/L-core-dev-team/Nine-cloud/pull/153)。R01 配额锁已前移到 R02 派生运行候选，历史官方 PG58、独立五组与 R02 浏览器九组/十八行动属于 R03 的实际执行，不在 R04 重计。
+- [R02 报告](round-02/REPORT.md)、[验证](round-02/verification.json)、[独立审查](round-02/independent-review.md)。PR152 的 head `7e4d7ae1d2a7bd2eb65b597910e344fee1ee23cd` 和 CI46830806358 成功已在 R03 恢复时确认。
+- [R01 固定入口](https://github.com/L-core-dev-team/Nine-cloud/blob/6b3dff58570b1f2be8fd963b2a87816848c07baa/docs/research/transcendence/README.md)、[PR150](https://github.com/L-core-dev-team/Nine-cloud/pull/150)。保留原分支与正式审查关系。
+- 映界 PR3 基于 `codex/yj-p05-visual-repair-01@d7891dc7439640cc836be19baa26c81064f823c1`；PR4 叠 PR3，PR5 叠 PR4。不把 192 个历史提交误并到 main。
+- 万象生 PR2 `375e1b1e6ac4f71a3ee966f4060702bd29c69e6e` 本轮未改，仍为研究/设计阶段；TV=1/3→0 的有限探针不升级成通用安全证明或完整运行时。
+
+## 当前判断与剩余九轮
+
+画面来源正确与画面可在此时展示是两项不同要求。初版八组 PASS 漏过宽镜位石堆的语义授权；真实看图和独立反例才促成收窄。当前的 reader、公开投影与 renderer 已足够证明最短闭环，无依据扩建通用事实图。
+
+第 5 轮默认先复现主仓原天光消费者，再做最小整合，缩小原主页面与伴随候选的行为差距；必要时另立工程身份，不继承批准或改写旧 pin。暂给该目标 1 轮，最终整合与独立验收保留 2 轮，另外 6 轮不冻结。文学、角色意愿和主动立愿方向仍需真实可玩对照与真人体验，模型自评分不能代替。未支持的再次堵塞、晚知早事、非 root 世界不靠合成测试冒充能力。
