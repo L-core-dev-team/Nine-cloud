@@ -2,8 +2,10 @@
 import { PrologueV1FactsSchema, StateDeltaSchema, type SaveEnvelope, type StateDelta, type TurnReceipt } from '@jiuxiao/contracts';
 import { PROLOGUE_V1_CONTENT_PACK, PROLOGUE_V1_RULEBOOK_CANDIDATE as book } from '@jiuxiao/content/p1-review-candidate';
 import { PROLOGUE_V11_RULE_VERSION, prologueV11ClueLabel } from '@jiuxiao/content/prologue-v11';
+import { PROLOGUE_V12_RULE_VERSION } from '@jiuxiao/content/prologue-v12';
 import type { PrologueV1Rulebook } from '@jiuxiao/domain';
 import { approvedLabel } from './approved-player-actions.js';
+import { readPrologueV12Observation } from './prologue-v12-observation.js';
 
 const legacyClueLabels = new Map(PROLOGUE_V1_CONTENT_PACK.entries.flatMap(entry =>
   entry.kind === 'clue' ? [[entry.id, entry.content.observationLabel] as const] : []));
@@ -97,7 +99,22 @@ export function playerSave(save: SaveEnvelope): SaveEnvelope {
   };
 }
 
-export function worldView(save: SaveEnvelope) {
+function currentObservation(save: SaveEnvelope, receipt: TurnReceipt | null | undefined) {
+  if (save.ruleVersion !== PROLOGUE_V12_RULE_VERSION || save.schemaVersion !== 3 || !receipt ||
+      receipt.saveId !== save.saveId || receipt.resultingRevision !== save.revision ||
+      !('branchId' in receipt) || receipt.branchId !== save.branchId || receipt.rulesVersion !== save.ruleVersion ||
+      receipt.decision.status !== 'accepted') return null;
+  for (const event of receipt.decision.events) {
+    if (!('branchId' in event) || event.saveId !== save.saveId || event.branchId !== save.branchId ||
+        event.ruleVersion !== save.ruleVersion || event.afterRevision !== save.revision) continue;
+    const observation = readPrologueV12Observation(event);
+    if (observation) return { ...observation, eventId: event.id, turnId: receipt.idempotencyKey,
+      targetId: event.payload.targetId as string, method: event.payload.method as 'scan' | 'study' };
+  }
+  return null;
+}
+
+export function worldView(save: SaveEnvelope, latestReceipt?: TurnReceipt | null) {
   const { locationId, facts } = save.state;
   const minute = stateFields.gameMinute.safeParse(facts.gameMinute);
   const knownPlaces = stateFields.knownLocations.safeParse(facts.knownLocations);
@@ -106,24 +123,45 @@ export function worldView(save: SaveEnvelope) {
   const activeSublocation = stateFields.currentSublocationId.safeParse(facts.currentSublocationId).data;
   const presence = PrologueV1FactsSchema.shape.npcPresence.safeParse(facts.npcPresence).data ?? [];
   const present = book.npcs.filter(npc => npc.locationId === locationId && presence.includes(npc.npcId));
+  const candidate = save.ruleVersion === PROLOGUE_V12_RULE_VERSION;
   const labels = (ids: readonly string[]) => ids.flatMap(id => {
-    const label = approvedLabel(id);
+    // Object identity must not assert that the passage is still obstructed.
+    // This v1.2 name is state-independent; historical prose and aliases stay intact.
+    const label = candidate && id === 'obstacle_rockslide' ? '渡槽落石' : approvedLabel(id);
     return label ? [{ id, label }] : [];
   });
+  const learned = (knownFacts.data ?? []).flatMap(id => {
+    const label = save.ruleVersion === PROLOGUE_V11_RULE_VERSION || candidate
+      ? prologueV11ClueLabel(id)
+      : legacyClueLabels.get(id);
+    return label ? [{ id, label }] : [];
+  });
+  // In v1.2, the player's own completed quest is public evidence of clearance.
+  // Private world changes alone must not retire knowledge or reveal a new plate.
+  // Keep the prior presentation semantics for saves pinned to earlier rules.
+  const publiclyCompleted = quest.data?.status === 'completed';
+  const obstacleCleared = publiclyCompleted && (candidate || facts.obstacleState === 'cleared');
+  const currentFacts = candidate && publiclyCompleted
+    ? learned.filter(fact => fact.id !== 'clue_ferry_stuck' && fact.id !== 'clue_rockslide')
+    : learned;
   return {
     schemaVersion: 1 as const,
+    saveId: save.saveId,
+    ruleVersion: save.ruleVersion,
+    canonVersion: save.canonVersion,
+    canonArtifactHash: save.schemaVersion === 3 ? save.canonArtifactHash : null,
     revision: save.revision,
     branchId: save.schemaVersion === 3 ? save.branchId : 'root',
     gameMinute: minute.data ?? null,
     place: { id: locationId, label: (location(locationId) && approvedLabel(locationId)) || '当前场景' },
     sublocationId: book.sublocations.find(row => row.locationId === locationId && row.id === activeSublocation)?.id ?? null,
     knownPlaces: labels([...new Set([locationId, ...(knownPlaces.data ?? [])])].filter(location)),
-    knownFacts: (knownFacts.data ?? []).flatMap(id => {
-      const label = save.ruleVersion === PROLOGUE_V11_RULE_VERSION
-        ? prologueV11ClueLabel(id)
-        : legacyClueLabels.get(id);
-      return label ? [{ id, label }] : [];
-    }),
+    knownFacts: learned,
+    currentFacts,
+    obstacleCleared,
+    // This is a perception of this turn, not the most recent observation ever.
+    // Later actions retain the immutable receipt but do not renew its witness.
+    currentObservation: currentObservation(save, latestReceipt),
     presentNpcs: labels(present.map(npc => npc.npcId)),
     visibleObjects: labels(book.observations.filter(target =>
       target.locationId === locationId && (!('sublocationIds' in target) ||
@@ -204,6 +242,8 @@ function projectEvents(events: readonly ReceiptEvent[]): ReceiptEvent[] {
       const observation = publicObservation({ targetId, method, result, clueId, clueLevel, blockedReason });
       if (!observation) return [];
       payload = { ...payload, ...observation };
+      const stamp = 'branchId' in event ? readPrologueV12Observation(event) : undefined;
+      if (stamp) payload.observation = stamp;
     }
     const delta = publicDelta(event.payload.stateDelta);
     if (delta) payload.stateDelta = delta;

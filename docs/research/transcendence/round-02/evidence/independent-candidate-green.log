@@ -1,0 +1,9 @@
+
+ RUN  v5.0.3 /workspace/scratch/914b19e157a8/Nine-cloud-r02
+
+
+ Test Files  1 passed (1)
+      Tests  30 passed (30)
+   Start at  01:54:09
+   Duration  1.28s (tests 44%, transform 41%, import 14%)
+

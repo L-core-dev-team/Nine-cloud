@@ -26,6 +26,10 @@
       "types": "./dist/prologue-v11.d.ts",
       "default": "./dist/prologue-v11.js"
     },
+    "./prologue-v12": {
+      "types": "./dist/prologue-v12.d.ts",
+      "default": "./dist/prologue-v12.js"
+    },
     "./scenes": {
       "types": "./dist/scenes/manifest.d.ts",
       "default": "./dist/scenes/manifest.js"

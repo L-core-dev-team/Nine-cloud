@@ -79,7 +79,7 @@ export function TianguangScene({view,camera,mode,setCamera,setMode,add,openJourn
   },[]);
   useEffect(()=>{setPicking(null);setSkipMotion(false);},[camera,spec.stand.revision]);
   const flockVisible=!spec.clearance && (spec.stand.placeId==='loc_wangqitai'||spec.stand.placeId==='loc_luhuadu') &&
-    (view.npcs.some(n=>n.id==='npc_shuiyuya') || view.facts.some(f=>f.id==='clue_rockslide'));
+    (view.npcs.some(n=>n.id==='npc_shuiyuya') || view.currentFacts.some(f=>f.id==='clue_rockslide'));
   const objects=spec.visibleObjects.filter(o=>points[o.id]);
   const anchors=spec.anchors.filter(a=>a.kind==='fact');
   // Cover the window where possible. If cropping would hide a fact, pull

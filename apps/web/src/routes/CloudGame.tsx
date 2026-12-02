@@ -159,7 +159,10 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
     // A stale or missing projection immediately falls back to the original text interface.
     const nextView = sceneActive.current
       ? await gameRequest('/api/games/'+encodeURIComponent(saveId)+'/view')
-        .then(body=>readView(body,next.revision,next.schemaVersion===3?next.branchId:'root',next.state.locationId)).catch(()=>null)
+        .then(body=>readView(body,next.revision,next.schemaVersion===3?next.branchId:'root',next.state.locationId,{
+          saveId:next.saveId,ruleVersion:next.ruleVersion,canonVersion:next.canonVersion,
+          canonArtifactHash:next.schemaVersion===3?next.canonArtifactHash:null,
+        })).catch(()=>null)
       : null;
     if(abort.current.signal.aborted)throw new Error('GAME_SESSION_CHANGED');
     setProjected(nextView);
@@ -431,7 +434,11 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
         fraction:Math.max(0,Math.min(1,(reading.getBoundingClientRect().top-result.getBoundingClientRect().top)/Math.max(1,result.offsetHeight)))});
     }
   },[receipt,currentInHistory,busy,pendingTurn,rememberPosition]);
-  const view=enabled && save && projected?.spec.stand.revision===save.revision && projected.spec.stand.placeId===save.state.locationId ? projected:null;
+  const stand=projected?.spec.stand;
+  const view=enabled && save && stand?.saveId===save.saveId && stand.ruleVersion===save.ruleVersion &&
+    stand.canonVersion===save.canonVersion && stand.canonArtifactHash===(save.schemaVersion===3?save.canonArtifactHash:null) &&
+    stand.branchId===(save.schemaVersion===3?save.branchId:'root') && stand.revision===save.revision &&
+    stand.placeId===save.state.locationId ? projected:null;
   const plan=direct(receipt,!!view?.npcs.length);
   const mode=preference==='tan'&&!view?.npcs.length?'you':preference??plan.mode;
   const camera=manualCamera??(mode==='tan'?'interaction':plan.camera);

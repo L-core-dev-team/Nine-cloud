@@ -1,0 +1,20 @@
+{
+  "base": "177d60f0584606e22e44ecfbef2099e322e373bf",
+  "kind": "independent final review after neutral alias adapter with parser guards; not a production approval manifest",
+  "files": {
+    "apps/api/src/services/prologue-v12-independent.test.ts": "24e4ce2a3d449cd13628dade8b36ee7acfc6f86b9163251810304af1704aefba",
+    "apps/api/src/services/prologue-v12-review-plugin.ts": "4783265fe8a7d5bf2f8d8d32d363eb911a6676701cfb5e3db7551d73348a56fe",
+    "apps/api/src/services/prologue-v12-observation.ts": "124b33c0acb4e7b26a7334ad54e6c89d9d12ef352b9efa5965654a3b12042751",
+    "packages/content/src/prologue-v12.ts": "763f112aad6cb757cf46c868fa7528ea55f4219cd31ded209333dc8a40d2146a",
+    "apps/api/src/services/player-world-view.ts": "835b21414c35842ef9c4094a298a10da16840fa6e3206ab297223b222fdf4b14",
+    "apps/api/src/services/approved-player-actions.ts": "efff8f9c348460e0170375700674304c90d814aa22c6c5347359130a5806babe",
+    "apps/api/src/services/authoritative-game.ts": "66e286e69ca75d1aa775ab63459779ed4b8d010f32b1894fe9ee97a400e69924",
+    "apps/api/src/index.ts": "45c84db3072c5d2072645ea1e12feafeb30ff98037aca856bc78ec4cb44a1596",
+    "packages/scene/src/index.ts": "21384bdfe9ac59f957e7bc37628b2bc35f02bf1185bbfda5859eb187a615658d",
+    "apps/web/src/tianguang/director.ts": "e7c1d3a6d8b9e18a1d22166746a579446ec3287139b8d0fb505d052c58a3cd25",
+    "apps/web/src/routes/CloudGame.tsx": "a7cb97b815d69c890a74c5316e166b3e05b35800a23e0ccb45d6b93d4204a044",
+    "apps/web/src/tianguang/TianguangScene.tsx": "b35be5e00303955a7a14a831f495e4bcb3de984c0e73d1354750003b9b845829",
+    "apps/api/src/services/prologue-v12-review-plugin.test.ts": "8801f0786f2e0c41e7c8b5c744b3a8125e786adcc50929e664de89aa1f6625ef",
+    "apps/api/src/services/player-world-view-r02.test.ts": "5292c8b7344dc16da5a7297a5fb4187a89a6bf3adbf2d4e6a74d3c4a293eb937"
+  }
+}

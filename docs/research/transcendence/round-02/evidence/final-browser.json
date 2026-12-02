@@ -1,0 +1,1949 @@
+{
+  "status": "PASS",
+  "startedAt": "2026-12-02T07:01:46.309Z",
+  "browser": "158.0.8127.0",
+  "externalModel": "NOT_RUN",
+  "generatedImage": "NOT_RUN",
+  "checks": [
+    {
+      "name": "Observed blockage then clearance yields current clear prose and no stale anchor",
+      "scope": "real UI + HTTP + PostgreSQL",
+      "status": "PASS"
+    },
+    {
+      "name": "Late old prose fills its historical row without changing current perception",
+      "scope": "browser transport adversary over real stored receipt/prose",
+      "status": "PASS"
+    },
+    {
+      "name": "Neutral current object label and new/old input aliases agree after clearance",
+      "scope": "real UI + HTTP + PostgreSQL; screenshot review regression",
+      "status": "PASS"
+    },
+    {
+      "name": "Repeated and cross-place observations, reload and historical receipt/prose remain consistent",
+      "scope": "real UI + HTTP + PostgreSQL",
+      "status": "PASS"
+    },
+    {
+      "name": "First observation after clearance grants no obsolete clue; late text at the same revision appears",
+      "scope": "real UI + HTTP + PostgreSQL; text delivery delayed in browser",
+      "status": "PASS"
+    },
+    {
+      "name": "Clear-before-first-observation succeeds at both targets and repeats",
+      "scope": "real UI + HTTP + PostgreSQL",
+      "status": "PASS"
+    },
+    {
+      "name": "Same-place same-revision cross-save view fails closed to text",
+      "scope": "browser transport adversary using a real other-save payload",
+      "status": "PASS",
+      "firstSave": "game-5d98b1dfc1eb38cae89622608a66987d003421b321b0407843fae0cdd8676df8",
+      "secondSave": "game-e9355ec770705348f4887744bddee8dbf533f54e96ead0d3ba7b3735e2f9fc8b"
+    },
+    {
+      "name": "A delayed older revision cannot restore a blocked current scene",
+      "scope": "browser transport adversary",
+      "status": "PASS"
+    },
+    {
+      "name": "Late old image cannot replace the newer actual WebGL frame",
+      "scope": "real Chromium/WebGL renderer boundary with delayed local image",
+      "status": "PASS"
+    }
+  ],
+  "turns": [
+    {
+      "saveId": "game-5d98b1dfc1eb38cae89622608a66987d003421b321b0407843fae0cdd8676df8",
+      "text": "观察渡船",
+      "receipt": {
+        "idempotencyKey": "dab499f0-c26f-4d6d-bfce-11f60a8de7ea",
+        "saveId": "game-5d98b1dfc1eb38cae89622608a66987d003421b321b0407843fae0cdd8676df8",
+        "requestFingerprint": "sha256:v1:3cd9556f4ef5ddb826c55623bdfd94ed3c16e831717c989a83e4615c556bf8d5",
+        "branchId": "root",
+        "rulesVersion": "prologue-v1.2-transcendence-r02-candidate",
+        "clockMinute": 315,
+        "rng": {
+          "seed": null,
+          "draws": 0
+        },
+        "decision": {
+          "status": "accepted",
+          "outcome": "success",
+          "events": [
+            {
+              "id": "72f9005e-3c1c-88b1-a56a-d8e13a688805",
+              "saveId": "game-5d98b1dfc1eb38cae89622608a66987d003421b321b0407843fae0cdd8676df8",
+              "type": "observe.result",
+              "beforeRevision": 0,
+              "afterRevision": 1,
+              "occurredAt": "2026-12-02T07:01:57.996Z",
+              "source": "RULES",
+              "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+              "payload": {
+                "kecCount": 1,
+                "targetId": "obj_ferry",
+                "method": "scan",
+                "result": "found",
+                "clueId": "clue_ferry_stuck",
+                "clueLevel": 1,
+                "observation": {
+                  "schemaVersion": 1,
+                  "atRevision": 1,
+                  "condition": "ferry_aground"
+                },
+                "stateDelta": {
+                  "timeChange": 15,
+                  "locationChange": null,
+                  "factChanges": [
+                    {
+                      "key": "clues",
+                      "before": {
+                        "present": true,
+                        "value": []
+                      },
+                      "after": {
+                        "present": true,
+                        "value": [
+                          "clue_ferry_stuck"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "gameMinute",
+                      "before": {
+                        "present": true,
+                        "value": 300
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 315
+                      }
+                    },
+                    {
+                      "key": "observationLog",
+                      "before": {
+                        "present": true,
+                        "value": []
+                      },
+                      "after": {
+                        "present": true,
+                        "value": [
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "found",
+                            "clueId": "clue_ferry_stuck",
+                            "clueLevel": 1
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "key": "stamina",
+                      "before": {
+                        "present": true,
+                        "value": 100
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 97
+                      }
+                    }
+                  ]
+                }
+              },
+              "branchId": "root"
+            }
+          ],
+          "nextRevision": 1
+        },
+        "resultingRevision": 1
+      },
+      "narrative": {
+        "status": "pending",
+        "turnId": "dab499f0-c26f-4d6d-bfce-11f60a8de7ea"
+      }
+    },
+    {
+      "saveId": "game-5d98b1dfc1eb38cae89622608a66987d003421b321b0407843fae0cdd8676df8",
+      "text": "去渡口作业位",
+      "receipt": {
+        "idempotencyKey": "66caa7ec-d562-4866-b4e2-4dcdac95f578",
+        "saveId": "game-5d98b1dfc1eb38cae89622608a66987d003421b321b0407843fae0cdd8676df8",
+        "requestFingerprint": "sha256:v1:d693fb2bbab95806745aa0f9ab368e18f32528506b5c78e01860120c74e90d69",
+        "branchId": "root",
+        "rulesVersion": "prologue-v1.2-transcendence-r02-candidate",
+        "clockMinute": 330,
+        "rng": {
+          "seed": null,
+          "draws": 0
+        },
+        "decision": {
+          "status": "accepted",
+          "outcome": "success",
+          "events": [
+            {
+              "id": "5d10b21e-3fbd-8b30-8081-e00336f3b9e9",
+              "saveId": "game-5d98b1dfc1eb38cae89622608a66987d003421b321b0407843fae0cdd8676df8",
+              "type": "move.arrived",
+              "beforeRevision": 1,
+              "afterRevision": 2,
+              "occurredAt": "2026-12-02T07:01:58.680Z",
+              "source": "RULES",
+              "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+              "payload": {
+                "from": "loc_luhuadu",
+                "to": "loc_luhuadu",
+                "destinationId": "subloc_ferry_berm",
+                "fromSublocationId": null,
+                "toSublocationId": "subloc_ferry_berm",
+                "kecCount": 1,
+                "stateDelta": {
+                  "timeChange": 15,
+                  "locationChange": null,
+                  "factChanges": [
+                    {
+                      "key": "currentSublocationId",
+                      "before": {
+                        "present": true,
+                        "value": null
+                      },
+                      "after": {
+                        "present": true,
+                        "value": "subloc_ferry_berm"
+                      }
+                    },
+                    {
+                      "key": "gameMinute",
+                      "before": {
+                        "present": true,
+                        "value": 315
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 330
+                      }
+                    },
+                    {
+                      "key": "stamina",
+                      "before": {
+                        "present": true,
+                        "value": 97
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 92
+                      }
+                    }
+                  ]
+                }
+              },
+              "branchId": "root"
+            }
+          ],
+          "nextRevision": 2
+        },
+        "resultingRevision": 2
+      },
+      "narrative": {
+        "status": "received",
+        "text": "你到了芦花渡。",
+        "source": "deterministic"
+      }
+    },
+    {
+      "saveId": "game-5d98b1dfc1eb38cae89622608a66987d003421b321b0407843fae0cdd8676df8",
+      "text": "赶走灰羽鸦",
+      "receipt": {
+        "idempotencyKey": "fa724dc2-3e2d-4b0d-865f-09dd9915833f",
+        "saveId": "game-5d98b1dfc1eb38cae89622608a66987d003421b321b0407843fae0cdd8676df8",
+        "requestFingerprint": "sha256:v1:fbc431d9350de2a9d261952460ae1d27811ca8b6d4aebb0b31ec5b11e3c25759",
+        "branchId": "root",
+        "rulesVersion": "prologue-v1.2-transcendence-r02-candidate",
+        "clockMinute": 360,
+        "rng": {
+          "seed": null,
+          "draws": 0
+        },
+        "decision": {
+          "status": "accepted",
+          "outcome": "success",
+          "events": [
+            {
+              "id": "276dd531-c28e-8007-af79-5e92ee7504fe",
+              "saveId": "game-5d98b1dfc1eb38cae89622608a66987d003421b321b0407843fae0cdd8676df8",
+              "type": "combat.resolved",
+              "beforeRevision": 2,
+              "afterRevision": 3,
+              "occurredAt": "2026-12-02T07:01:59.117Z",
+              "source": "RULES",
+              "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+              "payload": {
+                "targetId": "npc_shuiyuya",
+                "outcome": "clear",
+                "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+                "kecCount": 2,
+                "stateDelta": {
+                  "timeChange": 30,
+                  "locationChange": null,
+                  "factChanges": [
+                    {
+                      "key": "gameMinute",
+                      "before": {
+                        "present": true,
+                        "value": 330
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 360
+                      }
+                    },
+                    {
+                      "key": "spiritStamina",
+                      "before": {
+                        "present": true,
+                        "value": 100
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 75
+                      }
+                    },
+                    {
+                      "key": "stamina",
+                      "before": {
+                        "present": true,
+                        "value": 92
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 67
+                      }
+                    }
+                  ]
+                }
+              },
+              "branchId": "root"
+            },
+            {
+              "id": "5113b3de-34f2-880d-b373-02c90b9a7b1e",
+              "saveId": "game-5d98b1dfc1eb38cae89622608a66987d003421b321b0407843fae0cdd8676df8",
+              "type": "quest.completed",
+              "beforeRevision": 2,
+              "afterRevision": 3,
+              "occurredAt": "2026-12-02T07:01:59.117Z",
+              "source": "RULES",
+              "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+              "payload": {
+                "questId": "quest_first_clearance",
+                "stateDelta": {
+                  "timeChange": 0,
+                  "locationChange": null,
+                  "factChanges": [
+                    {
+                      "key": "questState",
+                      "before": {
+                        "present": true,
+                        "value": {
+                          "status": "unavailable",
+                          "rewardClaimed": false
+                        }
+                      },
+                      "after": {
+                        "present": true,
+                        "value": {
+                          "status": "completed",
+                          "rewardClaimed": false
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "branchId": "root"
+            }
+          ],
+          "nextRevision": 3
+        },
+        "resultingRevision": 3
+      },
+      "narrative": {
+        "status": "received",
+        "text": "鸦群炸开，又落回石头上。\n石堆松了一层。\n石堆散了。渡槽口露出一段黑黢黢的水面。\n远处有桨声。一下，又一下。",
+        "source": "deterministic"
+      }
+    },
+    {
+      "saveId": "game-5d98b1dfc1eb38cae89622608a66987d003421b321b0407843fae0cdd8676df8",
+      "text": "观察渡船",
+      "receipt": {
+        "idempotencyKey": "141100e7-fd5c-4c39-899c-afc2ac999620",
+        "saveId": "game-5d98b1dfc1eb38cae89622608a66987d003421b321b0407843fae0cdd8676df8",
+        "requestFingerprint": "sha256:v1:13750adecf0616a687a4f8ead4967bed4a6256eadd24e4779998ba52023b3435",
+        "branchId": "root",
+        "rulesVersion": "prologue-v1.2-transcendence-r02-candidate",
+        "clockMinute": 375,
+        "rng": {
+          "seed": null,
+          "draws": 0
+        },
+        "decision": {
+          "status": "accepted",
+          "outcome": "legal_failure",
+          "code": "RULE_NO_NEW_DISCOVERY",
+          "events": [
+            {
+              "id": "067069f1-863a-8849-8ddb-0a361cb33214",
+              "saveId": "game-5d98b1dfc1eb38cae89622608a66987d003421b321b0407843fae0cdd8676df8",
+              "type": "observe.result",
+              "beforeRevision": 3,
+              "afterRevision": 4,
+              "occurredAt": "2026-12-02T07:02:00.215Z",
+              "source": "RULES",
+              "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+              "payload": {
+                "kecCount": 1,
+                "targetId": "obj_ferry",
+                "method": "scan",
+                "result": "none",
+                "observation": {
+                  "schemaVersion": 1,
+                  "atRevision": 4,
+                  "condition": "ferry_clear"
+                },
+                "stateDelta": {
+                  "timeChange": 15,
+                  "locationChange": null,
+                  "factChanges": [
+                    {
+                      "key": "gameMinute",
+                      "before": {
+                        "present": true,
+                        "value": 360
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 375
+                      }
+                    },
+                    {
+                      "key": "observationLog",
+                      "before": {
+                        "present": true,
+                        "value": [
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "found",
+                            "clueId": "clue_ferry_stuck",
+                            "clueLevel": 1
+                          }
+                        ]
+                      },
+                      "after": {
+                        "present": true,
+                        "value": [
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "found",
+                            "clueId": "clue_ferry_stuck",
+                            "clueLevel": 1
+                          },
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "none"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "key": "stamina",
+                      "before": {
+                        "present": true,
+                        "value": 67
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 64
+                      }
+                    }
+                  ]
+                }
+              },
+              "branchId": "root"
+            }
+          ],
+          "nextRevision": 4
+        },
+        "resultingRevision": 4
+      },
+      "narrative": {
+        "status": "received",
+        "text": "船已不再搁浅，渡口的通行已经恢复。\n这次没有发现新的线索。",
+        "source": "deterministic"
+      }
+    },
+    {
+      "saveId": "game-5d98b1dfc1eb38cae89622608a66987d003421b321b0407843fae0cdd8676df8",
+      "text": "观察渡船",
+      "receipt": {
+        "idempotencyKey": "c661c3af-461c-4df9-b189-141e8bc2af34",
+        "saveId": "game-5d98b1dfc1eb38cae89622608a66987d003421b321b0407843fae0cdd8676df8",
+        "requestFingerprint": "sha256:v1:0b7b7b101ee86fe53845c9c5bf51049b3c7ecbb6c4d5a049c7a6b793bf6c622f",
+        "branchId": "root",
+        "rulesVersion": "prologue-v1.2-transcendence-r02-candidate",
+        "clockMinute": 390,
+        "rng": {
+          "seed": null,
+          "draws": 0
+        },
+        "decision": {
+          "status": "accepted",
+          "outcome": "legal_failure",
+          "code": "RULE_NO_NEW_DISCOVERY",
+          "events": [
+            {
+              "id": "22b99c36-2367-851f-ae57-4609da2ee185",
+              "saveId": "game-5d98b1dfc1eb38cae89622608a66987d003421b321b0407843fae0cdd8676df8",
+              "type": "observe.result",
+              "beforeRevision": 4,
+              "afterRevision": 5,
+              "occurredAt": "2026-12-02T07:02:04.449Z",
+              "source": "RULES",
+              "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+              "payload": {
+                "kecCount": 1,
+                "targetId": "obj_ferry",
+                "method": "scan",
+                "result": "none",
+                "observation": {
+                  "schemaVersion": 1,
+                  "atRevision": 5,
+                  "condition": "ferry_clear"
+                },
+                "stateDelta": {
+                  "timeChange": 15,
+                  "locationChange": null,
+                  "factChanges": [
+                    {
+                      "key": "gameMinute",
+                      "before": {
+                        "present": true,
+                        "value": 375
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 390
+                      }
+                    },
+                    {
+                      "key": "observationLog",
+                      "before": {
+                        "present": true,
+                        "value": [
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "found",
+                            "clueId": "clue_ferry_stuck",
+                            "clueLevel": 1
+                          },
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "none"
+                          }
+                        ]
+                      },
+                      "after": {
+                        "present": true,
+                        "value": [
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "found",
+                            "clueId": "clue_ferry_stuck",
+                            "clueLevel": 1
+                          },
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "none"
+                          },
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "none"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "key": "stamina",
+                      "before": {
+                        "present": true,
+                        "value": 64
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 61
+                      }
+                    }
+                  ]
+                }
+              },
+              "branchId": "root"
+            }
+          ],
+          "nextRevision": 5
+        },
+        "resultingRevision": 5
+      },
+      "narrative": {
+        "status": "received",
+        "text": "船已不再搁浅，渡口的通行已经恢复。\n这次没有发现新的线索。",
+        "source": "deterministic"
+      }
+    },
+    {
+      "saveId": "game-5d98b1dfc1eb38cae89622608a66987d003421b321b0407843fae0cdd8676df8",
+      "text": "去望气台",
+      "receipt": {
+        "idempotencyKey": "2493cfc4-aacb-4694-904c-e96d796f89e9",
+        "saveId": "game-5d98b1dfc1eb38cae89622608a66987d003421b321b0407843fae0cdd8676df8",
+        "requestFingerprint": "sha256:v1:1a1c600ec4d9734f42139c9e2ffac21aabc2f74bb2e2a7ae94a601683773c896",
+        "branchId": "root",
+        "rulesVersion": "prologue-v1.2-transcendence-r02-candidate",
+        "clockMinute": 405,
+        "rng": {
+          "seed": null,
+          "draws": 0
+        },
+        "decision": {
+          "status": "accepted",
+          "outcome": "success",
+          "events": [
+            {
+              "id": "4a12bf7e-07ae-84bb-86fb-59c3cdddc16e",
+              "saveId": "game-5d98b1dfc1eb38cae89622608a66987d003421b321b0407843fae0cdd8676df8",
+              "type": "move.arrived",
+              "beforeRevision": 5,
+              "afterRevision": 6,
+              "occurredAt": "2026-12-02T07:02:05.017Z",
+              "source": "RULES",
+              "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+              "payload": {
+                "from": "loc_luhuadu",
+                "to": "loc_wangqitai",
+                "kecCount": 1,
+                "stateDelta": {
+                  "timeChange": 15,
+                  "locationChange": {
+                    "before": "loc_luhuadu",
+                    "after": "loc_wangqitai"
+                  },
+                  "factChanges": [
+                    {
+                      "key": "currentSublocationId",
+                      "before": {
+                        "present": true,
+                        "value": "subloc_ferry_berm"
+                      },
+                      "after": {
+                        "present": true,
+                        "value": null
+                      }
+                    },
+                    {
+                      "key": "gameMinute",
+                      "before": {
+                        "present": true,
+                        "value": 390
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 405
+                      }
+                    },
+                    {
+                      "key": "stamina",
+                      "before": {
+                        "present": true,
+                        "value": 61
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 56
+                      }
+                    }
+                  ]
+                }
+              },
+              "branchId": "root"
+            }
+          ],
+          "nextRevision": 6
+        },
+        "resultingRevision": 6
+      },
+      "narrative": {
+        "status": "received",
+        "text": "你到了望气台。\n从望气台往南看。\n压在山脊上的那片白，不是云。",
+        "source": "deterministic"
+      }
+    },
+    {
+      "saveId": "game-5d98b1dfc1eb38cae89622608a66987d003421b321b0407843fae0cdd8676df8",
+      "text": "观察落石堵渡",
+      "receipt": {
+        "idempotencyKey": "c7a3a98e-34aa-443e-b17e-98dbbd048ba0",
+        "saveId": "game-5d98b1dfc1eb38cae89622608a66987d003421b321b0407843fae0cdd8676df8",
+        "requestFingerprint": "sha256:v1:b0f115abb73ee322a6595c64d81d293104085d12de0a7c7ac31e59234cf669ad",
+        "branchId": "root",
+        "rulesVersion": "prologue-v1.2-transcendence-r02-candidate",
+        "clockMinute": 420,
+        "rng": {
+          "seed": null,
+          "draws": 0
+        },
+        "decision": {
+          "status": "accepted",
+          "outcome": "legal_failure",
+          "code": "RULE_NO_NEW_DISCOVERY",
+          "events": [
+            {
+              "id": "a9cd2db1-a24d-8da6-94c3-5bf095203db1",
+              "saveId": "game-5d98b1dfc1eb38cae89622608a66987d003421b321b0407843fae0cdd8676df8",
+              "type": "observe.result",
+              "beforeRevision": 6,
+              "afterRevision": 7,
+              "occurredAt": "2026-12-02T07:02:06.238Z",
+              "source": "RULES",
+              "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+              "payload": {
+                "kecCount": 1,
+                "targetId": "obstacle_rockslide",
+                "method": "scan",
+                "result": "none",
+                "observation": {
+                  "schemaVersion": 1,
+                  "atRevision": 7,
+                  "condition": "rockslide_cleared"
+                },
+                "stateDelta": {
+                  "timeChange": 15,
+                  "locationChange": null,
+                  "factChanges": [
+                    {
+                      "key": "gameMinute",
+                      "before": {
+                        "present": true,
+                        "value": 405
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 420
+                      }
+                    },
+                    {
+                      "key": "observationLog",
+                      "before": {
+                        "present": true,
+                        "value": [
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "found",
+                            "clueId": "clue_ferry_stuck",
+                            "clueLevel": 1
+                          },
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "none"
+                          },
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "none"
+                          }
+                        ]
+                      },
+                      "after": {
+                        "present": true,
+                        "value": [
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "found",
+                            "clueId": "clue_ferry_stuck",
+                            "clueLevel": 1
+                          },
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "none"
+                          },
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "none"
+                          },
+                          {
+                            "targetId": "obstacle_rockslide",
+                            "method": "scan",
+                            "result": "none"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "key": "stamina",
+                      "before": {
+                        "present": true,
+                        "value": 56
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 53
+                      }
+                    }
+                  ]
+                }
+              },
+              "branchId": "root"
+            }
+          ],
+          "nextRevision": 7
+        },
+        "resultingRevision": 7
+      },
+      "narrative": {
+        "status": "received",
+        "text": "落石已不再阻断渡槽口的通路。\n这次没有发现新的线索。",
+        "source": "deterministic"
+      }
+    },
+    {
+      "saveId": "game-5d98b1dfc1eb38cae89622608a66987d003421b321b0407843fae0cdd8676df8",
+      "text": "观察渡槽落石",
+      "receipt": {
+        "idempotencyKey": "1d4a444d-e8af-485f-8097-03c699dec91f",
+        "saveId": "game-5d98b1dfc1eb38cae89622608a66987d003421b321b0407843fae0cdd8676df8",
+        "requestFingerprint": "sha256:v1:3ec1c90631c2ab56aa12b5429fd8d2507317059fe72e4156ac647ebfba0a1b0e",
+        "branchId": "root",
+        "rulesVersion": "prologue-v1.2-transcendence-r02-candidate",
+        "clockMinute": 435,
+        "rng": {
+          "seed": null,
+          "draws": 0
+        },
+        "decision": {
+          "status": "accepted",
+          "outcome": "legal_failure",
+          "code": "RULE_NO_NEW_DISCOVERY",
+          "events": [
+            {
+              "id": "e1f61b81-472e-8673-9fe9-2c826c5b838e",
+              "saveId": "game-5d98b1dfc1eb38cae89622608a66987d003421b321b0407843fae0cdd8676df8",
+              "type": "observe.result",
+              "beforeRevision": 7,
+              "afterRevision": 8,
+              "occurredAt": "2026-12-02T07:02:06.850Z",
+              "source": "RULES",
+              "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+              "payload": {
+                "kecCount": 1,
+                "targetId": "obstacle_rockslide",
+                "method": "scan",
+                "result": "none",
+                "observation": {
+                  "schemaVersion": 1,
+                  "atRevision": 8,
+                  "condition": "rockslide_cleared"
+                },
+                "stateDelta": {
+                  "timeChange": 15,
+                  "locationChange": null,
+                  "factChanges": [
+                    {
+                      "key": "gameMinute",
+                      "before": {
+                        "present": true,
+                        "value": 420
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 435
+                      }
+                    },
+                    {
+                      "key": "observationLog",
+                      "before": {
+                        "present": true,
+                        "value": [
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "found",
+                            "clueId": "clue_ferry_stuck",
+                            "clueLevel": 1
+                          },
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "none"
+                          },
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "none"
+                          },
+                          {
+                            "targetId": "obstacle_rockslide",
+                            "method": "scan",
+                            "result": "none"
+                          }
+                        ]
+                      },
+                      "after": {
+                        "present": true,
+                        "value": [
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "found",
+                            "clueId": "clue_ferry_stuck",
+                            "clueLevel": 1
+                          },
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "none"
+                          },
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "none"
+                          },
+                          {
+                            "targetId": "obstacle_rockslide",
+                            "method": "scan",
+                            "result": "none"
+                          },
+                          {
+                            "targetId": "obstacle_rockslide",
+                            "method": "scan",
+                            "result": "none"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "key": "stamina",
+                      "before": {
+                        "present": true,
+                        "value": 53
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 50
+                      }
+                    }
+                  ]
+                }
+              },
+              "branchId": "root"
+            }
+          ],
+          "nextRevision": 8
+        },
+        "resultingRevision": 8
+      },
+      "narrative": {
+        "status": "received",
+        "text": "落石已不再阻断渡槽口的通路。\n这次没有发现新的线索。",
+        "source": "deterministic"
+      }
+    },
+    {
+      "saveId": "game-5d98b1dfc1eb38cae89622608a66987d003421b321b0407843fae0cdd8676df8",
+      "text": "去芦花渡",
+      "receipt": {
+        "idempotencyKey": "371651f8-671a-46bc-b8db-91328fe06aa2",
+        "saveId": "game-5d98b1dfc1eb38cae89622608a66987d003421b321b0407843fae0cdd8676df8",
+        "requestFingerprint": "sha256:v1:99e95df793a07dd2b46f43f325eb2bfd6189d31d4e2a231ffda56ea6b24abe48",
+        "branchId": "root",
+        "rulesVersion": "prologue-v1.2-transcendence-r02-candidate",
+        "clockMinute": 450,
+        "rng": {
+          "seed": null,
+          "draws": 0
+        },
+        "decision": {
+          "status": "accepted",
+          "outcome": "success",
+          "events": [
+            {
+              "id": "345ba358-de14-83e6-9441-d2dec0ff06ba",
+              "saveId": "game-5d98b1dfc1eb38cae89622608a66987d003421b321b0407843fae0cdd8676df8",
+              "type": "move.arrived",
+              "beforeRevision": 8,
+              "afterRevision": 9,
+              "occurredAt": "2026-12-02T07:02:09.983Z",
+              "source": "RULES",
+              "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+              "payload": {
+                "from": "loc_wangqitai",
+                "to": "loc_luhuadu",
+                "kecCount": 1,
+                "stateDelta": {
+                  "timeChange": 15,
+                  "locationChange": {
+                    "before": "loc_wangqitai",
+                    "after": "loc_luhuadu"
+                  },
+                  "factChanges": [
+                    {
+                      "key": "gameMinute",
+                      "before": {
+                        "present": true,
+                        "value": 435
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 450
+                      }
+                    },
+                    {
+                      "key": "stamina",
+                      "before": {
+                        "present": true,
+                        "value": 50
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 45
+                      }
+                    }
+                  ]
+                }
+              },
+              "branchId": "root"
+            }
+          ],
+          "nextRevision": 9
+        },
+        "resultingRevision": 9
+      },
+      "narrative": {
+        "status": "received",
+        "text": "你到了芦花渡。",
+        "source": "deterministic"
+      }
+    },
+    {
+      "saveId": "game-e9355ec770705348f4887744bddee8dbf533f54e96ead0d3ba7b3735e2f9fc8b",
+      "text": "去渡口作业位",
+      "receipt": {
+        "idempotencyKey": "5c6f7434-32be-4c6a-8903-240139cb9c94",
+        "saveId": "game-e9355ec770705348f4887744bddee8dbf533f54e96ead0d3ba7b3735e2f9fc8b",
+        "requestFingerprint": "sha256:v1:eeb6f103c66f15e96b8f80e315b199643aabe762cd8e11f7783b2bf6d8ee1840",
+        "branchId": "root",
+        "rulesVersion": "prologue-v1.2-transcendence-r02-candidate",
+        "clockMinute": 315,
+        "rng": {
+          "seed": null,
+          "draws": 0
+        },
+        "decision": {
+          "status": "accepted",
+          "outcome": "success",
+          "events": [
+            {
+              "id": "4556ea32-612b-84b4-bfe3-9e33ea6f8a96",
+              "saveId": "game-e9355ec770705348f4887744bddee8dbf533f54e96ead0d3ba7b3735e2f9fc8b",
+              "type": "move.arrived",
+              "beforeRevision": 0,
+              "afterRevision": 1,
+              "occurredAt": "2026-12-02T07:02:22.646Z",
+              "source": "RULES",
+              "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+              "payload": {
+                "from": "loc_luhuadu",
+                "to": "loc_luhuadu",
+                "destinationId": "subloc_ferry_berm",
+                "fromSublocationId": null,
+                "toSublocationId": "subloc_ferry_berm",
+                "kecCount": 1,
+                "stateDelta": {
+                  "timeChange": 15,
+                  "locationChange": null,
+                  "factChanges": [
+                    {
+                      "key": "currentSublocationId",
+                      "before": {
+                        "present": true,
+                        "value": null
+                      },
+                      "after": {
+                        "present": true,
+                        "value": "subloc_ferry_berm"
+                      }
+                    },
+                    {
+                      "key": "gameMinute",
+                      "before": {
+                        "present": true,
+                        "value": 300
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 315
+                      }
+                    },
+                    {
+                      "key": "stamina",
+                      "before": {
+                        "present": true,
+                        "value": 100
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 95
+                      }
+                    }
+                  ]
+                }
+              },
+              "branchId": "root"
+            }
+          ],
+          "nextRevision": 1
+        },
+        "resultingRevision": 1
+      },
+      "narrative": {
+        "status": "received",
+        "text": "你到了芦花渡。",
+        "source": "deterministic"
+      }
+    },
+    {
+      "saveId": "game-e9355ec770705348f4887744bddee8dbf533f54e96ead0d3ba7b3735e2f9fc8b",
+      "text": "赶走灰羽鸦",
+      "receipt": {
+        "idempotencyKey": "2f19de54-df6c-4eaf-a74b-fc33f91b5ea0",
+        "saveId": "game-e9355ec770705348f4887744bddee8dbf533f54e96ead0d3ba7b3735e2f9fc8b",
+        "requestFingerprint": "sha256:v1:a243809f49838c636302c674823e418e8e0589ed7cbb8ef7f2115b8986001357",
+        "branchId": "root",
+        "rulesVersion": "prologue-v1.2-transcendence-r02-candidate",
+        "clockMinute": 345,
+        "rng": {
+          "seed": null,
+          "draws": 0
+        },
+        "decision": {
+          "status": "accepted",
+          "outcome": "success",
+          "events": [
+            {
+              "id": "9d94a8d3-8a3f-8020-a635-e3e256b2b2a6",
+              "saveId": "game-e9355ec770705348f4887744bddee8dbf533f54e96ead0d3ba7b3735e2f9fc8b",
+              "type": "combat.resolved",
+              "beforeRevision": 1,
+              "afterRevision": 2,
+              "occurredAt": "2026-12-02T07:02:23.152Z",
+              "source": "RULES",
+              "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+              "payload": {
+                "targetId": "npc_shuiyuya",
+                "outcome": "clear",
+                "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+                "kecCount": 2,
+                "stateDelta": {
+                  "timeChange": 30,
+                  "locationChange": null,
+                  "factChanges": [
+                    {
+                      "key": "gameMinute",
+                      "before": {
+                        "present": true,
+                        "value": 315
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 345
+                      }
+                    },
+                    {
+                      "key": "spiritStamina",
+                      "before": {
+                        "present": true,
+                        "value": 100
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 75
+                      }
+                    },
+                    {
+                      "key": "stamina",
+                      "before": {
+                        "present": true,
+                        "value": 95
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 70
+                      }
+                    }
+                  ]
+                }
+              },
+              "branchId": "root"
+            },
+            {
+              "id": "1cb008c4-b9af-8045-835a-f606cee293c5",
+              "saveId": "game-e9355ec770705348f4887744bddee8dbf533f54e96ead0d3ba7b3735e2f9fc8b",
+              "type": "quest.completed",
+              "beforeRevision": 1,
+              "afterRevision": 2,
+              "occurredAt": "2026-12-02T07:02:23.152Z",
+              "source": "RULES",
+              "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+              "payload": {
+                "questId": "quest_first_clearance",
+                "stateDelta": {
+                  "timeChange": 0,
+                  "locationChange": null,
+                  "factChanges": [
+                    {
+                      "key": "questState",
+                      "before": {
+                        "present": true,
+                        "value": {
+                          "status": "unavailable",
+                          "rewardClaimed": false
+                        }
+                      },
+                      "after": {
+                        "present": true,
+                        "value": {
+                          "status": "completed",
+                          "rewardClaimed": false
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "branchId": "root"
+            }
+          ],
+          "nextRevision": 2
+        },
+        "resultingRevision": 2
+      },
+      "narrative": {
+        "status": "received",
+        "text": "鸦群炸开，又落回石头上。\n石堆松了一层。\n石堆散了。渡槽口露出一段黑黢黢的水面。\n远处有桨声。一下，又一下。",
+        "source": "deterministic"
+      }
+    },
+    {
+      "saveId": "game-e9355ec770705348f4887744bddee8dbf533f54e96ead0d3ba7b3735e2f9fc8b",
+      "text": "观察渡船",
+      "receipt": {
+        "idempotencyKey": "18b3c856-2b80-494b-a63b-a924eb24962a",
+        "saveId": "game-e9355ec770705348f4887744bddee8dbf533f54e96ead0d3ba7b3735e2f9fc8b",
+        "requestFingerprint": "sha256:v1:e187abef76462da104fee699ddd5f0c6985fb53397c37249a47cb76eea6fa6e2",
+        "branchId": "root",
+        "rulesVersion": "prologue-v1.2-transcendence-r02-candidate",
+        "clockMinute": 360,
+        "rng": {
+          "seed": null,
+          "draws": 0
+        },
+        "decision": {
+          "status": "accepted",
+          "outcome": "legal_failure",
+          "code": "RULE_NO_NEW_DISCOVERY",
+          "events": [
+            {
+              "id": "773c4a88-c26f-87c1-9954-a2ed95ddf485",
+              "saveId": "game-e9355ec770705348f4887744bddee8dbf533f54e96ead0d3ba7b3735e2f9fc8b",
+              "type": "observe.result",
+              "beforeRevision": 2,
+              "afterRevision": 3,
+              "occurredAt": "2026-12-02T07:02:24.128Z",
+              "source": "RULES",
+              "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+              "payload": {
+                "kecCount": 1,
+                "targetId": "obj_ferry",
+                "method": "scan",
+                "result": "none",
+                "observation": {
+                  "schemaVersion": 1,
+                  "atRevision": 3,
+                  "condition": "ferry_clear"
+                },
+                "stateDelta": {
+                  "timeChange": 15,
+                  "locationChange": null,
+                  "factChanges": [
+                    {
+                      "key": "gameMinute",
+                      "before": {
+                        "present": true,
+                        "value": 345
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 360
+                      }
+                    },
+                    {
+                      "key": "observationLog",
+                      "before": {
+                        "present": true,
+                        "value": []
+                      },
+                      "after": {
+                        "present": true,
+                        "value": [
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "none"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "key": "stamina",
+                      "before": {
+                        "present": true,
+                        "value": 70
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 67
+                      }
+                    }
+                  ]
+                }
+              },
+              "branchId": "root"
+            }
+          ],
+          "nextRevision": 3
+        },
+        "resultingRevision": 3
+      },
+      "narrative": {
+        "status": "pending",
+        "turnId": "18b3c856-2b80-494b-a63b-a924eb24962a"
+      }
+    },
+    {
+      "saveId": "game-e9355ec770705348f4887744bddee8dbf533f54e96ead0d3ba7b3735e2f9fc8b",
+      "text": "观察渡船",
+      "receipt": {
+        "idempotencyKey": "05133bf6-9979-4aef-b810-b03187c8a3a8",
+        "saveId": "game-e9355ec770705348f4887744bddee8dbf533f54e96ead0d3ba7b3735e2f9fc8b",
+        "requestFingerprint": "sha256:v1:0a60d3263d781ac71dbc832f8ca3a35f1585bd0897f522a081310de3ac4799e0",
+        "branchId": "root",
+        "rulesVersion": "prologue-v1.2-transcendence-r02-candidate",
+        "clockMinute": 375,
+        "rng": {
+          "seed": null,
+          "draws": 0
+        },
+        "decision": {
+          "status": "accepted",
+          "outcome": "legal_failure",
+          "code": "RULE_NO_NEW_DISCOVERY",
+          "events": [
+            {
+              "id": "3bd69d68-bd24-802e-b598-8fecd5f161ed",
+              "saveId": "game-e9355ec770705348f4887744bddee8dbf533f54e96ead0d3ba7b3735e2f9fc8b",
+              "type": "observe.result",
+              "beforeRevision": 3,
+              "afterRevision": 4,
+              "occurredAt": "2026-12-02T07:02:25.044Z",
+              "source": "RULES",
+              "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+              "payload": {
+                "kecCount": 1,
+                "targetId": "obj_ferry",
+                "method": "scan",
+                "result": "none",
+                "observation": {
+                  "schemaVersion": 1,
+                  "atRevision": 4,
+                  "condition": "ferry_clear"
+                },
+                "stateDelta": {
+                  "timeChange": 15,
+                  "locationChange": null,
+                  "factChanges": [
+                    {
+                      "key": "gameMinute",
+                      "before": {
+                        "present": true,
+                        "value": 360
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 375
+                      }
+                    },
+                    {
+                      "key": "observationLog",
+                      "before": {
+                        "present": true,
+                        "value": [
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "none"
+                          }
+                        ]
+                      },
+                      "after": {
+                        "present": true,
+                        "value": [
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "none"
+                          },
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "none"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "key": "stamina",
+                      "before": {
+                        "present": true,
+                        "value": 67
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 64
+                      }
+                    }
+                  ]
+                }
+              },
+              "branchId": "root"
+            }
+          ],
+          "nextRevision": 4
+        },
+        "resultingRevision": 4
+      },
+      "narrative": {
+        "status": "received",
+        "text": "船已不再搁浅，渡口的通行已经恢复。\n这次没有发现新的线索。",
+        "source": "deterministic"
+      }
+    },
+    {
+      "saveId": "game-e9355ec770705348f4887744bddee8dbf533f54e96ead0d3ba7b3735e2f9fc8b",
+      "text": "去望气台",
+      "receipt": {
+        "idempotencyKey": "f94736a0-ded7-4f13-8ac6-8b0c57cc1ee0",
+        "saveId": "game-e9355ec770705348f4887744bddee8dbf533f54e96ead0d3ba7b3735e2f9fc8b",
+        "requestFingerprint": "sha256:v1:97ad39c423bcb06c15b5e08cb471639f97af4b078ecd9d5c3d2db3f5d401ed0a",
+        "branchId": "root",
+        "rulesVersion": "prologue-v1.2-transcendence-r02-candidate",
+        "clockMinute": 390,
+        "rng": {
+          "seed": null,
+          "draws": 0
+        },
+        "decision": {
+          "status": "accepted",
+          "outcome": "success",
+          "events": [
+            {
+              "id": "4f8f3f81-2aa2-8ddc-bc1c-27c3e85b7636",
+              "saveId": "game-e9355ec770705348f4887744bddee8dbf533f54e96ead0d3ba7b3735e2f9fc8b",
+              "type": "move.arrived",
+              "beforeRevision": 4,
+              "afterRevision": 5,
+              "occurredAt": "2026-12-02T07:02:25.896Z",
+              "source": "RULES",
+              "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+              "payload": {
+                "from": "loc_luhuadu",
+                "to": "loc_wangqitai",
+                "kecCount": 1,
+                "stateDelta": {
+                  "timeChange": 15,
+                  "locationChange": {
+                    "before": "loc_luhuadu",
+                    "after": "loc_wangqitai"
+                  },
+                  "factChanges": [
+                    {
+                      "key": "currentSublocationId",
+                      "before": {
+                        "present": true,
+                        "value": "subloc_ferry_berm"
+                      },
+                      "after": {
+                        "present": true,
+                        "value": null
+                      }
+                    },
+                    {
+                      "key": "gameMinute",
+                      "before": {
+                        "present": true,
+                        "value": 375
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 390
+                      }
+                    },
+                    {
+                      "key": "stamina",
+                      "before": {
+                        "present": true,
+                        "value": 64
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 59
+                      }
+                    }
+                  ]
+                }
+              },
+              "branchId": "root"
+            }
+          ],
+          "nextRevision": 5
+        },
+        "resultingRevision": 5
+      },
+      "narrative": {
+        "status": "received",
+        "text": "你到了望气台。\n从望气台往南看。\n压在山脊上的那片白，不是云。",
+        "source": "deterministic"
+      }
+    },
+    {
+      "saveId": "game-e9355ec770705348f4887744bddee8dbf533f54e96ead0d3ba7b3735e2f9fc8b",
+      "text": "观察落石堵渡",
+      "receipt": {
+        "idempotencyKey": "cd537f85-5f3c-4ea5-8e76-4b44a3ada587",
+        "saveId": "game-e9355ec770705348f4887744bddee8dbf533f54e96ead0d3ba7b3735e2f9fc8b",
+        "requestFingerprint": "sha256:v1:f5e097910136a57b2eefdec9c8ed7fca97ae2f5003bf7c44be6ad4f1f5cfc4b2",
+        "branchId": "root",
+        "rulesVersion": "prologue-v1.2-transcendence-r02-candidate",
+        "clockMinute": 405,
+        "rng": {
+          "seed": null,
+          "draws": 0
+        },
+        "decision": {
+          "status": "accepted",
+          "outcome": "legal_failure",
+          "code": "RULE_NO_NEW_DISCOVERY",
+          "events": [
+            {
+              "id": "9de5c987-d73b-87d1-8d21-563d918a2eba",
+              "saveId": "game-e9355ec770705348f4887744bddee8dbf533f54e96ead0d3ba7b3735e2f9fc8b",
+              "type": "observe.result",
+              "beforeRevision": 5,
+              "afterRevision": 6,
+              "occurredAt": "2026-12-02T07:02:26.787Z",
+              "source": "RULES",
+              "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+              "payload": {
+                "kecCount": 1,
+                "targetId": "obstacle_rockslide",
+                "method": "scan",
+                "result": "none",
+                "observation": {
+                  "schemaVersion": 1,
+                  "atRevision": 6,
+                  "condition": "rockslide_cleared"
+                },
+                "stateDelta": {
+                  "timeChange": 15,
+                  "locationChange": null,
+                  "factChanges": [
+                    {
+                      "key": "gameMinute",
+                      "before": {
+                        "present": true,
+                        "value": 390
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 405
+                      }
+                    },
+                    {
+                      "key": "observationLog",
+                      "before": {
+                        "present": true,
+                        "value": [
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "none"
+                          },
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "none"
+                          }
+                        ]
+                      },
+                      "after": {
+                        "present": true,
+                        "value": [
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "none"
+                          },
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "none"
+                          },
+                          {
+                            "targetId": "obstacle_rockslide",
+                            "method": "scan",
+                            "result": "none"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "key": "stamina",
+                      "before": {
+                        "present": true,
+                        "value": 59
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 56
+                      }
+                    }
+                  ]
+                }
+              },
+              "branchId": "root"
+            }
+          ],
+          "nextRevision": 6
+        },
+        "resultingRevision": 6
+      },
+      "narrative": {
+        "status": "received",
+        "text": "落石已不再阻断渡槽口的通路。\n这次没有发现新的线索。",
+        "source": "deterministic"
+      }
+    },
+    {
+      "saveId": "game-e9355ec770705348f4887744bddee8dbf533f54e96ead0d3ba7b3735e2f9fc8b",
+      "text": "观察落石堵渡",
+      "receipt": {
+        "idempotencyKey": "b7070adf-163b-4cf2-b15f-6897bd5b7058",
+        "saveId": "game-e9355ec770705348f4887744bddee8dbf533f54e96ead0d3ba7b3735e2f9fc8b",
+        "requestFingerprint": "sha256:v1:7a8eda6cbf249be23d0b37dddc99217f45546da350fe2133aa00d1909af72404",
+        "branchId": "root",
+        "rulesVersion": "prologue-v1.2-transcendence-r02-candidate",
+        "clockMinute": 420,
+        "rng": {
+          "seed": null,
+          "draws": 0
+        },
+        "decision": {
+          "status": "accepted",
+          "outcome": "legal_failure",
+          "code": "RULE_NO_NEW_DISCOVERY",
+          "events": [
+            {
+              "id": "9f245164-5aa3-856b-ae41-5364712fc131",
+              "saveId": "game-e9355ec770705348f4887744bddee8dbf533f54e96ead0d3ba7b3735e2f9fc8b",
+              "type": "observe.result",
+              "beforeRevision": 6,
+              "afterRevision": 7,
+              "occurredAt": "2026-12-02T07:02:27.613Z",
+              "source": "RULES",
+              "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+              "payload": {
+                "kecCount": 1,
+                "targetId": "obstacle_rockslide",
+                "method": "scan",
+                "result": "none",
+                "observation": {
+                  "schemaVersion": 1,
+                  "atRevision": 7,
+                  "condition": "rockslide_cleared"
+                },
+                "stateDelta": {
+                  "timeChange": 15,
+                  "locationChange": null,
+                  "factChanges": [
+                    {
+                      "key": "gameMinute",
+                      "before": {
+                        "present": true,
+                        "value": 405
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 420
+                      }
+                    },
+                    {
+                      "key": "observationLog",
+                      "before": {
+                        "present": true,
+                        "value": [
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "none"
+                          },
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "none"
+                          },
+                          {
+                            "targetId": "obstacle_rockslide",
+                            "method": "scan",
+                            "result": "none"
+                          }
+                        ]
+                      },
+                      "after": {
+                        "present": true,
+                        "value": [
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "none"
+                          },
+                          {
+                            "targetId": "obj_ferry",
+                            "method": "scan",
+                            "result": "none"
+                          },
+                          {
+                            "targetId": "obstacle_rockslide",
+                            "method": "scan",
+                            "result": "none"
+                          },
+                          {
+                            "targetId": "obstacle_rockslide",
+                            "method": "scan",
+                            "result": "none"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "key": "stamina",
+                      "before": {
+                        "present": true,
+                        "value": 56
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 53
+                      }
+                    }
+                  ]
+                }
+              },
+              "branchId": "root"
+            }
+          ],
+          "nextRevision": 7
+        },
+        "resultingRevision": 7
+      },
+      "narrative": {
+        "status": "received",
+        "text": "落石已不再阻断渡槽口的通路。\n这次没有发现新的线索。",
+        "source": "deterministic"
+      }
+    },
+    {
+      "saveId": "game-e9355ec770705348f4887744bddee8dbf533f54e96ead0d3ba7b3735e2f9fc8b",
+      "text": "去芦花渡",
+      "receipt": {
+        "idempotencyKey": "286f6d02-b46d-497f-b14f-a664ee627c2d",
+        "saveId": "game-e9355ec770705348f4887744bddee8dbf533f54e96ead0d3ba7b3735e2f9fc8b",
+        "requestFingerprint": "sha256:v1:245a1dca73ae438be42a8b8eed490a7162d27cfbaf54a2c761db770b0b309556",
+        "branchId": "root",
+        "rulesVersion": "prologue-v1.2-transcendence-r02-candidate",
+        "clockMinute": 435,
+        "rng": {
+          "seed": null,
+          "draws": 0
+        },
+        "decision": {
+          "status": "accepted",
+          "outcome": "success",
+          "events": [
+            {
+              "id": "246c79d0-e962-8457-9c74-453f32d0c440",
+              "saveId": "game-e9355ec770705348f4887744bddee8dbf533f54e96ead0d3ba7b3735e2f9fc8b",
+              "type": "move.arrived",
+              "beforeRevision": 7,
+              "afterRevision": 8,
+              "occurredAt": "2026-12-02T07:02:28.010Z",
+              "source": "RULES",
+              "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+              "payload": {
+                "from": "loc_wangqitai",
+                "to": "loc_luhuadu",
+                "kecCount": 1,
+                "stateDelta": {
+                  "timeChange": 15,
+                  "locationChange": {
+                    "before": "loc_wangqitai",
+                    "after": "loc_luhuadu"
+                  },
+                  "factChanges": [
+                    {
+                      "key": "gameMinute",
+                      "before": {
+                        "present": true,
+                        "value": 420
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 435
+                      }
+                    },
+                    {
+                      "key": "stamina",
+                      "before": {
+                        "present": true,
+                        "value": 53
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 48
+                      }
+                    }
+                  ]
+                }
+              },
+              "branchId": "root"
+            }
+          ],
+          "nextRevision": 8
+        },
+        "resultingRevision": 8
+      },
+      "narrative": {
+        "status": "received",
+        "text": "你到了芦花渡。",
+        "source": "deterministic"
+      }
+    },
+    {
+      "saveId": "game-e9355ec770705348f4887744bddee8dbf533f54e96ead0d3ba7b3735e2f9fc8b",
+      "text": "对岑九说：你好",
+      "receipt": {
+        "idempotencyKey": "b1c34b11-490c-4149-a54c-0020380afcba",
+        "saveId": "game-e9355ec770705348f4887744bddee8dbf533f54e96ead0d3ba7b3735e2f9fc8b",
+        "requestFingerprint": "sha256:v1:040bd365bbe40f3f97591afa0eae159ebdcfc155c717eac7a041a4d1d2675b22",
+        "branchId": "root",
+        "rulesVersion": "prologue-v1.2-transcendence-r02-candidate",
+        "clockMinute": 450,
+        "rng": {
+          "seed": null,
+          "draws": 0
+        },
+        "decision": {
+          "status": "accepted",
+          "outcome": "legal_failure",
+          "code": "RULE_TALK_IDLE",
+          "events": [
+            {
+              "id": "5e90fc18-97b5-8e3c-861c-a0dd28aac077",
+              "saveId": "game-e9355ec770705348f4887744bddee8dbf533f54e96ead0d3ba7b3735e2f9fc8b",
+              "type": "talk.occurred",
+              "beforeRevision": 8,
+              "afterRevision": 9,
+              "occurredAt": "2026-12-02T07:02:29.103Z",
+              "source": "RULES",
+              "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+              "payload": {
+                "npcId": "npc_cenjiu",
+                "outcome": "idle",
+                "kecCount": 1,
+                "topicTag": "unmatched",
+                "stateDelta": {
+                  "timeChange": 15,
+                  "locationChange": null,
+                  "factChanges": [
+                    {
+                      "key": "gameMinute",
+                      "before": {
+                        "present": true,
+                        "value": 435
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 450
+                      }
+                    },
+                    {
+                      "key": "idleCount",
+                      "before": {
+                        "present": true,
+                        "value": 0
+                      },
+                      "after": {
+                        "present": true,
+                        "value": 1
+                      }
+                    }
+                  ]
+                }
+              },
+              "branchId": "root"
+            }
+          ],
+          "nextRevision": 9
+        },
+        "resultingRevision": 9
+      },
+      "narrative": {
+        "status": "received",
+        "text": "嗯。芦花今年开得晚。",
+        "source": "deterministic"
+      }
+    }
+  ],
+  "errors": [],
+  "completedAt": "2026-12-02T07:02:54.809Z"
+}

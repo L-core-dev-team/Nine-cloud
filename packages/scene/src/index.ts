@@ -4,6 +4,10 @@ import { formatClock, hashParts, moonAtGameMinute, PROLOGUE_PLACES, sunAtGameMin
 type NamedId = { id: string; label: string };
 
 export interface SceneView {
+  saveId: string;
+  ruleVersion: string;
+  canonVersion: string;
+  canonArtifactHash: string | null;
   obstacleCleared?: boolean;
   revision: number;
   branchId: string;
@@ -11,6 +15,7 @@ export interface SceneView {
   place: NamedId;
   sublocationId?: string | null;
   knownFacts: readonly NamedId[];
+  currentFacts: readonly NamedId[];
   visibleObjects: readonly NamedId[];
 }
 
@@ -47,7 +52,11 @@ export function sceneSpec(view: SceneView, presentationSeed: string) {
     for (const fact of subject.facts) bindings.set(fact, subject.object);
   }
   const anchors: Anchor[] = [];
-  for (const fact of view.knownFacts) {
+  const learned = new Set(view.knownFacts.map(fact => fact.id));
+  // An absent current projection cannot turn historical knowledge into a
+  // current witness. The API supplies this subset under the saved rules.
+  for (const fact of view.currentFacts ?? []) {
+    if (!learned.has(fact.id)) continue;
     const objectId = bindings.get(fact.id);
     if (objectId) anchors.push({ id: 'fact:' + fact.id, kind: 'fact', factId: fact.id, objectId, label: fact.label });
   }
@@ -60,7 +69,9 @@ export function sceneSpec(view: SceneView, presentationSeed: string) {
     schemaVersion: 0 as const,
     clearance,
     visibleObjects: view.visibleObjects.map(({ id, label }) => ({ id, label })),
-    stand: { placeId: view.place.id, sublocationId: view.sublocationId ?? null, branchId: view.branchId, revision: view.revision, gameMinute: view.gameMinute },
+    stand: { saveId: view.saveId, ruleVersion: view.ruleVersion, canonVersion: view.canonVersion,
+      canonArtifactHash: view.canonArtifactHash, placeId: view.place.id, sublocationId: view.sublocationId ?? null,
+      branchId: view.branchId, revision: view.revision, gameMinute: view.gameMinute },
     time: { day: time.day, clock, solarTerm: time.solarTerm.name },
     seed: hashParts([presentationSeed, view.branchId, view.place.id, 'scene-v0']).toString(16).padStart(16, '0'),
     light: {

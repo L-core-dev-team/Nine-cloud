@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /workspace/scratch/914b19e157a8/Nine-cloud-r02
+
+ ❯ apps/api/src/services/prologue-v12-review-plugin.test.ts (23 tests | 1 failed) 343ms
+   ❯ prologue-v1.2 observation candidate (23)
+     × keeps the inherited parser entry limits when resolving the neutral alias 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/api/src/services/prologue-v12-review-plugin.test.ts > prologue-v1.2 observation candidate > keeps the inherited parser entry limits when resolving the neutral alias
+ZodError: [
+  {
+    "code": "custom",
+    "path": [
+      "clarificationOf"
+    ],
+    "message": "A clarification cannot point to itself"
+  }
+]
+ ❯ clarify packages/domain/src/nlu/action-parser.ts:257:43
+ ❯ parseActionText packages/domain/src/nlu/action-parser.ts:116:12
+ ❯ resolveFreeText apps/api/src/services/p1-nlu-runtime.ts:234:22
+    232|         }
+    233|       }
+    234|       const parsed = parseActionText({
+       |                      ^
+    235|         text: intent.payload.text,
+    236|         identity: {
+ ❯ Object.resolveFreeText apps/api/src/services/prologue-v12-review-plugin.ts:98:14
+ ❯ apps/api/src/services/prologue-v12-review-plugin.test.ts:342:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 34 passed (35)
+   Start at  01:59:53
+   Duration  1.11s (transform 54%, import 25%, tests 21%)
+

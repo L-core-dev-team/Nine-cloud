@@ -1,0 +1,510 @@
+{
+  "schemaVersion": 1,
+  "round": 2,
+  "recordedAtUtc": "2026-12-02T07:03:38.747324+00:00",
+  "status": "LOCAL_VERIFIED_CANDIDATE_NOT_DEPLOYED",
+  "identity": {
+    "base": "177d60f0584606e22e44ecfbef2099e322e373bf",
+    "localCodeCommit": "8f5cb05df85f115b417d5bcde40fc4ea9365dd49",
+    "remoteCodeCommit": "82d17e281e44e713873dc013d3c83786254377ff",
+    "identicalCodeTree": "668581d2b2c4bb268d6958a93f45eca147d5283f"
+  },
+  "commands": [
+    {
+      "name": "frozen-semantic",
+      "command": [
+        "node",
+        "scripts/p1-frozen-rules.mjs",
+        "--semantic"
+      ],
+      "startedAtUtc": "2026-12-02T07:01:00.125385+00:00",
+      "completedAtUtc": "2026-12-02T07:01:01.591218+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "typecheck",
+      "command": [
+        "pnpm",
+        "typecheck"
+      ],
+      "startedAtUtc": "2026-12-02T07:01:01.591532+00:00",
+      "completedAtUtc": "2026-12-02T07:01:09.506897+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "test",
+      "command": [
+        "pnpm",
+        "test"
+      ],
+      "startedAtUtc": "2026-12-02T07:01:09.507579+00:00",
+      "completedAtUtc": "2026-12-02T07:01:24.239516+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "build",
+      "command": [
+        "pnpm",
+        "build"
+      ],
+      "startedAtUtc": "2026-12-02T07:01:24.239903+00:00",
+      "completedAtUtc": "2026-12-02T07:01:28.107784+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "contract-gate",
+      "command": [
+        "node",
+        "scripts/audit/contract-snapshot-gate.mjs"
+      ],
+      "startedAtUtc": "2026-12-02T07:01:28.108176+00:00",
+      "completedAtUtc": "2026-12-02T07:01:28.189354+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "readiness-boundary",
+      "command": [
+        "node",
+        "docs/research/transcendence/round-02/core-readiness-review.mjs",
+        "."
+      ],
+      "startedAtUtc": "2026-12-02T07:01:28.189660+00:00",
+      "completedAtUtc": "2026-12-02T07:01:28.586600+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "integration",
+      "command": [
+        "node",
+        "scripts/dev/transcendence-r02.mjs",
+        "--integration",
+        "/workspace/scratch/914b19e157a8/r02-final-gates/integration"
+      ],
+      "startedAtUtc": "2026-12-02T07:01:28.586940+00:00",
+      "completedAtUtc": "2026-12-02T07:01:41.291794+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "browser",
+      "command": [
+        "node",
+        "scripts/dev/transcendence-r02.mjs",
+        "--verify",
+        "/workspace/scratch/914b19e157a8/r02-final-gates/browser"
+      ],
+      "startedAtUtc": "2026-12-02T07:01:41.296536+00:00",
+      "completedAtUtc": "2026-12-02T07:03:01.801746+00:00",
+      "exitCode": 0
+    }
+  ],
+  "environment": {
+    "node": "24.22.3",
+    "pnpmExecuted": "11.25.0",
+    "pnpmRepositoryPin": "11.19.0",
+    "postgres": "17.12",
+    "playwright": "1.63.0",
+    "chromium": "158.0.8127.0",
+    "browserDistribution": "@sparticuz/chromium@158.0.0 outside product dependencies, --ignore-scripts",
+    "chromiumArgs": [
+      "--no-sandbox",
+      "--no-zygote",
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader",
+      "--in-process-gpu",
+      "--ignore-gpu-blocklist"
+    ],
+    "webgl": "actual software WebGL T1, not hardware performance validation"
+  },
+  "defaultTests": {
+    "status": "PASS",
+    "vitestPackages": [
+      {
+        "package": "packages/world",
+        "passed": 37,
+        "skipped": 0
+      },
+      {
+        "package": "packages/contracts",
+        "passed": 19,
+        "skipped": 0
+      },
+      {
+        "package": "packages/content",
+        "passed": 27,
+        "skipped": 0
+      },
+      {
+        "package": "packages/scene",
+        "passed": 5,
+        "skipped": 0
+      },
+      {
+        "package": "packages/domain",
+        "passed": 142,
+        "skipped": 0
+      },
+      {
+        "package": "apps/web",
+        "passed": 338,
+        "skipped": 0
+      },
+      {
+        "package": "apps/api",
+        "passed": 523,
+        "skipped": 106
+      }
+    ],
+    "note": "Package totals are not added to repeated targeted suites. API 106 skipped are explicit; separate 55 PG tests cover the official integration command, not every skipped feature."
+  },
+  "postgresIntegration": {
+    "status": "PASS",
+    "files": 13,
+    "tests": 55,
+    "database": "owned disposable loopback jiuxiao_test_transcendencer02",
+    "log": "evidence/final-integration.log"
+  },
+  "browser": {
+    "status": "PASS",
+    "acceptedActions": 18,
+    "checks": [
+      {
+        "name": "Observed blockage then clearance yields current clear prose and no stale anchor",
+        "scope": "real UI + HTTP + PostgreSQL",
+        "status": "PASS"
+      },
+      {
+        "name": "Late old prose fills its historical row without changing current perception",
+        "scope": "browser transport adversary over real stored receipt/prose",
+        "status": "PASS"
+      },
+      {
+        "name": "Neutral current object label and new/old input aliases agree after clearance",
+        "scope": "real UI + HTTP + PostgreSQL; screenshot review regression",
+        "status": "PASS"
+      },
+      {
+        "name": "Repeated and cross-place observations, reload and historical receipt/prose remain consistent",
+        "scope": "real UI + HTTP + PostgreSQL",
+        "status": "PASS"
+      },
+      {
+        "name": "First observation after clearance grants no obsolete clue; late text at the same revision appears",
+        "scope": "real UI + HTTP + PostgreSQL; text delivery delayed in browser",
+        "status": "PASS"
+      },
+      {
+        "name": "Clear-before-first-observation succeeds at both targets and repeats",
+        "scope": "real UI + HTTP + PostgreSQL",
+        "status": "PASS"
+      },
+      {
+        "name": "Same-place same-revision cross-save view fails closed to text",
+        "scope": "browser transport adversary using a real other-save payload",
+        "status": "PASS",
+        "firstSave": "game-5d98b1dfc1eb38cae89622608a66987d003421b321b0407843fae0cdd8676df8",
+        "secondSave": "game-e9355ec770705348f4887744bddee8dbf533f54e96ead0d3ba7b3735e2f9fc8b"
+      },
+      {
+        "name": "A delayed older revision cannot restore a blocked current scene",
+        "scope": "browser transport adversary",
+        "status": "PASS"
+      },
+      {
+        "name": "Late old image cannot replace the newer actual WebGL frame",
+        "scope": "real Chromium/WebGL renderer boundary with delayed local image",
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "scope": "Actual owned PG + API + Vite + Chromium UI; transport adversaries and renderer boundary labelled separately",
+    "log": "evidence/final-browser.json"
+  },
+  "independent": {
+    "baseline": {
+      "failed": 6,
+      "passed": 4,
+      "versions": [
+        "v1",
+        "v1.1"
+      ],
+      "status": "LEGACY_REPRODUCED_NOT_MIGRATED"
+    },
+    "firstCandidate": {
+      "passed": 27,
+      "failed": 3
+    },
+    "finalIndependent": {
+      "passed": 30,
+      "legalJourneys": 12,
+      "componentCases": 18
+    },
+    "finalTargetedRerun": {
+      "passed": 62,
+      "files": 3,
+      "composition": "30 independent + 23 implementer + 9 projection; overlapping rerun, not additional coverage"
+    },
+    "historicalIdentityFilesUnchanged": 22,
+    "report": "independent-review.md"
+  },
+  "intermediateFailures": [
+    {
+      "kind": "test harness assertion",
+      "result": "Browser first attempt timed out comparing DOM paragraphs with embedded newline; screenshot showed old prose rendered. Whitespace comparison fixed without product change.",
+      "evidence": "evidence/browser-first-dom-whitespace-fail.json"
+    },
+    {
+      "kind": "real UI label residual",
+      "result": "Intermediate browser 8 checks passed; manual screenshot review found active old obstruction name. Added a failing projection test, neutral v1.2 object name, executable exact aliases and a ninth browser check.",
+      "evidence": "evidence/browser-intermediate-before-label-review.json"
+    },
+    {
+      "kind": "new input compatibility red",
+      "result": "5 FAIL / 15 PASS before alias fix; final core 23 plus v11/replay=35 PASS.",
+      "evidence": "evidence/r02-neutral-input-red.log"
+    },
+    {
+      "kind": "test expectation correction",
+      "result": "Self-referential clarification inherited schema throws, not clarify. First 1 FAIL / 34 PASS; corrected expectation without changing old parser.",
+      "evidence": "evidence/r02-neutral-input-entry-expectation-first.log"
+    },
+    {
+      "kind": "candidate receipt boundary",
+      "result": "Three independently reproduced forged gear receipt bindings fixed in fallback/replay.",
+      "evidence": "evidence/independent-candidate-first.log"
+    }
+  ],
+  "notRunOrUnsupported": {
+    "externalModels": "NOT_RUN",
+    "generatedImages": "NOT_RUN",
+    "T1V2ForV12": "NOT_RUN_AND_ENTRY_REFUSED",
+    "fullLegacyBrowserSuiteLocally": "NOT_RUN; current remote candidate CI is a separate result",
+    "productionDeployment": "NOT_RUN",
+    "productionBuildSHA": "UNVERIFIED",
+    "reblockingGameplay": "UNSUPPORTED",
+    "lateLearningEarlierEventGameplay": "UNSUPPORTED",
+    "nonRootWorldGameplay": "UNSUPPORTED",
+    "humanExperienceComparison": "NOT_RUN",
+    "mobileHardware": "NOT_RUN",
+    "yingjieConsumptionOfR02": "NOT_IMPLEMENTED",
+    "genesisPlayableRuntime": "NOT_IMPLEMENTED",
+    "allMaliciousStateDeltaSemantics": "NOT_PROVEN"
+  },
+  "round1CI": {
+    "head": "6b3dff58570b1f2be8fd963b2a87816848c07baa",
+    "run": 46823221328,
+    "conclusion": "success",
+    "url": "https://github.com/L-core-dev-team/Nine-cloud/actions/runs/46823221328"
+  },
+  "round2CI": {
+    "pr": 152,
+    "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/152",
+    "firstPublishedRun": {
+      "head": "18e7b9348e82eea134b51a0d8ea05ec4fa705d43",
+      "run": 46829883554,
+      "conclusion": "failure",
+      "failedGate": "secret-scan",
+      "findings": 37,
+      "classification": "confirmed synthetic browser receipt UUIDv4 false positives",
+      "laterSteps": "SKIPPED"
+    },
+    "remediation": {
+      "scope": "exact generic-api-key rule AND three exact evidence paths AND whole UUIDv4 idempotencyKey JSON lines",
+      "samePublishedRangeRescan": "PASS",
+      "nodeTests": 2,
+      "allowControls": 3,
+      "denyControls": 5,
+      "crossReview": "read-only provenance and configuration review by projection implementer, not whole-round independent acceptance",
+      "report": "secret-scan-review.md"
+    },
+    "followupRemoteRun": "CHECK_LATEST_PR_HEAD_AND_RUN",
+    "note": "Runtime code is unchanged after fixed-code local validation; scanner followup and remote CI are separate records. Never attribute R01 success to this head."
+  },
+  "evidenceFiles": [
+    {
+      "path": "evidence/02-ferry-clear.jpg",
+      "bytes": 78410,
+      "sha256": "f7ee42b224ce19c716ebba03ac4010f0a18c92c89133616e74cad581f398e181"
+    },
+    {
+      "path": "evidence/03-rockslide-clear.jpg",
+      "bytes": 77299,
+      "sha256": "9b584ea9a061f2a3f3f99f7ef5945aef9afecf56383a8ec88978f831a207aade"
+    },
+    {
+      "path": "evidence/baseline-observation.json",
+      "bytes": 2426,
+      "sha256": "7d439dc5dfafe2f9530aded9891422854cc0f72a4efd9fab6ef5303f1d0b6eb6"
+    },
+    {
+      "path": "evidence/browser-first-dom-whitespace-fail.json",
+      "bytes": 16132,
+      "sha256": "0fecb32c24048688bddc67a74119bf7c739ae47fce586503bfaa9ffc328f8e6a"
+    },
+    {
+      "path": "evidence/browser-intermediate-before-label-review.json",
+      "bytes": 69227,
+      "sha256": "a38ffaef9310eef39fc9691733a6ed1d402fdd2ca2dab70b9d71ba46ac0ddff2"
+    },
+    {
+      "path": "evidence/commands.json",
+      "bytes": 2393,
+      "sha256": "bb59da7e4627e11cdf300b4d45270fde6c58f7145d5af0fe9c9adff9f6d3b86f"
+    },
+    {
+      "path": "evidence/final-browser-host.json",
+      "bytes": 311,
+      "sha256": "e0534542bd6fdc07b9015d2fda2213a448614dc3f17dc26490242cfa4da28d6d"
+    },
+    {
+      "path": "evidence/final-browser.json",
+      "bytes": 69433,
+      "sha256": "af79171289bff8213add8fea069fe941207e8a7aeb9775ade85e29bc659cdae8"
+    },
+    {
+      "path": "evidence/final-browser.log",
+      "bytes": 787,
+      "sha256": "42fcca49550b6e7508718a66b0110265dcb2c18d85cd5bd080eadfa9f463f10c"
+    },
+    {
+      "path": "evidence/final-build.log",
+      "bytes": 47842,
+      "sha256": "6a07099778a99a8c44b44f15999271a1424ddfbfae740f38c901ed5a5a38c396"
+    },
+    {
+      "path": "evidence/final-contract-gate.log",
+      "bytes": 89,
+      "sha256": "b40b3238a16eae65ff29b687c8f456074f03210dae983cd5e0217f5d08173d6e"
+    },
+    {
+      "path": "evidence/final-frozen-semantic.log",
+      "bytes": 316,
+      "sha256": "f0c2a4682f8bed4b7b34dcdad4793175bb0545aa40bdffd544a8e2f46b17907a"
+    },
+    {
+      "path": "evidence/final-integration-host.json",
+      "bytes": 278,
+      "sha256": "58f935d0cdf5c53065c3675c1b506295611b2781f8145f84c5d637243246d09c"
+    },
+    {
+      "path": "evidence/final-integration.log",
+      "bytes": 6206,
+      "sha256": "a1a8df2a6d55098f97459590142d927d8d1ce1499968b4d8688794338d9f3a36"
+    },
+    {
+      "path": "evidence/final-readiness-boundary.log",
+      "bytes": 197,
+      "sha256": "f4dd9a299ac988f293e131fcca0e505e562ed28400e5510fa9c0b5a7a3da4638"
+    },
+    {
+      "path": "evidence/final-test.log",
+      "bytes": 9763,
+      "sha256": "c6ec2e7f944e12c15934a9ffd4cc2c7440f05a535e4882cc48ab745552e6882c"
+    },
+    {
+      "path": "evidence/final-typecheck.log",
+      "bytes": 1304,
+      "sha256": "a3a7a7ffed03542d63ba7eaa1d1ba4a0f5c23a1bddc10613fc0ea298c5b77a84"
+    },
+    {
+      "path": "evidence/independent-adversarial-protocol.md",
+      "bytes": 14585,
+      "sha256": "0512b4bc5eb67ce24f5fb68d393cb4c34383bc58064340e0bd0b8ddbd2377a47"
+    },
+    {
+      "path": "evidence/independent-baseline-red.json",
+      "bytes": 3371,
+      "sha256": "0ef736cb18096943f3d66afab1a634a5583f22dfe1ff46f5e7a1a774dd3202d1"
+    },
+    {
+      "path": "evidence/independent-candidate-first.log",
+      "bytes": 2007,
+      "sha256": "22a3da198c933ece8945c7aa0feec4246db6dacbc53647b02d56e6b27ffd3107"
+    },
+    {
+      "path": "evidence/independent-candidate-green.log",
+      "bytes": 198,
+      "sha256": "cd7a816b93eeea8bc97f69c39b9c2a84465fa5e805eb355a6ac9341bb29a2eb6"
+    },
+    {
+      "path": "evidence/independent-frozen-semantic.log",
+      "bytes": 316,
+      "sha256": "f0c2a4682f8bed4b7b34dcdad4793175bb0545aa40bdffd544a8e2f46b17907a"
+    },
+    {
+      "path": "evidence/independent-identity-check.json",
+      "bytes": 4456,
+      "sha256": "5a49ab2cd92569182749bd114ea300b8bb511279716060fc0604002ce44bb649"
+    },
+    {
+      "path": "evidence/independent-identity-final.json",
+      "bytes": 4553,
+      "sha256": "a115e02fdbbf4107133ac5ae0ac6eb443cca49e0bbdee445e74a28c781ff924a"
+    },
+    {
+      "path": "evidence/independent-neutral-final.log",
+      "bytes": 198,
+      "sha256": "14a6d2670451071902f113fef3b08607367f9c1a8b8095ee8303c7c6d3f37a2d"
+    },
+    {
+      "path": "evidence/independent-neutral-first.log",
+      "bytes": 209,
+      "sha256": "f62507b5c4869c9aa42bb1c2d57de0b302330353ba68e64c28ae3f6f4d269f65"
+    },
+    {
+      "path": "evidence/independent-reviewed-sources-final.json",
+      "bytes": 1845,
+      "sha256": "7b6c05bc4ecdf8267c45bdafd76de5d9fb986f4ac9076c6819bd41fa6002e703"
+    },
+    {
+      "path": "evidence/independent-reviewed-sources.json",
+      "bytes": 1564,
+      "sha256": "21ef0e9ac5dacb0a3012f1d861403c4fca6c8ab9b8439def2de892b81a7b7d26"
+    },
+    {
+      "path": "evidence/r02-neutral-api-build.log",
+      "bytes": 23,
+      "sha256": "29c5ee0f6b0b20dbb259b99d01276198c3d28190090706394608d4deda6d2c0b"
+    },
+    {
+      "path": "evidence/r02-neutral-api-typecheck.log",
+      "bytes": 32,
+      "sha256": "38ac890c60e7f38d59ddfb410325cdfb5fca83c9411765c5481754e01c021630"
+    },
+    {
+      "path": "evidence/r02-neutral-input-entry-expectation-first.log",
+      "bytes": 1451,
+      "sha256": "552235554c687cb2674c0446aadbb525723c08ae1d098a569d91fbe8a8a1b682"
+    },
+    {
+      "path": "evidence/r02-neutral-input-green.log",
+      "bytes": 209,
+      "sha256": "d0486aacc8ed6c53d930f91c3de0a23fa056fa5c139e5f274c282fae3bd3cdce"
+    },
+    {
+      "path": "evidence/r02-neutral-input-red.log",
+      "bytes": 3771,
+      "sha256": "d09009a38218f34682b66fd203ac8bd7be8243f1728c8faef4004f143be6d5dc"
+    },
+    {
+      "path": "evidence/secret-scan-boundary-tests.log",
+      "bytes": 338,
+      "sha256": "335e653b0fcd52dc6682467825671989e24cbdd8f44f0dad2e86be3f2b050653"
+    },
+    {
+      "path": "evidence/secret-scan-corrected-range.log",
+      "bytes": 82,
+      "sha256": "6bac358923663d0eaaf08872af3784d9cb334d1c84f5d9d81e5c96dbed8d20c2"
+    },
+    {
+      "path": "evidence/secret-scan-first-metadata.json",
+      "bytes": 14670,
+      "sha256": "4ffe699c44f7beec4f657b43bef6c895929fbb5ea8422f22ef43d7aa940f9732"
+    },
+    {
+      "path": "evidence/secret-scan-first-redacted.log",
+      "bytes": 111,
+      "sha256": "c7c573d1e4f51c08d3f093be385a7ad8876bdf382800ba485ebd77bc27ee7d37"
+    }
+  ]
+}
