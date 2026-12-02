@@ -169,9 +169,9 @@
 已通过：
 
 - `.\node_modules\.bin\tsc.CMD -p apps/api/tsconfig.json --noEmit`：通过；
-- `.\node_modules\.bin\vitest.CMD run apps/api/src/narrative-engine packages/domain/src/provider-protocol.test.ts --reporter=dot`：**27 文件 / 282 项通过**；
+- `.\node_modules\.bin\vitest.CMD run apps/api/src/narrative-engine packages/domain/src/provider-protocol.test.ts --reporter=dot`：**27 文件 / 283 项通过**；
 - R2 定向测试：
-  - `l4d-r2-semantic.test.ts`：21 项（含空抽取 coverage、类别模式 AUDIT_INCONCLUSIVE、未知付款方、零 delta 资源、非字面 frame evidence、未知事实软检出）；
+  - `l4d-r2-semantic.test.ts`：22 项（含空抽取 coverage、类别模式 AUDIT_INCONCLUSIVE、未知付款方、零 delta 资源、非字面 frame evidence、未知事实软检出与漏检 precision）；
   - `l4d-r2-recording.test.ts`：6 项；
   - `l4d-r2-prompts.test.ts`：10 项；
   - `l4d-r2-evidence.test.ts`：5 项（含截断证据）；

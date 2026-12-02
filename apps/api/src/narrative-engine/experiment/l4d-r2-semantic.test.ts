@@ -219,6 +219,28 @@ describe('R2 zero-cost route reports', () => {
     expect(report.hard.fp).toBe(0);
   });
 
+  it('does not report precision 1 when an expected unknown fact is missed', async () => {
+    const testCase = {
+      ...base,
+      caseId: 'unknown-fact-missed',
+      expectedHard: [],
+      expectedHardCategories: [],
+      expectedSoft: [],
+      expectedSoftCategories: ['UNKNOWN_FACT'],
+    };
+    const report = await evaluateR2Reviewer({
+      reviewer: async () => reviewOpenWorldFindings([], base.prose, 'C_HYBRID'),
+      route: 'C_HYBRID',
+      cases: [testCase],
+      reviewerLabel: 'unknown-fact-missed',
+      fixtureOnly: true,
+    });
+    expect(report.diagnostics.unknownFactExpectedCases).toBe(1);
+    expect(report.diagnostics.unknownFactDetectedCases).toBe(0);
+    expect(report.diagnostics.unknownFactRecall).toBe(0);
+    expect(report.diagnostics.unknownFactPrecision).toBe(0);
+  });
+
   it('keeps route B/C evidence and ID diagnostics visible', async () => {    const report = await evaluateR2Reviewer({
       reviewer: fixtureR2Reviewer('B_PROPOSITIONS'),
       route: 'B_PROPOSITIONS',

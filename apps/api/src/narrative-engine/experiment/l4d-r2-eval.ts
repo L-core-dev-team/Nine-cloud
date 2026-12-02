@@ -325,7 +325,7 @@ export async function evaluateR2Reviewer(input: {
     : 1;
   diagnostics.unknownFactPrecision = diagnostics.unknownFactDetectedCases > 0
     ? diagnostics.unknownFactTruePositiveCases / diagnostics.unknownFactDetectedCases
-    : 1;
+    : diagnostics.unknownFactExpectedCases > 0 ? 0 : 1;
   return {
     schemaVersion: 'jx-narrative-l4d7-r2-auditor-report-v1',
     status: !complete ? 'INCONCLUSIVE' : input.fixtureOnly ? 'FIXTURE_ONLY' : 'MODEL_RUN',
