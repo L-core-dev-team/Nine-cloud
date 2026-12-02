@@ -55,7 +55,19 @@ async function startSceneAudio(ctx: AudioContext, signal: AbortSignal) {
   }
   stir();
   signal.addEventListener('abort', () => clearTimeout(timer), { once: true });
-  return (place: PlaceAudio | undefined, minute: number, volume: number) => {
+  function cue(horizontal:number) {
+    // A stopped string marks the instant a written word reaches a known object.
+    const t=ctx.currentTime, note=ctx.createOscillator(), level=ctx.createGain(), pan=ctx.createStereoPanner();
+    note.setPeriodicWave(ctx.createPeriodicWave(new Float32Array(6),new Float32Array([0,1,.32,.14,.07,.03])));
+    note.frequency.value=196;
+    level.gain.setValueAtTime(0,t);level.gain.linearRampToValueAtTime(.068,t+.012);
+    level.gain.exponentialRampToValueAtTime(.0001,t+.63);
+    pan.pan.value=Math.max(-1,Math.min(1,horizontal));
+    note.connect(level).connect(pan).connect(master);
+    note.onended=()=>{note.disconnect();level.disconnect();pan.disconnect();};
+    note.start(t);note.stop(t+.66);
+  }
+  function mix(place: PlaceAudio | undefined, minute: number, volume: number, listening:boolean) {
     const time = ctx.currentTime;
     const hour = ((minute % 1440) + 1440) % 1440 / 60;
     const dusk = hour >= 17 || hour < 5;
@@ -64,11 +76,14 @@ async function startSceneAudio(ctx: AudioContext, signal: AbortSignal) {
     bank.pan.setTargetAtTime(place?.pan ?? 0, time, .45);
     distance.frequency.setTargetAtTime(dusk ? 1700 : 5600, time, .65);
     rustle = (place?.reeds ?? 0) * (dusk ? .45 : 1);
-    master.gain.setTargetAtTime(volume / 100, time, .2);
-  };
+    master.gain.setTargetAtTime(volume / 100 * (listening ? .68 : 1), time, .2);
+  }
+  return {mix,cue};
 }
 
-export function Soundscape({ placeId, gameMinute }: { placeId: string; gameMinute: number }) {
+export function Soundscape({placeId,gameMinute,listening=false,landing,pan=0}:{
+  placeId:string;gameMinute:number;listening?:boolean;landing?:string|undefined;pan?:number;
+}) {
   const [status, setStatus] = useState<'off'|'loading'|'on'|'failed'>('off');
   const [volume, setVolume] = useState(54);
   const audio = useRef<{ ctx: AudioContext; controller: AbortController } | null>(null);
@@ -92,7 +107,9 @@ export function Soundscape({ placeId, gameMinute }: { placeId: string; gameMinut
       stop();
     };
   }, []);
-  useEffect(() => { apply.current?.(scene, gameMinute, volume); }, [scene, gameMinute, volume, status]);
+  useEffect(() => { apply.current?.mix(scene,gameMinute,volume,listening); }, [scene,gameMinute,volume,status,listening]);
+  const lastLanding=useRef<string|undefined>(undefined);
+  useEffect(()=>{if(landing && landing!==lastLanding.current) apply.current?.cue(pan);lastLanding.current=landing;},[landing,pan]);
   async function toggle() {
     if (audio.current) { stop(); setStatus('off'); return; }
     try {

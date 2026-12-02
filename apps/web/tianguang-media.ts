@@ -19,6 +19,9 @@ export function candidateMedia(): Plugin {
     if (bytes.length !== file.bytes || createHash('sha256').update(bytes).digest('hex') !== file.sha256) throw Error('Stale R2 asset digest: '+file.path);
     media.set('/tianguang/'+file.path,bytes);
   }
+  const exhibition = fileURLToPath(new URL('../../art/tianguang/atelier/',import.meta.url));
+  const studyFiles = ['index.html','study.css','study.js','Inscription.woff2','Passage.woff2','OFL-Inscription.txt','OFL-Passage.txt'] as const;
+  const studyTypes = {'index.html':'text/html','study.css':'text/css','study.js':'text/javascript','Inscription.woff2':'font/woff2','Passage.woff2':'font/woff2','OFL-Inscription.txt':'text/plain','OFL-Passage.txt':'text/plain'};
   return {
     name:'tianguang-candidate-media',
     configureServer(server) {
@@ -26,6 +29,12 @@ export function candidateMedia(): Plugin {
       server.watcher.on('change',path=>{if(resolve(path)===manifestFile) void server.restart();});
       server.middlewares.use((req,res,next)=>{
         const path=req.url?.split('?')[0] ?? '';
+        if (path === '/atelier/' || path.startsWith('/atelier/')) {
+          const name=studyFiles.find(f=>path==='/atelier/'+f || (path==='/atelier/' && f==='index.html'));
+          if (!name || !['GET','HEAD'].includes(req.method ?? '')) {res.statusCode=404;res.end();return;}
+          res.setHeader('content-type',studyTypes[name]+'; charset=utf-8');
+          res.end(req.method==='HEAD'?undefined:readFileSync(resolve(exhibition,name)));return;
+        }
         if(!path.startsWith('/tianguang/')) return next();
         const file=media.get(path);
         if(!file || (req.method!=='GET' && req.method!=='HEAD')) {res.statusCode=404;res.end();return;}
@@ -35,6 +44,7 @@ export function candidateMedia(): Plugin {
       });
     },
     generateBundle() {
+      for (const name of studyFiles) this.emitFile({type:'asset',fileName:'atelier/'+name,source:readFileSync(resolve(exhibition,name))});
       for(const [path,source] of media) this.emitFile({type:'asset',fileName:path.slice(1),source});
     },
   };

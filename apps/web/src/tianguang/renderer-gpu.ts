@@ -30,11 +30,12 @@ function weights(minute: number) {
   return minutes.map((_, i) => i === lo ? 1 - blend : i === hi ? blend : 0);
 }
 
-async function loadPlate(prefix: string) {
+async function loadPlate(prefix: string, painted: boolean) {
   const loader = new TextureLoader();
   // The color plates passed through the same AgX view in Blender. RGB data maps bypass sRGB.
   const files = ['.webp', '.normal.png', '.albedo.webp', '.depth.png', '.mask.png',
     ...minutes.map(t => '.light-' + String(t).padStart(4, '0') + '.webp')];
+  if (painted) files.push('.paint.webp');
   const settled = await Promise.allSettled(files.map(suffix => loader.loadAsync(prefix + suffix)));
   const textures = settled.flatMap(result => result.status === 'fulfilled' ? [result.value] : []);
   if (textures.length !== files.length) {
@@ -81,9 +82,36 @@ function shading(maps: Texture[], placeId: PlaceId) {
   const lit = indirectAndShadow.mul(detail).mul(vec3(1).add(albedo.mul(direct)));
   const material = new MeshBasicNodeMaterial();
   material.colorNode = mix(indirectAndShadow.mul(detail), lit, clamp(mask.mul(255), 0, 1));
+  const dawn = uniform(1);
+  const exposure = uniform(1);
+  const day = uniform(0);
+  const night = uniform(0);
+  const eveningHue = uniform(0);
+  const paintIndex = 5 + minutes.length;
+  if (maps[paintIndex]) {
+    const pigment = rgb(paintIndex);
+    const luma = dot(pigment, vec3(.2126,.7152,.0722));
+    // The painting is an authored positive in the dawn light. Neutralize amber sky
+    // outside twilight, then borrow low-frequency transport from the matching Cycles view.
+    const sky = clamp(depth.mul(1.8).sub(.55),0,1);
+    const orange = clamp(pigment.r.sub(pigment.b).mul(3.8),0,1).mul(sky);
+    const neutral = mix(pigment,vec3(luma.mul(.91),luma,luma.mul(1.16)), orange.mul(float(1).sub(dawn)));
+    const warmth = vec3(float(1).add(eveningHue.mul(.22)),float(1).add(day.mul(.035)),float(1).sub(eveningHue.mul(.15)));
+    const bounce = clamp(objectLight.add(.032).div(rgb(5).add(.032)),.37,2.7);
+    const paperLight = neutral.mul(warmth).mul(exposure).mul(mix(vec3(1),bounce,float(.40).sub(sky.mul(.21))));
+    const nocturne = vec3(luma.mul(.52),luma.mul(.74),luma.mul(1.30)).mul(exposure);
+    material.colorNode = mix(paperLight,nocturne,night.mul(.84));
+  }
   material.depthWrite = material.depthTest = false;
   material.toneMapped = false;
   return { material, crop, update(frame: TianguangFrame) {
+    const altitude = frame.sun?.altitudeDeg ?? -12;
+    const solarDay = Math.min(1,Math.max(0,(altitude+2)/28));
+    day.value = solarDay;
+    dawn.value = Math.exp(-((altitude-1)**2)/110);
+    night.value = Math.min(1,Math.max(0,(-altitude-3)/11));
+    eveningHue.value = frame.gameMinute % 1440 >= 720 ? dawn.value : 0;
+    exposure.value = .13 + .81*(1-night.value) + .55*solarDay;
     const phase = (frame.gameMinute % 1440 - 1010)/45;
     skyRestore.value = phase>0 && phase<1 ? 1-(1-phase)**1.9-phase : 0;
     weights(frame.gameMinute).forEach((weight, i) => { gains[i]!.value = weight; });
@@ -165,7 +193,7 @@ export async function createPlateRenderer(canvas: HTMLCanvasElement, initial: Ti
     options.onTier('T0');
     if (!key) return;
     const id = frame.placeId as PlaceId;
-    loading = loadPlate(key).then(maps=>{
+    loading = loadPlate(key,initial.painted === true).then(maps=>{
       if(ended || version!==sequence){ maps.forEach(map=>map.dispose()); return; }
       const shader = shading(maps,id);
       const mesh = new Mesh(geometry,shader.material);

@@ -20,19 +20,21 @@ function run(file, args, extra = {}) {
 }
 
 const verify = process.argv[2] === '--verify';
-const webPort = verify ? '15175' : '15174';
-const apiPort = verify ? '18745' : '18744';
-const name = verify ? 'jx-tianguang-qa-' + randomBytes(6).toString('hex') : 'jx-tianguang-r2-pg';
+const qa = verify || process.argv[2] === '--qa-host';
+const webPort = qa ? '15179' : '15178';
+const apiPort = qa ? '18749' : '18748';
+const name = qa ? 'jx-fidelity-qa-' + randomBytes(6).toString('hex') : 'jx-fidelity-dev-pg';
+const stage = qa ? 'r2-fidelity-qa' : 'r2-fidelity-dev';
 const label = 'org.jiuxiao.stage';
 const exists = run('docker', ['ps', '-aq', '--filter', 'name=^/' + name + '$']);
 if (!exists) {
   const password = randomBytes(24).toString('hex');
-  run('docker', ['run', '-d', ...(verify ? ['--rm'] : []), '--label', label + '=r2-local', '--name', name,
+  run('docker', ['run', '-d', ...(qa ? ['--rm'] : []), '--label', label + '=' + stage, '--name', name,
     '--env', 'POSTGRES_PASSWORD', '--env', 'POSTGRES_DB=jiuxiao_test', '-p', '127.0.0.1::5432', 'postgres:17-alpine'],
     { env: { ...env, POSTGRES_PASSWORD: password } });
 }
 const [container] = JSON.parse(run('docker', ['inspect', name]));
-if (container.Config.Labels[label] !== 'r2-local' || container.Config.Image !== 'postgres:17-alpine' ||
+if (container.Config.Labels[label] !== stage || container.Config.Image !== 'postgres:17-alpine' ||
     container.HostConfig.PortBindings['5432/tcp']?.[0]?.HostIp !== '127.0.0.1') throw Error('Unexpected R2 container identity');
 if (!container.State.Running) run('docker', ['start', name]);
 const port = run('docker', ['port', name, '5432/tcp']).match(/^127\.0\.0\.1:(\d+)$/)?.[1];
@@ -73,13 +75,15 @@ try {
   console.log('R2 local playtest: ' + origin + '/new?scene.tianguang=1');
   const exits=[once(api,'exit'),once(web,'exit')];
   if (verify) {
-    journey=spawn(process.execPath,['tests/e2e/tianguang-journey.mjs',process.argv[3] || 'test-results/tianguang',origin],
-      {...options,stdio:'inherit',env:{...env,PLAYWRIGHT_BROWSER_EXECUTABLE:process.env.PLAYWRIGHT_BROWSER_EXECUTABLE}});
+    const entry = process.argv[4] === '--media' ? 'tianguang-media.mjs' : 'tianguang-journey.mjs';
+    journey=spawn(process.execPath,['tests/e2e/'+entry,process.argv[3] || 'test-results/tianguang',origin],
+      {...options,stdio:'inherit',env:{...env,PLAYWRIGHT_BROWSER_EXECUTABLE:process.env.PLAYWRIGHT_BROWSER_EXECUTABLE,
+        JX_REVIEW_BASELINE:process.env.JX_REVIEW_BASELINE==='1'?'1':'0'}});
     exits.push(once(journey,'exit'));
   }
   const [code] = await Promise.race(exits);
   process.exitCode = code ?? 0;
 } finally {
   stop();
-  if(verify) run('docker',['stop',name]);
+  if(qa) run('docker',['stop',name]);
 }
