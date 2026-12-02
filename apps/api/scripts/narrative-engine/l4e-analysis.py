@@ -107,12 +107,24 @@ def cells_for(doc):
         if len(cells) != 6:
             raise ValueError('ITT incomplete task')
     stage = doc['stage']
-    if stage not in ('MOCK_ONLY', 'PILOT', 'CONFIRM'):
+    if stage not in ('MOCK_ONLY', 'PILOT', 'EXPLORE', 'CONFIRM'):
         raise ValueError('unknown stage')
     if stage == 'CONFIRM' and Counter(strata.values()) != dict.fromkeys(STRATA, 14):
         raise ValueError('wrong confirmation matrix')
     if stage == 'PILOT' and (len(by_task) != 3 or len(set(strata.values())) != 3):
         raise ValueError('wrong pilot matrix')
+    if stage == 'EXPLORE' and Counter(strata.values()) != dict.fromkeys(STRATA, 3):
+        raise ValueError('wrong exploratory matrix')
+    if stage in ('PILOT', 'EXPLORE'):
+        for rows in by_task.values():
+            for (arm, _), row in rows.items():
+                d = row.get('delivery', {})
+                gate = d.get('gateAccepted')
+                if (type(d.get('complete')) is not bool or type(d.get('deliverable')) is not bool
+                    or 'gateAccepted' not in d or (gate is not None if arm == 'N0' else type(gate) is not bool)
+                    or ((d['deliverable'] or gate is True) and not d['complete'])
+                    or (arm != 'N0' and d['deliverable'] and gate is not True)):
+                    raise ValueError('invalid operational delivery flags')
     if not by_task:
         raise ValueError('empty ITT')
     return {task: by_task[task] for task in sorted(by_task)}, strata
@@ -151,6 +163,56 @@ def run(doc):
                                       for slot in SLOTS} for a in ARMS},
               'ITTBounds': {key: itt_bounds(by_task, dim, left, right) for key, (dim, left, right, _) in comparisons.items()}}
     complete = all(r['literary'] is not None and measure(r, 'fact') is not None for r in rows)
+    if doc['stage'] in ('PILOT', 'EXPLORE'):
+        report['operationalQuality'] = {}
+        for arm in ARMS:
+            for label, predicate in [('all', lambda r: True), *[(slot, lambda r, s=slot: r['slot'] == s) for slot in SLOTS],
+                                     *[(s, lambda r, s=s: r['stratum'] == s) for s in STRATA]]:
+                group = [r for r in rows if r['arm'] == arm and predicate(r)]
+                if not group:
+                    continue
+                delivered = [r for r in group if r.get('delivery', {}).get('deliverable') is True]
+                def average(items):
+                    scored = [measure(r, 'overall') for r in items if measure(r, 'overall') is not None]
+                    return st.mean(scored) if scored else None
+                unknown = sum(measure(r, 'fact') is None for r in group)
+                severe = sum(measure(r, 'fact') == 1 for r in group)
+                delivered_severe = sum(measure(r, 'fact') == 1 for r in delivered)
+                delivered_unknown = sum(measure(r, 'fact') is None for r in delivered)
+                generated = sum(r.get('delivery', {}).get('complete') is True for r in group)
+                accepted = sum(r.get('delivery', {}).get('gateAccepted') is True for r in group)
+                report['operationalQuality'][f'{arm}/{label}'] = {
+                    'planned': len(group), 'firstDraftLiteraryObserved': average(group), 'deliveredLiteraryObserved': average(delivered),
+                    'delivered': len(delivered), 'deliveredScored': sum(measure(r, 'overall') is not None for r in delivered),
+                    'deliveredWithSevere': delivered_severe, 'deliveredFactUnknown': delivered_unknown,
+                    'deliveredAndLiteraryAtLeast4OverPlanned': sum((measure(r, 'overall') or 0) >= 4 for r in delivered)/len(group),
+                    'deliveredAndSevereOverPlanned': delivered_severe/len(group),
+                    'generatedRate': generated/len(group), 'gateAcceptedOverPlanned': None if arm == 'N0' else accepted/len(group),
+                    'gateAcceptedOverComplete': None if arm == 'N0' or not generated else accepted/generated,
+                    'deliverableRate': len(delivered)/len(group), 'unknownFactRate': unknown/len(group),
+                    'severeBounds': [severe/len(group), (severe+unknown)/len(group)]}
+        def delivery(row):
+            return int(row['delivery']['deliverable'])
+        paired = {arm: [sum(delivery(c['N2', slot])-delivery(c[arm, slot]) for slot in SLOTS)
+                        for c in by_task.values()] for arm in ('N0', 'N1')}
+        n = len(by_task) * len(SLOTS)
+        delta = {f'N2-{arm}': sum(d)/n for arm, d in paired.items()}
+        explore = doc['stage'] == 'EXPLORE'
+        report['deliveryVeto'] = {'pairedDifference': delta, 'exploratoryVetoTriggered': any(20 * sum(d) < -n for d in paired.values()) if explore else None}
+        if explore:
+            rng = random.Random(439221)
+            groups = [[i for i,t in enumerate(by_task) if strata[t] == s] for s in STRATA]
+            samples = [tuple(rng.choice(g) for g in groups for _ in g) for _ in range(10_000)]
+            interval = {}
+            for arm, d in paired.items():
+                draws = [sum(d[i] for i in sample)/n for sample in samples]
+                interval[f'N2-{arm}'] = [quantile(draws, .025), quantile(draws, .975)]
+            report['deliveryVeto']['descriptiveClusterBootstrap95'] = interval
+        report['observedPaired'] = {}
+        for h, (dim, left, right, _) in comparisons.items():
+            by_pair = [st.mean([a-b for s in SLOTS if (a := measure(c[left,s], dim)) is not None and (b := measure(c[right,s], dim)) is not None])
+                       for c in by_task.values() if any(measure(c[left,s], dim) is not None and measure(c[right,s], dim) is not None for s in SLOTS)]
+            report['observedPaired'][h] = {'tasksWithPairs': len(by_pair), 'pairedAvailableOnly': st.mean(by_pair) if by_pair else None}
     if not complete or doc['stage'] != 'CONFIRM':
         return {**report, 'eligibleForInference': False, 'reason': 'MISSING_OR_UNRESOLVED' if not complete else 'NON_CONFIRMATORY_STAGE'}
     rng = random.Random(439221)

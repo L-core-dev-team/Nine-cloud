@@ -7,6 +7,8 @@ import { ServerTurnService, type ServerTurnRepository, type ServerTurnRules } fr
 import type { NarrativeContext } from './narrative-scheduler.js';
 import { createP1SaveMemoryPolicy } from './p1-memory-policy.js';
 import type { AuthorizedObservationOutboxRecord } from '@jiuxiao/domain';
+import { providerAdapter } from '@jiuxiao/domain/provider-narrative';
+import { productStory, ROUTES } from '../narrative-engine/experiment/l4e-pilot.js';
 
 function fixture(initialSave?: SaveEnvelope) {
   let save: SaveEnvelope = initialSave ?? { schemaVersion: 1, saveId: 'test-turn', revision: 0,
@@ -184,15 +186,29 @@ describe('server turn orchestration (synthetic rules, never production gameplay)
     }));
     f.repository.getAuthorizedObservationPage = reader;
     const received: NarrativeContext[] = [];
-    const narrate = async (_receipt: TurnReceipt, _signal: AbortSignal, context?: NarrativeContext) => {
-      received.push(context ?? { npcMemories: [] });
-      return 'Narrative from committed facts.';
+    const wire: { input: string }[] = [];
+    const route = ROUTES.M1;
+    const story = providerAdapter(route.config, { [route.config.keyEnv]: 'fixture-placeholder' }, async (url, init) => {
+      expect(String(url)).toBe(route.endpoint);
+      wire.push(JSON.parse(String(init?.body)));
+      return new Response(JSON.stringify({ output: [{ type: 'message', content: [{ type: 'output_text', text: 'Narrative from committed facts.' }] }],
+        usage: { output_tokens: 6 } }));
+    });
+    const narrate = async (receipt: TurnReceipt, signal: AbortSignal, context?: NarrativeContext) => {
+      const authorized = context ?? { npcMemories: [] };
+      received.push(authorized);
+      expect(f.snapshot().save.revision).toBe(receipt.resultingRevision);
+      return (await productStory({ receipt, context: authorized, upstream: {} }, story, signal)).text;
     };
 
     const result = await new ServerTurnService(f.repository, rules, narrate).execute('owner', f.intent, true);
 
     expect(result).toMatchObject({ status: 'accepted', narrative: { status: 'received', source: 'model' } });
     expect(reader).toHaveBeenCalledOnce();
+    expect(wire).toHaveLength(1);
+    expect(JSON.parse(wire[0]!.input)).toMatchObject({ role: 'story', candidates: {},
+      receipt: { resultingRevision: 1, decision: { status: 'accepted', events: [event] } }, ...received[0] });
+    expect(wire[0]!.input).not.toContain('other-npc');
     expect(received).toEqual([{
       playerConditionLines: [],
       npcUtterances: [],

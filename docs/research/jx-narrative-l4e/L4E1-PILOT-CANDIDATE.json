@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "jx-narrative-l4e.1-pilot-candidate-v1",
+  "experiment": "jx-narrative-l4e.1",
+  "status": "LOCAL_VERIFIED_NOT_APPROVED",
+  "allowedNow": "SYNTHETIC_AND_INDEPENDENT_TASK_PREPARATION_ONLY",
+  "liveEnabled": false,
+  "liveBlocker": "OWNER_PIN_NOT_PROVISIONED",
+  "remoteCi": "NOT_RUN_NO_REMOTE_BRANCH",
+  "productionAdoptionAuthorized": false,
+  "inheritedCommit": "25717ffa9055e566ebe49f5d2ae0ae28427b187b",
+  "gitBinding": "Use the containing Git commit and SHA-256 of these exact bytes in a separate launch approval. A later trust-root pin requires a new candidate and verification. This manifest is not authorization.",
+  "phase": { "tasks": 3, "slots": 2, "arms": 3, "cells": 18, "retries": 0, "repairs": 0, "outputTokenCapPerRequest": 2048 },
+  "proposedPilotCeilingsCny": { "OpenAI": 0.20, "DeepSeek": 0.40, "total": 0.60 },
+  "observedNewProviderCalls": 0,
+  "observedNewProviderSpendCny": 0,
+  "authorizedNewProviderSpendCny": 0,
+  "verification": {
+    "vitest": { "files": 3, "testsPassed": 33, "pilotTests": 7 },
+    "apiTypecheckNoEmit": "PASS",
+    "pilotCliTypecheckNoEmit": "PASS",
+    "statisticsSelfTest": { "confirmationSyntheticCells": 672, "explorationSyntheticCells": 144, "status": "PASS" },
+    "cliRehearsal": "Offline 18 planned cells, synthetic unresolved settlement and missing rows, two blind packets, score-byte freeze, unblind; no live transport.",
+    "n0ProductEvidence": "ServerTurnService rule/commit fixture through actual authorized memory filtering, scheduler and provider adapter; both wire protocols additionally checked on synthetic receipt. Not full deployed path or proof of new task authority."
+  },
+  "files": {
+    "apps/api/scripts/narrative-engine/l4e-analysis-test.py": "5eb4fa5fb4d7823574b70fa8246ff0b4835c78e11d2cf731a29293e3e2a93d4f",
+    "apps/api/scripts/narrative-engine/l4e-analysis.py": "78c0a8a829cc2973fd728b78f16be0c8cd3f317ee408ce2e9a2dbcf70d4d94c7",
+    "apps/api/scripts/narrative-engine/l4e-pilot-run.ts": "d70c59a0166815ea2fb2f5e8e8b3601a12ff40dd5d218258dc98818e8a738bc3",
+    "apps/api/src/narrative-engine/experiment/l4e-pilot.test.ts": "2c8f16ea6332a57a75ecb26b83085173329d1172a152979cdad0da25a3bd40a6",
+    "apps/api/src/narrative-engine/experiment/l4e-pilot.ts": "1710dde12550a57ffb481835ca4d45d5e855a40031a6d935de65603fd6129f8e",
+    "apps/api/src/narrative-engine/experiment/l4e.ts": "bee9e57c756d92e6d15f78ae28e649f51da7d343302a9307fd8b3301a2a244df",
+    "apps/api/src/services/server-turn.test.ts": "1af1f220c6713053f3ff1b48fc3289d3fed6396e10445946c98e42a822907c1b",
+    "docs/research/jx-narrative-l4e/L4E1-EXECUTION.md": "491d0011541e8550366ed987d4c9c36253d5a117a77bea3831d1096b4116afc2",
+    "docs/research/jx-narrative-l4e/L4E1-PHASE-AMENDMENT.md": "fa831f504e43b7ade0129c8e3e421151ac034c4b001cb7d11a89e87caa0f7fa1",
+    "apps/api/src/narrative-engine/experiment/l4e-review.ts": "13e82922226b10da6c49cf3757b696e6d402cb73131587909e28eff7e40f8167",
+    "apps/api/src/narrative-engine/experiment/l4d-spend-ledger.ts": "01941d4aff911a9267e571879c760b76cff38631d79c79f7a1ca842f603ef36c",
+    "apps/api/src/narrative-engine/experiment/l4d-recording.ts": "a736e49494ea38cc9df7d0e073f8ecdd8ede87ffd5608a038528f754bcd537d8",
+    "packages/domain/src/provider-narrative.ts": "29279b125fbb0d6e9a7a02b4980eae0f0e700e1766f83a274e922d4dae3defb0",
+    "packages/domain/src/provider-protocol.ts": "4b5ee70128725fe26f15e718ce6c6ce30e7e51c48ced6d2518a61582b78dc077",
+    "packages/domain/src/provider-http.ts": "16e75b142c0e6333281c7618ed47e2664b4992d30ab6fa75da63b96bed64a584",
+    "packages/domain/src/narrative-scheduler.ts": "3bb6bd4cbb6b8bbfdddc7530c8855c4aa0574e232f653587e35f2b18d08ea286"
+  }
+}

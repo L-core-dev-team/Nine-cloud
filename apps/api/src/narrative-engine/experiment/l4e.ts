@@ -16,7 +16,7 @@ const ID = /^[a-z0-9][a-z0-9-]{2,63}$/;
 const MOCK_MODEL = { M1: 'l4e-mock-m1', M2: 'l4e-mock-m2' } as const;
 export type Arm = typeof ARMS[number];
 export type Slot = typeof SLOTS[number];
-export type Stage = 'MOCK_ONLY' | 'PILOT' | 'CONFIRM';
+export type Stage = 'MOCK_ONLY' | 'PILOT' | 'EXPLORE' | 'CONFIRM';
 export type Task = L4dTask & {
   /** Prior authored, narrative-visible material. Never a model output from this run. */
   prior?: LiteraryMemorySnapshot;
@@ -43,10 +43,10 @@ export type Row = Cell & {
 };
 
 export function validateBook(book: Book) {
-  if (book?.schemaVersion !== 'jx-narrative-l4e-taskbook-v1' || !['MOCK_ONLY', 'PILOT', 'CONFIRM'].includes(book.stage)) throw new Error('L4E_BOOK_IDENTITY');
+  if (book?.schemaVersion !== 'jx-narrative-l4e-taskbook-v1' || !['MOCK_ONLY', 'PILOT', 'EXPLORE', 'CONFIRM'].includes(book.stage)) throw new Error('L4E_BOOK_IDENTITY');
   if (typeof book.authorId !== 'string' || typeof book.verifierId !== 'string' || !ID.test(book.authorId) || !ID.test(book.verifierId) || book.authorId === book.verifierId) throw new Error('L4E_BOOK_ROLES');
   if (book.disclosure !== (book.stage === 'MOCK_ONLY' ? 'PUBLIC_SYNTHETIC' : 'PRIVATE')) throw new Error('L4E_BOOK_DISCLOSURE');
-  const expected = book.stage === 'PILOT' ? 3 : book.stage === 'CONFIRM' ? SCENES_PER_STRATUM * L4D_STRATA.length : undefined;
+  const expected = book.stage === 'PILOT' ? 3 : book.stage === 'EXPLORE' ? 24 : book.stage === 'CONFIRM' ? SCENES_PER_STRATUM * L4D_STRATA.length : undefined;
   if (!Array.isArray(book.tasks) || !book.tasks.length || (expected !== undefined && book.tasks.length !== expected)) throw new Error('L4E_BOOK_SIZE');
   const names = new Set<string>();
   const scenes = new Set<string>();
@@ -80,10 +80,11 @@ export function validateBook(book: Book) {
     if (task.prior) assertNoKnownSecret(task, JSON.stringify(task.prior));
   }
   if (book.stage === 'PILOT' && (strata.size !== 3 || !seeded)) throw new Error('L4E_BOOK_PILOT_DISTRIBUTION');
+  if (book.stage === 'EXPLORE' && (L4D_STRATA.some(x => strata.get(x) !== 3) || seeded < 6)) throw new Error('L4E_BOOK_EXPLORE_DISTRIBUTION');
   if (book.stage === 'CONFIRM' && (L4D_STRATA.some(x => strata.get(x) !== SCENES_PER_STRATUM) || seeded < 28)) throw new Error('L4E_BOOK_CONFIRM_DISTRIBUTION');
 }
 
-function assertNoKnownSecret(task: Task, text: string) {
+export function assertNoKnownSecret(task: Task, text: string) {
   const state = projectNarrativeState(task.world, task.scene);
   const known = [...state.narrator.mustNotState, ...(state.narrator.withheldFactIds ?? [])];
   for (const npc of [...state.cast, ...state.offstage, ...state.unknown]) {
@@ -106,6 +107,16 @@ export function planBook(book: Book, seed: string): Cell[] {
   return [...book.tasks].sort((a, b) => rank('task', a.taskId).localeCompare(rank('task', b.taskId))).flatMap(task =>
     SLOTS.flatMap(slot => ARMS.map(arm => ({ rowId: `${task.taskId}|${slot}|${arm}`, taskId: task.taskId, arm, slot })))
       .sort((a, b) => rank('cell', a.rowId).localeCompare(rank('cell', b.rowId))));
+}
+
+export function experimentEngine(task: Task, arm: 'N1' | 'N2', provider: ConstructorParameters<typeof NarrativeEngine>[0]['provider']) {
+  const memory = new LiteraryMemory();
+  if (task.prior) memory.restore(task.prior);
+  return new NarrativeEngine({ memory, provider, autoCommit: false, maxOutputTokens: OUTPUT_TOKENS,
+    maxPromptChars: PROMPT_CHARS, maxProviderCalls: 1, requireTrace: true, strictPerson: false, strictSystemTokens: false,
+    strictActionCues: true, strictActionDirection: true,
+    ...(arm === 'N2' ? { director: true, memoryRecall: { budget: 24 }, literaryAudit: true } : {}),
+  });
 }
 
 export function factAuthority(task: Task) {
@@ -177,14 +188,8 @@ export async function mockCell(book: Book, cell: Cell, fixture: (arm: Arm, promp
       prose = (await providerAdapter(config, env, recorder.fetch)(input, new AbortController().signal)).text;
     } else {
       const transport = createProviderTransport(config, env, recorder.fetch);
-      const memory = new LiteraryMemory();
-      if (task.prior) memory.restore(task.prior);
-      const engine = new NarrativeEngine({
-        memory, provider: ({ prompt, maxOutputTokens, signal }) => transport({ mode: 'legacy', prompt, maxOutputTokens }, signal ?? new AbortController().signal),
-        autoCommit: false, maxOutputTokens: OUTPUT_TOKENS, maxPromptChars: PROMPT_CHARS, maxProviderCalls: 1,
-        requireTrace: true, strictPerson: false, strictSystemTokens: false, strictActionCues: true, strictActionDirection: true,
-        ...(cell.arm === 'N2' ? { director: true, memoryRecall: { budget: 24 }, literaryAudit: true } : {}),
-      });
+      const engine = experimentEngine(task, cell.arm, ({ prompt, maxOutputTokens, signal }) =>
+        transport({ mode: 'legacy', prompt, maxOutputTokens }, signal ?? new AbortController().signal));
       const result = await engine.write({ world: task.world, scene: task.scene });
       prose = result.prose;
       trace = result.trace;

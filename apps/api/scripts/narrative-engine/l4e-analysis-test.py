@@ -29,4 +29,17 @@ rows[0]['literary'] = None
 r = m['run']({'stage': 'CONFIRM', 'rows': rows})
 assert not r['eligibleForInference'] and r['reason'] == 'MISSING_OR_UNRESOLVED'
 assert r['ITTBounds']['H3'][0] < r['ITTBounds']['H3'][1]
-print('L4e statistics: exact upper bound, Student tail, ICC, Holm/BH, 672 synthetic cells and ITT missingness: PASS')
+explore = [{**r, 'delivery': {'complete': True, 'gateAccepted': None if r['arm'] == 'N0' else True, 'deliverable': True}}
+           for r in rows if int(r['taskId'].split('-')[-1]) < 3]
+explore[0] = {**explore[0], 'literary': None, 'fact': None, 'factBeforeAdjudication': None,
+              'delivery': {'complete': False, 'gateAccepted': None, 'deliverable': False}}
+r = m['run']({'stage': 'EXPLORE', 'rows': explore})
+assert r['planned'] == 144 and not r['eligibleForInference'] and 'primary' not in r
+assert r['operationalQuality']['N0/all']['unknownFactRate'] == 1/48
+assert r['operationalQuality']['N0/all']['deliverableRate'] == 47/48
+assert r['operationalQuality']['N0/all']['gateAcceptedOverPlanned'] is None
+assert r['operationalQuality']['N1/all']['gateAcceptedOverPlanned'] == 1
+assert r['observedPaired']['H3']['tasksWithPairs'] == 24
+assert r['deliveryVeto']['pairedDifference']['N2-N0'] == 1/48 and not r['deliveryVeto']['exploratoryVetoTriggered']
+assert r['deliveryVeto']['descriptiveClusterBootstrap95']['N2-N1'] == [0, 0]
+print('L4e statistics: 672 synthetic confirmation cells, 144 descriptive cells, ITT and delivery: PASS')
