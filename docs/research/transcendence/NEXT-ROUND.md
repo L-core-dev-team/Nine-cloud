@@ -1,47 +1,50 @@
-# 第 3 轮可直接发送的启动提示词
+# 第 4 轮可直接发送的启动提示词
 
-现在继续 NINE-CLOUD · PROJECT TRANSCENDENCE，十三轮自主研发专项的第 3 轮，剩余 11 轮。接续第 2 轮的实际结果，不重新做全仓考古，不只交付计划。
+现在继续 NINE-CLOUD · PROJECT TRANSCENDENCE，十三轮自主研发专项的第 4 轮，剩余 10 轮。接续第 3 轮已提交的实际候选和证据，不重新全仓考古，不只交付计划。
 
-沿用用户原始完整授权：可以自主研究、真实子代理、隔离分支中的可逆修改、实验与候选提交。保护现有研发、用户数据、密钥、生产环境、刘佑林（LYL-Z）与宋俊豪（quakhiak34568-lang）的权益。真实费用、生产部署、破坏性数据库操作、不可恢复删除、许可证变更和正式商业化仍需相应权限。不要反复申请日常操作许可，不虚构模型、测试、外部审查和正式上线。
+沿用用户最初完整授权：可自主研究、使用真实可用子代理、在隔离分支做可逆代码/文档修改、实验并提交候选；保护现有研发、用户数据、密钥、生产环境，以及刘佑林（LYL-Z）与宋俊豪（quakhiak34568-lang）的权益。真实费用、生产部署、破坏性数据库操作、不可恢复删除、许可证变更与正式商业化仍需相应权限。日常操作不再重复申请许可。严格区分已实现、已验证、假设、未完成、NOT_RUN 与不可验证。
 
-## 恢复准确状态
+## 先恢复真实状态
 
-1. R02 候选为 Draft PR152：https://github.com/L-core-dev-team/Nine-cloud/pull/152 。先 fetch Nine-cloud 的 `transcendence/r02-observation-consistency`、`transcendence/r01-evidence-and-correctness`、`claude/jx-exec-r1` 与 main，并查询关联 PR head/合并状态和 CI。读取 R02 分支 `docs/research/transcendence/README.md`、`round-02/REPORT.md`、`round-02/verification.json`、`round-02/candidate-identity.md`、`round-02/baseline.json`、`round-02/independent-review.md`。最终分支含代码后续证据文档，最新 head 以实际 fetch 为准。
-2. R02 实际测试的本地代码提交为 `8f5cb05df85f115b417d5bcde40fc4ea9365dd49`，远端等树代码提交为 `82d17e281e44e713873dc013d3c83786254377ff`，相同完整 tree=`668581d2b2c4bb268d6958a93f45eca147d5283f`。远端提交由 GitHub API 建立，元数据不同，不要把 SHA 不同当源码漂移。
-3. R02 基线／PR 目标是 #127 `claude/jx-exec-r1@177d60f0584606e22e44ecfbef2099e322e373bf`，不是 main，也没有合入 R01 配额修复。R01 PR150 仍起于 main `684aced90726dc9366cb0f156629a992c5e756a4`，远端代码/文档 head=`6b3dff58570b1f2be8fd963b2a87816848c07baa`；其 CI `46823221328` 已在第 2 轮恢复时完成 success。这些是当轮观察，继续工作前核对真实变化。
-4. 映界 Draft PR3 远端 `4d359921032866ed280137803401fd24be02ff3f`，基于 `codex/yj-p05-visual-repair-01@d7891dc7439640cc836be19baa26c81064f823c1`，不能将领先 main 192 提交的整段研发史误合。它当前 pin 的主仓是 `f1fe6ea561c5ef4d1ec670b7a406625ce5df774c`，没有消费 R02 `/view` 或 SceneSpec。
-5. 万象生 Draft PR2 为 `375e1b1e6ac4f71a3ee966f4060702bd29c69e6e`，基线 main=`05ee00f10f46a7bcb84b1da4f5f2617d645ea72e`，仍为设计/研究阶段。生产站只曾验证首页 HTTP200，没有可信部署 SHA。
+1. 主仓 R03 为 Draft PR153：https://github.com/L-core-dev-team/Nine-cloud/pull/153 ，分支 `transcendence/r03-integrated-runtime`，目标是 R02 的 `transcendence/r02-observation-consistency`，不是 main。先 fetch 实际 R03/R02/R01/#127/main，查询 PR head、合并与 CI；读取 `docs/research/transcendence/README.md`、`round-03/REPORT.md`、`verification.json`、`baseline.json`、`candidate-identity.md`、`REPRODUCE.md`、`r03-independent-summary.md` 与最后 URL/时点只读复核。最终分支含后续报告，最新 head 以实际 fetch 为准。
+2. R03 主仓实际运行检查点：远端 `79dedeeac185d84abdf39c21a492ed048fbd87fd`，本地 `b6ca59b9e0003203615e504c76c6b8cfd4eb5ac5`，完整 tree 均为 `b02395d4c4136814121cbe17f38a99df57afd04c`。GitHub API 的提交元数据不同，不把同树的不同 SHA 当代码漂移。完整 unit 在先前同实现代码提交 c78b3e3 上运行；最终 clean build/PG/T1/两套browser在该固定检查点运行。源与执行对象以 verification 的分层记录为准。
+3. 映界 R03 为 Draft PR4：https://github.com/L-core-dev-team/Nine-cloud-Yingjie/pull/4 ，分支 `transcendence/r03-authoritative-companion`，代码与原始证据检查点远端 `e6076a79e7f52d87a3cb0a691e266f8d715bae6b`，本地 `92c9f99cb493cc2afdd09e1dd0d45f969eb10df3`，相同 tree `66e42405765c70c647225c04d6b51fbd6a44909d`。最终仅 README/REPORT 措辞修正的远端 head 为 `4cd24e013b645a1396972493466111746457a08a`，与本地 `f15c8630749d5e0fe80a62e0666b01467c2d426a` 同树 `8d1b5f32b5f0aded9f796d31832608003c9cd18e`；运行代码与原始证据不变。目标是 PR3 的 `transcendence/r01-yingjie@4d359921032866ed280137803401fd24be02ff3f`。不要误合原研发分支比 main 领先的 192 提交。读取 `packages/playable-loop/companion-r03/README.md`、`REPORT.md`、`verification.json`、`candidate.json`、独立证据和 browser 红绿证据。
+4. 映界 candidate.json 精确绑定上述主仓运行 tree，九源摘要 `sha256:f0bc0822a95fe327f11d148b8b38136ff3b7db83a2c761eb6ca0caac210d1519`。**后来的主仓报告提交即使没改 runtime，完整 tree 也不同；直接用最新分支应被拒绝。** 复现用独立 pinned worktree。若下一轮换源码，重新审查并另立候选，不为通过门禁偷偷改写旧 pin。
+5. R02 PR152 head=`7e4d7ae1d2a7bd2eb65b597910e344fee1ee23cd`，CI46830806358 已在 R03 恢复中观察到 completed/success；原记录的 pending 状态不回写。R01 PR150 head=`6b3dff58570b1f2be8fd963b2a87816848c07baa`；#127=`177d60f0584606e22e44ecfbef2099e322e373bf`；main=`684aced90726dc9366cb0f156629a992c5e756a4`，均是 R03 起点观察。R03 代码检查点自己的 CI46836246573 已在收尾观察到 completed/success；最终证据提交的后续 CI 必须查询真实结果，不能借 R02 success、本地 PASS 或中途 step success 冒称整个 head 通过；若失败，先定位真实回归。
+6. 万象生 PR2=`375e1b1e6ac4f71a3ee966f4060702bd29c69e6e`，基线 main=`05ee00f10f46a7bcb84b1da4f5f2617d645ea72e`，本轮未改，仍无完整可玩运行时。正式站没有可信部署 SHA，不把任一研发 head 当线上。
 
-首轮 R02 CI46829883554 在发布 head `18e7b9348e82eea134b51a0d8ea05ec4fa705d43` 的凭据扫描失败：37 个合成浏览器回执 UUIDv4 误报。来源及认证路径已交叉复核，后续只给单规则/三个精确文件/整行指定字段增加 AND 例外；原范围重扫和 3 正/5 负控制通过，未改变游戏代码。读取 `round-02/secret-scan-review.md`，继续前检查 PR152 最新远端 CI，不把本地通过或 R01 success 当 R02 全绿。
+## 第 3 轮已取得的结果与边界
 
-## 第 2 轮已经实现与验证的内容
+R01 五文件配额协议已前移到 R02/#127：共同账户 quota advisory lock → 活跃账户行 → 存档行；保留 R02 叙事登记、取消、CAS、幂等和 COMMIT 不明后的重读。原三例复现 1999 > 1642 和实际40P01；修后三例通过。未参与实现的代理独立实际 PG 五组从3FAIL/2PASS到5PASS，root在最终检查点同探针再跑5PASS，含两种相反调度、其他账户进展、真实删除/替换、取消回滚/重试和迟到正文。它只保证当前计量字段，不是总磁盘容量或任意混合版本安全证明。
 
-新版本为 `prologue-v1.2-transcendence-r02-candidate`，显式 test/development 开关，默认关闭，生产及 T1 配对组合拒绝。复用 v1.1 Canon 原字节并严格校验 artifact；旧 v1/v1.1 规则、正文和回执不迁移、不重写。
+配额实现使旧摘要不再匹配。R03 新身份 `transcendence-r03-integrated-runtime` 仅为隔离工程候选；旧14冻结文件、旧approval/normalizer和另列清单共22文件逐字保留（不含修改过的v1.1 factory）。原35 AST项加47 raw绑定有重叠，不是82不同文件。source=`sha256:9ddec0bb5d0afc255997c701e204e76b3420f83461edaed1e813ca92c0d669c3`；aggregate=`sha256:cb25373b488824cc46f37ff16dbf94182eefa48a030cacee69042e2dbfe9aede`。loader移除旧reviewApproval再给工程identity；production、新旧身份混合和旧host-preview批准在新树上均拒绝。不要repin旧作者批准、放宽normalizer或继承生产审批。
 
-合法可见观察在原事件 payload 内加 `{schemaVersion:1, atRevision:event.afterRevision, condition}`，只覆盖 ferry_aground/ferry_clear/rockslide_blocked/rockslide_cleared。`found` 与 `none` 都可能有当下观察；none只表示没有新授线索，blocked/too_dark保持未知。清障后首次scan不再授两个堵塞clue；稳定study线索保留。
+source pin不是全部运行二进制防篡改证明；本轮另用干净检出fresh build、实际包解析、dist哈希、自有PG/私有监听IPC及实际旅程核验。五项真实源码变异被loader在导入插件前拒绝；compiled混装/全部依赖真实性不是形式化已证。
 
-`knownFacts`/旧摘句保存历史知识，`currentFacts` 为当前适用子集，`currentObservation` 只能来自同scope、精确当前revision的真实receipt。v1.2退役堵塞事实和画面clearance均依赖公开quest.completed，不用隐藏障碍状态使画面泄漏或人物突然失忆。完整view scope包含save/rule/canon/artifact，错误或缺失scope退文字；narrator/fallback按receipt自身版本分派。
+最终主仓官方PG14文件58项通过；标准Vitest1100PASS/109SKIP另列，core28项；身份10项；T1仓储/协议12/12。T1 boundary有普通review真实HTTP正控制和三项真实拒绝，五表行数前后1/1/1/0/0，不冒称全库字节不变。历史T1 preview-browser正例在R03是NOT_RUN_ON_R03，不能用旧approval强行变绿。原R02真实browser在同一R03上9检查/18合法行动通过，包括实际WebGL迟到图片；无外部模型。
 
-R02 已实跑真实 PostgreSQL17.12、真实API/Vite与 Chromium158 的完整旅程；最终结果和计数只引用verification.json。迟到正文是浏览器延迟投递真实已存确定性正文，未启用T1 worker或外部模型；迟到图像是实际WebGL及真实图片的响应延迟实验。
+映界新增的 companion-r03 是真实只读消费：主界面行动→已认证/view→主仓真实readView→/story?before=本次revision→纸面文字锚点。它不建新事实账本，不读私有DB，不重演世界。只有窗口实际捕获过的历史才有场景，未捕获的旧回合只读原正文；刷新后缓存重建。身份含save/root/rule/canon/artifact/upstreamTree及不透明会话scope。
 
-独立审查先复现旧版6FAIL/4PASS，再对候选得到27PASS/3FAIL：伪造真实舟具回执的clueId/method/clueLevel被fallback误接受。最小修复使fallback/replay统一校验，独立30/30通过（12合法旅程、18组件反例）。它是组件契约缺口，非已证实玩家可达漏洞。最终中性名称与输入适配复跑62/62是30+23+9的重叠定向集合，不能与其他测试相加冒充独立覆盖。
+独立代理发现先发请求晚读到新revision和同revision后来正文两反例：2FAIL/3PASS→同字节原始5PASS→扩断言后的同5PASS。按scope+权威修订推进；同修订旧ticket只能补正文，不能置换较新场景；失败水位不倒退，新失败使全部旧在途请求失效。不要退回“只收最后发出请求”。
 
-主代理实际读截图后发现clear时墨字仍叫“落石堵渡”，补为v1.2固定中性“渡槽落石”，并补精确观察/细察命令和建议兼容。旧别名保留，NPC引用不替换，原请求fingerprint不改，同key更改输入仍冲突。22个旧身份文件逐字节不变，旧semantic pin `f305b8cf…352e`未repin；旧pin不覆盖新v1.2源码，不能冒充其作者批准。
+真实跨仓browser又跑出切第二档后reload回第一档：7PASS/1FAIL，6真实UI行动。最小修复仅在成功接受授权响应后更新URL；无效/失败/迟到旧档不改。root看截图后将历史“当前投影”改为明确快照时点，不改原文/回执。同字节脚本最终9PASS、6行动、0页面错误；31组件=26实现者+5独立组，重复运行不累计。实际browser是同一认证会话两存档，跨账户auth切换只在组件层测过，不能扩大。
 
-再次堵塞、迟到获知早先事实仍没有合法运行时路径；没有主世界非root分支玩法。R02不是通用知识时间逻辑，也没有证明任意恶意stateDelta的语义正确性。映界H3B2S false admission仍保留；万象生TV=1/3→0只是有限单次机会ID模型。
+新入口仍 `UNAPPROVED_INTEGRATION_CANDIDATE`、sceneEligible=false、send=false。没有生成图片、迁移旧三PNG或批准native画面。**H3B2S false admission仍是原有语义FAIL；本轮文字入口PASS不能覆盖它。** 再次堵塞、迟到获知早先事实和非root主世界仍无合法运行时路径；万象生TV有限探针不是通用安全证明。
 
-## 本轮默认优先题，可依新证据调整
+## 本轮默认优先题，可依新证据改变
 
-把已证实的改进整合成一个可辨认、能实跑的候选，并开始兑现跨仓收益。优先在新隔离分支中把 R01 的账户配额锁协议正确前移到 R02/#127 系上，保留账户配额锁→账户行→存档行的顺序，复现原竞态/死锁反例并重跑真实PG；随后让该同一候选仍完成R02的真实观察/正文/画面旅程。
+优先查清映界旧 H3B2S false admission 的具体反例、最新实际可达链路和玩家影响，并让一条正式视觉呈现路径服从R03已证明的公开事实与时点约束。不要只更新静态报告、换一套评审标签，或把文字锚点预览改名成完整视觉能力。
 
-不能直接复制 R01 的工程identity或#127的旧pin：两个分支的完整实现不同，需核对新增文件是否进入摘要清单，记录新的工程候选对象、旧批准边界与完整测试。不要为省事放宽normalizer、删除检查或冒认作者签名，不自动继承生产/host-preview审批。
+从原始失败用例、真实SceneSpec/可见事实、图景输入与准入输出逐段找根因。至少安排一位未参与实现的真实代理设计竞争性反例：正确历史回忆应允许、错误当前画面应拒绝；未知不得当已知否定；同revision正文补齐不应触发错误场景回退；跨save/规则/Canon/artifact错配、迟到结果和真实scope切换必须各有边界。
 
-整合闭环成立后，优先选映界一个真实消费路径接入权威公开投影，验证同scope/revision、历史选择、同revision更新、迟到响应及隐藏事实边界。先证明一条链路，不开第四个事实/叙事/机会框架。如果需要搬迁整段历史或成本显著超过收益，先完成主仓最短整合闭环，再以证据重排下一轮，不冒称跨仓完成。
+先证明一个实际可玩的视觉闭环，再讨论通用架构。不为测试凭空创造未实现的分支、再堵塞或人物知情路径；若确需新语义，建立明确新版本并保留旧回放。不要把旧P05大段研发史自动搬来，也不再新增第四个事实/叙事/机会框架。
 
-原“卡片变机会即原创”的主张继续不成立。玩家立愿、角色自身意愿、可追溯后果和纪念可以保留为研究候选；文学/玩法优势必须通过受控可玩对照与真人体验，不用模型自评分替代。
+如果false admission仅限离线夹具或实际视觉接入成本显著超过收益，应记录可达性和机会成本，再改选一个受控的主动立愿/角色意愿/后果与纪念的最小可玩对照。文学和玩法优越性必须由真实对照与真人体验判断，不能用模型自评分或“卡片变机会”的形式宣布原创。下一步选择由本轮实际证据决定，非机械沿用计划。
 
-## 工具、复现与结束要求
+## 工具、证据和结束要求
 
-R02 的 `scripts/dev/transcendence-r02.mjs --verify|--serve|--integration` 创建自己拥有的临时PG，先核data_directory，API/Vite通过私有IPC证实监听；不接受外部DB URL。完整方法在 `round-02/REPRODUCE.md`。不要仅因 `/usr/bin/chromium` 路径存在就报告浏览器可用；R02实际用了仓库外的@sparticuz/chromium158，未加入产品依赖。
+R03 REPRODUCE.md提供固定worktree、官方PG、独立五组、主浏览器、两仓owned旅程及portable T1 helper的实跑方法。本环境不同exec的loopback曾隔离，首跑0检查/0行动是SETUP_FAILURE；owned-journey把全部宿主与browser放同一受控子进程树后才完成真实红绿。别把目录存在或HTTP200当拥有正确宿主的证明。所有实例仅合成数据，无生产访问、外部模型或真实邮件。
 
-安排未参与实现的真实代理构造竞争性反例；报告实际运行层级。结束时交付可审查候选、正确基线、固定提交/实际命令/红绿证据/独立审查/限制，分别记录已实现、已验证、假设、未完成与不可验证。更新连续记忆、重新分配剩余机会，并自行生成完整第4轮启动提示词。保留最终整合与独立验收预算。
+根、实现者、交叉复核和独立对抗角色要准确记录。独立代理读取root浏览器日志不是自己另跑。保留真实红例、测试夹具错误、环境失败与未完成项；不要更改原证据以凑PASS。秘密扫描例外只能针对已证实合成字段的精确规则/路径/整行，不能泛排测试或证据目录。
+
+本轮结束交付：正确基线的可审查候选；固定提交/真实命令/结果/独立反例/限制；分列已实现、验证、假设、未完成与不可验证；更新连续记忆和剩余机会；自行编写完整第5轮启动提示词。剩余十轮暂只给本轮默认目标和最后两轮整合/独立验收保留预算，其余七轮按新证据动态调整，不冻结全部日程。

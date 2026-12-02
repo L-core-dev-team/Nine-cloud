@@ -1,0 +1,19 @@
+{
+  "kind": "portable-helper-cli-guard-check-not-product-coverage",
+  "status": "PASS",
+  "duplicateOutput": {
+    "exitCode": 1,
+    "diagnostic": "EEXIST",
+    "existingArtifactHashesUnchanged": {
+      "run.log": "62c33328e02d12d6b12a09e6ceb491b9ab414a86603840a2b9e788cd6c24f319",
+      "result.json": "713aac4c0dfeab9df9723869e870028488591e5808ba167a70be0f49040d3d93"
+    },
+    "stderr": "node:internal/fs/promises:1571\n  return await PromisePrototypeThen(\n         ^\n\nError: EEXIST: file already exists, mkdir '/workspace/scratch/914b19e157a8/r03-portable-t1-components'\n    at async mkdir (node:internal/fs/promises:1571:10)\n    at async file:///workspace/scratch/914b19e157a8/Nine-cloud-r03/docs/research/transcendence/round-03/t1-owned-fixture.mjs:28:1 {\n  errno: -17,\n  code: 'EEXIST',\n  syscall: 'mkdir',\n  path: '/workspace/scratch/914b19e157a8/r03-portable-t1-components'\n}\n\nNode.js v24.22.3\n"
+  },
+  "production": {
+    "exitCode": 1,
+    "diagnostic": "T1_OWNED_FIXTURE_NONPRODUCTION_REQUIRED",
+    "outputDirectoryCreated": false,
+    "stderr": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: T1_OWNED_FIXTURE_NONPRODUCTION_REQUIRED\n    at file:///workspace/scratch/914b19e157a8/Nine-cloud-r03/docs/research/transcendence/round-03/t1-owned-fixture.mjs:16:8\n    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)\n    at async node:internal/modules/esm/loader:647:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 'production',\n  expected: 'production',\n  operator: 'notStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.22.3\n"
+  }
+}
