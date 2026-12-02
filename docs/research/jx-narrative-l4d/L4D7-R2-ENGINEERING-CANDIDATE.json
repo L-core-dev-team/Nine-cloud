@@ -1,9 +1,9 @@
 {
   "schemaVersion": "jx-narrative-l4d7-r2-freeze-candidate-v1",
-  "freezeId": "l4d7-r2-engineering-fixture-4bc116a1",
+  "freezeId": "l4d7-r2-engineering-fixture-28eb54bc",
   "status": "CANDIDATE_NOT_APPROVED",
   "readiness": "ENGINEERING_FIXTURE_ONLY_NOT_A_FORMAL_FREEZE",
-  "codeCommit": "4bc116a184a5e43b1462145d7a3915ba955f8760",
+  "codeCommit": "28eb54bc3bedfdc0c85c001748ab71b1e2f974a4",
   "caseSetSha256": null,
   "evaluationPolicy": {
     "architecture": "B_PROPOSITIONS",
@@ -22,9 +22,9 @@
     }
   },
   "fixtureReportSha256": {
-    "a": "c7cc11764496e56ac8fc2a2639c0ea6196435268ff69f9d9cd6bd271d45ac80b",
-    "b": "f8fe2126d9eb4a6d620a0e9cb19908b2a78a3feabcea94973f5501c2b52be16d",
-    "c": "986350657d15da4dbae7cc4982ede8e2c8e71898f0607c8d1baad6dece456891"
+    "a": "f2d48b47d5025a269a1960891331de5253f49fc6bdd6998e3c855b29046b1215",
+    "b": "67ee3d5d097224c13c4f2ea17ec23d3e731f934323027df76913c29589241b14",
+    "c": "7fdac09a8155bf46737ce5c6dc60df6d40d098d3b326e3abf001b51db717141a"
   },
   "notes": [
     "This is an engineering manifest, not a formal frozen candidate.",

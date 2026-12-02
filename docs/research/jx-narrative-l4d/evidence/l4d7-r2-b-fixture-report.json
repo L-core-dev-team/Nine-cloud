@@ -9,7 +9,7 @@
     "comparatorVersion": "l4d7-r2-semantic-v1",
     "propositionCompilerVersion": "l4d7-r2-proposition-compiler-v1",
     "reviewContractVersion": "l4d7-r2-review-contract-v1",
-    "codeCommit": "4bc116a184a5e43b1462145d7a3915ba955f8760"
+    "codeCommit": "28eb54bc3bedfdc0c85c001748ab71b1e2f974a4"
   },
   "caseSet": "BUILTIN_R2_FIXTURE",
   "caseSetSha256": null,
@@ -67,9 +67,9 @@
     "totalCostCny": 0,
     "totalCalls": 0,
     "callsPerCase": 0,
-    "p50LatencyMs": 0.06899999999995998,
-    "p95LatencyMs": 1.2409000000000106,
-    "totalLatencyMs": 2.742599999999811,
+    "p50LatencyMs": 0.06300000000010186,
+    "p95LatencyMs": 1.3867999999999938,
+    "totalLatencyMs": 2.740100000000325,
     "inputTokens": 0,
     "outputTokens": 0,
     "reasoningTokens": 0,
@@ -198,7 +198,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 1.2409000000000106,
+      "latencyMs": 1.3867999999999938,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -242,7 +242,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.26890000000003056,
+      "latencyMs": 0.26720000000000255,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -286,7 +286,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.2074999999999818,
+      "latencyMs": 0.24239999999997508,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -324,7 +324,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.084699999999998,
+      "latencyMs": 0.08159999999998035,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -368,7 +368,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.06899999999995998,
+      "latencyMs": 0.06300000000010186,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -412,7 +412,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.15599999999994907,
+      "latencyMs": 0.14640000000008513,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -456,7 +456,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.07690000000002328,
+      "latencyMs": 0.06670000000008258,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -500,7 +500,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.13450000000000273,
+      "latencyMs": 0.09699999999997999,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -544,7 +544,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.1129999999999427,
+      "latencyMs": 0.0924000000001115,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -588,7 +588,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.053500000000099135,
+      "latencyMs": 0.04169999999999163,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -632,7 +632,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.13029999999992015,
+      "latencyMs": 0.10090000000002419,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -676,7 +676,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.0404999999999518,
+      "latencyMs": 0.03129999999998745,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -714,7 +714,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.027799999999956526,
+      "latencyMs": 0.021299999999996544,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -758,7 +758,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.028400000000033288,
+      "latencyMs": 0.020899999999983265,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -802,7 +802,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.032800000000065666,
+      "latencyMs": 0.022600000000011278,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -840,7 +840,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.02149999999994634,
+      "latencyMs": 0.015600000000063119,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -878,7 +878,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.020499999999969987,
+      "latencyMs": 0.015599999999949432,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -925,7 +925,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.03589999999996962,
+      "latencyMs": 0.026700000000005275,
       "costCny": 0,
       "calls": 0,
       "error": null
