@@ -44,3 +44,7 @@ sha256:f305b8cf1d5dad46ce7197f9f5fea85b50cc2c9193a8eb2301dc6f18d55c352e
 本候选的 Draft PR 目标是 `claude/jx-exec-r1`，不直接针对 main 搬入整段研发历史。PR150 的配额与锁修复尚未包含在本树；映界 PR3、万象生 PR2 也未自动整合。本轮不合并或部署。
 
 已存的旧回执不改，旧 v1/v1.1 的过时观察仍按原版本重放。玩家若要体验修正，应在此非生产宿主创建 v1.2 新档。正式迁移、真实 T1/model 接入和生产批准均属后续独立工作。
+
+## 发布后扫描修正
+
+Draft [PR152](https://github.com/L-core-dev-team/Nine-cloud/pull/152) 初始发布 head 为 `18e7b9348e82eea134b51a0d8ea05ec4fa705d43`，初始交付 tree 为 `71ce99ce2a860405debb3c9c4da03c0642394b1c`。首轮 CI 凭据扫描命中已核实的浏览器请求 UUID，后续增加精确规则例外、真实正反控制与证据记录；该跟进提交没有改动游戏代码。最终完整交付 tree 因扫描/文档文件变化而不同于初始 tree，不能混用。最新 head、对应本地提交及等树核验在 PR 检查点中；详情见 [扫描复核](secret-scan-review.md)。

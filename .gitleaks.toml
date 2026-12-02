@@ -3,3 +3,17 @@ title = "jiuxiao gitleaks config"
 
 [extend]
 useDefault = true
+
+# R02's three immutable browser evidence files contain public UUIDv4 request
+# correlation IDs from owned disposable games, not authentication credentials.
+# See docs/research/transcendence/round-02/secret-scan-review.md. Only this rule,
+# these exact files, and a whole JSON line with that field may be exempted.
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "R02 synthetic browser receipt idempotency UUIDs; no credential values"
+condition = "AND"
+regexTarget = "line"
+paths = ['''^docs/research/transcendence/round-02/evidence/(final-browser|browser-first-dom-whitespace-fail|browser-intermediate-before-label-review)\.json$''']
+regexes = ['''^\s*"idempotencyKey": "[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}",?\s*$''']

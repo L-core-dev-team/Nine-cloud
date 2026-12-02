@@ -6,11 +6,13 @@
 
 ## 恢复准确状态
 
-1. 先 fetch Nine-cloud 的 `transcendence/r02-observation-consistency`、`transcendence/r01-evidence-and-correctness`、`claude/jx-exec-r1` 与 main，并查询关联 PR head/合并状态和 CI。读取 R02 分支 `docs/research/transcendence/README.md`、`round-02/REPORT.md`、`round-02/verification.json`、`round-02/candidate-identity.md`、`round-02/baseline.json`、`round-02/independent-review.md`。最终分支含代码后续证据文档，最新 head 以实际 fetch 为准。
+1. R02 候选为 Draft PR152：https://github.com/L-core-dev-team/Nine-cloud/pull/152 。先 fetch Nine-cloud 的 `transcendence/r02-observation-consistency`、`transcendence/r01-evidence-and-correctness`、`claude/jx-exec-r1` 与 main，并查询关联 PR head/合并状态和 CI。读取 R02 分支 `docs/research/transcendence/README.md`、`round-02/REPORT.md`、`round-02/verification.json`、`round-02/candidate-identity.md`、`round-02/baseline.json`、`round-02/independent-review.md`。最终分支含代码后续证据文档，最新 head 以实际 fetch 为准。
 2. R02 实际测试的本地代码提交为 `8f5cb05df85f115b417d5bcde40fc4ea9365dd49`，远端等树代码提交为 `82d17e281e44e713873dc013d3c83786254377ff`，相同完整 tree=`668581d2b2c4bb268d6958a93f45eca147d5283f`。远端提交由 GitHub API 建立，元数据不同，不要把 SHA 不同当源码漂移。
 3. R02 基线／PR 目标是 #127 `claude/jx-exec-r1@177d60f0584606e22e44ecfbef2099e322e373bf`，不是 main，也没有合入 R01 配额修复。R01 PR150 仍起于 main `684aced90726dc9366cb0f156629a992c5e756a4`，远端代码/文档 head=`6b3dff58570b1f2be8fd963b2a87816848c07baa`；其 CI `46823221328` 已在第 2 轮恢复时完成 success。这些是当轮观察，继续工作前核对真实变化。
 4. 映界 Draft PR3 远端 `4d359921032866ed280137803401fd24be02ff3f`，基于 `codex/yj-p05-visual-repair-01@d7891dc7439640cc836be19baa26c81064f823c1`，不能将领先 main 192 提交的整段研发史误合。它当前 pin 的主仓是 `f1fe6ea561c5ef4d1ec670b7a406625ce5df774c`，没有消费 R02 `/view` 或 SceneSpec。
 5. 万象生 Draft PR2 为 `375e1b1e6ac4f71a3ee966f4060702bd29c69e6e`，基线 main=`05ee00f10f46a7bcb84b1da4f5f2617d645ea72e`，仍为设计/研究阶段。生产站只曾验证首页 HTTP200，没有可信部署 SHA。
+
+首轮 R02 CI46829883554 在发布 head `18e7b9348e82eea134b51a0d8ea05ec4fa705d43` 的凭据扫描失败：37 个合成浏览器回执 UUIDv4 误报。来源及认证路径已交叉复核，后续只给单规则/三个精确文件/整行指定字段增加 AND 例外；原范围重扫和 3 正/5 负控制通过，未改变游戏代码。读取 `round-02/secret-scan-review.md`，继续前检查 PR152 最新远端 CI，不把本地通过或 R01 success 当 R02 全绿。
 
 ## 第 2 轮已经实现与验证的内容
 

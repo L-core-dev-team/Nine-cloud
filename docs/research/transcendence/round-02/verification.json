@@ -297,8 +297,28 @@
     "url": "https://github.com/L-core-dev-team/Nine-cloud/actions/runs/46823221328"
   },
   "round2CI": {
-    "status": "CHECK_ASSOCIATED_PR_AFTER_PUBLICATION",
-    "note": "No R01 CI result is attributed to this R02 tree."
+    "pr": 152,
+    "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/152",
+    "firstPublishedRun": {
+      "head": "18e7b9348e82eea134b51a0d8ea05ec4fa705d43",
+      "run": 46829883554,
+      "conclusion": "failure",
+      "failedGate": "secret-scan",
+      "findings": 37,
+      "classification": "confirmed synthetic browser receipt UUIDv4 false positives",
+      "laterSteps": "SKIPPED"
+    },
+    "remediation": {
+      "scope": "exact generic-api-key rule AND three exact evidence paths AND whole UUIDv4 idempotencyKey JSON lines",
+      "samePublishedRangeRescan": "PASS",
+      "nodeTests": 2,
+      "allowControls": 3,
+      "denyControls": 5,
+      "crossReview": "read-only provenance and configuration review by projection implementer, not whole-round independent acceptance",
+      "report": "secret-scan-review.md"
+    },
+    "followupRemoteRun": "CHECK_LATEST_PR_HEAD_AND_RUN",
+    "note": "Runtime code is unchanged after fixed-code local validation; scanner followup and remote CI are separate records. Never attribute R01 success to this head."
   },
   "evidenceFiles": [
     {
@@ -465,6 +485,26 @@
       "path": "evidence/r02-neutral-input-red.log",
       "bytes": 3771,
       "sha256": "d09009a38218f34682b66fd203ac8bd7be8243f1728c8faef4004f143be6d5dc"
+    },
+    {
+      "path": "evidence/secret-scan-boundary-tests.log",
+      "bytes": 338,
+      "sha256": "335e653b0fcd52dc6682467825671989e24cbdd8f44f0dad2e86be3f2b050653"
+    },
+    {
+      "path": "evidence/secret-scan-corrected-range.log",
+      "bytes": 82,
+      "sha256": "6bac358923663d0eaaf08872af3784d9cb334d1c84f5d9d81e5c96dbed8d20c2"
+    },
+    {
+      "path": "evidence/secret-scan-first-metadata.json",
+      "bytes": 14670,
+      "sha256": "4ffe699c44f7beec4f657b43bef6c895929fbb5ea8422f22ef43d7aa940f9732"
+    },
+    {
+      "path": "evidence/secret-scan-first-redacted.log",
+      "bytes": 111,
+      "sha256": "c7c573d1e4f51c08d3f093be385a7ad8876bdf382800ba485ebd77bc27ee7d37"
     }
   ]
 }

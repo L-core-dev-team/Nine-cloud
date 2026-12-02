@@ -8,6 +8,8 @@
 - [候选身份与兼容边界](round-02/candidate-identity.md)
 - [本地可玩与验证方法](round-02/REPRODUCE.md)
 - [独立对抗审查](round-02/independent-review.md)
+- [Draft PR152 与实时 CI](https://github.com/L-core-dev-team/Nine-cloud/pull/152)
+- [发布后扫描误报、精确修正与正反控制](round-02/secret-scan-review.md)
 - [第 3 轮完整启动提示词](NEXT-ROUND.md)
 
 ## 接续第一轮

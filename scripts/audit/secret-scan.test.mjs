@@ -65,3 +65,49 @@ test('the real scanner accepts clean commits and rejects a synthetic credential 
   assert.equal(badTool.status, 1);
   assert.ok(!(badTool.stderr + badTool.stdout).includes(missingExecutable));
 });
+
+test('R02 evidence exception is limited to its rule, exact paths and whole UUID request-ID lines', t => {
+  const root = mkdtempSync(join(tmpdir(), 'jx-r02-credential-boundary-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const run = (tool, ...args) => spawnSync(tool, args, { cwd: root, encoding: 'utf8', timeout: 30_000 });
+  const git = (...args) => {
+    const result = run('git', ...args);
+    assert.equal(result.status, 0, 'isolated Git command succeeded');
+    return result.stdout.trim();
+  };
+  git('init', '--quiet');
+  git('config', 'user.name', 'Synthetic CI fixture');
+  git('config', 'user.email', 'fixture@example.invalid');
+  git('config', 'commit.gpgsign', 'false');
+  git('commit', '--quiet', '--allow-empty', '-m', 'Fixture baseline');
+  const script = 'scripts/audit/secret-scan.mjs';
+  mkdirSync(join(root, 'scripts', 'audit'), { recursive: true });
+  for (const file of ['.gitleaks.toml', script]) copyFileSync(resolve(sourceRoot, file), join(root, file));
+  const evidence = 'docs/research/transcendence/round-02/evidence/';
+  // Inert fixed high-entropy fixtures: no live account or credential exists.
+  const requestId = ['49f3a2c7', 'd810', '4a65', 'b928', 'ef016b7c35d2'].join('-');
+  const nonUuid = ['a9N4cx8D7tF2', 'k6Q3bH5wR0mP1sV9'].join('');
+  const providerToken = ['ghp', 'h12JT84bgQX6AX2bx5hz8jmPZAY29BvrQvfs'].join('_');
+  const line = '  "idempotencyKey": "' + requestId + '",\n';
+  const cases = [
+    ...['final-browser', 'browser-first-dom-whitespace-fail', 'browser-intermediate-before-label-review']
+      .map(name => ({ name: 'known receipt file ' + name, file: evidence + name + '.json', text: line, status: 0 })),
+    { name: 'another field in same file', file: evidence + 'final-browser.json', text: '"api_key": "' + requestId + '"\n', status: 1 },
+    { name: 'non UUID value', file: evidence + 'final-browser.json', text: '"idempotencyKey": "' + nonUuid + '"\n', status: 1 },
+    { name: 'another path', file: evidence + 'another-browser.json', text: line, status: 1 },
+    { name: 'extra field on same line', file: evidence + 'final-browser.json', text: line.trim() + ' "api_key": "' + nonUuid + '"\n', status: 1 },
+    { name: 'another credential rule in same file', file: evidence + 'final-browser.json', text: line + '"github_token": "' + providerToken + '"\n', status: 1 },
+  ];
+  for (const entry of cases) {
+    const base = git('rev-parse', 'HEAD');
+    mkdirSync(resolve(root, entry.file, '..'), { recursive: true });
+    writeFileSync(join(root, entry.file), entry.text);
+    git('add', entry.file);
+    git('commit', '--quiet', '--allow-empty', '-m', 'Synthetic boundary: ' + entry.name);
+    const result = run(process.execPath, script, '--base', base, '--head', 'HEAD');
+    assert.equal(result.status, entry.status, entry.name);
+    for (const value of [requestId, nonUuid, providerToken]) {
+      assert.ok(!(result.stdout + result.stderr).includes(value), 'scanner output remains redacted');
+    }
+  }
+});
