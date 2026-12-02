@@ -10,6 +10,7 @@ import { createP1SaveMemoryPolicy } from './p1-memory-policy.js';
 import { PROLOGUE_V1_CONTENT_PACK } from '@jiuxiao/content/p1-review-candidate';
 import { validateCanonRuntime } from '@jiuxiao/content/worldbook';
 import { PROLOGUE_V11_CANON_VERSION, PROLOGUE_V11_RULE_VERSION } from '@jiuxiao/content/prologue-v11';
+import { PROLOGUE_V12_RULE_VERSION } from '@jiuxiao/content/prologue-v12';
 import { P1_REVIEW_RULE_APPROVAL } from './p1-review-rule-approval.js';
 import { isCharacterProfile, type CharacterProfile } from '../../../../packages/contracts/dist/character-profile.js';
 export type GameRepository={latestReceiptForOwner?(owner:string,id:string):Promise<TurnReceipt|null>;getForOwner(owner:string,id:string):Promise<SaveEnvelope|null>;getProfileForOwner?(owner:string,id:string):Promise<CharacterProfile|null>;createForOwner(owner:string,save:SaveEnvelope,profile?:CharacterProfile):Promise<boolean>};
@@ -35,9 +36,22 @@ export function selectGameRuntime(save:SaveEnvelope, preferred?:GameRuntime, com
   const rules=runtime.rules;
   if(rules.ruleVersion!==save.ruleVersion || rules.canonVersion!==save.canonVersion ||
      rules.memoryPolicyVersion!==save.memoryPolicyVersion)return false;
-  if(rules.ruleVersion!==PROLOGUE_V11_RULE_VERSION)return true;
+  if(!usesReviewCanon(rules.ruleVersion))return true;
   return save.schemaVersion===3 && save.canonArtifactHash===reviewCanonArtifactHash();
  });
+}
+
+/** Render an immutable receipt with its own rules, including old saves in a new host. */
+export function selectReceiptRuntime(receipt:TurnReceipt, preferred?:GameRuntime, compatibility:readonly GameRuntime[]=[]):GameRuntime|undefined {
+ const version='rulesVersion' in receipt ? receipt.rulesVersion
+  : receipt.decision.status==='accepted' ? receipt.decision.events[0]?.ruleVersion : undefined;
+ if(!version || (receipt.decision.status==='accepted' && receipt.decision.events.some(event=>event.ruleVersion!==version)))return undefined;
+ const matching=[preferred,...compatibility].filter((runtime):runtime is GameRuntime=>!!runtime&&runtime.rules.ruleVersion===version);
+ return matching.length===1 ? matching[0] : undefined;
+}
+
+function usesReviewCanon(ruleVersion:string):boolean {
+ return ruleVersion===PROLOGUE_V11_RULE_VERSION || ruleVersion===PROLOGUE_V12_RULE_VERSION;
 }
 
 export class AuthoritativeGameService {
@@ -50,7 +64,7 @@ export class AuthoritativeGameService {
   const latestReceipt=await this.repository.latestReceiptForOwner?.(ownerId,saveId)??null;
   if(latestReceipt && latestReceipt.resultingRevision>save.revision)throw new Error('GAME_CHANGED_DURING_READ');
   const useOpening = (save.ruleVersion===P1_REVIEW_RULE_APPROVAL.ruleVersion && save.canonVersion===P1_REVIEW_RULE_APPROVAL.canonVersion) ||
-   (save.ruleVersion===PROLOGUE_V11_RULE_VERSION && !!selectGameRuntime(save,this.runtime,this.compatibility));
+   (usesReviewCanon(save.ruleVersion) && !!selectGameRuntime(save,this.runtime,this.compatibility));
   const opening = useOpening
    ? (PROLOGUE_V1_CONTENT_PACK.entries.find(entry=>entry.id==='text_prologue_opening')?.content as Readonly<Record<string,unknown>>|undefined)?.paragraphs : undefined;
   const characterProfile = await this.repository.getProfileForOwner?.(ownerId,saveId);
@@ -61,7 +75,7 @@ export class AuthoritativeGameService {
   const stored = await this.repository.getForOwner(ownerId, saveId);
   if (!stored || stored.state.facts.archiveKind === 'local-untrusted-v1') return null;
   const save = SaveEnvelopeSchema.parse(stored);
-  if (save.schemaVersion !== 3 || save.ruleVersion !== PROLOGUE_V11_RULE_VERSION ||
+  if (save.schemaVersion !== 3 || !usesReviewCanon(save.ruleVersion) ||
       !selectGameRuntime(save, this.runtime, this.compatibility)) return null;
   const bytes = await readFile(v11Artifact);
   const actual = 'sha256:' + createHash('sha256').update(bytes).digest('hex');

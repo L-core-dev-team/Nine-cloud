@@ -1,6 +1,7 @@
 import { PrologueV1FactsSchema, type SaveEnvelope } from '@jiuxiao/contracts';
 import { PROLOGUE_V1_CONTENT_PACK, PROLOGUE_V1_RULEBOOK_CANDIDATE as book } from '@jiuxiao/content/p1-review-candidate';
 import { PROLOGUE_V11_CANON_VERSION, PROLOGUE_V11_RULE_VERSION } from '@jiuxiao/content/prologue-v11';
+import { PROLOGUE_V12_CANON_VERSION, PROLOGUE_V12_RULE_VERSION } from '@jiuxiao/content/prologue-v12';
 import { P1_REVIEW_RULE_APPROVAL as approval } from './p1-review-rule-approval.js';
 const entries = new Map(PROLOGUE_V1_CONTENT_PACK.entries.map(entry=>[entry.id,entry]));
 export function approvedLabel(id:string):string|null {
@@ -9,7 +10,8 @@ export function approvedLabel(id:string):string|null {
 }
 export function approvedPlayerActions(save:SaveEnvelope) {
  const knownVersion=(save.ruleVersion===approval.ruleVersion&&save.canonVersion===approval.canonVersion)
-   || (save.ruleVersion===PROLOGUE_V11_RULE_VERSION&&save.canonVersion===PROLOGUE_V11_CANON_VERSION);
+   || (save.ruleVersion===PROLOGUE_V11_RULE_VERSION&&save.canonVersion===PROLOGUE_V11_CANON_VERSION)
+   || (save.ruleVersion===PROLOGUE_V12_RULE_VERSION&&save.canonVersion===PROLOGUE_V12_CANON_VERSION);
  if(!knownVersion)return [];
  const {creationRequestHash:_hash,...raw}=save.state.facts;
  const parsed=PrologueV1FactsSchema.safeParse(raw);if(!parsed.success)return [];

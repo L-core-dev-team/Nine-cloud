@@ -48,7 +48,7 @@ export function mountGames(
       c.header('Cache-Control', 'no-store');
       return c.json({ save: playerSave(result.save), characterProfile: result.characterProfile,
         latestReceipt: result.latestReceipt ? playerReceipt(result.latestReceipt) : null,
-        opening: result.opening, scene: result.scene, worldView: worldView(result.save) });
+        opening: result.opening, scene: result.scene, worldView: worldView(result.save, result.latestReceipt) });
     } catch (error) {
       if (error instanceof SaveSchemaNotReadyError) return c.json({ code: 'SAVE_SCHEMA_NOT_READY' }, 503);
       return c.json({ code: 'GAME_UNAVAILABLE' }, 503);
@@ -73,13 +73,13 @@ export function mountGames(
       const game = await service.read(owner, c.req.param('saveId'));
       if (game.status === 'not_found') return c.json({ code: 'NOT_FOUND' }, 404);
       c.header('Cache-Control', 'no-store');
-      const view = worldView(game.save);
+      const view = worldView(game.save, game.latestReceipt);
       // This seed is for presentation only and is derived from an already public save ID.
       const known = new Set(view.knownFacts.map(fact => fact.id));
       const factExcerpts = Object.fromEntries(PROLOGUE_V1_CONTENT_PACK.entries.flatMap(entry =>
         entry.kind === 'clue' && known.has(entry.id) ? [[entry.id, entry.content.text]] : []));
       return c.json({ ...view, factExcerpts, sceneSpec: view.gameMinute === null ? null :
-        sceneSpec({ ...view, obstacleCleared: view.quest.length > 0 && game.save.state.facts.obstacleState === 'cleared', gameMinute: view.gameMinute }, game.save.saveId) });
+        sceneSpec({ ...view, gameMinute: view.gameMinute }, game.save.saveId) });
     } catch (error) {
       if (error instanceof SaveSchemaNotReadyError) return c.json({ code: 'SAVE_SCHEMA_NOT_READY' }, 503);
       return c.json({ code: 'GAME_UNAVAILABLE' }, 503);

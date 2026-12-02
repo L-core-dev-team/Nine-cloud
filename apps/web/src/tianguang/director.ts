@@ -4,7 +4,9 @@ import type { TurnReceipt } from '@jiuxiao/contracts';
 export type Camera = SceneSpec['cameraFamilies'][number]['id'];
 export type Mode = 'you' | 'du' | 'tan' | 'dou';
 export type KnownFact = { id: string; label: string; excerpts: string[] };
-export type View = { spec: SceneSpec; place: string; npcs: {id:string;label:string}[]; facts: KnownFact[] };
+export type View = { spec: SceneSpec; place: string; npcs: {id:string;label:string}[];
+  facts: KnownFact[]; currentFacts: KnownFact[] };
+export type ExpectedViewScope = Pick<SceneSpec['stand'], 'saveId' | 'ruleVersion' | 'canonVersion' | 'canonArtifactHash'>;
 export type Citation = {factId:string;quoteSpan?:{narrationId:string;start:number;end:number}|undefined};
 
 export function sceneEnabled() {
@@ -25,22 +27,36 @@ function named(value: unknown): value is {id:string;label:string} {
   return record(value) && typeof value.id === 'string' && typeof value.label === 'string';
 }
 
-export function readView(body: Record<string,unknown>, revision: number, branch: string, placeId: string): View | null {
+export function readView(body: Record<string,unknown>, revision: number, branch: string, placeId: string,
+  expectedScope: ExpectedViewScope): View | null {
   const s = body.sceneSpec;
+  // Legacy saves are explicitly scoped by the new API, with a null artifact
+  // hash when their envelope has none. Old/unscoped API responses use text UI.
+  const matchesScope = (value: Record<string, unknown>) => expectedScope &&
+    (['saveId', 'ruleVersion', 'canonVersion', 'canonArtifactHash'] as const)
+      .every(key => expectedScope[key] !== undefined && value[key] === expectedScope[key]);
   if (body.revision !== revision || body.branchId !== branch || !named(body.place) || body.place.id !== placeId ||
     !record(s) || s.schemaVersion !== 0 || !record(s.stand) || s.stand.revision !== revision || s.stand.branchId !== branch ||
+    !matchesScope(body) || !matchesScope(s.stand) ||
     s.stand.placeId !== placeId || !Number.isSafeInteger(s.stand.gameMinute) || !record(s.time) || typeof s.time.clock !== 'string' ||
     !record(s.light) || !record(s.fallback) || typeof s.fallback.altText !== 'string' || !Array.isArray(s.anchors) ||
     !s.anchors.every(a => record(a) && typeof a.label === 'string' && (a.kind === 'ambient' || (a.kind === 'fact' && typeof a.factId === 'string' && typeof a.objectId === 'string'))) ||
     !Array.isArray(s.visibleObjects) || !s.visibleObjects.every(named) || !Array.isArray(s.cameraFamilies) ||
     !s.cameraFamilies.length || !s.cameraFamilies.every(c=>record(c) && ['wide','approach','interaction','detail'].includes(String(c.id))) ||
-    !Array.isArray(body.knownFacts) || !Array.isArray(body.presentNpcs)) return null;
+    !Array.isArray(body.knownFacts) || !Array.isArray(body.currentFacts) || !body.currentFacts.every(named) ||
+    !Array.isArray(body.presentNpcs)) return null;
   const excerpts = record(body.factExcerpts) ? body.factExcerpts : {};
   const facts = body.knownFacts.filter(named).map(f => {
     const parts = excerpts[f.id];
     return {...f, excerpts: Array.isArray(parts) ? parts.filter((s):s is string=>typeof s==='string' && s.length>1) : []};
   });
-  return {spec:s as unknown as SceneSpec, place:body.place.label, npcs:body.presentNpcs.filter(named), facts};
+  const learned = new Map(facts.map(fact => [fact.id, fact]));
+  const currentIds = new Set(body.currentFacts.map(fact => fact.id));
+  const objectIds = new Set(s.visibleObjects.map(object => object.id));
+  if (body.currentFacts.some(fact => !learned.has(fact.id)) ||
+      s.anchors.some(anchor => anchor.kind === 'fact' && (!currentIds.has(anchor.factId) || !objectIds.has(anchor.objectId)))) return null;
+  const currentFacts = body.currentFacts.map(fact => learned.get(fact.id)!);
+  return {spec:s as unknown as SceneSpec, place:body.place.label, npcs:body.presentNpcs.filter(named), facts, currentFacts};
 }
 
 export function direct(receipt: TurnReceipt | null, hasCompany:boolean): {mode:Mode;camera:Camera;duration:number} {
