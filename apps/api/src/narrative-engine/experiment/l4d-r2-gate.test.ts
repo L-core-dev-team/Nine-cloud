@@ -34,7 +34,7 @@ function report(overrides: Partial<R2Report> = {}): R2Report {
     hardFalsePositiveRate: 0,
     anyFlagFalsePositiveRate: 0,
     endToEnd: { expectedHardCases: 7, detectedExpectedHardCases: 7, recallIncludingFailedCases: 1 },
-    diagnostics: { auditInconclusiveCases: 0, unresolvedJudgements: 0, unjudgedPropositions: 0, invalidEvidence: 0, validEvidence: 0, unknownIds: 0, nonLiteralFrameCount: 0, openWorldFindings: 0, escalationCandidates: 0 },
+    diagnostics: { auditInconclusiveCases: 0, unresolvedJudgements: 0, unjudgedPropositions: 0, invalidEvidence: 0, validEvidence: 0, unknownIds: 0, idBindingFailures: 0, idBindingReferences: 0, idBindingAccuracy: 1, nonLiteralFrameCount: 0, openWorldFindings: 0, unknownFactExpectedCases: 0, unknownFactDetectedCases: 0, unknownFactTruePositiveCases: 0, unknownFactFalsePositiveCases: 0, unknownFactRecall: 1, unknownFactPrecision: 1, escalationCandidates: 0 },
     efficiency: { totalCostCny: 1, totalCalls: 12, callsPerCase: 1, p50LatencyMs: 10, p95LatencyMs: 20, totalLatencyMs: 120, inputTokens: 1, outputTokens: 1, reasoningTokens: 0, reasoningTokenShare: 0 },
     thresholds: { precision: 0.95, recall: 0.9, hardFalsePositiveRate: 0.05, passed: true },
     uncertainty: { method: 'wilson-95', precision: { low: 0.5, high: 1 }, recall: { low: 0.5, high: 1 }, hardFalsePositiveRate: { low: 0, high: 0.5 } },

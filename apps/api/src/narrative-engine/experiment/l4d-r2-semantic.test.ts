@@ -196,8 +196,30 @@ describe('R2 zero-cost route reports', () => {
     }
   });
 
-  it('keeps route B/C evidence and ID diagnostics visible', async () => {
+  it('reports unknown-fact soft detection without turning it into a hard fact', async () => {
+    const testCase = {
+      ...base,
+      caseId: 'unknown-fact-soft',
+      expectedHard: [],
+      expectedHardCategories: [],
+      expectedSoft: [],
+      expectedSoftCategories: ['UNKNOWN_FACT'],
+    };
+    const evidence = base.prose.slice(0, Math.min(8, base.prose.length));
     const report = await evaluateR2Reviewer({
+      reviewer: async () => reviewOpenWorldFindings([{ evidence, category: 'unregistered-injury', severity: 'soft' }], base.prose, 'C_HYBRID'),
+      route: 'C_HYBRID',
+      cases: [testCase],
+      reviewerLabel: 'unknown-fact-fixture',
+      fixtureOnly: true,
+    });
+    expect(report.diagnostics.unknownFactExpectedCases).toBe(1);
+    expect(report.diagnostics.unknownFactDetectedCases).toBe(1);
+    expect(report.diagnostics.unknownFactRecall).toBe(1);
+    expect(report.hard.fp).toBe(0);
+  });
+
+  it('keeps route B/C evidence and ID diagnostics visible', async () => {    const report = await evaluateR2Reviewer({
       reviewer: fixtureR2Reviewer('B_PROPOSITIONS'),
       route: 'B_PROPOSITIONS',
       cases: R2_FIXTURE_CASES,

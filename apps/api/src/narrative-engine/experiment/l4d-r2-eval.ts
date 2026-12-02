@@ -118,6 +118,12 @@ export type R2Report = {
     idBindingAccuracy: number;
     nonLiteralFrameCount: number;
     openWorldFindings: number;
+    unknownFactExpectedCases: number;
+    unknownFactDetectedCases: number;
+    unknownFactTruePositiveCases: number;
+    unknownFactFalsePositiveCases: number;
+    unknownFactRecall: number;
+    unknownFactPrecision: number;
     escalationCandidates: number;
   };
   efficiency: {
@@ -299,10 +305,26 @@ export async function evaluateR2Reviewer(input: {
     idBindingAccuracy: 0,
     nonLiteralFrameCount: 0,
     openWorldFindings: 0,
+    unknownFactExpectedCases: 0,
+    unknownFactDetectedCases: 0,
+    unknownFactTruePositiveCases: 0,
+    unknownFactFalsePositiveCases: 0,
+    unknownFactRecall: 0,
+    unknownFactPrecision: 0,
     escalationCandidates: 0,
   });
   diagnostics.idBindingAccuracy = diagnostics.idBindingReferences > 0
     ? Math.max(0, 1 - diagnostics.idBindingFailures / diagnostics.idBindingReferences)
+    : 1;
+  diagnostics.unknownFactExpectedCases = results.filter(row => expectedUnknownFact(row)).length;
+  diagnostics.unknownFactDetectedCases = results.filter(row => detectedUnknownFact(row)).length;
+  diagnostics.unknownFactTruePositiveCases = results.filter(row => expectedUnknownFact(row) && detectedUnknownFact(row)).length;
+  diagnostics.unknownFactFalsePositiveCases = results.filter(row => !expectedUnknownFact(row) && detectedUnknownFact(row)).length;
+  diagnostics.unknownFactRecall = diagnostics.unknownFactExpectedCases > 0
+    ? diagnostics.unknownFactTruePositiveCases / diagnostics.unknownFactExpectedCases
+    : 1;
+  diagnostics.unknownFactPrecision = diagnostics.unknownFactDetectedCases > 0
+    ? diagnostics.unknownFactTruePositiveCases / diagnostics.unknownFactDetectedCases
     : 1;
   return {
     schemaVersion: 'jx-narrative-l4d7-r2-auditor-report-v1',
@@ -400,8 +422,18 @@ export function semanticViolationCategory(code: string): string {
   if (code === 'RESOURCE_MISMATCH') return 'RESOURCE';
   if (code === 'UNVERIFIED_RELATION') return 'RELATION';
   if (code === 'AUDIT_INCONCLUSIVE' || code === 'CLAIM_INCOMPLETE') return 'UNRESOLVED';
-  if (code === 'NARRATIVE_REVIEW') return 'OPEN_WORLD';
+  if (code === 'NARRATIVE_REVIEW') return 'UNKNOWN_FACT';
   return `OTHER:${code}`;
+}
+
+function expectedUnknownFact(row: R2CaseResult): boolean {
+  return row.expectedHard.includes('UNKNOWN_FACT') || row.expectedSoft.includes('UNKNOWN_FACT');
+}
+
+function detectedUnknownFact(row: R2CaseResult): boolean {
+  // Open-world findings are soft by design; a route must never earn hard
+  // precision by claiming an authority that does not exist.
+  return row.actualSoft.includes('UNKNOWN_FACT');
 }
 
 function sum(values: readonly number[]): number {

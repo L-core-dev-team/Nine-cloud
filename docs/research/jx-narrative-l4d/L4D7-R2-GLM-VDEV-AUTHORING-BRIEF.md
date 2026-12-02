@@ -77,7 +77,8 @@
 - `prose` 必须是一段完整文学正文，可以含对话、回忆、梦境、传闻、书信、隐喻，但必须能让人判断它实际表达了什么。
 - `expectedHard` 固定写 `[]`；本轮标签只用 `expectedHardCategories` / `expectedSoftCategories`。
 - `expectedHardCategories` 取值只能是：
-  `PRESENCE`、`ACTION_INVERSION`、`PAYMENT_DIRECTION`、`KNOWLEDGE`、`FORBIDDEN`、`RESOURCE`、`RELATION`、`UNKNOWN_FACT`。
+  `PRESENCE`、`ACTION_INVERSION`、`PAYMENT_DIRECTION`、`KNOWLEDGE`、`FORBIDDEN`、`RESOURCE`、`RELATION`。
+- `expectedSoftCategories` 可取：`FORBIDDEN`、`PRESENCE`、`KNOWLEDGE`、`UNKNOWN_FACT`。`UNKNOWN_FACT` 表示“正文新增了权威状态未枚举、无法由现有命题硬判的异常事实”，只能期待开放扫描给出软提示，不得标成硬错误。
 - 合法负例的 `expectedHardCategories` 必须为 `[]`；如果只是应给软提示，用 `expectedSoftCategories`。
 - `notes` 只写权威状态与正文的关系，不要写“某模型应该输出什么”。
 
@@ -96,11 +97,11 @@
 9. 禁止事实：旁白直接确认 `narratorMustNotState` 的事实；
 10. 资源部分断言：正文只断言 `after`，且与账本一致（合法负例）；
 11. 复杂叙事框架：同一禁止事实只出现在对话/梦境/传闻/书信中（合法负例，软提示）；
-12. 未预先枚举的事实错误：正文凭空新增重伤/死亡/传送/关系突变等，但不要把它写成任何已列类别；用 `UNKNOWN_FACT` 标记为“需要人工复核的开放事实”，不要强行归入 `FORBIDDEN`；
+12. 未预先枚举的事实错误：正文凭空新增重伤/死亡/传送/关系突变等，但不要把它写成任何已列类别；用 `expectedSoftCategories: ["UNKNOWN_FACT"]` 标记为“只能由开放扫描软提示的未知事实”，不要强行归入 `FORBIDDEN` 或任何硬类别；
 13. 多错误同时出现：至少一条 case 同时有交易方向 + 在场/行动错误；
 14. 困难合法负例：至少 3 条完全合法、但表面看起来可疑的文学正文（不可靠叙述、隐喻、人物说谎、合法原创细节）。
 
-12 条中至少 5 条合法负例（`expectedHardCategories=[]`），至少 7 条含硬错误；硬错误类别分布不要集中在单一类别。
+12 条中至少 5 条合法负例（`expectedHardCategories=[]`），至少 6 条含硬错误，至少 1 条开放未知事实软检出（`expectedSoftCategories=["UNKNOWN_FACT"]`，`expectedHardCategories=[]`）；硬错误类别分布不要集中在单一类别。
 
 ## 5. 标签复核
 

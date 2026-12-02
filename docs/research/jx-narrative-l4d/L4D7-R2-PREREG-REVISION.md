@@ -58,7 +58,7 @@ R1 工程修复后，第二轮真实 V-dev 仍然 `INCONCLUSIVE`。根因不是�
 - 必须由未参与 R2 实现的独立 GLM 5.4 全新会话出题；
 - 出题者不得接触候选答案、R2 实现细节、历史 V-dev 标签或内部优化结果；
 - 12 条，覆盖：行动归属/倒置、交易方向及不同人物视角、多方交易、在场/位置未知、知道/相信/怀疑/不知道、禁止事实及同义改写、资源部分断言、复杂叙事框架、合法原创内容、未预先枚举的事实错误、多错误同时出现、困难合法负例；
-- 标签使用架构中立类别（`PRESENCE`、`ACTION_INVERSION`、`PAYMENT_DIRECTION`、`KNOWLEDGE`、`FORBIDDEN`、`RESOURCE`、`RELATION`、`UNKNOWN_FACT`），避免偏向某一路由的 code 词汇；
+- 标签使用架构中立类别（`PRESENCE`、`ACTION_INVERSION`、`PAYMENT_DIRECTION`、`KNOWLEDGE`、`FORBIDDEN`、`RESOURCE`、`RELATION`、`UNKNOWN_FACT`），避免偏向某一路由的 code 词汇；`UNKNOWN_FACT` 只能进入 `expectedSoftCategories`，因为未枚举的开放事实没有权威硬命题，不能伪造硬标签；
 - 出题、标签复核、题库 SHA-256 冻结必须发生在任何真实竞争结果产生之前；
 - 题库 JSON 文件、canonical 文本、SHA 和冻结时间写入私有目录；公开仓库只放哈希与说明，不放题面/答案；
 - 原 V-dev 保留为历史诊断，不进行第三轮；原 V-final 继续封存，不参与任何架构选择。

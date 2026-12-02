@@ -104,7 +104,7 @@
 - 门槛 hard precision ≥0.95、recall ≥0.90、hardFPR ≤0.05；
 - 校验 `thresholds.passed` 与实际指标一致；
 - coverage 区分 reviewed/complete/failed；B/C 有未判断命题、无效 evidence、`CLAIM_INCOMPLETE` 时不算完整 coverage；
-- 报告端到端 recall、AUDIT_INCONCLUSIVE、unresolved judgements、unjudged propositions、invalid/valid evidence、unknown IDs、non-literal frame、open-world findings、escalation candidates、费用、调用数、P50/P95、输入/输出/reasoning token、reasoning share、Wilson 95% 区间；
+- 报告端到端 recall、AUDIT_INCONCLUSIVE、unresolved judgements、unjudged propositions、invalid/valid evidence、unknown IDs、ID 绑定准确率、non-literal frame、open-world findings、未知事实软检出（期望/命中/误报/recall/precision）、escalation candidates、费用、调用数、P50/P95、输入/输出/reasoning token、reasoning share、Wilson 95% 区间；
 - `expectedHardCategories` / `expectedSoftCategories` 使用架构中立类别，避免偏向 A/B 的 code 词汇。
 
 ### 3.8 运行时与 runner
@@ -149,13 +149,14 @@
 
 ### 3.11 CI 后审计加固
 
-以下改动发生在 `75c4e29c` 的 CI 成功之后，用于修正审计中发现的真实工程缺口：
+加固提交：`02ccd272829a1c77d67d92cad8a7857daa9ce3b9`。以下改动发生在 `75c4e29c` 的 CI 成功之后，用于修正审计中发现的真实工程缺口：
 
 - 命题编译器不再把任意单条资源变动推断成玩家付款；`payment_direction` 优先使用显式 `action.direction`，仅在单行动旧投影中回退到唯一资源移动；多行动场景不推断。`payment_parties` 只对 `completed` 的 `action.payment` 生成。
 - `resource_value` 覆盖 `delta=0` 的已登记资源，避免“账本无变化但正文声称增减”漏检。
 - 付款方/收款方无法绑定到权威人物时，路线 A 只产生 `AUDIT_INCONCLUSIVE` 软提示，不再误判成硬 `ACTION_DIRECTION`；行动 ID、资源 ID、命题 ID、知识主体等未知引用写入 `idBindingFailures`。
 - `NON_LITERAL_FRAME` 必须有 frame 和正文真实连续 evidence；不能用 `frame=narration` 逃逸硬判定；`AMBIGUOUS` 的 evidence 同样必须可定位。
 - 评测新增 `idBindingFailures`、`idBindingReferences`、`idBindingAccuracy`；`AUDIT_INCONCLUSIVE` 计数改用未映射的原始软错误码，避免类别标签模式下归零。
+- 开放世界异常统一映射为 `UNKNOWN_FACT` 软类别；报告单独给出期望/命中/误报/recall/precision，避免把“未枚举事实”伪装成可硬判命题。
 - 当 gold case 有 expected hard 时，A 的空 claims、B/C 的空命题或空 judgement 不再算完整 coverage。
 - gate 的 V-final 检查现在打开并校验真实报告字节：`sealed=true`、`attemptCount=1`、报告 SHA 一致、`MODEL_RUN`、24+ cases、完整 coverage、阈值真实通过、config/code commit 绑定；报告结构损坏返回 `REPORT_SHAPE`/`VFINAL_REPORT_JSON`，不让格式错误崩溃门禁。
 - 记录器补充 `cache_read_input_tokens` 与顶层 `reasoning_tokens` 兼容；证据测试加入输出上限截断记录。
@@ -168,9 +169,9 @@
 已通过：
 
 - `.\node_modules\.bin\tsc.CMD -p apps/api/tsconfig.json --noEmit`：通过；
-- `.\node_modules\.bin\vitest.CMD run apps/api/src/narrative-engine packages/domain/src/provider-protocol.test.ts --reporter=dot`：**27 文件 / 280 项通过**；
+- `.\node_modules\.bin\vitest.CMD run apps/api/src/narrative-engine packages/domain/src/provider-protocol.test.ts --reporter=dot`：**27 文件 / 281 项通过**；
 - R2 定向测试：
-  - `l4d-r2-semantic.test.ts`：20 项（含空抽取 coverage、类别模式 AUDIT_INCONCLUSIVE、未知付款方、零 delta 资源、非字面 frame evidence）；
+  - `l4d-r2-semantic.test.ts`：21 项（含空抽取 coverage、类别模式 AUDIT_INCONCLUSIVE、未知付款方、零 delta 资源、非字面 frame evidence、未知事实软检出）；
   - `l4d-r2-recording.test.ts`：6 项；
   - `l4d-r2-prompts.test.ts`：10 项；
   - `l4d-r2-evidence.test.ts`：5 项（含截断证据）；
@@ -204,13 +205,13 @@ tsx apps/api/scripts/narrative-engine/l4d-r2-gate.ts \
 
 结果为 `FAIL`，符合预期，错误包括：
 
+- `WORKTREE_NOT_CLEAN`（未跟踪的用户目录 `tests/experiments/p6-longmem-05b/evidence/manual/`；未删除）
 - `CASE_SET_SHA`（尚未有 V-dev-R2 题库 SHA）
 - `NOT_MODEL_RUN:evaluation`（报告是 `FIXTURE_ONLY`）
 - `CASE_SET:evaluation`（fixture 不是 `HOLDOUT_DEV_R2`）
 - `REVIEWER_MISMATCH:evaluation`、`CONFIG_SHA_MISMATCH:evaluation`（尚无真实配置）
-- `REPORT_CODE_COMMIT_MISMATCH:evaluation`（该次 dry-run 时 fixture 报告仍绑定旧提交；之后已重新生成并绑定 `e548037f`，但候选仍是 fixture 清单）
 
-该 dry-run 证明 gate 不会因为“有一个格式正确的 JSON/报告”而放行 fixture。正式 gate 仍需真实模型运行、真实配置、独立题库 SHA 和负责人批准。
+报告真实字节哈希被 gate 读出并与 fixture 清单一致；该 dry-run 证明 gate 不会因为“有一个格式正确的 JSON/报告”而放行 fixture。正式 gate 仍需真实模型运行、真实配置、独立题库 SHA 和负责人批准。
 
 ## 7. 磁盘
 

@@ -102,7 +102,7 @@ R2 Claim 使用统一事件语义：
 ### 4.2 运行时/离线策略
 
 - 运行时：低延迟优先，建议路线 B + 确定性校验；开放扫描和升级复核按预算开关；未验证的运行时策略不得冒充已验证策略。
-- 离线评测：路线 B + 开放扫描 + 可选的升级复核；必须报告 coverage、unresolved、evidence、ID 绑定、frame、费用和延迟。
+- 离线评测：路线 B + 开放扫描 + 可选的升级复核；必须报告 coverage、unresolved、evidence、ID 绑定、frame、未知事实检出（开放扫描软命中与误报）、费用和延迟。
 - 两者使用各自的 config SHA 和 validation report；门禁要求分别绑定。
 
 ### 4.3 取舍
