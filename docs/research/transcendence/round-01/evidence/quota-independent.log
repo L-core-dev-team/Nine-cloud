@@ -1,0 +1,29 @@
+2026-12-02 00:59:37.531 EST [16] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+2026-12-02 00:59:37.532 EST [16] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-12-02 00:59:37.537 EST [19] LOG:  database system was shut down at 2026-12-02 00:57:38 EST
+2026-12-02 00:59:37.544 EST [16] LOG:  database system is ready to accept connections
+[{"version":"PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit"}]
+
+COMMAND pnpm --filter @jiuxiao/db db:migrate
+$ drizzle-kit migrate
+No config path provided, using default 'drizzle.config.ts'
+Reading config file '<workspace>/Nine-cloud/packages/db/drizzle.config.ts'
+Using 'pg' driver for database querying
+[⣷] applying migrations...[2K[1G[✓] migrations applied successfully!
+COMMAND pnpm exec vitest run apps/api/src/services/account-quota-concurrency.integration.test.ts
+
+ RUN  v5.0.3 <workspace>/Nine-cloud
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  00:59:40
+   Duration  575ms (transform 50%, tests 27%, import 22%, worker 1%)
+
+2026-12-02 00:59:40.922 EST [16] LOG:  received fast shutdown request
+2026-12-02 00:59:40.924 EST [16] LOG:  aborting any active transactions
+2026-12-02 00:59:40.924 EST [16] LOG:  background worker "logical replication launcher" (PID 22) exited with exit code 1
+2026-12-02 00:59:40.925 EST [17] LOG:  shutting down
+2026-12-02 00:59:40.926 EST [17] LOG:  checkpoint starting: shutdown immediate
+2026-12-02 00:59:40.934 EST [17] LOG:  checkpoint complete: wrote 72 buffers (0.4%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.003 s, total=0.010 s; sync files=18, longest=0.001 s, average=0.001 s; distance=99 kB, estimate=99 kB; lsn=0/242A4E8, redo lsn=0/242A4E8
+2026-12-02 00:59:40.936 EST [16] LOG:  database system is shut down

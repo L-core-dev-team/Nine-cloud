@@ -86,7 +86,9 @@ try {
   for(const f of ['node_modules','apps/api/node_modules','packages']){
     const link=join(tmp,f);symlinkSync(join(root,f),link,process.platform==='win32'?'junction':'dir');links.push(link);
   }
-  run('git',['apply','--ignore-space-change','--whitespace=nowarn',join(root,'docs/integration/remaining-closeout-20261119/t1-authority.PENDING.patch')],tmp);
+  // R01 copy changes only context around the already-present owner quota lock.
+  // Original pending artifact is retained; neither copy is a rule approval.
+  run('git',['apply','--ignore-space-change','--whitespace=nowarn',join(root,'docs/research/transcendence/round-01/t1-authority.transcendence-r01.PENDING.patch')],tmp);
   run(process.execPath,[join(root,'node_modules/typescript/bin/tsc'),'-p','tsconfig.json'],api);
   const identity=JSON.parse(execFileSync(process.execPath,[join(tmp,'scripts/p1-rule-semantic-source-digest.mjs')],{cwd:tmp,encoding:'utf8'}));
   const evidence=join(root,'test-results/remaining-closeout');
@@ -97,15 +99,16 @@ try {
   const {P1_RULE_SEMANTIC_INPUTS}=await loadFile('p1-prologue-plugin');
   const {createP1RuleSemanticDependencies}=await loadFile('p1-rule-semantic-functions');
   const {computeRuleSemanticDigest}=await loadFile('rule-semantic-fingerprint');
-  const {P1_REVIEW_RULE_APPROVAL}=await loadFile('p1-review-rule-approval');
+  const {P1_REVIEW_RULE_APPROVAL,P1_TRANSCENDENCE_R01_REVIEW_IDENTITY}=await loadFile('p1-review-rule-approval');
   const {loadTurnPlugin}=await loadFile('turn-runtime');
   const aggregate=computeRuleSemanticDigest(createP1RuleSemanticDependencies({
     ...P1_RULE_SEMANTIC_INPUTS,implementationFingerprint:identity.sha256,
   }));
   await assert.rejects(loadTurnPlugin(plugin),error=>error.message===
-    `P1_REVIEW_RULE_SEMANTIC_MISMATCH expected=${P1_REVIEW_RULE_APPROVAL.semanticSha256} actual=${aggregate}`);
+    `P1_REVIEW_RULE_SEMANTIC_MISMATCH expected=${P1_TRANSCENDENCE_R01_REVIEW_IDENTITY.semanticSha256} actual=${aggregate}`);
   console.log(JSON.stringify({scope:'PENDING_AUTHORITY',implementation:identity.sha256,
-    aggregate,approved:P1_REVIEW_RULE_APPROVAL.semanticSha256,admission:'rejected_by_original_loader'}));
+    aggregate,historicalApproval:P1_REVIEW_RULE_APPROVAL.semanticSha256,
+    engineeringCandidate:P1_TRANSCENDENCE_R01_REVIEW_IDENTITY.semanticSha256,admission:'rejected_by_exact_local_loader'}));
   run(process.execPath,[join(root,'node_modules/vitest/vitest.mjs'),'run','src/services/narrative-publication.integration.test.ts','--maxWorkers=1'],api);
 } catch(error){primary=error;}
 finally {

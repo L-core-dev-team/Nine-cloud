@@ -8,13 +8,13 @@ import { RuleResolver, type ActionRuleProvider } from './rule-resolver.js';
 import { AUTHOR_RULES_GATE } from './author-rules-gate.js';
 import type { ServerTurnRules } from './server-turn.js';
 import { NarrativeScheduler, type NarrativeContext, type RoleSlot, type NarrativeRole } from './narrative-scheduler.js';
-import { P1_REVIEW_RULE_APPROVAL, type P1ReviewRuleApproval } from './p1-review-rule-approval.js';
+import { P1_REVIEW_RULE_APPROVAL, P1_TRANSCENDENCE_R01_REVIEW_IDENTITY, type P1ReviewRuleApproval } from './p1-review-rule-approval.js';
 import { loadP1NluRuntime, type P1NluRuntime } from './p1-nlu-runtime.js';
 import { computeRuleSemanticDigest } from './rule-semantic-fingerprint.js';
 import { evaluateP1ReviewSemanticGate } from './p1-review-semantic-gate.js';
 import { createP1RuleSemanticDependencies, type P1RuleSemanticInputSources } from './p1-rule-semantic-functions.js';
 
-/** A review-only candidate must match the pinned author-approved digest. */
+/** A review-only candidate must match its explicitly selected, pinned identity. */
 export type TurnPlugin = {
  reviewApproval?: P1ReviewRuleApproval;
  rules?: ServerTurnRules;
@@ -67,14 +67,16 @@ export async function loadTurnPlugin(path:string|undefined,load:(url:string)=>Pr
   const semanticDependencies=createP1RuleSemanticDependencies({...candidate.P1_RULE_SEMANTIC_INPUTS,implementationFingerprint});
   const actualSemanticDigest=computeRuleSemanticDigest(semanticDependencies);
   const byteDiagnostics=await readReviewBytePinDiagnostics();
-  const gate=evaluateP1ReviewSemanticGate(P1_REVIEW_RULE_APPROVAL.semanticSha256,actualSemanticDigest,byteDiagnostics);
+  const identity=P1_TRANSCENDENCE_R01_REVIEW_IDENTITY;
+  const gate=evaluateP1ReviewSemanticGate(identity.semanticSha256,actualSemanticDigest,byteDiagnostics);
   if(gate.status==='semantic_mismatch')throw new Error(gate.error);
   if(gate.status==='approved_with_byte_drift')console.info(JSON.stringify({
-   event:'p1_review_rule_semantics_approved_byte_drift',diagnostic:gate.diagnostic,
+   event:'p1_engineering_candidate_byte_drift',diagnostic:gate.diagnostic,
+   scope:identity.scope,identityKind:identity.identityKind,
    semanticSha256:actualSemanticDigest,bundlePinMatches:byteDiagnostics.bundleMatches,
    pluginSourcePinMatches:byteDiagnostics.pluginSourceMatches,
   }));
-  if(!matchesApprovedReviewPlugin(plugin))throw new Error('P1_REVIEW_RULE_APPROVAL_MISMATCH');
+  if(!matchesEngineeringReviewPlugin(plugin))throw new Error('P1_REVIEW_RULE_APPROVAL_MISMATCH');
   const reviewedPlugin:TurnPlugin={...plugin,...await loadP1NluRuntime()};
   prepareTurnRuntime(reviewedPlugin);
   return reviewedPlugin;
@@ -122,16 +124,20 @@ async function readReviewBytePinDiagnostics():Promise<{bundleMatches:boolean|nul
  return {bundleMatches,pluginSourceMatches};
 }
 
-function matchesApprovedReviewPlugin(plugin:TurnPlugin):boolean{
+function matchesEngineeringReviewPlugin(plugin:TurnPlugin):boolean{
  const approval=plugin?.reviewApproval;
- return !!plugin?.rules&&approval?.scope===P1_REVIEW_RULE_APPROVAL.scope
-  &&approval.semanticSha256===P1_REVIEW_RULE_APPROVAL.semanticSha256
-  &&approval.ruleVersion===P1_REVIEW_RULE_APPROVAL.ruleVersion
-  &&approval.canonVersion===P1_REVIEW_RULE_APPROVAL.canonVersion
-  &&approval.actionRulesVersion===P1_REVIEW_RULE_APPROVAL.actionRulesVersion
-  &&approval.combatRulesVersion===P1_REVIEW_RULE_APPROVAL.combatRulesVersion
-  &&approval.memoryPolicyVersion===P1_REVIEW_RULE_APPROVAL.memoryPolicyVersion
-  &&plugin.rules.ruleVersion===P1_REVIEW_RULE_APPROVAL.ruleVersion
-  &&plugin.rules.canonVersion===P1_REVIEW_RULE_APPROVAL.canonVersion
-  &&plugin.rules.memoryPolicyVersion===P1_REVIEW_RULE_APPROVAL.memoryPolicyVersion;
+ const expected=P1_TRANSCENDENCE_R01_REVIEW_IDENTITY;
+ return !!plugin?.rules&&approval?.scope===expected.scope
+  &&approval.identityKind===expected.identityKind
+  &&approval.authorizationSource===expected.authorizationSource
+  &&approval.historicalSemanticSha256===expected.historicalSemanticSha256
+  &&approval.semanticSha256===expected.semanticSha256
+  &&approval.ruleVersion===expected.ruleVersion
+  &&approval.canonVersion===expected.canonVersion
+  &&approval.actionRulesVersion===expected.actionRulesVersion
+  &&approval.combatRulesVersion===expected.combatRulesVersion
+  &&approval.memoryPolicyVersion===expected.memoryPolicyVersion
+  &&plugin.rules.ruleVersion===expected.ruleVersion
+  &&plugin.rules.canonVersion===expected.canonVersion
+  &&plugin.rules.memoryPolicyVersion===expected.memoryPolicyVersion;
 }

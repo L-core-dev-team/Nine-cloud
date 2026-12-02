@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://play.jiuxiaogame.cn/",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "bytes": 1576,
+    "sha256": "d3ab5fd2e57690714adf352d22e3cf8ab5f54c82301695e093d0191b3d9e5d68"
+  },
+  {
+    "url": "https://play.jiuxiaogame.cn/build-manifest.json",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "bytes": 1576,
+    "sha256": "d3ab5fd2e57690714adf352d22e3cf8ab5f54c82301695e093d0191b3d9e5d68"
+  }
+]

@@ -1,0 +1,68 @@
+{
+  "probe": "transcendence-r01-observation-staleness",
+  "testedCommit": "177d60f0584606e22e44ecfbef2099e322e373bf",
+  "status": "INCONSISTENCY_REPRODUCED",
+  "scope": "real deterministic rules and fallback; in-memory repository; no HTTP, database, external model or generated image",
+  "rows": [
+    {
+      "version": "prologue-v1",
+      "observation": "first ferry scan after clearance",
+      "revision": 3,
+      "state": {
+        "ferryState": "clear",
+        "obstacleState": "cleared"
+      },
+      "clueId": "clue_ferry_stuck",
+      "text": "渡槽淤了半尺，水发黄。\n船吃水太深，蹭着淤泥靠不上岸。\n岸边踩倒的芦花没人扶。",
+      "staleBlockedAssertion": true,
+      "sceneAnchors": [
+        {
+          "factId": "clue_ferry_stuck",
+          "label": "芦花渡 · 环视"
+        }
+      ]
+    },
+    {
+      "version": "prologue-v1",
+      "observation": "first rockslide scan after clearance",
+      "revision": 5,
+      "state": {
+        "ferryState": "clear",
+        "obstacleState": "cleared"
+      },
+      "clueId": "clue_rockslide",
+      "text": "台上没有人。木头朽了，踩上去还有声。\n渡口一览无余。石从上游下来，堆在渡槽口，最大的那块有门板高。\n灰羽鸦在石上落着，几十只，一动不动。",
+      "staleBlockedAssertion": true
+    },
+    {
+      "version": "prologue-v1.1",
+      "observation": "first ferry scan after clearance",
+      "revision": 3,
+      "state": {
+        "ferryState": "clear",
+        "obstacleState": "cleared"
+      },
+      "clueId": "clue_ferry_stuck",
+      "text": "渡槽淤了半尺，水发黄。\n船吃水太深，蹭着淤泥靠不上岸。\n岸边踩倒的芦花没人扶。",
+      "staleBlockedAssertion": true,
+      "sceneAnchors": [
+        {
+          "factId": "clue_ferry_stuck",
+          "label": "渡槽淤浅"
+        }
+      ]
+    },
+    {
+      "version": "prologue-v1.1",
+      "observation": "first rockslide scan after clearance",
+      "revision": 5,
+      "state": {
+        "ferryState": "clear",
+        "obstacleState": "cleared"
+      },
+      "clueId": "clue_rockslide",
+      "text": "台上没有人。木头朽了，踩上去还有声。\n渡口一览无余。石从上游下来，堆在渡槽口，最大的那块有门板高。\n灰羽鸦在石上落着，几十只，一动不动。",
+      "staleBlockedAssertion": true
+    }
+  ]
+}
