@@ -1,0 +1,251 @@
+{
+  "samples": [
+    {
+      "label": "blank",
+      "seconds": 0,
+      "bytes": 43360256
+    },
+    {
+      "label": "cycle 1",
+      "seconds": 22,
+      "bytes": 222416896
+    },
+    {
+      "label": "cycle 2",
+      "seconds": 36,
+      "bytes": 237268992
+    },
+    {
+      "label": "cycle 3",
+      "seconds": 49,
+      "bytes": 252256256
+    },
+    {
+      "label": "cycle 4",
+      "seconds": 63,
+      "bytes": 247296000
+    },
+    {
+      "label": "cycle 5",
+      "seconds": 77,
+      "bytes": 256139264
+    },
+    {
+      "label": "cycle 6",
+      "seconds": 90,
+      "bytes": 270405632
+    },
+    {
+      "label": "cycle 7",
+      "seconds": 104,
+      "bytes": 262025216
+    },
+    {
+      "label": "cycle 8",
+      "seconds": 117,
+      "bytes": 276623360
+    },
+    {
+      "label": "cycle 9",
+      "seconds": 131,
+      "bytes": 261672960
+    },
+    {
+      "label": "cycle 10",
+      "seconds": 144,
+      "bytes": 275947520
+    },
+    {
+      "label": "cycle 11",
+      "seconds": 158,
+      "bytes": 255471616
+    },
+    {
+      "label": "cycle 12",
+      "seconds": 171,
+      "bytes": 269762560
+    },
+    {
+      "label": "cycle 13",
+      "seconds": 185,
+      "bytes": 255545344
+    },
+    {
+      "label": "cycle 14",
+      "seconds": 198,
+      "bytes": 273711104
+    },
+    {
+      "label": "cycle 15",
+      "seconds": 212,
+      "bytes": 259506176
+    },
+    {
+      "label": "cycle 16",
+      "seconds": 225,
+      "bytes": 268333056
+    },
+    {
+      "label": "cycle 17",
+      "seconds": 239,
+      "bytes": 282705920
+    },
+    {
+      "label": "cycle 18",
+      "seconds": 252,
+      "bytes": 259710976
+    },
+    {
+      "label": "cycle 19",
+      "seconds": 266,
+      "bytes": 277864448
+    },
+    {
+      "label": "cycle 20",
+      "seconds": 279,
+      "bytes": 263671808
+    },
+    {
+      "label": "cycle 21",
+      "seconds": 293,
+      "bytes": 280416256
+    },
+    {
+      "label": "cycle 22",
+      "seconds": 307,
+      "bytes": 272564224
+    },
+    {
+      "label": "cycle 23",
+      "seconds": 320,
+      "bytes": 299556864
+    },
+    {
+      "label": "cycle 24",
+      "seconds": 334,
+      "bytes": 299655168
+    },
+    {
+      "label": "cycle 25",
+      "seconds": 347,
+      "bytes": 298074112
+    },
+    {
+      "label": "cycle 26",
+      "seconds": 360,
+      "bytes": 312328192
+    },
+    {
+      "label": "cycle 27",
+      "seconds": 374,
+      "bytes": 289316864
+    },
+    {
+      "label": "cycle 28",
+      "seconds": 387,
+      "bytes": 307503104
+    },
+    {
+      "label": "cycle 29",
+      "seconds": 401,
+      "bytes": 284528640
+    },
+    {
+      "label": "cycle 30",
+      "seconds": 414,
+      "bytes": 296132608
+    },
+    {
+      "label": "cycle 31",
+      "seconds": 428,
+      "bytes": 290967552
+    },
+    {
+      "label": "cycle 32",
+      "seconds": 442,
+      "bytes": 306659328
+    },
+    {
+      "label": "cycle 33",
+      "seconds": 456,
+      "bytes": 292450304
+    },
+    {
+      "label": "cycle 34",
+      "seconds": 469,
+      "bytes": 306696192
+    },
+    {
+      "label": "cycle 35",
+      "seconds": 483,
+      "bytes": 294326272
+    },
+    {
+      "label": "cycle 36",
+      "seconds": 496,
+      "bytes": 302747648
+    },
+    {
+      "label": "context closed",
+      "seconds": 500,
+      "bytes": 192442368
+    }
+  ],
+  "errors": [],
+  "unsupportedBranchStatus": 400,
+  "shortViewport": {
+    "x": 15.59375,
+    "y": 444,
+    "width": 274.8125,
+    "height": 48
+  },
+  "keyboardFocus": "BUTTON",
+  "accessibleControls": [
+    "回望河岸",
+    "离开此局",
+    "镜与声",
+    "游",
+    "读",
+    "谈",
+    "人物与行囊",
+    "问岑九：这石头怎么办",
+    "更多行动",
+    "接下来，你想怎么做？",
+    "落笔"
+  ],
+  "lossMs": {
+    "T2": 3,
+    "T1": 7
+  },
+  "checks": [
+    {
+      "text": "去渡口作业位",
+      "status": "accepted",
+      "revision": 1
+    },
+    {
+      "text": "赶走灰羽鸦",
+      "status": "accepted",
+      "revision": 2
+    },
+    {
+      "text": "去芦花渡",
+      "status": "accepted",
+      "revision": 3
+    },
+    {
+      "text": "对岑九说：这石头怎么办",
+      "status": "rejected",
+      "code": "ENV_TARGET_ALREADY_RESOLVED",
+      "revision": 4
+    },
+    {
+      "text": "观察渡船",
+      "status": "rejected",
+      "code": "ENV_TARGET_ALREADY_RESOLVED",
+      "revision": 4
+    }
+  ],
+  "refreshPreserved": true,
+  "durationSeconds": 500.51
+}

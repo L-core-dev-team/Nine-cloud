@@ -1,0 +1,271 @@
+{
+  "viewport": [
+    1600,
+    900
+  ],
+  "source": "browser game audio master",
+  "takes": [
+    {
+      "label": "arrival-classic",
+      "seconds": -0.147,
+      "place": "loc_luhuadu",
+      "minute": 300,
+      "revision": 0,
+      "direction": "classic",
+      "camera": "approach",
+      "stateSha256": "a90ec693c80a8aaba32397c4e46c6e4dc95d70bc6fb48849a69955fed96e37d2"
+    },
+    {
+      "label": "arrival-atlas",
+      "seconds": 1.573,
+      "place": "loc_luhuadu",
+      "minute": 300,
+      "revision": 0,
+      "direction": "atlas",
+      "camera": "approach",
+      "stateSha256": "a90ec693c80a8aaba32397c4e46c6e4dc95d70bc6fb48849a69955fed96e37d2"
+    },
+    {
+      "label": "arrival-scroll",
+      "seconds": 3.347,
+      "place": "loc_luhuadu",
+      "minute": 300,
+      "revision": 0,
+      "direction": "scroll",
+      "camera": "approach",
+      "stateSha256": "a90ec693c80a8aaba32397c4e46c6e4dc95d70bc6fb48849a69955fed96e37d2"
+    },
+    {
+      "label": "talk-classic",
+      "seconds": 6.329,
+      "place": "loc_luhuadu",
+      "minute": 315,
+      "revision": 1,
+      "direction": "classic",
+      "camera": "interaction",
+      "stateSha256": "cdc0b2c78d02df003dcc31c2d21c399d9ebe6b9bbfa969c3f4eaa7ec19a10948"
+    },
+    {
+      "label": "talk-atlas",
+      "seconds": 7.92,
+      "place": "loc_luhuadu",
+      "minute": 315,
+      "revision": 1,
+      "direction": "atlas",
+      "camera": "interaction",
+      "stateSha256": "cdc0b2c78d02df003dcc31c2d21c399d9ebe6b9bbfa969c3f4eaa7ec19a10948"
+    },
+    {
+      "label": "talk-scroll",
+      "seconds": 9.414,
+      "place": "loc_luhuadu",
+      "minute": 315,
+      "revision": 1,
+      "direction": "scroll",
+      "camera": "interaction",
+      "stateSha256": "cdc0b2c78d02df003dcc31c2d21c399d9ebe6b9bbfa969c3f4eaa7ec19a10948"
+    },
+    {
+      "label": "travel",
+      "seconds": 11.592,
+      "place": "loc_wangqitai",
+      "minute": 330,
+      "revision": 2,
+      "direction": "atlas",
+      "camera": "approach",
+      "stateSha256": "5067df1b645c1b380d2e77416151ae96e1a2bf3d3e7ce048a3a8a68571f8831c"
+    },
+    {
+      "label": "flock-and-fact-classic",
+      "seconds": 13.751,
+      "place": "loc_wangqitai",
+      "minute": 345,
+      "revision": 3,
+      "direction": "classic",
+      "camera": "wide",
+      "stateSha256": "59d798ff4da1d1d9b149588860e8dd3b205c95adf7bc31e077523d2d44dcc2e2"
+    },
+    {
+      "label": "flock-and-fact-atlas",
+      "seconds": 14.91,
+      "place": "loc_wangqitai",
+      "minute": 345,
+      "revision": 3,
+      "direction": "atlas",
+      "camera": "wide",
+      "stateSha256": "59d798ff4da1d1d9b149588860e8dd3b205c95adf7bc31e077523d2d44dcc2e2"
+    },
+    {
+      "label": "flock-and-fact-scroll",
+      "seconds": 16.028,
+      "place": "loc_wangqitai",
+      "minute": 345,
+      "revision": 3,
+      "direction": "scroll",
+      "camera": "wide",
+      "stateSha256": "59d798ff4da1d1d9b149588860e8dd3b205c95adf7bc31e077523d2d44dcc2e2"
+    },
+    {
+      "label": "quote",
+      "seconds": 17.264,
+      "place": "loc_wangqitai",
+      "minute": 345,
+      "revision": 3,
+      "direction": "atlas",
+      "camera": "wide",
+      "stateSha256": "59d798ff4da1d1d9b149588860e8dd3b205c95adf7bc31e077523d2d44dcc2e2"
+    },
+    {
+      "label": "receipt",
+      "seconds": 19.316,
+      "place": "loc_wangqitai",
+      "minute": 375,
+      "revision": 4,
+      "direction": "atlas",
+      "camera": "detail",
+      "stateSha256": "a2ae4d8dcad196b1f9ddef0512b98ed09ec3cbb18370abdfe7fbe2c71040c377"
+    },
+    {
+      "label": "cleared-classic",
+      "seconds": 21.399,
+      "place": "loc_luhuadu",
+      "minute": 405,
+      "revision": 5,
+      "direction": "classic",
+      "camera": "approach",
+      "stateSha256": "bb01c89340af3e5e25c816d13a89b79306dcdcab2abc3bdbec10e1a7a2676d8f"
+    },
+    {
+      "label": "cleared-atlas",
+      "seconds": 22.541,
+      "place": "loc_luhuadu",
+      "minute": 405,
+      "revision": 5,
+      "direction": "atlas",
+      "camera": "approach",
+      "stateSha256": "bb01c89340af3e5e25c816d13a89b79306dcdcab2abc3bdbec10e1a7a2676d8f"
+    },
+    {
+      "label": "cleared-scroll",
+      "seconds": 23.633,
+      "place": "loc_luhuadu",
+      "minute": 405,
+      "revision": 5,
+      "direction": "scroll",
+      "camera": "approach",
+      "stateSha256": "bb01c89340af3e5e25c816d13a89b79306dcdcab2abc3bdbec10e1a7a2676d8f"
+    },
+    {
+      "label": "reward",
+      "seconds": 24.992,
+      "place": "loc_luhuadu",
+      "minute": 420,
+      "revision": 6,
+      "direction": "atlas",
+      "camera": "approach",
+      "stateSha256": "9600040640f3eebae9f34893203ea55296bf11309061e0ce84783e2b8da7551e"
+    },
+    {
+      "label": "platform",
+      "seconds": 26.72,
+      "place": "loc_wangqitai",
+      "minute": 435,
+      "revision": 7,
+      "direction": "scroll",
+      "camera": "approach",
+      "stateSha256": "102210ac0a6a76971c8ec3e2240fe0ee437300dd1755a0724a34a91e79bd4270"
+    },
+    {
+      "label": "ridge-classic",
+      "seconds": 28.695,
+      "place": "loc_zheguiping",
+      "minute": 450,
+      "revision": 8,
+      "direction": "classic",
+      "camera": "approach",
+      "stateSha256": "49a999f8b00fd4a42d0c54b52f2ec30bea37dc0b919aaab07de0c149ff753afa"
+    },
+    {
+      "label": "ridge-atlas",
+      "seconds": 29.937,
+      "place": "loc_zheguiping",
+      "minute": 450,
+      "revision": 8,
+      "direction": "atlas",
+      "camera": "approach",
+      "stateSha256": "49a999f8b00fd4a42d0c54b52f2ec30bea37dc0b919aaab07de0c149ff753afa"
+    },
+    {
+      "label": "ridge-scroll",
+      "seconds": 31.178,
+      "place": "loc_zheguiping",
+      "minute": 450,
+      "revision": 8,
+      "direction": "scroll",
+      "camera": "approach",
+      "stateSha256": "49a999f8b00fd4a42d0c54b52f2ec30bea37dc0b919aaab07de0c149ff753afa"
+    },
+    {
+      "label": "reading-classic",
+      "seconds": 32.579,
+      "place": "loc_zheguiping",
+      "minute": 450,
+      "revision": 8,
+      "direction": "classic",
+      "camera": "approach",
+      "stateSha256": "49a999f8b00fd4a42d0c54b52f2ec30bea37dc0b919aaab07de0c149ff753afa"
+    },
+    {
+      "label": "reading-atlas",
+      "seconds": 34.08,
+      "place": "loc_zheguiping",
+      "minute": 450,
+      "revision": 8,
+      "direction": "atlas",
+      "camera": "approach",
+      "stateSha256": "49a999f8b00fd4a42d0c54b52f2ec30bea37dc0b919aaab07de0c149ff753afa"
+    },
+    {
+      "label": "reading-scroll",
+      "seconds": 35.525,
+      "place": "loc_zheguiping",
+      "minute": 450,
+      "revision": 8,
+      "direction": "scroll",
+      "camera": "approach",
+      "stateSha256": "49a999f8b00fd4a42d0c54b52f2ec30bea37dc0b919aaab07de0c149ff753afa"
+    },
+    {
+      "label": "read-earlier",
+      "seconds": 36.97,
+      "place": "loc_zheguiping",
+      "minute": 450,
+      "revision": 8,
+      "direction": "atlas",
+      "camera": "approach",
+      "stateSha256": "49a999f8b00fd4a42d0c54b52f2ec30bea37dc0b919aaab07de0c149ff753afa"
+    }
+  ],
+  "recording": {
+    "markerFrameAt25fps": 67,
+    "markerAfterAudioMs": 250,
+    "videoCut": 3.6,
+    "audioCut": 1.17,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "duration": "37.440000"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "duration": "37.479000"
+      }
+    ]
+  }
+}

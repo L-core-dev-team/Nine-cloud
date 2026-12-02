@@ -1,0 +1,264 @@
+{
+  "comparisons": 171,
+  "checkpoints": [
+    {
+      "label": "arrival",
+      "stateSha256": "65a60df829a23c531b504084ad29ea08541acc7cabf31af7cb08a26cf266ed2f",
+      "revision": 0,
+      "clock": "05:00",
+      "camera": "approach",
+      "mode": "you"
+    },
+    {
+      "label": "ferry-wide",
+      "stateSha256": "65a60df829a23c531b504084ad29ea08541acc7cabf31af7cb08a26cf266ed2f",
+      "revision": 0,
+      "clock": "05:00",
+      "camera": "wide",
+      "mode": "you"
+    },
+    {
+      "label": "ferry-approach",
+      "stateSha256": "65a60df829a23c531b504084ad29ea08541acc7cabf31af7cb08a26cf266ed2f",
+      "revision": 0,
+      "clock": "05:00",
+      "camera": "approach",
+      "mode": "you"
+    },
+    {
+      "label": "ferry-interaction",
+      "stateSha256": "65a60df829a23c531b504084ad29ea08541acc7cabf31af7cb08a26cf266ed2f",
+      "revision": 0,
+      "clock": "05:00",
+      "camera": "interaction",
+      "mode": "you"
+    },
+    {
+      "label": "ferry-detail",
+      "stateSha256": "65a60df829a23c531b504084ad29ea08541acc7cabf31af7cb08a26cf266ed2f",
+      "revision": 0,
+      "clock": "05:00",
+      "camera": "detail",
+      "mode": "you"
+    },
+    {
+      "label": "talk",
+      "stateSha256": "ff8d8adef6bfd4d89c3c30a7ae42d5dc3bea66cfcfcae6ab1703b55075d81412",
+      "revision": 1,
+      "clock": "05:15",
+      "camera": "interaction",
+      "mode": "tan"
+    },
+    {
+      "label": "overlook",
+      "stateSha256": "10c701091b3cdf518e3933464ed85f3b66d0f7d224e1d33478a44853677190ca",
+      "revision": 3,
+      "clock": "05:45",
+      "camera": "wide",
+      "mode": "you"
+    },
+    {
+      "label": "platform-wide",
+      "stateSha256": "10c701091b3cdf518e3933464ed85f3b66d0f7d224e1d33478a44853677190ca",
+      "revision": 3,
+      "clock": "05:45",
+      "camera": "wide",
+      "mode": "you"
+    },
+    {
+      "label": "platform-approach",
+      "stateSha256": "10c701091b3cdf518e3933464ed85f3b66d0f7d224e1d33478a44853677190ca",
+      "revision": 3,
+      "clock": "05:45",
+      "camera": "approach",
+      "mode": "you"
+    },
+    {
+      "label": "platform-interaction",
+      "stateSha256": "10c701091b3cdf518e3933464ed85f3b66d0f7d224e1d33478a44853677190ca",
+      "revision": 3,
+      "clock": "05:45",
+      "camera": "interaction",
+      "mode": "you"
+    },
+    {
+      "label": "platform-detail",
+      "stateSha256": "10c701091b3cdf518e3933464ed85f3b66d0f7d224e1d33478a44853677190ca",
+      "revision": 3,
+      "clock": "05:45",
+      "camera": "detail",
+      "mode": "you"
+    },
+    {
+      "label": "cleared",
+      "stateSha256": "e1daabd985cabf457bb6c17ec544fb96cfc1028fad815eb0e3b18ac8e12155bf",
+      "revision": 5,
+      "clock": "06:45",
+      "camera": "approach",
+      "mode": "you"
+    },
+    {
+      "label": "ridge",
+      "stateSha256": "716df39e08254014de48791c26e6297ddbd0e3f5f780b5e841d588deeb7e75e8",
+      "revision": 8,
+      "clock": "07:30",
+      "camera": "approach",
+      "mode": "you"
+    },
+    {
+      "label": "settlement-wide",
+      "stateSha256": "716df39e08254014de48791c26e6297ddbd0e3f5f780b5e841d588deeb7e75e8",
+      "revision": 8,
+      "clock": "07:30",
+      "camera": "wide",
+      "mode": "you"
+    },
+    {
+      "label": "settlement-approach",
+      "stateSha256": "716df39e08254014de48791c26e6297ddbd0e3f5f780b5e841d588deeb7e75e8",
+      "revision": 8,
+      "clock": "07:30",
+      "camera": "approach",
+      "mode": "you"
+    },
+    {
+      "label": "settlement-interaction",
+      "stateSha256": "716df39e08254014de48791c26e6297ddbd0e3f5f780b5e841d588deeb7e75e8",
+      "revision": 8,
+      "clock": "07:30",
+      "camera": "interaction",
+      "mode": "you"
+    },
+    {
+      "label": "settlement-detail",
+      "stateSha256": "716df39e08254014de48791c26e6297ddbd0e3f5f780b5e841d588deeb7e75e8",
+      "revision": 8,
+      "clock": "07:30",
+      "camera": "detail",
+      "mode": "you"
+    },
+    {
+      "label": "reading",
+      "stateSha256": "716df39e08254014de48791c26e6297ddbd0e3f5f780b5e841d588deeb7e75e8",
+      "revision": 8,
+      "clock": "07:30",
+      "camera": "approach",
+      "mode": "du"
+    },
+    {
+      "label": "combat",
+      "stateSha256": "d0e38278f911adaaca15e32724e7bd9c55e3cfe787443490d8f2cebb70af72e1",
+      "revision": 5,
+      "clock": "06:30",
+      "camera": "interaction",
+      "mode": "dou"
+    }
+  ],
+  "baselineStage": {
+    "size": [
+      1600,
+      612
+    ],
+    "pixelIdentical": true,
+    "meanAbsoluteRGB": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "contrastAtLookout": {
+    "classic": {
+      "samples": 146,
+      "failed": 0,
+      "minimum": 4.93
+    },
+    "atlas": {
+      "samples": 138,
+      "failed": 0,
+      "minimum": 7.037
+    },
+    "scroll": {
+      "samples": 138,
+      "failed": 0,
+      "minimum": 4.788
+    }
+  },
+  "desktopContextLossMs": {
+    "T2": 2.2000000029802322,
+    "T1": 5.600000001490116
+  },
+  "quoteLanding": {
+    "evidence": [
+      {
+        "factId": "clue_rockslide",
+        "offsets": [
+          0,
+          18
+        ]
+      }
+    ],
+    "inkPhases": [
+      "landed",
+      "writing"
+    ]
+  },
+  "daylight": [
+    {
+      "label": "dawn",
+      "clock": "05:30",
+      "minute": 330,
+      "revision": 2,
+      "sun": {
+        "altitudeDeg": 6.361660698312673,
+        "azimuthDeg": 93.96679147105831,
+        "declinationDeg": -0.23840662082597888,
+        "hourAngleDeg": -82.511014
+      },
+      "camera": "wide",
+      "directions": [
+        "classic",
+        "atlas",
+        "scroll"
+      ],
+      "stateSha256": "c40bb2a8d25ebd157af674a04bd3e3c1eef312647fe633efe55aeeb4b5fc7089"
+    },
+    {
+      "label": "noon",
+      "clock": "12:00",
+      "minute": 720,
+      "revision": 15,
+      "sun": {
+        "altitudeDeg": 56.472253383571875,
+        "azimuthDeg": 207.92018812149362,
+        "declinationDeg": -0.3445873404723918,
+        "hourAngleDeg": 14.988986000000024
+      },
+      "camera": "wide",
+      "directions": [
+        "classic",
+        "atlas",
+        "scroll"
+      ],
+      "stateSha256": "5f388082bf673ea091316fcb287a7b0869ad8a45a1dd397bbc66cca607b741db"
+    },
+    {
+      "label": "dusk",
+      "clock": "17:30",
+      "minute": 1050,
+      "revision": 26,
+      "sun": {
+        "altitudeDeg": -6.700044853381637,
+        "azimuthDeg": 273.38144051099675,
+        "declinationDeg": -0.43442772437639016,
+        "hourAngleDeg": 97.48898600000003
+      },
+      "camera": "wide",
+      "directions": [
+        "classic",
+        "atlas",
+        "scroll"
+      ],
+      "stateSha256": "bf34207afea3e8aeadd141ab9f9c097ccf7acc8bae3eb64e48861c58b61844ef"
+    }
+  ]
+}

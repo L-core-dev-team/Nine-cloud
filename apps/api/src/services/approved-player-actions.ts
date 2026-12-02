@@ -17,11 +17,12 @@ export function approvedPlayerActions(save:SaveEnvelope) {
  const actions:{id:string;kind:string;label:string;text:string;intent?:{kind:'acquire_item'|'quest'|'move';payload:Record<string,unknown>}}[]=[];
  for(const npc of book.npcs.filter(npc=>npc.locationId===save.state.locationId&&facts.npcPresence.includes(npc.npcId))) {
   for(const topic of npc.topics) {
+   if(save.ruleVersion===PROLOGUE_V11_RULE_VERSION && facts.obstacleState==='cleared' && topic.topicTag==='obstacle_rockslide')continue;
    const utterance=topic.utterances[0];const name=approvedLabel(npc.npcId);
    if(name&&utterance)actions.push({id:`talk:${npc.npcId}:${topic.topicTag}`,kind:'talk',label:`问${name}：${utterance}`,text:`对${name}说：${utterance}`});
   }
  }
- for(const target of book.combatTargets.filter(target=>target.locationId===save.state.locationId&&facts.npcPresence.includes(target.targetId)&&facts.currentSublocationId!==null&&target.accessibleFromSublocationIds.includes(facts.currentSublocationId as 'subloc_ferry_berm'|'subloc_reef_ledge'))) {
+ for(const target of book.combatTargets.filter(target=>!(save.ruleVersion===PROLOGUE_V11_RULE_VERSION&&facts.obstacleState==='cleared')&&target.locationId===save.state.locationId&&facts.npcPresence.includes(target.targetId)&&facts.currentSublocationId!==null&&target.accessibleFromSublocationIds.includes(facts.currentSublocationId as 'subloc_ferry_berm'|'subloc_reef_ledge'))) {
   const name=approvedLabel(target.targetId);if(name)actions.push({id:`combat:${target.targetId}`,kind:'combat',label:`赶走${name}`,text:`赶走${name}`});
  }
  for(const source of book.acquisitionSources.filter(source=>source.locationId===save.state.locationId&&!facts.collectedSources.includes(source.sourceId))) {

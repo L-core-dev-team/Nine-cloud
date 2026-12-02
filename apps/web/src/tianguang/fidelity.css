@@ -1,0 +1,108 @@
+@font-face{font-family:JXInscription;src:url('/atelier/Inscription.woff2') format('woff2');font-display:swap}
+@font-face{font-family:JXPassage;src:url('/atelier/Passage.woff2') format('woff2');font-display:swap}
+.jx-painted,.jx-painted>img,.jx-painted>canvas{position:absolute;inset:0;width:100%;height:100%}
+.jx-painted img{object-fit:fill}.jx-painted.dialogue img{object-fit:cover;object-position:56% 50%}
+.jx-painted svg{position:absolute;transform:translate(-50%,-78%);fill:currentColor;color:#302a20}
+.jx-painted .ink-skiff{width:clamp(39px,7vw,118px)}.jx-painted .ink-bank{width:clamp(30px,5.4vw,94px)}
+.jx-painted.tide svg{color:#192026}.jx-painted.tide[data-distance=far] .ink-skiff{width:clamp(24px,2.9vw,61px)}
+.jx-settlement{display:none}
+.game-frame.immersive-game:has(.tg-scene:is([data-art=fidelity],[data-art=afterlight]):not([data-mode=du])) {
+ --ink:#f5efdf;--secondary:#ded3be;--brush:#ffce9b;--rule:#bcb4a080;--tg-ink:var(--ink);
+ position:relative;height:100dvh;min-height:0;display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);overflow:hidden;background:#111b20;
+}
+.game-frame:has(.tg-scene:is([data-art=fidelity],[data-art=afterlight]):not([data-mode=du])) {
+ & .tg-scene,& .story-first-workspace{grid-area:1/1;width:100%;height:100%;min-height:0}
+ & .tg-scene{z-index:1}
+ & .story-first-workspace{z-index:2;pointer-events:none;display:grid;grid-template: minmax(0,1fr) auto / minmax(0,1fr);gap:0;align-content:end;padding:0 4% max(9px,1.6dvh);color:var(--ink);background:transparent}
+ & .story-reading,& .story-action-area{pointer-events:auto;z-index:1}
+ & .story-reading{align-self:end;width:min(43%,730px);max-height:24dvh;overflow:auto;padding:0 8px 8px 0}
+ & .story-reading p{font-family:JXPassage,STKaiti,KaiTi,serif;font-size:clamp(17px,1.34vw,23px);line-height:1.62}
+ & .story-action-area{width:100%;max-height:30dvh;align-self:end;overflow:auto;background:none;padding:4px 0 0;gap:2px}
+ & .story-suggestions{gap:5px}
+ & .story-suggestion{border:0;border-bottom:1px solid var(--rule);padding:4px 10px;min-height:42px}
+ & .story-composer{display:grid;grid-template: auto / minmax(0,1fr) auto;gap:12px;align-items:end}
+ & .story-composer label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ & .story-composer textarea{border:0;border-bottom:1px solid var(--rule);resize:vertical;letter-spacing:.09em}
+ & .story-composer .primary,& .story-composer .primary:disabled{background:none;color:var(--ink);border:0;border-bottom:1px solid var(--rule);letter-spacing:.28em}
+ & .story-help{align-self:flex-end}
+ & .story-help summary{min-height:24px}
+ & .tg-vignette{background:linear-gradient(0deg,#090d12 0%,#090d12ed 10%,#090d128a 27%,transparent 45%),linear-gradient(180deg,#10141980,transparent 26%)}
+ & .tg-place{top:9%;bottom:auto;left:4%;padding:0;border:0;background:transparent;color:#fff6de;text-shadow:0 1px 5px #172528}
+ & .tg-place h1{font-size:clamp(29px,2.6vw,46px);letter-spacing:.18em}
+ & .tg-tools{top:2%;bottom:auto;right:4%}
+ & .tg-chrome{top:1%;left:2%;right:clamp(138px,12vw,192px)}
+ & .tg-chrome nav,& .tg-tools>button{background:#1020259c;border:0}
+ & .tg-facts{bottom:44%}
+ & .tg-insets{top:30%;right:4%}
+ & .tg-place{pointer-events:none}
+ & .tg-tools:not(:has(.tg-tools-panel)){height:max-content;bottom:auto}
+ & .tg-tools:has(.tg-tools-panel),& .tg-scene:has(.tg-tools-panel),& .tg-scene:has(.tg-facts){z-index:4}
+ & .jx-settlement{display:flex;width:max-content;max-width:100%;flex-wrap:wrap;gap:1em;font-size:13px;color:var(--secondary);border-top:1px solid var(--rule);padding-top:4px}
+}
+.game-frame:has(.tg-scene[data-shot=silk]:not([data-mode=du])) {
+ & .tg-vignette{background:linear-gradient(0deg,#101922 0%,#17222cee 12%,transparent 22%)}
+ & .tg-place{color:#302a20;text-shadow:none;top:10%}
+ & .tg-time{color:inherit}
+ & .tg-place h1{font-family:JXInscription,STKaiti,serif}
+ & .story-reading{position:absolute;right:4%;top:12%;height:41%;max-height:none;width:auto;max-width:39%;writing-mode:vertical-rl;align-self:start;color:#302a20;--ink:#302a20;--brush:#873d2b;--secondary:#55462f;--rule:#6c593a80}
+ & .story-reading p{margin:0 0 0 .42em;letter-spacing:.09em}
+ & .story-reading .story-prose{width:auto;max-width:none}
+ & .story-action-area{grid-row:2}
+}
+.game-frame:has(.tg-scene[data-shot=silk][data-period=night]) :is(.story-reading,.tg-place){--ink:#eee5cf;--secondary:#ead9b6;--brush:#ffcd98;color:#eee5cf}
+.game-frame:has(.tg-scene[data-shot=tide]) .story-reading{width:min(62%,780px);justify-self:center;text-align:center}
+.game-frame:has(.tg-scene[data-shot=dialogue]) .story-reading{border:0}
+.game-frame:has(.tg-scene[data-place=loc_wangqitai]:is([data-art=fidelity],[data-art=afterlight]):not([data-mode=du])) {
+ & .story-reading{padding:7px 13px;background:linear-gradient(to right,rgba(15,23,26,.94) 0%,rgba(15,23,26,.85) 95%,rgba(15,23,26,.78));color:#fff4dc}
+ & .story-reading :is(.story-turn-kind,small){color:#f2d8a9;opacity:1}
+ & .story-action-area{background:linear-gradient(to bottom,rgba(15,23,26,.84),#10191d 90%)}
+ & .tg-chrome nav button,& .tg-tools>button{background:#172126;color:#f5e8ce;opacity:1}
+}
+.tg-tools-panel>a{font-size:14px;color:#ecd4ae;padding:8px}
+@media (max-width:900px){
+ .game-frame:has(.tg-scene:is([data-art=fidelity],[data-art=afterlight]):not([data-mode=du])){
+  & .story-reading{width:100%;max-height:22dvh}
+  & .tg-stage{bottom:10%;background:#102029}
+  & .tg-vignette{background:linear-gradient(0deg,#101b21 0%,#101b219e 14%,transparent 34%),linear-gradient(180deg,#10192190,transparent 24%)}
+  & .story-first-workspace{background:linear-gradient(0deg,#101b21 0%,#101b21 10%,#101b21b8 20%,transparent 36%);padding-inline:5%}
+  & .tg-place{top:11%;left:5%}
+  & .story-action-area{max-height:26dvh}
+  & .tg-chrome{right:112px}
+  & .tg-tools{right:3%}
+  & .tg-head span{display:none}
+  & .tg-anchor{z-index:2}
+ }
+ .game-frame:has(.tg-scene[data-shot=silk]:not([data-mode=du])) .story-reading{width:auto;max-width:56%;height:29%;top:16%;max-height:none}
+ .game-frame:has(.tg-scene[data-shot=silk]:not([data-mode=du])) .tg-place{top:40%;left:5%}
+}
+@media(max-height:560px){
+ .game-frame.immersive-game:has(.tg-scene:is([data-art=fidelity],[data-art=afterlight]):not([data-mode=du])){height:auto;min-height:100dvh;overflow:visible;grid-template: minmax(185px,46dvh) auto / minmax(0,1fr)}
+ .game-frame:has(.tg-scene:is([data-art=fidelity],[data-art=afterlight]):not([data-mode=du])){
+ & .story-first-workspace{grid-row:2;height:auto;padding:8px 4%;gap:8px;background:#121c21;pointer-events:auto}
+ & .tg-stage{bottom:0}
+ & .story-reading{position:static;width:100%;max-width:100%;height:auto;max-height:8em;writing-mode:horizontal-tb;--ink:#f5efdf;--secondary:#ded3be;color:var(--ink)}
+ & .story-action-area{max-height:none}
+ }
+}
+.jx-painted.portrait {
+  background: linear-gradient(90deg,#161c1c91,transparent 64%),url('/tianguang/fidelity/conversation.webp') left 42% / 340% auto no-repeat,#37342f;
+}
+.jx-painted.portrait .jx-ferryman-study {
+  inset:auto 8% -5% auto;width:min(54%,75vh);height:103%;object-fit:contain;object-position:bottom;
+  filter:drop-shadow(-10px 8px 18px #25232155);
+}
+.tg-scene .jx-portrait-cut {
+  position:absolute;z-index:3;right:5%;top:36%;min-height:44px;padding:6px 14px;
+  border:1px solid #b9a886;background:#172127ed;color:#f4e5c9;font-family:JXPassage,serif;
+}
+.game-frame:has(.jx-portrait-cut:focus-visible) .jx-portrait-cut {outline:3px solid #ffdd8e;outline-offset:3px}
+.jx-painted .ink-current {width:clamp(64px,12vw,204px);color:#e3d8ab;opacity:.9}
+.jx-painted.tide .ink-current {color:#d5c7a9}
+@media(prefers-reduced-motion:no-preference) {
+ .ink-current g {animation:jx-current 4s ease-in-out infinite alternate}
+ @keyframes jx-current {from{transform:translateX(-2px);opacity:.62}to{transform:translateX(4px);opacity:1}}
+}
+@media(max-width:650px) {
+ .jx-painted.portrait .jx-ferryman-study {width:90%;height:84%;right:0;bottom:12%}
+ .tg-scene .jx-portrait-cut {top:24%;right:4%}
+}

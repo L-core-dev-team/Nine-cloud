@@ -1,0 +1,20 @@
+[
+  {
+    "direction": "atlas",
+    "samples": 138,
+    "minimumRatio": 7.037,
+    "failures": 0
+  },
+  {
+    "direction": "fidelity",
+    "samples": 128,
+    "minimumRatio": 7.037,
+    "failures": 0
+  },
+  {
+    "direction": "afterlight",
+    "samples": 128,
+    "minimumRatio": 7.037,
+    "failures": 0
+  }
+]
