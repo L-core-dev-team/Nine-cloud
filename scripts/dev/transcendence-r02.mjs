@@ -14,12 +14,18 @@ import { setTimeout as delay } from 'node:timers/promises';
 
 const root = resolve(import.meta.dirname, '../..');
 const mode = process.argv[2] ?? '--verify';
-assert.ok(['--verify', '--serve', '--integration'].includes(mode), 'Use --verify, --serve or --integration');
+assert.ok(['--verify', '--serve', '--integration', '--probe'].includes(mode), 'Use --verify, --serve, --integration or --probe');
 assert.notEqual(process.env.NODE_ENV, 'production', 'Local candidate only');
 const bin = process.env.JIUXIAO_TEST_PG_BIN;
 assert.ok(bin && isAbsolute(bin), 'JIUXIAO_TEST_PG_BIN must be the absolute directory containing initdb and postgres');
 for (const name of ['initdb', 'postgres']) await access(join(bin, name));
 const out = resolve(process.argv[3] ?? 'test-results/transcendence-r02');
+const probeArgs = process.argv.slice(4);
+if (mode === '--probe') {
+  assert.ok(probeArgs[0] && isAbsolute(probeArgs[0]) && /\.(mjs|cjs|js)$/.test(probeArgs[0]),
+    'A probe requires an absolute local Node script path');
+  await access(probeArgs[0]);
+}
 await mkdir(out, { recursive: true });
 // Do not inherit credentials, production connection settings, feature flags or model providers.
 const env = Object.fromEntries(Object.entries(process.env).filter(([key]) =>
@@ -104,6 +110,10 @@ try {
   await run('pnpm', ['--filter', '@jiuxiao/db', 'db:migrate'], 'migrate', dbEnv);
   if (mode === '--integration') {
     await run('pnpm', ['--filter', '@jiuxiao/api', 'test:integration'], 'integration', dbEnv);
+  } else if (mode === '--probe') {
+    // R03 independent probes use this same owned-database boundary. No external
+    // database URL or caller credentials are forwarded into the child process.
+    await run(process.execPath, probeArgs, 'probe', dbEnv);
   } else {
     const origin = 'http://127.0.0.1:15175', apiOrigin = 'http://127.0.0.1:18745';
     const api = start(process.execPath, ['--import', listenerHook, 'apps/api/dist/index.js'], 'api', {

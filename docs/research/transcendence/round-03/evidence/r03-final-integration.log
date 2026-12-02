@@ -1,0 +1,51 @@
+$ node ../../scripts/assert-test-database.mjs && vitest run src/app.integration.test.ts src/services/account-quota-concurrency.integration.test.ts src/services/story-archive.integration.test.ts src/services/cloud-save-repository.integration.test.ts src/services/entitlement-ledger.integration.test.ts src/services/npc-memory-turn-transaction.integration.test.ts src/services/server-turn.integration.test.ts src/services/email-auth.integration.test.ts src/services/supabase-auth.integration.test.ts src/services/p3-guest-supabase.integration.test.ts src/services/cloud-archive-lifecycle.integration.test.ts src/services/account-lifecycle.integration.test.ts src/services/data-policy.integration.test.ts src/services/runtime-controls.integration.test.ts
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/workspace/scratch/914b19e157a8/Nine-cloud-r03/apps/api[39m
+
+ [32m✓[39m src/services/entitlement-ledger.integration.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 149[2mms[22m[39m
+ [32m✓[39m src/services/data-policy.integration.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 61[2mms[22m[39m
+ [32m✓[39m src/services/cloud-archive-lifecycle.integration.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 96[2mms[22m[39m
+ [32m✓[39m src/services/cloud-save-repository.integration.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 310[2mms[22m[39m
+ [32m✓[39m src/services/account-quota-concurrency.integration.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 181[2mms[22m[39m
+ [32m✓[39m src/app.integration.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+ [32m✓[39m src/services/runtime-controls.integration.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 72[2mms[22m[39m
+[90mstdout[2m | src/services/account-lifecycle.integration.test.ts[2m > [22m[2maccount lifecycle, isolated PostgreSQL only[2m > [22m[2mrequires old and new proof, binds the original session, revokes all sessions after changing email
+[22m[39m{"event":"account_lifecycle_completed","operation":"email_change","operationId":"7bbcc223-37fd-422f-93c2-edd8e2d60513","policyVersion":"synthetic-test-policy","liveDatabaseOnly":true}
+
+[90mstdout[2m | src/services/account-lifecycle.integration.test.ts[2m > [22m[2maccount lifecycle, isolated PostgreSQL only[2m > [22m[2mclose revokes tokens, blocks future login and prevents stale authenticated cloud writes
+[22m[39m{"event":"account_lifecycle_completed","operation":"close","operationId":"313bc5ef-9bfc-4226-b4e1-072c04b6eb85","policyVersion":"synthetic-test-policy","liveDatabaseOnly":true}
+
+[90mstdout[2m | src/services/account-lifecycle.integration.test.ts[2m > [22m[2maccount lifecycle, isolated PostgreSQL only[2m > [22m[2mpermanent deletion removes live account data rather than soft deleting; unrelated account survives
+[22m[39m{"event":"account_lifecycle_completed","operation":"delete","operationId":"1568fe3a-6cb4-4637-8066-14b0c3ab0c08","policyVersion":"synthetic-test-policy","liveDatabaseOnly":true}
+
+ [32m✓[39m src/services/npc-memory-turn-transaction.integration.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 311[2mms[22m[39m
+ [32m✓[39m src/services/p3-guest-supabase.integration.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 193[2mms[22m[39m
+[90mstdout[2m | src/services/account-lifecycle.integration.test.ts[2m > [22m[2maccount lifecycle, isolated PostgreSQL only[2m > [22m[2mrecovers only during the 30-day grace period, erases expired accounts and minimizes audit emails
+[22m[39m{"event":"account_lifecycle_completed","operation":"close","operationId":"97002152-4c76-45a1-b6a6-9718b5a8ac80","policyVersion":"synthetic-test-policy","liveDatabaseOnly":true}
+
+[90mstdout[2m | src/services/account-lifecycle.integration.test.ts[2m > [22m[2maccount lifecycle, isolated PostgreSQL only[2m > [22m[2mrecovers only during the 30-day grace period, erases expired accounts and minimizes audit emails
+[22m[39m{"event":"account_lifecycle_completed","operation":"close","operationId":"e8dcf9f3-2f79-4ae5-9ce4-dc6fab8a3d46","policyVersion":"synthetic-test-policy","liveDatabaseOnly":true}
+
+ [32m✓[39m src/services/supabase-auth.integration.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 104[2mms[22m[39m
+ [32m✓[39m src/services/email-auth.integration.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 458[2mms[22m[39m
+ [32m✓[39m src/services/account-lifecycle.integration.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 483[2mms[22m[39m
+ [32m✓[39m src/services/story-archive.integration.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1977[2mms[22m[39m
+   [32m✓[39m presentation archive on isolated PostgreSQL (synthetic pagination fixture, not author gameplay) [2m(5)[22m
+     [33m[2m✓[22m[39m paginates long Chinese prose under the client byte limit without dropping any revision or text[33m 682[2mms[22m[39m
+[90mstdout[2m | src/services/server-turn.integration.test.ts[2m > [22m[2mServerTurnService on isolated PostgreSQL (synthetic rules only)[2m > [22m[2mper-turn integrity check hashes only the new tail; full audits and head mismatches still catch tampering
+[22m[39m{"eventChainHashing":{"turns":150,"hashedIncremental":485,"hashedIfFullEveryTurn":11175,"fullAudits":3}}
+
+ [32m✓[39m src/services/server-turn.integration.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 4679[2mms[22m[39m
+   [32m✓[39m ServerTurnService on isolated PostgreSQL (synthetic rules only) [2m(9)[22m
+     [33m[2m✓[22m[39m replays a 120-turn persisted game across lost commit replies and service restarts[33m 2068[2mms[22m[39m
+     [33m[2m✓[22m[39m per-turn integrity check hashes only the new tail; full audits and head mismatches still catch tampering[33m 2146[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m14 passed[39m[22m[90m (14)[39m
+[2m      Tests [22m [1m[32m58 passed[39m[22m[90m (58)[39m
+[2m   Start at [22m 02:52:03
+[2m   Duration [22m 6.12s[2m (tests 55%, transform 26%, import 18%, worker 1%)[22m
+
+[2m  Transform [22m [33mtransforming modules took 4.35s[39m[2m · 26% of tracked time, re-done on every run[22m
+[2m            [22m [2mpersist transforms across runs with [22m[33mfsModuleCache: true[39m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#caching-between-reruns[22m
+

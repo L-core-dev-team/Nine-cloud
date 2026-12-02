@@ -1,0 +1,66 @@
+{
+  "format": "transcendence-r03-owned-t1-fixture-v1",
+  "mode": "components",
+  "repo": "/workspace/scratch/914b19e157a8/Nine-cloud-r03",
+  "out": "/workspace/scratch/914b19e157a8/r03-portable-t1-components",
+  "startedAt": "2026-12-02T08:05:17.650Z",
+  "commands": [
+    {
+      "command": [
+        "/workspace/scratch/914b19e157a8/r01-tools/node_modules/@embedded-postgres/linux-x64/native/bin/initdb",
+        "-D",
+        "/workspace/scratch/914b19e157a8/r03-portable-t1-components/pg-bAgP8o/data",
+        "-A",
+        "trust",
+        "-U",
+        "postgres",
+        "--no-locale",
+        "-E",
+        "UTF8"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "scripts/assert-test-database.mjs"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "command": [
+        "pnpm",
+        "--filter",
+        "@jiuxiao/db",
+        "db:migrate"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "scripts/build/t1-authority-ci.mjs"
+      ],
+      "code": 0,
+      "signal": null
+    }
+  ],
+  "status": "PASS",
+  "head": "b6ca59b9e0003203615e504c76c6b8cfd4eb5ac5",
+  "tree": "b02395d4c4136814121cbe17f38a99df57afd04c",
+  "worktreeStatus": "?? docs/research/transcendence/round-03/evidence/r03-02-ferry-clear.jpg\n?? docs/research/transcendence/round-03/evidence/r03-03-rockslide-clear.jpg\n?? docs/research/transcendence/round-03/evidence/r03-checkpoint-secrets.log\n?? docs/research/transcendence/round-03/evidence/r03-clean-build.log\n?? docs/research/transcendence/round-03/evidence/r03-final-identity.json\n?? docs/research/transcendence/round-03/evidence/r03-final-identity.log\n?? docs/research/transcendence/round-03/evidence/r03-final-independent-host.json\n?? docs/research/transcendence/round-03/evidence/r03-final-independent.log\n?? docs/research/transcendence/round-03/evidence/r03-final-integration-host.json\n?? docs/research/transcendence/round-03/evidence/r03-final-integration.log\n?? docs/research/transcendence/round-03/evidence/r03-final-r02-browser-host.json\n?? docs/research/transcendence/round-03/evidence/r03-final-r02-browser.json\n?? docs/research/transcendence/round-03/evidence/r03-final-r02-browser.log\n?? docs/research/transcendence/round-03/evidence/r03-t1-boundary-final.log\n?? docs/research/transcendence/round-03/evidence/r03-t1-components-final.log\n?? docs/research/transcendence/round-03/evidence/r03-t1-final-boundary.json\n?? docs/research/transcendence/round-03/evidence/r03-t1-final-checkpoint.json\n?? docs/research/transcendence/round-03/r03-independent-summary.md\n?? docs/research/transcendence/round-03/r03-independent-url-label-review.md\n?? docs/research/transcendence/round-03/r03-main-implementation-review.md\n?? docs/research/transcendence/round-03/t1-owned-fixture.mjs",
+  "database": {
+    "version": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+    "directory": "/workspace/scratch/914b19e157a8/r03-portable-t1-components/pg-bAgP8o/data",
+    "isolation": "read committed",
+    "owner": "postgres"
+  },
+  "cleanup": {
+    "ownedClusterRemoved": true,
+    "directory": "/workspace/scratch/914b19e157a8/r03-portable-t1-components/pg-bAgP8o"
+  },
+  "completedAt": "2026-12-02T08:05:23.204Z"
+}

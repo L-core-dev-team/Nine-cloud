@@ -1,0 +1,8 @@
+{
+  "retrievedAtUtc": "2026-12-02T08:16:28.378Z",
+  "head": "e6076a79e7f52d87a3cb0a691e266f8d715bae6b",
+  "result": {
+    "workflow_runs": []
+  },
+  "scope": "Connector lists PR-triggered runs from the first page; empty is not a claim of complete remote acceptance."
+}

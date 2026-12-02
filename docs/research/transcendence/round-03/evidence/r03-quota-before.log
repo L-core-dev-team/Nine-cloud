@@ -1,0 +1,128 @@
+Owned PostgreSQL quota experiment; synthetic data only.
+
+COMMAND /workspace/scratch/914b19e157a8/r01-tools/node_modules/@embedded-postgres/linux-x64/native/bin/initdb -D /workspace/scratch/914b19e157a8/r03-quota-pg-cuGEJY/data -A trust -U postgres --no-locale -E UTF8
+The files belonging to this database system will be owned by user "agent".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /workspace/scratch/914b19e157a8/r03-quota-pg-cuGEJY/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default "max_connections" ... 100
+selecting default "shared_buffers" ... 128MB
+selecting default time zone ... America/New_York
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+Success. You can now start the database server using:
+
+    '/workspace/scratch/914b19e157a8/r01-tools/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /workspace/scratch/914b19e157a8/r03-quota-pg-cuGEJY/data -l logfile start
+
+COMMAND_EXIT 0
+
+COMMAND /workspace/scratch/914b19e157a8/r01-tools/node_modules/@embedded-postgres/linux-x64/native/bin/postgres -D /workspace/scratch/914b19e157a8/r03-quota-pg-cuGEJY/data -h 127.0.0.1 -p 37067 -c unix_socket_directories=
+2026-12-02 02:27:55.111 EST [29] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+2026-12-02 02:27:55.111 EST [29] LOG:  listening on IPv4 address "127.0.0.1", port 37067
+2026-12-02 02:27:55.114 EST [32] LOG:  database system was shut down at 2026-12-02 02:27:54 EST
+2026-12-02 02:27:55.117 EST [29] LOG:  database system is ready to accept connections
+DATABASE_IDENTITY {"version":"PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit","directory":"/workspace/scratch/914b19e157a8/r03-quota-pg-cuGEJY/data","isolation":"read committed","owner":"postgres"}
+
+COMMAND /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node scripts/assert-test-database.mjs
+COMMAND_EXIT 0
+
+COMMAND pnpm --filter @jiuxiao/db db:migrate
+$ drizzle-kit migrate
+No config path provided, using default 'drizzle.config.ts'
+Reading config file '/workspace/scratch/914b19e157a8/Nine-cloud-r03/packages/db/drizzle.config.ts'
+Using 'pg' driver for database querying
+[⣷] applying migrations...[2K[1G[⣯] applying migrations...[2K[1G[⣟] applying migrations...[2K[1G[✓] migrations applied successfully!COMMAND_EXIT 0
+
+COMMAND pnpm exec vitest run apps/api/src/services/account-quota-concurrency.integration.test.ts
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/workspace/scratch/914b19e157a8/Nine-cloud-r03[39m
+
+2026-12-02 02:28:00.099 EST [137] ERROR:  deadlock detected
+2026-12-02 02:28:00.099 EST [137] DETAIL:  Process 137 waits for ShareLock on transaction 755; blocked by process 138.
+	Process 138 waits for ShareLock on transaction 756; blocked by process 137.
+	Process 137: WITH live_account AS (SELECT id FROM auth_accounts WHERE id=$2 AND closed_at IS NULL FOR KEY SHARE) UPDATE game_saves
+	       SET revision = $4, schema_version = $5, canon_version = $6, canon_artifact_hash = $7, rule_version = $8,
+	             memory_policy_version = $9, memory_mode = $10, memory_policy = $11::jsonb,
+	             branch_id = $12, parent_branch_id = $13, fork_revision = $14, created_policy_version = $15,
+	             source_migration_id = $16, snapshot = $17::jsonb, updated_at = now()
+	       WHERE id = $1 AND owner_id = $2 AND revision = $3 AND EXISTS (SELECT 1 FROM live_account) AND NOT EXISTS (SELECT 1 FROM cloud_archive_trash t WHERE t.save_id = game_saves.id)
+	Process 138: SELECT id FROM game_saves WHERE owner_id=$1 ORDER BY id FOR UPDATE
+2026-12-02 02:28:00.099 EST [137] HINT:  See server log for query details.
+2026-12-02 02:28:00.099 EST [137] CONTEXT:  while locking tuple (0,3) in relation "auth_accounts"
+2026-12-02 02:28:00.099 EST [137] STATEMENT:  WITH live_account AS (SELECT id FROM auth_accounts WHERE id=$2 AND closed_at IS NULL FOR KEY SHARE) UPDATE game_saves
+	       SET revision = $4, schema_version = $5, canon_version = $6, canon_artifact_hash = $7, rule_version = $8,
+	             memory_policy_version = $9, memory_mode = $10, memory_policy = $11::jsonb,
+	             branch_id = $12, parent_branch_id = $13, fork_revision = $14, created_policy_version = $15,
+	             source_migration_id = $16, snapshot = $17::jsonb, updated_at = now()
+	       WHERE id = $1 AND owner_id = $2 AND revision = $3 AND EXISTS (SELECT 1 FROM live_account) AND NOT EXISTS (SELECT 1 FROM cloud_archive_trash t WHERE t.save_id = game_saves.id)
+ [31m❯[39m apps/api/src/services/account-quota-concurrency.integration.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[33m 1171[2mms[22m[39m
+   [31m❯[39m account quota across archive and rules writers (isolated PostgreSQL) [2m(3)[22m
+[31m     [31m×[31m keeps the shared byte quota when archive reads usage first[39m[32m 78[2mms[22m[39m
+[31m     [31m×[31m keeps the shared byte quota when turn reads usage first[39m[32m 31[2mms[22m[39m
+[31m     [31m×[31m orders live-account and save locks consistently with account lifecycle operations[39m[33m 1041[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 3 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m apps/api/src/services/account-quota-concurrency.integration.test.ts[2m > [22maccount quota across archive and rules writers (isolated PostgreSQL)[2m > [22mkeeps the shared byte quota when archive reads usage first
+[41m[1m FAIL [22m[49m apps/api/src/services/account-quota-concurrency.integration.test.ts[2m > [22maccount quota across archive and rules writers (isolated PostgreSQL)[2m > [22mkeeps the shared byte quota when turn reads usage first
+[31m[1mAssertionError[22m: expected 1999 to be less than or equal to 1642[39m
+[36m [2m❯[22m apps/api/src/services/account-quota-concurrency.integration.test.ts:[2m157:19[22m[39m
+    [90m155|[39m     const outcomes = await Promise.all([firstOperation.result, secondO…
+    [90m156|[39m     const usage = Number((await pool.query('SELECT sum(octet_length(sn…
+    [90m157|[39m     expect(usage).toBeLessThanOrEqual(totalBytes);
+    [90m   |[39m                   [31m^[39m
+    [90m158|[39m     expect(outcomes.filter(result => result.status === 'fulfilled')).t…
+    [90m159|[39m     const rejected = outcomes.filter(result => result.status === 'reje…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m apps/api/src/services/account-quota-concurrency.integration.test.ts[2m > [22maccount quota across archive and rules writers (isolated PostgreSQL)[2m > [22morders live-account and save locks consistently with account lifecycle operations
+[31m[1mAssertionError[22m: expected { status: 'rejected', …(1) } to match object { status: 'fulfilled', …(1) }
+(19 matching properties omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "status": "fulfilled",[39m
+[32m-   "value": {[39m
+[32m-     "kind": "updated",[39m
+[32m-   },[39m
+[31m+   "status": "rejected",[39m
+[2m  }[22m
+
+[36m [2m❯[22m apps/api/src/services/account-quota-concurrency.integration.test.ts:[2m189:20[22m[39m
+    [90m187|[39m     const result = await operation!.result;
+    [90m188|[39m     expect(lifecycleLock?.status).toBe('fulfilled');
+    [90m189|[39m     expect(result).toMatchObject({ status: 'fulfilled', value: { kind:…
+    [90m   |[39m                    [31m^[39m
+    [90m190|[39m   }, 10_000);
+    [90m191|[39m });
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[90m (3)[39m
+[2m   Start at [22m 02:27:58
+[2m   Duration [22m 1.70s[2m (tests 74%, transform 17%, import 9%)[22m
+
+COMMAND_EXIT 1
+2026-12-02 02:28:00.212 EST [29] LOG:  received fast shutdown request
+2026-12-02 02:28:00.216 EST [29] LOG:  aborting any active transactions
+2026-12-02 02:28:00.217 EST [29] LOG:  background worker "logical replication launcher" (PID 35) exited with exit code 1
+2026-12-02 02:28:00.217 EST [30] LOG:  shutting down
+2026-12-02 02:28:00.218 EST [30] LOG:  checkpoint starting: shutdown immediate
+2026-12-02 02:28:00.384 EST [30] LOG:  checkpoint complete: wrote 1066 buffers (6.5%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.033 s, sync=0.131 s, total=0.167 s; sync files=496, longest=0.013 s, average=0.001 s; distance=5545 kB, estimate=5545 kB; lsn=0/1A729F8, redo lsn=0/1A729F8
+2026-12-02 02:28:00.388 EST [29] LOG:  database system is shut down
+OWNED_CLUSTER_REMOVED

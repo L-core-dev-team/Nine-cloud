@@ -1,0 +1,209 @@
+{
+  "probe": "r03-independent-real-pg-v12-integration",
+  "identity": {
+    "repository": "/workspace/scratch/914b19e157a8/Nine-cloud-r03",
+    "head": "b6ca59b9e0003203615e504c76c6b8cfd4eb5ac5",
+    "tree": "b02395d4c4136814121cbe17f38a99df57afd04c",
+    "runtimeFiles": {
+      "apps/api/src/services/account-save-lock.ts": "6fde51856941c7033d87da682aada2918cff582d8fed36aec6f63a1950692ef9",
+      "apps/api/src/services/postgres-cloud-save-repository.ts": "11e54ed36c4b29566e420b85c9c13164e127f981b64165c5f146239dd5d1044c",
+      "apps/api/src/services/postgres-server-turn.ts": "bf3f3f7b08a733a5bec2d45667f48a02cf03327cadc1f3d2f0f494794a9b6d6e",
+      "apps/api/src/services/npc-memory-turn-transaction.ts": "ac7176324291f6acde35f801117b9401b8a3e237d677080d69f0298b564f38df",
+      "apps/api/src/services/server-turn.ts": "29a2de0396ffced3cffdb851a23395226522170f147731ff8944aa5d2662fffe",
+      "apps/api/src/services/prologue-v12-review-plugin.ts": "4783265fe8a7d5bf2f8d8d32d363eb911a6676701cfb5e3db7551d73348a56fe",
+      "apps/api/src/services/prologue-v12-observation.ts": "124b33c0acb4e7b26a7334ad54e6c89d9d12ef352b9efa5965654a3b12042751",
+      "apps/api/src/services/account-lifecycle.ts": "436de3d23a91c9e6a1fa5178240bdcbec5cd48d695a1b9caebf86f169384fce0",
+      "apps/api/src/services/story-archive.ts": "ecda44661d6016d6f450304322c44c108b790ab6dfcc0442bc1ab8355b7a6d73",
+      "apps/api/dist/services/account-save-lock.js": "74d89e0623645f6545826166a3047da7199e430fe881b5c5db0e5e4a8ff90a85",
+      "apps/api/dist/services/postgres-cloud-save-repository.js": "e6a3db374fafa85d467eb50658291d14cedc257f3e756a6a29ff698500572c83",
+      "apps/api/dist/services/postgres-server-turn.js": "ebf8e2dd45e5bf07dede1944c5e722ddac491ee63de0de5a57cc0ad96519dbc8",
+      "apps/api/dist/services/npc-memory-turn-transaction.js": "8513bbdd82d04a775d910b1288a37d6086647922efcd3c821e0502cd01ba7783",
+      "apps/api/dist/services/server-turn.js": "e9d541d4397377976b1ebc9b83b144f58de77fe9e46430a94a6a471aab4d7cf4",
+      "apps/api/dist/services/prologue-v12-review-plugin.js": "fc9363fc3144d6b77c422073f31577624e64365506c774820c0b54a9e39176ba",
+      "apps/api/dist/services/prologue-v12-observation.js": "549d3794f088f4c1ef797f40faf51b036b3ef9e513382f9a387f6bab26f25886",
+      "apps/api/dist/services/account-lifecycle.js": "06c5835c6ab72696bb13bbe849dd7a8efde82813cc422ba64cfe80cece23ea2e",
+      "apps/api/dist/services/story-archive.js": "fbe989160d4ef8455fa09ddfff7c184e76d8a4f51652c876446655e7bbfccf43"
+    }
+  },
+  "postgres": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+  "scope": "Real PostgreSQL, actual v1.2 rules/ServerTurnService, archive-only service, account lifecycle, NPC memory transaction, deterministic StoryArchive; controlled after-query/render barriers; no HTTP/browser/T1/external model or mail",
+  "tested": 5,
+  "passed": 5,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Q: real v1.2 scan and archive, archive reads usage first",
+      "status": "PASS",
+      "evidence": {
+        "schedule": {
+          "blockedByFirst": true,
+          "waitEvent": "advisory"
+        },
+        "otherOwnerCompletedBeforeRelease": true,
+        "quota": {
+          "base": 1678,
+          "actualScanGrowth": 126,
+          "archiveBytes": 6211,
+          "limit": 7952,
+          "finalBytes": 7889
+        },
+        "outcomes": [
+          {
+            "status": "fulfilled",
+            "result": "created",
+            "duplicate": null,
+            "revision": null
+          },
+          {
+            "status": "rejected",
+            "error": "CLOUD_QUOTA_EXCEEDED",
+            "sqlstate": null
+          }
+        ],
+        "gameplay": {
+          "revision": 0,
+          "requests": 0,
+          "events": 0,
+          "observations": 0,
+          "supersessions": 0,
+          "stories": 0,
+          "journal_revision": null
+        }
+      }
+    },
+    {
+      "name": "Q: real v1.2 scan and archive, turn reads usage first",
+      "status": "PASS",
+      "evidence": {
+        "schedule": {
+          "blockedByFirst": true,
+          "waitEvent": "advisory"
+        },
+        "otherOwnerCompletedBeforeRelease": true,
+        "quota": {
+          "base": 1678,
+          "actualScanGrowth": 126,
+          "archiveBytes": 6211,
+          "limit": 7952,
+          "finalBytes": 1804
+        },
+        "outcomes": [
+          {
+            "status": "fulfilled",
+            "result": "accepted",
+            "duplicate": false,
+            "revision": 1
+          },
+          {
+            "status": "rejected",
+            "error": "CAPACITY_EXCEEDED",
+            "sqlstate": null
+          }
+        ],
+        "gameplay": {
+          "revision": 1,
+          "requests": 1,
+          "events": 1,
+          "observations": 0,
+          "supersessions": 0,
+          "stories": 0,
+          "journal_revision": 1
+        }
+      }
+    },
+    {
+      "name": "D: actual verified account deletion competes with archive-only replacement",
+      "status": "PASS",
+      "evidence": {
+        "schedule": {
+          "blockedByFirst": true,
+          "waitEvent": "transactionid"
+        },
+        "outcomes": [
+          {
+            "status": "fulfilled",
+            "result": "updated",
+            "duplicate": null,
+            "revision": null
+          },
+          {
+            "status": "fulfilled",
+            "result": "account_deleted",
+            "duplicate": null,
+            "revision": null
+          }
+        ],
+        "remainingAccount": 0,
+        "remainingSaves": 0
+      }
+    },
+    {
+      "name": "A: cancel a real NPC-memory turn after SQL writes, then retry/idempotency/rejection",
+      "status": "PASS",
+      "evidence": {
+        "cancelled": {
+          "status": "rejected",
+          "error": "TURN_CANCELLED_BEFORE_COMMIT",
+          "sqlstate": null
+        },
+        "before": {
+          "revision": 1,
+          "requests": 1,
+          "events": 1,
+          "observations": 0,
+          "supersessions": 0,
+          "stories": 0,
+          "journal_revision": 1
+        },
+        "afterRetry": {
+          "revision": 2,
+          "requests": 2,
+          "events": 2,
+          "observations": 1,
+          "supersessions": 0,
+          "stories": 0,
+          "journal_revision": 2
+        },
+        "afterRejection": {
+          "revision": 2,
+          "requests": 3,
+          "events": 2,
+          "observations": 1,
+          "supersessions": 0,
+          "stories": 0,
+          "journal_revision": 2
+        },
+        "ownerLockReleased": true
+      }
+    },
+    {
+      "name": "S: actual delayed deterministic story write stays historical while v1.2 turns continue",
+      "status": "PASS",
+      "evidence": {
+        "newRevisionBeforeOldBody": 4,
+        "storyRevisions": [
+          1,
+          4
+        ],
+        "currentCondition": "ferry_clear",
+        "gameplay": {
+          "revision": 4,
+          "requests": 4,
+          "events": 5,
+          "observations": 0,
+          "supersessions": 0,
+          "stories": 2,
+          "journal_revision": 4
+        }
+      }
+    }
+  ],
+  "notRun": [
+    "production",
+    "T1 plus v1.2 (entry refused)",
+    "ambiguous COMMIT transport failure",
+    "browser",
+    "real mail",
+    "human experience"
+  ]
+}

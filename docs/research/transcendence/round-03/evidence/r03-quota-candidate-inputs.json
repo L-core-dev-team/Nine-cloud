@@ -1,0 +1,50 @@
+{
+  "kind": "R03 quota forward port tested inputs",
+  "baseCommit": "7e4d7ae1d2a7bd2eb65b597910e344fee1ee23cd",
+  "sourcePatchCommit": "35600aa4198831131b4f17d28174569038f89667",
+  "files": [
+    {
+      "path": "apps/api/src/services/account-save-lock.ts",
+      "sha256": "6fde51856941c7033d87da682aada2918cff582d8fed36aec6f63a1950692ef9"
+    },
+    {
+      "path": "apps/api/src/services/npc-memory-turn-transaction.ts",
+      "sha256": "ac7176324291f6acde35f801117b9401b8a3e237d677080d69f0298b564f38df"
+    },
+    {
+      "path": "apps/api/src/services/postgres-cloud-save-repository.ts",
+      "sha256": "11e54ed36c4b29566e420b85c9c13164e127f981b64165c5f146239dd5d1044c"
+    },
+    {
+      "path": "apps/api/src/services/account-quota-concurrency.integration.test.ts",
+      "sha256": "f7aa5f8695903e57a23618f0aeed5cdeeb559621564cde3b87f8fb3d3d6abe2b"
+    },
+    {
+      "path": "apps/api/package.json",
+      "sha256": "8704d8f5ae092ae3044a4432512d92fd6021efead5fbdb930831aa52e18d0980"
+    }
+  ],
+  "validation": {
+    "postgres": "17.12",
+    "transactionIsolation": "read committed",
+    "regressionsBefore": {
+      "failed": 3,
+      "passed": 0
+    },
+    "regressionsAfter": {
+      "failed": 0,
+      "passed": 3
+    },
+    "selectedIntegrationIncludingRegressions": {
+      "passed": 30,
+      "files": 7,
+      "skipped": 0
+    },
+    "apiTypecheck": "PASS",
+    "notes": [
+      "R02 commit-cancellation, narrative registration and ambiguous-COMMIT recovery retained.",
+      "The initial database-name guard failure occurred before any tests and is not counted as a product regression.",
+      "Independent review and final workspace gates are reported separately."
+    ]
+  }
+}

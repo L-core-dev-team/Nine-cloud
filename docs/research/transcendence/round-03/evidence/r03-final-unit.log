@@ -1,0 +1,167 @@
+$ node scripts/p1-frozen-rules.mjs --check && pnpm --filter @jiuxiao/domain build && pnpm --filter @jiuxiao/scene... build && node work/core-regression.cjs && pnpm -r --filter=!@jiuxiao/scene-studio --filter=!@jiuxiao/scene-gate test
+prologue-v1 frozen files unchanged (14 files, sha256:6bc7b69dfb0b4375e67add179c4a6d718b331066bd49bea7ef5f324b1117eab1).
+$ tsc -p tsconfig.json
+Scope: 2 of 11 workspace projects
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+PASS 预先取消时零请求、零草稿写入
+PASS 草稿保存期间取消不返回可提交状态
+PASS 刷新后复用已整理回复，零额外请求
+PASS 整理响应保存失败仍保留原文和待行动
+PASS 十回合模拟推进，每轮导出导入，六轮记忆归档
+PASS 原始回复随待处理存档完整导入导出
+PASS NPC部分关系更新保留其余关系及人物资料
+PASS 拒绝越界关系后保留旧值且不改写原始提案
+PASS 关系更新经过存档导入导出保持一致
+PASS 无效存档库不能覆盖原存档
+PASS 导入拒绝重复事件及已提交的待处理行动
+PASS 三十回合持久化、刷新、导入、跨档案周期
+PASS 损坏配置字段不再导致首页状态检查崩溃
+PASS 错误配置结构显示可识别错误
+PASS 个人预设使用作者确认的主模型名称
+PASS 中文死亡标记不能通过英文属性绕过
+PASS 英文死亡标记不能通过中文属性绕过
+PASS 导入拒绝字符串 GM 标记但兼容旧版缺省值
+PASS 模型不得把主角保留 ID 当作新 NPC
+PASS 旧标签页不能覆盖另一标签页刚保存的进度
+PASS 本标签页连续保存及原始格式存档可正常续写
+PASS 真实临江仙旧HTML迁移角色、人物、物品和记忆
+PASS 旧HTML正文提取不混入面板与行动建议
+PASS 旧HTML注释和脚本不能伪造迁移分区
+PASS 空文件和畸形旧JSON不会伪装成成功导入
+PASS 原生JSON拒绝空白ID、保留ID人物及畸形扩展字段
+PASS 合法补充资料与档案审阅可完整往返
+PASS 冲突后只载入磁盘最新版且不合并旧标签页内容
+28/28 core regressions passed
+PASS Base URL与完整地址兼容
+PASS 拒绝URL携带密钥与非HTTP协议
+PASS 普通回合仅调用剧情和状态岗位
+PASS 重要剧情导演失败回退主剧情
+PASS 高级导演失败后普通导演接管
+PASS 状态模型失败由主模型提取状态
+PASS 双重状态失败保留正文且不推进世界
+PASS 重试未结算正文不重新生成剧情
+PASS 单AI模式一次返回完整回合且存档通用
+PASS 模式切换后仍可恢复未结算正文
+PASS 主模型失败不会创建正文或状态
+PASS 取消不会触发辅助模型回退
+PASS 拒绝非法字段同时保留正文与合法地点
+PASS 越界关系和未经授权复活不写入
+PASS 世界事件去重，伏笔更新可兼容导入
+PASS 档案只在周期调用，建议不删除记忆
+PASS 档案失败不抛错也不更改已结算回合
+PASS 调用器读取真实usage并隐藏认证头
+PASS HTTP错误可区分且服务端回显密钥脱敏
+PASS 缺少usage不伪造零tokens
+PASS 被截断响应拒绝提交
+PASS 非法状态JSON触发备用结算
+PASS 导演方案格式异常时不阻止正文
+PASS 未结算正文及待行动可导出再导入
+PASS 每岗位使用独立提示词
+PASS 无AI配置不可发出调用
+PASS 提供商超时有明确错误并停止请求
+PASS 未知上下文用量不会变成价格或估算费用
+PASS 未知人物引用只拒绝对应条目
+PASS 允许事件引用本轮合法新增NPC
+PASS 已拒绝的NPC不能被伏笔引用
+PASS 旧世界事件不能通过同ID被改写
+PASS 被截断回复仍统计提供商报告的usage
+PASS 提供商负数用量按未知处理
+PASS JSON BOM和标准文本保持原值
+PASS 围栏前后说明文字
+PASS 说明文字包裹嵌套JSON
+PASS 修复字符串内真实换行和制表符
+PASS 修复对象数组尾逗号且不改变正文
+PASS 拒绝多个不同根对象
+PASS 拒绝截断根对象而不提取内部状态
+PASS 拒绝根数组且不提取其子对象
+PASS 拒绝嵌套危险键
+PASS 拒绝JS执行表达式
+PASS 普通文本中的键名引用不误判
+PASS 单模型兼容响应完成提交且只调用一次
+PASS 纯文本回复只整理一次并保留原文
+PASS 整理失败不提交状态且保留两次响应
+PASS 重试复用已保存原文不重写场景
+PASS 单模型正文有效但缺状态时独立结算
+PASS 原文保存失败停止后续模型调用
+PASS 截断文本保留但不整理不结算
+PASS content文本块兼容
+PASS 原文脱敏不截断正文
+
+54/54 通过
+Scope: 8 of 11 workspace projects
+packages/content test$ vitest run src
+packages/contracts test$ vitest run
+packages/world test$ vitest run src
+packages/contracts test:  RUN  v5.0.3 /workspace/scratch/914b19e157a8/Nine-cloud-r03/packages/contracts
+packages/world test:  RUN  v5.0.3 /workspace/scratch/914b19e157a8/Nine-cloud-r03/packages/world
+packages/content test:  RUN  v5.0.3 /workspace/scratch/914b19e157a8/Nine-cloud-r03/packages/content
+packages/contracts test:  Test Files  3 passed (3)
+packages/contracts test:       Tests  19 passed (19)
+packages/contracts test:    Start at  02:47:48
+packages/contracts test:    Duration  771ms (transform 47%, import 44%, tests 6%, worker 2%)
+packages/contracts test: Done
+packages/domain test$ vitest run
+packages/world test:  Test Files  5 passed (5)
+packages/world test:       Tests  37 passed (37)
+packages/world test:    Start at  02:47:48
+packages/world test:    Duration  803ms (transform 49%, import 27%, tests 20%, worker 4%)
+packages/world test: Done
+packages/scene test$ vitest run src
+packages/content test:  Test Files  7 passed (7)
+packages/content test:       Tests  27 passed (27)
+packages/content test:    Start at  02:47:48
+packages/content test:    Duration  955ms (transform 49%, tests 25%, import 23%, worker 3%)
+packages/content test: Done
+packages/domain test:  RUN  v5.0.3 /workspace/scratch/914b19e157a8/Nine-cloud-r03/packages/domain
+packages/scene test:  RUN  v5.0.3 /workspace/scratch/914b19e157a8/Nine-cloud-r03/packages/scene
+packages/scene test:  Test Files  1 passed (1)
+packages/scene test:       Tests  5 passed (5)
+packages/scene test:    Start at  02:47:50
+packages/scene test:    Duration  337ms (transform 70%, import 18%, tests 9%, worker 2%)
+packages/scene test: Done
+packages/domain test:  Test Files  12 passed (12)
+packages/domain test:       Tests  142 passed (142)
+packages/domain test:    Start at  02:47:49
+packages/domain test:    Duration  874ms (transform 48%, import 34%, tests 16%, worker 2%)
+packages/domain test: Done
+apps/api test$ node --test ../../scripts/assert-test-database.test.mjs && vitest run
+apps/web test$ vitest run
+apps/web test:  RUN  v5.0.3 /workspace/scratch/914b19e157a8/Nine-cloud-r03/apps/web
+apps/api test: ▶ requires a PostgreSQL integration database and rejects other protocols
+apps/api test:   ✔ missing URL fails with a non-secret diagnostic (57.459385ms)
+apps/api test:   ✔ non-PostgreSQL URL is rejected (54.808381ms)
+apps/api test:   ✔ PostgreSQL URL without a database is rejected (69.526825ms)
+apps/api test:   ✔ database without the project test prefix is rejected (59.691114ms)
+apps/api test:   ✔ encoded path separators cannot smuggle a different database name (81.303655ms)
+apps/api test:   ✔ production hostnames are refused by name (497.106927ms)
+apps/api test:   ✔ non-loopback hosts are refused (725.251039ms)
+apps/api test:   ✔ connection options cannot override the guarded database target (341.564687ms)
+apps/api test:   ✔ libpq environment address and malformed input cannot be used (197.998627ms)
+apps/api test:   ✔ loopback hosts used by CI and local containers pass (376.14916ms)
+apps/api test:   ✔ valid PostgreSQL URL passes without printing credentials (59.796ms)
+apps/api test: ✔ requires a PostgreSQL integration database and rejects other protocols (2524.750691ms)
+apps/api test: ℹ tests 12
+apps/api test: ℹ suites 0
+apps/api test: ℹ pass 12
+apps/api test: ℹ fail 0
+apps/api test: ℹ cancelled 0
+apps/api test: ℹ skipped 0
+apps/api test: ℹ todo 0
+apps/api test: ℹ duration_ms 2623.981739
+apps/web test:  Test Files  47 passed (47)
+apps/web test:       Tests  338 passed (338)
+apps/web test:    Start at  02:47:51
+apps/web test:    Duration  2.42s (transform 50%, import 31%, tests 16%, worker 3%)
+apps/web test:   Transform  transforming modules took 4.61s · 50% of tracked time, re-done on every run
+apps/web test:              persist transforms across runs with fsModuleCache: true
+apps/web test:              learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+apps/web test: Done
+apps/api test:  RUN  v5.0.3 /workspace/scratch/914b19e157a8/Nine-cloud-r03/apps/api
+apps/api test:  Test Files  58 passed | 19 skipped (77)
+apps/api test:       Tests  532 passed | 109 skipped (641)
+apps/api test:    Start at  02:47:54
+apps/api test:    Duration  7.69s (import 52%, tests 27%, transform 20%, worker 1%)
+apps/api test:     Isolate  77 workers spawned · ~210ms startup each (spawn + environment, per file)
+apps/api test:              at least ~1.81s faster with isolate: false — reuses workers across files instead of one per file
+apps/api test: Done

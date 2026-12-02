@@ -7,6 +7,7 @@ import { P1_REVIEW_RULE_APPROVAL } from './p1-review-rule-approval.js';
 import { evaluateP1ReviewSemanticGate } from './p1-review-semantic-gate.js';
 import { loadTurnPlugin } from './turn-runtime.js';
 import p1ProloguePlugin, { P1_RULE_SEMANTIC_INPUTS } from './p1-prologue-plugin.js';
+import { TRANSCENDENCE_R03_ENGINEERING_IDENTITY } from './transcendence-r03-identity.js';
 
 describe('P1 semantic review approval gate', () => {
   it('keeps the reviewed bundle independent of the lockfile and drift-labelled as a byte diagnostic', () => {
@@ -34,13 +35,15 @@ describe('P1 semantic review approval gate', () => {
       .toBe('sha256:94c57793bfde874469b81c1d97c914ab5591d628631564679f07d7e3aef83735');
   });
 
-  it('accepts the co-signed semantic candidate when only historical byte pins drift', async () => {
+  it('loads the separately identified engineering candidate without inheriting a historical signature', async () => {
     const path = fileURLToPath(new URL('./p1-prologue-plugin.js', import.meta.url));
     const log = vi.spyOn(console, 'info').mockImplementation(() => undefined);
     try {
       const plugin = await loadTurnPlugin(path);
       expect(plugin).toBeDefined();
-      expect(log).toHaveBeenCalledWith(expect.stringContaining('P1_REVIEW_RULE_BYTE_DRIFT_SEMANTICS_MATCH'));
+      expect(plugin!.reviewApproval).toBeUndefined();
+      expect(plugin!.engineeringIdentity).toEqual(TRANSCENDENCE_R03_ENGINEERING_IDENTITY);
+      expect(log).toHaveBeenCalledWith(expect.stringContaining('transcendence_engineering_candidate_loaded'));
     } finally {
       log.mockRestore();
     }

@@ -9,7 +9,7 @@ import { PROLOGUE_V1_ACTION_TEMPLATES } from '@jiuxiao/domain/nlu/prologue-v1-fi
 import { assertP1SaveMemoryPolicy } from './p1-memory-policy.js';
 import { createP1NluRuntime } from './p1-nlu-runtime.js';
 import { P1_REVIEW_RULE_APPROVAL } from './p1-review-rule-approval.js';
-import type { TurnPlugin } from './turn-runtime.js';
+import { matchesHistoricalP1ReviewPlugin, matchesTranscendenceR03Identity, type TurnPlugin } from './turn-runtime.js';
 
 const normalDependencies = {
   mechanics: PROLOGUE_V1,
@@ -33,8 +33,14 @@ const wardedModule = createPrologueV1RuleModule({
 });
 
 export function createPrologueV11ReviewPlugin(basePlugin: TurnPlugin): TurnPlugin {
+  // Preserve the original historical factory input while admitting only the
+  // separately pinned integrated engineering base. Mixed identities fail closed.
+  const historicalBase = basePlugin.engineeringIdentity === undefined &&
+    matchesHistoricalP1ReviewPlugin(basePlugin);
+  const engineeringBase = basePlugin.reviewApproval === undefined &&
+    matchesTranscendenceR03Identity(basePlugin.engineeringIdentity);
   if (process.env.NODE_ENV === 'production' || !basePlugin.rules ||
-      basePlugin.reviewApproval?.scope !== P1_REVIEW_RULE_APPROVAL.scope ||
+      (!historicalBase && !engineeringBase) ||
       basePlugin.rules.ruleVersion !== P1_REVIEW_RULE_APPROVAL.ruleVersion ||
       basePlugin.rules.canonVersion !== P1_REVIEW_RULE_APPROVAL.canonVersion ||
       basePlugin.rules.memoryPolicyVersion !== P1_REVIEW_RULE_APPROVAL.memoryPolicyVersion) {
@@ -54,6 +60,7 @@ export function createPrologueV11ReviewPlugin(basePlugin: TurnPlugin): TurnPlugi
     templates: PROLOGUE_V1_ACTION_TEMPLATES,
   });
   return {
+    ...(engineeringBase ? { engineeringIdentity: basePlugin.engineeringIdentity! } : {}),
     initialState,
     grantsForEvent,
     policyForNpc,

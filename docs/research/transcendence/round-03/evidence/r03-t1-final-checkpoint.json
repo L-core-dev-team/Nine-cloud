@@ -1,0 +1,160 @@
+{
+  "format": "transcendence-r03-fixed-t1-v1",
+  "startedAt": "2026-12-02T07:50:56.225Z",
+  "cwd": "/workspace/scratch/914b19e157a8/Nine-cloud-r03",
+  "headBefore": "b6ca59b9e0003203615e504c76c6b8cfd4eb5ac5",
+  "treeBefore": "b02395d4c4136814121cbe17f38a99df57afd04c",
+  "cleanBefore": true,
+  "runner": "/workspace/scratch/914b19e157a8/r03-t1-run.mjs",
+  "steps": [
+    {
+      "mode": "components",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/scratch/914b19e157a8/r03-t1-run.mjs",
+        "/workspace/scratch/914b19e157a8/r03-t1-components-final.log",
+        "components"
+      ],
+      "startedAt": "2026-12-02T07:50:56.226Z",
+      "log": "/workspace/scratch/914b19e157a8/r03-t1-components-final.log",
+      "exitCode": 0,
+      "signal": null,
+      "completedAt": "2026-12-02T07:51:07.274Z",
+      "ownedClusterRemoved": true,
+      "database": {
+        "version": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+        "directory": "/workspace/scratch/914b19e157a8/r03-t1-pg-yOtkG5/data",
+        "isolation": "read committed",
+        "owner": "postgres"
+      },
+      "clusterDirectoryAbsent": true,
+      "logSha256": "d7c80e2bc746790a938d41924f47ce6bbe9cda186cd2c50c9789983ce5a267e5",
+      "tests": {
+        "passed": 12,
+        "total": 12
+      }
+    },
+    {
+      "mode": "boundary",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/scratch/914b19e157a8/r03-t1-run.mjs",
+        "/workspace/scratch/914b19e157a8/r03-t1-boundary-final.log",
+        "boundary",
+        "/workspace/scratch/914b19e157a8/r03-t1-boundary-final-evidence"
+      ],
+      "startedAt": "2026-12-02T07:51:07.277Z",
+      "log": "/workspace/scratch/914b19e157a8/r03-t1-boundary-final.log",
+      "exitCode": 0,
+      "signal": null,
+      "completedAt": "2026-12-02T07:51:21.652Z",
+      "ownedClusterRemoved": true,
+      "database": {
+        "version": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+        "directory": "/workspace/scratch/914b19e157a8/r03-t1-pg-0Q4OkS/data",
+        "isolation": "read committed",
+        "owner": "postgres"
+      },
+      "clusterDirectoryAbsent": true,
+      "logSha256": "df1b2359219739db58d25cd9f9ab8ef8c1ca1f0773a1cedf8e2f662ba6c5f055",
+      "boundaryEvidence": "/workspace/scratch/914b19e157a8/r03-t1-boundary-final-evidence/r03-admission-boundary.json",
+      "boundary": {
+        "scope": "R03_T1_ADMISSION_BOUNDARY",
+        "mode": "r03-boundary",
+        "source": {
+          "engineeringCandidate": {
+            "event": "transcendence_engineering_candidate_loaded",
+            "scope": "transcendence-r03-integrated-runtime",
+            "kind": "engineering-reviewed-nonproduction-candidate",
+            "authority": "project-transcendence-round-03-user-authorization",
+            "sourceSha256": "sha256:9ddec0bb5d0afc255997c701e204e76b3420f83461edaed1e813ca92c0d669c3",
+            "semanticSha256": "sha256:cb25373b488824cc46f37ff16dbf94182eefa48a030cacee69042e2dbfe9aede",
+            "historicalRuleScope": "p1-review-candidate-v1",
+            "bundlePinMatches": true,
+            "pluginSourcePinMatches": false
+          },
+          "historicalApproval": {
+            "format": "jiuxiao-preview-rule-approval-v2",
+            "scope": "jiuxiao-preview-1",
+            "ruleVersion": "prologue-v1-candidate-20261005",
+            "canonVersion": "prologue-canon-candidate-20261005",
+            "memoryPolicyVersion": "p1-memory-policy-v1",
+            "semanticSha256": "sha256:f305b8cf1d5dad46ce7197f9f5fea85b50cc2c9193a8eb2301dc6f18d55c352e",
+            "pluginSha256": "sha256:836a216fdd1f84ada501c4064c9d747ce0bac6c767f42285c2d94b4e6413fa78",
+            "authorization": {
+              "owner": "LYL",
+              "source": "https://github.com/L-core-dev-team/Nine-cloud/pull/124#issuecomment-7196351027",
+              "grantedAt": "2026-11-26T15:29:55Z"
+            },
+            "issuedBy": "PROJECT TRANSCENDENCE R03 - synthetic refusal fixture",
+            "issuedAt": "2026-12-02T07:51:12Z",
+            "expiresAt": "2026-12-04T07:51:12Z"
+          }
+        },
+        "negative": [
+          {
+            "label": "ordinary engineering review with T1",
+            "diagnostic": "NARRATIVE_T1_ISOLATED_PAIRED_RUNTIME_REQUIRED"
+          },
+          {
+            "label": "v1.2 with T1",
+            "diagnostic": "NARRATIVE_T1_ISOLATED_PAIRED_RUNTIME_REQUIRED"
+          },
+          {
+            "label": "historical host approval on the R03 tree",
+            "diagnostic": "PREVIEW_RULE_SEMANTIC_MISMATCH"
+          }
+        ],
+        "modelCalls": 0,
+        "preFenceControl": {
+          "status": "PASS",
+          "runtime": "ordinary-engineering-review",
+          "ruleVersion": "prologue-v1-candidate-20261005",
+          "revision": 1,
+          "retainedNarrative": "received"
+        },
+        "installation": {
+          "automaticMigrations": 29,
+          "pending": [
+            {
+              "name": "0027_narrative_publication.sql",
+              "sha256": "e7790fb3c1fdd7084ce21f3510e6d3c785894afd46b4c4bee38818f459e92f12"
+            },
+            {
+              "name": "0028_narrative_ownership.sql",
+              "sha256": "d85007a0dc5922668261081bb6c3ae66f102cdd2bb004349f7d7dde46fbae015"
+            }
+          ],
+          "explicit": true,
+          "database": "disposable fixture"
+        },
+        "rejectedHostRowCounts": {
+          "unchanged": true,
+          "before": {
+            "saves": 1,
+            "receipts": 1,
+            "events": 1,
+            "ownership": 0,
+            "generations": 0
+          },
+          "after": {
+            "saves": 1,
+            "receipts": 1,
+            "events": 1,
+            "ownership": 0,
+            "generations": 0
+          }
+        },
+        "historicalPreviewBrowser": {
+          "status": "NOT_RUN_ON_R03",
+          "reason": "The preserved historical mode requires its own matching implementation identity."
+        }
+      }
+    }
+  ],
+  "headAfter": "b6ca59b9e0003203615e504c76c6b8cfd4eb5ac5",
+  "treeAfter": "b02395d4c4136814121cbe17f38a99df57afd04c",
+  "statusAfter": "",
+  "completedAt": "2026-12-02T07:51:21.680Z",
+  "status": "PASS"
+}

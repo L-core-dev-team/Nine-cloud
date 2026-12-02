@@ -1,0 +1,273 @@
+{
+  "kind": "portable-helper-targeted-repeat-not-new-coverage",
+  "helper": "/workspace/scratch/914b19e157a8/Nine-cloud-r03/docs/research/transcendence/round-03/t1-owned-fixture.mjs",
+  "helperSha256": "87be92aa366745aff77f9916ef3bdef8fdfdf28ac1ad984cc92eae73a92e6682",
+  "head": "b6ca59b9e0003203615e504c76c6b8cfd4eb5ac5",
+  "tree": "b02395d4c4136814121cbe17f38a99df57afd04c",
+  "pgBin": "/workspace/scratch/914b19e157a8/r01-tools/node_modules/@embedded-postgres/linux-x64/native/bin",
+  "startedAt": "2026-12-02T08:05:17.552Z",
+  "runs": [
+    {
+      "mode": "components",
+      "out": "/workspace/scratch/914b19e157a8/r03-portable-t1-components",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-r03/docs/research/transcendence/round-03/t1-owned-fixture.mjs",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-r03",
+        "/workspace/scratch/914b19e157a8/r03-portable-t1-components",
+        "components"
+      ],
+      "startedAt": "2026-12-02T08:05:17.553Z",
+      "exitCode": 0,
+      "signal": null,
+      "completedAt": "2026-12-02T08:05:23.215Z",
+      "fixture": {
+        "format": "transcendence-r03-owned-t1-fixture-v1",
+        "mode": "components",
+        "repo": "/workspace/scratch/914b19e157a8/Nine-cloud-r03",
+        "out": "/workspace/scratch/914b19e157a8/r03-portable-t1-components",
+        "startedAt": "2026-12-02T08:05:17.650Z",
+        "commands": [
+          {
+            "command": [
+              "/workspace/scratch/914b19e157a8/r01-tools/node_modules/@embedded-postgres/linux-x64/native/bin/initdb",
+              "-D",
+              "/workspace/scratch/914b19e157a8/r03-portable-t1-components/pg-bAgP8o/data",
+              "-A",
+              "trust",
+              "-U",
+              "postgres",
+              "--no-locale",
+              "-E",
+              "UTF8"
+            ],
+            "code": 0,
+            "signal": null
+          },
+          {
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+              "scripts/assert-test-database.mjs"
+            ],
+            "code": 0,
+            "signal": null
+          },
+          {
+            "command": [
+              "pnpm",
+              "--filter",
+              "@jiuxiao/db",
+              "db:migrate"
+            ],
+            "code": 0,
+            "signal": null
+          },
+          {
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+              "scripts/build/t1-authority-ci.mjs"
+            ],
+            "code": 0,
+            "signal": null
+          }
+        ],
+        "status": "PASS",
+        "head": "b6ca59b9e0003203615e504c76c6b8cfd4eb5ac5",
+        "tree": "b02395d4c4136814121cbe17f38a99df57afd04c",
+        "worktreeStatus": "?? docs/research/transcendence/round-03/evidence/r03-02-ferry-clear.jpg\n?? docs/research/transcendence/round-03/evidence/r03-03-rockslide-clear.jpg\n?? docs/research/transcendence/round-03/evidence/r03-checkpoint-secrets.log\n?? docs/research/transcendence/round-03/evidence/r03-clean-build.log\n?? docs/research/transcendence/round-03/evidence/r03-final-identity.json\n?? docs/research/transcendence/round-03/evidence/r03-final-identity.log\n?? docs/research/transcendence/round-03/evidence/r03-final-independent-host.json\n?? docs/research/transcendence/round-03/evidence/r03-final-independent.log\n?? docs/research/transcendence/round-03/evidence/r03-final-integration-host.json\n?? docs/research/transcendence/round-03/evidence/r03-final-integration.log\n?? docs/research/transcendence/round-03/evidence/r03-final-r02-browser-host.json\n?? docs/research/transcendence/round-03/evidence/r03-final-r02-browser.json\n?? docs/research/transcendence/round-03/evidence/r03-final-r02-browser.log\n?? docs/research/transcendence/round-03/evidence/r03-t1-boundary-final.log\n?? docs/research/transcendence/round-03/evidence/r03-t1-components-final.log\n?? docs/research/transcendence/round-03/evidence/r03-t1-final-boundary.json\n?? docs/research/transcendence/round-03/evidence/r03-t1-final-checkpoint.json\n?? docs/research/transcendence/round-03/r03-independent-summary.md\n?? docs/research/transcendence/round-03/r03-independent-url-label-review.md\n?? docs/research/transcendence/round-03/r03-main-implementation-review.md\n?? docs/research/transcendence/round-03/t1-owned-fixture.mjs",
+        "database": {
+          "version": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+          "directory": "/workspace/scratch/914b19e157a8/r03-portable-t1-components/pg-bAgP8o/data",
+          "isolation": "read committed",
+          "owner": "postgres"
+        },
+        "cleanup": {
+          "ownedClusterRemoved": true,
+          "directory": "/workspace/scratch/914b19e157a8/r03-portable-t1-components/pg-bAgP8o"
+        },
+        "completedAt": "2026-12-02T08:05:23.204Z"
+      },
+      "clusterDirectoryAbsent": true,
+      "tests": {
+        "passed": 12,
+        "total": 12
+      }
+    },
+    {
+      "mode": "boundary",
+      "out": "/workspace/scratch/914b19e157a8/r03-portable-t1-boundary",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-r03/docs/research/transcendence/round-03/t1-owned-fixture.mjs",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-r03",
+        "/workspace/scratch/914b19e157a8/r03-portable-t1-boundary",
+        "boundary"
+      ],
+      "startedAt": "2026-12-02T08:05:23.216Z",
+      "exitCode": 0,
+      "signal": null,
+      "completedAt": "2026-12-02T08:05:31.951Z",
+      "fixture": {
+        "format": "transcendence-r03-owned-t1-fixture-v1",
+        "mode": "boundary",
+        "repo": "/workspace/scratch/914b19e157a8/Nine-cloud-r03",
+        "out": "/workspace/scratch/914b19e157a8/r03-portable-t1-boundary",
+        "startedAt": "2026-12-02T08:05:23.279Z",
+        "commands": [
+          {
+            "command": [
+              "/workspace/scratch/914b19e157a8/r01-tools/node_modules/@embedded-postgres/linux-x64/native/bin/initdb",
+              "-D",
+              "/workspace/scratch/914b19e157a8/r03-portable-t1-boundary/pg-xg8Ckt/data",
+              "-A",
+              "trust",
+              "-U",
+              "postgres",
+              "--no-locale",
+              "-E",
+              "UTF8"
+            ],
+            "code": 0,
+            "signal": null
+          },
+          {
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+              "scripts/assert-test-database.mjs"
+            ],
+            "code": 0,
+            "signal": null
+          },
+          {
+            "command": [
+              "pnpm",
+              "--filter",
+              "@jiuxiao/db",
+              "db:migrate"
+            ],
+            "code": 0,
+            "signal": null
+          },
+          {
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+              "scripts/build/t1-authority-ci.mjs"
+            ],
+            "code": 0,
+            "signal": null
+          }
+        ],
+        "status": "PASS",
+        "head": "b6ca59b9e0003203615e504c76c6b8cfd4eb5ac5",
+        "tree": "b02395d4c4136814121cbe17f38a99df57afd04c",
+        "worktreeStatus": "?? docs/research/transcendence/round-03/evidence/r03-02-ferry-clear.jpg\n?? docs/research/transcendence/round-03/evidence/r03-03-rockslide-clear.jpg\n?? docs/research/transcendence/round-03/evidence/r03-checkpoint-secrets.log\n?? docs/research/transcendence/round-03/evidence/r03-clean-build.log\n?? docs/research/transcendence/round-03/evidence/r03-final-identity.json\n?? docs/research/transcendence/round-03/evidence/r03-final-identity.log\n?? docs/research/transcendence/round-03/evidence/r03-final-independent-host.json\n?? docs/research/transcendence/round-03/evidence/r03-final-independent.log\n?? docs/research/transcendence/round-03/evidence/r03-final-integration-host.json\n?? docs/research/transcendence/round-03/evidence/r03-final-integration.log\n?? docs/research/transcendence/round-03/evidence/r03-final-r02-browser-host.json\n?? docs/research/transcendence/round-03/evidence/r03-final-r02-browser.json\n?? docs/research/transcendence/round-03/evidence/r03-final-r02-browser.log\n?? docs/research/transcendence/round-03/evidence/r03-t1-boundary-final.log\n?? docs/research/transcendence/round-03/evidence/r03-t1-components-final.log\n?? docs/research/transcendence/round-03/evidence/r03-t1-final-boundary.json\n?? docs/research/transcendence/round-03/evidence/r03-t1-final-checkpoint.json\n?? docs/research/transcendence/round-03/r03-independent-summary.md\n?? docs/research/transcendence/round-03/r03-independent-url-label-review.md\n?? docs/research/transcendence/round-03/r03-main-implementation-review.md\n?? docs/research/transcendence/round-03/t1-owned-fixture.mjs",
+        "database": {
+          "version": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+          "directory": "/workspace/scratch/914b19e157a8/r03-portable-t1-boundary/pg-xg8Ckt/data",
+          "isolation": "read committed",
+          "owner": "postgres"
+        },
+        "cleanup": {
+          "ownedClusterRemoved": true,
+          "directory": "/workspace/scratch/914b19e157a8/r03-portable-t1-boundary/pg-xg8Ckt"
+        },
+        "completedAt": "2026-12-02T08:05:31.945Z"
+      },
+      "clusterDirectoryAbsent": true,
+      "boundary": {
+        "scope": "R03_T1_ADMISSION_BOUNDARY",
+        "mode": "r03-boundary",
+        "source": {
+          "engineeringCandidate": {
+            "event": "transcendence_engineering_candidate_loaded",
+            "scope": "transcendence-r03-integrated-runtime",
+            "kind": "engineering-reviewed-nonproduction-candidate",
+            "authority": "project-transcendence-round-03-user-authorization",
+            "sourceSha256": "sha256:9ddec0bb5d0afc255997c701e204e76b3420f83461edaed1e813ca92c0d669c3",
+            "semanticSha256": "sha256:cb25373b488824cc46f37ff16dbf94182eefa48a030cacee69042e2dbfe9aede",
+            "historicalRuleScope": "p1-review-candidate-v1",
+            "bundlePinMatches": true,
+            "pluginSourcePinMatches": false
+          },
+          "historicalApproval": {
+            "format": "jiuxiao-preview-rule-approval-v2",
+            "scope": "jiuxiao-preview-1",
+            "ruleVersion": "prologue-v1-candidate-20261005",
+            "canonVersion": "prologue-canon-candidate-20261005",
+            "memoryPolicyVersion": "p1-memory-policy-v1",
+            "semanticSha256": "sha256:f305b8cf1d5dad46ce7197f9f5fea85b50cc2c9193a8eb2301dc6f18d55c352e",
+            "pluginSha256": "sha256:836a216fdd1f84ada501c4064c9d747ce0bac6c767f42285c2d94b4e6413fa78",
+            "authorization": {
+              "owner": "LYL",
+              "source": "https://github.com/L-core-dev-team/Nine-cloud/pull/124#issuecomment-7196351027",
+              "grantedAt": "2026-11-26T15:29:55Z"
+            },
+            "issuedBy": "PROJECT TRANSCENDENCE R03 - synthetic refusal fixture",
+            "issuedAt": "2026-12-02T08:05:28Z",
+            "expiresAt": "2026-12-04T08:05:28Z"
+          }
+        },
+        "negative": [
+          {
+            "label": "ordinary engineering review with T1",
+            "diagnostic": "NARRATIVE_T1_ISOLATED_PAIRED_RUNTIME_REQUIRED"
+          },
+          {
+            "label": "v1.2 with T1",
+            "diagnostic": "NARRATIVE_T1_ISOLATED_PAIRED_RUNTIME_REQUIRED"
+          },
+          {
+            "label": "historical host approval on the R03 tree",
+            "diagnostic": "PREVIEW_RULE_SEMANTIC_MISMATCH"
+          }
+        ],
+        "modelCalls": 0,
+        "preFenceControl": {
+          "status": "PASS",
+          "runtime": "ordinary-engineering-review",
+          "ruleVersion": "prologue-v1-candidate-20261005",
+          "revision": 1,
+          "retainedNarrative": "received"
+        },
+        "installation": {
+          "automaticMigrations": 29,
+          "pending": [
+            {
+              "name": "0027_narrative_publication.sql",
+              "sha256": "e7790fb3c1fdd7084ce21f3510e6d3c785894afd46b4c4bee38818f459e92f12"
+            },
+            {
+              "name": "0028_narrative_ownership.sql",
+              "sha256": "d85007a0dc5922668261081bb6c3ae66f102cdd2bb004349f7d7dde46fbae015"
+            }
+          ],
+          "explicit": true,
+          "database": "disposable fixture"
+        },
+        "rejectedHostRowCounts": {
+          "unchanged": true,
+          "before": {
+            "saves": 1,
+            "receipts": 1,
+            "events": 1,
+            "ownership": 0,
+            "generations": 0
+          },
+          "after": {
+            "saves": 1,
+            "receipts": 1,
+            "events": 1,
+            "ownership": 0,
+            "generations": 0
+          }
+        },
+        "historicalPreviewBrowser": {
+          "status": "NOT_RUN_ON_R03",
+          "reason": "The preserved historical mode requires its own matching implementation identity."
+        }
+      }
+    }
+  ],
+  "status": "PASS",
+  "completedAt": "2026-12-02T08:05:31.952Z"
+}

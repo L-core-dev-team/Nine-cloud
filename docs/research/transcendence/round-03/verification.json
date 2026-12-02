@@ -1,0 +1,904 @@
+{
+  "schemaVersion": 1,
+  "round": 3,
+  "recordedAtUtc": "2026-12-02T08:19:16.806471+00:00",
+  "status": "LOCAL_VERIFIED_CANDIDATES_NOT_MERGED_NOT_DEPLOYED",
+  "identity": {
+    "repository": "L-core-dev-team/Nine-cloud",
+    "base": "7e4d7ae1d2a7bd2eb65b597910e344fee1ee23cd",
+    "baseBranch": "transcendence/r02-observation-consistency",
+    "branch": "transcendence/r03-integrated-runtime",
+    "pr": 153,
+    "firstUnitCodeCommit": "c78b3e3f3d7af40cb9eab0144417b8d30dbbc896",
+    "localExecutionCommit": "b6ca59b9e0003203615e504c76c6b8cfd4eb5ac5",
+    "remoteExecutionCommit": "79dedeeac185d84abdf39c21a492ed048fbd87fd",
+    "identicalExecutionTree": "b02395d4c4136814121cbe17f38a99df57afd04c",
+    "unitToExecutionChangedOnly": [
+      ".gitleaks.toml",
+      "docs/research/transcendence/round-03/baseline.json",
+      "docs/research/transcendence/round-03/evidence/r03-admission-boundary.json",
+      "docs/research/transcendence/round-03/evidence/r03-final-build.log",
+      "docs/research/transcendence/round-03/evidence/r03-final-contract-code.log",
+      "docs/research/transcendence/round-03/evidence/r03-final-gates.json",
+      "docs/research/transcendence/round-03/evidence/r03-final-secrets-code-green.log",
+      "docs/research/transcendence/round-03/evidence/r03-final-secrets-code.log",
+      "docs/research/transcendence/round-03/evidence/r03-final-typecheck.log",
+      "docs/research/transcendence/round-03/evidence/r03-final-unit.log",
+      "docs/research/transcendence/round-03/evidence/r03-identity-before.log",
+      "docs/research/transcendence/round-03/evidence/r03-identity-check-first.log",
+      "docs/research/transcendence/round-03/evidence/r03-identity-check-green.json",
+      "docs/research/transcendence/round-03/evidence/r03-identity-check-green.log",
+      "docs/research/transcendence/round-03/evidence/r03-identity-cross-review.json",
+      "docs/research/transcendence/round-03/evidence/r03-identity-first-green.log",
+      "docs/research/transcendence/round-03/evidence/r03-identity-typecheck.log",
+      "docs/research/transcendence/round-03/evidence/r03-independent-baseline-red.json",
+      "docs/research/transcendence/round-03/evidence/r03-independent-baseline-red.log",
+      "docs/research/transcendence/round-03/evidence/r03-independent-candidate-green.json",
+      "docs/research/transcendence/round-03/evidence/r03-independent-candidate-green.log",
+      "docs/research/transcendence/round-03/evidence/r03-independent-candidate-setup-failure.log",
+      "docs/research/transcendence/round-03/evidence/r03-independent-evidence-manifest.json",
+      "docs/research/transcendence/round-03/evidence/r03-quota-after.log",
+      "docs/research/transcendence/round-03/evidence/r03-quota-baseline-inputs.json",
+      "docs/research/transcendence/round-03/evidence/r03-quota-before.log",
+      "docs/research/transcendence/round-03/evidence/r03-quota-candidate-inputs.json",
+      "docs/research/transcendence/round-03/evidence/r03-quota-dependency-build.log",
+      "docs/research/transcendence/round-03/evidence/r03-quota-environment-first.log",
+      "docs/research/transcendence/round-03/evidence/r03-quota-typecheck.log",
+      "docs/research/transcendence/round-03/evidence/r03-quota-unit.log",
+      "docs/research/transcendence/round-03/evidence/r03-secret-boundary.json",
+      "docs/research/transcendence/round-03/evidence/r03-secret-finding-metadata.json",
+      "docs/research/transcendence/round-03/evidence/r03-t1-boundary.log",
+      "docs/research/transcendence/round-03/evidence/r03-t1-components.log",
+      "docs/research/transcendence/round-03/r03-independent-review.md",
+      "docs/research/transcendence/round-03/r03-independent-t1-review.md",
+      "docs/research/transcendence/round-03/secret-scan-review.md"
+    ],
+    "engineeringIdentity": {
+      "scope": "transcendence-r03-integrated-runtime",
+      "kind": "engineering-reviewed-nonproduction-candidate",
+      "authority": "project-transcendence-round-03-user-authorization",
+      "sourceSha256": "sha256:9ddec0bb5d0afc255997c701e204e76b3420f83461edaed1e813ca92c0d669c3",
+      "semanticSha256": "sha256:cb25373b488824cc46f37ff16dbf94182eefa48a030cacee69042e2dbfe9aede"
+    },
+    "preservedFiles": [
+      "apps/api/src/services/p1-memory-policy.ts",
+      "apps/api/src/services/p1-nlu-runtime.ts",
+      "apps/api/src/services/p1-prologue-plugin.ts",
+      "apps/api/src/services/p1-rule-semantic-functions.ts",
+      "packages/content/src/prologue/prologue-v1.rulebook-candidate.ts",
+      "packages/content/src/prologue/prologue-v1.ts",
+      "packages/content/src/rules/prologue-v1.constants.ts",
+      "packages/domain/src/__golden__/prologue-v1-replay.json",
+      "packages/domain/src/memory/p4-recall-cues-v1.json",
+      "packages/domain/src/memory/p4-recall-policy-v2.json",
+      "packages/domain/src/nlu/action-parser.ts",
+      "packages/domain/src/nlu/prologue-v1-nlu-fixtures.ts",
+      "packages/domain/src/prologue-v1-rules.ts",
+      "packages/domain/src/prologue-v1-time.ts",
+      "apps/api/src/services/p1-review-rule-approval.ts",
+      "scripts/p1-rule-semantic-source-digest.mjs",
+      "scripts/p1-frozen-rules.lock.json",
+      "scripts/p1-frozen-rules.mjs",
+      "packages/content/src/prologue-v11.ts",
+      "packages/content/src/prologue-v12.ts",
+      "packages/content/src/canon-runtime.json",
+      "packages/content/src/canon-runtime-v1.1-candidate.json"
+    ],
+    "finalDelivery": "Additional report/evidence/portable fixture commits are not silently substituted for the pinned execution tree; fetch actual final PR head."
+  },
+  "environment": {
+    "node": "24.22.3",
+    "pnpmExecuted": "11.25.0",
+    "pnpmRepositoryPin": "11.19.0",
+    "postgres": "17.12",
+    "isolation": "read committed",
+    "playwright": "1.63.0",
+    "chromium": "158.0.8127.0",
+    "webgl": "Actual software WebGL, not hardware/mobile performance validation",
+    "providers": "Owned harness environment whitelist; deterministic narration; external models NOT_RUN"
+  },
+  "defaultGates": {
+    "status": "PASS",
+    "vitestTotals": {
+      "filesPassed": 133,
+      "filesSkipped": 19,
+      "filesTotal": 152,
+      "testsPassed": 1100,
+      "testsSkipped": 109,
+      "testsTotal": 1209
+    },
+    "packages": {
+      "packages/contracts": {
+        "filesPassed": 3,
+        "filesSkipped": 0,
+        "filesTotal": 3,
+        "testsPassed": 19,
+        "testsSkipped": 0,
+        "testsTotal": 19
+      },
+      "packages/world": {
+        "filesPassed": 5,
+        "filesSkipped": 0,
+        "filesTotal": 5,
+        "testsPassed": 37,
+        "testsSkipped": 0,
+        "testsTotal": 37
+      },
+      "packages/content": {
+        "filesPassed": 7,
+        "filesSkipped": 0,
+        "filesTotal": 7,
+        "testsPassed": 27,
+        "testsSkipped": 0,
+        "testsTotal": 27
+      },
+      "packages/scene": {
+        "filesPassed": 1,
+        "filesSkipped": 0,
+        "filesTotal": 1,
+        "testsPassed": 5,
+        "testsSkipped": 0,
+        "testsTotal": 5
+      },
+      "packages/domain": {
+        "filesPassed": 12,
+        "filesSkipped": 0,
+        "filesTotal": 12,
+        "testsPassed": 142,
+        "testsSkipped": 0,
+        "testsTotal": 142
+      },
+      "apps/web": {
+        "filesPassed": 47,
+        "filesSkipped": 0,
+        "filesTotal": 47,
+        "testsPassed": 338,
+        "testsSkipped": 0,
+        "testsTotal": 338
+      },
+      "apps/api": {
+        "filesPassed": 58,
+        "filesSkipped": 19,
+        "filesTotal": 77,
+        "testsPassed": 532,
+        "testsSkipped": 109,
+        "testsTotal": 641
+      }
+    },
+    "coreRegression": {
+      "passed": 28,
+      "total": 28
+    },
+    "separateDatabaseUrlGuards": 12,
+    "typecheckProjects": 8,
+    "firstLog": "evidence/r03-final-gates.json",
+    "cleanBuild": "evidence/r03-clean-build.log",
+    "cleanBuildHead": "b6ca59b9e0003203615e504c76c6b8cfd4eb5ac5",
+    "note": "API skips are explicit, not counted as DB passes. All code is byte-identical from unit commit to clean execution checkpoint; changes are listed above."
+  },
+  "postgresIntegration": {
+    "status": "PASS",
+    "files": 14,
+    "tests": 58,
+    "skipped": 0,
+    "host": "evidence/r03-final-integration-host.json",
+    "log": "evidence/r03-final-integration.log",
+    "includesQuotaThree": true
+  },
+  "independentPostgres": {
+    "baseline": {
+      "passed": 2,
+      "failed": 3
+    },
+    "candidateIntermediate": {
+      "passed": 5,
+      "failed": 0
+    },
+    "finalPinnedRerun": {
+      "passed": 5,
+      "failed": 0
+    },
+    "probeSha256": "9d591ead32734e37bf7bf0b8ede07a7f2aacf637868e8266e08544da902346a2",
+    "result": "evidence/r03-final-independent.json",
+    "rawLog": "evidence/r03-final-independent.log",
+    "head": "b6ca59b9e0003203615e504c76c6b8cfd4eb5ac5",
+    "note": "Same five groups; repeated runs are not extra independent coverage. Genesis authored/executed baseline and intermediate; root executed final pinned rerun."
+  },
+  "identityChecks": {
+    "status": "PASS",
+    "checks": 10,
+    "sourceMutations": 5,
+    "legacyAstEntries": 35,
+    "rawByteEntries": 47,
+    "raw": "evidence/r03-final-identity.json",
+    "limitation": "Source identity and selected stable dist files are not complete binary or dependency tamper proof."
+  },
+  "t1": {
+    "protocol": {
+      "passed": 12,
+      "failed": 0,
+      "log": "evidence/r03-t1-components-final.log"
+    },
+    "boundary": {
+      "ordinaryReviewHttpControl": "PASS",
+      "refusals": [
+        {
+          "label": "ordinary engineering review with T1",
+          "diagnostic": "NARRATIVE_T1_ISOLATED_PAIRED_RUNTIME_REQUIRED"
+        },
+        {
+          "label": "v1.2 with T1",
+          "diagnostic": "NARRATIVE_T1_ISOLATED_PAIRED_RUNTIME_REQUIRED"
+        },
+        {
+          "label": "historical host approval on the R03 tree",
+          "diagnostic": "PREVIEW_RULE_SEMANTIC_MISMATCH"
+        }
+      ],
+      "rowCounts": {
+        "unchanged": true,
+        "before": {
+          "saves": 1,
+          "receipts": 1,
+          "events": 1,
+          "ownership": 0,
+          "generations": 0
+        },
+        "after": {
+          "saves": 1,
+          "receipts": 1,
+          "events": 1,
+          "ownership": 0,
+          "generations": 0
+        }
+      },
+      "result": "evidence/r03-t1-final-boundary.json"
+    },
+    "historicalPreviewBrowser": "NOT_RUN_ON_R03",
+    "v12WithT1": "ENTRY_REFUSED",
+    "portableFixture": {
+      "status": "PASS",
+      "modes": [
+        "components",
+        "boundary"
+      ],
+      "extraProductCoverage": 0,
+      "evidence": "evidence/r03-portable-t1-check.json",
+      "cliGuards": "evidence/r03-portable-t1-cli-guards.json"
+    }
+  },
+  "mainBrowser": {
+    "status": "PASS",
+    "acceptedActions": 18,
+    "checks": [
+      {
+        "name": "Observed blockage then clearance yields current clear prose and no stale anchor",
+        "scope": "real UI + HTTP + PostgreSQL",
+        "status": "PASS"
+      },
+      {
+        "name": "Late old prose fills its historical row without changing current perception",
+        "scope": "browser transport adversary over real stored receipt/prose",
+        "status": "PASS"
+      },
+      {
+        "name": "Neutral current object label and new/old input aliases agree after clearance",
+        "scope": "real UI + HTTP + PostgreSQL; screenshot review regression",
+        "status": "PASS"
+      },
+      {
+        "name": "Repeated and cross-place observations, reload and historical receipt/prose remain consistent",
+        "scope": "real UI + HTTP + PostgreSQL",
+        "status": "PASS"
+      },
+      {
+        "name": "First observation after clearance grants no obsolete clue; late text at the same revision appears",
+        "scope": "real UI + HTTP + PostgreSQL; text delivery delayed in browser",
+        "status": "PASS"
+      },
+      {
+        "name": "Clear-before-first-observation succeeds at both targets and repeats",
+        "scope": "real UI + HTTP + PostgreSQL",
+        "status": "PASS"
+      },
+      {
+        "name": "Same-place same-revision cross-save view fails closed to text",
+        "scope": "browser transport adversary using a real other-save payload",
+        "status": "PASS",
+        "firstSave": "game-7e98581c3536bc754c42956e6d636b9adccaf9b0c43fb3ecd8699dd3ed426af6",
+        "secondSave": "game-812e45f9dc881ba42e98b1aaa407b1dadd24dce0d393ad20f0b8d504dba28a0b"
+      },
+      {
+        "name": "A delayed older revision cannot restore a blocked current scene",
+        "scope": "browser transport adversary",
+        "status": "PASS"
+      },
+      {
+        "name": "Late old image cannot replace the newer actual WebGL frame",
+        "scope": "real Chromium/WebGL renderer boundary with delayed local image",
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "scope": "Real owned PG/API/Vite/Chromium, with labelled transport and renderer adversaries",
+    "raw": "evidence/r03-final-r02-browser.json",
+    "host": "evidence/r03-final-r02-browser-host.json"
+  },
+  "yingjie": {
+    "repository": "L-core-dev-team/Nine-cloud-Yingjie",
+    "pr": 4,
+    "base": "4d359921032866ed280137803401fd24be02ff3f",
+    "baseBranch": "transcendence/r01-yingjie",
+    "remoteCommit": "e6076a79e7f52d87a3cb0a691e266f8d715bae6b",
+    "localCommit": "92c9f99cb493cc2afdd09e1dd0d45f969eb10df3",
+    "tree": "66e42405765c70c647225c04d6b51fbd6a44909d",
+    "status": "UNAPPROVED_INTEGRATION_CANDIDATE",
+    "verificationUrl": "https://github.com/L-core-dev-team/Nine-cloud-Yingjie/blob/e6076a79e7f52d87a3cb0a691e266f8d715bae6b/packages/playable-loop/companion-r03/verification.json",
+    "components": {
+      "status": "PASS",
+      "implementer": 26,
+      "independentGroups": 5,
+      "total": 31,
+      "skipped": 0,
+      "log": "evidence/components/r03-companion-url-label-components-green.log",
+      "note": "Repeated runs and the three URL/label cases are included, not additional independent counts."
+    },
+    "browser": {
+      "red": {
+        "status": "FAIL",
+        "passed": 7,
+        "failed": 1,
+        "actions": 6,
+        "result": "evidence/browser/red/browser-result.json"
+      },
+      "greenStatus": "PASS",
+      "greenChecks": 9,
+      "realActions": 6,
+      "pageErrors": [],
+      "sameScript": true,
+      "builtArtifactCount": 1088,
+      "builtArtifactsDigest": "44fa8ec6dae381db3791f85a1d7e7200ebfa1844cbf22b2c43b6dd8ea63e7098",
+      "cleanup": true,
+      "actualScope": "Two real saves within one authenticated session, not real cross-account switching"
+    },
+    "knownH3B2SFalseAdmission": "FAIL_UNCHANGED",
+    "nativeImageDispatch": "NOT_RUN",
+    "sceneEligible": false,
+    "send": false,
+    "remotePRWorkflowRunsObserved": [],
+    "remoteCIObservation": "GitHub connector returned no PR-triggered workflow runs for e6076a79; this does not reclassify local controlled browser/component evidence as remote CI.",
+    "finalDeliveryHead": "4cd24e013b645a1396972493466111746457a08a",
+    "finalLocalCommit": "f15c8630749d5e0fe80a62e0666b01467c2d426a",
+    "finalDeliveryTree": "8d1b5f32b5f0aded9f796d31832608003c9cd18e",
+    "deliveryDelta": "Only companion-r03/README.md and REPORT.md wording; runtime/tests/pins/raw evidence unchanged."
+  },
+  "intermediateFailures": [
+    {
+      "kind": "actual quota race/deadlock",
+      "evidence": "evidence/r03-quota-before.log"
+    },
+    {
+      "kind": "independent PG baseline",
+      "evidence": "evidence/r03-independent-baseline-red.json"
+    },
+    {
+      "kind": "PG first database-name guard setup failure",
+      "evidence": "evidence/r03-quota-environment-first.log"
+    },
+    {
+      "kind": "independent missing dist setup failure, zero groups",
+      "evidence": "evidence/r03-independent-candidate-setup-failure.log"
+    },
+    {
+      "kind": "historical identity correctly refuses integrated implementation",
+      "evidence": "evidence/r03-identity-before.log"
+    },
+    {
+      "kind": "source mutation harness initially assumed literal schema instead of named constant",
+      "evidence": "evidence/r03-identity-check-first.log"
+    },
+    {
+      "kind": "synthetic policyVersion secret-scan false positives",
+      "evidence": "secret-scan-review.md"
+    },
+    {
+      "kind": "companion independent ordering counterexamples",
+      "evidence": "Yingjie companion-r03/evidence/independent/manifest.json"
+    },
+    {
+      "kind": "separate executor loopback setup failure, zero checks/actions",
+      "evidence": "Yingjie companion-r03/evidence/browser/setup-failure/browser-result.json"
+    },
+    {
+      "kind": "actual second-save URL/reload regression",
+      "evidence": "Yingjie companion-r03/evidence/browser/red/browser-result.json"
+    },
+    {
+      "kind": "historical panel current-tense label, root screenshot inspection",
+      "evidence": "Yingjie companion-r03/evidence/components/r03-companion-url-label-fix.patch"
+    }
+  ],
+  "notRunOrUnsupported": {
+    "externalModels": "NOT_RUN",
+    "generatedImages": "NOT_RUN",
+    "productionDeployment": "NOT_RUN",
+    "productionBuildSHA": "UNVERIFIED",
+    "historicalT1PreviewBrowserOnR03": "NOT_RUN_ON_R03",
+    "nativeYingjieImageConsumer": "NOT_RUN",
+    "reblockingGameplay": "UNSUPPORTED",
+    "lateLearningEarlierEventGameplay": "UNSUPPORTED",
+    "nonRootWorldGameplay": "UNSUPPORTED",
+    "realCrossAccountBrowserSwitch": "NOT_RUN",
+    "humanExperienceComparison": "NOT_RUN",
+    "mixedVersionDeployment": "NOT_RUN",
+    "globalNoninterference": "NOT_PROVEN",
+    "allMaliciousStateDeltaSemantics": "NOT_PROVEN",
+    "binarySupplyChainAuthenticity": "NOT_PROVEN",
+    "genesisPlayableRuntime": "NOT_IMPLEMENTED"
+  },
+  "round2CI": {
+    "head": "7e4d7ae1d2a7bd2eb65b597910e344fee1ee23cd",
+    "run": 46830806358,
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "round3CI": {
+    "executionHead": "79dedeeac185d84abdf39c21a492ed048fbd87fd",
+    "run": 46836246573,
+    "url": "https://github.com/L-core-dev-team/Nine-cloud/actions/runs/46836246573",
+    "status": "completed",
+    "conclusion": "success",
+    "observedProgress": "Full execution-checkpoint workflow completed success, including serial browser suite and subsequent gates.",
+    "finalDeliveryHeadRun": "CHECK_ACTUAL_FINAL_PR_HEAD",
+    "note": "Success applies to execution checkpoint 79dedee...; final delivery-only head has its own workflow and is not preclassified as successful.",
+    "observedAtUtc": "2026-12-02T08:14:53.143685+00:00",
+    "evidence": "evidence/r03-ci-execution.json"
+  },
+  "evidenceFiles": [
+    {
+      "path": "evidence/r03-02-ferry-clear.jpg",
+      "bytes": 78410,
+      "sha256": "f7ee42b224ce19c716ebba03ac4010f0a18c92c89133616e74cad581f398e181"
+    },
+    {
+      "path": "evidence/r03-03-rockslide-clear.jpg",
+      "bytes": 77299,
+      "sha256": "9b584ea9a061f2a3f3f99f7ef5945aef9afecf56383a8ec88978f831a207aade"
+    },
+    {
+      "path": "evidence/r03-admission-boundary.json",
+      "bytes": 3069,
+      "sha256": "c99607cee3d85fb962c6c435fdab269f6be3b3b93fd6a42ffce7e40efab558da"
+    },
+    {
+      "path": "evidence/r03-checkpoint-secrets.log",
+      "bytes": 82,
+      "sha256": "b5535ed33278b2955e6a3fe82e434bfaf769680851cbca2a4a61f48793cc54f4"
+    },
+    {
+      "path": "evidence/r03-ci-execution.json",
+      "bytes": 11292,
+      "sha256": "8283ac25519ca2aafde6f8d32338cad57bdfa9035b86b3e1350f1e581d5ed795"
+    },
+    {
+      "path": "evidence/r03-ci-yingjie.json",
+      "bytes": 269,
+      "sha256": "70e9d0f191c20d7d7c3605ab0f3d4bec43285cebe5e636a89794b5cdbb6268a9"
+    },
+    {
+      "path": "evidence/r03-clean-build.log",
+      "bytes": 47841,
+      "sha256": "874da66eb4d6222c0cf820cc42be5bc8c09af38ba84f77a41f5270ddeb5a9930"
+    },
+    {
+      "path": "evidence/r03-delivery-delta.json",
+      "bytes": 3844,
+      "sha256": "9aa57749a74820cd8584ec6ca054a7772a5fa4223df0fe6923fb925f48015948"
+    },
+    {
+      "path": "evidence/r03-delivery-secret-boundary.json",
+      "bytes": 610,
+      "sha256": "b9eaedca6feeffb7410d03f3bd496da68b175c09777f3e8a56e82d756a3c4d08"
+    },
+    {
+      "path": "evidence/r03-delivery-secret-first.log",
+      "bytes": 248,
+      "sha256": "2199e0693d801b8790b0aefb0e12aad8443b8d1d91ef100d9cc5dd5984de623c"
+    },
+    {
+      "path": "evidence/r03-delivery-secret-metadata.json",
+      "bytes": 3097,
+      "sha256": "3a6ab3ebaab376b827454a6c5e441cbb396cadb8644e0cfea8879f92e2cbea95"
+    },
+    {
+      "path": "evidence/r03-delivery-secret-rescan.log",
+      "bytes": 82,
+      "sha256": "461c000e8f418b0133c34ec9ca676580ae918fdf6330b847e7677bcec24366a2"
+    },
+    {
+      "path": "evidence/r03-delivery-source-check.json",
+      "bytes": 13301,
+      "sha256": "371fbdeb5259c1e0bf971f1336fb31969904b10b371169df3f09ad510af4062a"
+    },
+    {
+      "path": "evidence/r03-final-build.log",
+      "bytes": 47842,
+      "sha256": "8d525a6b97861c131bc47377475c61648dc03c64e051b4940d91ae61c46d9784"
+    },
+    {
+      "path": "evidence/r03-final-contract-code.log",
+      "bytes": 89,
+      "sha256": "2670859a5df9f5de70a4032bf3eb831ce0ad12521fc18076eb6b30d834de33ce"
+    },
+    {
+      "path": "evidence/r03-final-delivery-contract.log",
+      "bytes": 89,
+      "sha256": "f29b18c3e3dc9a4d8e5b6ca685ba0ad4fdca7539ecb418d753051d85fe8efd30"
+    },
+    {
+      "path": "evidence/r03-final-delivery-secret-green.log",
+      "bytes": 82,
+      "sha256": "d7efb8201247054fc6abded21366f9596a6c9e042b6bcc1f282bab99a30e2792"
+    },
+    {
+      "path": "evidence/r03-final-gates.json",
+      "bytes": 5440,
+      "sha256": "7cc2482df9e5c38dc5741896d6a5179455cfef1be6f9cb7279a35c2d754733ab"
+    },
+    {
+      "path": "evidence/r03-final-identity.json",
+      "bytes": 20912,
+      "sha256": "cf7198fad80a491952ab8fd24a0fd7f38215bf3fd722cf8aef48ac306f62f135"
+    },
+    {
+      "path": "evidence/r03-final-identity.log",
+      "bytes": 753,
+      "sha256": "288caec93675bf0e2585ae8c8774b09186c38662a9b8374d35e50d3e63b88a75"
+    },
+    {
+      "path": "evidence/r03-final-independent-host.json",
+      "bytes": 272,
+      "sha256": "eced32be5066fc1eb95c6c9c7e320a23f797634eaff6f25c1edb134f633ad80f"
+    },
+    {
+      "path": "evidence/r03-final-independent.json",
+      "bytes": 7331,
+      "sha256": "497e5e7d32400e920fc583cdcf774a69864cc41fd7edf3f9ab0a7de522815697"
+    },
+    {
+      "path": "evidence/r03-final-independent.log",
+      "bytes": 10003,
+      "sha256": "87d2e1aa7cced7a4a45bb7567dc2b4bfed96a64e6a56b3205d7879a73683928e"
+    },
+    {
+      "path": "evidence/r03-final-integration-host.json",
+      "bytes": 278,
+      "sha256": "f72cfd8e455874c00c3b1592711fbed53c22062a05576c2e0d815d3c17ae10f4"
+    },
+    {
+      "path": "evidence/r03-final-integration.log",
+      "bytes": 6403,
+      "sha256": "af602de3aea7217bb4edbdfc2a8e4e2bed0128743dd126200523e436f636c94b"
+    },
+    {
+      "path": "evidence/r03-final-r02-browser-host.json",
+      "bytes": 311,
+      "sha256": "0ea0d3e17f79aaeed8b09074962d6405f1d299542c91a426b8689f23d99721c6"
+    },
+    {
+      "path": "evidence/r03-final-r02-browser.json",
+      "bytes": 69433,
+      "sha256": "05c2e71cf7031b539c0a4ea1979ec533c95e5aba03648cff243d460f52dade5c"
+    },
+    {
+      "path": "evidence/r03-final-r02-browser.log",
+      "bytes": 787,
+      "sha256": "42fcca49550b6e7508718a66b0110265dcb2c18d85cd5bd080eadfa9f463f10c"
+    },
+    {
+      "path": "evidence/r03-final-secrets-code-green.log",
+      "bytes": 82,
+      "sha256": "e6a3f8bf08f31aa27a182cc34bbe98aa601d88e81c3e8497332f8f8524cc45c0"
+    },
+    {
+      "path": "evidence/r03-final-secrets-code.log",
+      "bytes": 247,
+      "sha256": "e390d821ff40741831485364515185656cc0594b3db2b5e91435f6091d251649"
+    },
+    {
+      "path": "evidence/r03-final-typecheck.log",
+      "bytes": 1107,
+      "sha256": "16f6e99eba9d910211f3d161f005bf86da03621c82a03a04ac83dbb3fd0e43d1"
+    },
+    {
+      "path": "evidence/r03-final-unit.log",
+      "bytes": 9232,
+      "sha256": "a34478497766d342b5e353c742a9eac36194bcd1a68fe642d68aa6872682e7a7"
+    },
+    {
+      "path": "evidence/r03-identity-before.log",
+      "bytes": 1531,
+      "sha256": "250b4f884f32edc4ce55b269ee6099ce0364f7129cb3a788a63c88c601689958"
+    },
+    {
+      "path": "evidence/r03-identity-check-first.log",
+      "bytes": 886,
+      "sha256": "ba348d9dd05a85e881742f094b45913bbd44fc06ccdcd0f3f06805cce9938d8d"
+    },
+    {
+      "path": "evidence/r03-identity-check-green.json",
+      "bytes": 20912,
+      "sha256": "143c2c059dd388d54e2e0b95439c10827515144f42a8cca2e68ab1010f258db3"
+    },
+    {
+      "path": "evidence/r03-identity-check-green.log",
+      "bytes": 753,
+      "sha256": "288caec93675bf0e2585ae8c8774b09186c38662a9b8374d35e50d3e63b88a75"
+    },
+    {
+      "path": "evidence/r03-identity-cross-review.json",
+      "bytes": 9471,
+      "sha256": "dc9cb07c1f1c4c7014c85b3073ceec176d542d5964b99ade24e5c618789d1259"
+    },
+    {
+      "path": "evidence/r03-identity-first-green.log",
+      "bytes": 453,
+      "sha256": "42c6126ade7ce40b679ae22d5014cf15bea0aa165c63e2e99a8245796838e2d5"
+    },
+    {
+      "path": "evidence/r03-identity-typecheck.log",
+      "bytes": 32,
+      "sha256": "38ac890c60e7f38d59ddfb410325cdfb5fca83c9411765c5481754e01c021630"
+    },
+    {
+      "path": "evidence/r03-independent-baseline-red.json",
+      "bytes": 7693,
+      "sha256": "23e439f40e494bef9f22f2d0ec2e56086b4b4f67ff4f77314c38f1fe4e5656db"
+    },
+    {
+      "path": "evidence/r03-independent-baseline-red.log",
+      "bytes": 10550,
+      "sha256": "95691717aebf3b2cf5378d38080ad0caa07cd1214717a6d1f1f2fef59910acb9"
+    },
+    {
+      "path": "evidence/r03-independent-candidate-green.json",
+      "bytes": 7331,
+      "sha256": "2a18d3bb2522ceaf3786c38812c3e04f4b11f56dbf9ba06f90ff1f6fa38313a6"
+    },
+    {
+      "path": "evidence/r03-independent-candidate-green.log",
+      "bytes": 10003,
+      "sha256": "3ac7aab9804eb6bf0a9b1be83d3bbc3a6143ccb387c304359343e61bae67b312"
+    },
+    {
+      "path": "evidence/r03-independent-candidate-setup-failure.log",
+      "bytes": 1207,
+      "sha256": "57c24ba71ebf5b80da1b9db486880c258524cc7e0d75ebccc9bc176566be5afa"
+    },
+    {
+      "path": "evidence/r03-independent-evidence-manifest.json",
+      "bytes": 1051,
+      "sha256": "1bd07314069d0434f622094e582e4c031e70560ed3a5e2f5aa33df60ca7e2395"
+    },
+    {
+      "path": "evidence/r03-portable-t1-boundary.json",
+      "bytes": 3452,
+      "sha256": "5b73693a5390faea1bad59931a81d7b0a60a10012897fcb340338274449cd3fc"
+    },
+    {
+      "path": "evidence/r03-portable-t1-boundary.log",
+      "bytes": 57540,
+      "sha256": "060c16c5b265dbcc27207c7adc52dac5d7ce52a67f80762f868c83cd8e16858a"
+    },
+    {
+      "path": "evidence/r03-portable-t1-check.json",
+      "bytes": 13366,
+      "sha256": "be0b59e1ce665bf6d0a377d6d9cbd58e703877ae8be09bd10b2339ef0aae7efd"
+    },
+    {
+      "path": "evidence/r03-portable-t1-cli-guards.json",
+      "bytes": 1745,
+      "sha256": "0cfe24413399ef24c8706f4b8fa1c8203553a43a271f448ed2fb071fb345f456"
+    },
+    {
+      "path": "evidence/r03-portable-t1-components.json",
+      "bytes": 3462,
+      "sha256": "713aac4c0dfeab9df9723869e870028488591e5808ba167a70be0f49040d3d93"
+    },
+    {
+      "path": "evidence/r03-portable-t1-components.log",
+      "bytes": 60494,
+      "sha256": "62c33328e02d12d6b12a09e6ceb491b9ab414a86603840a2b9e788cd6c24f319"
+    },
+    {
+      "path": "evidence/r03-quota-after.log",
+      "bytes": 17052,
+      "sha256": "4bfda8c47dd20f3c8a6b509741a22932a48452114372fc5536054dcd5d361197"
+    },
+    {
+      "path": "evidence/r03-quota-baseline-inputs.json",
+      "bytes": 1736,
+      "sha256": "364db82e3615c10b9f2676af3b889ee209a0d92fa0f04b18b930cb60cb561ced"
+    },
+    {
+      "path": "evidence/r03-quota-before.log",
+      "bytes": 9096,
+      "sha256": "196811b3ef91fb778e256748468affcfea7abca45445164cf47c85a99132b390"
+    },
+    {
+      "path": "evidence/r03-quota-candidate-inputs.json",
+      "bytes": 1695,
+      "sha256": "b36fb0b2bf9453f119f097ad02476a7466576ddb8a484dfd97e93bbe903453f6"
+    },
+    {
+      "path": "evidence/r03-quota-dependency-build.log",
+      "bytes": 398,
+      "sha256": "888df6b04727dccea2c098856e858ab818c716bcbba2a3f7a148029b0fda7ea1"
+    },
+    {
+      "path": "evidence/r03-quota-environment-first.log",
+      "bytes": 3202,
+      "sha256": "4c308b9ac393dea1007b7263d4c5ee21b43eb6f4d8e00bee06ecc2864a2ba3d6"
+    },
+    {
+      "path": "evidence/r03-quota-typecheck.log",
+      "bytes": 32,
+      "sha256": "38ac890c60e7f38d59ddfb410325cdfb5fca83c9411765c5481754e01c021630"
+    },
+    {
+      "path": "evidence/r03-quota-unit.log",
+      "bytes": 209,
+      "sha256": "dbc4de8b776e2dcb852004a157ba175f95550b3fde96ad3ea3c6098aa237af49"
+    },
+    {
+      "path": "evidence/r03-secret-boundary.json",
+      "bytes": 705,
+      "sha256": "a0244a5bc16517db3aa90cfc78d2d67bc7e95944e0fc3f1cf6fd6d267b88903a"
+    },
+    {
+      "path": "evidence/r03-secret-finding-metadata.json",
+      "bytes": 535,
+      "sha256": "ec1db4ce62ec6c48055f5daffd2a91d8acbd7d3ce7eef58e9236157630baf9ad"
+    },
+    {
+      "path": "evidence/r03-secret-standard-tests.log",
+      "bytes": 341,
+      "sha256": "9620b7151fe91bc7d2ce3d569183d812e2d979e6d307366aaf71dc32955dd754"
+    },
+    {
+      "path": "evidence/r03-t1-boundary-final.log",
+      "bytes": 57159,
+      "sha256": "df1b2359219739db58d25cd9f9ab8ef8c1ca1f0773a1cedf8e2f662ba6c5f055"
+    },
+    {
+      "path": "evidence/r03-t1-boundary.log",
+      "bytes": 57098,
+      "sha256": "1848c199bfec96dae878d77f69d4d9710d13409941c907863d3ca97e84b5e5f5"
+    },
+    {
+      "path": "evidence/r03-t1-components-final.log",
+      "bytes": 60175,
+      "sha256": "d7c80e2bc746790a938d41924f47ce6bbe9cda186cd2c50c9789983ce5a267e5"
+    },
+    {
+      "path": "evidence/r03-t1-components.log",
+      "bytes": 60205,
+      "sha256": "5dc1e8b7bc0f94b87900587039f28e5d2b08e94d4012aaf0d5fe24ad61d9dfbf"
+    },
+    {
+      "path": "evidence/r03-t1-final-boundary.json",
+      "bytes": 3069,
+      "sha256": "0f4f432d6d0b4b9d12fc4ca29c9b466648c4aa664b80ce91308b8f52b717ad36"
+    },
+    {
+      "path": "evidence/r03-t1-final-checkpoint.json",
+      "bytes": 6404,
+      "sha256": "46fe9b20d158211f0be2a220facd74fd930bf584d90548021da9345cff1b7806"
+    }
+  ],
+  "secretScan": {
+    "tool": "gitleaks 8.30.1",
+    "runtimeCheckpointRange": "PASS",
+    "policyFalsePositives": 2,
+    "rawBrowserUUIDFalsePositives": 18,
+    "sameFailedDeliveryRangeRescan": "PASS",
+    "boundaryControls": {
+      "policy": 3,
+      "rawBrowser": 4,
+      "standardNodeTests": 2
+    },
+    "scope": "Exact generic-api-key rules, exact file paths and complete statement/JSON lines; no file-wide exemption",
+    "report": "secret-scan-review.md",
+    "finalDeliveryRange": {
+      "status": "PASS",
+      "base": "7e4d7ae1d2a7bd2eb65b597910e344fee1ee23cd",
+      "checkedLocalHead": "470b96acd01165a6330e8c621747355b007c6694",
+      "evidence": "evidence/r03-final-delivery-secret-green.log",
+      "postMetadataRemoteRescan": "See final PR153 description; no self-referential commit hash is invented."
+    },
+    "sameFailedDeliveryCommit": "c451d62701b3c762775e06bbebd8fb9fc1d8f11e"
+  },
+  "commands": [
+    {
+      "command": [
+        "pnpm",
+        "typecheck"
+      ],
+      "log": "/workspace/scratch/914b19e157a8/r03-final-typecheck.log",
+      "startedAt": "2026-12-02T07:47:39.887Z",
+      "exitCode": 0,
+      "signal": null,
+      "completedAt": "2026-12-02T07:47:45.953Z"
+    },
+    {
+      "command": [
+        "pnpm",
+        "test"
+      ],
+      "log": "/workspace/scratch/914b19e157a8/r03-final-unit.log",
+      "startedAt": "2026-12-02T07:47:45.953Z",
+      "exitCode": 0,
+      "signal": null,
+      "completedAt": "2026-12-02T07:48:01.789Z"
+    },
+    {
+      "command": [
+        "pnpm",
+        "build"
+      ],
+      "log": "/workspace/scratch/914b19e157a8/r03-final-build.log",
+      "startedAt": "2026-12-02T07:48:01.790Z",
+      "exitCode": 0,
+      "signal": null,
+      "completedAt": "2026-12-02T07:48:05.907Z"
+    },
+    {
+      "name": "officialPostgres",
+      "cwd": "/workspace/scratch/914b19e157a8/Nine-cloud-r03",
+      "command": [
+        "node",
+        "scripts/dev/transcendence-r02.mjs",
+        "--integration",
+        "/workspace/scratch/914b19e157a8/r03-final-integration"
+      ],
+      "postgresBin": "/workspace/scratch/914b19e157a8/r01-tools/node_modules/@embedded-postgres/linux-x64/native/bin",
+      "startedAtUtc": "2026-12-02T07:51:59.976Z",
+      "completedAtUtc": "2026-12-02T07:52:09.969Z",
+      "exitCode": 0,
+      "metadataSource": "/workspace/scratch/914b19e157a8/r03-final-integration/host-result.json"
+    },
+    {
+      "name": "independentPostgres",
+      "cwd": "/workspace/scratch/914b19e157a8/Nine-cloud-r03",
+      "command": [
+        "node",
+        "scripts/dev/transcendence-r02.mjs",
+        "--probe",
+        "/workspace/scratch/914b19e157a8/r03-final-independent",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-r03/tests/integration/r03-independent-quota.mjs",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-r03"
+      ],
+      "postgresBin": "/workspace/scratch/914b19e157a8/r01-tools/node_modules/@embedded-postgres/linux-x64/native/bin",
+      "startedAtUtc": "2026-12-02T07:51:59.968Z",
+      "completedAtUtc": "2026-12-02T07:52:03.566Z",
+      "exitCode": 0,
+      "metadataSource": "/workspace/scratch/914b19e157a8/r03-final-independent/host-result.json"
+    },
+    {
+      "name": "mainBrowser",
+      "cwd": "/workspace/scratch/914b19e157a8/Nine-cloud-r03",
+      "command": [
+        "node",
+        "scripts/dev/transcendence-r02.mjs",
+        "--verify",
+        "/workspace/scratch/914b19e157a8/r03-final-r02-browser"
+      ],
+      "postgresBin": "/workspace/scratch/914b19e157a8/r01-tools/node_modules/@embedded-postgres/linux-x64/native/bin",
+      "startedAtUtc": "2026-12-02T07:51:59.974Z",
+      "completedAtUtc": "2026-12-02T07:53:20.173Z",
+      "exitCode": 0,
+      "metadataSource": "/workspace/scratch/914b19e157a8/r03-final-r02-browser/host-result.json"
+    }
+  ],
+  "deliveryDeltaEvidence": "evidence/r03-delivery-delta.json"
+}

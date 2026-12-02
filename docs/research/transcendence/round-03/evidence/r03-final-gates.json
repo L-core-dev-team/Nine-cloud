@@ -1,0 +1,162 @@
+{
+  "cwd": "/workspace/scratch/914b19e157a8/Nine-cloud-r03",
+  "startedAt": "2026-12-02T07:47:39.456Z",
+  "pnpmActual": "11.25.0",
+  "pnpmPinned": "11.19.0",
+  "headBefore": "c78b3e3f3d7af40cb9eab0144417b8d30dbbc896",
+  "databaseEnvironment": "DATABASE_URL and TEST_DATABASE_URL unset for standard workspace gates",
+  "steps": [
+    {
+      "command": [
+        "pnpm",
+        "typecheck"
+      ],
+      "log": "/workspace/scratch/914b19e157a8/r03-final-typecheck.log",
+      "startedAt": "2026-12-02T07:47:39.887Z",
+      "exitCode": 0,
+      "signal": null,
+      "completedAt": "2026-12-02T07:47:45.953Z"
+    },
+    {
+      "command": [
+        "pnpm",
+        "test"
+      ],
+      "log": "/workspace/scratch/914b19e157a8/r03-final-unit.log",
+      "startedAt": "2026-12-02T07:47:45.953Z",
+      "exitCode": 0,
+      "signal": null,
+      "completedAt": "2026-12-02T07:48:01.789Z"
+    },
+    {
+      "command": [
+        "pnpm",
+        "build"
+      ],
+      "log": "/workspace/scratch/914b19e157a8/r03-final-build.log",
+      "startedAt": "2026-12-02T07:48:01.790Z",
+      "exitCode": 0,
+      "signal": null,
+      "completedAt": "2026-12-02T07:48:05.907Z"
+    }
+  ],
+  "completedAt": "2026-12-02T07:48:05.907Z",
+  "headAfter": "c78b3e3f3d7af40cb9eab0144417b8d30dbbc896",
+  "status": "PASS",
+  "vitestByPackage": {
+    "packages/contracts": {
+      "filesPassed": 3,
+      "filesSkipped": 0,
+      "filesTotal": 3,
+      "testsPassed": 19,
+      "testsSkipped": 0,
+      "testsTotal": 19
+    },
+    "packages/world": {
+      "filesPassed": 5,
+      "filesSkipped": 0,
+      "filesTotal": 5,
+      "testsPassed": 37,
+      "testsSkipped": 0,
+      "testsTotal": 37
+    },
+    "packages/content": {
+      "filesPassed": 7,
+      "filesSkipped": 0,
+      "filesTotal": 7,
+      "testsPassed": 27,
+      "testsSkipped": 0,
+      "testsTotal": 27
+    },
+    "packages/scene": {
+      "filesPassed": 1,
+      "filesSkipped": 0,
+      "filesTotal": 1,
+      "testsPassed": 5,
+      "testsSkipped": 0,
+      "testsTotal": 5
+    },
+    "packages/domain": {
+      "filesPassed": 12,
+      "filesSkipped": 0,
+      "filesTotal": 12,
+      "testsPassed": 142,
+      "testsSkipped": 0,
+      "testsTotal": 142
+    },
+    "apps/web": {
+      "filesPassed": 47,
+      "filesSkipped": 0,
+      "filesTotal": 47,
+      "testsPassed": 338,
+      "testsSkipped": 0,
+      "testsTotal": 338
+    },
+    "apps/api": {
+      "filesPassed": 58,
+      "filesSkipped": 19,
+      "filesTotal": 77,
+      "testsPassed": 532,
+      "testsSkipped": 109,
+      "testsTotal": 641
+    }
+  },
+  "vitestTotals": {
+    "filesPassed": 133,
+    "filesSkipped": 19,
+    "filesTotal": 152,
+    "testsPassed": 1100,
+    "testsSkipped": 109,
+    "testsTotal": 1209
+  },
+  "coreRegression": {
+    "passed": 28,
+    "total": 28
+  },
+  "logs": [
+    {
+      "name": "r03-final-typecheck.log",
+      "bytes": 1107,
+      "sha256": "16f6e99eba9d910211f3d161f005bf86da03621c82a03a04ac83dbb3fd0e43d1"
+    },
+    {
+      "name": "r03-final-unit.log",
+      "bytes": 9232,
+      "sha256": "a34478497766d342b5e353c742a9eac36194bcd1a68fe642d68aa6872682e7a7"
+    },
+    {
+      "name": "r03-final-build.log",
+      "bytes": 47842,
+      "sha256": "8d525a6b97861c131bc47377475c61648dc03c64e051b4940d91ae61c46d9784"
+    }
+  ],
+  "postGateStatus": [
+    "?? docs/research/transcendence/round-03/baseline.json",
+    "?? docs/research/transcendence/round-03/evidence/r03-admission-boundary.json",
+    "?? docs/research/transcendence/round-03/evidence/r03-identity-before.log",
+    "?? docs/research/transcendence/round-03/evidence/r03-identity-cross-review.json",
+    "?? docs/research/transcendence/round-03/evidence/r03-identity-first-green.log",
+    "?? docs/research/transcendence/round-03/evidence/r03-identity-typecheck.log",
+    "?? docs/research/transcendence/round-03/evidence/r03-independent-baseline-red.json",
+    "?? docs/research/transcendence/round-03/evidence/r03-independent-baseline-red.log",
+    "?? docs/research/transcendence/round-03/evidence/r03-independent-candidate-green.json",
+    "?? docs/research/transcendence/round-03/evidence/r03-independent-candidate-green.log",
+    "?? docs/research/transcendence/round-03/evidence/r03-independent-candidate-setup-failure.log",
+    "?? docs/research/transcendence/round-03/evidence/r03-independent-evidence-manifest.json",
+    "?? docs/research/transcendence/round-03/evidence/r03-quota-after.log",
+    "?? docs/research/transcendence/round-03/evidence/r03-quota-baseline-inputs.json",
+    "?? docs/research/transcendence/round-03/evidence/r03-quota-before.log",
+    "?? docs/research/transcendence/round-03/evidence/r03-quota-candidate-inputs.json",
+    "?? docs/research/transcendence/round-03/evidence/r03-quota-dependency-build.log",
+    "?? docs/research/transcendence/round-03/evidence/r03-quota-environment-first.log",
+    "?? docs/research/transcendence/round-03/evidence/r03-quota-typecheck.log",
+    "?? docs/research/transcendence/round-03/evidence/r03-quota-unit.log",
+    "?? docs/research/transcendence/round-03/evidence/r03-t1-boundary.log",
+    "?? docs/research/transcendence/round-03/evidence/r03-t1-components.log",
+    "?? docs/research/transcendence/round-03/r03-independent-review.md"
+  ],
+  "buildWarnings": [
+    "Vite reports some chunks larger than 500 kB after minification.",
+    "Build manifest records a dirty worktree with 23 changed paths at c78b3e3f3d7af40cb9eab0144417b8d30dbbc896."
+  ]
+}

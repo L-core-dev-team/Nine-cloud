@@ -1,0 +1,27 @@
+{
+  "kind": "independent R03 evidence inventory; candidate run precedes final identity/loader changes",
+  "probe": "tests/integration/r03-independent-quota.mjs",
+  "probeSha256": "9d591ead32734e37bf7bf0b8ede07a7f2aacf637868e8266e08544da902346a2",
+  "files": {
+    "r03-independent-baseline-red.json": {
+      "bytes": 7693,
+      "sha256": "23e439f40e494bef9f22f2d0ec2e56086b4b4f67ff4f77314c38f1fe4e5656db"
+    },
+    "r03-independent-baseline-red.log": {
+      "bytes": 10550,
+      "sha256": "95691717aebf3b2cf5378d38080ad0caa07cd1214717a6d1f1f2fef59910acb9"
+    },
+    "r03-independent-candidate-green.json": {
+      "bytes": 7331,
+      "sha256": "2a18d3bb2522ceaf3786c38812c3e04f4b11f56dbf9ba06f90ff1f6fa38313a6"
+    },
+    "r03-independent-candidate-green.log": {
+      "bytes": 10003,
+      "sha256": "3ac7aab9804eb6bf0a9b1be83d3bbc3a6143ccb387c304359343e61bae67b312"
+    },
+    "r03-independent-candidate-setup-failure.log": {
+      "bytes": 1207,
+      "sha256": "57c24ba71ebf5b80da1b9db486880c258524cc7e0d75ebccc9bc176566be5afa"
+    }
+  }
+}
