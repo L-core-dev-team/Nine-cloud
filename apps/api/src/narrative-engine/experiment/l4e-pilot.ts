@@ -17,7 +17,7 @@ export const ROUTES = {
     baseUrl: 'https://api.deepseek.com/v1', model: 'deepseek-flash', temperature: .8, thinking: 'disabled', keyEnv: 'NARRATIVE_KEY_L4E_DEEPSEEK' } },
 } as const satisfies Record<Slot, { provider: string; endpoint: string; config: ProviderConfig }>;
 const TIMEOUT_MS = 90_000;
-export const ownerPin = (): string | null => null; // Fail closed until an independently reviewed owner key is pinned in source.
+export const ownerPin = (): string | null => '1e64b860850707b7c455efa199bf23f638ccf5ee173dae76fc83dda9b376232a'; // Owner Ed25519 SPKI DER SHA-256, independently reviewed and pinned 2026-12-02 (L4e.1 local admission).
 export type StoryInput = Parameters<RoleAdapter>[0];
 // Capture the authorized story input offline. Upstream role drafts, if present on the reference
 // path, are frozen independently and replayed by the real scheduler, never obtained by a model here.

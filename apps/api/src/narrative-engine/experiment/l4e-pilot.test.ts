@@ -44,7 +44,7 @@ async function config(c: Cell, fixture: typeof fetch) {
 
 describe('L4e.1 local pilot admission', () => {
   it('requires an independently pinned Ed25519 signer, exact bytes and unexpired pilot-only approval', () => {
-    expect(ownerPin()).toBeNull();
+    expect(ownerPin()).toBe('1e64b860850707b7c455efa199bf23f638ccf5ee173dae76fc83dda9b376232a');
     const { publicKey, privateKey } = generateKeyPairSync('ed25519');
     const pem = Buffer.from(publicKey.export({ type: 'spki', format: 'pem' }));
     const pin = digest(publicKey.export({ type: 'spki', format: 'der' }));
@@ -146,7 +146,7 @@ describe('L4e.1 local pilot admission', () => {
     await put('inputs.json', input);
     expect(JSON.parse(invoke('preflight', h))).toMatchObject({ planned: 18, providerCalls: 0 });
     expect(JSON.parse(invoke('status')).unfinished).toHaveLength(18);
-    expect(() => invoke('run')).toThrow('L4E1_OWNER_PIN_NOT_PROVISIONED');
+    expect(() => invoke('run')).toThrow('ENOENT'); // Trust root pinned; run still fails closed without a signed approval file.
     const roster = { operator: 'fixture-operator', literary: ['lit-reviewer-a', 'lit-reviewer-b'], fact: ['fact-reviewer-a', 'fact-reviewer-b'], adjudicator: 'fact-reviewer-c' };
     await put('review-roster.json', roster);
     await put('salts-private.json', { literary: 'b'.repeat(64), fact: 'c'.repeat(64) });
