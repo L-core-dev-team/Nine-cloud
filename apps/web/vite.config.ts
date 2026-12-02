@@ -50,6 +50,7 @@ export default defineConfig(({ mode }) => {
   const releaseBuild = BUILD_TARGET === 'release';
   const apiTarget = process.env.JIUXIAO_API_TARGET || 'http://127.0.0.1:8787';
   const revivalSession = process.env.VITE_JX_TIANGUANG === '1' && ({
+    'http://127.0.0.1:18750':'jx_closeout_dev_session',
     'http://127.0.0.1:18748':'jx_fidelity_dev_session',
     'http://127.0.0.1:18749':'jx_fidelity_qa_session',
     'http://127.0.0.1:18746':'jx_revival_dev_session',

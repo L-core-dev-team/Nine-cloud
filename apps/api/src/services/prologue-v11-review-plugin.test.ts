@@ -104,6 +104,12 @@ describe('prologue-v1.1 isolated review candidate', () => {
     const ledge = await act(candidate, start, 'move', { destinationId: 'subloc_ferry_berm' });
     const combat = await act(candidate, ledge.save, 'combat', { targetId: 'npc_shuiyuya' });
     const ferry = await act(candidate, combat.save, 'move', { destinationId: 'loc_luhuadu' });
+    const obsoleteQuestion = ActionIntentSchema.parse({ saveId: ferry.save.saveId, actorId: ferry.save.state.playerId,
+      expectedRevision: ferry.save.revision, idempotencyKey: randomUUID(), kind: 'talk',
+      payload: { npcId: 'npc_cenjiu', utterance: '这石头怎么办' } });
+    expect(candidate.rules.decide(obsoleteQuestion, ferry.save)).toMatchObject({
+      status: 'rejected', code: 'ENV_TARGET_ALREADY_RESOLVED', revision: ferry.save.revision,
+    });
     const hill = await act(candidate, ferry.save, 'move', { destinationId: 'loc_wangqitai' });
     for (const [save, targetId] of [[ferry.save, 'obj_ferry'], [hill.save, 'obstacle_rockslide']] as const) {
       expect(save.state.facts.obstacleState).toBe('cleared');

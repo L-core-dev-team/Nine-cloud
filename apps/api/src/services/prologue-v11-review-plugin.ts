@@ -86,10 +86,14 @@ export function createPrologueV11ReviewPlugin(basePlugin: TurnPlugin): TurnPlugi
           eventIds: Array.from({ length: 32 }, (_, ordinal) => eventId(save.saveId, intent.idempotencyKey, ordinal)),
           module,
         });
-        if (decision.status === 'accepted' && facts.success && facts.data.obstacleState === 'cleared' &&
-            intent.kind === 'observe' && obsoleteObservation(intent.payload.targetId, intent.payload.method)) {
-          return { status: 'rejected', code: 'ENV_TARGET_ALREADY_RESOLVED', revision: save.revision,
-            message: '渡槽已经疏通。' };
+        if (decision.status === 'accepted' && facts.success && facts.data.obstacleState === 'cleared') {
+          const oldObservation = intent.kind === 'observe' && obsoleteObservation(intent.payload.targetId, intent.payload.method);
+          const oldRequestForHelp = decision.events.some(event =>
+            event.type === 'talk.occurred' && event.payload.topicTag === 'obstacle_rockslide');
+          if (oldObservation || oldRequestForHelp) {
+            return { status: 'rejected', code: 'ENV_TARGET_ALREADY_RESOLVED', revision: save.revision,
+              message: '渡槽已经疏通。' };
+          }
         }
         return decision;
       },
