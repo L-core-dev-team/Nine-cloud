@@ -1,0 +1,78 @@
+[
+  {
+    "label": "dawn",
+    "clock": "05:30",
+    "minute": 330,
+    "revision": 2,
+    "sun": {
+      "altitudeDeg": 6.361660698312673,
+      "azimuthDeg": 93.96679147105831,
+      "declinationDeg": -0.23840662082597888,
+      "hourAngleDeg": -82.511014
+    },
+    "camera": "wide",
+    "directions": [
+      "atlas",
+      "fidelity",
+      "afterlight"
+    ],
+    "stateSha256": "3cae250bef9d49158cb18d791bbd7030343eab9fcba5196843a61ad730c51053"
+  },
+  {
+    "label": "noon",
+    "clock": "12:00",
+    "minute": 720,
+    "revision": 15,
+    "sun": {
+      "altitudeDeg": 56.472253383571875,
+      "azimuthDeg": 207.92018812149362,
+      "declinationDeg": -0.3445873404723918,
+      "hourAngleDeg": 14.988986000000024
+    },
+    "camera": "wide",
+    "directions": [
+      "atlas",
+      "fidelity",
+      "afterlight"
+    ],
+    "stateSha256": "7e96ed3bfccdd144ae547e766ced39d983b2304b58208d35db5f816da3d0a137"
+  },
+  {
+    "label": "dusk",
+    "clock": "17:30",
+    "minute": 1050,
+    "revision": 26,
+    "sun": {
+      "altitudeDeg": -6.700044853381637,
+      "azimuthDeg": 273.38144051099675,
+      "declinationDeg": -0.43442772437639016,
+      "hourAngleDeg": 97.48898600000003
+    },
+    "camera": "wide",
+    "directions": [
+      "atlas",
+      "fidelity",
+      "afterlight"
+    ],
+    "stateSha256": "e31de99a27a8b8c7b24587ad80fc3c76c1e17310ae6ce299ef37fd5503d65f67"
+  },
+  {
+    "label": "night",
+    "clock": "20:00",
+    "minute": 1200,
+    "revision": 31,
+    "sun": {
+      "altitudeDeg": -38.05653249815526,
+      "azimuthDeg": 296.08199251464623,
+      "declinationDeg": -0.47526245421558244,
+      "hourAngleDeg": 134.988986
+    },
+    "camera": "wide",
+    "directions": [
+      "atlas",
+      "fidelity",
+      "afterlight"
+    ],
+    "stateSha256": "e35d3db9b723ffad467009c4e172f20e40ac5ba231e58acbbbf5248d72e05810"
+  }
+]

@@ -1,0 +1,85 @@
+{
+  "samples": [
+    {
+      "label": "blank",
+      "seconds": 0,
+      "bytes": 43360256
+    },
+    {
+      "label": "cycle 1",
+      "seconds": 17,
+      "bytes": 261562368
+    },
+    {
+      "label": "cycle 2",
+      "seconds": 31,
+      "bytes": 264122368
+    },
+    {
+      "label": "cycle 3",
+      "seconds": 44,
+      "bytes": 244031488
+    },
+    {
+      "label": "cycle 4",
+      "seconds": 57,
+      "bytes": 261926912
+    },
+    {
+      "label": "cycle 5",
+      "seconds": 71,
+      "bytes": 233500672
+    },
+    {
+      "label": "cycle 6",
+      "seconds": 84,
+      "bytes": 234283008
+    },
+    {
+      "label": "cycle 7",
+      "seconds": 98,
+      "bytes": 230350848
+    },
+    {
+      "label": "cycle 8",
+      "seconds": 112,
+      "bytes": 235823104
+    },
+    {
+      "label": "context closed",
+      "seconds": 115,
+      "bytes": 164462592
+    }
+  ],
+  "errors": [],
+  "cookieNames": [
+    "jx_closeout_dev_session"
+  ],
+  "unsupportedBranchStatus": 400,
+  "shortViewport": {
+    "x": 15.59375,
+    "y": 444,
+    "width": 274.8125,
+    "height": 48
+  },
+  "keyboardFocus": "BUTTON",
+  "accessibleControls": [
+    "回望河岸",
+    "离开此局",
+    "镜与声",
+    "游",
+    "读",
+    "谈",
+    "人物与行囊",
+    "问岑九：这石头怎么办",
+    "更多行动",
+    "接下来，你想怎么做？",
+    "落笔"
+  ],
+  "lossMs": {
+    "T2": 2,
+    "T1": 4
+  },
+  "refreshPreserved": true,
+  "durationSeconds": 115.848
+}

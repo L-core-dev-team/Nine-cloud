@@ -143,6 +143,7 @@ export async function captureFilm(context, origin, out, request, route='observat
     } else {
     await compare('arrival',1550);
     await turn('对岑九说：这石头怎么办'); await compare('talk',1400);
+    await film.screenshot({path:join(out,'cenjiu-shore.png')});
     await scene.getByRole('button',{name:'近看岑九'}).click();
     await scene.locator('[data-artwork=portrait]').waitFor();
     await take('cenjiu-close',1700);
