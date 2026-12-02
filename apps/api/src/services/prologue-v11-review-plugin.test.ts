@@ -5,6 +5,7 @@ import { ActionIntentSchema, type ActionIntent, type SaveEnvelope } from '@jiuxi
 import { PROLOGUE_V11_CONTENT_PACK, PROLOGUE_V11_RULE_VERSION } from '@jiuxiao/content/prologue-v11';
 import { prepareTurn } from '@jiuxiao/domain';
 import { AuthoritativeGameService, selectGameRuntime, type GameRepository } from './authoritative-game.js';
+import { worldView } from './player-world-view.js';
 import frozen from './p1-prologue-plugin.js';
 import { createPrologueV11ReviewPlugin } from './prologue-v11-review-plugin.js';
 import { prepareTurnRuntime } from './turn-runtime.js';
@@ -96,6 +97,36 @@ describe('prologue-v1.1 isolated review candidate', () => {
       facts: { ...moved.save.state.facts, stamina: 0, spiritStamina: 0, effectFlags: ['effect_ward_water'] } } };
     const retreat = await act(candidate, exhausted, 'combat', { targetId: 'npc_shuiyuya' });
     expect(retreat.receipt.decision).toMatchObject({ status: 'accepted', outcome: 'legal_failure', code: 'RULE_COMBAT_RETREAT' });
+  });
+
+  it('cannot rediscover a blocked crossing after combat cleared it without an observation', async () => {
+    const start = await createdSave(games().after, 'combat-first');
+    const ledge = await act(candidate, start, 'move', { destinationId: 'subloc_ferry_berm' });
+    const combat = await act(candidate, ledge.save, 'combat', { targetId: 'npc_shuiyuya' });
+    const ferry = await act(candidate, combat.save, 'move', { destinationId: 'loc_luhuadu' });
+    const hill = await act(candidate, ferry.save, 'move', { destinationId: 'loc_wangqitai' });
+    for (const [save, targetId] of [[ferry.save, 'obj_ferry'], [hill.save, 'obstacle_rockslide']] as const) {
+      expect(save.state.facts.obstacleState).toBe('cleared');
+      expect(save.state.facts.clues).not.toContain('clue_rockslide');
+      const intent = ActionIntentSchema.parse({ saveId: save.saveId, actorId: save.state.playerId,
+        branchId: 'root', expectedRevision: save.revision, idempotencyKey: randomUUID(), kind: 'observe',
+        payload: { targetId, method: 'scan' } });
+      expect(candidate.rules.decide(intent, save)).toMatchObject({ status: 'rejected', code: 'ENV_TARGET_ALREADY_RESOLVED' });
+      expect(candidate.actionSuggestions?.(save).some(a => a.id === 'observe:' + targetId + ':scan')).toBe(false);
+    }
+    const hull = await act(candidate, ferry.save, 'observe', { targetId: 'obj_ferry', method: 'study' });
+    expect(hull.save.state.facts.clues).toContain('clue_ferry_scrubbed');
+  });
+
+  it('projects and settles a recorded departure even while crows remain at the ferry', async () => {
+    const start = await createdSave(games().after, 'absent');
+    const save = { ...start, state: { ...start.state, facts: { ...start.state.facts, npcPresence: ['npc_shuiyuya'] } } };
+    expect(worldView(save).presentNpcs.map(n => n.id)).toEqual(['npc_shuiyuya']);
+    expect(candidate.actionSuggestions?.(save).some(a => a.id.startsWith('talk:npc_cenjiu'))).toBe(false);
+    const intent = ActionIntentSchema.parse({ saveId: save.saveId, actorId: save.state.playerId, branchId: 'root',
+      expectedRevision: save.revision, idempotencyKey: randomUUID(), kind: 'talk',
+      payload: { npcId: 'npc_cenjiu', utterance: '有别的路吗' } });
+    expect(candidate.rules.decide(intent, save)).toMatchObject({status: 'rejected', code: 'AUTH_NPC_ABSENT'});
   });
 
   it('owns one canonical label per clue and refuses the development plugin in production', () => {

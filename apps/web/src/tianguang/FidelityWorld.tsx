@@ -4,13 +4,13 @@ import type { Camera, View } from './director';
 
 export type Edition='fidelity'|'afterlight';
 type Coordinate=[number,number];
-export type Shot={kind:'silk'|'tide'|'dialogue'|'lookout';points:Record<string,Coordinate>;portrait:boolean;panoramic:boolean};
+export type Shot={kind:'silk'|'tide'|'dialogue'|'portrait'|'lookout';points:Record<string,Coordinate>;portrait:boolean;panoramic:boolean};
 export function composeShot(edition:Edition, view:View, camera:Camera, talk:boolean, portrait:boolean):Shot|null {
   const {placeId,gameMinute,sublocationId}=view.spec.stand;
   const minute=((gameMinute%1440)+1440)%1440;
   if (sublocationId) return null;
-  if (placeId==='loc_luhuadu' && camera==='interaction' && talk && minute>=285 && minute<=375 && view.npcs.some(n=>n.id==='npc_cenjiu')) {
-    return {kind:'dialogue',points:{},portrait,panoramic:false};
+  if (placeId==='loc_luhuadu' && (camera==='interaction' || camera==='detail') && talk && minute>=285 && minute<=375 && view.npcs.some(n=>n.id==='npc_cenjiu')) {
+    return {kind:camera==='detail'?'portrait':'dialogue',points:{},portrait,panoramic:false};
   }
   if(camera!=='wide' && camera!=='approach')return null;
   if (placeId==='loc_wangqitai' && edition==='fidelity' && typeof OffscreenCanvas!=='undefined' && camera==='wide') {
@@ -66,8 +66,11 @@ export function FidelityWorld({view,shot,flock,onRock,onFailure}:{view:View;shot
  const objs=view.spec.visibleObjects.map(o=>o.id),ferry=shot.points.obj_ferry,rock=shot.points.obstacle_rockslide;
  function at(p:Coordinate):CSSProperties{return {left:p[0]*100+'%',top:p[1]*100+'%'};}
  return <div className={'jx-painted '+shot.kind} data-artwork={shot.kind} data-period={period} data-distance={shot.panoramic?'far':'near'} aria-hidden="true">
-  {shot.kind==='lookout'?<Lookout view={view} portrait={shot.portrait} flock={flock} onRock={onRock} onFailure={onFailure}/>:shot.kind==='tide'?<canvas ref={canvas}/>:<img src={'/tianguang/fidelity/'+src} alt=""/>}
+  {shot.kind==='portrait'?<img className="jx-ferryman-study" src="/tianguang/revival/cenjiu.webp" alt=""/>:shot.kind==='lookout'?<Lookout view={view} portrait={shot.portrait} flock={flock} onRock={onRock} onFailure={onFailure}/>:shot.kind==='tide'?<canvas ref={canvas}/>:<img src={'/tianguang/fidelity/'+src} alt=""/>}
   {ferry&&objs.includes('obj_ferry')&&<svg className="ink-skiff" style={at(ferry)} viewBox="0 0 120 58"><path d="M1 40Q50 51 117 36Q94 59 26 52Z"/>{view.npcs.some(n=>n.id==='npc_cenjiu')&&<g><path d="M78 35l2-18 4-6 4 4 2 19zM76 13l9-8 10 7z"/><path d="M96 0L76 56" fill="none" stroke="currentColor" strokeWidth="1.4"/></g>}</svg>}
-  {shot.kind!=='lookout'&&rock&&objs.includes('obstacle_rockslide')&&!view.spec.clearance&&<svg className="ink-bank" style={at(rock)} viewBox="0 0 92 40"><path d="m0 35 13-13 11 1 9-18 17 2 8 12 9-5 12 10 5 1 8 12-47 2z"/>{flock&&<path data-state-layer="flock" d="m26 7 3 2 3-3m12-3 3 2 2-2m12 5 4 2 3-3" fill="none" stroke="currentColor"/>}</svg>}
+  {rock && view.spec.clearance && <svg className="ink-current" data-state-layer="open-channel" style={at(rock)} viewBox="0 0 140 36">
+    <g fill="none" stroke="currentColor" strokeLinecap="round"><path d="M4 18q18-2 30 0t29-1m9 0 23-1m7 0 23-2M20 23q18-3 38-1t37-2M37 28q21-3 34-2"/></g>
+  </svg>}
+  {shot.kind!=='lookout'&&rock&&(objs.includes('obstacle_rockslide')||flock)&&!view.spec.clearance&&<svg className="ink-bank" style={at(rock)} viewBox="0 0 92 40"><path d="m0 35 13-13 11 1 9-18 17 2 8 12 9-5 12 10 5 1 8 12-47 2z"/>{flock&&<path data-state-layer="flock" d="m26 7 3 2 3-3m12-3 3 2 2-2m12 5 4 2 3-3" fill="none" stroke="currentColor"/>}</svg>}
  </div>;
 }

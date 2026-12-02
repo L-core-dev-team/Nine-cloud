@@ -92,8 +92,7 @@ export function TianguangScene({view,camera,mode,setCamera,setMode,add,openJourn
     measure();const ro=new ResizeObserver(measure);ro.observe(el);return ()=>ro.disconnect();
   },[]);
   useEffect(()=>{setPicking(null);setSkipMotion(false);},[camera,spec.stand.revision]);
-  const flockVisible=!spec.clearance && (spec.stand.placeId==='loc_wangqitai'||spec.stand.placeId==='loc_luhuadu') &&
-    (view.npcs.some(n=>n.id==='npc_shuiyuya') || view.facts.some(f=>f.id==='clue_rockslide'));
+  const flockVisible = spec.visibleFlock;
   const edition=art==='fidelity'||art==='afterlight'?art:null;
   const [lookoutPoint,setLookoutPoint]=useState<Point>();
   const [lostLookout,setLostLookout]=useState(false);
@@ -153,9 +152,13 @@ export function TianguangScene({view,camera,mode,setCamera,setMode,add,openJourn
       {picking && <div className="tg-facts" aria-label="已知证物">{anchors.filter(a=>a.objectId===picking).map(a=><button key={a.id} data-fact-id={a.factId} onClick={()=>{add({factId:a.factId});setPicking(null);}}>摘取 · {a.label}</button>)}<button onClick={()=>setPicking(null)}>收起</button></div>}
     </div>
     <div className="tg-chrome"><div className="tg-head"><button className="tg-brand" onClick={exit} aria-label="离开此局">九霄</button><span>序 章</span></div>
-    <nav aria-label="行旅形态">{(['you','du',...(view.npcs.length?['tan']:[])] as Mode[]).map(value=><button key={value} aria-pressed={mode===value} onClick={()=>setMode(value)}>{{you:'游',du:'读',tan:'谈',dou:'斗'}[value]}</button>)}{mode==='dou'&&<span>斗</span>}<button aria-label="人物与行囊" onClick={openJourney}>囊</button></nav></div>
+    <nav aria-label="行旅形态">{(['you','du',...(view.npcs.some(n=>n.id==='npc_cenjiu')?['tan']:[])] as Mode[]).map(value=><button key={value} aria-pressed={mode===value} onClick={()=>setMode(value)}>{{you:'游',du:'读',tan:'谈',dou:'斗'}[value]}</button>)}{mode==='dou'&&<span>斗</span>}<button aria-label="人物与行囊" onClick={openJourney}>囊</button></nav></div>
     {!edition && art!=='scroll' && mode==='tan' && quality!=='text' && spec.stand.placeId==='loc_luhuadu' && view.npcs.some(n=>n.id==='npc_cenjiu') &&
       <figure className="tg-speaker"><img src={art==='classic'?'/tianguang/loc_luhuadu/cenjiu-portrait.webp':'/tianguang/revival/cenjiu.webp'} alt="岑九，浅竹笠下露着晒深的脸，手扶竹篙"/><figcaption>岑九</figcaption></figure>}
+    {shot && (shot.kind === 'dialogue' || shot.kind === 'portrait') &&
+      <button className="jx-portrait-cut" onClick={()=>setCamera(shot.kind === 'portrait' ? 'interaction' : 'detail')}>
+        {shot.kind === 'portrait' ? '回望河岸' : '近看岑九'}
+      </button>}
     <div className="tg-place"><div className="tg-time">第 {spec.time.day+1} 日 <span>／</span> {spec.time.clock}</div><h1>{spec.stand.sublocationId==='subloc_ferry_berm'?'渡口作业位':spec.stand.sublocationId==='subloc_reef_ledge'?'礁石小径':view.place}</h1></div>
     <div className="tg-tools"><button type="button" aria-expanded={controls} onClick={()=>setControls(!controls)}>镜与声</button>
       {controls&&<div className="tg-tools-panel"><div className="tg-cameras" aria-label="镜头">{spec.cameraFamilies.map(c=><button key={c.id} aria-pressed={camera===c.id} onClick={()=>setCamera(c.id)}>{cameras[c.id]}</button>)}</div>

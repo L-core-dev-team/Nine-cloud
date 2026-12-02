@@ -84,3 +84,25 @@
  & .story-action-area{max-height:none}
  }
 }
+.jx-painted.portrait {
+  background: linear-gradient(90deg,#161c1c91,transparent 64%),url('/tianguang/fidelity/conversation.webp') left 42% / 340% auto no-repeat,#37342f;
+}
+.jx-painted.portrait .jx-ferryman-study {
+  inset:auto 8% -5% auto;width:min(54%,75vh);height:103%;object-fit:contain;object-position:bottom;
+  filter:drop-shadow(-10px 8px 18px #25232155);
+}
+.tg-scene .jx-portrait-cut {
+  position:absolute;z-index:3;right:5%;top:36%;min-height:44px;padding:6px 14px;
+  border:1px solid #b9a886;background:#172127ed;color:#f4e5c9;font-family:JXPassage,serif;
+}
+.game-frame:has(.jx-portrait-cut:focus-visible) .jx-portrait-cut {outline:3px solid #ffdd8e;outline-offset:3px}
+.jx-painted .ink-current {width:clamp(64px,12vw,204px);color:#e3d8ab;opacity:.9}
+.jx-painted.tide .ink-current {color:#d5c7a9}
+@media(prefers-reduced-motion:no-preference) {
+ .ink-current g {animation:jx-current 4s ease-in-out infinite alternate}
+ @keyframes jx-current {from{transform:translateX(-2px);opacity:.62}to{transform:translateX(4px);opacity:1}}
+}
+@media(max-width:650px) {
+ .jx-painted.portrait .jx-ferryman-study {width:90%;height:84%;right:0;bottom:12%}
+ .tg-scene .jx-portrait-cut {top:24%;right:4%}
+}

@@ -143,6 +143,18 @@ export async function captureFilm(context, origin, out, request, route='observat
     } else {
     await compare('arrival',1550);
     await turn('对岑九说：这石头怎么办'); await compare('talk',1400);
+    await scene.getByRole('button',{name:'近看岑九'}).click();
+    await scene.locator('[data-artwork=portrait]').waitFor();
+    await take('cenjiu-close',1700);
+    const prose = await film.getByTestId('p2-narrative').last().boundingBox();
+    const settlement = await film.getByRole('group',{name:'本回合结算'}).boundingBox();
+    assert.ok(prose && settlement && settlement.y >= prose.y + prose.height - 1, 'Settlement covers the dialogue');
+    await film.screenshot({path:join(out,'cenjiu-close.png')});
+    await scene.getByRole('button',{name:'回望河岸'}).click();
+    await scene.locator('[data-artwork=dialogue]').waitFor();
+    await scene.getByRole('button',{name:'镜与声'}).click();
+    await scene.getByRole('button',{name:'跟随回合切镜'}).click();
+    await scene.getByRole('button',{name:'镜与声'}).click();
     await turn('去望气台'); await take('travel');
     await turn('观察落石堵渡'); await compare('flock-and-fact',1000);
     await scene.locator('[data-anchor-object]').first().click();

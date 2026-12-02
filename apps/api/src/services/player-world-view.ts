@@ -105,7 +105,9 @@ export function worldView(save: SaveEnvelope) {
   const quest = stateFields.questState.safeParse(facts.questState);
   const activeSublocation = stateFields.currentSublocationId.safeParse(facts.currentSublocationId).data;
   const presence = PrologueV1FactsSchema.shape.npcPresence.safeParse(facts.npcPresence).data ?? [];
-  const present = book.npcs.filter(npc => npc.locationId === locationId && presence.includes(npc.npcId));
+  const cleared = save.ruleVersion === PROLOGUE_V11_RULE_VERSION && facts.obstacleState === 'cleared';
+  const present = book.npcs.filter(npc => npc.locationId === locationId && presence.includes(npc.npcId) &&
+    !(cleared && npc.npcId === 'npc_shuiyuya'));
   const labels = (ids: readonly string[]) => ids.flatMap(id => {
     const label = approvedLabel(id);
     return label ? [{ id, label }] : [];
@@ -126,7 +128,7 @@ export function worldView(save: SaveEnvelope) {
     }),
     presentNpcs: labels(present.map(npc => npc.npcId)),
     visibleObjects: labels(book.observations.filter(target =>
-      target.locationId === locationId && (!('sublocationIds' in target) ||
+      !(cleared && target.targetId === 'obstacle_rockslide') && target.locationId === locationId && (!('sublocationIds' in target) ||
         (target.sublocationIds as readonly string[]).includes(activeSublocation ?? '')))
       .map(target => target.targetId)),
     quest: quest.data?.status === 'completed'

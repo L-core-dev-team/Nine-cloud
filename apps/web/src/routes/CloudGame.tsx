@@ -434,8 +434,9 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
     }
   },[receipt,currentInHistory,busy,pendingTurn,rememberPosition]);
   const view=enabled && save && projected?.spec.stand.revision===save.revision && projected.spec.stand.placeId===save.state.locationId ? projected:null;
-  const plan=direct(receipt,!!view?.npcs.length);
-  const mode=preference==='tan'&&!view?.npcs.length?'you':preference??plan.mode;
+  const hasSpeaker = view?.npcs.some(n=>n.id==='npc_cenjiu') === true;
+  const plan=direct(receipt,hasSpeaker);
+  const mode=preference==='tan'&&!hasSpeaker?'you':preference??plan.mode;
   const camera=manualCamera??(mode==='tan'?'interaction':plan.camera);
   function switchMode(value:Mode){setPreference(value);setManualCamera(null);}
   function addCitation(value:Citation){
@@ -487,7 +488,7 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
         </section>}
         {save&&!!narrative&&!currentInHistory&&receipt?.decision.status==='accepted'&&<section data-reading-id={receipt?.idempotencyKey} ref={resultRegion} className="story-prose" aria-live="polite"><p data-testid="p2-narrative">{narrative}</p></section>}
         {!save&&<section className="story-action-feedback"><h2>{notFound?'找不到这份存档':'行旅尚未载入'}</h2><p data-testid="p2-status" role="status">{notice}</p><div className="actions"><button onClick={()=>void reloadSave()} disabled={refreshBusy}>重新读取存档</button><button onClick={notFound?onHome:onLogin}>{notFound?'回到首页':'账号与云档'}</button></div></section>}
-        {focusedStory&&save&&view&&<aside className="jx-settlement" aria-label="本回合结算">{eventRows[0]?.delta&&<span>过 {eventRows[0].delta.timeChange} 分钟</span>}<span>{view.spec.time.clock}</span>{typeof save.state.facts.stamina==='number'&&<span>体力　{save.state.facts.stamina}</span>}</aside>}
+        {focusedStory&&save&&view&&<div role="group" className="jx-settlement" aria-label="本回合结算">{eventRows[0]?.delta&&<span>过 {eventRows[0].delta.timeChange} 分钟</span>}<span>{view.spec.time.clock}</span>{typeof save.state.facts.stamina==='number'&&<span>体力　{save.state.facts.stamina}</span>}</div>}
         <section className="story-reading-end" />
       </div>
       {save&&<section className={`story-action-area${pendingTurn&&!busy?' story-awaiting-confirmation':''}`} aria-label="接下来怎么做">

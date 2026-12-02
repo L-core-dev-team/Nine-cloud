@@ -21,10 +21,10 @@ function run(file, args, extra = {}) {
 
 const verify = process.argv[2] === '--verify';
 const qa = verify || process.argv[2] === '--qa-host';
-const webPort = qa ? '15179' : '15178';
-const apiPort = qa ? '18749' : '18748';
-const name = qa ? 'jx-fidelity-qa-' + randomBytes(6).toString('hex') : 'jx-fidelity-dev-pg';
-const stage = qa ? 'r2-fidelity-qa' : 'r2-fidelity-dev';
+const webPort = qa ? '15179' : '15180';
+const apiPort = qa ? '18749' : '18750';
+const name = qa ? 'jx-fidelity-qa-' + randomBytes(6).toString('hex') : 'jx-closeout-dev-pg';
+const stage = qa ? 'r2-fidelity-qa' : 'r2-closeout-dev';
 const label = 'org.jiuxiao.stage';
 const exists = run('docker', ['ps', '-aq', '--filter', 'name=^/' + name + '$']);
 if (!exists) {

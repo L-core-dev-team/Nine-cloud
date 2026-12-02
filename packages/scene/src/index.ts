@@ -5,6 +5,7 @@ type NamedId = { id: string; label: string };
 
 export interface SceneView {
   obstacleCleared?: boolean;
+  visibleFlock?: boolean;
   revision: number;
   branchId: string;
   gameMinute: number;
@@ -44,7 +45,9 @@ export function sceneSpec(view: SceneView, presentationSeed: string) {
   for (const subject of knownSubjects) {
     if (clearance && subject.object === 'obstacle_rockslide') continue;
     if (subject.place !== view.place.id || !objectIds.has(subject.object)) continue;
-    for (const fact of subject.facts) bindings.set(fact, subject.object);
+    for (const fact of subject.facts) {
+      if (!(clearance && fact === 'clue_ferry_stuck')) bindings.set(fact, subject.object);
+    }
   }
   const anchors: Anchor[] = [];
   for (const fact of view.knownFacts) {
@@ -59,6 +62,7 @@ export function sceneSpec(view: SceneView, presentationSeed: string) {
   return {
     schemaVersion: 0 as const,
     clearance,
+    visibleFlock: !clearance && view.visibleFlock === true,
     visibleObjects: view.visibleObjects.map(({ id, label }) => ({ id, label })),
     stand: { placeId: view.place.id, sublocationId: view.sublocationId ?? null, branchId: view.branchId, revision: view.revision, gameMinute: view.gameMinute },
     time: { day: time.day, clock, solarTerm: time.solarTerm.name },

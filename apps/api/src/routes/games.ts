@@ -79,7 +79,10 @@ export function mountGames(
       const factExcerpts = Object.fromEntries(PROLOGUE_V1_CONTENT_PACK.entries.flatMap(entry =>
         entry.kind === 'clue' && known.has(entry.id) ? [[entry.id, entry.content.text]] : []));
       return c.json({ ...view, factExcerpts, sceneSpec: view.gameMinute === null ? null :
-        sceneSpec({ ...view, obstacleCleared: view.quest.length > 0 && game.save.state.facts.obstacleState === 'cleared', gameMinute: view.gameMinute }, game.save.saveId) });
+        sceneSpec({ ...view, visibleFlock: Array.isArray(game.save.state.facts.npcPresence) &&
+          game.save.state.facts.npcPresence.includes('npc_shuiyuya') &&
+          (view.place.id === 'loc_luhuadu' || (view.place.id === 'loc_wangqitai' && known.has('clue_rockslide'))),
+          obstacleCleared: view.quest.length > 0 && game.save.state.facts.obstacleState === 'cleared', gameMinute: view.gameMinute }, game.save.saveId) });
     } catch (error) {
       if (error instanceof SaveSchemaNotReadyError) return c.json({ code: 'SAVE_SCHEMA_NOT_READY' }, 503);
       return c.json({ code: 'GAME_UNAVAILABLE' }, 503);

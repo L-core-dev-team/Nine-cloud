@@ -36,6 +36,14 @@ describe('SceneSpec v0', () => {
     expect(sceneSpec({ ...atRock, obstacleCleared: true, place: {id:'loc_zheguiping', label:'折桂坪'} }, 'seed').clearance).toBe(false);
   });
 
+  it('retains hull evidence and retires the old blockage marker after clearance', () => {
+    const atFerry = { ...view, obstacleCleared: true, visibleFlock: true,
+      knownFacts: [{ id: 'clue_ferry_stuck', label: '渡槽淤浅' }, { id: 'clue_ferry_scrubbed', label: '船底芦籽' }] };
+    const scene = sceneSpec(atFerry, 'seed');
+    expect(scene.visibleFlock).toBe(false);
+    expect(scene.anchors.filter(a => a.kind === 'fact').map(a => a.id)).toEqual(['fact:clue_ferry_scrubbed']);
+  });
+
   it('binds only a learned fact on a currently visible object at this location', () => {
     const facts = [{ id: 'clue_ferry_stuck', label: '渡槽淤浅' }, { id: 'clue_rockslide', label: '落石堵槽' }];
     expect(sceneSpec(view, 'seed').anchors).toEqual([{ id: 'ambient:sky', kind: 'ambient', label: '天空' }]);

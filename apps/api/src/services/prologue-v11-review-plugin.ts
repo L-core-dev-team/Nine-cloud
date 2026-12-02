@@ -57,7 +57,15 @@ export function createPrologueV11ReviewPlugin(basePlugin: TurnPlugin): TurnPlugi
     initialState,
     grantsForEvent,
     policyForNpc,
-    ...nlu,
+    resolveFreeText: nlu.resolveFreeText,
+    actionSuggestions(save) {
+      const choices = nlu.actionSuggestions(save);
+      if (save.state.facts.obstacleState !== 'cleared') return choices;
+      return choices.filter(choice => {
+        const [kind, target, method] = choice.id.split(':');
+        return kind !== 'combat' && !(kind === 'observe' && obsoleteObservation(target, method));
+      });
+    },
     ...(narrativeFallback ? { narrativeFallback } : {}),
     rules: {
       ruleVersion: PROLOGUE_V11_RULE_VERSION,
@@ -73,11 +81,17 @@ export function createPrologueV11ReviewPlugin(basePlugin: TurnPlugin): TurnPlugi
         const warded = intent.kind === 'combat' && intent.payload.targetId === wardedTargetId &&
           facts.success && facts.data.currentSublocationId === wardedSublocationId && facts.data.effectFlags.includes('effect_ward_water');
         const module = warded ? wardedModule : normalModule;
-        return evaluate(intent, { ...save, state }, {
+        const decision = evaluate(intent, { ...save, state }, {
           occurredAt: new Date().toISOString(),
           eventIds: Array.from({ length: 32 }, (_, ordinal) => eventId(save.saveId, intent.idempotencyKey, ordinal)),
           module,
         });
+        if (decision.status === 'accepted' && facts.success && facts.data.obstacleState === 'cleared' &&
+            intent.kind === 'observe' && obsoleteObservation(intent.payload.targetId, intent.payload.method)) {
+          return { status: 'rejected', code: 'ENV_TARGET_ALREADY_RESOLVED', revision: save.revision,
+            message: '渡槽已经疏通。' };
+        }
+        return decision;
       },
       reduce(state, event) {
         const projected = reduce(omitCreationFingerprint(state), event);
@@ -88,6 +102,10 @@ export function createPrologueV11ReviewPlugin(basePlugin: TurnPlugin): TurnPlugi
       },
     },
   };
+}
+
+function obsoleteObservation(target: string | undefined, method: string | undefined) {
+  return target === 'obstacle_rockslide' || (target === 'obj_ferry' && method === 'scan');
 }
 
 function omitCreationFingerprint(state: WorldState): WorldState {
