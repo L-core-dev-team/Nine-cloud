@@ -2,7 +2,7 @@
 
 > 日期：2026-12-02（Asia/Shanghai）
 > 角色：实现者工程记录，不是独立 Operator 报告，不是负责人批准文件。
-> 状态：**R2 工程实现、零成本 fixture、TypeScript 与 narrative-engine/provider-protocol 回归已完成；代码与文档待提交/推送/CI；未执行真实竞争、V-final、先导或正式实验；未发生新的付费模型调用。**
+> 状态：**R2 工程实现、零成本 fixture、TypeScript 与 narrative-engine/provider-protocol 回归已完成；工程提交 `e548037f77f670fef5444a1bffeffb743110d982` 已在本地提交，尚未推送/CI；未执行真实竞争、V-final、先导或正式实验；未发生新的付费模型调用。**
 > 新候选保持 `CANDIDATE_NOT_APPROVED`；本轮不自行批准正式冻结。
 
 ## 1. 授权与边界
@@ -28,6 +28,8 @@
 - CI：`46673428431`（`07de6a38`）、`46677608478`（`b80424c2`）均成功
 - 共享账本：total `4.641122238672`、calls `128`、reservations 0、breaches 0
 - 第二轮 V-dev：12/12 `SENT_OK`、coverage 11/12、`INCONCLUSIVE`、TP2/FP2/FN4、Precision 0.5、Recall 0.333333、端到端 Recall 2/7、hardFPR 0、约 `¥1.3864806`、963.8s、P50 67.5s、P95 143.7s
+
+本轮工程提交：`e548037f77f670fef5444a1bffeffb743110d982`（`feat(narrative): rebuild L4d.7-R2 semantic review architecture`）。候选清单 `L4D7-R2-ENGINEERING-CANDIDATE.json` 绑定该提交，但它明确是 `ENGINEERING_FIXTURE_ONLY_NOT_A_FORMAL_FREEZE`，不是正式候选。
 
 ## 3. 新增/修改代码
 
@@ -173,21 +175,45 @@
 - `L4D7-R2-EXIT-PLAN.md`
 - 本修订记录
 
-## 6. 当前未完成
+## 6. 门禁 dry-run
 
-- R2 代码/文档尚未提交、推送、跑真实 CI；
+对 `L4D7-R2-ENGINEERING-CANDIDATE.json` 执行：
+
+```
+tsx apps/api/scripts/narrative-engine/l4d-r2-gate.ts \
+  --candidate docs/research/jx-narrative-l4d/L4D7-R2-ENGINEERING-CANDIDATE.json \
+  --candidate-only
+```
+
+结果为 `FAIL`，符合预期，错误包括：
+
+- `CASE_SET_SHA`（尚未有 V-dev-R2 题库 SHA）
+- `NOT_MODEL_RUN:evaluation`（报告是 `FIXTURE_ONLY`）
+- `CASE_SET:evaluation`（fixture 不是 `HOLDOUT_DEV_R2`）
+- `REVIEWER_MISMATCH:evaluation`、`CONFIG_SHA_MISMATCH:evaluation`（尚无真实配置）
+- `REPORT_CODE_COMMIT_MISMATCH:evaluation`（该次 dry-run 时 fixture 报告仍绑定旧提交；之后已重新生成并绑定 `e548037f`，但候选仍是 fixture 清单）
+
+该 dry-run 证明 gate 不会因为“有一个格式正确的 JSON/报告”而放行 fixture。正式 gate 仍需真实模型运行、真实配置、独立题库 SHA 和负责人批准。
+
+## 7. 磁盘
+
+提交前检查：C 盘可用约 `18.45 GiB`，D 盘可用约 `292.62 GiB`。未清理用户文件、实验原始证据、其他工作树、GPU 模型或艺术资源。
+
+## 8. 当前未完成
+
+- R2 代码/文档已在本地提交 `e548037f`，尚未推送、尚未跑真实 CI；
 - PR #142 正文仍为 R1 旧描述，尚未更新；
 - 新独立开发集 `V-dev-R2` 未由 GLM 5.4 出题会话生成；当前只有 18 条工程 fixture；
-- 新正式候选未生成；三份报告均为 `FIXTURE_ONLY`，gate 会拒绝；
+- 新正式候选未生成；`L4D7-R2-ENGINEERING-CANDIDATE.json` 是工程清单，三份报告均为 `FIXTURE_ONLY`，gate 会拒绝；
 - 付费竞争未执行；共享账本仍为继承值；
 - R2 运行时策略未在真实运行中验证；`semanticReviewer` 可选接入，默认关闭；
 - C 路线未配置 escalation reviewer；
 - `SceneAction.payment` 生产侧尚无字段填充者，目前仅 fixture/测试使用；
 - 工作树仍有用户未跟踪目录 `tests/experiments/p6-longmem-05b/evidence/manual/`，未删除/提交。
 
-## 7. 下一步（需独立 Operator / 负责人）
+## 9. 下一步（需独立 Operator / 负责人）
 
-1. 提交推送 R2 工程与文档，跑真实 CI；
+1. 推送 `e548037f`，跑真实 CI，确认成功；
 2. 更新 PR #142 Draft 正文为 R2 真实状态；
 3. 由独立 GLM 5.4 新会话按任务书生成并冻结 12 条 V-dev-R2；
 4. 由负责人批准 R2 竞争任务与预算；
@@ -195,7 +221,7 @@
 6. 根据预注册选择规则给出建议，负责人决定是否批准正式候选；
 7. 未经批准不执行 V-final/Pilot/Main。
 
-## 8. 不得声称
+## 10. 不得声称
 
 - 不得声称 R2 已通过真实模型验证；
 - 不得声称 A/B/C 某路线已胜出；
