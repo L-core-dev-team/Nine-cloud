@@ -34,8 +34,14 @@ await page.route('http://atelier.local/**', async route => {
   let script = html.split('<script type="module">')[1].split('</script>')[0];
   if (key === 'dawn') {
     script = before(script,'if (!bare) {').replace('post(1922, 60,','post(1712, 60,')
-      .replace('view = { s: 0.8, ox: 0, oy: 0 }','view = { s: 0.8, ox: 0, oy: 92 }')
-      .replace('// the platform floor:',"if(mode==='desktop'){ctx.fillStyle='#080808';ctx.beginPath();ctx.moveTo(0,962);ctx.lineTo(1712,975);ctx.lineTo(1712,1007);ctx.lineTo(0,984);ctx.fill();}\n// the platform floor:")
+      .replace('view = { s: 0.8, ox: 0, oy: 0 }','view = { s: 0.8, ox: 0, oy: 68 }')
+      .replace("const nearBank = (x) => 575", "const nearBank = (x) => 554")
+      .replace("rgb(plume, 0.8)", "rgb(plume, 0.22)")
+      .replace(/\{ const pr = rng\(31\);[\s\S]*?(?=\/\/ reed beds)/, '')
+      .replace("for (let x = -10; x <= 2010; x += 20) ctx.lineTo(x, 948", "for (let x = -10; x <= 2010; x += 20) ctx.lineTo(x, 1018")
+      .replace("ctx.moveTo(-10, 1000); for", "ctx.moveTo(-10, 1079); for")
+      .replace("ctx.lineTo(2010, 1010); ctx.lineTo(-10, 1010);", "ctx.lineTo(2010, 1079); ctx.lineTo(-10, 1079);")
+      .replace('// the platform floor:',"if(mode==='desktop'){ctx.fillStyle='#080808';ctx.beginPath();ctx.moveTo(0,940);ctx.lineTo(1712,952);ctx.lineTo(1712,985);ctx.lineTo(0,977);ctx.fill();}\n// the platform floor:")
       .replace('ctx.putImageData(im, 0, 0);', 'for(let j=0;j<d.length;j+=4){d[j]=Math.min(255,d[j]*1.08);d[j+1]=Math.min(255,d[j+1]*1.15);d[j+2]*=.79;}ctx.putImageData(im, 0, 0);');
   }
   else script = before(script,stops[key]);
@@ -69,7 +75,7 @@ try {
       const variants=key==='scroll'?['study','dawn','day','dusk','night']:['study'];
       for(const variant of variants) {
         if(variantFilter && variantFilter!==variant) continue;
-        const params = new URLSearchParams({mode,shot:'wide',stage:'result',minute:'330',bare:'1',az:'74',k:'0.15'});
+        const params = new URLSearchParams({mode,shot:'wide',stage:'result',minute:'330',bare:'1',az:key==='dawn'?'80':'74',k:'0.15'});
         if(variant!=='study') {params.set('world','1');params.set('time',variant);}
         await page.goto('http://atelier.local/'+key+'?'+params);
         await page.waitForFunction(()=>document.title==='ready',{},{timeout:60000});

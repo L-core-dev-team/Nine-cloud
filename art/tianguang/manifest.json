@@ -1979,13 +1979,13 @@
     },
     {
       "path": "fidelity/dawn-study-desktop.webp",
-      "bytes": 137430,
-      "sha256": "ef54e07d43e9d70a7f8ea4bbbdaabe7dab01bbe5fb8e4a526b370fb19979cabe"
+      "bytes": 124758,
+      "sha256": "7d884c0cbc592fa7cef97ea3944e453e1ec0f536350e8e69a989202c9db65fef"
     },
     {
       "path": "fidelity/dawn-study-phone.webp",
-      "bytes": 24680,
-      "sha256": "7895a00f8393a6eb88fd6b81f80192154f23bfca10e83fe6fdcb72face1dff45"
+      "bytes": 22954,
+      "sha256": "7826c7e0189d57245a11e5df993a985c33e2a782da71bdcc2159001cd4585553"
     }
   ],
   "soundCredits": "sound/sources.json",

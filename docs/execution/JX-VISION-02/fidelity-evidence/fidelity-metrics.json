@@ -52,8 +52,8 @@
         "blockLumaSSIM": 0.4709
       },
       "revised": {
-        "rgbMAE": 14.93,
-        "blockLumaSSIM": 0.5968
+        "rgbMAE": 8.9,
+        "blockLumaSSIM": 0.7806
       }
     }
   ]
