@@ -29,17 +29,31 @@ export type L4dUsage = {
 
 export type L4dCallRecord = {
   sequence: number;
+  /** Anonymous, deterministic ID for cross-referencing a private evidence row. */
+  callId: string;
   phase: string;
   /** Logical role, not a second budget ledger. */
   role: string | null;
   provider: string | null;
   status: 'SENT_OK' | 'HTTP_ERROR' | 'TRANSPORT_ERROR' | 'NOT_SENT' | 'RESPONSE_UNREADABLE';
   startedAt: string;
+  requestStartedAt: string;
+  responseReceivedAt: string | null;
   latencyMs: number;
   requestSha256: string;
   requestChars: number;
   requestBody: unknown;
+  /** SHA of the effective provider configuration, supplied by the caller. */
+  effectiveConfigSha256: string | null;
+  outputBound: number;
   responseSha256: string | null;
+  /** Raw provider response, kept only in private evidence directories. */
+  responseText: string | null;
+  /** Parsed provider response; contains the assistant answer, not model reasoning. */
+  responseBody: unknown;
+  /** Provider-returned assistant text/content, exactly as received. */
+  assistantText: string | null;
+  finishReason: string | null;
   httpStatus: number | null;
   servedModel: string | null;
   usage: L4dUsage;
@@ -52,7 +66,7 @@ export type CallRecorder = {
   fetch: typeof fetch;
   calls: L4dCallRecord[];
   spentCny: number;
-  beginPhase(phase: string, price?: L4dPrice, provider?: string, role?: string): void;
+  beginPhase(phase: string, price?: L4dPrice, provider?: string, role?: string, effectiveConfigSha256?: string | null): void;
   last(): L4dCallRecord | null;
 };
 
@@ -99,6 +113,56 @@ export function readUsage(body: unknown): L4dUsage {
     cacheHitTokens: typeof usage.prompt_cache_hit_tokens === 'number' ? usage.prompt_cache_hit_tokens : null,
     reasoningTokens: typeof completionDetails.reasoning_tokens === 'number' ? completionDetails.reasoning_tokens : null,
   };
+}
+
+/** Extract the provider-returned assistant text without replaying it to any generator. */
+export function readAssistantText(body: unknown): string | null {
+  if (!body || typeof body !== 'object') return null;
+  const record = body as Record<string, any>;
+  const parts = (rows: unknown): string => Array.isArray(rows)
+    ? rows
+      .filter((part: any) => part && part.thought !== true && (part.type === undefined || part.type === 'text' || part.type === 'output_text'))
+      .map((part: any) => typeof part.text === 'string' ? part.text : '')
+      .join('')
+    : '';
+  if (Array.isArray(record.choices)) {
+    const content = record.choices[0]?.message?.content;
+    if (typeof content === 'string') return content;
+    if (Array.isArray(content)) return parts(content);
+  }
+  if (Array.isArray(record.output)) {
+    return record.output
+      .filter((row: any) => row?.type === 'message')
+      .map((row: any) => parts(row.content))
+      .join('');
+  }
+  if (Array.isArray(record.content)) return parts(record.content);
+  if (Array.isArray(record.candidates)) return parts(record.candidates[0]?.content?.parts);
+  return null;
+}
+
+export function readFinishReason(body: unknown): string | null {
+  if (!body || typeof body !== 'object') return null;
+  const record = body as Record<string, any>;
+  const candidate = Array.isArray(record.choices) ? record.choices[0] : undefined;
+  const reason = candidate?.finish_reason ?? candidate?.finishReason
+    ?? (Array.isArray(record.candidates) ? record.candidates[0]?.finishReason : undefined)
+    ?? record.stop_reason
+    ?? record.status;
+  return typeof reason === 'string' ? reason : null;
+}
+
+/**
+ * A truncated response is an engineering failure, not a negative literary
+ * judgement. Providers report `length`; some reasoning providers also consume
+ * the entire output bound before emitting any content.
+ */
+export function isTruncatedCall(record: Pick<L4dCallRecord, 'finishReason' | 'assistantText' | 'usage' | 'outputBound'>): boolean {
+  if (record.finishReason === 'length' || record.finishReason === 'max_tokens') return true;
+  return !record.assistantText?.trim()
+    && record.outputBound > 0
+    && record.usage.outputTokens !== null
+    && record.usage.outputTokens >= record.outputBound;
 }
 
 export function modelVerdict(servedModel: string | null, requestedModel: string, declaredVersion: string): 'exact' | 'unverifiable' | 'mismatch' {
@@ -161,6 +225,7 @@ export function createCallRecorder(options: CallRecorderOptions): CallRecorder {
   let activePrice = options.price;
   let activeProvider = options.provider ?? null;
   let activeRole: string | null = null;
+  let activeConfigSha256: string | null = null;
 
   const recorder: CallRecorder = {
     fetch: async (input, init) => {
@@ -175,6 +240,8 @@ export function createCallRecorder(options: CallRecorderOptions): CallRecorder {
         requestBody = null;
       }
       const requestSha256 = createHash('sha256').update(requestText).digest('hex');
+      const sequence = calls.length + 1;
+      const callId = `call_${String(sequence).padStart(4, '0')}_${requestSha256.slice(0, 8)}`;
       const outputBound = outputBoundOf(requestBody);
       const estimate = (requestText.length / charsPerToken * activePrice.inputCnyPerMTok
         + outputBound * activePrice.outputCnyPerMTok) / 1_000_000;
@@ -184,17 +251,26 @@ export function createCallRecorder(options: CallRecorderOptions): CallRecorder {
       const providerScope = activeProvider ? options.ledger?.providers[activeProvider] : undefined;
       const stopBeforeCall = (error: string): never => {
         const stopped: L4dCallRecord = {
-          sequence: calls.length + 1,
+          sequence,
+          callId,
           phase,
           role: activeRole,
           provider: activeProvider,
           status: 'NOT_SENT',
           startedAt: started.toISOString(),
+          requestStartedAt: started.toISOString(),
+          responseReceivedAt: null,
           latencyMs: 0,
           requestSha256,
           requestChars: requestText.length,
           requestBody,
+          effectiveConfigSha256: activeConfigSha256,
+          outputBound,
           responseSha256: null,
+          responseText: null,
+          responseBody: null,
+          assistantText: null,
+          finishReason: null,
           httpStatus: null,
           servedModel: null,
           usage: { ...EMPTY_USAGE },
@@ -253,17 +329,26 @@ export function createCallRecorder(options: CallRecorderOptions): CallRecorder {
           await options.sharedSpendLedger.settle({ id: sharedReservation.id, costCny: null }).catch(() => undefined);
         }
         const failed: L4dCallRecord = {
-          sequence: calls.length + 1,
+          sequence,
+          callId,
           phase,
           role: activeRole,
           provider: activeProvider,
           status: 'TRANSPORT_ERROR',
           startedAt: started.toISOString(),
+          requestStartedAt: started.toISOString(),
+          responseReceivedAt: null,
           latencyMs: Math.max(0, now().getTime() - startedMs),
           requestSha256,
           requestChars: requestText.length,
           requestBody,
+          effectiveConfigSha256: activeConfigSha256,
+          outputBound,
           responseSha256: null,
+          responseText: null,
+          responseBody: null,
+          assistantText: null,
+          finishReason: null,
           httpStatus: null,
           servedModel: null,
           usage: { ...EMPTY_USAGE },
@@ -284,6 +369,9 @@ export function createCallRecorder(options: CallRecorderOptions): CallRecorder {
         responseBody = null;
       }
       const usage = readUsage(responseBody);
+      const assistantText = readAssistantText(responseBody);
+      const finishReason = readFinishReason(responseBody);
+      const responseReceivedAt = now();
       const cost = costCny(usage, activePrice);
       if (cost !== null) {
         spentCny += cost;
@@ -291,17 +379,26 @@ export function createCallRecorder(options: CallRecorderOptions): CallRecorder {
         if (providerScope) providerScope.spentCny += cost;
       }
       const record: L4dCallRecord = {
-        sequence: calls.length + 1,
+        sequence,
+        callId,
         phase,
         role: activeRole,
         provider: activeProvider,
         status: response.ok ? (responseBody === null ? 'RESPONSE_UNREADABLE' : 'SENT_OK') : 'HTTP_ERROR',
         startedAt: started.toISOString(),
-        latencyMs: Math.max(0, now().getTime() - startedMs),
+        requestStartedAt: started.toISOString(),
+        responseReceivedAt: responseReceivedAt.toISOString(),
+        latencyMs: Math.max(0, responseReceivedAt.getTime() - startedMs),
         requestSha256,
         requestChars: requestText.length,
         requestBody,
+        effectiveConfigSha256: activeConfigSha256,
+        outputBound,
         responseSha256: responseText === null ? null : createHash('sha256').update(responseText).digest('hex'),
+        responseText,
+        responseBody,
+        assistantText,
+        finishReason,
         httpStatus: response.status,
         servedModel: usage.servedModel,
         usage,
@@ -321,11 +418,12 @@ export function createCallRecorder(options: CallRecorderOptions): CallRecorder {
     },
     calls,
     get spentCny() { return spentCny; },
-    beginPhase(next: string, price?: L4dPrice, provider?: string, role?: string) {
+    beginPhase(next: string, price?: L4dPrice, provider?: string, role?: string, effectiveConfigSha256?: string | null) {
       phase = next;
       if (price) activePrice = price;
       if (provider) activeProvider = provider;
       if (role) activeRole = role;
+      activeConfigSha256 = effectiveConfigSha256 ?? null;
     },
     last() { return calls.at(-1) ?? null; },
   };

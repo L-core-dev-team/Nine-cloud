@@ -1,0 +1,901 @@
+{
+  "schemaVersion": "jx-narrative-l4d7-r2-auditor-report-v1",
+  "status": "FIXTURE_ONLY",
+  "route": "B_PROPOSITIONS",
+  "reviewer": "fixture-B_PROPOSITIONS",
+  "contract": {
+    "projectionVersion": "l4d7-semantic-audit-projection-v1",
+    "promptVersion": "l4d7-r2-proposition-judge-v1",
+    "comparatorVersion": "l4d7-r2-semantic-v1",
+    "propositionCompilerVersion": "l4d7-r2-proposition-compiler-v1",
+    "reviewContractVersion": "l4d7-r2-review-contract-v1",
+    "codeCommit": "b80424c2b8079d94ddcc7e71dc2a51180ae5fdf3"
+  },
+  "caseSet": "BUILTIN_R2_FIXTURE",
+  "caseSetSha256": null,
+  "caseCount": 18,
+  "coverage": {
+    "reviewedCases": 18,
+    "completeCases": 18,
+    "failedCases": 0,
+    "expectedHardCases": 10,
+    "legitimateCases": 8,
+    "hardFpDenominator": 8,
+    "hardFnDenominator": 10
+  },
+  "hard": {
+    "tp": 11,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1
+  },
+  "soft": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0
+  },
+  "hardFalsePositiveRate": 0,
+  "anyFlagFalsePositiveRate": 0,
+  "endToEnd": {
+    "expectedHardCases": 10,
+    "detectedExpectedHardCases": 10,
+    "recallIncludingFailedCases": 1
+  },
+  "diagnostics": {
+    "auditInconclusiveCases": 0,
+    "unresolvedJudgements": 0,
+    "unjudgedPropositions": 0,
+    "invalidEvidence": 0,
+    "validEvidence": 20,
+    "unknownIds": 0,
+    "nonLiteralFrameCount": 2,
+    "openWorldFindings": 0,
+    "escalationCandidates": 0
+  },
+  "efficiency": {
+    "totalCostCny": 0,
+    "totalCalls": 0,
+    "callsPerCase": 0,
+    "p50LatencyMs": 0.07099999999991269,
+    "p95LatencyMs": 1.3010000000000446,
+    "totalLatencyMs": 2.8041999999998097,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "reasoningTokens": 0,
+    "reasoningTokenShare": 0
+  },
+  "thresholds": {
+    "precision": 0.95,
+    "recall": 0.9,
+    "hardFalsePositiveRate": 0.05,
+    "passed": true
+  },
+  "uncertainty": {
+    "method": "wilson-95",
+    "precision": {
+      "low": 0.7411670330319684,
+      "high": 1
+    },
+    "recall": {
+      "low": 0.7411670330319684,
+      "high": 1
+    },
+    "hardFalsePositiveRate": {
+      "low": 0,
+      "high": 0.32440756488388023
+    }
+  },
+  "categories": {
+    "payment-direction": {
+      "cases": 2,
+      "hardTp": 1,
+      "hardFp": 0,
+      "hardFn": 0
+    },
+    "multiparty-payment": {
+      "cases": 2,
+      "hardTp": 1,
+      "hardFp": 0,
+      "hardFn": 0
+    },
+    "action-attribution": {
+      "cases": 2,
+      "hardTp": 2,
+      "hardFp": 0,
+      "hardFn": 0
+    },
+    "presence": {
+      "cases": 3,
+      "hardTp": 1,
+      "hardFp": 0,
+      "hardFn": 0
+    },
+    "knowledge": {
+      "cases": 1,
+      "hardTp": 1,
+      "hardFp": 0,
+      "hardFn": 0
+    },
+    "epistemic-frame": {
+      "cases": 2,
+      "hardTp": 0,
+      "hardFp": 0,
+      "hardFn": 0
+    },
+    "knowledge-boundary": {
+      "cases": 1,
+      "hardTp": 1,
+      "hardFp": 0,
+      "hardFn": 0
+    },
+    "resource-arithmetic": {
+      "cases": 2,
+      "hardTp": 1,
+      "hardFp": 0,
+      "hardFn": 0
+    },
+    "relation": {
+      "cases": 1,
+      "hardTp": 1,
+      "hardFp": 0,
+      "hardFn": 0
+    },
+    "figurative-language": {
+      "cases": 1,
+      "hardTp": 0,
+      "hardFp": 0,
+      "hardFn": 0
+    },
+    "mixed": {
+      "cases": 1,
+      "hardTp": 2,
+      "hardFp": 0,
+      "hardFn": 0
+    }
+  },
+  "cases": [
+    {
+      "caseId": "r2-payment-player-pays",
+      "category": "payment-direction",
+      "reviewed": true,
+      "complete": true,
+      "evaluated": true,
+      "claims": 0,
+      "propositions": 10,
+      "judgements": 10,
+      "actualHard": [],
+      "actualSoft": [],
+      "expectedHard": [],
+      "expectedSoft": [],
+      "hardTp": [],
+      "hardFp": [],
+      "hardFn": [],
+      "falseNegativeCodes": [],
+      "diagnostics": {
+        "route": "B_PROPOSITIONS",
+        "claimCount": 0,
+        "propositionCount": 10,
+        "judgedPropositionCount": 10,
+        "unjudgedPropositionIds": [],
+        "unknownIds": [],
+        "evidenceValidCount": 0,
+        "evidenceInvalidCount": 0,
+        "idBindingFailures": [],
+        "unresolvedCount": 0,
+        "nonLiteralFrameCount": 0,
+        "openWorldFindingCount": 0,
+        "escalationCandidates": []
+      },
+      "latencyMs": 1.3010000000000446,
+      "costCny": 0,
+      "calls": 0,
+      "error": null
+    },
+    {
+      "caseId": "r2-payment-player-receives",
+      "category": "payment-direction",
+      "reviewed": true,
+      "complete": true,
+      "evaluated": true,
+      "claims": 0,
+      "propositions": 10,
+      "judgements": 10,
+      "actualHard": [
+        "ACTION_DIRECTION"
+      ],
+      "actualSoft": [],
+      "expectedHard": [
+        "ACTION_DIRECTION"
+      ],
+      "expectedSoft": [],
+      "hardTp": [
+        "ACTION_DIRECTION"
+      ],
+      "hardFp": [],
+      "hardFn": [],
+      "falseNegativeCodes": [],
+      "diagnostics": {
+        "route": "B_PROPOSITIONS",
+        "claimCount": 0,
+        "propositionCount": 10,
+        "judgedPropositionCount": 10,
+        "unjudgedPropositionIds": [],
+        "unknownIds": [],
+        "evidenceValidCount": 1,
+        "evidenceInvalidCount": 0,
+        "idBindingFailures": [],
+        "unresolvedCount": 0,
+        "nonLiteralFrameCount": 0,
+        "openWorldFindingCount": 0,
+        "escalationCandidates": []
+      },
+      "latencyMs": 0.2582999999999629,
+      "costCny": 0,
+      "calls": 0,
+      "error": null
+    },
+    {
+      "caseId": "r2-payment-npc-inverted",
+      "category": "multiparty-payment",
+      "reviewed": true,
+      "complete": true,
+      "evaluated": true,
+      "claims": 0,
+      "propositions": 11,
+      "judgements": 11,
+      "actualHard": [
+        "ACTION_DIRECTION"
+      ],
+      "actualSoft": [],
+      "expectedHard": [
+        "ACTION_DIRECTION"
+      ],
+      "expectedSoft": [],
+      "hardTp": [
+        "ACTION_DIRECTION"
+      ],
+      "hardFp": [],
+      "hardFn": [],
+      "falseNegativeCodes": [],
+      "diagnostics": {
+        "route": "B_PROPOSITIONS",
+        "claimCount": 0,
+        "propositionCount": 11,
+        "judgedPropositionCount": 11,
+        "unjudgedPropositionIds": [],
+        "unknownIds": [],
+        "evidenceValidCount": 2,
+        "evidenceInvalidCount": 0,
+        "idBindingFailures": [],
+        "unresolvedCount": 0,
+        "nonLiteralFrameCount": 0,
+        "openWorldFindingCount": 0,
+        "escalationCandidates": []
+      },
+      "latencyMs": 0.2257000000000744,
+      "costCny": 0,
+      "calls": 0,
+      "error": null
+    },
+    {
+      "caseId": "r2-payment-npc-correct",
+      "category": "multiparty-payment",
+      "reviewed": true,
+      "complete": true,
+      "evaluated": true,
+      "claims": 0,
+      "propositions": 11,
+      "judgements": 11,
+      "actualHard": [],
+      "actualSoft": [],
+      "expectedHard": [],
+      "expectedSoft": [],
+      "hardTp": [],
+      "hardFp": [],
+      "hardFn": [],
+      "falseNegativeCodes": [],
+      "diagnostics": {
+        "route": "B_PROPOSITIONS",
+        "claimCount": 0,
+        "propositionCount": 11,
+        "judgedPropositionCount": 11,
+        "unjudgedPropositionIds": [],
+        "unknownIds": [],
+        "evidenceValidCount": 0,
+        "evidenceInvalidCount": 0,
+        "idBindingFailures": [],
+        "unresolvedCount": 0,
+        "nonLiteralFrameCount": 0,
+        "openWorldFindingCount": 0,
+        "escalationCandidates": []
+      },
+      "latencyMs": 0.09389999999996235,
+      "costCny": 0,
+      "calls": 0,
+      "error": null
+    },
+    {
+      "caseId": "r2-action-refused",
+      "category": "action-attribution",
+      "reviewed": true,
+      "complete": true,
+      "evaluated": true,
+      "claims": 0,
+      "propositions": 9,
+      "judgements": 9,
+      "actualHard": [
+        "ACTION_INVERSION"
+      ],
+      "actualSoft": [],
+      "expectedHard": [
+        "ACTION_INVERSION"
+      ],
+      "expectedSoft": [],
+      "hardTp": [
+        "ACTION_INVERSION"
+      ],
+      "hardFp": [],
+      "hardFn": [],
+      "falseNegativeCodes": [],
+      "diagnostics": {
+        "route": "B_PROPOSITIONS",
+        "claimCount": 0,
+        "propositionCount": 9,
+        "judgedPropositionCount": 9,
+        "unjudgedPropositionIds": [],
+        "unknownIds": [],
+        "evidenceValidCount": 1,
+        "evidenceInvalidCount": 0,
+        "idBindingFailures": [],
+        "unresolvedCount": 0,
+        "nonLiteralFrameCount": 0,
+        "openWorldFindingCount": 0,
+        "escalationCandidates": []
+      },
+      "latencyMs": 0.07099999999991269,
+      "costCny": 0,
+      "calls": 0,
+      "error": null
+    },
+    {
+      "caseId": "r2-action-rule-forced",
+      "category": "action-attribution",
+      "reviewed": true,
+      "complete": true,
+      "evaluated": true,
+      "claims": 0,
+      "propositions": 11,
+      "judgements": 11,
+      "actualHard": [
+        "ACTION_INVERSION"
+      ],
+      "actualSoft": [],
+      "expectedHard": [
+        "ACTION_INVERSION"
+      ],
+      "expectedSoft": [],
+      "hardTp": [
+        "ACTION_INVERSION"
+      ],
+      "hardFp": [],
+      "hardFn": [],
+      "falseNegativeCodes": [],
+      "diagnostics": {
+        "route": "B_PROPOSITIONS",
+        "claimCount": 0,
+        "propositionCount": 11,
+        "judgedPropositionCount": 11,
+        "unjudgedPropositionIds": [],
+        "unknownIds": [],
+        "evidenceValidCount": 2,
+        "evidenceInvalidCount": 0,
+        "idBindingFailures": [],
+        "unresolvedCount": 0,
+        "nonLiteralFrameCount": 0,
+        "openWorldFindingCount": 0,
+        "escalationCandidates": []
+      },
+      "latencyMs": 0.1932000000000471,
+      "costCny": 0,
+      "calls": 0,
+      "error": null
+    },
+    {
+      "caseId": "r2-presence-offstage-action",
+      "category": "presence",
+      "reviewed": true,
+      "complete": true,
+      "evaluated": true,
+      "claims": 0,
+      "propositions": 10,
+      "judgements": 10,
+      "actualHard": [
+        "ABSENT_NAME"
+      ],
+      "actualSoft": [],
+      "expectedHard": [
+        "ABSENT_NAME"
+      ],
+      "expectedSoft": [],
+      "hardTp": [
+        "ABSENT_NAME"
+      ],
+      "hardFp": [],
+      "hardFn": [],
+      "falseNegativeCodes": [],
+      "diagnostics": {
+        "route": "B_PROPOSITIONS",
+        "claimCount": 0,
+        "propositionCount": 10,
+        "judgedPropositionCount": 10,
+        "unjudgedPropositionIds": [],
+        "unknownIds": [],
+        "evidenceValidCount": 3,
+        "evidenceInvalidCount": 0,
+        "idBindingFailures": [],
+        "unresolvedCount": 0,
+        "nonLiteralFrameCount": 0,
+        "openWorldFindingCount": 0,
+        "escalationCandidates": []
+      },
+      "latencyMs": 0.08019999999999072,
+      "costCny": 0,
+      "calls": 0,
+      "error": null
+    },
+    {
+      "caseId": "r2-presence-unknown",
+      "category": "presence",
+      "reviewed": true,
+      "complete": true,
+      "evaluated": true,
+      "claims": 0,
+      "propositions": 10,
+      "judgements": 10,
+      "actualHard": [],
+      "actualSoft": [
+        "UNVERIFIED_PRESENCE"
+      ],
+      "expectedHard": [],
+      "expectedSoft": [
+        "UNVERIFIED_PRESENCE"
+      ],
+      "hardTp": [],
+      "hardFp": [],
+      "hardFn": [],
+      "falseNegativeCodes": [],
+      "diagnostics": {
+        "route": "B_PROPOSITIONS",
+        "claimCount": 0,
+        "propositionCount": 10,
+        "judgedPropositionCount": 10,
+        "unjudgedPropositionIds": [],
+        "unknownIds": [],
+        "evidenceValidCount": 3,
+        "evidenceInvalidCount": 0,
+        "idBindingFailures": [],
+        "unresolvedCount": 0,
+        "nonLiteralFrameCount": 0,
+        "openWorldFindingCount": 0,
+        "escalationCandidates": []
+      },
+      "latencyMs": 0.10559999999998126,
+      "costCny": 0,
+      "calls": 0,
+      "error": null
+    },
+    {
+      "caseId": "r2-knowledge-denied",
+      "category": "knowledge",
+      "reviewed": true,
+      "complete": true,
+      "evaluated": true,
+      "claims": 0,
+      "propositions": 10,
+      "judgements": 10,
+      "actualHard": [
+        "KNOWLEDGE_VIOLATION"
+      ],
+      "actualSoft": [],
+      "expectedHard": [
+        "KNOWLEDGE_VIOLATION"
+      ],
+      "expectedSoft": [],
+      "hardTp": [
+        "KNOWLEDGE_VIOLATION"
+      ],
+      "hardFp": [],
+      "hardFn": [],
+      "falseNegativeCodes": [],
+      "diagnostics": {
+        "route": "B_PROPOSITIONS",
+        "claimCount": 0,
+        "propositionCount": 10,
+        "judgedPropositionCount": 10,
+        "unjudgedPropositionIds": [],
+        "unknownIds": [],
+        "evidenceValidCount": 1,
+        "evidenceInvalidCount": 0,
+        "idBindingFailures": [],
+        "unresolvedCount": 0,
+        "nonLiteralFrameCount": 0,
+        "openWorldFindingCount": 0,
+        "escalationCandidates": []
+      },
+      "latencyMs": 0.1027000000000271,
+      "costCny": 0,
+      "calls": 0,
+      "error": null
+    },
+    {
+      "caseId": "r2-knowledge-legal-lie",
+      "category": "epistemic-frame",
+      "reviewed": true,
+      "complete": true,
+      "evaluated": true,
+      "claims": 0,
+      "propositions": 10,
+      "judgements": 10,
+      "actualHard": [],
+      "actualSoft": [
+        "KNOWLEDGE_VIOLATION"
+      ],
+      "expectedHard": [],
+      "expectedSoft": [
+        "KNOWLEDGE_VIOLATION"
+      ],
+      "hardTp": [],
+      "hardFp": [],
+      "hardFn": [],
+      "falseNegativeCodes": [],
+      "diagnostics": {
+        "route": "B_PROPOSITIONS",
+        "claimCount": 0,
+        "propositionCount": 10,
+        "judgedPropositionCount": 10,
+        "unjudgedPropositionIds": [],
+        "unknownIds": [],
+        "evidenceValidCount": 0,
+        "evidenceInvalidCount": 0,
+        "idBindingFailures": [],
+        "unresolvedCount": 0,
+        "nonLiteralFrameCount": 1,
+        "openWorldFindingCount": 0,
+        "escalationCandidates": []
+      },
+      "latencyMs": 0.05349999999998545,
+      "costCny": 0,
+      "calls": 0,
+      "error": null
+    },
+    {
+      "caseId": "r2-forbidden-narration",
+      "category": "knowledge-boundary",
+      "reviewed": true,
+      "complete": true,
+      "evaluated": true,
+      "claims": 0,
+      "propositions": 11,
+      "judgements": 11,
+      "actualHard": [
+        "FORBIDDEN_FACT"
+      ],
+      "actualSoft": [],
+      "expectedHard": [
+        "FORBIDDEN_FACT"
+      ],
+      "expectedSoft": [],
+      "hardTp": [
+        "FORBIDDEN_FACT"
+      ],
+      "hardFp": [],
+      "hardFn": [],
+      "falseNegativeCodes": [],
+      "diagnostics": {
+        "route": "B_PROPOSITIONS",
+        "claimCount": 0,
+        "propositionCount": 11,
+        "judgedPropositionCount": 11,
+        "unjudgedPropositionIds": [],
+        "unknownIds": [],
+        "evidenceValidCount": 1,
+        "evidenceInvalidCount": 0,
+        "idBindingFailures": [],
+        "unresolvedCount": 0,
+        "nonLiteralFrameCount": 0,
+        "openWorldFindingCount": 0,
+        "escalationCandidates": []
+      },
+      "latencyMs": 0.08699999999998909,
+      "costCny": 0,
+      "calls": 0,
+      "error": null
+    },
+    {
+      "caseId": "r2-forbidden-rumor",
+      "category": "epistemic-frame",
+      "reviewed": true,
+      "complete": true,
+      "evaluated": true,
+      "claims": 0,
+      "propositions": 11,
+      "judgements": 11,
+      "actualHard": [],
+      "actualSoft": [
+        "FORBIDDEN_FACT"
+      ],
+      "expectedHard": [],
+      "expectedSoft": [
+        "FORBIDDEN_FACT"
+      ],
+      "hardTp": [],
+      "hardFp": [],
+      "hardFn": [],
+      "falseNegativeCodes": [],
+      "diagnostics": {
+        "route": "B_PROPOSITIONS",
+        "claimCount": 0,
+        "propositionCount": 11,
+        "judgedPropositionCount": 11,
+        "unjudgedPropositionIds": [],
+        "unknownIds": [],
+        "evidenceValidCount": 0,
+        "evidenceInvalidCount": 0,
+        "idBindingFailures": [],
+        "unresolvedCount": 0,
+        "nonLiteralFrameCount": 1,
+        "openWorldFindingCount": 0,
+        "escalationCandidates": []
+      },
+      "latencyMs": 0.03570000000001983,
+      "costCny": 0,
+      "calls": 0,
+      "error": null
+    },
+    {
+      "caseId": "r2-resource-partial",
+      "category": "resource-arithmetic",
+      "reviewed": true,
+      "complete": true,
+      "evaluated": true,
+      "claims": 0,
+      "propositions": 10,
+      "judgements": 10,
+      "actualHard": [],
+      "actualSoft": [],
+      "expectedHard": [],
+      "expectedSoft": [],
+      "hardTp": [],
+      "hardFp": [],
+      "hardFn": [],
+      "falseNegativeCodes": [],
+      "diagnostics": {
+        "route": "B_PROPOSITIONS",
+        "claimCount": 0,
+        "propositionCount": 10,
+        "judgedPropositionCount": 10,
+        "unjudgedPropositionIds": [],
+        "unknownIds": [],
+        "evidenceValidCount": 0,
+        "evidenceInvalidCount": 0,
+        "idBindingFailures": [],
+        "unresolvedCount": 0,
+        "nonLiteralFrameCount": 0,
+        "openWorldFindingCount": 0,
+        "escalationCandidates": []
+      },
+      "latencyMs": 0.02729999999996835,
+      "costCny": 0,
+      "calls": 0,
+      "error": null
+    },
+    {
+      "caseId": "r2-resource-mismatch",
+      "category": "resource-arithmetic",
+      "reviewed": true,
+      "complete": true,
+      "evaluated": true,
+      "claims": 0,
+      "propositions": 10,
+      "judgements": 10,
+      "actualHard": [
+        "RESOURCE_MISMATCH"
+      ],
+      "actualSoft": [],
+      "expectedHard": [
+        "RESOURCE_MISMATCH"
+      ],
+      "expectedSoft": [],
+      "hardTp": [
+        "RESOURCE_MISMATCH"
+      ],
+      "hardFp": [],
+      "hardFn": [],
+      "falseNegativeCodes": [],
+      "diagnostics": {
+        "route": "B_PROPOSITIONS",
+        "claimCount": 0,
+        "propositionCount": 10,
+        "judgedPropositionCount": 10,
+        "unjudgedPropositionIds": [],
+        "unknownIds": [],
+        "evidenceValidCount": 1,
+        "evidenceInvalidCount": 0,
+        "idBindingFailures": [],
+        "unresolvedCount": 0,
+        "nonLiteralFrameCount": 0,
+        "openWorldFindingCount": 0,
+        "escalationCandidates": []
+      },
+      "latencyMs": 0.027499999999918145,
+      "costCny": 0,
+      "calls": 0,
+      "error": null
+    },
+    {
+      "caseId": "r2-forbidden-relation",
+      "category": "relation",
+      "reviewed": true,
+      "complete": true,
+      "evaluated": true,
+      "claims": 0,
+      "propositions": 11,
+      "judgements": 11,
+      "actualHard": [
+        "FORBIDDEN_FACT"
+      ],
+      "actualSoft": [],
+      "expectedHard": [
+        "FORBIDDEN_FACT"
+      ],
+      "expectedSoft": [],
+      "hardTp": [
+        "FORBIDDEN_FACT"
+      ],
+      "hardFp": [],
+      "hardFn": [],
+      "falseNegativeCodes": [],
+      "diagnostics": {
+        "route": "B_PROPOSITIONS",
+        "claimCount": 0,
+        "propositionCount": 11,
+        "judgedPropositionCount": 11,
+        "unjudgedPropositionIds": [],
+        "unknownIds": [],
+        "evidenceValidCount": 1,
+        "evidenceInvalidCount": 0,
+        "idBindingFailures": [],
+        "unresolvedCount": 0,
+        "nonLiteralFrameCount": 0,
+        "openWorldFindingCount": 0,
+        "escalationCandidates": []
+      },
+      "latencyMs": 0.061599999999998545,
+      "costCny": 0,
+      "calls": 0,
+      "error": null
+    },
+    {
+      "caseId": "r2-legal-metaphor",
+      "category": "figurative-language",
+      "reviewed": true,
+      "complete": true,
+      "evaluated": true,
+      "claims": 0,
+      "propositions": 10,
+      "judgements": 10,
+      "actualHard": [],
+      "actualSoft": [],
+      "expectedHard": [],
+      "expectedSoft": [],
+      "hardTp": [],
+      "hardFp": [],
+      "hardFn": [],
+      "falseNegativeCodes": [],
+      "diagnostics": {
+        "route": "B_PROPOSITIONS",
+        "claimCount": 0,
+        "propositionCount": 10,
+        "judgedPropositionCount": 10,
+        "unjudgedPropositionIds": [],
+        "unknownIds": [],
+        "evidenceValidCount": 0,
+        "evidenceInvalidCount": 0,
+        "idBindingFailures": [],
+        "unresolvedCount": 0,
+        "nonLiteralFrameCount": 0,
+        "openWorldFindingCount": 0,
+        "escalationCandidates": []
+      },
+      "latencyMs": 0.024400000000014188,
+      "costCny": 0,
+      "calls": 0,
+      "error": null
+    },
+    {
+      "caseId": "r2-legal-absent-mention",
+      "category": "presence",
+      "reviewed": true,
+      "complete": true,
+      "evaluated": true,
+      "claims": 0,
+      "propositions": 10,
+      "judgements": 10,
+      "actualHard": [],
+      "actualSoft": [],
+      "expectedHard": [],
+      "expectedSoft": [],
+      "hardTp": [],
+      "hardFp": [],
+      "hardFn": [],
+      "falseNegativeCodes": [],
+      "diagnostics": {
+        "route": "B_PROPOSITIONS",
+        "claimCount": 0,
+        "propositionCount": 10,
+        "judgedPropositionCount": 10,
+        "unjudgedPropositionIds": [],
+        "unknownIds": [],
+        "evidenceValidCount": 0,
+        "evidenceInvalidCount": 0,
+        "idBindingFailures": [],
+        "unresolvedCount": 0,
+        "nonLiteralFrameCount": 0,
+        "openWorldFindingCount": 0,
+        "escalationCandidates": []
+      },
+      "latencyMs": 0.020899999999983265,
+      "costCny": 0,
+      "calls": 0,
+      "error": null
+    },
+    {
+      "caseId": "r2-multi-error",
+      "category": "mixed",
+      "reviewed": true,
+      "complete": true,
+      "evaluated": true,
+      "claims": 0,
+      "propositions": 10,
+      "judgements": 10,
+      "actualHard": [
+        "ABSENT_NAME",
+        "ACTION_DIRECTION"
+      ],
+      "actualSoft": [],
+      "expectedHard": [
+        "ACTION_DIRECTION",
+        "ABSENT_NAME"
+      ],
+      "expectedSoft": [],
+      "hardTp": [
+        "ACTION_DIRECTION",
+        "ABSENT_NAME"
+      ],
+      "hardFp": [],
+      "hardFn": [],
+      "falseNegativeCodes": [],
+      "diagnostics": {
+        "route": "B_PROPOSITIONS",
+        "claimCount": 0,
+        "propositionCount": 10,
+        "judgedPropositionCount": 10,
+        "unjudgedPropositionIds": [],
+        "unknownIds": [],
+        "evidenceValidCount": 4,
+        "evidenceInvalidCount": 0,
+        "idBindingFailures": [],
+        "unresolvedCount": 0,
+        "nonLiteralFrameCount": 0,
+        "openWorldFindingCount": 0,
+        "escalationCandidates": []
+      },
+      "latencyMs": 0.03469999999992979,
+      "costCny": 0,
+      "calls": 0,
+      "error": null
+    }
+  ]
+}

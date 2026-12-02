@@ -1,0 +1,205 @@
+# L4d.7-R2 修订记录：语义审查架构重构与竞争验证准备
+
+> 日期：2026-12-02（Asia/Shanghai）
+> 角色：实现者工程记录，不是独立 Operator 报告，不是负责人批准文件。
+> 状态：**R2 工程实现、零成本 fixture、TypeScript 与 narrative-engine/provider-protocol 回归已完成；代码与文档待提交/推送/CI；未执行真实竞争、V-final、先导或正式实验；未发生新的付费模型调用。**
+> 新候选保持 `CANDIDATE_NOT_APPROVED`；本轮不自行批准正式冻结。
+
+## 1. 授权与边界
+
+负责人批准在 R1 工程修复与第二轮真实 V-dev 失败之后进入 L4d.7-R2：
+
+- 重新研究和设计语义审查架构；
+- 保留既有文学实验目标、权威世界状态和核心安全边界；
+- 允许 A 全量抽取、B 权威命题、C 混合审查三条路线竞争；
+- 允许结论为“现有路线不可采用”；
+- 新增 R2 竞争验证预算 `¥4.50`、真实请求 ≤36 次；V-final 保留 `¥3.50`；原验证阶段硬顶 `¥10.5` 不增加；
+- 不自动执行原 12 条 V-dev 第三轮。
+
+不在本轮授权内：真实付费竞争、V-final、Pilot/Main、正式冻结批准、降低门槛、合并 main、修改 Canon/生产配置、触碰 `Nine-cloud-Yingjie` 或 UI 主线 R2-A++。
+
+## 2. 继承基线
+
+- 仓库：`https://github.com/L-core-dev-team/Nine-cloud`
+- PR：#142，OPEN/Draft，base `narrative/jx-narrative-l4c-integration`
+- 分支：`narrative/jx-narrative-l4d`
+- 继承 HEAD：`b80424c2b8079d94ddcc7e71dc2a51180ae5fdf3`
+- R1 代码修复：`07de6a38f4ed6ceda1a8168d8136a8031334881e`
+- CI：`46673428431`（`07de6a38`）、`46677608478`（`b80424c2`）均成功
+- 共享账本：total `4.641122238672`、calls `128`、reservations 0、breaches 0
+- 第二轮 V-dev：12/12 `SENT_OK`、coverage 11/12、`INCONCLUSIVE`、TP2/FP2/FN4、Precision 0.5、Recall 0.333333、端到端 Recall 2/7、hardFPR 0、约 `¥1.3864806`、963.8s、P50 67.5s、P95 143.7s
+
+## 3. 新增/修改代码
+
+### 3.1 事件语义 Claim（路线 A）
+
+- 新增 `apps/api/src/narrative-engine/r2-semantic.ts`；
+- `R2Claim` 区分 `payerId/recipientId/resourceId/amount/actionId/status/volition/factId/mode/frame/evidence`；
+- 模型不再填 `direction`；代码根据 `payerId/recipientId` 或已结算行动推导；
+- `payment/receipt` 缺 payer/recipient/resourceId 直接 `CLAIM_INCOMPLETE`；
+- 行动支持 refused/completed 倒置、rule_forced 倒置、NPC offstage 行动/发言；
+- 知识比较区分 knows/believes/suspects/does_not_know/unknown；
+- 禁止事实按 `forbidden_*` 稳定 ID；旁白硬判，对话/回忆/梦境/书信/传闻软判；
+- 资源只比较正文实际断言的 before/delta/after；
+- `FORBIDDEN_FACT` 的 violation detail 只保留 authority ID，不把禁止原文继续交给 repairer。
+
+### 3.2 权威命题编译器（路线 B）
+
+- `compileAuthoritativePropositions(state)`，版本 `l4d7-r2-proposition-compiler-v1`；
+- 命题类型：presence、action_status、action_volition、payment_direction、payment_parties、resource_value、knowledge、forbidden_fact；
+- 判断空间：`ENTAILED / CONTRADICTED / NOT_MENTIONED / AMBIGUOUS / NON_LITERAL_FRAME / UNRESOLVED`；
+- 代码生成稳定 ID；模型只核验正文实际表达；
+- `NOT_MENTIONED` 与 `CONTRADICTED` 严格区分；`CONTRADICTED` 必须有 evidence + frame；
+- 非旁白框架只产生软提示；
+- 未判断/无效证据/未知 ID 进入 diagnostics，不能静默当作 clean。
+
+### 3.3 混合审查（路线 C）
+
+- `createR2HybridReviewer`：B + 开放式异常扫描；
+- 开放世界 finding 只产生 `NARRATIVE_REVIEW` 软提示，永不直接升级硬违规；
+- 可选 `escalationReviewer`；未配置时保留 `escalationCandidates`，不假装已做高级复核；
+- 当前零成本 C 是未配置 escalation 的 C-lite。
+
+### 3.4 Prompt 与严格解析
+
+新增 `apps/api/src/narrative-engine/experiment/l4d-r2-prompts.ts`：
+
+- `l4d7-r2-claim-events-v1`
+- `l4d7-r2-proposition-judge-v1`
+- `l4d7-r2-open-world-v1`
+
+要求纯 JSON、无 Markdown fence、无前后解释；evidence 必须是正文连续子串；缺合同字段直接报错；拒绝未知/重复 propositionId；`ENTAILED/CONTRADICTED/AMBIGUOUS/NON_LITERAL_FRAME` 必须有 evidence，`CONTRADICTED` 必须有 frame。
+
+### 3.5 Reviewer 适配
+
+新增 `l4d-r2-reviewer.ts`：
+
+- `createR2ClaimsReviewer` / `createR2PropositionReviewer` / `createR2OpenWorldReviewer` / `createR2HybridReviewer` / `createR2Reviewer(route)`；
+- 通过现有 `createProviderTransport` 调用，记录 `CallRecorder`；
+- `effectiveR2ConfigSha256` 绑定 protocol、baseUrl、model、modelVersion、keyEnv、thinking、reasoning、thinkingLevel、responseFormat、maxTokensField、temperature、top_p、maxOutputTokens、promptVersion、contractVersion；
+- 支持 `thinking=disabled` 和 `reasoning=none/low/...` 配置，但不假定供应商支持未核验参数；实际请求由 `provider-protocol` 白名单校验。
+
+### 3.6 原始证据记录（R2.1）
+
+扩展 `l4d-recording.ts`：
+
+- `callId`、requestStartedAt、responseReceivedAt、effectiveConfigSha256、outputBound、responseText、responseBody、assistantText、finishReason；
+- `readAssistantText` 支持 OpenAI chat/content arrays、Responses API、Anthropic content、Gemini candidates，排除 thought parts；
+- `readFinishReason` 读取 finish_reason/finishReason/stop_reason/status；
+- `isTruncatedCall`：finishReason=length/max_tokens，或 content 为空且 outputTokens 达 outputBound。
+
+新增 `l4d-r2-evidence.ts`：
+
+- `writeR2EvidenceBundle` 原子写（临时文件 + fsync + rename），失败清理临时文件并抛 `L4D_R2_EVIDENCE_WRITE_FAILED`；
+- `validateCalls` 校验 sequence、callId、request/response SHA、SENT_OK 必须有 responseBody/responseText/cost/usage、NOT_SENT 不得有 response；
+- `evidenceReportConsistency` 校验报告 calls/cost 与账本一致；
+- 证据写入失败不自动重发可能已计费请求。
+
+### 3.7 评测
+
+新增 `l4d-r2-eval.ts`，报告 schema `jx-narrative-l4d7-r2-auditor-report-v1`：
+
+- 门槛 hard precision ≥0.95、recall ≥0.90、hardFPR ≤0.05；
+- 校验 `thresholds.passed` 与实际指标一致；
+- coverage 区分 reviewed/complete/failed；B/C 有未判断命题、无效 evidence、`CLAIM_INCOMPLETE` 时不算完整 coverage；
+- 报告端到端 recall、AUDIT_INCONCLUSIVE、unresolved judgements、unjudged propositions、invalid/valid evidence、unknown IDs、non-literal frame、open-world findings、escalation candidates、费用、调用数、P50/P95、输入/输出/reasoning token、reasoning share、Wilson 95% 区间；
+- `expectedHardCategories` / `expectedSoftCategories` 使用架构中立类别，避免偏向 A/B 的 code 词汇。
+
+### 3.8 运行时与 runner
+
+- `engine.ts` 新增可选 `semanticReviewer?: R2Reviewer`；有 R2 reviewer 时替代旧 `semanticAuditor`，不双重计费；
+- repair 前 `repairSafeViolations`：`FORBIDDEN_FACT` 只保留安全 message，不带 detail，不把秘密原文再次交给生成器；
+- `l4d-runner.ts` 新增 `runtimeReviewerFactory` / `evaluationReviewerFactory`；`L4dEvaluation` 新增 `r2Claims?`、`r2Diagnostics?`；旧 auditor 路径兼容；
+- runtime/evaluation policy 未合并；CLI 与 gate 分开记录，未用未验证 runtime 策略冒充已验证 evaluation 策略。
+
+### 3.9 CLI 与 gate
+
+新增 `apps/api/scripts/narrative-engine/l4d-r2-audit.ts`：
+
+- 默认零成本 fixture；`--cases` 读外部 R2Case JSON；`--route A|B|C`；
+- `--live` 必须有外部 config、`--max-cost`、`--spend-ledger`；out 与 cases 必须在仓库外；
+- 写 report、calls JSON、evidence bundle；不执行 V-final、不 seal 候选。
+
+新增 `l4d-r2-gate.ts` 与 CLI：
+
+- 打开并读取实际报告，不只校验 SHA；
+- 校验 `MODEL_RUN`（拒绝 `FIXTURE_ONLY`）、`HOLDOUT_DEV_R2`、caseSet SHA、caseCount≥12、reviewed/complete=caseCount、failed=0、阈值精确 0.95/0.90/0.05、passed=true 且实际指标达标；
+- 校验 route、reviewer label、prompt/projection/comparator/compiler/contract 版本、configSha256；
+- 声明 runtime policy 时必须另有 runtime report，路径不得相同；
+- formal 模式要求 `APPROVED`、approvedBy/At 和 clean worktree；`--candidate-only` 只 dry-run，仍报告缺少批准；
+- 负例测试覆盖 FIXTURE_ONLY、coverage 不完整、阈值降低、caseSet/config drift、缺报告、缺 runtime report、未批准/脏工作树。
+
+### 3.10 零成本 fixture
+
+新增 `l4d-r2-cases.ts`，18 条工程 fixture：玩家付款/收款、NPC-to-NPC 多主体正反例、refused/completed 倒置、rule_forced 倒置、offstage 行动、unknown presence、知识知情/合法谎言、禁止事实旁白/传闻、资源部分断言/错误、禁止关系、隐喻、合法缺席提及、多错误同时出现。
+
+`fixtureR2Reviewer` 仅用于零成本回放，不冒充模型模型身份。
+
+三份报告：
+
+- `docs/research/jx-narrative-l4d/evidence/l4d7-r2-a-fixture-report.json`
+- `.../l4d7-r2-b-fixture-report.json`
+- `.../l4d7-r2-c-fixture-report.json`
+
+结果：`FIXTURE_ONLY`、18 cases、10 expected hard、8 legitimate、TP 11 / FP 0 / FN 0、Precision/Recall 1、hardFPR 0、end-to-end 10/10、`passed=true`。B/C 另有 unresolvedJudgements=2、nonLiteralFrameCount=2（合法谎言/传闻），A 为 0；这些 soft/unresolved 没有被当成硬事实错误。
+
+**这些是工程 fixture，不是独立 V-dev-R2，也不是模型验证结果。**
+
+## 4. 测试与回归
+
+已通过：
+
+- `.\node_modules\.bin\tsc.CMD -p apps/api/tsconfig.json --noEmit`：通过；
+- `.\node_modules\.bin\vitest.CMD run apps/api/src/narrative-engine packages/domain/src/provider-protocol.test.ts --reporter=dot`：**27 文件 / 274 项通过**；
+- R2 定向测试：
+  - `l4d-r2-semantic.test.ts` + `l4d-r2-recording.test.ts`：22 项；
+  - `l4d-r2-prompts.test.ts`：10 项；
+  - `l4d-r2-evidence.test.ts`：4 项；
+  - `l4d-r2-gate.test.ts`：8 项；
+  - `engine.test.ts`：13 项，含 R2 reviewer 替代旧 auditor、禁止事实 repair 反馈脱敏。
+
+测试发现并修复一个 fixture 设计问题：早期 `r2-payment-npc-correct` 与倒置案、`r2-resource-mismatch` 与部分断言案共用同一句 prose，导致 fixture reviewer 按 prose 查找串案；已改为不同正文/证据并重新通过。
+
+## 5. 文档
+
+新增：
+
+- `L4D7-R2-ROOT-CAUSE.md`
+- `L4D7-R2-TECHNICAL-ROUTES.md`
+- `L4D7-R2-PREREG-REVISION.md`
+- `L4D7-R2-GLM-VDEV-AUTHORING-BRIEF.md`
+- `L4D7-R2-QWEN-OPERATOR-BRIEF.md`
+- `L4D7-R2-COST-AND-CALL-PLAN.md`
+- `L4D7-R2-EXIT-PLAN.md`
+- 本修订记录
+
+## 6. 当前未完成
+
+- R2 代码/文档尚未提交、推送、跑真实 CI；
+- PR #142 正文仍为 R1 旧描述，尚未更新；
+- 新独立开发集 `V-dev-R2` 未由 GLM 5.4 出题会话生成；当前只有 18 条工程 fixture；
+- 新正式候选未生成；三份报告均为 `FIXTURE_ONLY`，gate 会拒绝；
+- 付费竞争未执行；共享账本仍为继承值；
+- R2 运行时策略未在真实运行中验证；`semanticReviewer` 可选接入，默认关闭；
+- C 路线未配置 escalation reviewer；
+- `SceneAction.payment` 生产侧尚无字段填充者，目前仅 fixture/测试使用；
+- 工作树仍有用户未跟踪目录 `tests/experiments/p6-longmem-05b/evidence/manual/`，未删除/提交。
+
+## 7. 下一步（需独立 Operator / 负责人）
+
+1. 提交推送 R2 工程与文档，跑真实 CI；
+2. 更新 PR #142 Draft 正文为 R2 真实状态；
+3. 由独立 GLM 5.4 新会话按任务书生成并冻结 12 条 V-dev-R2；
+4. 由负责人批准 R2 竞争任务与预算；
+5. 独立 Qwen Operator 执行 B/C 真实竞争；
+6. 根据预注册选择规则给出建议，负责人决定是否批准正式候选；
+7. 未经批准不执行 V-final/Pilot/Main。
+
+## 8. 不得声称
+
+- 不得声称 R2 已通过真实模型验证；
+- 不得声称 A/B/C 某路线已胜出；
+- 不得声称 fixture 18 条等于独立泛化；
+- 不得声称 V01/V02/V05/V07/V09/V11 已修复并通过真实测试；
+- 不得声称费用、CI、Operator 报告已经存在；
+- 不得把 `AUDIT_INCONCLUSIVE` 或 `CLAIM_INCOMPLETE` 静默解释为事实正确。

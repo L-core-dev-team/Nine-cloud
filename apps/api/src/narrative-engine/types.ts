@@ -68,6 +68,17 @@ export type SceneAction = {
   /** Explicit settlement direction for payment/receipt; never inferred from prose. */
   direction?: 'give' | 'receive';
   /**
+   * Optional settled transfer parties. This is authoritative event data, not a
+   * prose interpretation: R2 uses it for multi-party claims that a player-only
+   * `direction` cannot express.
+   */
+  payment?: {
+    payerId: string;
+    recipientId: string;
+    resourceId?: string;
+    amount?: number;
+  };
+  /**
    * A required `do` action must reach `completed`; an optional one may fail.
    * A `refrain` action must not reach `completed` or `attempted`.
    */

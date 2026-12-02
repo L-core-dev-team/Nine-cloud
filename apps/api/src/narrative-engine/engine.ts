@@ -5,6 +5,7 @@ import { projectNarrativeState } from './project.js';
 import { projectForAuditor, projectForNarrator } from './visibility.js';
 import { hasHardViolation, validateScene, type ValidateOptions } from './validate.js';
 import { compareSemanticClaims, type SemanticAuditor } from './semantic.js';
+import type { R2Reviewer } from './r2-semantic.js';
 import {
   compileSceneIntent,
   sceneDirectorStateFromState,
@@ -43,6 +44,12 @@ export type NarrativeEngineOptions = {
   provider: SceneProvider;
   repairer?: RepairProvider;
   semanticAuditor?: SemanticAuditor;
+  /**
+   * R2 reviewer. Optional and off by default; a runtime route must be explicitly
+   * enabled by its own validated policy. When present it replaces the legacy
+   * claim auditor rather than double-charging both paths.
+   */
+  semanticReviewer?: R2Reviewer;
   memory?: LiteraryMemory;
   maxOutputTokens?: number;
   maxPromptChars?: number;
@@ -68,6 +75,7 @@ export class NarrativeEngine {
   readonly #provider: SceneProvider;
   readonly #repairer: RepairProvider | undefined;
   readonly #auditor: SemanticAuditor | undefined;
+  readonly #semanticReviewer: R2Reviewer | undefined;
   readonly #maxOutputTokens: number;
   readonly #maxPromptChars: number;
   readonly #maxProviderCalls: number;
@@ -82,6 +90,7 @@ export class NarrativeEngine {
     this.#provider = options.provider;
     this.#repairer = options.repairer;
     this.#auditor = options.semanticAuditor;
+    this.#semanticReviewer = options.semanticReviewer;
     this.memory = options.memory ?? new LiteraryMemory();
     this.#maxOutputTokens = options.maxOutputTokens ?? 900;
     this.#maxPromptChars = options.maxPromptChars ?? 80_000;
@@ -196,7 +205,7 @@ export class NarrativeEngine {
         prompt,
         state: promptState,
         prose: parsed.prose,
-        violations,
+        violations: repairSafeViolations(violations),
         maxOutputTokens: this.#maxOutputTokens,
         ...(signal ? { signal } : {}),
       });
@@ -282,6 +291,11 @@ export class NarrativeEngine {
   ): Promise<Violation[]> {
     const violations = validateScene(state, prose, trace, this.#validate);
     const review = this.#literaryAudit ? literaryReviewViolations(state, prose) : [];
+    if (this.#semanticReviewer) {
+      const reviewed = await this.#semanticReviewer({ state: projectForAuditor(state), prose, ...(signal ? { signal } : {}) });
+      throwIfAborted(signal);
+      return [...violations, ...review, ...reviewed.violations];
+    }
     if (!this.#auditor) return [...violations, ...review];
     const claims = await this.#auditor({ state: projectForAuditor(state), prose, ...(signal ? { signal } : {}) });
     throwIfAborted(signal);
@@ -293,6 +307,21 @@ export class NarrativeEngine {
     });
     return [...violations, ...review, ...semantic];
   }
+}
+
+/**
+ * Repair feedback must not become a second disclosure channel. Forbidden-fact
+ * violations carry an authority ID, not the forbidden sentence; strip any
+ * legacy/free-form detail that could contain the hidden text.
+ */
+function repairSafeViolations(violations: readonly Violation[]): Violation[] {
+  return violations.map(violation => violation.code === 'FORBIDDEN_FACT'
+    ? {
+        code: violation.code,
+        severity: violation.severity,
+        message: '正文中有一处禁止在旁白确认的事实；请定位并改写该句，不要复述具体秘密。',
+      }
+    : violation);
 }
 
 function literaryReviewViolations(state: NarrativeState, prose: string): Violation[] {

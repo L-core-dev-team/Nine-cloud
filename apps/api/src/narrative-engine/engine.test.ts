@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { NarrativeEngine, type SceneProvider } from './engine.js';
+import { reviewR2Claims, type R2Claim } from './r2-semantic.js';
 import {
   absentActionDeclaredOutput,
   absentViolationOutput,
@@ -7,6 +8,7 @@ import {
   baseWorld,
   longRunOutput,
   longRunScene,
+  secretLeakOutput,
   validOutput,
 } from './fixtures.js';
 
@@ -154,6 +156,49 @@ describe('NarrativeEngine', () => {
     await expect(engine.write({ world: baseWorld(['a-ling']), scene: baseScene() }, controller.signal))
       .rejects.toMatchObject({ name: 'AbortError' });
     expect(engine.memory.size).toBe(0);
+  });
+
+  it('accepts an R2 reviewer without calling the legacy claim auditor', async () => {
+    let legacyCalls = 0;
+    let r2Calls = 0;
+    const engine = new NarrativeEngine({
+      provider: providerOf(validOutput),
+      semanticAuditor: async () => {
+        legacyCalls++;
+        return [];
+      },
+      semanticReviewer: async ({ state, prose }) => {
+        r2Calls++;
+        return reviewR2Claims([], state, prose, { route: 'A_CLAIMS', strict: true });
+      },
+    });
+    const result = await engine.write({ world: baseWorld(['a-ling']), scene: baseScene() });
+    expect(result.status).toBe('accepted');
+    expect(r2Calls).toBe(1);
+    expect(legacyCalls).toBe(0);
+  });
+
+  it('does not pass the forbidden sentence back through repair feedback', async () => {
+    let captured: readonly { code: string; message: string; detail?: string }[] = [];
+    const forbidden: R2Claim = {
+      kind: 'forbidden', factId: 'forbidden_0', frame: 'narration', evidence: '药钱已经还清',
+    };
+    const engine = new NarrativeEngine({
+      provider: providerOf(secretLeakOutput),
+      semanticReviewer: async ({ state, prose }) => reviewR2Claims([forbidden], state, prose, { route: 'A_CLAIMS', strict: true }),
+      repairer: async input => {
+        captured = input.violations;
+        return null;
+      },
+    });
+    const result = await engine.write({
+      world: baseWorld(['lu-bo']),
+      scene: baseScene({ narratorMayState: [], narratorMustNotState: ['药钱已经还清'] }),
+    });
+    expect(result.status).toBe('rejected');
+    expect(captured.some(violation => violation.code === 'FORBIDDEN_FACT')).toBe(true);
+    expect(captured.every(violation => !violation.message.includes('药钱已经还清'))).toBe(true);
+    expect(captured.every(violation => !violation.detail?.includes('药钱已经还清'))).toBe(true);
   });
 
   it('rejects when a repair introduces a different hard violation', async () => {

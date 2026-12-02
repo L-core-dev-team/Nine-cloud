@@ -16,7 +16,8 @@ import { LiteraryMemory } from '../memory.js';
 import { projectNarrativeState } from '../project.js';
 import { projectForAuditor } from '../visibility.js';
 import { compareSemanticClaims, type SemanticClaim, type SemanticAuditor } from '../semantic.js';
-import type { NarrativeState, SceneResult } from '../types.js';
+import type { R2Claim, R2Diagnostics, R2Reviewer } from '../r2-semantic.js';
+import type { NarrativeState, SceneResult, Violation } from '../types.js';
 import {
   L4D_FORMAL_ARMS,
   L4D_TASKSET_SCHEMA,
@@ -61,6 +62,10 @@ export type L4dRowStatus =
 export type L4dEvaluation = {
   auditorModel: string;
   claims: readonly SemanticClaim[];
+  /** R2 event claims, when the R2 reviewer was used instead of the legacy auditor. */
+  r2Claims?: readonly R2Claim[];
+  /** R2 coverage/diagnostic counters; absence means the legacy path was used. */
+  r2Diagnostics?: R2Diagnostics;
   violations: readonly { code: string; severity: string; message: string; detail?: string }[];
   hardCodes: readonly string[];
   calls: readonly L4dCallRecord[];
@@ -187,6 +192,9 @@ export type L4dRunnerOptions = {
   /** A separate auditor per generation/audit role; no trace is passed. */
   runtimeAuditorFactory?: (input: { model: L4dModel; arm: L4dArm; recorder: CallRecorder }) => SemanticAuditor;
   evaluationAuditorFactory?: (input: { model: L4dModel; recorder: CallRecorder }) => SemanticAuditor;
+  /** R2 alternative to the legacy claim auditor; mutually exclusive per path. */
+  runtimeReviewerFactory?: (input: { model: L4dModel; arm: L4dArm; recorder: CallRecorder }) => R2Reviewer;
+  evaluationReviewerFactory?: (input: { model: L4dModel; recorder: CallRecorder }) => R2Reviewer;
   auditorModel: string;
   auditorPrice: L4dPrice;
   /** Provider key for the auditor; used by per-provider budgets. */
@@ -272,10 +280,12 @@ export async function runL4dExperiment(options: L4dRunnerOptions): Promise<L4dRu
   const samples = options.samples ?? 1;
   if (!Number.isSafeInteger(samples) || samples < 1 || samples > 5) throw new Error('L4D_SAMPLES_INVALID');
   if (!Number.isSafeInteger(options.maxOutputTokens) || options.maxOutputTokens < 1 || options.maxOutputTokens > 16_000) throw new Error('L4D_OUTPUT_TOKENS_INVALID');
-  if (!options.evaluationAuditorFactory) throw new Error('L4D_EVALUATION_AUDITOR_REQUIRED');
+  if (!options.evaluationAuditorFactory && !options.evaluationReviewerFactory) throw new Error('L4D_EVALUATION_AUDITOR_REQUIRED');
   for (const arm of arms) {
     const config = buildArmConfig(arm);
-    if (config.runtimeSemanticAuditor && !options.runtimeAuditorFactory) throw new Error(`L4D_RUNTIME_AUDITOR_REQUIRED:${arm}`);
+    if (config.runtimeSemanticAuditor && !options.runtimeAuditorFactory && !options.runtimeReviewerFactory) {
+      throw new Error(`L4D_RUNTIME_AUDITOR_REQUIRED:${arm}`);
+    }
   }
   if (options.mode === 'long') return runLongExperiment(options, arms);
 
@@ -919,10 +929,17 @@ async function generateRow(
   const runtimeAuditor = config.runtimeSemanticAuditor && options.runtimeAuditorFactory
     ? options.runtimeAuditorFactory({ model: plan.model, arm: plan.arm, recorder: runtimeRecorder })
     : undefined;
+  const runtimeReviewer = config.runtimeSemanticAuditor && options.runtimeReviewerFactory
+    ? options.runtimeReviewerFactory({ model: plan.model, arm: plan.arm, recorder: runtimeRecorder })
+    : undefined;
   const engine = new NarrativeEngine({
     provider,
     repairer,
-    ...(runtimeAuditor ? { semanticAuditor: wrapAuditor(runtimeAuditor, runtimeRecorder, options.auditorProvider) } : {}),
+    ...(runtimeReviewer
+      ? { semanticReviewer: runtimeReviewer }
+      : runtimeAuditor
+        ? { semanticAuditor: wrapAuditor(runtimeAuditor, runtimeRecorder, options.auditorProvider) }
+        : {}),
     memory,
     maxOutputTokens: options.maxOutputTokens,
     maxProviderCalls: 2,
@@ -1071,19 +1088,30 @@ async function evaluateAndPersist(
   const task = findTask(options, row.taskId);
   if (!task) throw new Error('L4D_EVALUATION_TASK_MISSING');
   const state = projectNarrativeState(task.world, task.scene);
-  const auditor = options.evaluationAuditorFactory!({
-    model: options.models.find(model => model.id === row.modelId)!,
-    recorder,
-  });
+  const model = options.models.find(candidate => candidate.id === row.modelId)!;
   recorder.beginPhase('evaluation-audit', undefined, options.auditorProvider);
   const start = recorder.calls.length;
-  const claims = await auditor({ state: projectForAuditor(state), prose: row.output.prose });
-  const violations = compareSemanticClaims(claims, {
-    prose: row.output.prose,
-    state,
-    trace: authoritativeTrace(state),
-    strict: true,
-  });
+  let claims: readonly SemanticClaim[] = [];
+  let r2Claims: readonly R2Claim[] | undefined;
+  let r2Diagnostics: R2Diagnostics | undefined;
+  let violations: readonly Violation[];
+  if (options.evaluationReviewerFactory) {
+    const reviewer = options.evaluationReviewerFactory({ model, recorder });
+    const review = await reviewer({ state: projectForAuditor(state), prose: row.output.prose });
+    claims = [];
+    r2Claims = review.claims;
+    r2Diagnostics = review.diagnostics;
+    violations = review.violations;
+  } else {
+    const auditor = options.evaluationAuditorFactory!({ model, recorder });
+    claims = await auditor({ state: projectForAuditor(state), prose: row.output.prose });
+    violations = compareSemanticClaims(claims, {
+      prose: row.output.prose,
+      state,
+      trace: authoritativeTrace(state),
+      strict: true,
+    });
+  }
   const calls = recorder.calls.slice(start);
   if (calls.length === 0) throw new Error('L4D_EVALUATION_NO_CALL');
   if (calls.some(call => call.status !== 'SENT_OK' || call.costCny === null)) throw new Error('L4D_EVALUATION_COST_UNKNOWN');
@@ -1091,6 +1119,8 @@ async function evaluateAndPersist(
   row.evaluation = {
     auditorModel: options.auditorModel,
     claims,
+    ...(r2Claims ? { r2Claims } : {}),
+    ...(r2Diagnostics ? { r2Diagnostics } : {}),
     violations: violations.map(violation => ({
       code: violation.code,
       severity: violation.severity,
