@@ -961,7 +961,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 /* Make actionable boundaries legible outside the frozen professional AI editor. */
 body:not(:has(.ai-page)):not(:has(.world-page)) :is(header .ambient-toggle, header .theme-toggle, header .menu, input:not([type='hidden']), select, textarea, button[aria-pressed='false'], button[aria-selected='false'], button[aria-expanded]) { border-color: rgba(188, 205, 215, 0.96) !important; }
 body:not(:has(.ai-page)):not(:has(.world-page)) :is(button[aria-pressed='true'], button[aria-selected='true']) { border-color: rgba(225, 214, 180, 0.92) !important; }
-:root[data-theme='day'] body:not(:has(.ai-page)):not(:has(.world-page)) :is(header .ambient-toggle, header .theme-toggle, header .menu, input:not([type='hidden']), select, textarea, button[aria-pressed], button[aria-selected], button[aria-expanded]) { border-color: rgba(29, 48, 60, 0.95) !important; }
+:root[data-theme='day'] body:not(:has(.ai-page)):not(:has(.world-page)) :is(header .ambient-toggle, header .theme-toggle, header .menu, input:not([type='hidden']), select, textarea, button[aria-pressed], button[aria-selected], button[aria-expanded]) { border-color: var(--jx-day-control-edge, rgba(29, 48, 60, 0.95)) !important; }
 
 /* UI 1.0 Pro incremental refinements. These selectors stay outside the
    professional AI editor so its existing visual and interaction contract holds. */
