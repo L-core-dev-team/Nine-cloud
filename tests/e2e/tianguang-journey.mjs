@@ -223,7 +223,7 @@ try {
   // Force both device loss paths on the real combat screen. The same turn input
   // and authorized DOM evidence must remain available after the canvas drops out.
   async function measureLoss(tier) {
-    assert.equal(await scene.getAttribute('data-tier'),tier);
+    await page.locator('[data-testid=tianguang-scene][data-tier='+tier+']').waitFor();
     const fallbackMs=await scene.evaluate(async (el,tier)=>{
       const canvas=el.querySelector('.tg-canvas');
       const start=performance.now();

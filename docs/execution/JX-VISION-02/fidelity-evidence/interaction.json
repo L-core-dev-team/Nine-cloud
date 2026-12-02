@@ -1,0 +1,43 @@
+{
+  "state": "1ea2333ec1677cc18b9600c2e63ecbedfed86ed41525f7ab58183870df26785a",
+  "stand": {
+    "placeId": "loc_luhuadu",
+    "sublocationId": null,
+    "branchId": "root",
+    "revision": 0,
+    "gameMinute": 300
+  },
+  "shots": [
+    {
+      "direction": "fidelity",
+      "camera": "approach",
+      "state": "1ea2333ec1677cc18b9600c2e63ecbedfed86ed41525f7ab58183870df26785a"
+    },
+    {
+      "direction": "afterlight",
+      "camera": "approach",
+      "state": "1ea2333ec1677cc18b9600c2e63ecbedfed86ed41525f7ab58183870df26785a"
+    }
+  ],
+  "clarification": {
+    "revision": 0
+  },
+  "failedTravel": {
+    "code": "RULE_ROAD_BLOCKED",
+    "stand": {
+      "placeId": "loc_wangqitai",
+      "sublocationId": null,
+      "branchId": "root",
+      "revision": 2,
+      "gameMinute": 330
+    }
+  },
+  "keyboard": {
+    "simulation": "focused editable control, reduced layout viewport, desktop Edge touch emulation",
+    "reach": {
+      "x": 338.40625,
+      "y": 462,
+      "reachable": true
+    }
+  }
+}

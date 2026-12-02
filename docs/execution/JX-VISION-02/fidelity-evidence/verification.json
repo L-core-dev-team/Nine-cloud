@@ -1,0 +1,172 @@
+{
+  "viewports": [
+    [
+      1600,
+      900
+    ],
+    [
+      834,
+      1194
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "observations": 171,
+  "states": 19,
+  "jsErrors": [],
+  "firstEntryMilliseconds": 1227,
+  "gpuDedicatedBytes": {
+    "blank": 87576576,
+    "afterTurns": 965283840
+  },
+  "contextLossMilliseconds": {
+    "T2": 1.9000000001396984,
+    "T1": 6.899999999906868
+  },
+  "film": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2
+      }
+    ],
+    "format": {
+      "duration": "51.436333"
+    }
+  },
+  "volume": [
+    "mean_volume: -31.0 dB",
+    "max_volume: -13.1 dB"
+  ],
+  "originalFilmSha256": "6f8342f215eb182c3bb5e162f166d80c19e06e63c9f07833f3be37563029eab5",
+  "refreshVerified": {
+    "combat": true,
+    "observation": true
+  },
+  "routes": {
+    "combat": [
+      "alternate-save-arrival",
+      "ward-acquired",
+      "berm",
+      "ward-used",
+      "combat",
+      "combat-reward"
+    ],
+    "observation": [
+      "arrival-atlas",
+      "arrival-fidelity",
+      "arrival-afterlight",
+      "talk-atlas",
+      "talk-fidelity",
+      "talk-afterlight",
+      "travel",
+      "flock-and-fact-atlas",
+      "flock-and-fact-fidelity",
+      "flock-and-fact-afterlight",
+      "quote",
+      "receipt",
+      "cleared-atlas",
+      "cleared-fidelity",
+      "cleared-afterlight",
+      "reward",
+      "platform",
+      "ridge-atlas",
+      "ridge-fidelity",
+      "ridge-afterlight",
+      "reading-atlas",
+      "reading-fidelity",
+      "reading-afterlight",
+      "read-earlier"
+    ]
+  },
+  "times": [
+    {
+      "label": "dawn",
+      "clock": "05:30",
+      "minute": 330,
+      "revision": 2,
+      "sun": {
+        "altitudeDeg": 6.361660698312673,
+        "azimuthDeg": 93.96679147105831,
+        "declinationDeg": -0.23840662082597888,
+        "hourAngleDeg": -82.511014
+      },
+      "camera": "wide",
+      "directions": [
+        "atlas",
+        "fidelity",
+        "afterlight"
+      ],
+      "stateSha256": "eab02dffc55209ff2d7e18b19118ef5ace8acf4d28ac204cc7e0f10e12c8bf21"
+    },
+    {
+      "label": "noon",
+      "clock": "12:00",
+      "minute": 720,
+      "revision": 15,
+      "sun": {
+        "altitudeDeg": 56.472253383571875,
+        "azimuthDeg": 207.92018812149362,
+        "declinationDeg": -0.3445873404723918,
+        "hourAngleDeg": 14.988986000000024
+      },
+      "camera": "wide",
+      "directions": [
+        "atlas",
+        "fidelity",
+        "afterlight"
+      ],
+      "stateSha256": "222c991f647f3febf3f6e78f8870408d0dac771224ce804adbfa01fd251f0fab"
+    },
+    {
+      "label": "dusk",
+      "clock": "17:30",
+      "minute": 1050,
+      "revision": 26,
+      "sun": {
+        "altitudeDeg": -6.700044853381637,
+        "azimuthDeg": 273.38144051099675,
+        "declinationDeg": -0.43442772437639016,
+        "hourAngleDeg": 97.48898600000003
+      },
+      "camera": "wide",
+      "directions": [
+        "atlas",
+        "fidelity",
+        "afterlight"
+      ],
+      "stateSha256": "bfebe4ded620167da17c2448a772cc1efedabaedf78861d4b05976ea27743747"
+    },
+    {
+      "label": "night",
+      "clock": "20:00",
+      "minute": 1200,
+      "revision": 31,
+      "sun": {
+        "altitudeDeg": -38.05653249815526,
+        "azimuthDeg": 296.08199251464623,
+        "declinationDeg": -0.47526245421558244,
+        "hourAngleDeg": 134.988986
+      },
+      "camera": "wide",
+      "directions": [
+        "atlas",
+        "fidelity",
+        "afterlight"
+      ],
+      "stateSha256": "032e599a0477e0be61485461e308f7e4301810d6a74b8e01e43aba024f0f92b2"
+    }
+  ]
+}

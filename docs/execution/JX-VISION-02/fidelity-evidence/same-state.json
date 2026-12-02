@@ -1,0 +1,3857 @@
+{
+  "checkpoints": [
+    {
+      "label": "arrival",
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "revision": 0,
+      "clock": "05:00",
+      "camera": "approach",
+      "mode": "you"
+    },
+    {
+      "label": "ferry-wide",
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "revision": 0,
+      "clock": "05:00",
+      "camera": "wide",
+      "mode": "you"
+    },
+    {
+      "label": "ferry-approach",
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "revision": 0,
+      "clock": "05:00",
+      "camera": "approach",
+      "mode": "you"
+    },
+    {
+      "label": "ferry-interaction",
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "revision": 0,
+      "clock": "05:00",
+      "camera": "interaction",
+      "mode": "you"
+    },
+    {
+      "label": "ferry-detail",
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "revision": 0,
+      "clock": "05:00",
+      "camera": "detail",
+      "mode": "you"
+    },
+    {
+      "label": "talk",
+      "stateSha256": "4dfae95e2f8f47e03b14b87424cb7f56422db427d72e0d9e77502b4dc00adb79",
+      "revision": 1,
+      "clock": "05:15",
+      "camera": "interaction",
+      "mode": "tan"
+    },
+    {
+      "label": "overlook",
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "revision": 3,
+      "clock": "05:45",
+      "camera": "wide",
+      "mode": "you"
+    },
+    {
+      "label": "platform-wide",
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "revision": 3,
+      "clock": "05:45",
+      "camera": "wide",
+      "mode": "you"
+    },
+    {
+      "label": "platform-approach",
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "revision": 3,
+      "clock": "05:45",
+      "camera": "approach",
+      "mode": "you"
+    },
+    {
+      "label": "platform-interaction",
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "revision": 3,
+      "clock": "05:45",
+      "camera": "interaction",
+      "mode": "you"
+    },
+    {
+      "label": "platform-detail",
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "revision": 3,
+      "clock": "05:45",
+      "camera": "detail",
+      "mode": "you"
+    },
+    {
+      "label": "cleared",
+      "stateSha256": "59b6aa6d57f5d49f92863454c72ac2d9881ef1e872fac8ab3472ca0d425abac1",
+      "revision": 5,
+      "clock": "06:45",
+      "camera": "approach",
+      "mode": "you"
+    },
+    {
+      "label": "ridge",
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "revision": 8,
+      "clock": "07:30",
+      "camera": "approach",
+      "mode": "you"
+    },
+    {
+      "label": "settlement-wide",
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "revision": 8,
+      "clock": "07:30",
+      "camera": "wide",
+      "mode": "you"
+    },
+    {
+      "label": "settlement-approach",
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "revision": 8,
+      "clock": "07:30",
+      "camera": "approach",
+      "mode": "you"
+    },
+    {
+      "label": "settlement-interaction",
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "revision": 8,
+      "clock": "07:30",
+      "camera": "interaction",
+      "mode": "you"
+    },
+    {
+      "label": "settlement-detail",
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "revision": 8,
+      "clock": "07:30",
+      "camera": "detail",
+      "mode": "you"
+    },
+    {
+      "label": "reading",
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "revision": 8,
+      "clock": "07:30",
+      "camera": "approach",
+      "mode": "du"
+    },
+    {
+      "label": "combat",
+      "stateSha256": "9c4afc72dbad2ada2706c9861d716cc806767ffc6a3a97236d078224e013cd0f",
+      "revision": 5,
+      "clock": "06:30",
+      "camera": "interaction",
+      "mode": "dou"
+    }
+  ],
+  "record": [
+    {
+      "label": "arrival",
+      "art": "atlas",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "arrival",
+      "art": "atlas",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "arrival",
+      "art": "atlas",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "arrival",
+      "art": "fidelity",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "2D",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "arrival",
+      "art": "fidelity",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "2D",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "arrival",
+      "art": "fidelity",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "2D",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "arrival",
+      "art": "afterlight",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "2D",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "arrival",
+      "art": "afterlight",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "2D",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "arrival",
+      "art": "afterlight",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "2D",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-wide",
+      "art": "atlas",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-wide",
+      "art": "atlas",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-wide",
+      "art": "atlas",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-wide",
+      "art": "fidelity",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "2D",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-wide",
+      "art": "fidelity",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "2D",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-wide",
+      "art": "fidelity",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "2D",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-wide",
+      "art": "afterlight",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "2D",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-wide",
+      "art": "afterlight",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "2D",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-wide",
+      "art": "afterlight",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "2D",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-approach",
+      "art": "atlas",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-approach",
+      "art": "atlas",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-approach",
+      "art": "atlas",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-approach",
+      "art": "fidelity",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "2D",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-approach",
+      "art": "fidelity",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "2D",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-approach",
+      "art": "fidelity",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "2D",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-approach",
+      "art": "afterlight",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "2D",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-approach",
+      "art": "afterlight",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "2D",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-approach",
+      "art": "afterlight",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "2D",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-interaction",
+      "art": "atlas",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-interaction",
+      "art": "atlas",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-interaction",
+      "art": "atlas",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-interaction",
+      "art": "fidelity",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-interaction",
+      "art": "fidelity",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-interaction",
+      "art": "fidelity",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-interaction",
+      "art": "afterlight",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-interaction",
+      "art": "afterlight",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-interaction",
+      "art": "afterlight",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-detail",
+      "art": "atlas",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "detail",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-detail",
+      "art": "atlas",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "detail",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-detail",
+      "art": "atlas",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "detail",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-detail",
+      "art": "fidelity",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "detail",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-detail",
+      "art": "fidelity",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "detail",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-detail",
+      "art": "fidelity",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "detail",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-detail",
+      "art": "afterlight",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "detail",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-detail",
+      "art": "afterlight",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "detail",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ferry-detail",
+      "art": "afterlight",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 0,
+        "gameMinute": 300
+      },
+      "mode": "you",
+      "camera": "detail",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "d5a488738f628931356af09a6ca443229cafaecb2d78d26ef1c0272aea87310b",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "talk",
+      "art": "atlas",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 1,
+        "gameMinute": 315
+      },
+      "mode": "tan",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "4dfae95e2f8f47e03b14b87424cb7f56422db427d72e0d9e77502b4dc00adb79",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "talk",
+      "art": "atlas",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 1,
+        "gameMinute": 315
+      },
+      "mode": "tan",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "4dfae95e2f8f47e03b14b87424cb7f56422db427d72e0d9e77502b4dc00adb79",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "talk",
+      "art": "atlas",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 1,
+        "gameMinute": 315
+      },
+      "mode": "tan",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "4dfae95e2f8f47e03b14b87424cb7f56422db427d72e0d9e77502b4dc00adb79",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "talk",
+      "art": "fidelity",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 1,
+        "gameMinute": 315
+      },
+      "mode": "tan",
+      "camera": "interaction",
+      "tier": "2D",
+      "hits": [],
+      "stateSha256": "4dfae95e2f8f47e03b14b87424cb7f56422db427d72e0d9e77502b4dc00adb79",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "talk",
+      "art": "fidelity",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 1,
+        "gameMinute": 315
+      },
+      "mode": "tan",
+      "camera": "interaction",
+      "tier": "2D",
+      "hits": [],
+      "stateSha256": "4dfae95e2f8f47e03b14b87424cb7f56422db427d72e0d9e77502b4dc00adb79",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "talk",
+      "art": "fidelity",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 1,
+        "gameMinute": 315
+      },
+      "mode": "tan",
+      "camera": "interaction",
+      "tier": "2D",
+      "hits": [],
+      "stateSha256": "4dfae95e2f8f47e03b14b87424cb7f56422db427d72e0d9e77502b4dc00adb79",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "talk",
+      "art": "afterlight",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 1,
+        "gameMinute": 315
+      },
+      "mode": "tan",
+      "camera": "interaction",
+      "tier": "2D",
+      "hits": [],
+      "stateSha256": "4dfae95e2f8f47e03b14b87424cb7f56422db427d72e0d9e77502b4dc00adb79",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "talk",
+      "art": "afterlight",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 1,
+        "gameMinute": 315
+      },
+      "mode": "tan",
+      "camera": "interaction",
+      "tier": "2D",
+      "hits": [],
+      "stateSha256": "4dfae95e2f8f47e03b14b87424cb7f56422db427d72e0d9e77502b4dc00adb79",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "talk",
+      "art": "afterlight",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 1,
+        "gameMinute": 315
+      },
+      "mode": "tan",
+      "camera": "interaction",
+      "tier": "2D",
+      "hits": [],
+      "stateSha256": "4dfae95e2f8f47e03b14b87424cb7f56422db427d72e0d9e77502b4dc00adb79",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "overlook",
+      "art": "atlas",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 143.890625,
+          "y": 236.9375,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "overlook",
+      "art": "atlas",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 344.703125,
+          "y": 335.125,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "overlook",
+      "art": "atlas",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 702.75,
+          "y": 338.34375,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "overlook",
+      "art": "fidelity",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "2D",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 267.328125,
+          "y": 332.265625,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "overlook",
+      "art": "fidelity",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "2D",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 571.6875,
+          "y": 469.984375,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "overlook",
+      "art": "fidelity",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "2D",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 1064,
+          "y": 491.25,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "overlook",
+      "art": "afterlight",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 112.875,
+          "y": 380.71875,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "overlook",
+      "art": "afterlight",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 300.828125,
+          "y": 538.515625,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "overlook",
+      "art": "afterlight",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 702.75,
+          "y": 450.84375,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-wide",
+      "art": "atlas",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 143.890625,
+          "y": 236.9375,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-wide",
+      "art": "atlas",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 344.703125,
+          "y": 335.125,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-wide",
+      "art": "atlas",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 702.75,
+          "y": 338.34375,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-wide",
+      "art": "fidelity",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "2D",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 267.328125,
+          "y": 332.265625,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-wide",
+      "art": "fidelity",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "2D",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 571.6875,
+          "y": 469.984375,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-wide",
+      "art": "fidelity",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "2D",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 1064,
+          "y": 491.25,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-wide",
+      "art": "afterlight",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 112.875,
+          "y": 380.71875,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-wide",
+      "art": "afterlight",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 300.828125,
+          "y": 538.515625,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-wide",
+      "art": "afterlight",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 702.75,
+          "y": 450.84375,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-approach",
+      "art": "atlas",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 195,
+          "y": 236.5,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-approach",
+      "art": "atlas",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 417,
+          "y": 334.5,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-approach",
+      "art": "atlas",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 800,
+          "y": 337.5,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-approach",
+      "art": "fidelity",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 195,
+          "y": 380,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-approach",
+      "art": "fidelity",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 417,
+          "y": 537.5,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-approach",
+      "art": "fidelity",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 800,
+          "y": 450,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-approach",
+      "art": "afterlight",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 195,
+          "y": 380,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-approach",
+      "art": "afterlight",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 417,
+          "y": 537.5,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-approach",
+      "art": "afterlight",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 800,
+          "y": 450,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-interaction",
+      "art": "atlas",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 74,
+          "h": 52,
+          "x": 341,
+          "y": 91,
+          "reachable": true,
+          "cover": "<img alt=\"\" src=\"/tianguang/loc_wangqitai/detail.paint.webp\">"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-interaction",
+      "art": "atlas",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 74,
+          "h": 52,
+          "x": 785,
+          "y": 106.234375,
+          "reachable": true,
+          "cover": "<img alt=\"\" src=\"/tianguang/loc_wangqitai/detail.paint.webp\">"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-interaction",
+      "art": "atlas",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 74,
+          "h": 52,
+          "x": 1551,
+          "y": 107,
+          "reachable": true,
+          "cover": "<img alt=\"\" src=\"/tianguang/loc_wangqitai/detail.paint.webp\">"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-interaction",
+      "art": "fidelity",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 74,
+          "h": 52,
+          "x": 337.40625,
+          "y": 253.875,
+          "reachable": true,
+          "cover": "<img alt=\"\" src=\"/tianguang/loc_wangqitai/detail.webp\">"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-interaction",
+      "art": "fidelity",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 74,
+          "h": 52,
+          "x": 763.640625,
+          "y": 348.375,
+          "reachable": true,
+          "cover": "<img alt=\"\" src=\"/tianguang/loc_wangqitai/detail.webp\">"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-interaction",
+      "art": "fidelity",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 74,
+          "h": 52,
+          "x": 1499,
+          "y": 296,
+          "reachable": true,
+          "cover": "<img alt=\"\" src=\"/tianguang/loc_wangqitai/detail.webp\">"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-interaction",
+      "art": "afterlight",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 74,
+          "h": 52,
+          "x": 337.40625,
+          "y": 253.875,
+          "reachable": true,
+          "cover": "<img alt=\"\" src=\"/tianguang/loc_wangqitai/detail.webp\">"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-interaction",
+      "art": "afterlight",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 74,
+          "h": 52,
+          "x": 763.640625,
+          "y": 348.375,
+          "reachable": true,
+          "cover": "<img alt=\"\" src=\"/tianguang/loc_wangqitai/detail.webp\">"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-interaction",
+      "art": "afterlight",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 74,
+          "h": 52,
+          "x": 1499,
+          "y": 296,
+          "reachable": true,
+          "cover": "<img alt=\"\" src=\"/tianguang/loc_wangqitai/detail.webp\">"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-detail",
+      "art": "atlas",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "detail",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 195,
+          "y": 191.546875,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-detail",
+      "art": "atlas",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "detail",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 417,
+          "y": 270.9375,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-detail",
+      "art": "atlas",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "detail",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 800,
+          "y": 251.984375,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-detail",
+      "art": "fidelity",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "detail",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 195,
+          "y": 307.78125,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-detail",
+      "art": "fidelity",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "detail",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 417,
+          "y": 435.359375,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-detail",
+      "art": "fidelity",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "detail",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 800,
+          "y": 364.484375,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-detail",
+      "art": "afterlight",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "detail",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 195,
+          "y": 307.78125,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-detail",
+      "art": "afterlight",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "detail",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 417,
+          "y": 435.359375,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "platform-detail",
+      "art": "afterlight",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 3,
+        "gameMinute": 345
+      },
+      "mode": "you",
+      "camera": "detail",
+      "tier": "T2",
+      "hits": [
+        {
+          "id": "obstacle_rockslide",
+          "w": 44,
+          "h": 44,
+          "x": 800,
+          "y": 364.484375,
+          "reachable": true,
+          "cover": "<span aria-hidden=\"true\">◇</span>"
+        }
+      ],
+      "stateSha256": "111a352faa9dfebbe3a08f9a8dbf492b7f9b2fdb85660b6ae9397b17cd1cc910",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "cleared",
+      "art": "atlas",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 5,
+        "gameMinute": 405
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "59b6aa6d57f5d49f92863454c72ac2d9881ef1e872fac8ab3472ca0d425abac1",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "cleared",
+      "art": "atlas",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 5,
+        "gameMinute": 405
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "59b6aa6d57f5d49f92863454c72ac2d9881ef1e872fac8ab3472ca0d425abac1",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "cleared",
+      "art": "atlas",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 5,
+        "gameMinute": 405
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "59b6aa6d57f5d49f92863454c72ac2d9881ef1e872fac8ab3472ca0d425abac1",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "cleared",
+      "art": "fidelity",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 5,
+        "gameMinute": 405
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "2D",
+      "hits": [],
+      "stateSha256": "59b6aa6d57f5d49f92863454c72ac2d9881ef1e872fac8ab3472ca0d425abac1",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "cleared",
+      "art": "fidelity",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 5,
+        "gameMinute": 405
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "2D",
+      "hits": [],
+      "stateSha256": "59b6aa6d57f5d49f92863454c72ac2d9881ef1e872fac8ab3472ca0d425abac1",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "cleared",
+      "art": "fidelity",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 5,
+        "gameMinute": 405
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "2D",
+      "hits": [],
+      "stateSha256": "59b6aa6d57f5d49f92863454c72ac2d9881ef1e872fac8ab3472ca0d425abac1",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "cleared",
+      "art": "afterlight",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 5,
+        "gameMinute": 405
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "2D",
+      "hits": [],
+      "stateSha256": "59b6aa6d57f5d49f92863454c72ac2d9881ef1e872fac8ab3472ca0d425abac1",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "cleared",
+      "art": "afterlight",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 5,
+        "gameMinute": 405
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "2D",
+      "hits": [],
+      "stateSha256": "59b6aa6d57f5d49f92863454c72ac2d9881ef1e872fac8ab3472ca0d425abac1",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "cleared",
+      "art": "afterlight",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 5,
+        "gameMinute": 405
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "2D",
+      "hits": [],
+      "stateSha256": "59b6aa6d57f5d49f92863454c72ac2d9881ef1e872fac8ab3472ca0d425abac1",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ridge",
+      "art": "atlas",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ridge",
+      "art": "atlas",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ridge",
+      "art": "atlas",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ridge",
+      "art": "fidelity",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ridge",
+      "art": "fidelity",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ridge",
+      "art": "fidelity",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ridge",
+      "art": "afterlight",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ridge",
+      "art": "afterlight",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "ridge",
+      "art": "afterlight",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-wide",
+      "art": "atlas",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-wide",
+      "art": "atlas",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-wide",
+      "art": "atlas",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-wide",
+      "art": "fidelity",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-wide",
+      "art": "fidelity",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-wide",
+      "art": "fidelity",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-wide",
+      "art": "afterlight",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-wide",
+      "art": "afterlight",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-wide",
+      "art": "afterlight",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "wide",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-approach",
+      "art": "atlas",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-approach",
+      "art": "atlas",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-approach",
+      "art": "atlas",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-approach",
+      "art": "fidelity",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-approach",
+      "art": "fidelity",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-approach",
+      "art": "fidelity",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-approach",
+      "art": "afterlight",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-approach",
+      "art": "afterlight",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-approach",
+      "art": "afterlight",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-interaction",
+      "art": "atlas",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-interaction",
+      "art": "atlas",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-interaction",
+      "art": "atlas",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-interaction",
+      "art": "fidelity",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-interaction",
+      "art": "fidelity",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-interaction",
+      "art": "fidelity",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-interaction",
+      "art": "afterlight",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-interaction",
+      "art": "afterlight",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-interaction",
+      "art": "afterlight",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-detail",
+      "art": "atlas",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "detail",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-detail",
+      "art": "atlas",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "detail",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-detail",
+      "art": "atlas",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "detail",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-detail",
+      "art": "fidelity",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "detail",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-detail",
+      "art": "fidelity",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "detail",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-detail",
+      "art": "fidelity",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "detail",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-detail",
+      "art": "afterlight",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "detail",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-detail",
+      "art": "afterlight",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "detail",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "settlement-detail",
+      "art": "afterlight",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "you",
+      "camera": "detail",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "reading",
+      "art": "atlas",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "du",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "reading",
+      "art": "atlas",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "du",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "reading",
+      "art": "atlas",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "du",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "reading",
+      "art": "fidelity",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "du",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "reading",
+      "art": "fidelity",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "du",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "reading",
+      "art": "fidelity",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "du",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "reading",
+      "art": "afterlight",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "du",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "reading",
+      "art": "afterlight",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "du",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "reading",
+      "art": "afterlight",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_zheguiping",
+        "sublocationId": null,
+        "branchId": "root",
+        "revision": 8,
+        "gameMinute": 450
+      },
+      "mode": "du",
+      "camera": "approach",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "2608bef490e920dde7bcac7cd6b71e9f13cbeee6aefa94416e17afb9197749d9",
+      "saveAlias": "observation"
+    },
+    {
+      "label": "combat",
+      "art": "atlas",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": "subloc_ferry_berm",
+        "branchId": "root",
+        "revision": 5,
+        "gameMinute": 390
+      },
+      "mode": "dou",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "9c4afc72dbad2ada2706c9861d716cc806767ffc6a3a97236d078224e013cd0f",
+      "saveAlias": "combat"
+    },
+    {
+      "label": "combat",
+      "art": "atlas",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": "subloc_ferry_berm",
+        "branchId": "root",
+        "revision": 5,
+        "gameMinute": 390
+      },
+      "mode": "dou",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "9c4afc72dbad2ada2706c9861d716cc806767ffc6a3a97236d078224e013cd0f",
+      "saveAlias": "combat"
+    },
+    {
+      "label": "combat",
+      "art": "atlas",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": "subloc_ferry_berm",
+        "branchId": "root",
+        "revision": 5,
+        "gameMinute": 390
+      },
+      "mode": "dou",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "9c4afc72dbad2ada2706c9861d716cc806767ffc6a3a97236d078224e013cd0f",
+      "saveAlias": "combat"
+    },
+    {
+      "label": "combat",
+      "art": "fidelity",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": "subloc_ferry_berm",
+        "branchId": "root",
+        "revision": 5,
+        "gameMinute": 390
+      },
+      "mode": "dou",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "9c4afc72dbad2ada2706c9861d716cc806767ffc6a3a97236d078224e013cd0f",
+      "saveAlias": "combat"
+    },
+    {
+      "label": "combat",
+      "art": "fidelity",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": "subloc_ferry_berm",
+        "branchId": "root",
+        "revision": 5,
+        "gameMinute": 390
+      },
+      "mode": "dou",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "9c4afc72dbad2ada2706c9861d716cc806767ffc6a3a97236d078224e013cd0f",
+      "saveAlias": "combat"
+    },
+    {
+      "label": "combat",
+      "art": "fidelity",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": "subloc_ferry_berm",
+        "branchId": "root",
+        "revision": 5,
+        "gameMinute": 390
+      },
+      "mode": "dou",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "9c4afc72dbad2ada2706c9861d716cc806767ffc6a3a97236d078224e013cd0f",
+      "saveAlias": "combat"
+    },
+    {
+      "label": "combat",
+      "art": "afterlight",
+      "width": 390,
+      "height": 844,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": "subloc_ferry_berm",
+        "branchId": "root",
+        "revision": 5,
+        "gameMinute": 390
+      },
+      "mode": "dou",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "9c4afc72dbad2ada2706c9861d716cc806767ffc6a3a97236d078224e013cd0f",
+      "saveAlias": "combat"
+    },
+    {
+      "label": "combat",
+      "art": "afterlight",
+      "width": 834,
+      "height": 1194,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": "subloc_ferry_berm",
+        "branchId": "root",
+        "revision": 5,
+        "gameMinute": 390
+      },
+      "mode": "dou",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "9c4afc72dbad2ada2706c9861d716cc806767ffc6a3a97236d078224e013cd0f",
+      "saveAlias": "combat"
+    },
+    {
+      "label": "combat",
+      "art": "afterlight",
+      "width": 1600,
+      "height": 900,
+      "stand": {
+        "placeId": "loc_luhuadu",
+        "sublocationId": "subloc_ferry_berm",
+        "branchId": "root",
+        "revision": 5,
+        "gameMinute": 390
+      },
+      "mode": "dou",
+      "camera": "interaction",
+      "tier": "T2",
+      "hits": [],
+      "stateSha256": "9c4afc72dbad2ada2706c9861d716cc806767ffc6a3a97236d078224e013cd0f",
+      "saveAlias": "combat"
+    }
+  ]
+}

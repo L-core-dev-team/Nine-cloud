@@ -23,7 +23,13 @@ export async function chooseArt(page, style) {
 export async function settleFrame(page) {
   await page.waitForFunction(() => {
     const scene=document.querySelector('[data-testid="tianguang-scene"]');
-    if(scene?.dataset.shot==='lookout') return !!scene.querySelector('[data-lookout-ready=true]');
+    if(scene?.dataset.shot==='lookout') {
+      const canvas=scene.querySelector('[data-lookout-ready=true]');
+      const portrait=scene.clientWidth/scene.clientHeight<.8;
+      if(!canvas || canvas.dataset.portrait!==String(portrait) || canvas.width!==(portrait?390:1600)) return false;
+      const rgba=canvas.getContext('2d').getImageData(canvas.width>>1,canvas.height>>2,1,1).data;
+      return rgba[3]===255 && rgba[0]+rgba[1]+rgba[2]>8;
+    }
     return scene?.dataset.tier==='2D' ? !!scene.querySelector('[data-artwork]') :
       ['T1','T2'].includes(scene?.dataset.tier);
   });

@@ -17,6 +17,14 @@ try {
    await page.locator('#line').fill('岑九');await page.locator('#line').press('Enter');
    assert.equal(await page.locator('#passage').textContent(),'船没坏。水浅了。');
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   if(study==='scroll'){
+     for(const label of ['行囊','人物','舆图','卷宗']){
+       await page.getByRole('button',{name:label,exact:true}).click();
+       await page.getByRole('dialog').getByRole('heading',{name:label}).waitFor();
+       await page.keyboard.press('Escape');
+       assert.equal(await page.getByRole('dialog').count(),0);
+     }
+   }
    await page.locator('summary').click();await page.getByRole('link',{name:'青绿山河手卷'}).focus();
    await page.keyboard.press('Escape');assert.equal(await page.locator('details').getAttribute('open'),null);
   }

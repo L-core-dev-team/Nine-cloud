@@ -16,7 +16,9 @@ import { cloudGameDiagnostic, cloudGameErrorPlan, type CloudGameNextStep } from 
 
 import { direct, quoteParts, readView, sceneEnabled, type Citation, type View, type Camera, type Mode } from '../tianguang/director';
 import type { InkCue } from '../tianguang/TianguangScene';
-const TianguangScene = lazy(()=>import('../tianguang/TianguangScene').then(module=>({default:module.TianguangScene})));
+const TianguangScene = import.meta.env.JIUXIAO_R2_CANDIDATE
+  ? lazy(()=>import('../tianguang/TianguangScene').then(module=>({default:module.TianguangScene})))
+  : null;
 
 type ActionSuggestion = { id: string; kind: string; label: string; text: string; intent?: {kind: string; payload: Record<string, unknown>} };
 type PendingTurn = { evidence?:Citation[]; idempotencyKey: string; text: string; expectedRevision: number; clarificationOf?: string; action?: {kind:string;payload:Record<string,unknown>} };
@@ -461,7 +463,7 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
   const realm=realmStatusFromSave(save);
   const [showRealm,setShowRealm]=useState(false);
   return <GameShell saveId={saveId} readingReady={!!save&&cacheReady&&!refreshBusy} immersive readingScope={cacheKey} readingPosition={readingPosition} onReadingPositionChange={rememberPosition}>
-    {view&&<Suspense fallback={null}><TianguangScene view={view} camera={camera} mode={mode} duration={motionSkipped?0:plan.duration}
+    {TianguangScene && view && <Suspense fallback={null}><TianguangScene view={view} camera={camera} mode={mode} duration={motionSkipped?0:plan.duration}
       locked={!!manualCamera||!!preference} unlock={()=>{setManualCamera(null);setPreference(null);}} skip={()=>setMotionSkipped(true)}
       setCamera={setManualCamera} setMode={switchMode} add={addCitation} cue={cue} openJourney={()=>setShowState(true)} exit={onBack}/></Suspense>}
     <header className="story-header"><div><span className="eyebrow">{ISOLATED_PLAYTEST?'九霄 · 隔离试玩':'九霄 · 行旅'}</span><h1>{scene}</h1></div>

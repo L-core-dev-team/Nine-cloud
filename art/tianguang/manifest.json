@@ -1898,11 +1898,6 @@
       "sha256": "2e59803d68705230d71b2c191e53a9c38d4bd5027cd5f8d7763111c0396c96d3"
     },
     {
-      "path": "fidelity/scroll-day-desktop.webp",
-      "bytes": 212510,
-      "sha256": "3137768316c513c8ccac34032bfd127b0f4e18b328bcf6357eee116bf12756ed"
-    },
-    {
       "path": "fidelity/scroll-dusk-desktop.webp",
       "bytes": 245354,
       "sha256": "21850e64fd53adca285bdbbced0851a7d941c612cd8c31a8079e875d21cb4d14"
@@ -1921,11 +1916,6 @@
       "path": "fidelity/scroll-dawn-phone.webp",
       "bytes": 49786,
       "sha256": "a2be78928c2e438c97fbc9a3107d3ff53c94e41c9656d275ce976cf2c69c7599"
-    },
-    {
-      "path": "fidelity/scroll-day-phone.webp",
-      "bytes": 49664,
-      "sha256": "1fb9c00374d7b944107792fa78a6c9b5a91e86f329d7024bf5d500135b492da4"
     },
     {
       "path": "fidelity/scroll-dusk-phone.webp",
@@ -1978,14 +1968,24 @@
       "sha256": "e89e433ef293d7ea1f4c1f097731956db7f267d985e1c6b6aa3301028411cb51"
     },
     {
+      "path": "fidelity/scroll-day-desktop.webp",
+      "bytes": 210472,
+      "sha256": "2deadd4db4ffba90f5be1c7725cf6d81d3dcefeaf96c3ca73713babd08e73bbd"
+    },
+    {
+      "path": "fidelity/scroll-day-phone.webp",
+      "bytes": 50494,
+      "sha256": "242061e77926545b43d9ab316da21a91b5fec07e7dd15f43b19de5cfa70385a1"
+    },
+    {
       "path": "fidelity/dawn-study-desktop.webp",
-      "bytes": 126462,
-      "sha256": "48a2cfc16cabdc1237bffcd04ab9a202d7b919a6defd745bd8781b0c24dc5b6c"
+      "bytes": 137430,
+      "sha256": "ef54e07d43e9d70a7f8ea4bbbdaabe7dab01bbe5fb8e4a526b370fb19979cabe"
     },
     {
       "path": "fidelity/dawn-study-phone.webp",
-      "bytes": 21600,
-      "sha256": "2f78d3179ab528215a10bff2c31271568cfabe3c6171166bc6e28f2aec1c43c4"
+      "bytes": 24680,
+      "sha256": "7895a00f8393a6eb88fd6b81f80192154f23bfca10e83fe6fdcb72face1dff45"
     }
   ],
   "soundCredits": "sound/sources.json",

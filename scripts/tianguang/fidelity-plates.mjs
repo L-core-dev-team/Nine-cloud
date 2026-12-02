@@ -15,6 +15,7 @@ const browser = await chromium.launch({channel:process.platform === 'win32'?'mse
 const page = await browser.newPage();
 page.on('pageerror',e=>console.error(e.message));
 const only = process.argv.find(arg => arg.startsWith('--only='))?.slice(7);
+const variantFilter = process.argv.find(arg => arg.startsWith('--variant='))?.slice(10);
 if (only && !Object.hasOwn(stops, only)) throw Error('Unknown painting: ' + only);
 const files = [];
 await mkdir(target, {recursive:true});
@@ -33,7 +34,9 @@ await page.route('http://atelier.local/**', async route => {
   let script = html.split('<script type="module">')[1].split('</script>')[0];
   if (key === 'dawn') {
     script = before(script,'if (!bare) {').replace('post(1922, 60,','post(1712, 60,')
-      .replace('view = { s: 0.8, ox: 0, oy: 0 }','view = { s: 0.8, ox: 0, oy: 92 }');
+      .replace('view = { s: 0.8, ox: 0, oy: 0 }','view = { s: 0.8, ox: 0, oy: 92 }')
+      .replace('// the platform floor:',"if(mode==='desktop'){ctx.fillStyle='#080808';ctx.beginPath();ctx.moveTo(0,962);ctx.lineTo(1712,975);ctx.lineTo(1712,1007);ctx.lineTo(0,984);ctx.fill();}\n// the platform floor:")
+      .replace('ctx.putImageData(im, 0, 0);', 'for(let j=0;j<d.length;j+=4){d[j]=Math.min(255,d[j]*1.08);d[j+1]=Math.min(255,d[j+1]*1.15);d[j+2]*=.79;}ctx.putImageData(im, 0, 0);');
   }
   else script = before(script,stops[key]);
   if (key === 'words') script = script.split('\n').filter(line => !line.includes("fillText('渡口那边本该有船")).join('\n');
@@ -41,6 +44,11 @@ await page.route('http://atelier.local/**', async route => {
     // The concept painting fixes a blocked berth, two people and a flight of
     // crows. Remove all actors, blockage and suggested route in the live ink
     // landscape. Authorized objects are laid back by SceneSpec.
+    if(url.searchParams.get('time')==='day') {
+      script=script.replace('const SUN = time',"const SUN = time === 'day' ? (mode === 'phone' ? [205,180] : [845,184]) : time")
+        .replace('const silkTop = time',"const silkTop = time === 'day' ? [204,216,208] : time")
+        .replace('const silkBot = time',"const silkBot = time === 'day' ? [223,219,191] : time");
+    }
     const cut = (a,b) => { const i=script.indexOf(a), j=script.indexOf(b,i); if(i<0||j<0)throw Error(a); script=script.slice(0,i)+script.slice(j); };
     cut('for (let i = 0; i < 18; i++)','reeds(ctx, R, { x0: 1080');
     cut('// the ferry and two figures','reeds(ctx, R, { x0: -20');
@@ -60,8 +68,9 @@ try {
     for(const mode of ['desktop','phone']) {
       const variants=key==='scroll'?['study','dawn','day','dusk','night']:['study'];
       for(const variant of variants) {
+        if(variantFilter && variantFilter!==variant) continue;
         const params = new URLSearchParams({mode,shot:'wide',stage:'result',minute:'330',bare:'1',az:'74',k:'0.15'});
-        if(variant!=='study') {params.set('world','1');params.set('time',variant==='day'?'dawn':variant);}
+        if(variant!=='study') {params.set('world','1');params.set('time',variant);}
         await page.goto('http://atelier.local/'+key+'?'+params);
         await page.waitForFunction(()=>document.title==='ready',{},{timeout:60000});
         const data = await page.locator('canvas').evaluate((src,{mode,key})=>{

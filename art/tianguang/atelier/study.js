@@ -1,7 +1,7 @@
 const $ = id => document.getElementById(id);
 const sections = {
   arrive:['船底擦过沙洲，','芦花没到膝。','渡口那边本该有船。','岸上一行新脚印，','进去就没了。'],
-  bank:['渡口那边本该有船。','岸上一行新脚印，','进去就没了。'],
+  word:['渡口那边本该有船。'],bank:['渡口那边本该有船。','岸上一行新脚印，','进去就没了。'],
   stones:['石从上游下来，堆在渡槽口，最大的那块有门板高。','灰羽鸦在石上落着，几十只，一动不动。'],
   lookout:['台上没有人。木头朽了，踩上去还有声。','渡口一览无余。石从上游下来，堆在渡槽口，最大的那块有门板高。','灰羽鸦在石上落着，几十只，一动不动。'],
   voice:['船没坏。水浅了。'],light:['船底擦过沙洲，芦花没到膝。']
@@ -19,7 +19,7 @@ $('clock').textContent=study==='dawn'?'序章　第一日\n卯初二刻　05:30'
 $('vitals').textContent=study==='words'||study==='talk'?'':study==='dawn'?'体力 92 / 100\n灵力 100 / 100\n炼体　修为 0 / 10000':'体 92　 灵 100';
 $('receipt').textContent=study==='dawn'?'过一刻　05:15 → 05:30\n体力　95 → 92\n得　落石线索':'';
 function show(key){$('passage').dataset.echo=sections[key][0].replace(/[。，]$/,'');$('passage').replaceChildren(...sections[key].map(line=>{const p=document.createElement('p');p.textContent=line;return p;}));}
-show(({scroll:'arrive',light:'light',words:'bank',field:'light',dawn:'lookout',talk:'voice'})[study]);
+show(({scroll:'arrive',light:'light',words:'word',field:'light',dawn:'lookout',talk:'voice'})[study]);
 function mark(parent,text,key,x,y){
  const btn=document.createElement('button');btn.type='button';btn.textContent=text;
  if(x!=null){btn.style.left=x+'%';btn.style.top=y+'%';}
@@ -33,4 +33,15 @@ if(study==='words'){const ink=document.createElement('div');ink.id='flight';ink.
 document.querySelector('form').onsubmit=e=>{e.preventDefault();const s=$('line').value.trim();if(!s)return;
  const rule=[[/岑九|说|问/,'voice'],[/鸦|石/,'stones'],[/台|远望/,'lookout'],[/渡|船|岸/,'bank']].find(([re])=>re.test(s));
  if(rule){show(rule[1]);$('notice').textContent='已选读相关原文';}else{$('notice').textContent='未找到这段原文，可试「渡口」「落石」或「岑九」。';}};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('guide').open=false;$('guide').querySelector('summary').focus();}});
+if(study==='scroll'){
+ const entries={'行囊':'行囊随存档记录。进入真实行旅后，可从「囊」查看持有物。','人物':'岑九。船没坏。水浅了。','舆图':'芦花渡　望气台　折桂坪','卷宗':sections.arrive.join('')};
+ const dialog=$('leaf');
+ for(const [title,body] of Object.entries(entries)){
+   const button=document.createElement('button');button.type='button';button.textContent=title;
+   button.onclick=()=>{dialog.querySelector('h2').textContent=title;dialog.querySelector('p').textContent=body;dialog.showModal();};
+   $('leaves').append(button);
+ }
+ dialog.querySelector('button').onclick=()=>dialog.close();$('submit').textContent='落印';
+}
+if(study==='words')$('line').value='石头';
+document.addEventListener('keydown',e=>{if(e.key==='Escape' && $('guide').open){$('guide').open=false;$('guide').querySelector('summary').focus();}});
