@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { NarrativeEngine, type SceneProvider } from './engine.js';
-import { reviewR2Claims, type R2Claim } from './r2-semantic.js';
+import { reviewOpenWorldFindings, reviewR2Claims, type R2Claim } from './r2-semantic.js';
 import {
   absentActionDeclaredOutput,
   absentViolationOutput,
@@ -201,6 +201,30 @@ describe('NarrativeEngine', () => {
     expect(captured.every(violation => !violation.detail?.includes('药钱已经还清'))).toBe(true);
     expect(result.stagedMemory).toBeNull();
     expect(engine.memory.size).toBe(0);
+    expect(JSON.stringify(result.violations)).not.toContain('药钱已经还清');
+  });
+
+  it('redacts a hidden fact echoed by an open-world finding', async () => {
+    let captured: readonly { code: string; message: string; detail?: string }[] = [];
+    const engine = new NarrativeEngine({
+      provider: providerOf(secretLeakOutput),
+      semanticReviewer: async ({ prose }) => reviewOpenWorldFindings(
+        [{ evidence: '药钱已经还清', category: 'hidden-echo', severity: 'soft' }],
+        prose,
+        'C_HYBRID',
+      ),
+      repairer: async input => {
+        captured = input.violations;
+        return null;
+      },
+    });
+    const result = await engine.write({
+      world: baseWorld(['lu-bo']),
+      scene: baseScene({ narratorMayState: [], narratorMustNotState: ['药钱已经还清'] }),
+    });
+    expect(result.status).toBe('rejected');
+    expect(captured.some(violation => violation.code === 'NARRATIVE_REVIEW')).toBe(true);
+    expect(JSON.stringify(captured)).not.toContain('药钱已经还清');
     expect(JSON.stringify(result.violations)).not.toContain('药钱已经还清');
   });
 

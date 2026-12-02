@@ -195,7 +195,7 @@ export class NarrativeEngine {
       phase: 'initial',
       prose: parsed.prose,
       trace: parsed.trace,
-      violations: [...violations],
+      violations: repairSafeViolations(violations, state.narrator.mustNotState),
       outputTokens: first.outputTokens,
     });
     throwIfAborted(signal);
@@ -205,7 +205,7 @@ export class NarrativeEngine {
         prompt,
         state: promptState,
         prose: parsed.prose,
-        violations: repairSafeViolations(violations),
+        violations: repairSafeViolations(violations, state.narrator.mustNotState),
         maxOutputTokens: this.#maxOutputTokens,
         ...(signal ? { signal } : {}),
       });
@@ -219,7 +219,7 @@ export class NarrativeEngine {
           phase: 'repair',
           prose: parsed.prose,
           trace: parsed.trace,
-          violations: [...violations],
+          violations: repairSafeViolations(violations, state.narrator.mustNotState),
           outputTokens: repaired.outputTokens ?? null,
         });
         throwIfAborted(signal);
@@ -248,7 +248,7 @@ export class NarrativeEngine {
       prompt,
       prose: parsed.prose,
       trace: parsed.trace,
-      violations,
+      violations: repairSafeViolations(violations, state.narrator.mustNotState),
       providerCalls,
       outputTokens,
       attempts,
@@ -314,14 +314,20 @@ export class NarrativeEngine {
  * violations carry an authority ID, not the forbidden sentence; strip any
  * legacy/free-form detail that could contain the hidden text.
  */
-function repairSafeViolations(violations: readonly Violation[]): Violation[] {
-  return violations.map(violation => violation.code === 'FORBIDDEN_FACT'
-    ? {
-        code: violation.code,
-        severity: violation.severity,
-        message: '正文中有一处禁止在旁白确认的事实；请定位并改写该句，不要复述具体秘密。',
-      }
-    : violation);
+function repairSafeViolations(violations: readonly Violation[], hiddenFacts: readonly string[] = []): Violation[] {
+  const secret = hiddenFacts
+    .map(fact => fact.trim())
+    .filter(fact => fact.length >= 2);
+  return violations.map(violation => {
+    const repeatsSecret = secret.some(fact =>
+      violation.message.includes(fact) || Boolean(violation.detail?.includes(fact)));
+    if (violation.code !== 'FORBIDDEN_FACT' && !repeatsSecret) return violation;
+    return {
+      code: violation.code,
+      severity: violation.severity,
+      message: '正文中有一处禁止在旁白确认的事实；请定位并改写该句，不要复述具体秘密。',
+    };
+  });
 }
 
 function literaryReviewViolations(state: NarrativeState, prose: string): Violation[] {

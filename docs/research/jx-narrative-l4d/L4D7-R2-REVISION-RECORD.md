@@ -160,7 +160,7 @@
 - 当 gold case 有 expected hard 时，A 的空 claims、B/C 的空命题或空 judgement 不再算完整 coverage。
 - gate 的 V-final 检查现在打开并校验真实报告字节：`sealed=true`、`attemptCount=1`、报告 SHA 一致、`MODEL_RUN`、24+ cases、完整 coverage、阈值真实通过、config/code commit 绑定；报告结构损坏返回 `REPORT_SHAPE`/`VFINAL_REPORT_JSON`，不让格式错误崩溃门禁。
 - 记录器补充 `cache_read_input_tokens` 与顶层 `reasoning_tokens` 兼容；证据测试加入输出上限截断记录。
-- engine 测试补充：被拒绝的秘密正文不进入 staged memory、不进入结果 violations。
+- engine 测试补充：被拒绝的秘密正文不进入 staged memory、不进入结果 violations；任何 violation 的 message/detail 若重复 `mustNotState` 原文，repair 反馈和返回结果都降级为不含秘密的通用定位；开放世界 finding 回显秘密也有专门测试。
 
 加固后本地回归 **27 文件 / 280 项通过**。三份 fixture 报告与工程候选在加固提交后重新生成并重新绑定。
 
@@ -169,7 +169,7 @@
 已通过：
 
 - `.\node_modules\.bin\tsc.CMD -p apps/api/tsconfig.json --noEmit`：通过；
-- `.\node_modules\.bin\vitest.CMD run apps/api/src/narrative-engine packages/domain/src/provider-protocol.test.ts --reporter=dot`：**27 文件 / 281 项通过**；
+- `.\node_modules\.bin\vitest.CMD run apps/api/src/narrative-engine packages/domain/src/provider-protocol.test.ts --reporter=dot`：**27 文件 / 282 项通过**；
 - R2 定向测试：
   - `l4d-r2-semantic.test.ts`：21 项（含空抽取 coverage、类别模式 AUDIT_INCONCLUSIVE、未知付款方、零 delta 资源、非字面 frame evidence、未知事实软检出）；
   - `l4d-r2-recording.test.ts`：6 项；
