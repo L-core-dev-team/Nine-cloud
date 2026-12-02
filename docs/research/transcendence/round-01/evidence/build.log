@@ -1,0 +1,235 @@
+$ pnpm worldbook:runtime:check && pnpm -r --filter=!@jiuxiao/scene-studio --filter=!@jiuxiao/scene-gate build && node scripts/build/write-manifest.mjs --stage S6
+$ node scripts/build-canon-runtime.mjs --check --allow-pending-receipts
+Verified public Canon runtime 1.0: 34 confirmed entries; receiptsComplete=true; private source metadata excluded.
+Scope: 6 of 9 workspace projects
+packages/content build$ tsc -p tsconfig.json
+packages/contracts build$ tsc -p tsconfig.json
+packages/db build$ tsc -p tsconfig.json
+packages/contracts build: Done
+packages/content build: Done
+packages/domain build$ tsc -p tsconfig.json
+packages/db build: Done
+packages/domain build: Done
+apps/api build$ tsc -p tsconfig.json
+apps/web build$ vite build
+apps/web build: vite v8.3.3 building client environment for production...
+apps/web build: transforming...
+apps/web build: ✓ 219 modules transformed.
+apps/api build: Done
+apps/web build: rendering chunks...
+apps/web build: computing gzip size...
+apps/web build: dist/index.html                                                   0.89 kB │ gzip:   0.52 kB
+apps/web build: dist/assets/noto-serif-sc-87-600-normal-DV5DGk8Y.woff2            5.43 kB
+apps/web build: dist/assets/noto-serif-sc-87-400-normal-Bvr1WGbA.woff2            5.46 kB
+apps/web build: dist/assets/noto-serif-sc-latin-ext-400-normal-gIH_qXVp.woff2     5.72 kB
+apps/web build: dist/assets/noto-serif-sc-latin-ext-600-normal-CKIGwhVt.woff2     5.74 kB
+apps/web build: dist/assets/noto-serif-sc-91-600-normal-BmWFjXaT.woff2            5.86 kB
+apps/web build: dist/assets/noto-serif-sc-vietnamese-600-normal-IATmd2p1.woff2    5.86 kB
+apps/web build: dist/assets/noto-serif-sc-91-400-normal-qXnKBASq.woff2            5.90 kB
+apps/web build: dist/assets/noto-serif-sc-90-600-normal-DEC_HMBk.woff2            5.92 kB
+apps/web build: dist/assets/noto-serif-sc-90-400-normal-B4B7KpSz.woff2            5.95 kB
+apps/web build: dist/assets/noto-serif-sc-vietnamese-400-normal-BDvw8C8Z.woff2    5.95 kB
+apps/web build: dist/assets/noto-serif-sc-88-600-normal-DkXoJX-V.woff2            6.12 kB
+apps/web build: dist/assets/noto-serif-sc-88-400-normal-w_viLXV3.woff2            6.15 kB
+apps/web build: dist/assets/noto-serif-sc-99-600-normal-BU9QyKIb.woff2            6.88 kB
+apps/web build: dist/assets/noto-serif-sc-99-400-normal-CcCfmhcb.woff2            6.92 kB
+apps/web build: dist/assets/noto-serif-sc-89-600-normal-BDhAhJVX.woff2            6.94 kB
+apps/web build: dist/assets/noto-serif-sc-89-400-normal-lCxVBzmS.woff2            6.99 kB
+apps/web build: dist/assets/noto-serif-sc-cyrillic-400-normal-E6O3Ay2Z.woff2      8.04 kB
+apps/web build: dist/assets/noto-serif-sc-cyrillic-600-normal-C3MRdUTw.woff2      8.12 kB
+apps/web build: dist/assets/noto-serif-sc-6-600-normal-BD86pU7T.woff2             8.89 kB
+apps/web build: dist/assets/noto-serif-sc-6-400-normal-DeDrdmIV.woff2             8.90 kB
+apps/web build: dist/assets/noto-serif-sc-21-400-normal-JNqf8ldM.woff2           13.96 kB
+apps/web build: dist/assets/noto-serif-sc-21-600-normal-_PQd8BN_.woff2           14.11 kB
+apps/web build: dist/assets/noto-serif-sc-5-400-normal-B0zLr2XL.woff2            15.26 kB
+apps/web build: dist/assets/noto-serif-sc-5-600-normal-spwXrOMa.woff2            15.38 kB
+apps/web build: dist/assets/noto-serif-sc-latin-400-normal-Dbyzi_OP.woff2        18.61 kB
+apps/web build: dist/assets/noto-serif-sc-latin-600-normal-Dsry-7AE.woff2        18.67 kB
+apps/web build: dist/assets/noto-serif-sc-85-400-normal-D6KUxyVS.woff2           21.81 kB
+apps/web build: dist/assets/noto-serif-sc-85-600-normal-Cia0LasY.woff2           21.98 kB
+apps/web build: dist/assets/noto-serif-sc-84-400-normal-Cm-NqSUF.woff2           22.54 kB
+apps/web build: dist/assets/noto-serif-sc-84-600-normal-C9alyfXE.woff2           22.87 kB
+apps/web build: dist/assets/noto-serif-sc-80-400-normal-2KipuDMA.woff2           23.40 kB
+apps/web build: dist/assets/noto-serif-sc-80-600-normal-CDfycluH.woff2           23.86 kB
+apps/web build: dist/assets/noto-serif-sc-86-400-normal-Bz2KOH-v.woff2           25.28 kB
+apps/web build: dist/assets/noto-serif-sc-86-600-normal-Btqlh5aX.woff2           25.46 kB
+apps/web build: dist/assets/noto-serif-sc-41-400-normal-2yGRlUJ3.woff2           26.57 kB
+apps/web build: dist/assets/noto-serif-sc-41-600-normal-YeKaF0XT.woff2           26.88 kB
+apps/web build: dist/assets/noto-serif-sc-64-400-normal-CD7LrdzK.woff2           27.05 kB
+apps/web build: dist/assets/noto-serif-sc-77-400-normal-DXmeg5Qd.woff2           27.22 kB
+apps/web build: dist/assets/noto-serif-sc-64-600-normal-BQ4G_liA.woff2           27.28 kB
+apps/web build: dist/assets/noto-serif-sc-77-600-normal-DttXU36r.woff2           27.56 kB
+apps/web build: dist/assets/noto-serif-sc-70-400-normal-DGgPTQo8.woff2           27.82 kB
+apps/web build: dist/assets/noto-serif-sc-70-600-normal-B3KIj-92.woff2           28.12 kB
+apps/web build: dist/assets/noto-serif-sc-53-400-normal-DdrtXsQA.woff2           28.51 kB
+apps/web build: dist/assets/noto-serif-sc-68-400-normal-S26xQ_RE.woff2           28.55 kB
+apps/web build: dist/assets/noto-serif-sc-53-600-normal-gS-rjJhY.woff2           28.91 kB
+apps/web build: dist/assets/noto-serif-sc-68-600-normal-Cu5PSJ9e.woff2           29.15 kB
+apps/web build: dist/assets/noto-serif-sc-73-400-normal-CzLG5u1x.woff2           29.20 kB
+apps/web build: dist/assets/noto-serif-sc-73-600-normal-CbYPXTWi.woff2           29.65 kB
+apps/web build: dist/assets/noto-serif-sc-51-400-normal-K2vB_amj.woff2           30.04 kB
+apps/web build: dist/assets/noto-serif-sc-65-400-normal-Bk8SN5Oo.woff2           30.35 kB
+apps/web build: dist/assets/noto-serif-sc-51-600-normal-nHUiYj73.woff2           30.48 kB
+apps/web build: dist/assets/noto-serif-sc-75-400-normal-C3rovZtN.woff2           30.71 kB
+apps/web build: dist/assets/noto-serif-sc-36-400-normal-DEHcJKlW.woff2           30.71 kB
+apps/web build: dist/assets/noto-serif-sc-79-400-normal-CAkm9YG8.woff2           30.73 kB
+apps/web build: dist/assets/noto-serif-sc-118-400-normal-ChWZxDuM.woff2          30.80 kB
+apps/web build: dist/assets/noto-serif-sc-43-400-normal-Dz2xm4_C.woff2           30.83 kB
+apps/web build: dist/assets/noto-serif-sc-36-600-normal-Ducnbglz.woff2           30.84 kB
+apps/web build: dist/assets/noto-serif-sc-83-400-normal-B4MQ4cnu.woff2           30.89 kB
+apps/web build: dist/assets/noto-serif-sc-65-600-normal-Bd9BN6aw.woff2           30.94 kB
+apps/web build: dist/assets/noto-serif-sc-79-600-normal-DVfmjx1b.woff2           31.08 kB
+apps/web build: dist/assets/noto-serif-sc-75-600-normal-DsXXCaJ8.woff2           31.14 kB
+apps/web build: dist/assets/noto-serif-sc-118-600-normal-BSmUe1b3.woff2          31.20 kB
+apps/web build: dist/assets/noto-serif-sc-43-600-normal-fdH3n3TW.woff2           31.24 kB
+apps/web build: dist/assets/noto-serif-sc-83-600-normal-CxNt5b9H.woff2           31.27 kB
+apps/web build: dist/assets/noto-serif-sc-60-400-normal-DR2IcHGH.woff2           31.86 kB
+apps/web build: dist/assets/noto-serif-sc-81-400-normal-CtmR2MQs.woff2           31.92 kB
+apps/web build: dist/assets/noto-serif-sc-61-400-normal-LGTmzE8I.woff2           32.14 kB
+apps/web build: dist/assets/noto-serif-sc-60-600-normal-D7VLrwpW.woff2           32.28 kB
+apps/web build: dist/assets/noto-serif-sc-81-600-normal-a7j_jqcg.woff2           32.40 kB
+apps/web build: dist/assets/noto-serif-sc-55-400-normal-OR21fGsv.woff2           32.45 kB
+apps/web build: dist/assets/noto-serif-sc-61-600-normal-BqnnDMe4.woff2           32.51 kB
+apps/web build: dist/assets/noto-serif-sc-82-400-normal-BYIYywsb.woff2           32.60 kB
+apps/web build: dist/assets/noto-serif-sc-55-600-normal-BGp_sKT8.woff2           32.85 kB
+apps/web build: dist/assets/noto-serif-sc-82-600-normal-qWSV0sqg.woff2           32.98 kB
+apps/web build: dist/assets/noto-serif-sc-42-400-normal-CB0Lgo3r.woff2           33.11 kB
+apps/web build: dist/assets/noto-serif-sc-71-400-normal-D7w4Y-ST.woff2           33.12 kB
+apps/web build: dist/assets/noto-serif-sc-35-400-normal-CzfTX1U2.woff2           33.38 kB
+apps/web build: dist/assets/noto-serif-sc-42-600-normal-DNL8lEL-.woff2           33.43 kB
+apps/web build: dist/assets/noto-serif-sc-71-600-normal-IpCSs6ls.woff2           33.54 kB
+apps/web build: dist/assets/noto-serif-sc-35-600-normal-DQYFY9nS.woff2           33.68 kB
+apps/web build: dist/assets/noto-serif-sc-48-400-normal-BL8ILOHO.woff2           33.70 kB
+apps/web build: dist/assets/noto-serif-sc-63-400-normal-Cwyt48md.woff2           33.80 kB
+apps/web build: dist/assets/noto-serif-sc-31-400-normal-BnWU33m3.woff2           33.85 kB
+apps/web build: dist/assets/noto-serif-sc-50-400-normal-CL92OsA_.woff2           33.90 kB
+apps/web build: dist/assets/noto-serif-sc-34-400-normal-D9Gw4Yxs.woff2           33.96 kB
+apps/web build: dist/assets/noto-serif-sc-27-400-normal-Y6AvStvM.woff2           34.04 kB
+apps/web build: dist/assets/noto-serif-sc-63-600-normal-DS1bP-c2.woff2           34.05 kB
+apps/web build: dist/assets/noto-serif-sc-48-600-normal-Cgzk7A-m.woff2           34.16 kB
+apps/web build: dist/assets/noto-serif-sc-31-600-normal-2BmGlKeS.woff2           34.20 kB
+apps/web build: dist/assets/noto-serif-sc-27-600-normal-DkUFPCZd.woff2           34.26 kB
+apps/web build: dist/assets/noto-serif-sc-50-600-normal-DKHiFV3R.woff2           34.26 kB
+apps/web build: dist/assets/noto-serif-sc-34-600-normal-DKigZWC6.woff2           34.36 kB
+apps/web build: dist/assets/noto-serif-sc-40-400-normal-BILW2C8W.woff2           34.36 kB
+apps/web build: dist/assets/noto-serif-sc-72-400-normal-B61Z4Jd8.woff2           34.46 kB
+apps/web build: dist/assets/noto-serif-sc-40-600-normal-fcME6L_n.woff2           34.58 kB
+apps/web build: dist/assets/noto-serif-sc-76-400-normal-DcB08CFh.woff2           34.61 kB
+apps/web build: dist/assets/noto-serif-sc-33-400-normal-D957xGZn.woff2           34.76 kB
+apps/web build: dist/assets/noto-serif-sc-76-600-normal-CtcmdgJ2.woff2           34.99 kB
+apps/web build: dist/assets/noto-serif-sc-72-600-normal-CFJRieib.woff2           35.01 kB
+apps/web build: dist/assets/noto-serif-sc-117-400-normal-DOZHOKDT.woff2          35.12 kB
+apps/web build: dist/assets/noto-serif-sc-33-600-normal-Cv7tiXLq.woff2           35.36 kB
+apps/web build: dist/assets/noto-serif-sc-116-400-normal-4K5BIzu1.woff2          35.46 kB
+apps/web build: dist/assets/noto-serif-sc-28-400-normal-CKZqodJm.woff2           35.52 kB
+apps/web build: dist/assets/noto-serif-sc-117-600-normal-mh88gUWl.woff2          35.57 kB
+apps/web build: dist/assets/noto-serif-sc-32-400-normal-CO8YV2jx.woff2           35.63 kB
+apps/web build: dist/assets/noto-serif-sc-37-400-normal-4EafqbAq.woff2           35.70 kB
+apps/web build: dist/assets/noto-serif-sc-52-400-normal-wKOWPyMs.woff2           35.77 kB
+apps/web build: dist/assets/noto-serif-sc-32-600-normal-DP-j0Lfs.woff2           35.93 kB
+apps/web build: dist/assets/noto-serif-sc-28-600-normal-XaL8GGeQ.woff2           35.96 kB
+apps/web build: dist/assets/noto-serif-sc-116-600-normal-D2qgXL0Q.woff2          35.97 kB
+apps/web build: dist/assets/noto-serif-sc-52-600-normal-9RNk20kp.woff2           36.10 kB
+apps/web build: dist/assets/noto-serif-sc-37-600-normal-McTCeQzZ.woff2           36.20 kB
+apps/web build: dist/assets/noto-serif-sc-59-400-normal-CeSjNpXe.woff2           36.41 kB
+apps/web build: dist/assets/noto-serif-sc-66-400-normal-ZUojjDZW.woff2           36.50 kB
+apps/web build: dist/assets/noto-serif-sc-54-400-normal-fnBxYYH4.woff2           36.65 kB
+apps/web build: dist/assets/noto-serif-sc-59-600-normal-Cira1fIq.woff2           36.78 kB
+apps/web build: dist/assets/noto-serif-sc-66-600-normal-DSrxtfqE.woff2           36.86 kB
+apps/web build: dist/assets/noto-serif-sc-54-600-normal-B_o-8ntD.woff2           36.97 kB
+apps/web build: dist/assets/noto-serif-sc-56-400-normal-VKrJZN4n.woff2           37.05 kB
+apps/web build: dist/assets/noto-serif-sc-49-400-normal-DzLACwr8.woff2           37.08 kB
+apps/web build: dist/assets/noto-serif-sc-78-400-normal-Ciy80LJH.woff2           37.09 kB
+apps/web build: dist/assets/noto-serif-sc-49-600-normal-vldr0UIr.woff2           37.20 kB
+apps/web build: dist/assets/noto-serif-sc-26-400-normal-BSzuGlng.woff2           37.51 kB
+apps/web build: dist/assets/noto-serif-sc-56-600-normal-DT8nGt-C.woff2           37.54 kB
+apps/web build: dist/assets/noto-serif-sc-78-600-normal-BusMfsVJ.woff2           37.57 kB
+apps/web build: dist/assets/noto-serif-sc-67-400-normal-C1Oz0pFt.woff2           37.65 kB
+apps/web build: dist/assets/noto-serif-sc-39-400-normal-DBlVs41-.woff2           37.82 kB
+apps/web build: dist/assets/noto-serif-sc-44-400-normal-KrwQkVb4.woff2           37.97 kB
+apps/web build: dist/assets/noto-serif-sc-29-400-normal-lQml1r-l.woff2           38.10 kB
+apps/web build: dist/assets/noto-serif-sc-39-600-normal-D0Q8YpL5.woff2           38.12 kB
+apps/web build: dist/assets/noto-serif-sc-26-600-normal-cWrhG_Uf.woff2           38.14 kB
+apps/web build: dist/assets/noto-serif-sc-115-400-normal-Bah1xX7z.woff2          38.21 kB
+apps/web build: dist/assets/noto-serif-sc-67-600-normal-DhJqqc0a.woff2           38.39 kB
+apps/web build: dist/assets/noto-serif-sc-69-400-normal-DrCsa2Sr.woff2           38.46 kB
+apps/web build: dist/assets/noto-serif-sc-44-600-normal-DAMFuI24.woff2           38.49 kB
+apps/web build: dist/assets/noto-serif-sc-115-600-normal-BZu-6rb9.woff2          38.59 kB
+apps/web build: dist/assets/noto-serif-sc-29-600-normal-8lGnoht7.woff2           38.64 kB
+apps/web build: dist/assets/noto-serif-sc-69-600-normal-rb2BrEVf.woff2           38.80 kB
+apps/web build: dist/assets/noto-serif-sc-47-400-normal-BImRhQuH.woff2           38.90 kB
+apps/web build: dist/assets/noto-serif-sc-57-400-normal-C6PkFoaO.woff2           39.07 kB
+apps/web build: dist/assets/noto-serif-sc-23-400-normal-CAhTnGkw.woff2           39.09 kB
+apps/web build: dist/assets/noto-serif-sc-47-600-normal-Dt6vpqbe.woff2           39.22 kB
+apps/web build: dist/assets/noto-serif-sc-114-400-normal-BByM65_k.woff2          39.36 kB
+apps/web build: dist/assets/noto-serif-sc-74-400-normal-BwgdtHTO.woff2           39.46 kB
+apps/web build: dist/assets/noto-serif-sc-57-600-normal-Cgb0wYNl.woff2           39.55 kB
+apps/web build: dist/assets/noto-serif-sc-23-600-normal-uiZnJP_P.woff2           39.64 kB
+apps/web build: dist/assets/noto-serif-sc-38-400-normal-LeDesBQa.woff2           39.68 kB
+apps/web build: dist/assets/noto-serif-sc-113-400-normal-mBNpFg1t.woff2          39.82 kB
+apps/web build: dist/assets/noto-serif-sc-114-600-normal-C-hrBGSG.woff2          39.85 kB
+apps/web build: dist/assets/noto-serif-sc-74-600-normal-CB3LHEvz.woff2           39.92 kB
+apps/web build: dist/assets/noto-serif-sc-112-400-normal-Bjzy25E6.woff2          39.94 kB
+apps/web build: dist/assets/noto-serif-sc-38-600-normal-CJ3lCqLY.woff2           39.99 kB
+apps/web build: dist/assets/noto-serif-sc-30-400-normal-O7SnWSLf.woff2           40.41 kB
+apps/web build: dist/assets/noto-serif-sc-112-600-normal-Duud2wIz.woff2          40.45 kB
+apps/web build: dist/assets/noto-serif-sc-113-600-normal-YtVfFfTz.woff2          40.46 kB
+apps/web build: dist/assets/noto-serif-sc-30-600-normal-C9Y_cE8D.woff2           40.70 kB
+apps/web build: dist/assets/noto-serif-sc-46-600-normal-BYbgSWBW.woff2           40.76 kB
+apps/web build: dist/assets/noto-serif-sc-46-400-normal-Cbp-mPea.woff2           40.77 kB
+apps/web build: dist/assets/noto-serif-sc-25-400-normal-aJ-D48u6.woff2           41.08 kB
+apps/web build: dist/assets/noto-serif-sc-101-400-normal-BDfk0zJO.woff2          41.21 kB
+apps/web build: dist/assets/noto-serif-sc-25-600-normal-BrYZKcM-.woff2           41.50 kB
+apps/web build: dist/assets/noto-serif-sc-101-600-normal-sSY5cmak.woff2          41.70 kB
+apps/web build: dist/assets/noto-serif-sc-109-400-normal-DdTeJTKp.woff2          41.81 kB
+apps/web build: dist/assets/noto-serif-sc-107-400-normal-ygG4MA5M.woff2          41.84 kB
+apps/web build: dist/assets/noto-serif-sc-110-400-normal-DYDJXw43.woff2          41.90 kB
+apps/web build: dist/assets/noto-serif-sc-62-400-normal-gHAN3JT1.woff2           41.94 kB
+apps/web build: dist/assets/noto-serif-sc-102-400-normal-BbQbiaew.woff2          42.17 kB
+apps/web build: dist/assets/noto-serif-sc-62-600-normal-jrKoNELA.woff2           42.26 kB
+apps/web build: dist/assets/noto-serif-sc-109-600-normal-DMcxl-Xc.woff2          42.34 kB
+apps/web build: dist/assets/noto-serif-sc-107-600-normal-BuP4Qox7.woff2          42.40 kB
+apps/web build: dist/assets/noto-serif-sc-110-600-normal-D8IPITsR.woff2          42.45 kB
+apps/web build: dist/assets/noto-serif-sc-104-400-normal-C7Um0QjD.woff2          42.61 kB
+apps/web build: dist/assets/noto-serif-sc-102-600-normal-Btf3Yi3y.woff2          42.67 kB
+apps/web build: dist/assets/noto-serif-sc-111-400-normal-B4UjboLF.woff2          42.72 kB
+apps/web build: dist/assets/noto-serif-sc-105-400-normal-BHHNimkF.woff2          42.78 kB
+apps/web build: dist/assets/noto-serif-sc-106-400-normal-By0PBMMN.woff2          43.14 kB
+apps/web build: dist/assets/noto-serif-sc-104-600-normal-DLLqwPPR.woff2          43.20 kB
+apps/web build: dist/assets/noto-serif-sc-111-600-normal-XLxRoWaL.woff2          43.22 kB
+apps/web build: dist/assets/noto-serif-sc-58-400-normal-DVaM_vK5.woff2           43.31 kB
+apps/web build: dist/assets/noto-serif-sc-105-600-normal-CCTiQ5qX.woff2          43.45 kB
+apps/web build: dist/assets/noto-serif-sc-24-400-normal-DWWywIBv.woff2           43.74 kB
+apps/web build: dist/assets/noto-serif-sc-58-600-normal-BqYlXKg9.woff2           43.83 kB
+apps/web build: dist/assets/noto-serif-sc-106-600-normal-4qYMwCDO.woff2          43.83 kB
+apps/web build: dist/assets/noto-serif-sc-108-400-normal-DCLtaPv5.woff2          43.85 kB
+apps/web build: dist/assets/noto-serif-sc-24-600-normal-CwutompM.woff2           44.25 kB
+apps/web build: dist/assets/noto-serif-sc-108-600-normal-CwDLTI0X.woff2          44.40 kB
+apps/web build: dist/assets/noto-serif-sc-103-400-normal-D8vZovO8.woff2          44.47 kB
+apps/web build: dist/assets/noto-serif-sc-22-400-normal-BA2TjkoN.woff2           44.63 kB
+apps/web build: dist/assets/noto-serif-sc-100-400-normal-ReL1GkIj.woff2          44.80 kB
+apps/web build: dist/assets/noto-serif-sc-103-600-normal-mbgyha-0.woff2          45.10 kB
+apps/web build: dist/assets/noto-serif-sc-22-600-normal-D5jlEshw.woff2           45.15 kB
+apps/web build: dist/assets/noto-serif-sc-100-600-normal-CDb7jLSQ.woff2          45.28 kB
+apps/web build: dist/assets/noto-serif-sc-45-400-normal-BBf5fyo-.woff2           47.97 kB
+apps/web build: dist/assets/noto-serif-sc-45-600-normal-w-zsCBKj.woff2           48.42 kB
+apps/web build: dist/assets/noto-serif-sc-119-400-normal-BrIWc_nj.woff2          54.34 kB
+apps/web build: dist/assets/noto-serif-sc-119-600-normal-Cz_fHJPM.woff2          55.31 kB
+apps/web build: dist/assets/CloudGame-t7jZM_v_.css                                6.74 kB │ gzip:   2.00 kB
+apps/web build: dist/assets/CardArea-_9aO9fOv.css                                31.79 kB │ gzip:   6.44 kB
+apps/web build: dist/assets/fonts-CLweTK4I.css                                  204.86 kB │ gzip:  85.50 kB
+apps/web build: dist/assets/index-CWKuO1FV.css                                  242.51 kB │ gzip:  42.53 kB
+apps/web build: dist/assets/receipt-event-view-DA_wfURd.js                        2.46 kB │ gzip:   1.53 kB
+apps/web build: dist/assets/use-cloud-game-session-BOIOElWr.js                    5.14 kB │ gzip:   2.01 kB
+apps/web build: dist/assets/GraphicsSettings-B0C9cYo1.js                          8.60 kB │ gzip:   3.14 kB
+apps/web build: dist/assets/page-narrative-2aDOR8yj.js                           11.31 kB │ gzip:   4.37 kB
+apps/web build: dist/assets/TurnWorkspace-B_bD7Bcr.js                            13.05 kB │ gzip:   5.20 kB
+apps/web build: dist/assets/CloudSettings-YuF9fVQG.js                            28.22 kB │ gzip:   8.71 kB
+apps/web build: dist/assets/CloudGame-CooWEU6j.js                                36.85 kB │ gzip:  12.88 kB
+apps/web build: dist/assets/CardArea-DFiI9eW7.js                                 58.03 kB │ gzip:  18.69 kB
+apps/web build: dist/assets/ai-settings-NfmVJd2h.js                             107.74 kB │ gzip:  32.64 kB
+apps/web build: dist/assets/worldbook-Y1BHA5zF.js                               220.12 kB │ gzip:  53.13 kB
+apps/web build: dist/assets/index-ArNyZVOp.js                                   475.94 kB │ gzip: 148.19 kB
+apps/web build: ✓ built in 475ms
+apps/web build: Done
+Built web, API and schema at 50e5ff9c3a0a654c4cf10b87711446219d4df591 (dirty worktree; 22 changed paths)

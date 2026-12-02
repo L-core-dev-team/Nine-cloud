@@ -1,0 +1,449 @@
+{
+  "schemaVersion": 1,
+  "observedAtUtc": "2026-12-02 05:57:00 UTC",
+  "kind": "read-only repository baseline before Transcendence writes",
+  "repositories": [
+    {
+      "repository": "L-core-dev-team/Nine-cloud",
+      "defaultBranch": "main",
+      "defaultHead": "684aced90726dc9366cb0f156629a992c5e756a4",
+      "remoteHeads": 177,
+      "openPullRequests": 37,
+      "reviewCandidate": {
+        "ref": "claude/jx-exec-r1",
+        "sha": "177d60f0584606e22e44ecfbef2099e322e373bf",
+        "pr": 127
+      }
+    },
+    {
+      "repository": "L-core-dev-team/Nine-cloud-Yingjie",
+      "defaultBranch": "main",
+      "defaultHead": "62f3260fc391ea10349bd792c1c77875e76665c7",
+      "remoteHeads": 57,
+      "reviewCandidate": {
+        "ref": "codex/yj-p05-visual-repair-01",
+        "sha": "d7891dc7439640cc836be19baa26c81064f823c1"
+      }
+    },
+    {
+      "repository": "L-core-dev-team/Nine-cloud-Genesis-of-Destiny",
+      "defaultBranch": "main",
+      "defaultHead": "05ee00f10f46a7bcb84b1da4f5f2617d645ea72e",
+      "remoteHeads": 1
+    }
+  ],
+  "mainRepositoryOpenPullRequests": [
+    {
+      "number": 149,
+      "title": "酒馆复用青鸟配置并按宿主授权切换单个模型",
+      "head": "codex/jx-tavern-model-bridge-01",
+      "head_sha": "2d10cbb375005f5f23e3726bbd31dbc6aa6c7ba5",
+      "base": "codex/jx-tavern-session-02",
+      "base_sha": "671186b6c01265c9e56384044e9535554ce5a4bb",
+      "draft": true,
+      "updated_at": "2026-12-01T10:45:56Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/149"
+    },
+    {
+      "number": 148,
+      "title": "天光 R2-A++ · 原作复刻与实档画境候选",
+      "head": "codex/r2-art-fidelity",
+      "head_sha": "96ff8e08041407f6303a93004f93f19676c008ec",
+      "base": "codex/r2-art-revival",
+      "base_sha": "19ade80d7ce2c78f86c21d1d17e1606163361f2b",
+      "draft": true,
+      "updated_at": "2026-12-02T05:49:48Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/148"
+    },
+    {
+      "number": 147,
+      "title": "酒馆故事分支、完整备份恢复与迁移顺序验收",
+      "head": "codex/jx-tavern-session-02",
+      "head_sha": "671186b6c01265c9e56384044e9535554ce5a4bb",
+      "base": "codex/jx-tavern-session-01",
+      "base_sha": "7f2afb3a0ca481aac3de5c00ef19c5d7d10740d7",
+      "draft": true,
+      "updated_at": "2026-12-01T09:42:57Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/147"
+    },
+    {
+      "number": 146,
+      "title": "酒馆故事管理、聊天导出与长期续卷候选",
+      "head": "codex/jx-tavern-session-01",
+      "head_sha": "7f2afb3a0ca481aac3de5c00ef19c5d7d10740d7",
+      "base": "codex/jx-tavern-bug-hunt-01",
+      "base_sha": "a34a79475005ed024f9c0659c25cd8788881ec25",
+      "draft": true,
+      "updated_at": "2026-12-01T08:28:52Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/146"
+    },
+    {
+      "number": 145,
+      "title": "修复角色卡会话异常恢复、群聊发言选择与 PNG 导入校验",
+      "head": "codex/jx-tavern-bug-hunt-01",
+      "head_sha": "a34a79475005ed024f9c0659c25cd8788881ec25",
+      "base": "main",
+      "base_sha": "684aced90726dc9366cb0f156629a992c5e756a4",
+      "draft": true,
+      "updated_at": "2026-12-01T07:39:10Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/145"
+    },
+    {
+      "number": 143,
+      "title": "R2-A+｜天光与山河手卷可玩候选、同档实拍和独立终审入口",
+      "head": "codex/r2-art-revival",
+      "head_sha": "19ade80d7ce2c78f86c21d1d17e1606163361f2b",
+      "base": "claude/jx-exec-r1",
+      "base_sha": "b20b19a775d5e8e3bc83a2fe17f5e8bac400cd83",
+      "draft": true,
+      "updated_at": "2026-11-30T12:43:49Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/143"
+    },
+    {
+      "number": 142,
+      "title": "feat(narrative): L4d.3 low-cost providers, budgets and formal run readiness",
+      "head": "narrative/jx-narrative-l4d",
+      "head_sha": "b80424c2b8079d94ddcc7e71dc2a51180ae5fdf3",
+      "base": "narrative/jx-narrative-l4c-integration",
+      "base_sha": "164b64800a6d97fbec44dd0bfc8dc0f1b4c500c2",
+      "draft": true,
+      "updated_at": "2026-12-01T15:18:55Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/142"
+    },
+    {
+      "number": 141,
+      "title": "JX-NARRATIVE L4c.3: multi-model synthesis and default-off L4 candidate",
+      "head": "narrative/jx-narrative-l4c-integration",
+      "head_sha": "164b64800a6d97fbec44dd0bfc8dc0f1b4c500c2",
+      "base": "narrative/jx-narrative-l4c-gemini",
+      "base_sha": "53a6e3100d8f45743bae6c0aaf2bb83b8a742877",
+      "draft": true,
+      "updated_at": "2026-11-30T07:44:42Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/141"
+    },
+    {
+      "number": 140,
+      "title": "JX-NARRATIVE L4c.2: 文学艺术突破、原创叙事与文学导演体系升级（Draft）",
+      "head": "narrative/jx-narrative-l4c-gemini",
+      "head_sha": "53a6e3100d8f45743bae6c0aaf2bb83b8a742877",
+      "base": "narrative/jx-narrative-l4c",
+      "base_sha": "7e44e3f782609a356a1ebb53759a1131be21d17a",
+      "draft": true,
+      "updated_at": "2026-11-30T06:31:11Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/140"
+    },
+    {
+      "number": 139,
+      "title": "JX-NARRATIVE L4c: 文学导演、人物灵魂与原创叙事（Draft）",
+      "head": "narrative/jx-narrative-l4c",
+      "head_sha": "7e44e3f782609a356a1ebb53759a1131be21d17a",
+      "base": "narrative/jx-narrative-l4",
+      "base_sha": "e4e8c398d06d06ca45f2b7d05732308260a08af1",
+      "draft": true,
+      "updated_at": "2026-11-29T15:27:01Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/139"
+    },
+    {
+      "number": 137,
+      "title": "JX-NARRATIVE L4a/L4b: narrative state engine candidate (offline)",
+      "head": "narrative/jx-narrative-l4",
+      "head_sha": "e4e8c398d06d06ca45f2b7d05732308260a08af1",
+      "base": "main",
+      "base_sha": "684aced90726dc9366cb0f156629a992c5e756a4",
+      "draft": true,
+      "updated_at": "2026-11-29T14:09:27Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/137"
+    },
+    {
+      "number": 136,
+      "title": "JX-VISION-02 工具专项：动画、程序化材质、物理与原创声效实验",
+      "head": "tools/jx-vision-02-animation-lab",
+      "head_sha": "2423fae1b9c1f9f109f2bebf93ecfcf460b98993",
+      "base": "main",
+      "base_sha": "684aced90726dc9366cb0f156629a992c5e756a4",
+      "draft": true,
+      "updated_at": "2026-11-29T08:56:37Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/136"
+    },
+    {
+      "number": 135,
+      "title": "Draft: JX-NARRATIVE original literary reserve",
+      "head": "narrative/jx-original-reserve",
+      "head_sha": "04d6956069c35089514be6ece0f7521af655eb7f",
+      "base": "main",
+      "base_sha": "684aced90726dc9366cb0f156629a992c5e756a4",
+      "draft": true,
+      "updated_at": "2026-11-29T08:31:43Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/135"
+    },
+    {
+      "number": 134,
+      "title": "docs: JX-VISION-02 动画、程序化艺术与电影演出参考归档",
+      "head": "docs/jx-vision-02-animation-tool-reference",
+      "head_sha": "78f5e85812b57a4ca74c27bd76d001cf85a12d8a",
+      "base": "main",
+      "base_sha": "684aced90726dc9366cb0f156629a992c5e756a4",
+      "draft": true,
+      "updated_at": "2026-11-29T08:00:26Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/134"
+    },
+    {
+      "number": 133,
+      "title": "docs: JX-VISION-02 动画与电影艺术工具参考归档",
+      "head": "docs/jx-vision-02-creative-tools-reference",
+      "head_sha": "541d78e41f081015d641b94e32fd783a5c8773a4",
+      "base": "main",
+      "base_sha": "684aced90726dc9366cb0f156629a992c5e756a4",
+      "draft": true,
+      "updated_at": "2026-11-29T07:59:51Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/133"
+    },
+    {
+      "number": 132,
+      "title": "docs(research): JX-VISION-02 R2 艺术资产储备索引",
+      "head": "claude/jx-vision-02-r2-art-reserve",
+      "head_sha": "266f3e6587ea059981052746ae25902ca0df4434",
+      "base": "main",
+      "base_sha": "684aced90726dc9366cb0f156629a992c5e756a4",
+      "draft": true,
+      "updated_at": "2026-11-29T07:23:25Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/132"
+    },
+    {
+      "number": 131,
+      "title": "JX-VISION-02 R2 技术预研：数学物理与高级图形实验库",
+      "head": "claude/jx-vision-02-r2-research",
+      "head_sha": "bab297cee46c503843511282f9cab24f451e53e9",
+      "base": "main",
+      "base_sha": "684aced90726dc9366cb0f156629a992c5e756a4",
+      "draft": true,
+      "updated_at": "2026-11-29T06:57:10Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/131"
+    },
+    {
+      "number": 130,
+      "title": "research: 九霄玩法与长期世界演化研究（势的游戏 + 五个模拟实验）",
+      "head": "research/gameplay-world-evolution-20261129",
+      "head_sha": "7bd247e950babd61667ec39ab81780b0deaf2e52",
+      "base": "main",
+      "base_sha": "684aced90726dc9366cb0f156629a992c5e756a4",
+      "draft": true,
+      "updated_at": "2026-11-29T06:09:03Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/130"
+    },
+    {
+      "number": 129,
+      "title": "Draft: JX-NARRATIVE V2 literary quality system",
+      "head": "narrative/jx-literary-v2",
+      "head_sha": "b0694be7b86cc83622f6b0f0a189d3f03b50ecea",
+      "base": "main",
+      "base_sha": "684aced90726dc9366cb0f156629a992c5e756a4",
+      "draft": true,
+      "updated_at": "2026-11-29T12:13:28Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/129"
+    },
+    {
+      "number": 128,
+      "title": "JX-VISION-02 本地工具环境：E1.2 交付与 E2 独立验收",
+      "head": "tools/jx-e1-local-environment",
+      "head_sha": "e21b6a9749c586ed8bc2eb4ff2325e4cafc8d8f2",
+      "base": "main",
+      "base_sha": "684aced90726dc9366cb0f156629a992c5e756a4",
+      "draft": false,
+      "updated_at": "2026-11-29T03:10:31Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/128"
+    },
+    {
+      "number": 127,
+      "title": "JX-VISION-02｜R1 工程地基与 R2「天光·芦花渡」可玩候选",
+      "head": "claude/jx-exec-r1",
+      "head_sha": "177d60f0584606e22e44ecfbef2099e322e373bf",
+      "base": "main",
+      "base_sha": "684aced90726dc9366cb0f156629a992c5e756a4",
+      "draft": true,
+      "updated_at": "2026-11-30T13:11:21Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/127"
+    },
+    {
+      "number": 125,
+      "title": "docs: 九霄审查简报、恢复修复与线上版本核验任务",
+      "head": "docs/jx-audit-01-summary-20261126",
+      "head_sha": "6a42844c3a600c1be4ddaab3bddae5cff6d43035",
+      "base": "main",
+      "base_sha": "f1fe6ea561c5ef4d1ec670b7a406625ce5df774c",
+      "draft": true,
+      "updated_at": "2026-11-26T12:42:09Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/125"
+    },
+    {
+      "number": 122,
+      "title": "九霄文学质量研究：V1 规范、原创范例与评测方案",
+      "head": "docs/jx-narrative-literary-v1",
+      "head_sha": "6241ca995e62221a256cc3601bd481178bb04b24",
+      "base": "main",
+      "base_sha": "f1fe6ea561c5ef4d1ec670b7a406625ce5df774c",
+      "draft": true,
+      "updated_at": "2026-11-26T05:08:08Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/122"
+    },
+    {
+      "number": 109,
+      "title": "deps(deps): bump hono from 4.13.12 to 4.13.16",
+      "head": "dependabot/npm_and_yarn/hono-4.13.16",
+      "head_sha": "57b1342e60369a487b3a519d531cde599a46499b",
+      "base": "main",
+      "base_sha": "559119de2ab6a5333421339a3a152935559b9c07",
+      "draft": false,
+      "updated_at": "2026-11-26T15:39:01Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/109"
+    },
+    {
+      "number": 108,
+      "title": "deps(deps): bump @hono/node-server from 2.1.3 to 2.1.6",
+      "head": "dependabot/npm_and_yarn/hono/node-server-2.1.6",
+      "head_sha": "f8cfefbf9cf80f2467d1ac4a8e179bd83347d0b2",
+      "base": "main",
+      "base_sha": "559119de2ab6a5333421339a3a152935559b9c07",
+      "draft": false,
+      "updated_at": "2026-11-26T15:38:59Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/108"
+    },
+    {
+      "number": 107,
+      "title": "build(deps): bump @hono/node-server from 2.1.3 to 2.1.6 in /apps/api in the npm_and_yarn group across 1 directory",
+      "head": "dependabot/npm_and_yarn/apps/api/npm_and_yarn-ee90b09f93",
+      "head_sha": "0646c8a6dca0302a67a115847166437e5deb71d3",
+      "base": "main",
+      "base_sha": "559119de2ab6a5333421339a3a152935559b9c07",
+      "draft": false,
+      "updated_at": "2026-11-26T15:38:51Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/107"
+    },
+    {
+      "number": 102,
+      "title": "fix(api): keep account routes blocked when email login is open",
+      "head": "codex/route-a-account-lock-20261108",
+      "head_sha": "da6033e7440e1e13680d45d52b52274820b8b696",
+      "base": "codex/preview-1-release-20261014",
+      "base_sha": "cfe9e07408304604a016909d1e7507c7bbcf62ab",
+      "draft": false,
+      "updated_at": "2026-11-08T04:07:31Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/102"
+    },
+    {
+      "number": 101,
+      "title": "deps(deps): bump the production-deps group across 1 directory with 8 updates",
+      "head": "dependabot/npm_and_yarn/production-deps-378fddbd0f",
+      "head_sha": "35807e3da04ff841a61b2aafdd1bc6a97b1575b9",
+      "base": "main",
+      "base_sha": "684aced90726dc9366cb0f156629a992c5e756a4",
+      "draft": false,
+      "updated_at": "2026-11-28T19:05:15Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/101"
+    },
+    {
+      "number": 100,
+      "title": "ci(deps): bump the actions-all-minor group across 1 directory with 3 updates",
+      "head": "dependabot/github_actions/actions-all-minor-edfc2a4e3f",
+      "head_sha": "559f03b474abc094edbb8da30888ebac42a2287f",
+      "base": "main",
+      "base_sha": "684aced90726dc9366cb0f156629a992c5e756a4",
+      "draft": false,
+      "updated_at": "2026-11-28T19:02:59Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/100"
+    },
+    {
+      "number": 99,
+      "title": "test: close the preview E2E gate and day-theme contrast",
+      "head": "codex/pr-e2e-login-disclosure-20261107",
+      "head_sha": "bebfd9579852154ad65407ef4030eb6ef23230f5",
+      "base": "codex/preview-1-release-20261014",
+      "base_sha": "cfe9e07408304604a016909d1e7507c7bbcf62ab",
+      "draft": false,
+      "updated_at": "2026-11-08T02:41:21Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/99"
+    },
+    {
+      "number": 98,
+      "title": "docs: assess public TRUNCATE grants without changing production",
+      "head": "codex/pr03-truncate-readonly-20261107",
+      "head_sha": "b819a5d1f927a08a67acc24449229c5d4e2eff3f",
+      "base": "codex/preview-1-release-20261014",
+      "base_sha": "cfe9e07408304604a016909d1e7507c7bbcf62ab",
+      "draft": false,
+      "updated_at": "2026-11-07T15:18:56Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/98"
+    },
+    {
+      "number": 97,
+      "title": "docs: correct public route A status",
+      "head": "codex/pr02-docs-status-20261107",
+      "head_sha": "ea2c4007b255a86af55ee4e4c634a18e1a49c987",
+      "base": "codex/preview-1-release-20261014",
+      "base_sha": "cfe9e07408304604a016909d1e7507c7bbcf62ab",
+      "draft": false,
+      "updated_at": "2026-11-07T14:20:21Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/97"
+    },
+    {
+      "number": 96,
+      "title": "docs: record isolated Pages API relay verification",
+      "head": "codex/pr01-pages-api-relay-20261107",
+      "head_sha": "596cb930518e67429752dc82a2ed80cd99e628d7",
+      "base": "codex/preview-1-release-20261014",
+      "base_sha": "cfe9e07408304604a016909d1e7507c7bbcf62ab",
+      "draft": false,
+      "updated_at": "2026-11-07T13:55:57Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/96"
+    },
+    {
+      "number": 95,
+      "title": "docs: record three-branch baseline and database role evidence",
+      "head": "codex/pr00-baseline-evidence-20261107",
+      "head_sha": "06e2c23fba4d3ea2f291aacd188e65e0612738e3",
+      "base": "codex/preview-1-release-20261014",
+      "base_sha": "cfe9e07408304604a016909d1e7507c7bbcf62ab",
+      "draft": false,
+      "updated_at": "2026-11-07T13:55:32Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/95"
+    },
+    {
+      "number": 91,
+      "title": "T1-V2：上传隔离候选、权限预检与真实 PG 证据（待审）",
+      "head": "shuilongyin/t1-v2-signoff-preflight-20261017",
+      "head_sha": "ac87e893eeed3ed34b360d7aaec3224a2f98d77d",
+      "base": "main",
+      "base_sha": "2647439e0cccc9a136606a81131519f53253f125",
+      "draft": true,
+      "updated_at": "2026-10-18T05:42:11Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/91"
+    },
+    {
+      "number": 89,
+      "title": "deps(deps-dev): bump the development-deps group across 1 directory with 6 updates",
+      "head": "dependabot/npm_and_yarn/development-deps-50b53d5e74",
+      "head_sha": "88eb0575e74a7142084e70dea559ab4745901080",
+      "base": "main",
+      "base_sha": "684aced90726dc9366cb0f156629a992c5e756a4",
+      "draft": false,
+      "updated_at": "2026-11-28T19:05:02Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/89"
+    },
+    {
+      "number": 87,
+      "title": "fix(security): audit transports, exports and migration upgrade safety",
+      "head": "codex/project-security-audit-20261013",
+      "head_sha": "da6523f654fb1a8e8271096c4fd4687d639477b6",
+      "base": "codex/gameplay-dual-memory-loop-20261011",
+      "base_sha": "01fa09c067c11bf961a13efff0bea0823c2cd78b",
+      "draft": true,
+      "updated_at": "2026-10-13T11:57:02Z",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/87"
+    }
+  ],
+  "notes": [
+    "Counts are a timestamped inventory, not manual-review coverage.",
+    "PR head/base metadata are preserved as returned; a prose body or an older report may name a different head.",
+    "No deployment SHA was verified. The public build-manifest path returned the SPA HTML."
+  ]
+}

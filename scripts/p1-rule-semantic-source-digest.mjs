@@ -8,12 +8,14 @@ export const RULE_SOURCE_FORMAT = 'jiuxiao-p1-runtime-ast-v2';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const files = [
+  'apps/api/src/services/account-save-lock.ts',
   'apps/api/src/services/p1-memory-policy.ts',
   'apps/api/src/services/p1-nlu-runtime.ts',
   'apps/api/src/services/p1-prologue-plugin.ts',
   'apps/api/src/services/p1-rule-semantic-functions.ts',
   'apps/api/src/services/narrative-memory-context.ts',
   'apps/api/src/services/npc-memory-turn-transaction.ts',
+  'apps/api/src/services/postgres-cloud-save-repository.ts',
   'apps/api/src/services/p1-review-semantic-gate.ts',
   'apps/api/src/services/rule-semantic-fingerprint.ts',
   'apps/api/src/services/server-turn.ts',

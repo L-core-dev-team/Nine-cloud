@@ -1,0 +1,59 @@
+{
+  "reviewer": "/root/genesis_research",
+  "baseline": "684aced90726dc9366cb0f156629a992c5e756a4",
+  "currentHead": "35600aa4198831131b4f17d28174569038f89667",
+  "before": {
+    "format": "jiuxiao-p1-runtime-ast-v2",
+    "typescriptVersion": "6.0.2",
+    "sha256": "sha256:bdca5ebb4f91ec82b3e9269f05c974e971bf886ccc03c55bdb75c30b00860057",
+    "count": 35
+  },
+  "after": {
+    "format": "jiuxiao-p1-runtime-ast-v2",
+    "typescriptVersion": "6.0.2",
+    "sha256": "sha256:4576e6c27060aad51f96535e6d0131bfeb59bda03e5dbe9066ecaee8f60c6fcc",
+    "count": 37
+  },
+  "changed": [
+    {
+      "path": "apps/api/src/services/account-save-lock.ts",
+      "before": null,
+      "after": "b213edba602cb68283c3f4d2dd18cec83ae0f69a5e876d8c3eb4b419dbe31cd4"
+    },
+    {
+      "path": "apps/api/src/services/npc-memory-turn-transaction.ts",
+      "before": "05dc7083965c68d74ea3117411bfb4930443189ff2fb49a496101a9bceff0351",
+      "after": "6f83f47632fea3e0bcce5ad592afc37c08684375933f4a2839979fd2faf49eed"
+    },
+    {
+      "path": "apps/api/src/services/p1-prologue-plugin.ts",
+      "before": "f1a2d306f07b523cc0fe2de4e168878a460030c93578378dfa18d27a204aee26",
+      "after": "1c421610a8c8077fd4e57d0e08e1188471cdec303dd741afd08474f36c8575f1"
+    },
+    {
+      "path": "apps/api/src/services/postgres-cloud-save-repository.ts",
+      "before": null,
+      "after": "3418bd1562f68a7dba4cd848ec847b324e3700fb6c0c63cba389de262b28d87f"
+    },
+    {
+      "path": "apps/api/src/services/turn-runtime.ts",
+      "before": "9b259c7ca04a5e3a6a6c63d02ffa345496b4d65099c08372359cba63c9b745f8",
+      "after": "71c653f15bba63c16a92606d3c324d15409b938ae9b60e48a3f2bc32a995587d"
+    },
+    {
+      "path": "scripts/p1-rule-semantic-source-digest.mjs",
+      "before": "566e40c082d9e65130dc50fa3a0d43980e70e5a84ac94c81a87b89d1a63d87c5",
+      "after": "3b47d8f290ad8e8cf0b8ca8cf02478a91907946a52505113179513c84859934e"
+    }
+  ],
+  "preserved": {
+    "scripts/p1-rule-candidate-bundle.files.json": true,
+    "docs/integration/2026-11-09-zod-semantic-approval.md": true,
+    "apps/api/src/services/author-rules-gate.ts": true,
+    "apps/api/src/services/preview-release-runtime.ts": true,
+    "historicalApprovalObject": true,
+    "normalizerFunction": true,
+    "evidenceBaselineMatchesGitRecomputation": true,
+    "evidenceCandidateMatchesRecomputation": true
+  }
+}

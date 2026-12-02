@@ -1,0 +1,93 @@
+2026-12-02 00:56:36.559 EST [16] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+2026-12-02 00:56:36.559 EST [16] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-12-02 00:56:36.562 EST [19] LOG:  database system was shut down at 2026-12-02 00:56:26 EST
+2026-12-02 00:56:36.616 EST [16] LOG:  database system is ready to accept connections
+[{"version":"PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit"}]
+
+COMMAND pnpm --filter @jiuxiao/db db:migrate
+$ drizzle-kit migrate
+No config path provided, using default 'drizzle.config.ts'
+Reading config file '<workspace>/Nine-cloud/packages/db/drizzle.config.ts'
+Using 'pg' driver for database querying
+[⣷] applying migrations...[2K[1G[✓] migrations applied successfully!
+COMMAND pnpm exec vitest run apps/api/src/services/account-quota-concurrency.integration.test.ts
+
+ RUN  v5.0.3 <workspace>/Nine-cloud
+
+2026-12-02 00:56:40.408 EST [109] ERROR:  deadlock detected
+2026-12-02 00:56:40.408 EST [109] DETAIL:  Process 109 waits for ShareLock on transaction 781; blocked by process 110.
+	Process 110 waits for ShareLock on transaction 782; blocked by process 109.
+	Process 109: WITH live_account AS (SELECT id FROM auth_accounts WHERE id=$2 AND closed_at IS NULL FOR KEY SHARE) UPDATE game_saves
+	       SET revision = $4, schema_version = $5, canon_version = $6, canon_artifact_hash = $7, rule_version = $8,
+	             memory_policy_version = $9, memory_mode = $10, memory_policy = $11::jsonb,
+	             branch_id = $12, parent_branch_id = $13, fork_revision = $14, created_policy_version = $15,
+	             source_migration_id = $16, snapshot = $17::jsonb, updated_at = now()
+	       WHERE id = $1 AND owner_id = $2 AND revision = $3 AND EXISTS (SELECT 1 FROM live_account) AND NOT EXISTS (SELECT 1 FROM cloud_archive_trash t WHERE t.save_id = game_saves.id)
+	Process 110: SELECT id FROM game_saves WHERE owner_id=$1 ORDER BY id FOR UPDATE
+2026-12-02 00:56:40.408 EST [109] HINT:  See server log for query details.
+2026-12-02 00:56:40.408 EST [109] CONTEXT:  while locking tuple (0,6) in relation "auth_accounts"
+2026-12-02 00:56:40.408 EST [109] STATEMENT:  WITH live_account AS (SELECT id FROM auth_accounts WHERE id=$2 AND closed_at IS NULL FOR KEY SHARE) UPDATE game_saves
+	       SET revision = $4, schema_version = $5, canon_version = $6, canon_artifact_hash = $7, rule_version = $8,
+	             memory_policy_version = $9, memory_mode = $10, memory_policy = $11::jsonb,
+	             branch_id = $12, parent_branch_id = $13, fork_revision = $14, created_policy_version = $15,
+	             source_migration_id = $16, snapshot = $17::jsonb, updated_at = now()
+	       WHERE id = $1 AND owner_id = $2 AND revision = $3 AND EXISTS (SELECT 1 FROM live_account) AND NOT EXISTS (SELECT 1 FROM cloud_archive_trash t WHERE t.save_id = game_saves.id)
+ ❯ apps/api/src/services/account-quota-concurrency.integration.test.ts (3 tests | 3 failed) 1130ms
+   ❯ account quota across archive and rules writers (isolated PostgreSQL) (3)
+     × keeps the shared byte quota when archive reads usage first 70ms
+     × keeps the shared byte quota when turn reads usage first 32ms
+     × orders live-account and save locks consistently with account lifecycle operations 1019ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/api/src/services/account-quota-concurrency.integration.test.ts > account quota across archive and rules writers (isolated PostgreSQL) > keeps the shared byte quota when turn reads usage first
+ FAIL  apps/api/src/services/account-quota-concurrency.integration.test.ts > account quota across archive and rules writers (isolated PostgreSQL) > keeps the shared byte quota when archive reads usage first
+AssertionError: expected 1999 to be less than or equal to 1642
+ ❯ apps/api/src/services/account-quota-concurrency.integration.test.ts:157:19
+    155|     const outcomes = await Promise.all([firstOperation.result, secondO…
+    156|     const usage = Number((await pool.query('SELECT sum(octet_length(sn…
+    157|     expect(usage).toBeLessThanOrEqual(totalBytes);
+       |                   ^
+    158|     expect(outcomes.filter(result => result.status === 'fulfilled')).t…
+    159|     const rejected = outcomes.filter(result => result.status === 'reje…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  apps/api/src/services/account-quota-concurrency.integration.test.ts > account quota across archive and rules writers (isolated PostgreSQL) > orders live-account and save locks consistently with account lifecycle operations
+AssertionError: expected { status: 'rejected', …(1) } to match object { status: 'fulfilled', …(1) }
+(19 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "status": "fulfilled",
+-   "value": {
+-     "kind": "updated",
+-   },
++   "status": "rejected",
+  }
+
+ ❯ apps/api/src/services/account-quota-concurrency.integration.test.ts:189:20
+    187|     const result = await operation!.result;
+    188|     expect(lifecycleLock?.status).toBe('fulfilled');
+    189|     expect(result).toMatchObject({ status: 'fulfilled', value: { kind:…
+       |                    ^
+    190|   }, 10_000);
+    191| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  00:56:38
+   Duration  1.58s (tests 77%, transform 15%, import 7%)
+
+2026-12-02 00:56:40.486 EST [16] LOG:  received fast shutdown request
+2026-12-02 00:56:40.488 EST [16] LOG:  aborting any active transactions
+2026-12-02 00:56:40.489 EST [16] LOG:  background worker "logical replication launcher" (PID 22) exited with exit code 1
+2026-12-02 00:56:40.489 EST [17] LOG:  shutting down
+2026-12-02 00:56:40.490 EST [17] LOG:  checkpoint starting: shutdown immediate
+2026-12-02 00:56:40.498 EST [17] LOG:  checkpoint complete: wrote 22 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.002 s, total=0.009 s; sync files=19, longest=0.001 s, average=0.001 s; distance=32 kB, estimate=32 kB; lsn=0/1FD2698, redo lsn=0/1FD2698
+2026-12-02 00:56:40.501 EST [16] LOG:  database system is shut down

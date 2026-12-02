@@ -1,0 +1,73 @@
+2026-12-02 00:59:58.872 EST [16] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+2026-12-02 00:59:58.873 EST [16] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-12-02 00:59:58.877 EST [19] LOG:  database system was shut down at 2026-12-02 00:59:40 EST
+2026-12-02 00:59:58.881 EST [16] LOG:  database system is ready to accept connections
+[{"version":"PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit"}]
+
+COMMAND pnpm --filter @jiuxiao/db db:migrate
+$ drizzle-kit migrate
+No config path provided, using default 'drizzle.config.ts'
+Reading config file '<workspace>/Nine-cloud/packages/db/drizzle.config.ts'
+Using 'pg' driver for database querying
+[⣷] applying migrations...[2K[1G[✓] migrations applied successfully!
+COMMAND pnpm exec vitest run apps/api/src/services/account-lifecycle.integration.test.ts apps/api/src/services/cloud-save-repository.integration.test.ts
+
+ RUN  v5.0.3 <workspace>/Nine-cloud
+
+2026-12-02 01:00:01.912 EST [118] ERROR:  new row for relation "game_saves" violates check constraint "game_saves_memory_policy_check"
+2026-12-02 01:00:01.912 EST [118] DETAIL:  Failing row contains (s6-v2-incomplete-725b226e-80ee-4754-8f7e-6ce4eea60b24, s6-a-08d704ee-1958-4fb7-aff7-1ddecaee3197, 0, 2, canon-test, rules-test, forgetting-v1, {}, 2026-12-02 01:00:01.911759-05, 2026-12-02 01:00:01.911759-05, forgetting, null, null, null, null, null, null, null, null).
+2026-12-02 01:00:01.912 EST [118] STATEMENT:  INSERT INTO game_saves (id,owner_id,revision,schema_version,canon_version,rule_version,memory_policy_version,memory_mode,memory_policy,snapshot)
+	       VALUES ($1,$2,0,2,'canon-test','rules-test','forgetting-v1','forgetting',NULL,'{}'::jsonb)
+2026-12-02 01:00:01.915 EST [117] ERROR:  new row for relation "game_saves" violates check constraint "game_saves_memory_policy_check"
+2026-12-02 01:00:01.915 EST [117] DETAIL:  Failing row contains (s6-v2-null-field-eb4355d0-51f6-48c6-b11a-06f2cdbe9e76, s6-a-08d704ee-1958-4fb7-aff7-1ddecaee3197, 0, 2, canon-test, rules-test, forgetting-v1, {}, 2026-12-02 01:00:01.91535-05, 2026-12-02 01:00:01.91535-05, forgetting, {"mode": "forgetting", "clockBasis": "game-minute+npc-grant-sequ..., null, null, null, null, null, null, null).
+2026-12-02 01:00:01.915 EST [117] STATEMENT:  INSERT INTO game_saves (id,owner_id,revision,schema_version,canon_version,rule_version,memory_policy_version,memory_mode,memory_policy,snapshot)
+	       VALUES ($1,$2,0,2,'canon-test','rules-test','forgetting-v1','forgetting',$3::jsonb,'{}'::jsonb)
+2026-12-02 01:00:01.923 EST [119] ERROR:  SAVE_MEMORY_POLICY_PINNED
+2026-12-02 01:00:01.923 EST [119] CONTEXT:  PL/pgSQL function protect_game_save_memory_policy() line 11 at RAISE
+2026-12-02 01:00:01.923 EST [119] STATEMENT:  UPDATE game_saves SET memory_mode='continue' WHERE id=$1
+2026-12-02 01:00:01.927 EST [120] ERROR:  SAVE_MEMORY_POLICY_PINNED
+2026-12-02 01:00:01.927 EST [120] CONTEXT:  PL/pgSQL function protect_game_save_memory_policy() line 11 at RAISE
+2026-12-02 01:00:01.927 EST [120] STATEMENT:  UPDATE game_saves SET memory_policy = jsonb_set(memory_policy, '{retrievalVersion}', '"recall-decay-v2"') WHERE id=$1
+2026-12-02 01:00:01.933 EST [121] ERROR:  SAVE_SCHEMA_VERSION_IMMUTABLE
+2026-12-02 01:00:01.933 EST [121] CONTEXT:  PL/pgSQL function protect_game_save_memory_policy() line 4 at RAISE
+2026-12-02 01:00:01.933 EST [121] STATEMENT:  UPDATE game_saves SET schema_version=1 WHERE id=$1
+2026-12-02 01:00:01.968 EST [122] ERROR:  SAVE_LINEAGE_IMMUTABLE
+2026-12-02 01:00:01.968 EST [122] CONTEXT:  PL/pgSQL function protect_game_save_memory_policy() line 20 at RAISE
+2026-12-02 01:00:01.968 EST [122] STATEMENT:  UPDATE game_saves SET created_policy_version='changed' WHERE id=$1
+2026-12-02 01:00:01.973 EST [123] ERROR:  SAVE_CANON_ARTIFACT_PINNED
+2026-12-02 01:00:01.973 EST [123] CONTEXT:  PL/pgSQL function protect_game_save_memory_policy() line 23 at RAISE
+2026-12-02 01:00:01.973 EST [123] STATEMENT:  UPDATE game_saves SET canon_artifact_hash=$2 WHERE id=$1
+2026-12-02 01:00:02.169 EST [125] ERROR:  entitlement ledger is append-only
+2026-12-02 01:00:02.169 EST [125] CONTEXT:  PL/pgSQL function reject_entitlement_ledger_mutation() line 11 at RAISE
+2026-12-02 01:00:02.169 EST [125] STATEMENT:  DELETE FROM entitlement_ledger_entries WHERE owner_id=$1
+2026-12-02 01:00:02.211 EST [126] ERROR:  turn events are append-only
+2026-12-02 01:00:02.211 EST [126] CONTEXT:  PL/pgSQL function reject_turn_event_update() line 3 at RAISE
+2026-12-02 01:00:02.211 EST [126] STATEMENT:  UPDATE turn_events SET payload=$1::jsonb WHERE save_id=$2
+2026-12-02 01:00:02.216 EST [127] ERROR:  turn_events rows can only be deleted during a verified account erasure or archive retention purge
+2026-12-02 01:00:02.216 EST [127] CONTEXT:  PL/pgSQL function reject_protected_archive_delete() line 34 at RAISE
+2026-12-02 01:00:02.216 EST [127] STATEMENT:  DELETE FROM turn_events WHERE save_id=$1
+2026-12-02 01:00:02.221 EST [128] ERROR:  game_saves rows can only be deleted during a verified account erasure or archive retention purge
+2026-12-02 01:00:02.221 EST [128] CONTEXT:  PL/pgSQL function reject_protected_archive_delete() line 34 at RAISE
+2026-12-02 01:00:02.221 EST [128] STATEMENT:  DELETE FROM game_saves WHERE id=$1
+2026-12-02 01:00:02.226 EST [129] ERROR:  turn_events rows can only be deleted during a verified account erasure or archive retention purge
+2026-12-02 01:00:02.226 EST [129] CONTEXT:  PL/pgSQL function reject_protected_archive_delete() line 34 at RAISE
+2026-12-02 01:00:02.226 EST [129] STATEMENT:  DELETE FROM turn_events WHERE save_id=$1
+2026-12-02 01:00:02.227 EST [129] ERROR:  game_saves identity is immutable and revision must be monotonic
+2026-12-02 01:00:02.227 EST [129] CONTEXT:  PL/pgSQL function guard_game_saves_update() line 6 at RAISE
+2026-12-02 01:00:02.227 EST [129] STATEMENT:  UPDATE game_saves SET owner_id=$2 WHERE id=$1
+2026-12-02 01:00:02.233 EST [130] ERROR:  game_saves identity is immutable and revision must be monotonic
+2026-12-02 01:00:02.233 EST [130] CONTEXT:  PL/pgSQL function guard_game_saves_update() line 6 at RAISE
+2026-12-02 01:00:02.233 EST [130] STATEMENT:  UPDATE game_saves SET revision=0 WHERE id=$1
+
+ Test Files  2 passed (2)
+      Tests  13 passed (13)
+   Start at  01:00:01
+   Duration  895ms (transform 43%, tests 34%, import 22%, worker 1%)
+
+2026-12-02 01:00:02.337 EST [16] LOG:  received fast shutdown request
+2026-12-02 01:00:02.339 EST [16] LOG:  aborting any active transactions
+2026-12-02 01:00:02.340 EST [16] LOG:  background worker "logical replication launcher" (PID 22) exited with exit code 1
+2026-12-02 01:00:02.340 EST [17] LOG:  shutting down
+2026-12-02 01:00:02.341 EST [17] LOG:  checkpoint starting: shutdown immediate
+2026-12-02 01:00:02.351 EST [17] LOG:  checkpoint complete: wrote 50 buffers (0.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.005 s, total=0.011 s; sync files=41, longest=0.002 s, average=0.001 s; distance=218 kB, estimate=218 kB; lsn=0/2460E78, redo lsn=0/2460E78
+2026-12-02 01:00:02.353 EST [16] LOG:  database system is shut down

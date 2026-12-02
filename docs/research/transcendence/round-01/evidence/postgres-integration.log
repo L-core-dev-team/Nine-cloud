@@ -1,0 +1,120 @@
+2026-12-02 00:57:32.821 EST [16] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+2026-12-02 00:57:32.821 EST [16] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-12-02 00:57:32.825 EST [19] LOG:  database system was shut down at 2026-12-02 00:57:22 EST
+2026-12-02 00:57:32.829 EST [16] LOG:  database system is ready to accept connections
+[{"version":"PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit"}]
+
+COMMAND pnpm --filter @jiuxiao/db db:migrate
+$ drizzle-kit migrate
+No config path provided, using default 'drizzle.config.ts'
+Reading config file '<workspace>/Nine-cloud/packages/db/drizzle.config.ts'
+Using 'pg' driver for database querying
+[⣷] applying migrations...[2K[1G[✓] migrations applied successfully!
+COMMAND pnpm --filter @jiuxiao/api test:integration
+$ node ../../scripts/assert-test-database.mjs && vitest run src/app.integration.test.ts src/services/story-archive.integration.test.ts src/services/cloud-save-repository.integration.test.ts src/services/entitlement-ledger.integration.test.ts src/services/npc-memory-turn-transaction.integration.test.ts src/services/server-turn.integration.test.ts src/services/email-auth.integration.test.ts src/services/supabase-auth.integration.test.ts src/services/p3-guest-supabase.integration.test.ts src/services/cloud-archive-lifecycle.integration.test.ts src/services/account-lifecycle.integration.test.ts src/services/data-policy.integration.test.ts src/services/runtime-controls.integration.test.ts src/services/account-quota-concurrency.integration.test.ts
+
+ RUN  v5.0.3 <workspace>/Nine-cloud/apps/api
+
+2026-12-02 00:57:35.599 EST [180] ERROR:  entitlement ledger is append-only
+2026-12-02 00:57:35.599 EST [180] CONTEXT:  PL/pgSQL function reject_entitlement_ledger_mutation() line 3 at RAISE
+2026-12-02 00:57:35.599 EST [180] STATEMENT:  UPDATE entitlement_ledger_entries SET delta_units = 5 WHERE id = $1
+2026-12-02 00:57:35.604 EST [179] ERROR:  entitlement ledger is append-only
+2026-12-02 00:57:35.604 EST [179] CONTEXT:  PL/pgSQL function reject_entitlement_ledger_mutation() line 3 at RAISE
+2026-12-02 00:57:35.604 EST [179] STATEMENT:  DELETE FROM entitlement_ledger_entries WHERE id = $1
+2026-12-02 00:57:35.775 EST [192] ERROR:  game_saves rows can only be deleted during a verified account erasure or archive retention purge
+2026-12-02 00:57:35.775 EST [192] CONTEXT:  PL/pgSQL function reject_protected_archive_delete() line 34 at RAISE
+2026-12-02 00:57:35.775 EST [192] STATEMENT:  DELETE FROM game_saves WHERE id=$1 AND owner_id=$2
+2026-12-02 00:57:35.882 EST [193] ERROR:  new row for relation "game_saves" violates check constraint "game_saves_memory_policy_check"
+2026-12-02 00:57:35.882 EST [193] DETAIL:  Failing row contains (s6-v2-incomplete-d7fcc847-4403-4c0c-9b90-eb89b6245f4a, s6-a-29b500c8-cd07-49f8-982c-5718e6d61d9a, 0, 2, canon-test, rules-test, forgetting-v1, {}, 2026-12-02 00:57:35.882554-05, 2026-12-02 00:57:35.882554-05, forgetting, null, null, null, null, null, null, null, null).
+2026-12-02 00:57:35.882 EST [193] STATEMENT:  INSERT INTO game_saves (id,owner_id,revision,schema_version,canon_version,rule_version,memory_policy_version,memory_mode,memory_policy,snapshot)
+	       VALUES ($1,$2,0,2,'canon-test','rules-test','forgetting-v1','forgetting',NULL,'{}'::jsonb)
+2026-12-02 00:57:35.885 EST [189] ERROR:  new row for relation "game_saves" violates check constraint "game_saves_memory_policy_check"
+2026-12-02 00:57:35.885 EST [189] DETAIL:  Failing row contains (s6-v2-null-field-c1de65e6-1efb-42c4-8bf2-ce16c8d93469, s6-a-29b500c8-cd07-49f8-982c-5718e6d61d9a, 0, 2, canon-test, rules-test, forgetting-v1, {}, 2026-12-02 00:57:35.885339-05, 2026-12-02 00:57:35.885339-05, forgetting, {"mode": "forgetting", "clockBasis": "game-minute+npc-grant-sequ..., null, null, null, null, null, null, null).
+2026-12-02 00:57:35.885 EST [189] STATEMENT:  INSERT INTO game_saves (id,owner_id,revision,schema_version,canon_version,rule_version,memory_policy_version,memory_mode,memory_policy,snapshot)
+	       VALUES ($1,$2,0,2,'canon-test','rules-test','forgetting-v1','forgetting',$3::jsonb,'{}'::jsonb)
+2026-12-02 00:57:35.891 EST [209] ERROR:  SAVE_MEMORY_POLICY_PINNED
+2026-12-02 00:57:35.891 EST [209] CONTEXT:  PL/pgSQL function protect_game_save_memory_policy() line 11 at RAISE
+2026-12-02 00:57:35.891 EST [209] STATEMENT:  UPDATE game_saves SET memory_mode='continue' WHERE id=$1
+2026-12-02 00:57:35.900 EST [210] ERROR:  SAVE_MEMORY_POLICY_PINNED
+2026-12-02 00:57:35.900 EST [210] CONTEXT:  PL/pgSQL function protect_game_save_memory_policy() line 11 at RAISE
+2026-12-02 00:57:35.900 EST [210] STATEMENT:  UPDATE game_saves SET memory_policy = jsonb_set(memory_policy, '{retrievalVersion}', '"recall-decay-v2"') WHERE id=$1
+2026-12-02 00:57:35.913 EST [212] ERROR:  SAVE_SCHEMA_VERSION_IMMUTABLE
+2026-12-02 00:57:35.913 EST [212] CONTEXT:  PL/pgSQL function protect_game_save_memory_policy() line 4 at RAISE
+2026-12-02 00:57:35.913 EST [212] STATEMENT:  UPDATE game_saves SET schema_version=1 WHERE id=$1
+2026-12-02 00:57:36.006 EST [213] ERROR:  SAVE_LINEAGE_IMMUTABLE
+2026-12-02 00:57:36.006 EST [213] CONTEXT:  PL/pgSQL function protect_game_save_memory_policy() line 20 at RAISE
+2026-12-02 00:57:36.006 EST [213] STATEMENT:  UPDATE game_saves SET created_policy_version='changed' WHERE id=$1
+2026-12-02 00:57:36.018 EST [216] ERROR:  SAVE_CANON_ARTIFACT_PINNED
+2026-12-02 00:57:36.018 EST [216] CONTEXT:  PL/pgSQL function protect_game_save_memory_policy() line 23 at RAISE
+2026-12-02 00:57:36.018 EST [216] STATEMENT:  UPDATE game_saves SET canon_artifact_hash=$2 WHERE id=$1
+2026-12-02 00:57:36.201 EST [241] ERROR:  new row for relation "turn_events" violates check constraint "turn_events_branch_id_check"
+2026-12-02 00:57:36.201 EST [241] DETAIL:  Failing row contains (invalid-branch-3ae27ac6-88cd-4005-96ef-bedb0126f432, s4-save-6361b50c-8b68-4071-a16b-15c2cb9c6c69, b267099c-eb96-42bf-8d3d-1de55c12fb56-invalid-branch, 1, travel.completed, 0, 1, {"destinationId": "gate-1"}, 2026-12-02 00:57:36.153-05, RULES, rules-test-v1, 7fa8c490216423f008d55abf9374ea8b68c4c72df3f04fc9b80214fe0fb9b8bc, 83ee7e56f2e0247a91b239c111d8dc0c3e67c1afb81a93e978a0bc692f63de12, branch-preview).
+2026-12-02 00:57:36.201 EST [241] STATEMENT:  INSERT INTO turn_events (id,save_id,idempotency_key,sequence,event_type,source,rule_version,before_revision,after_revision,payload,occurred_at,branch_id)
+	       SELECT $1,save_id,idempotency_key || '-invalid-branch',sequence+1,event_type,source,rule_version,before_revision,after_revision,payload,occurred_at,'branch-preview'
+	       FROM turn_events WHERE save_id=$2 LIMIT 1
+2026-12-02 00:57:36.202 EST [245] ERROR:  insert or update on table "game_saves" violates foreign key constraint "game_saves_account_fk"
+2026-12-02 00:57:36.202 EST [245] DETAIL:  Key (owner_id)=(7742f485-83b2-4ec2-9838-6523bda48329) is not present in table "auth_accounts".
+2026-12-02 00:57:36.202 EST [245] STATEMENT:  INSERT INTO game_saves(id,owner_id,schema_version,canon_version,rule_version,memory_policy_version,snapshot) VALUES($1,$2,1,'test','test','test','{}')
+2026-12-02 00:57:36.220 EST [252] ERROR:  AUTHORIZED_OBSERVATION_IMMUTABLE
+2026-12-02 00:57:36.220 EST [252] CONTEXT:  PL/pgSQL function protect_npc_authorized_observation_outbox() line 4 at RAISE
+2026-12-02 00:57:36.220 EST [252] STATEMENT:  UPDATE npc_authorized_observation_outbox SET summary=$2 WHERE grant_id=$1
+2026-12-02 00:57:36.229 EST [254] ERROR:  AUTHORIZED_OBSERVATION_ERASURE_REQUIRED
+2026-12-02 00:57:36.229 EST [254] CONTEXT:  PL/pgSQL function protect_npc_authorized_observation_outbox() line 16 at RAISE
+2026-12-02 00:57:36.229 EST [254] STATEMENT:  DELETE FROM npc_authorized_observation_outbox WHERE grant_id=$1
+2026-12-02 00:57:36.237 EST [256] ERROR:  AUTHORIZED_OBSERVATION_ERASURE_REQUIRED
+2026-12-02 00:57:36.237 EST [256] CONTEXT:  PL/pgSQL function protect_npc_authorized_observation_outbox() line 16 at RAISE
+2026-12-02 00:57:36.237 EST [256] STATEMENT:  DELETE FROM npc_authorized_observation_outbox WHERE grant_id=$1
+2026-12-02 00:57:36.263 EST [256] ERROR:  forced journal failure
+2026-12-02 00:57:36.263 EST [256] CONTEXT:  PL/pgSQL function jiuxiao_test_reject_memory_write() line 1 at RAISE
+2026-12-02 00:57:36.263 EST [256] STATEMENT:  INSERT INTO npc_memory_journals (save_id, schema_version, revision, payload, updated_at) VALUES ($1, 1, $2, $3::jsonb, now()) ON CONFLICT (save_id) DO UPDATE SET schema_version = EXCLUDED.schema_version, revision = EXCLUDED.revision, payload = EXCLUDED.payload, updated_at = now()
+2026-12-02 00:57:36.333 EST [242] ERROR:  entitlement ledger is append-only
+2026-12-02 00:57:36.333 EST [242] CONTEXT:  PL/pgSQL function reject_entitlement_ledger_mutation() line 11 at RAISE
+2026-12-02 00:57:36.333 EST [242] STATEMENT:  DELETE FROM entitlement_ledger_entries WHERE owner_id=$1
+2026-12-02 00:57:36.367 EST [267] ERROR:  update or delete on table "game_saves" violates foreign key constraint "turn_events_save_id_game_saves_id_fk" on table "turn_events"
+2026-12-02 00:57:36.367 EST [267] DETAIL:  Key (id)=(s4-save-b4c303bc-c3cd-4637-8de7-653815e1101a) is still referenced from table "turn_events".
+2026-12-02 00:57:36.367 EST [267] STATEMENT:  DELETE FROM game_saves WHERE id=$1 AND owner_id=$2
+2026-12-02 00:57:36.411 EST [269] ERROR:  turn events are append-only
+2026-12-02 00:57:36.411 EST [269] CONTEXT:  PL/pgSQL function reject_turn_event_update() line 3 at RAISE
+2026-12-02 00:57:36.411 EST [269] STATEMENT:  UPDATE turn_events SET payload=$1::jsonb WHERE save_id=$2
+2026-12-02 00:57:36.417 EST [271] ERROR:  turn_events rows can only be deleted during a verified account erasure or archive retention purge
+2026-12-02 00:57:36.417 EST [271] CONTEXT:  PL/pgSQL function reject_protected_archive_delete() line 34 at RAISE
+2026-12-02 00:57:36.417 EST [271] STATEMENT:  DELETE FROM turn_events WHERE save_id=$1
+2026-12-02 00:57:36.424 EST [272] ERROR:  game_saves rows can only be deleted during a verified account erasure or archive retention purge
+2026-12-02 00:57:36.424 EST [272] CONTEXT:  PL/pgSQL function reject_protected_archive_delete() line 34 at RAISE
+2026-12-02 00:57:36.424 EST [272] STATEMENT:  DELETE FROM game_saves WHERE id=$1
+2026-12-02 00:57:36.429 EST [274] ERROR:  turn_events rows can only be deleted during a verified account erasure or archive retention purge
+2026-12-02 00:57:36.429 EST [274] CONTEXT:  PL/pgSQL function reject_protected_archive_delete() line 34 at RAISE
+2026-12-02 00:57:36.429 EST [274] STATEMENT:  DELETE FROM turn_events WHERE save_id=$1
+2026-12-02 00:57:36.430 EST [274] ERROR:  game_saves identity is immutable and revision must be monotonic
+2026-12-02 00:57:36.430 EST [274] CONTEXT:  PL/pgSQL function guard_game_saves_update() line 6 at RAISE
+2026-12-02 00:57:36.430 EST [274] STATEMENT:  UPDATE game_saves SET owner_id=$2 WHERE id=$1
+2026-12-02 00:57:36.438 EST [275] ERROR:  game_saves identity is immutable and revision must be monotonic
+2026-12-02 00:57:36.438 EST [275] CONTEXT:  PL/pgSQL function guard_game_saves_update() line 6 at RAISE
+2026-12-02 00:57:36.438 EST [275] STATEMENT:  UPDATE game_saves SET revision=0 WHERE id=$1
+2026-12-02 00:57:36.468 EST [285] ERROR:  duplicate key value violates unique constraint "auth_external_identity_digest_idx"
+2026-12-02 00:57:36.468 EST [285] DETAIL:  Key (identity_kind, identifier_digest)=(phone, d6e1aa9c8ced9287571149ffa4fdb076407a01189e1651f6d9f75de4db230f97) already exists.
+2026-12-02 00:57:36.468 EST [285] STATEMENT:  INSERT INTO auth_external_identities(provider_subject,identity_kind,identifier_digest,owner_id,verified_at)
+	        VALUES($1,$2,$3,$4,$5) ON CONFLICT(provider_subject,identity_kind) DO UPDATE SET
+	        identifier_digest=EXCLUDED.identifier_digest,owner_id=EXCLUDED.owner_id,verified_at=EXCLUDED.verified_at,
+	        revoked_at=NULL,last_used_at=now() WHERE auth_external_identities.revoked_at IS NOT NULL
+	        OR (auth_external_identities.owner_id=EXCLUDED.owner_id AND auth_external_identities.identity_kind=EXCLUDED.identity_kind)
+2026-12-02 00:57:37.897 EST [296] ERROR:  STORY_NARRATIVE_IMMUTABLE
+2026-12-02 00:57:37.897 EST [296] CONTEXT:  PL/pgSQL function reject_story_narrative_update() line 2 at RAISE
+2026-12-02 00:57:37.897 EST [296] STATEMENT:  UPDATE story_narratives SET narrative_text=$2 WHERE save_id=$1
+
+ Test Files  14 passed (14)
+      Tests  56 passed (56)
+   Start at  00:57:35
+   Duration  3.65s (tests 53%, transform 29%, import 17%, worker 1%)
+
+  Transform  transforming modules took 3.24s · 29% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+2026-12-02 00:57:38.829 EST [16] LOG:  received fast shutdown request
+2026-12-02 00:57:38.830 EST [16] LOG:  aborting any active transactions
+2026-12-02 00:57:38.833 EST [16] LOG:  background worker "logical replication launcher" (PID 22) exited with exit code 1
+2026-12-02 00:57:38.833 EST [17] LOG:  shutting down
+2026-12-02 00:57:38.835 EST [17] LOG:  checkpoint starting: shutdown immediate
+2026-12-02 00:57:38.853 EST [17] LOG:  checkpoint complete: wrote 413 buffers (2.5%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.005 s, sync=0.011 s, total=0.020 s; sync files=115, longest=0.004 s, average=0.001 s; distance=2781 kB, estimate=2781 kB; lsn=0/24117B0, redo lsn=0/24117B0
+2026-12-02 00:57:38.856 EST [16] LOG:  database system is shut down

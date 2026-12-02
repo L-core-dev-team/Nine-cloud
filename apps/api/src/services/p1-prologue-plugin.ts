@@ -11,7 +11,7 @@ import {
 import { PROLOGUE_V1_ACTION_TEMPLATES } from '@jiuxiao/domain/nlu/prologue-v1-fixtures';
 import type { ServerTurnRules } from './server-turn.js';
 import type { TurnPlugin } from './turn-runtime.js';
-import { P1_REVIEW_RULE_APPROVAL } from './p1-review-rule-approval.js';
+import { P1_TRANSCENDENCE_R01_REVIEW_IDENTITY } from './p1-review-rule-approval.js';
 import { assertP1SaveMemoryPolicy, createP1SaveMemoryPolicy, P1_MEMORY_POLICY_VERSION } from './p1-memory-policy.js';
 import {
   createP1InitialState,
@@ -90,7 +90,7 @@ const rules: ServerTurnRules = {
 };
 
 const plugin: TurnPlugin = {
-  reviewApproval: P1_REVIEW_RULE_APPROVAL,
+  reviewApproval: P1_TRANSCENDENCE_R01_REVIEW_IDENTITY,
   rules,
   grantsForEvent: rules.grantsForEvent,
   policyForNpc: rules.policyForNpc,

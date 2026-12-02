@@ -1,0 +1,207 @@
+{
+  "round": 1,
+  "of": 13,
+  "userDate": "2026-12-01",
+  "userTimezone": "America/Los_Angeles",
+  "status": "ROUND_01_LOCAL_VALIDATION_COMPLETE_CANDIDATES_NOT_DEPLOYED",
+  "environment": {
+    "node": "v24.22.3",
+    "pnpmUsed": "11.25.0",
+    "pnpmRepositoryPin": "11.19.0",
+    "postgres": "17.12",
+    "sourceLockfilesChanged": false
+  },
+  "baseline": {
+    "main": "684aced90726dc9366cb0f156629a992c5e756a4",
+    "observation": "177d60f0584606e22e44ecfbef2099e322e373bf",
+    "yingjie": "d7891dc7439640cc836be19baa26c81064f823c1",
+    "genesis": "05ee00f10f46a7bcb84b1da4f5f2617d645ea72e"
+  },
+  "main": {
+    "quotaImplementationLocalCommit": "35600aa4198831131b4f17d28174569038f89667",
+    "realPostgresBaseline": {
+      "tests": 3,
+      "failed": 3,
+      "passed": 0,
+      "persistedQuotaBytes": 1999,
+      "quotaCapBytes": 1642,
+      "deadlockCode": "40P01",
+      "evidence": "evidence/quota-before.log"
+    },
+    "quotaAndAdjacent": {
+      "files": 6,
+      "passed": 27,
+      "skipped": 0,
+      "evidence": "evidence/quota-and-adjacent-after.log"
+    },
+    "officialIntegration": {
+      "command": "pnpm --filter @jiuxiao/api test:integration",
+      "files": 14,
+      "passed": 56,
+      "skipped": 0,
+      "exitCode": 0,
+      "evidence": "evidence/postgres-integration.log"
+    },
+    "independentPostgresReview": {
+      "passed": 16,
+      "subsetOfOfficialIntegration": true,
+      "evidence": [
+        "evidence/quota-independent.log",
+        "evidence/lifecycle-independent.log",
+        "evidence/quota-independent-review.md"
+      ]
+    },
+    "defaultSuiteBeforeCandidateIdentity": {
+      "apiPassed": 428,
+      "apiFailed": 1,
+      "apiSkipped": 102,
+      "reason": "P1_REVIEW_RULE_SEMANTIC_MISMATCH: implementation identity changed after quota fix",
+      "evidence": "evidence/default-suite-before-candidate-identity.log"
+    },
+    "finalTypecheck": {
+      "command": "pnpm typecheck",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "evidence/typecheck.log"
+    },
+    "finalDefaultSuite": {
+      "command": "pnpm test",
+      "status": "PASS",
+      "exitCode": 0,
+      "contractsPassed": 17,
+      "contentPassed": 25,
+      "domainPassed": 133,
+      "webPassed": 319,
+      "apiPassed": 439,
+      "apiSkipped": 102,
+      "apiFailed": 0,
+      "databaseGuardTestsPassed": 7,
+      "scope": "Repository default test script; excludes scene-studio/scene-gate and does not run browser E2E. Integration skip status preserved.",
+      "evidence": "evidence/default-suite.log"
+    },
+    "finalBuild": {
+      "command": "pnpm build",
+      "status": "PASS",
+      "exitCode": 0,
+      "headDuringRun": "50e5ff9c3a0a654c4cf10b87711446219d4df591",
+      "workingTree": "Runtime and gate changes committed; only root report/evidence files untracked. Build records this dirty state. Subsequent delivery commit archives evidence without further implementation changes.",
+      "evidence": "evidence/build.log"
+    },
+    "candidateIdentity": {
+      "status": "EXACT_NONPRODUCTION_PIN",
+      "scope": "transcendence-r01",
+      "sourceSha256": "sha256:4576e6c27060aad51f96535e6d0131bfeb59bda03e5dbe9066ecaee8f60c6fcc",
+      "semanticSha256": "sha256:90061801f902a25f6d7f988f8c879b72128e563c6457327e91ba174208d3bb48",
+      "focusedTests": {
+        "files": 4,
+        "passed": 170,
+        "exitCode": 0
+      },
+      "historicalApprovalUnchanged": true,
+      "productionAdmission": "CLOSED",
+      "historicalHostPreviewForChangedTree": "REJECTED_AS_REQUIRED",
+      "sourceDelta": {
+        "unchanged": 31,
+        "changed": 4,
+        "added": 2,
+        "removed": 0
+      },
+      "evidence": "candidate-identity-manifest.json",
+      "independentReview": "evidence/semantic-independent-review.md"
+    },
+    "identityImplementationLocalCommit": "50e5ff9c3a0a654c4cf10b87711446219d4df591",
+    "t1Compatibility": {
+      "status": "PASS_WITH_PENDING_ADMISSION_STILL_REJECTED",
+      "initialRun": "FAIL_AT_OLD_PATCH_CONTEXT",
+      "adaptation": "Original patch retained; one hunk coordinate and three context lines only; semantic +/- lines byte-identical.",
+      "runtime": "Real PostgreSQL 17.12; disposable source copy and test database",
+      "exitCode": 0,
+      "pendingAdmission": "rejected_by_exact_local_loader",
+      "pendingAggregate": "sha256:6d922a45ec2aa721e889fdee8898bdfd335f37765367c212cb427b8addd179be",
+      "pendingVariantNarrativePublicationTestsPassed": 7,
+      "doNotAddToMainOfficialIntegration": true,
+      "evidence": [
+        "evidence/t1-before-context-adaptation.log",
+        "evidence/t1-after-context-adaptation.log",
+        "evidence/t1-independent-patch-check.json"
+      ]
+    },
+    "finalSourceCommit": "50e5ff9c3a0a654c4cf10b87711446219d4df591",
+    "deliveryBranch": "transcendence/r01-evidence-and-correctness",
+    "remoteCI": "Query after publication; local results are not a GitHub Actions success claim."
+  },
+  "yingjie": {
+    "pr": "https://github.com/L-core-dev-team/Nine-cloud-Yingjie/pull/3",
+    "localCommit": "a0bd9ca139198619ba2d0b85a5bd6706bb2b282c",
+    "remoteCommit": "4d359921032866ed280137803401fd24be02ff3f",
+    "sameTree": "ab6b87f31add459078231a9cc53d13e1a46f9e52",
+    "newTestsBaseline": {
+      "passed": 4,
+      "failed": 4
+    },
+    "newTestsAfter": {
+      "passed": 8,
+      "failed": 0
+    },
+    "independentRunDuplicatesNotAdded": true,
+    "contractsPassed": 10,
+    "existingH3B2S": {
+      "status": "FAIL_REPRODUCED",
+      "falseAdmissions": 1,
+      "newRegression": false
+    },
+    "realBrowser": "NOT_RUN",
+    "newModelCalls": 0
+  },
+  "genesis": {
+    "pr": "https://github.com/L-core-dev-team/Nine-cloud-Genesis-of-Destiny/pull/2",
+    "localCommit": "626cea8d33703a5d0a66cbdc8bd9f034dc90a206",
+    "remoteCommit": "375e1b1e6ac4f71a3ee966f4060702bd29c69e6e",
+    "sameTree": "53ad2047b9f5f699e864e2451ad61be097052537",
+    "probe": "PASS_EXACT_FINITE_SYNTHETIC_MODEL",
+    "unsafeTV": "1/3",
+    "candidateTV": "0",
+    "authorizedRevelationTV": "1/3",
+    "designVerification": {
+      "required": 11,
+      "markdown": 23,
+      "links": 42,
+      "exitCode": 0
+    },
+    "runtime": "NOT_RUN"
+  },
+  "observation": {
+    "status": "INCONSISTENCY_REPRODUCED_UNFIXED",
+    "cases": 4,
+    "versions": [
+      "prologue-v1",
+      "prologue-v1.1"
+    ],
+    "firstObservation": true,
+    "independentReview": true,
+    "http": "NOT_RUN",
+    "database": "NOT_RUN",
+    "generatedImages": "NOT_RUN",
+    "candidateLoadApprovalChain": "NOT_EXERCISED",
+    "evidence": [
+      "evidence/observation-staleness.json",
+      "evidence/observation-independent-review.md"
+    ]
+  },
+  "production": {
+    "homepage": "HTTP_200",
+    "sourceCommit": "UNKNOWN",
+    "buildManifestProbe": "HTML_SPA_FALLBACK",
+    "deploymentCount": 0,
+    "mergeCount": 0,
+    "realPlayerDataAccess": false,
+    "evidence": "evidence/website-readonly.json"
+  },
+  "limitations": [
+    "Official Chromium download returned 403 Site Unavailable; browser tests not executed.",
+    "No fresh external model or image calls.",
+    "Not a complete file-by-file or branch-by-branch audit.",
+    "No production throughput, economic or human playtest experiment.",
+    "Default tests skip DB-dependent cases without TEST_DATABASE_URL; separate PG integration supplies bounded real-DB evidence."
+  ]
+}

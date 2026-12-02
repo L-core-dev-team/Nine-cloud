@@ -1,0 +1,8 @@
+
+ RUN  v5.0.3 <workspace>/Nine-cloud
+
+
+ Test Files  4 passed (4)
+      Tests  170 passed (170)
+   Start at  01:09:15
+   Duration  15.84s (tests 82%, transform 9%, import 9%)

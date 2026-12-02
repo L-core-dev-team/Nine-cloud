@@ -59,4 +59,19 @@ export const P1_REVIEW_RULE_APPROVAL = Object.freeze({
   memoryPolicyVersion: 'p1-memory-policy-v1',
 } as const);
 
-export type P1ReviewRuleApproval = typeof P1_REVIEW_RULE_APPROVAL;
+/**
+ * Engineering candidate under the explicit PROJECT TRANSCENDENCE R01 mandate.
+ * This is not a new author signature on gameplay or a host release approval.
+ * Keep the historical object above unchanged; only the exact-local,
+ * non-production review loader selects this separate candidate identity.
+ */
+export const P1_TRANSCENDENCE_R01_REVIEW_IDENTITY = Object.freeze({
+  ...P1_REVIEW_RULE_APPROVAL,
+  scope: 'transcendence-r01',
+  identityKind: 'engineering-reviewed-nonproduction-candidate',
+  authorizationSource: 'docs/research/transcendence/round-01/candidate-identity.md',
+  historicalSemanticSha256: P1_REVIEW_RULE_APPROVAL.semanticSha256,
+  semanticSha256: 'sha256:90061801f902a25f6d7f988f8c879b72128e563c6457327e91ba174208d3bb48',
+} as const);
+
+export type P1ReviewRuleApproval = typeof P1_REVIEW_RULE_APPROVAL | typeof P1_TRANSCENDENCE_R01_REVIEW_IDENTITY;
