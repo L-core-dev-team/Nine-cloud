@@ -4,9 +4,9 @@ import { createHash } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-const baselineSha = 'b20b19a775d5e8e3bc83a2fe17f5e8bac400cd83';
-const baseline = 'http://127.0.0.1:15174';
-export const artDirections = ['classic','atlas','scroll'];
+const baselineSha = '19ade80d7ce2c78f86c21d1d17e1606163361f2b';
+const baseline = 'http://127.0.0.1:15176';
+export const artDirections = ['atlas','fidelity','afterlight'];
 export const digest = value => createHash('sha256').update(value).digest('hex');
 
 export async function chooseArt(page, style) {
@@ -23,7 +23,14 @@ export async function chooseArt(page, style) {
 export async function settleFrame(page) {
   await page.waitForFunction(() => {
     const scene=document.querySelector('[data-testid="tianguang-scene"]');
-    return scene?.dataset.art==='scroll' ? !!scene.querySelector('[data-artwork]') :
+    if(scene?.dataset.shot==='lookout') {
+      const canvas=scene.querySelector('[data-lookout-ready=true]');
+      const portrait=scene.clientWidth/scene.clientHeight<.8;
+      if(!canvas || canvas.dataset.portrait!==String(portrait) || canvas.width!==(portrait?390:1600)) return false;
+      const rgba=canvas.getContext('2d').getImageData(canvas.width>>1,canvas.height>>2,1,1).data;
+      return rgba[3]===255 && rgba[0]+rgba[1]+rgba[2]>8;
+    }
+    return scene?.dataset.tier==='2D' ? !!scene.querySelector('[data-artwork]') :
       ['T1','T2'].includes(scene?.dataset.tier);
   });
   await page.evaluate(async () => {
@@ -68,13 +75,14 @@ export async function captureBaseline({page,context,origin,game,out,stand}) {
     await reference.locator('[data-testid=tianguang-scene]:is([data-tier=T2],[data-tier=T1])').waitFor();
     assert.equal(await old.getAttribute('data-revision'),String(stand.revision));
     assert.equal(await old.getAttribute('data-place'),stand.placeId);
-    await chooseArt(page,'classic');
+    await chooseArt(reference,'atlas');
+    await chooseArt(page,'atlas');
     const dir=join(out,'baseline');
     await mkdir(dir,{recursive:true});
     for (const surface of [reference,page]) {
       await surface.setViewportSize({width:1600,height:900});
       await settleFrame(surface);
-      const label = surface === reference ? 'b20b' : 'classic';
+      const label = surface === reference ? 'r2-a-plus' : 'atlas';
       await surface.screenshot({path:join(dir,label+'.png')});
       await surface.locator('.tg-stage').screenshot({path:join(dir,label+'-stage.png')});
     }

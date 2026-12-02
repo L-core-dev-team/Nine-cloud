@@ -1,5 +1,6 @@
 // Recover the two film/lighting deliverables without replaying the completed camera matrix.
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { chromium } from 'playwright';
@@ -7,7 +8,7 @@ import { artDirections, chooseArt, digest, settleFrame } from './tianguang-art-r
 import { captureFilm, installAudioRecorder } from './tianguang-film.mjs';
 
 const origin = process.argv[3];
-assert.equal(origin,'http://127.0.0.1:15177','Use the disposable QA host');
+assert.equal(origin,'http://127.0.0.1:15179','Use the disposable QA host');
 const out=resolve(process.argv[2]);
 await mkdir(join(out,'daylight'),{recursive:true});
 const executablePath=process.env.PLAYWRIGHT_BROWSER_EXECUTABLE;
@@ -46,7 +47,7 @@ async function captureDaylight(context) {
     await scene.getByRole('button',{name:'远望',exact:true}).click();
     await tools.click();
     const results=[];
-    for(const [label,minute] of [['dawn',0],['noon',720],['dusk',1035]]) {
+    for(const [label,minute] of [['dawn',0],['noon',720],['dusk',1035],['night',1200]]) {
       while(view.sceneSpec.stand.gameMinute<minute) {
         const before=view.sceneSpec.stand.gameMinute;
         // Share the film guest; honor the normal per-account turn rate.
@@ -80,7 +81,15 @@ try {
   const context=await browser.newContext({viewport:{width:1600,height:900},recordVideo:{dir:out,size:{width:1280,height:720}}});
   try {
     await installAudioRecorder(context);
-    await captureFilm(context,origin,out,path=>read(context,path));
-    await captureDaylight(context);
+    const phase=process.argv[4] || 'all';
+    if(!['all','film','combat','daylight'].includes(phase))throw Error('Unknown capture phase');
+    if(phase!=='daylight'){
+      for(const route of phase==='combat'?['combat']:['observation','combat'])
+        await captureFilm(context,origin,join(out,route),path=>read(context,path),route);
+      const playlist=join(out,'walk-concat.txt');
+      await writeFile(playlist,"file 'observation/walk.mp4'\nfile 'combat/walk.mp4'\n");
+      execFileSync('ffmpeg',['-v','error','-y','-f','concat','-safe','1','-i',playlist,'-c','copy','-movflags','+faststart',join(out,'walk.mp4')],{windowsHide:true});
+    }
+    if(phase==='all'||phase==='daylight')await captureDaylight(context);
   } finally {await context.close();}
 } finally {await browser.close();}

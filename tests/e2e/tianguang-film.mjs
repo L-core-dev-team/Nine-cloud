@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
-import { writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { chooseArt, digest, settleFrame } from './tianguang-art-review.mjs';
 
@@ -55,7 +55,8 @@ function muxReview(dir, markerAfterAudioMs, holdMs) {
   return {markerFrameAt25fps:frame,markerAfterAudioMs,videoCut,audioCut,streams};
 }
 
-export async function captureFilm(context, origin, out, request) {
+export async function captureFilm(context, origin, out, request, route='observation') {
+  await mkdir(out,{recursive:true});
   const film=await context.newPage();
   const scene=film.getByTestId('tianguang-scene');
   const panel=scene.getByRole('button',{name:'镜与声'});
@@ -78,7 +79,7 @@ export async function captureFilm(context, origin, out, request) {
     await scene.getByRole('button',{name:'听山水'}).click();
     await scene.locator('[data-sound-status=on]').waitFor();
     await panel.click();
-    await chooseArt(film,'classic');
+    await chooseArt(film,'fidelity');
     [markerAfterAudioMs,holdMs]=await film.evaluate(async ()=>{
       const marker=document.createElement('div');
       marker.style.cssText='position:fixed;top:0;left:0;width:48px;height:48px;background:#ff00ff;z-index:2147483647;pointer-events:none';
@@ -101,12 +102,12 @@ export async function captureFilm(context, origin, out, request) {
     }
     async function compare(label,ms) {
       const start=takes.length;
-      for(const direction of ['classic','atlas','scroll']) {
+      for(const direction of ['atlas','fidelity','afterlight']) {
         await chooseArt(film,direction);
         await take(label+'-'+direction,ms);
       }
       assert.equal(new Set(takes.slice(start).map(t=>t.stateSha256)).size,1,label);
-      await chooseArt(film,'atlas');
+      await chooseArt(film,'fidelity');
     }
     async function turn(text) {
       const revision=Number(await scene.getAttribute('data-revision'));
@@ -115,6 +116,31 @@ export async function captureFilm(context, origin, out, request) {
       await film.getByTestId('p2-submit-action').click();
       await film.locator('[data-testid=tianguang-scene][data-revision="'+(revision+1)+'"]').waitFor();
     }
+    async function suggestion(kind) {
+      const {actions}=await request(game+'/action-suggestions');
+      const item=actions.find(action=>action.kind===kind);
+      assert.ok(item,'Missing suggestion '+kind);
+      let choice=film.getByRole('button',{name:item.label,exact:true});
+      if(!await choice.isVisible()){
+        await film.getByRole('button',{name:'更多行动',exact:true}).click();
+        choice=film.getByRole('dialog').getByRole('button',{name:item.label,exact:true});
+      }
+      const before=Number(await scene.getAttribute('data-revision'));
+      await choice.click();
+      await film.getByTestId('p2-submit-action').click();
+      await film.locator('[data-testid=tianguang-scene][data-revision="'+(before+1)+'"]').waitFor();
+    }
+    if(route==='combat'){
+      await take('alternate-save-arrival');
+      await turn('对岑九说：这石头怎么办');
+      await suggestion('acquire_item');await take('ward-acquired');
+      await turn('去渡口作业位');await take('berm');
+      await turn('使用避水符在渡口作业位');await take('ward-used');
+      await turn('赶走灰羽鸦');await take('combat');
+      assert.equal(await scene.getAttribute('data-mode'),'dou');
+      await suggestion('quest');await take('combat-reward');
+      assert.equal((await request(game+'/view')).quest[0].rewardClaimed,true);
+    } else {
     await compare('arrival',1550);
     await turn('对岑九说：这石头怎么办'); await compare('talk',1400);
     await turn('去望气台'); await take('travel');
@@ -124,27 +150,20 @@ export async function captureFilm(context, origin, out, request) {
     await film.locator('.tg-quote').first().click(); await take('quote');
     await turn('细察落石堵渡'); await take('receipt',1300);
     await turn('去芦花渡'); await compare('cleared',950);
-    const {actions}=await request(game+'/action-suggestions');
-    const quest=actions.find(a=>a.kind==='quest');
-    assert.ok(quest);
-    let reward=film.getByRole('button',{name:quest.label,exact:true});
-    if(!await reward.isVisible()){
-      await film.getByRole('button',{name:'更多行动',exact:true}).click();
-      reward=film.getByRole('dialog').getByRole('button',{name:quest.label,exact:true});
-    }
-    const before=Number(await scene.getAttribute('data-revision'));
-    await reward.click();
-    await film.getByTestId('p2-submit-action').click();
-    await film.locator('[data-testid=tianguang-scene][data-revision="'+(before+1)+'"]').waitFor();
+    await suggestion('quest');
     await take('reward',1000);
-    await chooseArt(film,'scroll');
+    await chooseArt(film,'afterlight');
     await turn('去望气台'); await take('platform');
     await turn('去折桂坪'); await compare('ridge',1100);
     await scene.getByRole('button',{name:'读',exact:true}).click();
     await compare('reading',1300);
     await film.getByRole('region',{name:'剧情记录'}).evaluate(el=>el.scrollBy({top:-300,behavior:'smooth'}));
     await take('read-earlier',1400);
+    }
+    const beforeRefresh=await request(game+'/view');
     await writeFile(join(out,'walk-audio.webm'),Buffer.from(await film.evaluate(()=>window.stopSceneAudio())));
+    await film.reload();await scene.waitFor();assert.equal(await scene.getAttribute('data-place'),beforeRefresh.sceneSpec.stand.placeId);
+    assert.equal(digest(JSON.stringify(await request(game+'/view'))),digest(JSON.stringify(beforeRefresh)));
   } catch (error) {
     await film.screenshot({path:join(out,'film-failure.png')}).catch(()=>{});
     console.error('Film stopped after',takes.at(-1)?.label,await film.url(),(await film.locator('body').innerText()).slice(-1400));
@@ -152,5 +171,5 @@ export async function captureFilm(context, origin, out, request) {
   } finally {await film.close();}
   await video.saveAs(join(out,'walk-video.webm'));
   const recording=muxReview(out,markerAfterAudioMs,holdMs);
-  await writeFile(join(out,'walk.json'),JSON.stringify({viewport:[1600,900],source:'browser game audio master',takes,recording},null,2));
+  await writeFile(join(out,'walk.json'),JSON.stringify({route,refreshVerified:true,viewport:[1600,900],source:'browser game audio master',takes,recording},null,2));
 }

@@ -1,0 +1,60 @@
+{
+  "method": "Desktop full-frame 192x108 Lanczos RGB, 24x12 nonoverlapping equal blocks, Rec.709 luma, SSIM constants .01/.03; no image registration. Includes changed DOM. Not an aesthetic score.",
+  "results": [
+    {
+      "id": "A01",
+      "first": {
+        "rgbMAE": 2.26,
+        "blockLumaSSIM": 0.9314
+      },
+      "revised": {
+        "rgbMAE": 2.2,
+        "blockLumaSSIM": 0.9444
+      }
+    },
+    {
+      "id": "A02",
+      "first": {
+        "rgbMAE": 1.66,
+        "blockLumaSSIM": 0.9378
+      },
+      "revised": {
+        "rgbMAE": 1.65,
+        "blockLumaSSIM": 0.942
+      }
+    },
+    {
+      "id": "A03",
+      "first": {
+        "rgbMAE": 2.43,
+        "blockLumaSSIM": 0.8804
+      },
+      "revised": {
+        "rgbMAE": 2.43,
+        "blockLumaSSIM": 0.8886
+      }
+    },
+    {
+      "id": "A04",
+      "first": {
+        "rgbMAE": 1.47,
+        "blockLumaSSIM": 0.9523
+      },
+      "revised": {
+        "rgbMAE": 1.6,
+        "blockLumaSSIM": 0.9478
+      }
+    },
+    {
+      "id": "A05",
+      "first": {
+        "rgbMAE": 25.01,
+        "blockLumaSSIM": 0.4709
+      },
+      "revised": {
+        "rgbMAE": 8.9,
+        "blockLumaSSIM": 0.7806
+      }
+    }
+  ]
+}

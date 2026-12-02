@@ -8,8 +8,8 @@ import { resolve, join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { chromium } from 'playwright';
 
-const origin = process.argv[3] || 'http://127.0.0.1:15177';
-assert.equal(origin,'http://127.0.0.1:15177','Use the disposable QA database for browser journeys');
+const origin = process.argv[3] || 'http://127.0.0.1:15179';
+assert.equal(origin,'http://127.0.0.1:15179','Use the disposable QA database for browser journeys');
 const out = resolve(process.argv[2] || 'test-results/tianguang');
 await mkdir(out,{recursive:true});
 const executablePath = process.env.PLAYWRIGHT_BROWSER_EXECUTABLE;
@@ -112,7 +112,7 @@ try {
       await settleFrame(page);
       const hits=await scene.locator('[data-anchor-object]').evaluateAll(nodes=>nodes.map(el=>{
         const box=el.getBoundingClientRect();const x=box.left+box.width/2,y=box.top+box.height/2;
-        return {id:el.dataset.anchorObject,w:box.width,h:box.height,x,y,reachable:el.contains(document.elementFromPoint(x,y))};
+        return {id:el.dataset.anchorObject,w:box.width,h:box.height,x,y,reachable:el.contains(document.elementFromPoint(x,y)),cover:document.elementFromPoint(x,y)?.outerHTML.slice(0,170)};
       }));
       assert.deepEqual(hits.map(h=>h.id).sort(),expected);
       if(anchors) assert.ok(hits.length,'Expected at least one authorized fact anchor');
@@ -131,6 +131,7 @@ try {
     checkpoints.push({label,stateSha256,revision:stand.revision,clock:spec.time.clock,camera,mode});
     await writeFile(join(out,'same-state.json'),JSON.stringify({checkpoints,record},null,2));
   }
+  await chooseArt(page,'atlas');
   await capture('arrival');
   await scene.getByRole('button',{name:'镜与声'}).click();
   await scene.getByRole('button',{name:'听山水'}).click();
@@ -222,7 +223,7 @@ try {
   // Force both device loss paths on the real combat screen. The same turn input
   // and authorized DOM evidence must remain available after the canvas drops out.
   async function measureLoss(tier) {
-    assert.equal(await scene.getAttribute('data-tier'),tier);
+    await page.locator('[data-testid=tianguang-scene][data-tier='+tier+']').waitFor();
     const fallbackMs=await scene.evaluate(async (el,tier)=>{
       const canvas=el.querySelector('.tg-canvas');
       const start=performance.now();

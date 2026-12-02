@@ -16,7 +16,9 @@ import { cloudGameDiagnostic, cloudGameErrorPlan, type CloudGameNextStep } from 
 
 import { direct, quoteParts, readView, sceneEnabled, type Citation, type View, type Camera, type Mode } from '../tianguang/director';
 import type { InkCue } from '../tianguang/TianguangScene';
-const TianguangScene = lazy(()=>import('../tianguang/TianguangScene').then(module=>({default:module.TianguangScene})));
+const TianguangScene = import.meta.env.JIUXIAO_R2_CANDIDATE
+  ? lazy(()=>import('../tianguang/TianguangScene').then(module=>({default:module.TianguangScene})))
+  : null;
 
 type ActionSuggestion = { id: string; kind: string; label: string; text: string; intent?: {kind: string; payload: Record<string, unknown>} };
 type PendingTurn = { evidence?:Citation[]; idempotencyKey: string; text: string; expectedRevision: number; clarificationOf?: string; action?: {kind:string;payload:Record<string,unknown>} };
@@ -461,7 +463,7 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
   const realm=realmStatusFromSave(save);
   const [showRealm,setShowRealm]=useState(false);
   return <GameShell saveId={saveId} readingReady={!!save&&cacheReady&&!refreshBusy} immersive readingScope={cacheKey} readingPosition={readingPosition} onReadingPositionChange={rememberPosition}>
-    {view&&<Suspense fallback={null}><TianguangScene view={view} camera={camera} mode={mode} duration={motionSkipped?0:plan.duration}
+    {TianguangScene && view && <Suspense fallback={null}><TianguangScene view={view} camera={camera} mode={mode} duration={motionSkipped?0:plan.duration}
       locked={!!manualCamera||!!preference} unlock={()=>{setManualCamera(null);setPreference(null);}} skip={()=>setMotionSkipped(true)}
       setCamera={setManualCamera} setMode={switchMode} add={addCitation} cue={cue} openJourney={()=>setShowState(true)} exit={onBack}/></Suspense>}
     <header className="story-header"><div><span className="eyebrow">{ISOLATED_PLAYTEST?'九霄 · 隔离试玩':'九霄 · 行旅'}</span><h1>{scene}</h1></div>
@@ -485,6 +487,7 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
         </section>}
         {save&&!!narrative&&!currentInHistory&&receipt?.decision.status==='accepted'&&<section data-reading-id={receipt?.idempotencyKey} ref={resultRegion} className="story-prose" aria-live="polite"><p data-testid="p2-narrative">{narrative}</p></section>}
         {!save&&<section className="story-action-feedback"><h2>{notFound?'找不到这份存档':'行旅尚未载入'}</h2><p data-testid="p2-status" role="status">{notice}</p><div className="actions"><button onClick={()=>void reloadSave()} disabled={refreshBusy}>重新读取存档</button><button onClick={notFound?onHome:onLogin}>{notFound?'回到首页':'账号与云档'}</button></div></section>}
+        {focusedStory&&save&&view&&<aside className="jx-settlement" aria-label="本回合结算">{eventRows[0]?.delta&&<span>过 {eventRows[0].delta.timeChange} 分钟</span>}<span>{view.spec.time.clock}</span>{typeof save.state.facts.stamina==='number'&&<span>体力　{save.state.facts.stamina}</span>}</aside>}
         <section className="story-reading-end" />
       </div>
       {save&&<section className={`story-action-area${pendingTurn&&!busy?' story-awaiting-confirmation':''}`} aria-label="接下来怎么做">
@@ -494,7 +497,7 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
         {view&&citations.length>0&&<div className="tg-evidence" aria-label="随行动提交的证物">{citations.map(c=><button key={c.factId} disabled={!canAct} aria-label={'移除证物 '+view.facts.find(f=>f.id===c.factId)?.label} onClick={()=>setCitations(previous=>previous.filter(p=>p.factId!==c.factId))}>〔{view.facts.find(f=>f.id===c.factId)?.label}〕 ×</button>)}</div>}
         <form className="story-composer"  aria-busy={busy||refreshBusy} onSubmit={submit}>
           <label htmlFor="p2-action-input">接下来，你想怎么做？</label>
-          <textarea id="p2-action-input" data-testid="p2-action-input" value={text} placeholder="例如：观察渡船。点击建议后也可以修改文字。" maxLength={8000} onChange={event=>{changeText(event.target.value);setSelected(null);}} disabled={!save||!cacheReady||busy||refreshBusy||rulesUnavailable}/>
+          <textarea id="p2-action-input" data-testid="p2-action-input" value={text} placeholder={view?(mode==='tan'?'你想对在场的人说什么……':'写下你要做的事……'):'例如：观察渡船。点击建议后也可以修改文字。'} maxLength={8000} onChange={event=>{changeText(event.target.value);setSelected(null);}} disabled={!save||!cacheReady||busy||refreshBusy||rulesUnavailable}/>
           <button type="submit" className="primary" data-testid="p2-submit-action" disabled={!canAct||!text.trim()}>{busy?'正在判定行动…':view?'落笔':'确认行动 · 继续故事'}</button>
         </form>
         {historyUnavailable&&!pendingTurn&&<button className="quiet-action story-history-retry" disabled={busy||refreshBusy} onClick={()=>void reloadSave()}>重读剧情记录</button>}
