@@ -6,33 +6,13 @@ import {
 } from '@jiuxiao/content/prologue-v11';
 import { createPrologueV1EventReducer, createPrologueV1RuleModule, evaluate } from '@jiuxiao/domain';
 import { PROLOGUE_V1_ACTION_TEMPLATES } from '@jiuxiao/domain/nlu/prologue-v1-fixtures';
-import { assertP1SaveMemoryPolicy } from './p1-memory-policy.js';
 import { createP1NluRuntime } from './p1-nlu-runtime.js';
 import { P1_REVIEW_RULE_APPROVAL } from './p1-review-rule-approval.js';
 import type { TurnPlugin } from './turn-runtime.js';
 
-const normalDependencies = {
-  mechanics: PROLOGUE_V1,
-  messages: PROLOGUE_V1_ERROR_MESSAGES,
-  rulebook: PROLOGUE_V11_RULEBOOK,
-};
-const normalModule = createPrologueV1RuleModule(normalDependencies);
-const reduce = createPrologueV1EventReducer(normalDependencies);
-const wardedTargetId = 'npc_shuiyuya';
-const wardedSublocationId = 'subloc_reef_ledge';
-// The same immutable engine still decides reachability, costs and injuries.
-// Extending the prepared area when the flag is active needs no synthetic inventory or event rewrites.
-const wardedModule = createPrologueV1RuleModule({
-  ...normalDependencies,
-  rulebook: {
-    ...PROLOGUE_V11_RULEBOOK,
-    combatTargets: PROLOGUE_V11_RULEBOOK.combatTargets.map(target => target.targetId === wardedTargetId
-      ? { ...target, workSiteSublocationId: wardedSublocationId }
-      : target),
-  },
-});
+import { assertWorldMemory, atFerryInSight, onDuty, parserStand, R3_MEMORY_VERSION, sightLine, testimony, R3_RULE_VERSION } from './r3-world.js';
 
-export function createPrologueV11ReviewPlugin(basePlugin: TurnPlugin): TurnPlugin {
+export function createPrologueV11ReviewPlugin(basePlugin: TurnPlugin, r3 = false): TurnPlugin {
   if (process.env.NODE_ENV === 'production' || !basePlugin.rules ||
       basePlugin.reviewApproval?.scope !== P1_REVIEW_RULE_APPROVAL.scope ||
       basePlugin.rules.ruleVersion !== P1_REVIEW_RULE_APPROVAL.ruleVersion ||
@@ -40,7 +20,48 @@ export function createPrologueV11ReviewPlugin(basePlugin: TurnPlugin): TurnPlugi
       basePlugin.rules.memoryPolicyVersion !== P1_REVIEW_RULE_APPROVAL.memoryPolicyVersion) {
     throw new Error('PROLOGUE_V11_REQUIRES_REVIEW_RUNTIME');
   }
-  const { grantsForEvent, policyForNpc, initialState, narrativeFallback } = basePlugin;
+  const ruleVersion = r3 ? R3_RULE_VERSION : PROLOGUE_V11_RULE_VERSION;
+  const normalDependencies = {
+    mechanics: PROLOGUE_V1,
+    messages: PROLOGUE_V1_ERROR_MESSAGES,
+    rulebook: { ...PROLOGUE_V11_RULEBOOK, ruleVersion },
+  };
+  const normalModule = createPrologueV1RuleModule(normalDependencies);
+  const reduce = createPrologueV1EventReducer(normalDependencies);
+  const wardedTargetId = 'npc_shuiyuya';
+  const wardedSublocationId = 'subloc_reef_ledge';
+  // The same immutable engine still decides reachability, costs and injuries.
+  // Extending the prepared area when the flag is active needs no synthetic inventory or event rewrites.
+  const wardedModule = createPrologueV1RuleModule({
+    ...normalDependencies,
+    rulebook: {
+      ...normalDependencies.rulebook,
+      combatTargets: PROLOGUE_V11_RULEBOOK.combatTargets.map(target => target.targetId === wardedTargetId
+        ? { ...target, workSiteSublocationId: wardedSublocationId }
+        : target),
+    },
+  });
+
+  const { grantsForEvent: originalGrants, policyForNpc: basePolicy, initialState, narrativeFallback } = basePlugin;
+  const policyForNpc: TurnPlugin['policyForNpc'] = (npc,save) => {
+    if (!r3) return basePolicy(npc,save);
+    if (!save || save.schemaVersion!==3) throw Error('R3_ENVELOPE_REQUIRED');
+    return assertWorldMemory(save)==='continue'?'continue-v1':'forgetting-v1';
+  };
+  const grantsForEvent: TurnPlugin['grantsForEvent'] = event => {
+    const grants = originalGrants(event);
+    if (!r3) return grants;
+    const line=sightLine(event.payload.ferrySight);
+    if(event.ruleVersion===R3_RULE_VERSION && line) return [{npcId:'npc_cenjiu',eventId:event.id,channel:'witnessed',
+      memoryClass:'historical-event',authorizationPolicyVersion:'r3-valley-visibility-v1',
+      authorizedFields:['summary'], authorizedFacts:{summary:line}, visibleSummary:line}];
+    return grants.map(grant => {
+      const summary = testimony(grant.authorizedFacts.topicTag);
+      return summary ? { ...grant, memoryClass: 'historical-event' as const,
+        authorizationPolicyVersion: 'r3-valley-visibility-v1', visibleSummary: summary,
+        authorizedFields: ['summary'], authorizedFacts: { summary } } : grant;
+    });
+  };
   const nlu = createP1NluRuntime({
     rulebook: {
       ...PROLOGUE_V11_RULEBOOK,
@@ -57,9 +78,11 @@ export function createPrologueV11ReviewPlugin(basePlugin: TurnPlugin): TurnPlugi
     initialState,
     grantsForEvent,
     policyForNpc,
-    resolveFreeText: nlu.resolveFreeText,
+    resolveFreeText(intent, save, decide) {
+      return nlu.resolveFreeText(intent, parserStand(save), parsed => decide(parsed, save));
+    },
     actionSuggestions(save) {
-      const choices = nlu.actionSuggestions(save);
+      const choices = nlu.actionSuggestions(parserStand(save));
       if (save.state.facts.obstacleState !== 'cleared') return choices;
       return choices.filter(choice => {
         const [kind, target, method] = choice.id.split(':');
@@ -68,14 +91,17 @@ export function createPrologueV11ReviewPlugin(basePlugin: TurnPlugin): TurnPlugi
     },
     ...(narrativeFallback ? { narrativeFallback } : {}),
     rules: {
-      ruleVersion: PROLOGUE_V11_RULE_VERSION,
+      ruleVersion,
       canonVersion: PROLOGUE_V11_CANON_VERSION,
-      memoryPolicyVersion: P1_REVIEW_RULE_APPROVAL.memoryPolicyVersion,
+      memoryPolicyVersion: r3 ? R3_MEMORY_VERSION : P1_REVIEW_RULE_APPROVAL.memoryPolicyVersion,
       grantsForEvent,
       policyForNpc,
       decide(intent, save) {
         if (save.schemaVersion !== 3) throw new Error('PROLOGUE_V11_ENVELOPE_REQUIRED');
-        assertP1SaveMemoryPolicy(save);
+        assertWorldMemory(save);
+        if (r3 && intent.kind === 'talk' && !onDuty(save, intent.payload.npcId)) {
+          return { status: 'rejected', code: 'ENV_NPC_ABSENT', revision: save.revision, message: '岸边无人应声。' };
+        }
         const state = omitCreationFingerprint(save.state);
         const facts = PrologueV1FactsSchema.safeParse(state.facts);
         const warded = intent.kind === 'combat' && intent.payload.targetId === wardedTargetId &&
@@ -95,6 +121,10 @@ export function createPrologueV11ReviewPlugin(basePlugin: TurnPlugin): TurnPlugi
               message: '渡槽已经疏通。' };
           }
         }
+        if(r3 && decision.status==='accepted') return {...decision,events:decision.events.map(event=>{
+          const ferrySight=atFerryInSight(event,save);
+          return ferrySight?{...event,payload:{...event.payload,ferrySight}}:event;
+        })};
         return decision;
       },
       reduce(state, event) {

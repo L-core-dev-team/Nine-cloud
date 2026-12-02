@@ -1,5 +1,5 @@
 
-import { formatClock, hashParts, moonAtGameMinute, PROLOGUE_PLACES, sunAtGameMinute, worldTimeAt } from '@jiuxiao/world';
+import { formatClock, hashParts, moonAtGameMinute, PROLOGUE_PLACES, sunAtGameMinute, valleyWeatherAt, worldTimeAt } from '@jiuxiao/world';
 
 type NamedId = { id: string; label: string };
 
@@ -34,7 +34,7 @@ type Anchor =
   | { id: string; kind: 'fact'; factId: string; objectId: string; label: string }
   | { id: string; kind: 'ambient'; label: string };
 
-export function sceneSpec(view: SceneView, presentationSeed: string) {
+export function sceneSpec(view: SceneView, presentationSeed: string, r3Enabled = false) {
   const place = Object.hasOwn(PROLOGUE_PLACES, view.place.id)
     ? PROLOGUE_PLACES[view.place.id as keyof typeof PROLOGUE_PLACES]
     : null;
@@ -59,6 +59,7 @@ export function sceneSpec(view: SceneView, presentationSeed: string) {
   anchors.push({ id: 'ambient:sky', kind: 'ambient', label: '天空' });
   const clock = formatClock(time.minuteOfDay);
   const moon = place ? moonAtGameMinute(view.gameMinute, place) : null;
+  const sun = place ? sunAtGameMinute(view.gameMinute, place) : null;
   return {
     schemaVersion: 0 as const,
     clearance,
@@ -68,10 +69,10 @@ export function sceneSpec(view: SceneView, presentationSeed: string) {
     time: { day: time.day, clock, solarTerm: time.solarTerm.name },
     seed: hashParts([presentationSeed, view.branchId, view.place.id, 'scene-v0']).toString(16).padStart(16, '0'),
     light: {
-      sun: place ? sunAtGameMinute(view.gameMinute, place) : null,
+      sun,
       moon: moon ? { altitudeDeg: moon.altitudeDeg, azimuthDeg: moon.azimuthDeg,
         phase: moon.phase.illuminatedFraction, label: moon.phase.name } : null,
-      weather: null,
+      weather: r3Enabled && place && sun ? valleyWeatherAt(view.gameMinute, place.id, sun.altitudeDeg) : null,
     },
     anchors,
     cameraFamilies: place ? (Object.keys(frames) as CameraFamily[]).map(id => ({ id, safeAreas: frames[id] })) : [],

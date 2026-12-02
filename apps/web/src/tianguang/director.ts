@@ -2,9 +2,9 @@ import type { SceneSpec } from '@jiuxiao/scene';
 import type { TurnReceipt } from '@jiuxiao/contracts';
 
 export type Camera = SceneSpec['cameraFamilies'][number]['id'];
-export type Mode = 'you' | 'du' | 'tan' | 'dou';
+export type Mode = 'you' | 'du' | 'tan' | 'dou' | 'guan';
 export type KnownFact = { id: string; label: string; excerpts: string[] };
-export type View = { spec: SceneSpec; place: string; npcs: {id:string;label:string}[]; facts: KnownFact[] };
+export type View = { spec: SceneSpec; place: string; npcs: {id:string;label:string}[]; facts: KnownFact[]; r3?: boolean; activity?: string | null };
 export type Citation = {factId:string;quoteSpan?:{narrationId:string;start:number;end:number}|undefined};
 
 export function sceneEnabled() {
@@ -40,7 +40,8 @@ export function readView(body: Record<string,unknown>, revision: number, branch:
     const parts = excerpts[f.id];
     return {...f, excerpts: Array.isArray(parts) ? parts.filter((s):s is string=>typeof s==='string' && s.length>1) : []};
   });
-  return {spec:s as unknown as SceneSpec, place:body.place.label, npcs:body.presentNpcs.filter(named), facts};
+  const r3 = import.meta.env.VITE_JX_R3_WORLD === '1' && body.r3World === true;
+  return {r3, activity:r3 && typeof body.activity === 'string' ? body.activity : null, spec:s as unknown as SceneSpec, place:body.place.label, npcs:body.presentNpcs.filter(named), facts};
 }
 
 export function direct(receipt: TurnReceipt | null, hasCompany:boolean): {mode:Mode;camera:Camera;duration:number} {

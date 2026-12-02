@@ -1,3 +1,4 @@
+import { R3_RULE_VERSION, assertWorldMemory } from '../services/r3-world.js';
 import { sceneSpec } from '@jiuxiao/scene';
 import { TurnCommitOutcomeUnknown } from '../services/npc-memory-turn-transaction.js';
 import type { StoryArchive } from '../services/story-archive.js';
@@ -82,7 +83,7 @@ export function mountGames(
         sceneSpec({ ...view, visibleFlock: Array.isArray(game.save.state.facts.npcPresence) &&
           game.save.state.facts.npcPresence.includes('npc_shuiyuya') &&
           (view.place.id === 'loc_luhuadu' || (view.place.id === 'loc_wangqitai' && known.has('clue_rockslide'))),
-          obstacleCleared: view.quest.length > 0 && game.save.state.facts.obstacleState === 'cleared', gameMinute: view.gameMinute }, game.save.saveId) });
+          obstacleCleared: view.quest.length > 0 && game.save.state.facts.obstacleState === 'cleared', gameMinute: view.gameMinute }, game.save.saveId, view.r3World === true) });
     } catch (error) {
       if (error instanceof SaveSchemaNotReadyError) return c.json({ code: 'SAVE_SCHEMA_NOT_READY' }, 503);
       return c.json({ code: 'GAME_UNAVAILABLE' }, 503);
@@ -144,7 +145,17 @@ export function mountGames(
         saveId: save.saveId, branchId: 'root' as const, resultingRevision: save.revision,
         ...(save.schemaVersion === 1 ? {} : { clockMinute: readGameMinute(save.state) }),
       } as TurnReceipt;
-      const recall = await resolveNpcMemoryRecall({ reader: memoryRecall.reader, ownerId: owner, save, receipt, npcId, utterance });
+      const r3 = save.ruleVersion === R3_RULE_VERSION;
+      if (r3 && c.req.query('revision') !== undefined && c.req.query('revision') !== String(save.revision))
+        return c.json({ code: 'GAME_CHANGED' }, 409);
+      if (r3 && save.schemaVersion===3) assertWorldMemory(save);
+      const recall = await resolveNpcMemoryRecall({ reader: memoryRecall.reader, ownerId: owner, save, receipt, npcId, utterance, ...(r3 ? {boundary:'after-commit' as const} : {}) });
+      if (r3) {
+        c.header('Cache-Control','private, no-store');
+        const line = recall?.kind === 'evidence' && recall.recall.status === 'complete' ? recall.recall.authorizedFacts.summary : null;
+        return c.json({ revision:save.revision, branchId:save.schemaVersion===3?save.branchId:'root', reply: typeof line === 'string' ? line :
+          recall?.kind === 'deterministic' ? recall.text : '一时记不真切。', basis: typeof line === 'string' ? 'direct-exchange' : 'uncertain' });
+      }
       return c.json({ recall });
     } catch (error) {
       if (error instanceof SaveSchemaNotReadyError) return c.json({ code: 'SAVE_SCHEMA_NOT_READY' }, 503);

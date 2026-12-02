@@ -4,10 +4,10 @@ import { fileURLToPath } from 'node:url';
 import { extname, resolve, sep } from 'node:path';
 import type { Plugin } from 'vite';
 
-const contentTypes: Record<string,string> = {'.webp':'image/webp','.png':'image/png','.mp3':'audio/mpeg','.json':'application/json'};
+const contentTypes: Record<string,string> = {'.jpg':'image/jpeg','.webp':'image/webp','.png':'image/png','.mp3':'audio/mpeg','.json':'application/json'};
 type RecordEntry = {path:string; sha256:string; bytes:number};
 
-export function candidateMedia(): Plugin {
+export function candidateMedia(r3 = false): Plugin {
   const directory = realpathSync(fileURLToPath(new URL('../../art/tianguang/runtime/',import.meta.url)));
   const manifestFile=fileURLToPath(new URL('../../art/tianguang/manifest.json',import.meta.url));
   const manifest = JSON.parse(readFileSync(manifestFile,'utf8')) as {files:RecordEntry[]};
@@ -18,6 +18,10 @@ export function candidateMedia(): Plugin {
     const bytes = readFileSync(source);
     if (bytes.length !== file.bytes || createHash('sha256').update(bytes).digest('hex') !== file.sha256) throw Error('Stale R2 asset digest: '+file.path);
     media.set('/tianguang/'+file.path,bytes);
+  }
+  if (r3) {
+    const figure = new URL('../../九霄素材-水墨古风/07-体系图鉴/修炼境界-炼体期.jpg', import.meta.url);
+    media.set('/tianguang/r3/body-study.jpg', readFileSync(figure));
   }
   const exhibition = fileURLToPath(new URL('../../art/tianguang/atelier/',import.meta.url));
   const studyFiles = ['index.html','study.css','study.js','Inscription.woff2','Passage.woff2','OFL-Inscription.txt','OFL-Passage.txt'] as const;

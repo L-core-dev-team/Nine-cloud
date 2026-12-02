@@ -1,7 +1,8 @@
+import { usesReviewCanon, R3_RULE_VERSION, onDuty, ferrymanActivity } from './r3-world.js';
 
 import { PrologueV1FactsSchema, StateDeltaSchema, type SaveEnvelope, type StateDelta, type TurnReceipt } from '@jiuxiao/contracts';
 import { PROLOGUE_V1_CONTENT_PACK, PROLOGUE_V1_RULEBOOK_CANDIDATE as book } from '@jiuxiao/content/p1-review-candidate';
-import { PROLOGUE_V11_RULE_VERSION, prologueV11ClueLabel } from '@jiuxiao/content/prologue-v11';
+import { prologueV11ClueLabel } from '@jiuxiao/content/prologue-v11';
 import type { PrologueV1Rulebook } from '@jiuxiao/domain';
 import { approvedLabel } from './approved-player-actions.js';
 
@@ -105,8 +106,8 @@ export function worldView(save: SaveEnvelope) {
   const quest = stateFields.questState.safeParse(facts.questState);
   const activeSublocation = stateFields.currentSublocationId.safeParse(facts.currentSublocationId).data;
   const presence = PrologueV1FactsSchema.shape.npcPresence.safeParse(facts.npcPresence).data ?? [];
-  const cleared = save.ruleVersion === PROLOGUE_V11_RULE_VERSION && facts.obstacleState === 'cleared';
-  const present = book.npcs.filter(npc => npc.locationId === locationId && presence.includes(npc.npcId) &&
+  const cleared = usesReviewCanon(save.ruleVersion) && facts.obstacleState === 'cleared';
+  const present = book.npcs.filter(npc => npc.locationId === locationId && presence.includes(npc.npcId) && onDuty(save, npc.npcId) &&
     !(cleared && npc.npcId === 'npc_shuiyuya'));
   const labels = (ids: readonly string[]) => ids.flatMap(id => {
     const label = approvedLabel(id);
@@ -121,11 +122,12 @@ export function worldView(save: SaveEnvelope) {
     sublocationId: book.sublocations.find(row => row.locationId === locationId && row.id === activeSublocation)?.id ?? null,
     knownPlaces: labels([...new Set([locationId, ...(knownPlaces.data ?? [])])].filter(location)),
     knownFacts: (knownFacts.data ?? []).flatMap(id => {
-      const label = save.ruleVersion === PROLOGUE_V11_RULE_VERSION
+      const label = usesReviewCanon(save.ruleVersion)
         ? prologueV11ClueLabel(id)
         : legacyClueLabels.get(id);
       return label ? [{ id, label }] : [];
     }),
+    ...(save.ruleVersion === R3_RULE_VERSION ? { r3World: true, activity: present.some(npc => npc.npcId === 'npc_cenjiu') ? ferrymanActivity(minute.data) : null } : {}),
     presentNpcs: labels(present.map(npc => npc.npcId)),
     visibleObjects: labels(book.observations.filter(target =>
       !(cleared && target.targetId === 'obstacle_rockslide') && target.locationId === locationId && (!('sublocationIds' in target) ||

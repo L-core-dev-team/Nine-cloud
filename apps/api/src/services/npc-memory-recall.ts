@@ -39,6 +39,7 @@ export async function resolveNpcMemoryRecall(input: {
   receipt: TurnReceipt;
   npcId: string;
   utterance: string;
+  boundary?: 'after-commit';
 }): Promise<NpcMemoryRecallResolution | null> {
   const cue = recognizeAuthorizedMemoryCue(input.utterance);
   if (!cue) return null;
@@ -57,7 +58,9 @@ export async function resolveNpcMemoryRecall(input: {
     || !Number.isSafeInteger(receipt.resultingRevision) || receipt.resultingRevision < 1) {
     return { kind: 'deterministic', text: '这段旧事，我没有足够可靠的记忆来回答。', reason: 'policy-unavailable' };
   }
-  const throughRevision = receipt.resultingRevision - 1;
+  const throughRevision = input.boundary === 'after-commit'
+    ? Math.min(save.revision, receipt.resultingRevision)
+    : receipt.resultingRevision - 1;
   const rows: AuthorizedRecallObservation[] = [];
   let cursor: { eventRevision: number; grantId: string } | undefined;
   const seenCursors = new Set<string>();

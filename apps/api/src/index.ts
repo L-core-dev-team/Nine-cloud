@@ -99,8 +99,11 @@ if (v11Review && (!['test', 'development'].includes(process.env.NODE_ENV ?? '') 
 const slots = plugin ? await loadNarrativeSlots(process.env.NARRATIVE_CONFIG_PATH, process.env) : {};
 const budget = Number(process.env.NARRATIVE_OUTPUT_BUDGET || 32768);
 const originalRuntime = plugin ? await connectActionTextRuntime(prepareTurnRuntime(plugin, slots, budget), plugin) : undefined;
-const runtime = v11Review && plugin ? prepareTurnRuntime(createPrologueV11ReviewPlugin(plugin), slots, budget) : originalRuntime;
-const compatibility = v11Review && originalRuntime ? [originalRuntime] : [];
+const reviewRuntime = v11Review && plugin ? prepareTurnRuntime(createPrologueV11ReviewPlugin(plugin), slots, budget) : originalRuntime;
+const r3 = process.env.JIUXIAO_R3_WORLD === 'true';
+if (r3 && (!v11Review || !plugin)) throw new Error('R3_REQUIRES_LOCAL_REVIEW');
+const runtime = r3 && plugin ? prepareTurnRuntime(createPrologueV11ReviewPlugin(plugin, true), slots, budget) : reviewRuntime;
+const compatibility = [...(r3 && reviewRuntime ? [reviewRuntime] : []), ...(v11Review && originalRuntime ? [originalRuntime] : [])];
 const rulesForSave = runtime ? (save: Parameters<typeof selectGameRuntime>[0]) =>
   selectGameRuntime(save, runtime, compatibility)?.rules : undefined;
 const dataPolicy=process.env.NODE_ENV==='production'?loadDataPolicy(process.env.ACCOUNT_DATA_POLICY_PATH):undefined;

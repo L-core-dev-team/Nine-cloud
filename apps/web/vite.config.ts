@@ -1,7 +1,7 @@
-import { defineConfig, loadEnv, type Plugin } from 'vite';
+import { defineConfig, loadEnv, searchForWorkspaceRoot, type Plugin } from 'vite';
 import { candidateMedia } from './tianguang-media.ts';
 import react from '@vitejs/plugin-react';
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { requireReleasedMedia } from '../../scripts/audit/media-release-check.mjs';
 import { resolveWebBuildTarget } from '../../scripts/build/build-target.mjs';
@@ -50,6 +50,7 @@ export default defineConfig(({ mode }) => {
   const releaseBuild = BUILD_TARGET === 'release';
   const apiTarget = process.env.JIUXIAO_API_TARGET || 'http://127.0.0.1:8787';
   const revivalSession = process.env.VITE_JX_TIANGUANG === '1' && ({
+    'http://127.0.0.1:18751':'jx_r3_dev_session',
     'http://127.0.0.1:18750':'jx_closeout_dev_session',
     'http://127.0.0.1:18748':'jx_fidelity_dev_session',
     'http://127.0.0.1:18749':'jx_fidelity_qa_session',
@@ -63,7 +64,7 @@ export default defineConfig(({ mode }) => {
     // only runtime scene media after an explicit public-demo approval flag; release
     // builds continue to use the stricter media receipt gate below.
     publicDir: pagesPreview ? false : 'public',
-    plugins: [react(), ...(BUILD_TARGET === 'test' ? [candidateMedia()] : []), {
+    plugins: [react(), ...(BUILD_TARGET === 'test' ? [candidateMedia(process.env.VITE_JX_R3_WORLD === '1')] : []), {
       name: 'tianguang-local-playtest', apply: 'serve',
       transformIndexHtml() {
         if (revivalSession)
@@ -76,6 +77,8 @@ export default defineConfig(({ mode }) => {
       }
     } }, ...(pagesPreview ? [pagesApprovedFont] : [])],
     server: { port: 5173, strictPort: true,
+      ...(process.env.VITE_JX_R3_WORLD==='1' && { fs: { allow:[searchForWorkspaceRoot(webRoot),
+        realpathSync(fileURLToPath(new URL('./node_modules/@fontsource/noto-serif-sc/files/',import.meta.url)))] } }),
       proxy: { '/api': { target: apiTarget, changeOrigin: false, configure(proxy) {
         if (!revivalSession) return;
         // Cookies are host-scoped, even when two local candidates use different ports.

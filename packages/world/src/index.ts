@@ -8,4 +8,5 @@ export * from './sun.js';
 export * from './moon.js';
 export * from './random.js';
 export * from './stars.js';
+export * from './weather.js';
 export { DEG, TAU, mod, normalizeRad } from './math.js';

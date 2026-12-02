@@ -1,3 +1,5 @@
+import type { SceneSpec } from '@jiuxiao/scene';
+type Weather = SceneSpec['light']['weather'];
 import { useEffect, useRef, useState } from 'react';
 
 type PlaceAudio = { river: number; wind: number; reeds: number; pan: number; description: string };
@@ -37,6 +39,8 @@ async function startSceneAudio(ctx: AudioContext, signal: AbortSignal) {
   const windLevel = bed(wind!, distance);
   let rustle = 0;
   let timer: ReturnType<typeof setTimeout>;
+  let motif: number[] = [], phrase = 0, nextNote = 0;
+  let rainBed: GainNode | null = null;
   function stir() {
     if (signal.aborted) return;
     if (ctx.state === 'running' && rustle > 0) {
@@ -51,28 +55,45 @@ async function startSceneAudio(ctx: AudioContext, signal: AbortSignal) {
       sound.onended = () => { sound.disconnect(); gain.disconnect(); position.disconnect(); };
       sound.start();
     }
+    if(ctx.state==='running' && motif.length && ctx.currentTime>=nextNote) {
+      cue(.2, motif[phrase++ % motif.length]!, .028, 2.8);
+      nextNote=ctx.currentTime+12+phrase%3*4;
+    }
     timer = setTimeout(stir, 4500 + Math.random() * 7800);
   }
   stir();
   signal.addEventListener('abort', () => clearTimeout(timer), { once: true });
-  function cue(horizontal:number) {
+  function cue(horizontal:number, frequency=196, strength=.068, decay=.63) {
     // A stopped string marks the instant a written word reaches a known object.
     const t=ctx.currentTime, note=ctx.createOscillator(), level=ctx.createGain(), pan=ctx.createStereoPanner();
     note.setPeriodicWave(ctx.createPeriodicWave(new Float32Array(6),new Float32Array([0,1,.32,.14,.07,.03])));
-    note.frequency.value=196;
-    level.gain.setValueAtTime(0,t);level.gain.linearRampToValueAtTime(.068,t+.012);
-    level.gain.exponentialRampToValueAtTime(.0001,t+.63);
+    note.frequency.value=frequency;
+    level.gain.setValueAtTime(0,t);level.gain.linearRampToValueAtTime(strength,t+.012);
+    level.gain.exponentialRampToValueAtTime(.0001,t+decay);
     pan.pan.value=Math.max(-1,Math.min(1,horizontal));
     note.connect(level).connect(pan).connect(master);
     note.onended=()=>{note.disconnect();level.disconnect();pan.disconnect();};
-    note.start(t);note.stop(t+.66);
+    note.start(t);note.stop(t+decay+.03);
   }
-  function mix(place: PlaceAudio | undefined, minute: number, volume: number, listening:boolean) {
+  function mix(place: PlaceAudio | undefined, minute: number, volume: number, listening:boolean, weather:Weather, body:boolean, music:boolean) {
     const time = ctx.currentTime;
     const hour = ((minute % 1440) + 1440) % 1440 / 60;
     const dusk = hour >= 17 || hour < 5;
-    waterLevel.gain.setTargetAtTime(place?.river ?? 0, time, .55);
-    windLevel.gain.setTargetAtTime((place?.wind ?? 0) * (dusk ? .65 : 1), time, .8);
+    if(weather && !rainBed) {
+      const buffer=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);
+      const samples=buffer.getChannelData(0);
+      let seed=313, previous=0;
+      for(let i=0;i<samples.length;i++){
+        seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+        const white=seed/2147483648-1;
+        samples[i]=(white-previous)*.45;previous=white;
+      }
+      rainBed=bed(buffer,distance);
+    }
+    rainBed?.gain.setTargetAtTime((weather?.rain??0)*.23,time,.9);
+    motif=weather && music && !listening ? (body?[146.83,220,196]:dusk?[196,146.83,164.81]:[220,246.94,196,293.66]) : [];
+    waterLevel.gain.setTargetAtTime((place?.river ?? 0)*(1+(weather?.ripple??0)*.22), time, .55);
+    windLevel.gain.setTargetAtTime((place?.wind ?? 0) * (dusk ? .65 : 1)*(weather ? .45+weather.wind : 1), time, .8);
     bank.pan.setTargetAtTime(place?.pan ?? 0, time, .45);
     distance.frequency.setTargetAtTime(dusk ? 1700 : 5600, time, .65);
     rustle = (place?.reeds ?? 0) * (dusk ? .45 : 1);
@@ -81,10 +102,11 @@ async function startSceneAudio(ctx: AudioContext, signal: AbortSignal) {
   return {mix,cue};
 }
 
-export function Soundscape({placeId,gameMinute,listening=false,landing,pan=0}:{
-  placeId:string;gameMinute:number;listening?:boolean;landing?:string|undefined;pan?:number;
+export function Soundscape({placeId,gameMinute,listening=false,landing,pan=0,weather=null,body=false}:{
+  placeId:string;gameMinute:number;listening?:boolean;landing?:string|undefined;pan?:number;weather?:Weather;body?:boolean;
 }) {
   const [status, setStatus] = useState<'off'|'loading'|'on'|'failed'>('off');
+  const [music,setMusic]=useState(true);
   const [volume, setVolume] = useState(54);
   const audio = useRef<{ ctx: AudioContext; controller: AbortController } | null>(null);
   const apply = useRef<Awaited<ReturnType<typeof startSceneAudio>> | null>(null);
@@ -107,7 +129,7 @@ export function Soundscape({placeId,gameMinute,listening=false,landing,pan=0}:{
       stop();
     };
   }, []);
-  useEffect(() => { apply.current?.mix(scene,gameMinute,volume,listening); }, [scene,gameMinute,volume,status,listening]);
+  useEffect(() => { apply.current?.mix(scene,gameMinute,volume,listening,weather,body,music); }, [scene,gameMinute,volume,status,listening,weather,body,music]);
   const lastLanding=useRef<string|undefined>(undefined);
   useEffect(()=>{if(landing && landing!==lastLanding.current) apply.current?.cue(pan);lastLanding.current=landing;},[landing,pan]);
   async function toggle() {
@@ -132,6 +154,7 @@ export function Soundscape({placeId,gameMinute,listening=false,landing,pan=0}:{
       {status === 'on' ? '收声' : status === 'loading' ? '取消载入' : '听山水'}
     </button>
     {status === 'on' && <label>环境音量 <input aria-label="天光环境音量" type="range" min="0" max="100" value={volume} onChange={e => setVolume(Number(e.target.value))}/></label>}
+    {weather && status==="on" && <label><input type="checkbox" checked={music} onChange={e=>setMusic(e.target.checked)}/>疏弦</label>}
     <span role="status">{status === 'on' ? scene?.description : status === 'failed' ? '环境声音暂时不可用' : ''}</span>
   </div>;
 }

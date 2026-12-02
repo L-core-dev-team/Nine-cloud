@@ -1,3 +1,4 @@
+import { TravelFolio } from '../tianguang/TravelFolio';
 import { isCharacterProfile, type CharacterProfile, type ProfileField } from '../../../../packages/contracts/dist/character-profile.js';
 import {ISOLATED_PLAYTEST} from '../playtest-channel';
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
@@ -66,6 +67,18 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
   const [cue,setCue]=useState<InkCue|null>(null);
   const [motionSkipped,setMotionSkipped]=useState(false);
   const returnFocus=useRef(false);
+  const [recollection,setRecollection]=useState<{revision:number;saveId:string;line:string}|null>(null);
+  async function recallExchange(subject:string) {
+    if (!save || !view?.r3 || !hasSpeaker) return;
+    const revision=save.revision;
+    const path='/api/games/'+encodeURIComponent(saveId)+'/npcs/npc_cenjiu/memory-recall?revision='+revision+'&utterance='+encodeURIComponent('你还记得'+subject+'？');
+    try {
+      const answer=await gameRequest(path);
+      if(answer.revision===revision && answer.branchId===view.spec.stand.branchId && typeof answer.reply==='string')
+        setRecollection({revision,saveId,line:answer.reply});
+    } catch {setRecollection({revision,saveId,line:'这一刻未能问明。'});}
+  }
+  const [folio,setFolio]=useState(false);
   const [showActions,setShowActions] = useState(false);
   const [text, setText] = useState(() => readActionDraft(`cloud-${saveId}`));
   const [busy, setBusy] = useState(false);
@@ -436,7 +449,8 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
   const view=enabled && save && projected?.spec.stand.revision===save.revision && projected.spec.stand.placeId===save.state.locationId ? projected:null;
   const hasSpeaker = view?.npcs.some(n=>n.id==='npc_cenjiu') === true;
   const plan=direct(receipt,hasSpeaker);
-  const mode=preference==='tan'&&!hasSpeaker?'you':preference??plan.mode;
+  const cultivate=view?.r3 && receipt?.decision.status==='accepted' && receipt.decision.events.some(event=>event.type==='cultivate.attempted');
+  const mode=preference==='tan'&&!hasSpeaker?'you':preference??(cultivate?'guan':plan.mode);
   const camera=manualCamera??(mode==='tan'?'interaction':plan.camera);
   function switchMode(value:Mode){setPreference(value);setManualCamera(null);}
   function addCitation(value:Citation){
@@ -466,7 +480,7 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
   return <GameShell saveId={saveId} readingReady={!!save&&cacheReady&&!refreshBusy} immersive readingScope={cacheKey} readingPosition={readingPosition} onReadingPositionChange={rememberPosition}>
     {TianguangScene && view && <Suspense fallback={null}><TianguangScene view={view} camera={camera} mode={mode} duration={motionSkipped?0:plan.duration}
       locked={!!manualCamera||!!preference} unlock={()=>{setManualCamera(null);setPreference(null);}} skip={()=>setMotionSkipped(true)}
-      setCamera={setManualCamera} setMode={switchMode} add={addCitation} cue={cue} openJourney={()=>setShowState(true)} exit={onBack}/></Suspense>}
+      stamina={typeof save?.state.facts.stamina==='number'?save.state.facts.stamina:null} openJournal={()=>setFolio(true)} preparePractice={suggestions.some(a=>a.id==='cultivate:breath')?()=>{const action=suggestions.find(a=>a.id==='cultivate:breath');if(action)chooseSuggestion(action);document.getElementById('p2-action-input')?.focus();}:undefined} setCamera={setManualCamera} setMode={switchMode} add={addCitation} cue={cue} openJourney={()=>setShowState(true)} exit={onBack}/></Suspense>}
     <header className="story-header"><div><span className="eyebrow">{ISOLATED_PLAYTEST?'九霄 · 隔离试玩':'九霄 · 行旅'}</span><h1>{scene}</h1></div>
       {realm&&<RealmPlaque status={realm} onOpen={()=>setShowRealm(true)}/>}
       <div className="story-utilities"><span aria-live="polite">{busy?'正在记录…':pendingTurn?'结果待确认':save?(historyUnavailable?'进度已保存':'经历已保存'):'正在读取…'}</span>
@@ -522,6 +536,10 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
         </details>
       </section>}
     </div>
+    {view?.r3 && mode==='tan' && hasSpeaker && <aside className="r3-recall" aria-label="问旧"><span>问岑九旧事</span>
+      <button onClick={()=>void recallExchange('落石')}>渡口落石</button><button onClick={()=>void recallExchange('望气台')}>上回的劝告</button><button onClick={()=>void recallExchange('走到渡边')}>可曾见过我</button>
+      {recollection?.saveId===saveId && recollection.revision===save?.revision && <p role="status">{recollection.line}</p>}</aside>}
+    {folio && view?.r3 && save && <GameInfoDialog label="行旅卷宗" onClose={()=>setFolio(false)}><TravelFolio key={saveId+':'+view.spec.stand.branchId} saveId={saveId} branch={view.spec.stand.branchId} revision={save.revision} request={gameRequest}/></GameInfoDialog>}
     {showActions&&<GameInfoDialog label="当前可以尝试" onClose={()=>setShowActions(false)}><p>选择一项填入行动框，确认后才会执行。</p><div className="story-all-actions">{suggestions.map(suggestionButton)}</div></GameInfoDialog>}
     {showRealm&&realm&&<GameInfoDialog label="境界" className="jx-realm-dialog" onClose={()=>setShowRealm(false)}><RealmChart status={realm}/></GameInfoDialog>}
     {showState&&save&&<GameInfoDialog label="人物与行囊" onClose={()=>setShowState(false)}>

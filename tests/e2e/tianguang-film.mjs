@@ -130,7 +130,40 @@ export async function captureFilm(context, origin, out, request, route='observat
       await film.getByTestId('p2-submit-action').click();
       await film.locator('[data-testid=tianguang-scene][data-revision="'+(before+1)+'"]').waitFor();
     }
-    if(route==='combat'){
+    if(route==='r3'){
+      const arrival=await request(game+'/view');
+      assert.equal(arrival.r3World,true);
+      assert.ok(arrival.sceneSpec.light.weather);
+      await take('ferry-air');await film.screenshot({path:join(out,'ferry.png')});
+      await turn('对岑九说：这石头怎么办');
+      await film.getByRole('button',{name:'渡口落石',exact:true}).click();
+      await film.getByText('你问过落石挡道的事。',{exact:true}).waitFor();
+      await take('remembered-exchange');
+      await scene.getByRole('button',{name:'观',exact:true}).click();
+      await scene.getByRole('button',{name:'调息一刻',exact:true}).click();
+      const before=Number(await scene.getAttribute('data-revision'));
+      await film.getByTestId('p2-submit-action').click();
+      await scene.locator('xpath=self::*[@data-revision="'+(before+1)+'"]').waitFor();
+      await take('breathing');await film.screenshot({path:join(out,'body.png')});
+      await scene.getByRole('button',{name:'游',exact:true}).click();
+      await turn('去望气台');await take('lookout');await film.screenshot({path:join(out,'lookout.png')});
+      await turn('观察落石堵渡');await turn('细察落石堵渡');
+      await turn('去芦花渡');await suggestion('quest');
+      await turn('去望气台');await turn('去折桂坪');
+      const beforeArt=await request(game+'/view');
+      await chooseArt(film,'afterlight');await take('ridge-afterlight');
+      await chooseArt(film,'fidelity');await take('ridge');
+      assert.deepEqual(await request(game+'/view'),beforeArt);
+      await film.screenshot({path:join(out,'ridge.png')});
+      await scene.getByRole('button',{name:'打开行旅卷宗'}).click();
+      const dialog=film.getByRole('dialog');
+      const download=film.waitForEvent('download');
+      await dialog.getByRole('button',{name:'导出全卷'}).click();
+      await (await download).saveAs(join(out,'folio.json'));
+      assert.equal(await dialog.locator('article').count(),beforeArt.revision);
+      await film.screenshot({path:join(out,'folio.png')});
+      await film.keyboard.press('Escape');
+    } else if(route==='combat'){
       await take('alternate-save-arrival');
       await turn('对岑九说：这石头怎么办');
       await suggestion('acquire_item');await take('ward-acquired');

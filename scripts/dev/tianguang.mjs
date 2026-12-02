@@ -19,12 +19,13 @@ function run(file, args, extra = {}) {
   return job.stdout?.trim() ?? '';
 }
 
+const r3 = process.argv.includes('--r3');
 const verify = process.argv[2] === '--verify';
 const qa = verify || process.argv[2] === '--qa-host';
-const webPort = qa ? '15179' : '15180';
-const apiPort = qa ? '18749' : '18750';
-const name = qa ? 'jx-fidelity-qa-' + randomBytes(6).toString('hex') : 'jx-closeout-dev-pg';
-const stage = qa ? 'r2-fidelity-qa' : 'r2-closeout-dev';
+const webPort = r3 ? '15181' : qa ? '15179' : '15180';
+const apiPort = r3 ? '18751' : qa ? '18749' : '18750';
+const name = r3 ? 'jx-r3-world-dev-pg' : qa ? 'jx-fidelity-qa-' + randomBytes(6).toString('hex') : 'jx-closeout-dev-pg';
+const stage = r3 ? 'r3-world-dev' : qa ? 'r2-fidelity-qa' : 'r2-closeout-dev';
 const label = 'org.jiuxiao.stage';
 const exists = run('docker', ['ps', '-aq', '--filter', 'name=^/' + name + '$']);
 if (!exists) {
@@ -51,7 +52,7 @@ run(process.execPath, [pnpm, '--filter', '@jiuxiao/db', 'db:migrate'], { stdio: 
 const origin = 'http://127.0.0.1:'+webPort;
 const apiOrigin = 'http://127.0.0.1:'+apiPort;
 const api = spawn(process.execPath, ['apps/api/dist/index.js'], { ...options, stdio: 'inherit', env: {
-  ...env, NODE_ENV: 'test', API_HOST: '127.0.0.1', API_PORT: apiPort, AUTH_ENABLED: 'true',
+  ...env, JIUXIAO_R3_WORLD: r3 ? 'true' : 'false', NODE_ENV: 'test', API_HOST: '127.0.0.1', API_PORT: apiPort, AUTH_ENABLED: 'true',
   STORY_ARCHIVE_ENABLED:'true', AUTH_PUBLIC_ORIGIN: origin, AUTH_SECRET: randomBytes(32).toString('hex'), DATABASE_URL: database,
   AUTH_MAIL_FROM: 'r2@example.invalid', AUTH_MAILER: 'smtp', SMTP_URL: 'smtp://127.0.0.1:1',
   TURN_RULES_MODULE: join(root, 'apps/api/dist/services/p1-prologue-plugin.js'), JIUXIAO_PROLOGUE_V11_REVIEW: 'true',
@@ -70,9 +71,9 @@ async function ready(url, child) {
 try {
   await ready(apiOrigin + '/ready', api);
   web = spawn(process.execPath, ['node_modules/vite/bin/vite.js','--host','127.0.0.1','--port',webPort,'--strictPort'],
-    { ...options, cwd: join(root,'apps/web'), stdio: 'inherit', env: { ...env, VITE_JX_TIANGUANG:'1', JIUXIAO_API_TARGET: apiOrigin } });
+    { ...options, cwd: join(root,'apps/web'), stdio: 'inherit', env: { ...env, VITE_JX_R3_WORLD:r3?'1':'0', VITE_JX_TIANGUANG:'1', JIUXIAO_API_TARGET: apiOrigin } });
   await ready(origin + '/api/auth/providers', web);
-  console.log('R2 local playtest: ' + origin + '/new?scene.tianguang=1');
+  console.log((r3?'R3':'R2')+' local playtest: ' + origin + '/new?scene.tianguang=1');
   const exits=[once(api,'exit'),once(web,'exit')];
   if (verify) {
     const entry = process.argv[4] === '--media' ? 'tianguang-media.mjs' : 'tianguang-journey.mjs';
