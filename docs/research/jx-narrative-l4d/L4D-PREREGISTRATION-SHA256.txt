@@ -1,0 +1,8 @@
+L4D-PREREG-v3.3
+path: docs/research/jx-narrative-l4d/L4D-PREREGISTRATION.md
+sha256: 9de0908eb70c98732caf9aa5d34927c966d71538de958c8e8f21a422a23364a0
+bytes: 23252
+previous: L4D-PREREG-v3 cbcc8b265e73542a7349a5ded47765614e05a071343065bac0c2edb7e188bc00
+v2-archive: docs/research/jx-narrative-l4d/L4D-PREREGISTRATION-V2-ARCHIVE.md
+revision: docs/research/jx-narrative-l4d/L4D-PREREGISTRATION-REVISION.md
+note: v3.3 stops Gemini formal calls and adopts DeepSeek V4 Pro as same-family semantic auditor with mandatory non-DeepSeek external fact review; no formal data existed at revision time.

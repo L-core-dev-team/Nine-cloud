@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "jx-narrative-l4d-model-candidates-v3",
+  "status": "CANDIDATE_FOR_CAPABILITY_ADMISSION",
+  "currency": "CNY",
+  "fx": {
+    "usdCny": 6.708,
+    "verifiedOn": "2026-11-30",
+    "note": "Public mid-market reference; provider billing currency and card FX may differ."
+  },
+  "selectionPolicy": {
+    "M1": "cheapest currently listed OpenAI text model that passes the minimum capability admission; not a Claude substitute and not a frontier-equivalence claim.",
+    "M2": "DeepSeek Flash is the primary product generation model; DeepSeek has no amount cap in this round, but every batch still has a call cap and a stop condition.",
+    "auditor": "DeepSeek V4 Pro (deepseek-v4-pro, official API, OpenAI-compatible chat, thinking enabled, JSON Output) replaces Gemini after the Google location block. This is a same-provider/same-family auditor, not a cross-family independent audit. A non-DeepSeek external fact review remains required before any literature adoption claim."
+  },
+  "models": [
+    {
+      "id": "openai-gpt-6-luna",
+      "slot": "M1",
+      "family": "openai",
+      "provider": "openai",
+      "protocol": "openai-chat",
+      "baseUrl": "https://api.openai.com/v1",
+      "keyEnv": "NARRATIVE_KEY_L4D_M1",
+      "model": "gpt-6-luna",
+      "modelVersion": "gpt-6-luna",
+      "servedModel": "gpt-6-luna",
+      "reasoning": "none",
+      "budget": {
+        "maxCny": 5,
+        "maxCalls": null,
+        "unlimited": false
+      },
+      "price": {
+        "inputCnyPerMTok": 0.6708,
+        "outputCnyPerMTok": 3.354,
+        "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+        "verifiedOn": "2026-11-30"
+      },
+      "priceEvidence": {
+        "usdInputPerMTok": 0.1,
+        "usdOutputPerMTok": 0.5,
+        "cachedInput": "not frozen; no cache discount assumed",
+        "note": "Standard rate used. Flex is cheaper (USD 0.05/0.25) but changes the serving mode; it is not mixed into this experiment without a separate pre-registration."
+      }
+    },
+    {
+      "id": "deepseek-flash",
+      "slot": "M2",
+      "family": "deepseek",
+      "provider": "deepseek",
+      "protocol": "openai-chat",
+      "baseUrl": "https://api.deepseek.com",
+      "keyEnv": "NARRATIVE_KEY_L4D_M2",
+      "model": "deepseek-flash",
+      "modelVersion": "DeepSeek-V4.1-Flash-1017",
+      "servedModel": "DeepSeek-V4.1-Flash-1017",
+      "thinking": "enabled",
+      "budget": {
+        "maxCny": null,
+        "maxCalls": null,
+        "unlimited": true
+      },
+      "price": {
+        "inputCnyPerMTok": 2.0124,
+        "outputCnyPerMTok": 8.0496,
+        "cachedInputCnyPerMTok": 0.040248,
+        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing/",
+        "verifiedOn": "2026-11-30"
+      },
+      "priceEvidence": {
+        "usdInputPeakPerMTok": 0.3,
+        "usdOutputPeakPerMTok": 1.2,
+        "usdCacheHitPeakPerMTok": 0.006,
+        "offPeakUsdInputPerMTok": 0.15,
+        "offPeakUsdOutputPerMTok": 0.6,
+        "note": "Peak price used for every budget estimate. Off-peak is not assumed."
+      }
+    }
+  ],
+  "alternatives": [
+    {
+      "model": "gpt-5.6-luna",
+      "provider": "openai",
+      "status": "NOT_SELECTED_MORE_EXPENSIVE",
+      "usdInputPerMTok": 0.2,
+      "usdOutputPerMTok": 1.2,
+      "sourceUrl": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "model": "gpt-5.4-nano",
+      "provider": "openai",
+      "status": "NOT_SELECTED_MORE_EXPENSIVE",
+      "usdInputPerMTok": 0.2,
+      "usdOutputPerMTok": 1.25,
+      "sourceUrl": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "provider": "openai",
+      "status": "NOT_SELECTED_MORE_EXPENSIVE",
+      "usdInputPerMTok": 0.5,
+      "usdOutputPerMTok": 2.5,
+      "sourceUrl": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "provider": "deepseek",
+      "status": "SELECTED_AS_SAME_FAMILY_AUDITOR_WITH_EXTERNAL_FACT_REVIEW",
+      "family": "deepseek",
+      "usdInputPeakPerMTok": 1.32,
+      "usdOutputPeakPerMTok": 3.96,
+      "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "note": "Selected semantic auditor in L4d.6. Same family as Flash; never treated as cross-family generalization evidence."
+    }
+  ],
+  "rejected": [
+    {
+      "model": "gpt-6.2-astra",
+      "reason": "High-cost model; not the lowest-cost cross-model reference."
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "reason": "Higher cost than gpt-6-luna for the reference role."
+    },
+    {
+      "model": "claude-opus-5-5",
+      "reason": "No Anthropic API key is available; removed from this round rather than simulated."
+    }
+  ]
+}

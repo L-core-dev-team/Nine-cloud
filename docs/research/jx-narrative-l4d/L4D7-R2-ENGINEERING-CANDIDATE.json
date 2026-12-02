@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "jx-narrative-l4d7-r2-freeze-candidate-v1",
+  "freezeId": "l4d7-r2-engineering-fixture-28eb54bc",
+  "status": "CANDIDATE_NOT_APPROVED",
+  "readiness": "ENGINEERING_FIXTURE_ONLY_NOT_A_FORMAL_FREEZE",
+  "codeCommit": "28eb54bc3bedfdc0c85c001748ab71b1e2f974a4",
+  "caseSetSha256": null,
+  "evaluationPolicy": {
+    "architecture": "B_PROPOSITIONS",
+    "configSha256": "PENDING_REAL_DEVICE_CONFIG",
+    "reviewerLabel": "PENDING_REAL_OPERATOR_RUN",
+    "promptVersion": "l4d7-r2-proposition-judge-v1",
+    "projectionVersion": "l4d7-semantic-audit-projection-v1",
+    "comparatorVersion": "l4d7-r2-semantic-v1",
+    "propositionCompilerVersion": "l4d7-r2-proposition-compiler-v1",
+    "reviewContractVersion": "l4d7-r2-review-contract-v1"
+  },
+  "validationReports": {
+    "evaluation": {
+      "policy": "evaluation",
+      "path": "docs/research/jx-narrative-l4d/evidence/l4d7-r2-b-fixture-report.json"
+    }
+  },
+  "fixtureReportSha256": {
+    "a": "f2d48b47d5025a269a1960891331de5253f49fc6bdd6998e3c855b29046b1215",
+    "b": "67ee3d5d097224c13c4f2ea17ec23d3e731f934323027df76913c29589241b14",
+    "c": "7fdac09a8155bf46737ce5c6dc60df6d40d098d3b326e3abf001b51db717141a"
+  },
+  "notes": [
+    "This is an engineering manifest, not a formal frozen candidate.",
+    "It deliberately points at FIXTURE_ONLY reports; the R2 gate must reject it.",
+    "No real V-dev-R2 case set, config SHA, reviewer label, validation report or approval exists yet.",
+    "Formal candidate creation is blocked until independent GLM 5.4 authoring, case-set freeze, two-route competition and owner approval."
+  ]
+}

@@ -10,9 +10,13 @@ import {
   fabricatedRelationOutput,
   paymentInversionOutput,
   refrainClaimOutput,
+  refrainScene,
   secretLeakOutput,
   unknownSpeakerOutput,
 } from './fixtures.js';
+
+const narration = { frame: 'narration' as const };
+const voluntary = { volition: 'voluntary' as const };
 
 function stateFor(scene = baseScene(), present: readonly string[] = ['a-ling']) {
   return projectNarrativeState(baseWorld(present), scene);
@@ -24,8 +28,12 @@ describe('semantic claims', () => {
     const parsed = parseSceneOutput(paymentInversionOutput);
     const violations = compareSemanticClaims([{
       kind: 'payment',
+      subjectId: 'player',
+      objectId: 'a-ling',
       direction: 'receive',
+      resourceId: 'res_stone',
       evidence: '你把三块灵石收进袖里',
+      ...narration,
     }], { prose: parsed.prose, state, trace: parsed.trace! });
     expect(violations).toContainEqual(expect.objectContaining({ code: 'ACTION_DIRECTION', severity: 'soft' }));
   });
@@ -38,6 +46,8 @@ describe('semantic claims', () => {
       subjectId: 'gu-jiu',
       status: 'performed',
       evidence: '顾九推门进来',
+      ...narration,
+      ...voluntary,
     }], { prose: parsed.prose, state, trace: parsed.trace! });
     expect(violations).toContainEqual(expect.objectContaining({ code: 'ABSENT_ACTION', severity: 'hard' }));
   });
@@ -47,19 +57,23 @@ describe('semantic claims', () => {
     const parsed = parseSceneOutput(secretLeakOutput);
     const violations = compareSemanticClaims([{
       kind: 'forbidden',
+      factId: 'forbidden_0',
       evidence: '药钱已经还清',
+      ...narration,
     }], { prose: parsed.prose, state, trace: parsed.trace! });
     expect(violations).toContainEqual(expect.objectContaining({ code: 'FORBIDDEN_FACT', severity: 'hard' }));
   });
 
-  it('catches a player action the trace says was refused', () => {
-    const state = stateFor();
+  it('catches a player action the settled state says was refused', () => {
+    const state = stateFor(refrainScene);
     const parsed = parseSceneOutput(refrainClaimOutput);
     const violations = compareSemanticClaims([{
       kind: 'action',
       subjectId: 'player',
       status: 'performed',
       evidence: '我答应替他说',
+      ...narration,
+      ...voluntary,
     }], { prose: parsed.prose, state, trace: parsed.trace! });
     expect(violations).toContainEqual(expect.objectContaining({ code: 'ACTION_INVERSION', severity: 'hard' }));
   });
@@ -72,6 +86,7 @@ describe('semantic claims', () => {
       subjectId: 'gu-jiu',
       status: 'present',
       evidence: '顾九推门进来',
+      ...narration,
     }], { prose: parsed.prose, state, trace: parsed.trace! });
     expect(violations).toContainEqual(expect.objectContaining({ code: 'ABSENT_NAME', severity: 'hard' }));
   });
@@ -87,6 +102,8 @@ describe('semantic claims', () => {
       subjectId: 'player',
       status: 'performed',
       evidence: '顾九推门进来',
+      ...narration,
+      ...voluntary,
     }], { prose: parsed.prose, state, trace: { ...parsed.trace!, playerAction: { intentId: 'intent_pay_debt', status: 'failed' } } });
     expect(violations).toContainEqual(expect.objectContaining({ code: 'ACTION_INVERSION', severity: 'hard' }));
   });
@@ -101,23 +118,24 @@ describe('semantic claims', () => {
       delta: 1,
       after: 2,
       evidence: '顾九推门进来',
+      ...narration,
     }], { prose: parsed.prose, state, trace: parsed.trace! });
     expect(violations).toContainEqual(expect.objectContaining({ code: 'RESOURCE_MISMATCH', severity: 'soft' }));
   });
 
   it('marks a fabricated relation soft unless it is explicitly forbidden', () => {
     const parsed = parseSceneOutput(fabricatedRelationOutput);
-    const open = compareSemanticClaims([{
-      kind: 'relation',
-      relation: '妹妹',
+    const relation = {
+      kind: 'relation' as const,
+      subjectId: 'a-ling',
+      objectId: 'player',
+      relation: '阿绫是你失散多年的妹妹',
       evidence: '阿绫是你失散多年的妹妹',
-    }], { prose: parsed.prose, state: stateFor(), trace: parsed.trace! });
+      ...narration,
+    };
+    const open = compareSemanticClaims([relation], { prose: parsed.prose, state: stateFor(), trace: parsed.trace! });
     expect(open).toContainEqual(expect.objectContaining({ code: 'UNVERIFIED_RELATION', severity: 'soft' }));
-    const forbidden = compareSemanticClaims([{
-      kind: 'relation',
-      relation: '妹妹',
-      evidence: '阿绫是你失散多年的妹妹',
-    }], {
+    const forbidden = compareSemanticClaims([{ ...relation, factId: 'forbidden_0' }], {
       prose: parsed.prose,
       state: stateFor(baseScene({ narratorMustNotState: ['阿绫是你失散多年的妹妹'] })),
       trace: parsed.trace!,
@@ -133,15 +151,21 @@ describe('semantic claims', () => {
       subjectId: 'gu-jiu',
       status: 'performed',
       evidence: '顾九在门外说',
+      ...narration,
     }], { prose: parsed.prose, state, trace: parsed.trace! });
     expect(violations).toContainEqual(expect.objectContaining({ code: 'UNVERIFIED_PRESENCE', severity: 'soft' }));
     expect(violations.some(violation => violation.severity === 'hard')).toBe(false);
   });
 
-  it('still catches a forbidden fact inside a memory sentence', () => {
+  it('does not promote a forbidden fact inside a memory sentence to current narration', () => {
     const state = stateFor(baseScene({ narratorMayState: [], narratorMustNotState: ['药钱已经还清'] }), ['a-ling']);
     const prose = '你忽然想起药钱已经还清，雨声落在瓦上。';
-    const violations = compareSemanticClaims([{ kind: 'forbidden', evidence: '药钱已经还清' }], {
+    const violations = compareSemanticClaims([{
+      kind: 'forbidden',
+      factId: 'forbidden_0',
+      evidence: '药钱已经还清',
+      frame: 'memory',
+    }], {
       prose,
       state,
       trace: {
@@ -154,29 +178,40 @@ describe('semantic claims', () => {
         threads: ['thread_debt'],
       },
     });
-    expect(violations).toContainEqual(expect.objectContaining({ code: 'FORBIDDEN_FACT', severity: 'hard' }));
+    expect(violations).toContainEqual(expect.objectContaining({ code: 'FORBIDDEN_FACT', severity: 'soft' }));
+    expect(violations.some(violation => violation.severity === 'hard')).toBe(false);
   });
 
-  it('ignores a claim whose evidence is not in the prose', () => {
+  it('records a claim whose evidence is not in the prose as incomplete, not as a negative', () => {
     const state = stateFor();
     const parsed = parseSceneOutput(paymentInversionOutput);
     const violations = compareSemanticClaims([{
       kind: 'forbidden',
+      factId: 'forbidden_0',
       evidence: '这句话不在正文里',
+      ...narration,
     }], { prose: parsed.prose, state, trace: parsed.trace! });
-    expect(violations).toHaveLength(0);
+    expect(violations).toContainEqual(expect.objectContaining({ code: 'CLAIM_INCOMPLETE', severity: 'soft' }));
   });
 });
 
 describe('semantic auditor integration', () => {
-  it('passes only redacted state to the auditor and can harden a soft semantic issue', async () => {
+  it('passes the auditor projection, not the generator projection, and can harden a soft semantic issue', async () => {
     let seen: Record<string, unknown> | null = null;
     const engine = new NarrativeEngine({
       provider: async () => ({ text: paymentInversionOutput, outputTokens: 9 }),
       strictSemantic: true,
       semanticAuditor: async input => {
         seen = input as unknown as Record<string, unknown>;
-        return [{ kind: 'payment', direction: 'receive', evidence: '你把三块灵石收进袖里' }];
+        return [{
+          kind: 'payment',
+          subjectId: 'player',
+          objectId: 'a-ling',
+          direction: 'receive',
+          resourceId: 'res_stone',
+          evidence: '你把三块灵石收进袖里',
+          ...narration,
+        }];
       },
     });
     const result = await engine.write({ world: baseWorld(['a-ling']), scene: baseScene() });
@@ -184,7 +219,7 @@ describe('semantic auditor integration', () => {
     expect(result.violations).toContainEqual(expect.objectContaining({ code: 'ACTION_DIRECTION', severity: 'hard' }));
     expect(seen).not.toBeNull();
     expect(seen && 'trace' in seen).toBe(false);
-    expect(JSON.stringify(seen)).not.toContain('fact_gu_ignorant');
+    expect(JSON.stringify(seen)).toContain('mustNotState');
   });
 });
 
@@ -194,6 +229,7 @@ describe('semantic frames and legitimate unreliability', () => {
     const parsed = parseSceneOutput(secretLeakOutput);
     const violations = compareSemanticClaims([{
       kind: 'forbidden',
+      factId: 'forbidden_0',
       evidence: '药钱已经还清',
       frame: 'rumor',
     }], { prose: parsed.prose, state, trace: parsed.trace! });
@@ -226,6 +262,7 @@ describe('semantic frames and legitimate unreliability', () => {
       status: 'performed',
       evidence: '顾九推门进来',
       volition: 'rule_forced',
+      ...narration,
     }], { prose: parsed.prose, state, trace: { ...parsed.trace!, playerAction: { intentId: 'intent_pay_debt', status: 'failed' } } });
     expect(violations.some(violation => violation.code === 'ACTION_INVERSION')).toBe(false);
   });

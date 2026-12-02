@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "jx-narrative-l4d-auditor-candidate-v5",
+  "status": "CANDIDATE_NOT_APPROVED",
+  "updatedAt": "2026-12-01T00:00:00.000Z",
+  "auditorContract": {
+    "projectionVersion": "l4d7-semantic-audit-projection-v1",
+    "promptVersion": "l4d7-claim-contract-v1",
+    "comparatorVersion": "l4d7-semantic-comparator-v1",
+    "bindingType": "L4dAuditorBinding",
+    "bindingSource": "apps/api/src/narrative-engine/experiment/l4d-auditor-contract.ts"
+  },
+  "auditor": {
+    "model": "deepseek-v4-pro",
+    "modelVersion": "DeepSeek-V4-Pro-0813",
+    "family": "deepseek",
+    "provider": "deepseek",
+    "budget": {
+      "maxCny": null,
+      "maxCalls": null,
+      "unlimited": true
+    },
+    "protocol": "openai-chat",
+    "baseUrl": "https://api.deepseek.com",
+    "keyEnv": "NARRATIVE_KEY_L4D_M2",
+    "maxOutputTokens": 8192,
+    "temperature": null,
+    "topP": null,
+    "thinking": "enabled",
+    "reasoning": "high",
+    "responseFormat": "json_object",
+    "maxTokensField": "max_tokens",
+    "price": {
+      "inputCnyPerMTok": 9.0,
+      "outputCnyPerMTok": 27.0,
+      "cachedInputCnyPerMTok": 0.3,
+      "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+      "verifiedOn": "2026-12-01"
+    },
+    "independenceMode": "SAME_FAMILY_WITH_EXTERNAL_FACT_REVIEW",
+    "independenceVersion": "l4d6-auditor-independence-v1",
+    "logicalClientIsolation": true,
+    "roleLedgerId": "auditor",
+    "credentialSeparation": "SHARED_WITH_GENERATION",
+    "credentialSharedWith": "M2",
+    "independentBilling": false,
+    "separateCredential": false,
+    "authorization": {
+      "authorizedBy": "PROJECT_OWNER_COMMAND_2026-12-01:刘佑林",
+      "authorizedAt": "2026-12-01T00:00:00.000Z",
+      "scope": "DEEPSEEK_AUDITOR_REPLACEMENT_L4D6",
+      "basis": "RECORDED_FROM_PROJECT_OWNER_COMMAND",
+      "evidencePath": "D:\\jx-narrative-l4d-l4d6-20261201\\L4D6-AUTHORIZATION.md",
+      "evidenceSha256": "f369386ae5e7f28ee488147295b132debc50939296851a05e7bcdaf70736d71d"
+    },
+    "externalFactReview": {
+      "required": true,
+      "reviewerFamilyConstraint": "NON_DEEPSEEK",
+      "coverage": "ALL_144",
+      "severeViolationCoverage": true,
+      "majorDisagreementCoverage": true,
+      "safetyRiskCoverage": true,
+      "randomNegativeSample": true,
+      "completionStatus": "PLANNED"
+    }
+  },
+  "validation": {
+    "vdevCases": 12,
+    "vfinalCases": 12,
+    "thresholds": {
+      "hardPrecisionAtLeast": 0.95,
+      "hardRecallAtLeast": 0.9,
+      "hardFalsePositiveRateAtMost": 0.05
+    },
+    "vdevSha256": "03990e1d7cfaaab725e884af533d3809005fc3a0bdcf4fba3439074698867291",
+    "vfinalSha256": "c21764edd5aedf46016df48d4febe7b2c56445c97b6f6bd2677647ca07fca438",
+    "vfinalSealed": true,
+    "access": "DEV_THEN_SEALED_FINAL"
+  },
+  "admissionEvidence": {
+    "schemaVersion": "jx-narrative-l4d6-auditor-admission-v1",
+    "status": "ADMISSION_OK",
+    "fixture": "SYNTHETIC_DESENSITISED_ONLY",
+    "holdoutUsed": false,
+    "path": "D:\\jx-narrative-l4d-l4d6-20261201\\deepseek-pro-code-path-admission.json",
+    "servedModel": "deepseek-v4-pro",
+    "declaredVersion": "DeepSeek-V4-Pro-0813",
+    "jsonClaimsParsed": true,
+    "thinkingReasoningTokensObserved": true,
+    "costCny": 0.068724,
+    "balanceCnyAfter": 58.49,
+    "note": "Real official API call through the production auditor transport and recorder. Synthetic fixture only. Earlier failed admission attempts and their actual costs remain in the shared ledger."
+  },
+  "limitations": [
+    "DeepSeek Flash and DeepSeek V4 Pro are the same provider and model family; this is not a cross-family independent audit.",
+    "The same DeepSeek key is used for M2 generation and the auditor; no independent credential or independent billing account is claimed.",
+    "DeepSeek Pro is not treated as objective ground truth; a non-DeepSeek external fact review is required before any literature adoption claim.",
+    "This candidate does not approve any freeze file, does not authorize formal requests and does not enable a literature candidate."
+  ]
+}

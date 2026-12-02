@@ -1,0 +1,187 @@
+{
+  "templateStatus": "NOT_RUNNABLE_TEMPLATE — copy to a private path, replace every <...>, obtain independent approval, then pin its SHA",
+  "schemaVersion": "jx-narrative-l4d-freeze-v4",
+  "status": "DRAFT_TEMPLATE",
+  "freezeId": "l4d6-formal-24-template",
+  "frozenAt": "<ISO-8601-UTC>",
+  "operator": "<independent-operator>",
+  "approvedBy": "<independent-approver-not-operator>",
+  "approvedAt": "<ISO-8601-UTC>",
+  "runMode": "MAIN",
+  "experimentKind": "FORMAL_24",
+  "tasksetId": "l4d2-formal-24",
+  "tasksetFileSha256": "d62c2388e241bb169dde43f43f5901695779c64b3a6f15048ce9cd4cbd19fa15",
+  "tasksetCanonicalSha256": "e844b82bc368c05a93c1ce15633b83c4c4b610cb8f5804c53942339302a39af8",
+  "tasksetManifestSha256": "796aa722a3d7707f91d858e87e720050bffc45f2608adb936ee956361540914d",
+  "tasksetTaskCount": 24,
+  "tasksetDisclosure": "PRIVATE",
+  "adoptionEligible": true,
+  "evidenceTier": "SAME_FAMILY_SEMANTIC_PLUS_EXTERNAL_FACT_REVIEW",
+  "adoptionCondition": "EXTERNAL_FACT_REVIEW_REQUIRED",
+  "code": {
+    "commit": "<FULL_40_HEX_FINAL_CODE_COMMIT>",
+    "branch": "narrative/jx-narrative-l4d",
+    "worktreeCleanRequired": true,
+    "promptTemplatePath": "apps/api/src/narrative-engine/prompt.ts",
+    "promptTemplateSha256": "<sha256 of prompt.ts>",
+    "runnerSourcePaths": [
+      "apps/api/src/narrative-engine/prompt.ts",
+      "apps/api/src/narrative-engine/semantic.ts",
+      "apps/api/src/narrative-engine/engine.ts",
+      "apps/api/src/narrative-engine/experiment/l4d-contract.ts",
+      "apps/api/src/narrative-engine/experiment/l4d-recording.ts",
+      "apps/api/src/narrative-engine/experiment/l4d-spend-ledger.ts",
+      "apps/api/src/narrative-engine/experiment/l4d-runner.ts",
+      "apps/api/src/narrative-engine/experiment/l4d-freeze.ts",
+      "apps/api/src/narrative-engine/experiment/l4d-gate.ts",
+      "apps/api/src/narrative-engine/experiment/l4d-semantic-auditor.ts",
+      "apps/api/src/narrative-engine/experiment/l4d-call-state.ts",
+      "apps/api/scripts/narrative-engine/l4d-audit.ts",
+      "apps/api/scripts/narrative-engine/l4d-run.ts",
+      "packages/domain/src/provider-http.ts",
+      "packages/domain/src/provider-protocol.ts"
+    ],
+    "runnerSourceSha256": "<sha256 of path:sha rows>"
+  },
+  "preregistration": {
+    "path": "docs/research/jx-narrative-l4d/L4D-PREREGISTRATION.md",
+    "sha256": "<sha256 of L4D-PREREGISTRATION.md>",
+    "version": "L4D-PREREG-v3.3"
+  },
+  "models": [
+    {
+      "slot": "M1",
+      "id": "openai-gpt-6-luna",
+      "family": "openai",
+      "provider": "openai",
+      "budget": { "maxCny": 5, "maxCalls": null, "unlimited": false },
+      "protocol": "openai-chat",
+      "baseUrl": "https://api.openai.com/v1",
+      "keyEnv": "NARRATIVE_KEY_L4D_M1",
+      "model": "gpt-6-luna",
+      "modelVersion": "gpt-6-luna",
+      "servedModel": "gpt-6-luna",
+      "temperature": null,
+      "topP": null,
+      "reasoning": "none",
+      "price": {
+        "inputCnyPerMTok": 0.6708,
+        "outputCnyPerMTok": 3.354,
+        "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+        "verifiedOn": "2026-11-30"
+      }
+    },
+    {
+      "slot": "M2",
+      "id": "deepseek-flash",
+      "family": "deepseek",
+      "provider": "deepseek",
+      "budget": { "maxCny": null, "maxCalls": null, "unlimited": true },
+      "protocol": "openai-chat",
+      "baseUrl": "https://api.deepseek.com",
+      "keyEnv": "NARRATIVE_KEY_L4D_M2",
+      "model": "deepseek-flash",
+      "modelVersion": "DeepSeek-V4.1-Flash-1017",
+      "servedModel": "DeepSeek-V4.1-Flash-1017",
+      "temperature": null,
+      "topP": null,
+      "thinking": "enabled",
+      "price": {
+        "inputCnyPerMTok": 2.0124,
+        "outputCnyPerMTok": 8.0496,
+        "cachedInputCnyPerMTok": 0.040248,
+        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing/",
+        "verifiedOn": "2026-11-30"
+      }
+    }
+  ],
+  "auditor": {
+    "model": "deepseek-v4-pro",
+    "modelVersion": "DeepSeek-V4-Pro-0813",
+    "family": "deepseek",
+    "provider": "deepseek",
+    "budget": { "maxCny": null, "maxCalls": null, "unlimited": true },
+    "protocol": "openai-chat",
+    "baseUrl": "https://api.deepseek.com",
+    "keyEnv": "NARRATIVE_KEY_L4D_M2",
+    "maxOutputTokens": 8192,
+    "temperature": null,
+    "topP": null,
+    "thinking": "enabled",
+    "reasoning": "high",
+    "responseFormat": "json_object",
+    "maxTokensField": "max_tokens",
+    "price": {
+      "inputCnyPerMTok": 9.0,
+      "outputCnyPerMTok": 27.0,
+      "cachedInputCnyPerMTok": 0.3,
+      "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+      "verifiedOn": "2026-12-01"
+    },
+    "independenceMode": "SAME_FAMILY_WITH_EXTERNAL_FACT_REVIEW",
+    "independenceVersion": "l4d6-auditor-independence-v1",
+    "logicalClientIsolation": true,
+    "roleLedgerId": "auditor",
+    "credentialSeparation": "SHARED_WITH_GENERATION",
+    "credentialSharedWith": "M2",
+    "independentBilling": false,
+    "separateCredential": false,
+    "authorization": {
+      "authorizedBy": "<project-owner-command-reference>",
+      "authorizedAt": "<ISO-8601-UTC>",
+      "scope": "DEEPSEEK_AUDITOR_REPLACEMENT_L4D6",
+      "basis": "RECORDED_FROM_PROJECT_OWNER_COMMAND",
+      "evidencePath": "<private-authorization-evidence-path>",
+      "evidenceSha256": "<sha256>"
+    },
+    "externalFactReview": {
+      "required": true,
+      "reviewerFamilyConstraint": "NON_DEEPSEEK",
+      "coverage": "ALL_144",
+      "severeViolationCoverage": true,
+      "majorDisagreementCoverage": true,
+      "safetyRiskCoverage": true,
+      "randomNegativeSample": true,
+      "completionStatus": "PLANNED"
+    }
+  },
+  "arms": ["A", "B", "C"],
+  "samples": 1,
+  "seed": 20261130,
+  "maxOutputTokens": 8192,
+  "maxPromptChars": 80000,
+  "budget": {
+    "currency": "CNY",
+    "totalCny": null,
+    "totalUnlimited": true,
+    "generationCny": null,
+    "runtimeAuditCny": 20,
+    "evaluationAuditCny": 30,
+    "providers": {
+      "openai": { "maxCny": 5, "maxCalls": null, "unlimited": false },
+      "deepseek": { "maxCny": null, "maxCalls": null, "unlimited": true },
+      "google": { "maxCny": 5, "maxCalls": null, "unlimited": false }
+    },
+    "maxCalls": {
+      "total": 660,
+      "generation": 300,
+      "runtimeAudit": 180,
+      "evaluationAudit": 180
+    }
+  },
+  "plan": {
+    "mainGenerations": 144,
+    "maxRepairs": 144,
+    "runtimeAuditCallsEstimate": 96,
+    "evaluationAuditCalls": 144
+  },
+  "auditorValidation": {
+    "vdevSha256": "03990e1d7cfaaab725e884af533d3809005fc3a0bdcf4fba3439074698867291",
+    "vdevCases": 12,
+    "vfinalSha256": "c21764edd5aedf46016df48d4febe7b2c56445c97b6f6bd2677647ca07fca438",
+    "vfinalCases": 12,
+    "vfinalSealed": true,
+    "access": "DEV_THEN_SEALED_FINAL"
+  },
+  "note": "Template only. No task text, labels, keys or secrets. Same-family auditor mode requires a real project-owner command reference, external fact-review plan, and independent approval before a freeze SHA can be pinned. It must not be described as cross-family independent review."
+}

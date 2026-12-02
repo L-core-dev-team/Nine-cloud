@@ -53,7 +53,7 @@ export function buildLiteraryPrompt({ state, memory, sceneType, task, director }
   lines.push('');
   lines.push('【资源】');
   lines.push(state.resources.length
-    ? state.resources.map(line => `${line.label}：${line.before}${line.unit} ${line.delta >= 0 ? '+' : ''}${line.delta} = ${line.after}${line.unit}`).join('\n')
+    ? state.resources.map(line => `· ${line.label}（${line.id}）：${line.before}${line.unit} ${line.delta >= 0 ? '+' : ''}${line.delta} = ${line.after}${line.unit}`).join('\n')
     : '（这一场没有资源变化）');
   if (director) {
     lines.push('');
@@ -126,6 +126,8 @@ export function buildLiteraryPrompt({ state, memory, sceneType, task, director }
   lines.push('先写正文，放在 <prose> 与 </prose> 之间；再写一个短 trace，放在 <trace> 与 </trace> 之间。');
   lines.push('trace 只记录这一场实际用到的状态，不写解释：');
   lines.push('{"present":["在场角色 id"],"mentionedAbsent":["被提到但不在场的角色 id"],"speaking":[{"npcId":"id","mode":"truth|lie|mistake|rumor"}],"knowledgeUsed":[{"npcId":"id","factId":"事实 id","mode":"knows|believes|suspects|does_not_know|unknown"}],"playerAction":{"intentId":"意图 id","status":"completed|attempted|failed|refused|not_done","evidence":"正文中实现该行动的一句原话；refused/not_done 可留空"},"resources":[{"id":"资源 id","before":0,"delta":0,"after":0}],"threads":["线 id"]}');
+  lines.push('trace 中的 intentId 和资源 id 必须逐字使用上方方括号或全角括号内的 id；不要翻译、改写或用名称代替。');
+  lines.push('playerAction.evidence 必须逐字复制正文中连续的一整句；不能概括、改写、拼接或加省略号。先选定原句，再原样粘贴。');
   lines.push('正文里不要出现“玩家”“已结算”“回执”“场次”这类系统词；用人物会用的称呼。');
   lines.push('不要输出 JSON 以外的解释，不要在 trace 前后写注释。');
   return lines.join('\n');
@@ -144,7 +146,7 @@ function characterLine(character: PromptCharacter): string {
 
 function actionLine(action: SceneAction): string {
   const cues = action.negativeCues?.length ? `；禁止把此意图写成：${action.negativeCues.join('、')}` : '';
-  return `· ${action.summary} — ${action.mode} / ${action.status}${action.required ? '（必须实现）' : ''}${cues}`;
+  return `· [${action.intentId}] ${action.summary} — ${action.mode} / ${action.status}${action.required ? '（必须实现）' : ''}${cues}`;
 }
 
 function viewpointLabel(viewpoint: NarrativePromptState['viewpoint']): string {

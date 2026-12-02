@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { LiteraryMemory } from './memory.js';
 import { buildLiteraryPrompt } from './prompt.js';
 import { projectNarrativeState } from './project.js';
-import { projectForNarrator } from './visibility.js';
+import { projectForAuditor, projectForNarrator } from './visibility.js';
 import { baseScene, baseWorld } from './fixtures.js';
 
 describe('narrator visibility projection', () => {
@@ -66,5 +66,24 @@ describe('narrator visibility projection', () => {
     expect(projected.narrator.hiddenCharacterCount).toBe(1);
     expect(JSON.stringify(projected)).not.toContain('影卫');
     expect(JSON.stringify(projected)).not.toContain('secret_fact');
+  });
+
+  it('builds a separate auditor projection with the facts the generator must not see', () => {
+    const state = projectNarrativeState(baseWorld(['a-ling']), baseScene({
+      narratorMustNotState: ['顾九其实早已知道'],
+      withheldFactIds: ['fact_gu_ignorant'],
+    }));
+    const auditor = projectForAuditor(state);
+    const auditorText = JSON.stringify(auditor);
+    expect(auditor.projectionVersion).toBe('l4d7-semantic-audit-projection-v1');
+    expect(auditor.narrator.mustNotState).toEqual([{ id: 'forbidden_0', text: '顾九其实早已知道' }]);
+    expect(auditorText).toContain('fact_gu_ignorant');
+    expect(auditorText).not.toContain('trace');
+    expect(auditorText).not.toContain('expectedHard');
+    expect(auditorText).not.toContain('withheldCount');
+
+    const narratorText = JSON.stringify(projectForNarrator(state));
+    expect(narratorText).not.toContain('顾九其实早已知道');
+    expect(narratorText).not.toContain('fact_gu_ignorant');
   });
 });
