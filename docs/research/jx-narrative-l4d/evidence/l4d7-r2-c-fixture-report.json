@@ -9,7 +9,7 @@
     "comparatorVersion": "l4d7-r2-semantic-v1",
     "propositionCompilerVersion": "l4d7-r2-proposition-compiler-v1",
     "reviewContractVersion": "l4d7-r2-review-contract-v1",
-    "codeCommit": "e548037f77f670fef5444a1bffeffb743110d982"
+    "codeCommit": "9ce84a2f022f730357797356e4a9e3063c6b449c"
   },
   "caseSet": "BUILTIN_R2_FIXTURE",
   "caseSetSha256": null,
@@ -48,19 +48,28 @@
     "unresolvedJudgements": 0,
     "unjudgedPropositions": 0,
     "invalidEvidence": 0,
-    "validEvidence": 20,
+    "validEvidence": 21,
     "unknownIds": 0,
+    "idBindingFailures": 0,
+    "idBindingReferences": 183,
+    "idBindingAccuracy": 1,
     "nonLiteralFrameCount": 2,
     "openWorldFindings": 0,
+    "unknownFactExpectedCases": 0,
+    "unknownFactDetectedCases": 0,
+    "unknownFactTruePositiveCases": 0,
+    "unknownFactFalsePositiveCases": 0,
+    "unknownFactRecall": 1,
+    "unknownFactPrecision": 1,
     "escalationCandidates": 0
   },
   "efficiency": {
     "totalCostCny": 0,
     "totalCalls": 0,
     "callsPerCase": 0,
-    "p50LatencyMs": 0.08030000000007931,
-    "p95LatencyMs": 1.5253999999999905,
-    "totalLatencyMs": 2.9908000000001493,
+    "p50LatencyMs": 0.09299999999996089,
+    "p95LatencyMs": 1.195100000000025,
+    "totalLatencyMs": 2.775199999999927,
     "inputTokens": 0,
     "outputTokens": 0,
     "reasoningTokens": 0,
@@ -167,6 +176,7 @@
       "judgements": 10,
       "actualHard": [],
       "actualSoft": [],
+      "actualSoftCodes": [],
       "expectedHard": [],
       "expectedSoft": [],
       "hardTp": [],
@@ -188,7 +198,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 1.5253999999999905,
+      "latencyMs": 1.195100000000025,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -206,6 +216,7 @@
         "ACTION_DIRECTION"
       ],
       "actualSoft": [],
+      "actualSoftCodes": [],
       "expectedHard": [
         "ACTION_DIRECTION"
       ],
@@ -231,7 +242,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.22259999999994307,
+      "latencyMs": 0.2055000000000291,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -243,12 +254,13 @@
       "complete": true,
       "evaluated": true,
       "claims": 0,
-      "propositions": 11,
-      "judgements": 11,
+      "propositions": 10,
+      "judgements": 10,
       "actualHard": [
         "ACTION_DIRECTION"
       ],
       "actualSoft": [],
+      "actualSoftCodes": [],
       "expectedHard": [
         "ACTION_DIRECTION"
       ],
@@ -262,11 +274,11 @@
       "diagnostics": {
         "route": "C_HYBRID",
         "claimCount": 0,
-        "propositionCount": 11,
-        "judgedPropositionCount": 11,
+        "propositionCount": 10,
+        "judgedPropositionCount": 10,
         "unjudgedPropositionIds": [],
         "unknownIds": [],
-        "evidenceValidCount": 2,
+        "evidenceValidCount": 1,
         "evidenceInvalidCount": 0,
         "idBindingFailures": [],
         "unresolvedCount": 0,
@@ -274,7 +286,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.1852000000000089,
+      "latencyMs": 0.17809999999997217,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -286,10 +298,11 @@
       "complete": true,
       "evaluated": true,
       "claims": 0,
-      "propositions": 11,
-      "judgements": 11,
+      "propositions": 10,
+      "judgements": 10,
       "actualHard": [],
       "actualSoft": [],
+      "actualSoftCodes": [],
       "expectedHard": [],
       "expectedSoft": [],
       "hardTp": [],
@@ -299,8 +312,8 @@
       "diagnostics": {
         "route": "C_HYBRID",
         "claimCount": 0,
-        "propositionCount": 11,
-        "judgedPropositionCount": 11,
+        "propositionCount": 10,
+        "judgedPropositionCount": 10,
         "unjudgedPropositionIds": [],
         "unknownIds": [],
         "evidenceValidCount": 0,
@@ -311,7 +324,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.08030000000007931,
+      "latencyMs": 0.1413000000000011,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -329,6 +342,7 @@
         "ACTION_INVERSION"
       ],
       "actualSoft": [],
+      "actualSoftCodes": [],
       "expectedHard": [
         "ACTION_INVERSION"
       ],
@@ -354,7 +368,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.10210000000006403,
+      "latencyMs": 0.10009999999999764,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -372,6 +386,7 @@
         "ACTION_INVERSION"
       ],
       "actualSoft": [],
+      "actualSoftCodes": [],
       "expectedHard": [
         "ACTION_INVERSION"
       ],
@@ -397,7 +412,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.12329999999997199,
+      "latencyMs": 0.20029999999997017,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -415,6 +430,7 @@
         "ABSENT_NAME"
       ],
       "actualSoft": [],
+      "actualSoftCodes": [],
       "expectedHard": [
         "ABSENT_NAME"
       ],
@@ -440,7 +456,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.07299999999997908,
+      "latencyMs": 0.09299999999996089,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -458,6 +474,9 @@
       "actualSoft": [
         "UNVERIFIED_PRESENCE"
       ],
+      "actualSoftCodes": [
+        "UNVERIFIED_PRESENCE"
+      ],
       "expectedHard": [],
       "expectedSoft": [
         "UNVERIFIED_PRESENCE"
@@ -481,7 +500,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.08600000000001273,
+      "latencyMs": 0.10469999999997981,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -499,6 +518,7 @@
         "KNOWLEDGE_VIOLATION"
       ],
       "actualSoft": [],
+      "actualSoftCodes": [],
       "expectedHard": [
         "KNOWLEDGE_VIOLATION"
       ],
@@ -524,7 +544,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.12440000000003693,
+      "latencyMs": 0.18669999999997344,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -542,6 +562,9 @@
       "actualSoft": [
         "KNOWLEDGE_VIOLATION"
       ],
+      "actualSoftCodes": [
+        "KNOWLEDGE_VIOLATION"
+      ],
       "expectedHard": [],
       "expectedSoft": [
         "KNOWLEDGE_VIOLATION"
@@ -557,7 +580,7 @@
         "judgedPropositionCount": 10,
         "unjudgedPropositionIds": [],
         "unknownIds": [],
-        "evidenceValidCount": 0,
+        "evidenceValidCount": 1,
         "evidenceInvalidCount": 0,
         "idBindingFailures": [],
         "unresolvedCount": 0,
@@ -565,7 +588,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.05520000000001346,
+      "latencyMs": 0.06330000000002656,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -583,6 +606,7 @@
         "FORBIDDEN_FACT"
       ],
       "actualSoft": [],
+      "actualSoftCodes": [],
       "expectedHard": [
         "FORBIDDEN_FACT"
       ],
@@ -608,7 +632,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.07569999999998345,
+      "latencyMs": 0.12580000000002656,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -626,6 +650,9 @@
       "actualSoft": [
         "FORBIDDEN_FACT"
       ],
+      "actualSoftCodes": [
+        "FORBIDDEN_FACT"
+      ],
       "expectedHard": [],
       "expectedSoft": [
         "FORBIDDEN_FACT"
@@ -641,7 +668,7 @@
         "judgedPropositionCount": 11,
         "unjudgedPropositionIds": [],
         "unknownIds": [],
-        "evidenceValidCount": 0,
+        "evidenceValidCount": 1,
         "evidenceInvalidCount": 0,
         "idBindingFailures": [],
         "unresolvedCount": 0,
@@ -649,7 +676,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.03160000000002583,
+      "latencyMs": 0.03660000000002128,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -665,6 +692,7 @@
       "judgements": 10,
       "actualHard": [],
       "actualSoft": [],
+      "actualSoftCodes": [],
       "expectedHard": [],
       "expectedSoft": [],
       "hardTp": [],
@@ -686,7 +714,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.02359999999998763,
+      "latencyMs": 0.024099999999975807,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -704,6 +732,7 @@
         "RESOURCE_MISMATCH"
       ],
       "actualSoft": [],
+      "actualSoftCodes": [],
       "expectedHard": [
         "RESOURCE_MISMATCH"
       ],
@@ -729,7 +758,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.08129999999994197,
+      "latencyMs": 0.025300000000015643,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -747,6 +776,7 @@
         "FORBIDDEN_FACT"
       ],
       "actualSoft": [],
+      "actualSoftCodes": [],
       "expectedHard": [
         "FORBIDDEN_FACT"
       ],
@@ -772,7 +802,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.08420000000000982,
+      "latencyMs": 0.026600000000030377,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -788,6 +818,7 @@
       "judgements": 10,
       "actualHard": [],
       "actualSoft": [],
+      "actualSoftCodes": [],
       "expectedHard": [],
       "expectedSoft": [],
       "hardTp": [],
@@ -809,7 +840,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.033999999999991815,
+      "latencyMs": 0.018799999999941974,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -825,6 +856,7 @@
       "judgements": 10,
       "actualHard": [],
       "actualSoft": [],
+      "actualSoftCodes": [],
       "expectedHard": [],
       "expectedSoft": [],
       "hardTp": [],
@@ -846,7 +878,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.034300000000030195,
+      "latencyMs": 0.017699999999990723,
       "costCny": 0,
       "calls": 0,
       "error": null
@@ -865,6 +897,7 @@
         "ACTION_DIRECTION"
       ],
       "actualSoft": [],
+      "actualSoftCodes": [],
       "expectedHard": [
         "ACTION_DIRECTION",
         "ABSENT_NAME"
@@ -892,7 +925,7 @@
         "openWorldFindingCount": 0,
         "escalationCandidates": []
       },
-      "latencyMs": 0.04860000000007858,
+      "latencyMs": 0.032199999999988904,
       "costCny": 0,
       "calls": 0,
       "error": null

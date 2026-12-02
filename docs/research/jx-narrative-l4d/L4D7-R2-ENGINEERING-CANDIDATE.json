@@ -1,9 +1,9 @@
 {
   "schemaVersion": "jx-narrative-l4d7-r2-freeze-candidate-v1",
-  "freezeId": "l4d7-r2-engineering-fixture-e548037f",
+  "freezeId": "l4d7-r2-engineering-fixture-9ce84a2f",
   "status": "CANDIDATE_NOT_APPROVED",
   "readiness": "ENGINEERING_FIXTURE_ONLY_NOT_A_FORMAL_FREEZE",
-  "codeCommit": "e548037f77f670fef5444a1bffeffb743110d982",
+  "codeCommit": "9ce84a2f022f730357797356e4a9e3063c6b449c",
   "caseSetSha256": null,
   "evaluationPolicy": {
     "architecture": "B_PROPOSITIONS",
@@ -22,13 +22,14 @@
     }
   },
   "fixtureReportSha256": {
-    "b": "460f49de5e5dc603ca7ec1e973791d3672640d8c3404b2245546948a81bb0416",
-    "c": "439be37aef20af57ffab7bf070ab4e75e402730e72f0443215e7f93b1e20968d"
+    "a": "30cc77bc8f3902397f606c37991375efa6671fa47d7e14d6df878e26f0c4ba8d",
+    "b": "5eb64e72a5510e392314829eba2c59cedbb5673ae00fa01c61ad87c39bb32784",
+    "c": "c9563762dbb453568a07df953fac4b48fd57d51c941fbe170cb15f7491270e72"
   },
   "notes": [
     "This is an engineering manifest, not a formal frozen candidate.",
     "It deliberately points at FIXTURE_ONLY reports; the R2 gate must reject it.",
     "No real V-dev-R2 case set, config SHA, reviewer label, validation report or approval exists yet.",
-    "Formal candidate creation is blocked until independent GLM 5.4 authoring,题库冻结, B/C competition and owner approval."
+    "Formal candidate creation is blocked until independent GLM 5.4 authoring, case-set freeze, two-route competition and owner approval."
   ]
 }
