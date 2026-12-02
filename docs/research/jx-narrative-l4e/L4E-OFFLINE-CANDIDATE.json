@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "jx-narrative-l4e-offline-candidate-v1",
+  "experiment": "jx-narrative-l4e.0",
+  "sealedOn": "2026-12-02",
+  "candidateStatus": "CANDIDATE_NOT_APPROVED",
+  "executionStatus": "BLOCKED_BEFORE_LIVE",
+  "permittedStage": "MOCK_ONLY",
+  "liveExperimentAuthorized": false,
+  "productionAdoptionAuthorized": false,
+  "authorizedNewApiSpendCny": 0,
+  "observedNewProviderRequests": 0,
+  "observedNewApiSpendCny": 0,
+  "git": {
+    "branch": "narrative/jx-narrative-l4e",
+    "parentCommit": "e2fa168ccdd39bae79c7e6b23200bdef18b24e29",
+    "ancestorDraftPr": 142,
+    "ancestorActionsRun": 46838889217,
+    "ancestorVerify": "SUCCESS",
+    "candidateRemoteCiAtSeal": "NOT_RUN_AT_OFFLINE_SEAL",
+    "binding": "Use the containing Git commit and this manifest's raw SHA-256 externally. A commit cannot embed its own commit ID; attach subsequent CI evidence by exact head SHA. Ancestor CI is not candidate CI."
+  },
+  "sourceSha256": {
+    "apps/api/scripts/narrative-engine/l4e-analysis-test.py": "c7c1b5c175c5a2a355e22c5a179186b9fab37bac1ddcff2d934ca17649b6a8d7",
+    "apps/api/scripts/narrative-engine/l4e-analysis.py": "d98afa1b2d850c88c15158dec7ce87089022df0080e0f3d511c47a039d6f7655",
+    "apps/api/scripts/narrative-engine/l4e-r2-closeout.ts": "ab1322bc9c8d4aabab137c9ecec5fef999e0bca9f778224234606bad779ef3b5",
+    "apps/api/scripts/narrative-engine/l4e-rehearse.ts": "9561741f8c7950beede2d39c8c339caa3eb59e939b14a0e05637bac17300aa89",
+    "apps/api/src/narrative-engine/experiment/l4e-review.ts": "13e82922226b10da6c49cf3757b696e6d402cb73131587909e28eff7e40f8167",
+    "apps/api/src/narrative-engine/experiment/l4e.test.ts": "49b0ec743508bcce359b5fa520c611e79d9301f219e1b49516d424a2f36eb301",
+    "apps/api/src/narrative-engine/experiment/l4e.ts": "c8affdfeca210767c442ffd78b8f40fb75a6143f0c71bb69ee5d3b374fedd18d",
+    "docs/research/jx-narrative-l4e/L4E-EXECUTION.md": "ba5ee83e612d4a3d7cc241cdd665c4e956c3280ae03ba4c68ddc7a783a11bc9e",
+    "docs/research/jx-narrative-l4e/L4E-PREREG-v0.1.md": "782868cbfd71ac384f34dcb9f72e0e8d8eb6c9e0aa43b7d640fee56927cfa58f",
+    "docs/research/jx-narrative-l4e/README.md": "9b59edfc8b49f48a6578c0c318c2b70f30965c6039d8c4d183ec64440c7d8866"
+  },
+  "localVerification": {
+    "scope": "Prior offline tests and synthetic artifacts are reused after byte validation of all seven unchanged code files. This seal updates admission documents only; it does not freeze the protocol or qualify a live run.",
+    "vitestNarrativeEngine": { "result": "PASS", "files": 27, "tests": 284, "l4eTests": 8 },
+    "apiTypecheckNoEmit": "PASS",
+    "pythonStatsSelfTest": { "result": "PASS", "syntheticConfirmCells": 672, "includesIttMissingness": true },
+    "historicalR2Replay": {
+      "result": "MATCHED_ORIGINAL_B_C_RESPONSES_OFFLINE",
+      "historicalCalls": 36,
+      "historicalSpendCny": 0.06882776,
+      "newProviderCalls": 0,
+      "newProviderCostCny": 0
+    }
+  },
+  "syntheticRehearsal": {
+    "artifactPolicy": "PUBLIC_SYNTHETIC_ONLY; files held out of Git, no original R2 or V-final inputs",
+    "stage": "MOCK_ONLY",
+    "plannedCells": 18,
+    "mockCalls": 18,
+    "deterministicallyRejectedWithProse": 2,
+    "emptyCellsRetainedInItt": 1,
+    "reviewedByEachSimulatedPanel": 17,
+    "eligibleForInference": false,
+    "artifactSha256": {
+      "fixture-fact-packet.json": "4972874c1ca5851afc7630f00490954825d96ea556e315d3dc00c399b7328610",
+      "fixture-journal.json": "87be769fbfd4df475a35baa988f204f06f18a3feec7520a42dc1ec0bab14f021",
+      "fixture-literary-packet.json": "9de6905d85734b404be9e648702b71a23c795795aa851c1d6696417bcb475199",
+      "fixture-private-map.json": "99d84d255c9e7359db60457dade6b0fbbdb46cf462366f1144d0ca3b97cb11be",
+      "fixture-review-lock.json": "67b5311022da1a2a7845a19b20f00a532c506d816aaac866cf964d301bf21de2",
+      "fixture-sheets.json": "7788840863fdbb0d25f7db1dae9e5f6c5d5412d7cd14608e2262a47d87fe6655",
+      "fixture-summary.json": "53ae2e5a1a634233d80e80a5fe3ffe5e719e448680fd6847ad0a284c9727cade",
+      "fixture-unblinded.json": "cad8f903b9734d9ce9a990dab192b93ee469aa2edcdb4d7fa7f87e4b49f95b5e"
+    }
+  },
+  "blockedOn": [
+    "Confirmed no-deploy remote path and same-commit CI, independent of ancestor CI",
+    "N0 parity with the approved product story input contract; owner decision on baseline scope",
+    "L4e live admission gate, atomic spend reservation, crash recovery, lossless first-draft capture and deliverability reporting proven with fixtures",
+    "Separate independently authored and verified taskbooks with frozen versions; independent panels and adjudicator",
+    "Independent statistical review and stage-specific budget, account access, model identity and hard token limits verified",
+    "Accountable owner approval binding the exact future stage, candidate, inputs and budget"
+  ]
+}
