@@ -12,10 +12,17 @@ import verify from './confirmed-turn-recovery.cjs';
 const host = '127.0.0.1';
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
-export async function openAdmissionCheck(root, temp, admin, evidenceDir, legacyRoot = root) {
+export async function openAdmissionCheck(root, temp, admin, evidenceDir, legacyRoot = root,
+  mode = 'historical-preview-browser') {
+  assert.ok(['historical-preview-browser', 'r03-boundary'].includes(mode), 'Unknown T1 admission mode');
+  const r03Boundary = mode === 'r03-boundary';
+  if (r03Boundary) {
+    assert.notEqual(process.env.NODE_ENV, 'production', 'R03 boundary fixture is test-only');
+    assert.equal(legacyRoot, root, 'R03 boundary controls must exercise this same source tree');
+  }
   mkdirSync(evidenceDir, { recursive: true });
   const dist = join(root, 'apps/web/dist');
-  assert.ok(existsSync(join(dist, 'index.html')));
+  if (!r03Boundary) assert.ok(existsSync(join(dist, 'index.html')));
   let child, apiPort;
   const secret = randomBytes(32).toString('hex');
   const server = createServer((req, res) => {
@@ -42,7 +49,8 @@ export async function openAdmissionCheck(root, temp, admin, evidenceDir, legacyR
   const { playerReceipt } = await import(pathToFileURL(join(root, 'apps/api/dist/services/player-world-view.js')).href);
   const approval = join(temp, 'approval.json');
   let token, legacy;
-  const evidence = { source: {}, negative: [], modelCalls: 0 };
+  const evidence = { ...(r03Boundary ? { scope: 'R03_T1_ADMISSION_BOUNDARY', mode } : {}),
+    source: {}, negative: [], modelCalls: 0 };
   async function stop() {
     if (!child || child.exitCode !== null || child.signalCode !== null) return;
     const ended = once(child, 'exit');
@@ -50,6 +58,7 @@ export async function openAdmissionCheck(root, temp, admin, evidenceDir, legacyR
     await ended;
   }
   async function start(source, settings) {
+    if (r03Boundary) assert.ok(settings.NODE_ENV === undefined || settings.NODE_ENV === 'test');
     await stop();
     const reserv = createServer().listen(0, host);
     await once(reserv, 'listening');
@@ -72,7 +81,8 @@ export async function openAdmissionCheck(root, temp, admin, evidenceDir, legacyR
       }
       try {
         if ((await fetch('http://' + host + ':' + apiPort + '/ready')).ok) {
-          return stdout.split(/\r?\n/).filter(line => line.includes('"event":"preview_rules_loaded"')).map(line => JSON.parse(line)).at(-1);
+          const event = r03Boundary ? 'transcendence_engineering_candidate_loaded' : 'preview_rules_loaded';
+          return stdout.split(/\r?\n/).filter(line => line.includes('"event":"' + event + '"')).map(line => JSON.parse(line)).at(-1);
         }
       } catch { /* wait for listening */ }
       await delay(80);
@@ -118,8 +128,15 @@ export async function openAdmissionCheck(root, temp, admin, evidenceDir, legacyR
   const identity = save => Object.fromEntries(['ruleVersion', 'canonVersion', 'memoryPolicyVersion', 'canonArtifactHash'].map(k => [k, save[k]]));
   return {
     async beforeInstall(legacyUrl) {
-      await start(legacyRoot, { DATABASE_URL: legacyUrl, STORY_ARCHIVE_ENABLED: 'true',
+      const loaded = await start(legacyRoot, { DATABASE_URL: legacyUrl, STORY_ARCHIVE_ENABLED: 'true',
         TURN_RULES_MODULE: join(legacyRoot, 'apps/api/dist/services/p1-prologue-plugin.js') });
+      if (r03Boundary) {
+        const { TRANSCENDENCE_R03_ENGINEERING_IDENTITY: candidate } = await import(
+          pathToFileURL(join(root, 'apps/api/dist/services/transcendence-r03-identity.js')).href);
+        assert.equal(loaded?.event, 'transcendence_engineering_candidate_loaded');
+        for (const [key, value] of Object.entries(candidate)) assert.equal(loaded[key], value);
+        evidence.source.engineeringCandidate = loaded;
+      }
       const guest = await api('/api/auth/guest', 'POST', {});
       assert.equal(guest.status, 201, JSON.stringify(guest.body));
       token = /^jx_session=([^;]+)/.exec(guest.cookie)?.[1];
@@ -134,11 +151,15 @@ export async function openAdmissionCheck(root, temp, admin, evidenceDir, legacyR
       assert.equal(story.body.items[0].text, old.narrative.text);
       legacy = { save, key, receipt: old.receipt, story: story.body.items[0], stored: await legacyBytes(save.saveId, key) };
       assert.ok(legacy.stored?.receipt);
+      if (r03Boundary) evidence.preFenceControl = { status: 'PASS', runtime: 'ordinary-engineering-review',
+        ruleVersion: save.ruleVersion, revision: old.receipt.resultingRevision, retainedNarrative: 'received' };
       await stop();
     },
     async afterInstall(env, renderer, installation) {
+      const issuer = r03Boundary ? 'PROJECT TRANSCENDENCE R03 - synthetic refusal fixture'
+        : 'Linjiangxian (Codex) - isolated candidate';
       execFileSync(process.execPath, [join(root, 'scripts/write-preview-rule-approval.mjs'), '--plugin', plugin,
-        '--out', approval, '--issued-by', 'Linjiangxian (Codex) - isolated candidate', '--days', '2'], { cwd: root });
+        '--out', approval, '--issued-by', issuer, '--days', '2'], { cwd: root });
       const approved = JSON.parse(readFileSync(approval, 'utf8'));
       const config = { DATABASE_URL: env.T1_RUNTIME_URL, NARRATIVE_WORKER_DATABASE_URL: env.T1_WORKER_URL,
         NARRATIVE_T1_V2_ENABLED: 'true', NARRATIVE_MAX_UTF16: '8000', NARRATIVE_MAX_UTF8: '24000',
@@ -154,6 +175,36 @@ export async function openAdmissionCheck(root, temp, admin, evidenceDir, legacyR
       async function rejected(label, settings, expected) {
         await assert.rejects(start(root, { ...config, ...settings }), { message: expected });
         evidence.negative.push({ label, diagnostic: expected });
+      }
+      if (r03Boundary) {
+        // This candidate has no host-preview approval. Exercise the unchanged
+        // real index.ts refusals; do not turn this into the historical A/B/C
+        // browser admission/recovery positive path below.
+        const storedCounts = async () => (await admin.query(`SELECT
+          (SELECT count(*)::int FROM game_saves) AS saves,
+          (SELECT count(*)::int FROM turn_requests) AS receipts,
+          (SELECT count(*)::int FROM turn_events) AS events,
+          (SELECT count(*)::int FROM narrative_receipt_ownership) AS ownership,
+          (SELECT count(*)::int FROM narrative_generation_requests) AS generations`)).rows[0];
+        const before = await storedCounts();
+        await rejected('ordinary engineering review with T1',
+          { JIUXIAO_RELEASE_CHANNEL: '', TURN_RULES_APPROVAL_PATH: '' },
+          'NARRATIVE_T1_ISOLATED_PAIRED_RUNTIME_REQUIRED');
+        await rejected('v1.2 with T1', { JIUXIAO_PROLOGUE_V12_REVIEW: 'true' },
+          'NARRATIVE_T1_ISOLATED_PAIRED_RUNTIME_REQUIRED');
+        await rejected('historical host approval on the R03 tree', {}, 'PREVIEW_RULE_SEMANTIC_MISMATCH');
+        const after = await storedCounts();
+        assert.deepEqual(after, before);
+        evidence.source.historicalApproval = approved;
+        evidence.installation = installation;
+        evidence.rejectedHostRowCounts = { unchanged: true, before, after };
+        evidence.historicalPreviewBrowser = { status: 'NOT_RUN_ON_R03',
+          reason: 'The preserved historical mode requires its own matching implementation identity.' };
+        writeFileSync(join(evidenceDir, 'r03-admission-boundary.json'), JSON.stringify(evidence, null, 2) + '\n');
+        console.log(JSON.stringify({ scope: 'R03_T1_ADMISSION_BOUNDARY', ordinaryReview: 'PASS',
+          hostRefusals: evidence.negative.length, rowCountsUnchanged: true,
+          t1BrowserPositive: 'NOT_RUN_ON_R03', modelCalls: 0 }));
+        return;
       }
       await rejected('missing approval', { TURN_RULES_APPROVAL_PATH: '' }, 'NARRATIVE_AUTHORIZED_RULES_REQUIRED');
       await rejected('legacy host after the fence', { NARRATIVE_T1_V2_ENABLED: 'false' }, 'LEGACY_WRITER_DISABLED_BY_DURABLE_FENCE');

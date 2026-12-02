@@ -1,0 +1,16 @@
+{"event":"transcendence_engineering_candidate_loaded","scope":"transcendence-r03-integrated-runtime","kind":"engineering-reviewed-nonproduction-candidate","authority":"project-transcendence-round-03-user-authorization","sourceSha256":"sha256:9ddec0bb5d0afc255997c701e204e76b3420f83461edaed1e813ca92c0d669c3","semanticSha256":"sha256:cb25373b488824cc46f37ff16dbf94182eefa48a030cacee69042e2dbfe9aede","historicalRuleScope":"p1-review-candidate-v1","bundlePinMatches":true,"pluginSourcePinMatches":false}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: mutation target exists
+    at file:///workspace/scratch/914b19e157a8/Nine-cloud-r03/scripts/transcendence-r03-identity-check.mjs:113:31 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

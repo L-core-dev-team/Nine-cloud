@@ -1,0 +1,13 @@
+
+ RUN  v5.0.3 /workspace/scratch/914b19e157a8/Nine-cloud-r03
+
+
+ Test Files  6 passed (6)
+      Tests  76 passed (76)
+   Start at  02:38:46
+   Duration  3.58s (tests 58%, transform 28%, import 13%)
+
+  Transform  transforming modules took 3.26s · 28% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,163 @@
+Owned PostgreSQL quota experiment; synthetic data only.
+
+COMMAND /workspace/scratch/914b19e157a8/r01-tools/node_modules/@embedded-postgres/linux-x64/native/bin/initdb -D /workspace/scratch/914b19e157a8/r03-quota-pg-TlP5Pa/data -A trust -U postgres --no-locale -E UTF8
+The files belonging to this database system will be owned by user "agent".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /workspace/scratch/914b19e157a8/r03-quota-pg-TlP5Pa/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default "max_connections" ... 100
+selecting default "shared_buffers" ... 128MB
+selecting default time zone ... America/New_York
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+Success. You can now start the database server using:
+
+    '/workspace/scratch/914b19e157a8/r01-tools/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /workspace/scratch/914b19e157a8/r03-quota-pg-TlP5Pa/data -l logfile start
+
+COMMAND_EXIT 0
+
+COMMAND /workspace/scratch/914b19e157a8/r01-tools/node_modules/@embedded-postgres/linux-x64/native/bin/postgres -D /workspace/scratch/914b19e157a8/r03-quota-pg-TlP5Pa/data -h 127.0.0.1 -p 42213 -c unix_socket_directories=
+2026-12-02 02:28:30.873 EST [29] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+2026-12-02 02:28:30.873 EST [29] LOG:  listening on IPv4 address "127.0.0.1", port 42213
+2026-12-02 02:28:30.876 EST [32] LOG:  database system was shut down at 2026-12-02 02:28:30 EST
+2026-12-02 02:28:30.879 EST [29] LOG:  database system is ready to accept connections
+DATABASE_IDENTITY {"version":"PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit","directory":"/workspace/scratch/914b19e157a8/r03-quota-pg-TlP5Pa/data","isolation":"read committed","owner":"postgres"}
+
+COMMAND /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node scripts/assert-test-database.mjs
+COMMAND_EXIT 0
+
+COMMAND pnpm --filter @jiuxiao/db db:migrate
+$ drizzle-kit migrate
+No config path provided, using default 'drizzle.config.ts'
+Reading config file '/workspace/scratch/914b19e157a8/Nine-cloud-r03/packages/db/drizzle.config.ts'
+Using 'pg' driver for database querying
+[⣷] applying migrations...[2K[1G[⣯] applying migrations...[2K[1G[✓] migrations applied successfully!COMMAND_EXIT 0
+
+COMMAND pnpm exec vitest run apps/api/src/services/account-quota-concurrency.integration.test.ts apps/api/src/services/account-lifecycle.integration.test.ts apps/api/src/services/cloud-save-repository.integration.test.ts apps/api/src/services/npc-memory-turn-transaction.integration.test.ts apps/api/src/services/server-turn.integration.test.ts apps/api/src/services/cloud-archive-lifecycle.integration.test.ts apps/api/src/services/data-policy.integration.test.ts
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/workspace/scratch/914b19e157a8/Nine-cloud-r03[39m
+
+2026-12-02 02:28:34.469 EST [173] ERROR:  game_saves rows can only be deleted during a verified account erasure or archive retention purge
+2026-12-02 02:28:34.469 EST [173] CONTEXT:  PL/pgSQL function reject_protected_archive_delete() line 34 at RAISE
+2026-12-02 02:28:34.469 EST [173] STATEMENT:  DELETE FROM game_saves WHERE id=$1 AND owner_id=$2
+ [32m✓[39m apps/api/src/services/data-policy.integration.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 68[2mms[22m[39m
+ [32m✓[39m apps/api/src/services/cloud-archive-lifecycle.integration.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 87[2mms[22m[39m
+2026-12-02 02:28:34.534 EST [174] ERROR:  new row for relation "game_saves" violates check constraint "game_saves_memory_policy_check"
+2026-12-02 02:28:34.534 EST [174] DETAIL:  Failing row contains (s6-v2-incomplete-284e597a-c71c-444e-913e-5d1e6630d212, s6-a-ebb6f968-6acb-4a95-b7e0-5d5d183d9b85, 0, 2, canon-test, rules-test, forgetting-v1, {}, 2026-12-02 02:28:34.533667-05, 2026-12-02 02:28:34.533667-05, forgetting, null, null, null, null, null, null, null, null).
+2026-12-02 02:28:34.534 EST [174] STATEMENT:  INSERT INTO game_saves (id,owner_id,revision,schema_version,canon_version,rule_version,memory_policy_version,memory_mode,memory_policy,snapshot)
+	       VALUES ($1,$2,0,2,'canon-test','rules-test','forgetting-v1','forgetting',NULL,'{}'::jsonb)
+2026-12-02 02:28:34.537 EST [170] ERROR:  new row for relation "game_saves" violates check constraint "game_saves_memory_policy_check"
+2026-12-02 02:28:34.537 EST [170] DETAIL:  Failing row contains (s6-v2-null-field-35f51dec-95e8-4c84-b127-98bbfc3feba6, s6-a-ebb6f968-6acb-4a95-b7e0-5d5d183d9b85, 0, 2, canon-test, rules-test, forgetting-v1, {}, 2026-12-02 02:28:34.536294-05, 2026-12-02 02:28:34.536294-05, forgetting, {"mode": "forgetting", "clockBasis": "game-minute+npc-grant-sequ..., null, null, null, null, null, null, null).
+2026-12-02 02:28:34.537 EST [170] STATEMENT:  INSERT INTO game_saves (id,owner_id,revision,schema_version,canon_version,rule_version,memory_policy_version,memory_mode,memory_policy,snapshot)
+	       VALUES ($1,$2,0,2,'canon-test','rules-test','forgetting-v1','forgetting',$3::jsonb,'{}'::jsonb)
+2026-12-02 02:28:34.544 EST [176] ERROR:  SAVE_MEMORY_POLICY_PINNED
+2026-12-02 02:28:34.544 EST [176] CONTEXT:  PL/pgSQL function protect_game_save_memory_policy() line 11 at RAISE
+2026-12-02 02:28:34.544 EST [176] STATEMENT:  UPDATE game_saves SET memory_mode='continue' WHERE id=$1
+2026-12-02 02:28:34.549 EST [178] ERROR:  SAVE_MEMORY_POLICY_PINNED
+2026-12-02 02:28:34.549 EST [178] CONTEXT:  PL/pgSQL function protect_game_save_memory_policy() line 11 at RAISE
+2026-12-02 02:28:34.549 EST [178] STATEMENT:  UPDATE game_saves SET memory_policy = jsonb_set(memory_policy, '{retrievalVersion}', '"recall-decay-v2"') WHERE id=$1
+2026-12-02 02:28:34.554 EST [179] ERROR:  SAVE_SCHEMA_VERSION_IMMUTABLE
+2026-12-02 02:28:34.554 EST [179] CONTEXT:  PL/pgSQL function protect_game_save_memory_policy() line 4 at RAISE
+2026-12-02 02:28:34.554 EST [179] STATEMENT:  UPDATE game_saves SET schema_version=1 WHERE id=$1
+2026-12-02 02:28:34.636 EST [180] ERROR:  SAVE_LINEAGE_IMMUTABLE
+2026-12-02 02:28:34.636 EST [180] CONTEXT:  PL/pgSQL function protect_game_save_memory_policy() line 20 at RAISE
+2026-12-02 02:28:34.636 EST [180] STATEMENT:  UPDATE game_saves SET created_policy_version='changed' WHERE id=$1
+2026-12-02 02:28:34.647 EST [201] ERROR:  SAVE_CANON_ARTIFACT_PINNED
+2026-12-02 02:28:34.647 EST [201] CONTEXT:  PL/pgSQL function protect_game_save_memory_policy() line 23 at RAISE
+2026-12-02 02:28:34.647 EST [201] STATEMENT:  UPDATE game_saves SET canon_artifact_hash=$2 WHERE id=$1
+ [32m✓[39m apps/api/src/services/cloud-save-repository.integration.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 246[2mms[22m[39m
+ [32m✓[39m apps/api/src/services/account-quota-concurrency.integration.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 171[2mms[22m[39m
+2026-12-02 02:28:34.832 EST [203] ERROR:  new row for relation "turn_events" violates check constraint "turn_events_branch_id_check"
+2026-12-02 02:28:34.832 EST [203] DETAIL:  Failing row contains (invalid-branch-5e7b7b22-60ca-4d6f-ba79-a3cdfbd8272a, s4-save-ed56ef1f-3dd1-4d9f-9755-ce1670fdf85c, 1aa2a9b0-f01b-416c-8c81-3906c49bc9b0-invalid-branch, 1, travel.completed, 0, 1, {"destinationId": "gate-1"}, 2026-12-02 02:28:34.8-05, RULES, rules-test-v1, 98e745ad5bebc70dc41946a7d162ffb6846feddf5fb9acdeb8e4ab4fb27ac652, b2f57d43d60b826b359da07589c67b0e6d67f636263d213b399b3227bf3c480c, branch-preview).
+2026-12-02 02:28:34.832 EST [203] STATEMENT:  INSERT INTO turn_events (id,save_id,idempotency_key,sequence,event_type,source,rule_version,before_revision,after_revision,payload,occurred_at,branch_id)
+	       SELECT $1,save_id,idempotency_key || '-invalid-branch',sequence+1,event_type,source,rule_version,before_revision,after_revision,payload,occurred_at,'branch-preview'
+	       FROM turn_events WHERE save_id=$2 LIMIT 1
+2026-12-02 02:28:34.843 EST [204] ERROR:  AUTHORIZED_OBSERVATION_IMMUTABLE
+2026-12-02 02:28:34.843 EST [204] CONTEXT:  PL/pgSQL function protect_npc_authorized_observation_outbox() line 4 at RAISE
+2026-12-02 02:28:34.843 EST [204] STATEMENT:  UPDATE npc_authorized_observation_outbox SET summary=$2 WHERE grant_id=$1
+2026-12-02 02:28:34.848 EST [205] ERROR:  AUTHORIZED_OBSERVATION_ERASURE_REQUIRED
+2026-12-02 02:28:34.848 EST [205] CONTEXT:  PL/pgSQL function protect_npc_authorized_observation_outbox() line 16 at RAISE
+2026-12-02 02:28:34.848 EST [205] STATEMENT:  DELETE FROM npc_authorized_observation_outbox WHERE grant_id=$1
+2026-12-02 02:28:34.854 EST [206] ERROR:  AUTHORIZED_OBSERVATION_ERASURE_REQUIRED
+2026-12-02 02:28:34.854 EST [206] CONTEXT:  PL/pgSQL function protect_npc_authorized_observation_outbox() line 16 at RAISE
+2026-12-02 02:28:34.854 EST [206] STATEMENT:  DELETE FROM npc_authorized_observation_outbox WHERE grant_id=$1
+2026-12-02 02:28:34.869 EST [206] ERROR:  forced journal failure
+2026-12-02 02:28:34.869 EST [206] CONTEXT:  PL/pgSQL function jiuxiao_test_reject_memory_write() line 1 at RAISE
+2026-12-02 02:28:34.869 EST [206] STATEMENT:  INSERT INTO npc_memory_journals (save_id, schema_version, revision, payload, updated_at) VALUES ($1, 1, $2, $3::jsonb, now()) ON CONFLICT (save_id) DO UPDATE SET schema_version = EXCLUDED.schema_version, revision = EXCLUDED.revision, payload = EXCLUDED.payload, updated_at = now()
+[90mstdout[2m | apps/api/src/services/account-lifecycle.integration.test.ts[2m > [22m[2maccount lifecycle, isolated PostgreSQL only[2m > [22m[2mrequires old and new proof, binds the original session, revokes all sessions after changing email
+[22m[39m{"event":"account_lifecycle_completed","operation":"email_change","operationId":"0f290762-88b5-4bd9-9590-3ad7b9238a45","policyVersion":"synthetic-test-policy","liveDatabaseOnly":true}
+
+2026-12-02 02:28:34.949 EST [209] ERROR:  update or delete on table "game_saves" violates foreign key constraint "turn_events_save_id_game_saves_id_fk" on table "turn_events"
+2026-12-02 02:28:34.949 EST [209] DETAIL:  Key (id)=(s4-save-846898aa-3268-4435-a44c-57c436931113) is still referenced from table "turn_events".
+2026-12-02 02:28:34.949 EST [209] STATEMENT:  DELETE FROM game_saves WHERE id=$1 AND owner_id=$2
+ [32m✓[39m apps/api/src/services/npc-memory-turn-transaction.integration.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 173[2mms[22m[39m
+[90mstdout[2m | apps/api/src/services/account-lifecycle.integration.test.ts[2m > [22m[2maccount lifecycle, isolated PostgreSQL only[2m > [22m[2mclose revokes tokens, blocks future login and prevents stale authenticated cloud writes
+[22m[39m{"event":"account_lifecycle_completed","operation":"close","operationId":"81469ae6-c7ae-40ae-8728-9a5d19e26942","policyVersion":"synthetic-test-policy","liveDatabaseOnly":true}
+
+2026-12-02 02:28:35.005 EST [207] ERROR:  entitlement ledger is append-only
+2026-12-02 02:28:35.005 EST [207] CONTEXT:  PL/pgSQL function reject_entitlement_ledger_mutation() line 11 at RAISE
+2026-12-02 02:28:35.005 EST [207] STATEMENT:  DELETE FROM entitlement_ledger_entries WHERE owner_id=$1
+[90mstdout[2m | apps/api/src/services/account-lifecycle.integration.test.ts[2m > [22m[2maccount lifecycle, isolated PostgreSQL only[2m > [22m[2mpermanent deletion removes live account data rather than soft deleting; unrelated account survives
+[22m[39m{"event":"account_lifecycle_completed","operation":"delete","operationId":"48695b1c-b241-4dcd-b515-a35a0cf2324c","policyVersion":"synthetic-test-policy","liveDatabaseOnly":true}
+
+2026-12-02 02:28:35.054 EST [213] ERROR:  turn events are append-only
+2026-12-02 02:28:35.054 EST [213] CONTEXT:  PL/pgSQL function reject_turn_event_update() line 3 at RAISE
+2026-12-02 02:28:35.054 EST [213] STATEMENT:  UPDATE turn_events SET payload=$1::jsonb WHERE save_id=$2
+2026-12-02 02:28:35.059 EST [214] ERROR:  turn_events rows can only be deleted during a verified account erasure or archive retention purge
+2026-12-02 02:28:35.059 EST [214] CONTEXT:  PL/pgSQL function reject_protected_archive_delete() line 34 at RAISE
+2026-12-02 02:28:35.059 EST [214] STATEMENT:  DELETE FROM turn_events WHERE save_id=$1
+2026-12-02 02:28:35.065 EST [215] ERROR:  game_saves rows can only be deleted during a verified account erasure or archive retention purge
+2026-12-02 02:28:35.065 EST [215] CONTEXT:  PL/pgSQL function reject_protected_archive_delete() line 34 at RAISE
+2026-12-02 02:28:35.065 EST [215] STATEMENT:  DELETE FROM game_saves WHERE id=$1
+2026-12-02 02:28:35.074 EST [216] ERROR:  turn_events rows can only be deleted during a verified account erasure or archive retention purge
+2026-12-02 02:28:35.074 EST [216] CONTEXT:  PL/pgSQL function reject_protected_archive_delete() line 34 at RAISE
+2026-12-02 02:28:35.074 EST [216] STATEMENT:  DELETE FROM turn_events WHERE save_id=$1
+2026-12-02 02:28:35.076 EST [216] ERROR:  game_saves identity is immutable and revision must be monotonic
+2026-12-02 02:28:35.076 EST [216] CONTEXT:  PL/pgSQL function guard_game_saves_update() line 6 at RAISE
+2026-12-02 02:28:35.076 EST [216] STATEMENT:  UPDATE game_saves SET owner_id=$2 WHERE id=$1
+2026-12-02 02:28:35.080 EST [217] ERROR:  game_saves identity is immutable and revision must be monotonic
+2026-12-02 02:28:35.080 EST [217] CONTEXT:  PL/pgSQL function guard_game_saves_update() line 6 at RAISE
+2026-12-02 02:28:35.080 EST [217] STATEMENT:  UPDATE game_saves SET revision=0 WHERE id=$1
+[90mstdout[2m | apps/api/src/services/account-lifecycle.integration.test.ts[2m > [22m[2maccount lifecycle, isolated PostgreSQL only[2m > [22m[2mrecovers only during the 30-day grace period, erases expired accounts and minimizes audit emails
+[22m[39m{"event":"account_lifecycle_completed","operation":"close","operationId":"74e461be-4ac3-4f4b-9aa2-58e552f167ae","policyVersion":"synthetic-test-policy","liveDatabaseOnly":true}
+
+[90mstdout[2m | apps/api/src/services/account-lifecycle.integration.test.ts[2m > [22m[2maccount lifecycle, isolated PostgreSQL only[2m > [22m[2mrecovers only during the 30-day grace period, erases expired accounts and minimizes audit emails
+[22m[39m{"event":"account_lifecycle_completed","operation":"close","operationId":"ce83dc7f-8b30-4225-9e96-fab0fb21c07c","policyVersion":"synthetic-test-policy","liveDatabaseOnly":true}
+
+ [32m✓[39m apps/api/src/services/account-lifecycle.integration.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 283[2mms[22m[39m
+[90mstdout[2m | apps/api/src/services/server-turn.integration.test.ts[2m > [22m[2mServerTurnService on isolated PostgreSQL (synthetic rules only)[2m > [22m[2mper-turn integrity check hashes only the new tail; full audits and head mismatches still catch tampering
+[22m[39m{"eventChainHashing":{"turns":150,"hashedIncremental":485,"hashedIfFullEveryTurn":11175,"fullAudits":3}}
+
+ [32m✓[39m apps/api/src/services/server-turn.integration.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 3176[2mms[22m[39m
+   [32m✓[39m ServerTurnService on isolated PostgreSQL (synthetic rules only) [2m(9)[22m
+     [33m[2m✓[22m[39m replays a 120-turn persisted game across lost commit replies and service restarts[33m 1527[2mms[22m[39m
+     [33m[2m✓[22m[39m per-turn integrity check hashes only the new tail; full audits and head mismatches still catch tampering[33m 1281[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m      Tests [22m [1m[32m30 passed[39m[22m[90m (30)[39m
+[2m   Start at [22m 02:28:33
+[2m   Duration [22m 3.96s[2m (tests 48%, transform 34%, import 17%)[22m
+
+[2m  Transform [22m [33mtransforming modules took 2.99s[39m[2m · 34% of tracked time, re-done on every run[22m
+[2m            [22m [2mpersist transforms across runs with [22m[33mfsModuleCache: true[39m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#caching-between-reruns[22m
+
+COMMAND_EXIT 0
+2026-12-02 02:28:37.784 EST [29] LOG:  received fast shutdown request
+2026-12-02 02:28:37.786 EST [29] LOG:  aborting any active transactions
+2026-12-02 02:28:37.788 EST [29] LOG:  background worker "logical replication launcher" (PID 35) exited with exit code 1
+2026-12-02 02:28:37.789 EST [30] LOG:  shutting down
+2026-12-02 02:28:37.790 EST [30] LOG:  checkpoint starting: shutdown immediate
+2026-12-02 02:28:37.866 EST [30] LOG:  checkpoint complete: wrote 1439 buffers (8.8%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.016 s, sync=0.059 s, total=0.077 s; sync files=502, longest=0.002 s, average=0.001 s; distance=8771 kB, estimate=8771 kB; lsn=0/1D98FA0, redo lsn=0/1D98FA0
+2026-12-02 02:28:37.869 EST [29] LOG:  database system is shut down
+OWNED_CLUSTER_REMOVED

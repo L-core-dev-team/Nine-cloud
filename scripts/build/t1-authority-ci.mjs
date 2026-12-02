@@ -16,10 +16,14 @@ const require=createRequire(join(root,'packages/db/package.json'));
 const {Pool}=require('pg');
 const {drizzle}=require('drizzle-orm/node-postgres');
 const {migrate}=require('drizzle-orm/node-postgres/migrator');
+const browserAdmission = process.env.T1_ADMISSION_BROWSER === 'true';
+const r03Boundary = process.env.T1_ADMISSION_R03_BOUNDARY === 'true';
+if (browserAdmission && r03Boundary) throw Error('T1_ADMISSION_MODES_EXCLUSIVE');
+if (r03Boundary && process.env.NODE_ENV === 'production') throw Error('T1_R03_TEST_CONTEXT_REQUIRED');
+const admissionEnabled = browserAdmission || r03Boundary;
 const suffix=randomBytes(8).toString('hex'), name='jiuxiao_test_t1'+suffix;
 const tmp=mkdtempSync(join(tmpdir(),'jiuxiao-t1-'));
 const admin=new Pool({connectionString:base.href,max:1}), roles=[];
-const browserAdmission = process.env.T1_ADMISSION_BROWSER === 'true';
 let admission;
 let fixture,created=false,primary;
 const cleanup=[];
@@ -70,13 +74,14 @@ try {
     }
   }
   const retired='t1_retired_'+suffix;
-  if (browserAdmission) {
+  if (admissionEnabled) {
     const { openAdmissionCheck } = await import('../../tests/e2e/t1-admission.mjs');
     const legacyUrl = await createLogin(retired, url);
     await grantGameAccess(retired, true);
     admission = await openAdmissionCheck(root, tmp, fixture,
       resolve(process.env.T1_ADMISSION_EVIDENCE_DIR ?? join(root, 'test-results/t1-admission')),
-      resolve(process.env.T1_ADMISSION_LEGACY_ROOT ?? root));
+      resolve(process.env.T1_ADMISSION_LEGACY_ROOT ?? root),
+      r03Boundary ? 'r03-boundary' : 'historical-preview-browser');
     await admission.beforeInstall(legacyUrl);
     await admin.query('ALTER ROLE ' + retired + ' NOLOGIN');
     await fixture.query('DROP OWNED BY ' + retired);
@@ -122,9 +127,9 @@ try {
     const role = 't1_' + kind + '_' + suffix;
     env['T1_' + kind.toUpperCase() + '_URL'] = await createLogin(role, url);
     await admin.query('GRANT jiuxiao_narrative_' + kind + ' TO ' + role);
-    if (browserAdmission && kind === 'runtime') await grantGameAccess(role, false);
+    if (admissionEnabled && kind === 'runtime') await grantGameAccess(role, false);
   }
-  if (browserAdmission) {
+  if (admissionEnabled) {
     const operator = new Pool({ connectionString: env.T1_OPERATOR_URL, max: 1 });
     const renderer = 'isolated-p1-renderer-v2';
     try {

@@ -13,10 +13,13 @@ import { loadP1NluRuntime, type P1NluRuntime } from './p1-nlu-runtime.js';
 import { computeRuleSemanticDigest } from './rule-semantic-fingerprint.js';
 import { evaluateP1ReviewSemanticGate } from './p1-review-semantic-gate.js';
 import { createP1RuleSemanticDependencies, type P1RuleSemanticInputSources } from './p1-rule-semantic-functions.js';
+import { TRANSCENDENCE_R03_ENGINEERING_IDENTITY, type TranscendenceR03EngineeringIdentity } from './transcendence-r03-identity.js';
 
-/** A review-only candidate must match the pinned author-approved digest. */
+/** Historical rule metadata and an integrated engineering identity have distinct
+ * scopes. Neither is an implicit production or host-preview approval. */
 export type TurnPlugin = {
  reviewApproval?: P1ReviewRuleApproval;
+ engineeringIdentity?: TranscendenceR03EngineeringIdentity;
  rules?: ServerTurnRules;
  provider?: ActionRuleProvider;
  grantsForEvent: ServerTurnRules['grantsForEvent'];
@@ -55,7 +58,7 @@ export async function loadTurnPlugin(path:string|undefined,load:(url:string)=>Pr
   // This exact candidate can only be loaded outside production. Production
   // continues to use the independent Canon/deployment gate below.
   if(process.env.NODE_ENV==='production')return undefined;
-  const implementationFingerprint=readApprovedRuleImplementationFingerprint();
+  const implementationFingerprint=readEngineeringImplementationFingerprint();
   const module=await load(pathToFileURL(path).href);
   if(!module||typeof module!=='object'||!('default' in module))throw new Error('INVALID_TURN_PLUGIN');
   const candidate=module as {
@@ -67,15 +70,21 @@ export async function loadTurnPlugin(path:string|undefined,load:(url:string)=>Pr
   const semanticDependencies=createP1RuleSemanticDependencies({...candidate.P1_RULE_SEMANTIC_INPUTS,implementationFingerprint});
   const actualSemanticDigest=computeRuleSemanticDigest(semanticDependencies);
   const byteDiagnostics=await readReviewBytePinDiagnostics();
-  const gate=evaluateP1ReviewSemanticGate(P1_REVIEW_RULE_APPROVAL.semanticSha256,actualSemanticDigest,byteDiagnostics);
+  const identity=TRANSCENDENCE_R03_ENGINEERING_IDENTITY;
+  const gate=evaluateP1ReviewSemanticGate(identity.semanticSha256,actualSemanticDigest,byteDiagnostics);
   if(gate.status==='semantic_mismatch')throw new Error(gate.error);
-  if(gate.status==='approved_with_byte_drift')console.info(JSON.stringify({
-   event:'p1_review_rule_semantics_approved_byte_drift',diagnostic:gate.diagnostic,
-   semanticSha256:actualSemanticDigest,bundlePinMatches:byteDiagnostics.bundleMatches,
-   pluginSourcePinMatches:byteDiagnostics.pluginSourceMatches,
+  // The frozen base still identifies its historical rules. It cannot supply a
+  // new engineering approval, and its old semantic pin is not used above.
+  if(plugin.engineeringIdentity!==undefined)throw new Error('R03_BASE_IDENTITY_UNEXPECTED');
+  if(!matchesHistoricalP1ReviewPlugin(plugin))throw new Error('P1_REVIEW_RULE_APPROVAL_MISMATCH');
+  console.info(JSON.stringify({event:'transcendence_engineering_candidate_loaded',
+   scope:identity.scope,kind:identity.kind,authority:identity.authority,
+   sourceSha256:implementationFingerprint,semanticSha256:actualSemanticDigest,
+   historicalRuleScope:P1_REVIEW_RULE_APPROVAL.scope,
+   bundlePinMatches:byteDiagnostics.bundleMatches,pluginSourcePinMatches:byteDiagnostics.pluginSourceMatches,
   }));
-  if(!matchesApprovedReviewPlugin(plugin))throw new Error('P1_REVIEW_RULE_APPROVAL_MISMATCH');
-  const reviewedPlugin:TurnPlugin={...plugin,...await loadP1NluRuntime()};
+  const {reviewApproval:_historicalApproval,...basePlugin}=plugin;
+  const reviewedPlugin:TurnPlugin={...basePlugin,engineeringIdentity:identity,...await loadP1NluRuntime()};
   prepareTurnRuntime(reviewedPlugin);
   return reviewedPlugin;
  }
@@ -91,15 +100,29 @@ export async function loadTurnPlugin(path:string|undefined,load:(url:string)=>Pr
  return plugin;
 }
 
-function readApprovedRuleImplementationFingerprint():string{
- const digestScript=resolve(fileURLToPath(new URL('../../../../scripts/p1-rule-semantic-source-digest.mjs',import.meta.url)));
+function readEngineeringImplementationFingerprint():string{
+ const digestScript=resolve(fileURLToPath(new URL('../../../../scripts/transcendence-r03-source-digest.mjs',import.meta.url)));
  const result=spawnSync(process.execPath,[digestScript],{encoding:'utf8',windowsHide:true});
  if(result.status!==0)throw new Error('P1_REVIEW_RULE_SEMANTIC_SOURCE_UNAVAILABLE');
  try{
   const actual=(JSON.parse(result.stdout) as {sha256?:unknown}).sha256;
-  if(typeof actual==='string'&&/^sha256:[0-9a-f]{64}$/.test(actual))return actual;
- }catch{}
+  if(typeof actual==='string'&&/^sha256:[0-9a-f]{64}$/.test(actual)){
+   if(actual!==TRANSCENDENCE_R03_ENGINEERING_IDENTITY.sourceSha256)throw new Error(`R03_SOURCE_MISMATCH expected=${TRANSCENDENCE_R03_ENGINEERING_IDENTITY.sourceSha256} actual=${actual}`);
+   return actual;
+  }
+ }catch(error){
+  if(error instanceof Error&&error.message.startsWith('R03_SOURCE_MISMATCH'))throw error;
+ }
  throw new Error('P1_REVIEW_RULE_SEMANTIC_SOURCE_INVALID');
+}
+
+/** Exact candidate data, not an arbitrary nonempty scope or a caller's new pin. */
+export function matchesTranscendenceR03Identity(value: unknown): value is TranscendenceR03EngineeringIdentity {
+ if(!value||typeof value!=='object'||Array.isArray(value))return false;
+ const expected=TRANSCENDENCE_R03_ENGINEERING_IDENTITY;
+ const row=value as Record<string,unknown>;
+ return Object.keys(row).length===Object.keys(expected).length
+  &&Object.entries(expected).every(([key,entry])=>row[key]===entry);
 }
 
 async function readReviewBytePinDiagnostics():Promise<{bundleMatches:boolean|null;pluginSourceMatches:boolean|null}>{
@@ -122,7 +145,7 @@ async function readReviewBytePinDiagnostics():Promise<{bundleMatches:boolean|nul
  return {bundleMatches,pluginSourceMatches};
 }
 
-function matchesApprovedReviewPlugin(plugin:TurnPlugin):boolean{
+export function matchesHistoricalP1ReviewPlugin(plugin:TurnPlugin):boolean{
  const approval=plugin?.reviewApproval;
  return !!plugin?.rules&&approval?.scope===P1_REVIEW_RULE_APPROVAL.scope
   &&approval.semanticSha256===P1_REVIEW_RULE_APPROVAL.semanticSha256

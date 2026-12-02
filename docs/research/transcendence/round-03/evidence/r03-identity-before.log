@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /workspace/scratch/914b19e157a8/Nine-cloud-r03
+
+ ❯ apps/api/src/services/p1-review-rule-approval.test.ts (6 tests | 1 failed) 2015ms
+   ❯ P1 semantic review approval gate (6)
+     × accepts the co-signed semantic candidate when only historical byte pins drift 941ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/api/src/services/p1-review-rule-approval.test.ts > P1 semantic review approval gate > accepts the co-signed semantic candidate when only historical byte pins drift
+Error: P1_REVIEW_RULE_SEMANTIC_MISMATCH expected=sha256:f305b8cf1d5dad46ce7197f9f5fea85b50cc2c9193a8eb2301dc6f18d55c352e actual=sha256:e8f7a106a917a1eb95f0baa1b8d7a2a07647e6287db140b3bb3d41e052db7cd1
+ ❯ loadTurnPlugin apps/api/src/services/turn-runtime.ts:71:46
+     69|   const byteDiagnostics=await readReviewBytePinDiagnostics();
+     70|   const gate=evaluateP1ReviewSemanticGate(P1_REVIEW_RULE_APPROVAL.sema…
+     71|   if(gate.status==='semantic_mismatch')throw new Error(gate.error);
+       |                                              ^
+     72|   if(gate.status==='approved_with_byte_drift')console.info(JSON.string…
+     73|    event:'p1_review_rule_semantics_approved_byte_drift',diagnostic:gat…
+ ❯ apps/api/src/services/p1-review-rule-approval.test.ts:41:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  02:30:42
+   Duration  2.72s (tests 82%, transform 11%, import 6%)
+

@@ -1,0 +1,42 @@
+{
+  "kind": "R03 quota regression baseline inputs",
+  "baseCommit": "7e4d7ae1d2a7bd2eb65b597910e344fee1ee23cd",
+  "testSourceCommit": "35600aa4198831131b4f17d28174569038f89667",
+  "test": {
+    "path": "apps/api/src/services/account-quota-concurrency.integration.test.ts",
+    "sha256": "f7aa5f8695903e57a23618f0aeed5cdeeb559621564cde3b87f8fb3d3d6abe2b"
+  },
+  "productionFiles": [
+    {
+      "path": "apps/api/src/services/postgres-cloud-save-repository.ts",
+      "sha256": "092410fbd6b6927c9629b6b29eefe36ec5475746b289c1e6709fa55bf4db7e5d",
+      "equalsR02CommitAndWorktree": true
+    },
+    {
+      "path": "apps/api/src/services/npc-memory-turn-transaction.ts",
+      "sha256": "c8e03129a43126a35fc2c54074afb75f35179a27afacf2a9a672c6217e3fc90c",
+      "equalsR02CommitAndWorktree": true
+    },
+    {
+      "path": "apps/api/src/services/postgres-server-turn.ts",
+      "sha256": "bf3f3f7b08a733a5bec2d45667f48a02cf03327cadc1f3d2f0f494794a9b6d6e",
+      "equalsR02CommitAndWorktree": true
+    },
+    {
+      "path": "apps/api/src/services/policy-cloud-save-repository.ts",
+      "sha256": "6a85276eb799a188a4587020513d69edd527833ac1c93c69fdc2807e08c262d3",
+      "equalsR02CommitAndWorktree": true
+    },
+    {
+      "path": "apps/api/src/services/data-policy.ts",
+      "sha256": "aa140bb965ca3f86ed8fd96b2bb8e0b9fbc200dee62dbaa3ad8121f68ff76045",
+      "equalsR02CommitAndWorktree": true
+    },
+    {
+      "path": "apps/api/src/services/server-turn.ts",
+      "sha256": "29a2de0396ffced3cffdb851a23395226522170f147731ff8944aa5d2662fffe",
+      "equalsR02CommitAndWorktree": true
+    }
+  ],
+  "scope": "These production bytes match R02 before the quota patch; concurrent identity work is outside this synthetic rule fixture."
+}

@@ -17,3 +17,17 @@ condition = "AND"
 regexTarget = "line"
 paths = ['''^docs/research/transcendence/round-02/evidence/(final-browser|browser-first-dom-whitespace-fail|browser-intermediate-before-label-review)\.json$''']
 regexes = ['''^\s*"idempotencyKey": "[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}",?\s*$''']
+
+# R03's independent disposable-PG probe passes a public policyVersion as the
+# fourth AccountLifecycle argument. The rule misreads the preceding variable
+# name "secret" as assigning that policy string. Preserve the probe bytes and
+# exempt only the two exact constructor statements; no credential line is exempt.
+[[rules.allowlists]]
+description = "R03 synthetic lifecycle policyVersion argument, not a credential"
+condition = "AND"
+regexTarget = "line"
+paths = ['''^tests/integration/r03-independent-quota\.mjs$''']
+regexes = [
+  '''^\s*const normalLifecycle = new lifecycleModule\.AccountLifecycle\(pool, sent, secret, 'r03-synthetic-test-policy', true\);\s*$''',
+  '''^\s*const lifecycle = new lifecycleModule\.AccountLifecycle\(deletion\.pool, sent, secret, 'r03-synthetic-test-policy', true\);\s*$''',
+]

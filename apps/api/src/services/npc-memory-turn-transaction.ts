@@ -19,6 +19,7 @@ import {
 } from '@jiuxiao/domain';
 import type { Pool, PoolClient, QueryResult, QueryResultRow } from 'pg';
 import { requirePersistableSave } from './save-storage-contract.js';
+import { lockAccountSaveWrites } from './account-save-lock.js';
 
 type Database = Pick<Pool, 'connect' | 'query'>;
 
@@ -286,6 +287,9 @@ export class PostgresNpcMemoryTurnRepository {
     try {
       await client.query('BEGIN');
       inTransaction = true;
+      // Same lock and order as cloud create/replace: owner quota -> account -> save.
+      // Taking it inside the quota guard would invert this order and can deadlock.
+      await lockAccountSaveWrites(client, commit.ownerId);
       if (this.requiresLiveAccount && !(await client.query('SELECT id FROM auth_accounts WHERE id=$1 AND closed_at IS NULL '+(this.guard||this.registerNarrative?'FOR UPDATE':'FOR KEY SHARE'), [commit.ownerId])).rowCount) {
         return await rollbackWith(client, () => { inTransaction = false; return { kind: 'not_found' }; });
       }

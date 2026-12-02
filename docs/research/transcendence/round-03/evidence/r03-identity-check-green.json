@@ -1,0 +1,501 @@
+{
+  "format": "transcendence-r03-identity-check-v1",
+  "startedAt": "2026-12-02T07:42:16.059Z",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "new source and aggregate pins match; historical aggregate does not approve the integrated implementation",
+      "status": "PASS",
+      "historicalExpected": "sha256:f305b8cf1d5dad46ce7197f9f5fea85b50cc2c9193a8eb2301dc6f18d55c352e",
+      "historicalActual": "sha256:0fa47dc6c2a5538e096a26492fd87502e55a723c0abce95105af7db54c7c81e0"
+    },
+    {
+      "name": "actual freshly built loader returns engineering identity without historical approval",
+      "status": "PASS"
+    },
+    {
+      "name": "frozen rules, historical approval, original normalizer and content bytes remain unchanged",
+      "status": "PASS",
+      "files": [
+        "apps/api/src/services/p1-memory-policy.ts",
+        "apps/api/src/services/p1-nlu-runtime.ts",
+        "apps/api/src/services/p1-prologue-plugin.ts",
+        "apps/api/src/services/p1-rule-semantic-functions.ts",
+        "packages/content/src/prologue/prologue-v1.rulebook-candidate.ts",
+        "packages/content/src/prologue/prologue-v1.ts",
+        "packages/content/src/rules/prologue-v1.constants.ts",
+        "packages/domain/src/__golden__/prologue-v1-replay.json",
+        "packages/domain/src/memory/p4-recall-cues-v1.json",
+        "packages/domain/src/memory/p4-recall-policy-v2.json",
+        "packages/domain/src/nlu/action-parser.ts",
+        "packages/domain/src/nlu/prologue-v1-nlu-fixtures.ts",
+        "packages/domain/src/prologue-v1-rules.ts",
+        "packages/domain/src/prologue-v1-time.ts",
+        "apps/api/src/services/p1-review-rule-approval.ts",
+        "scripts/p1-rule-semantic-source-digest.mjs",
+        "scripts/p1-frozen-rules.lock.json",
+        "scripts/p1-frozen-rules.mjs",
+        "packages/content/src/prologue-v11.ts",
+        "packages/content/src/prologue-v12.ts",
+        "packages/content/src/canon-runtime.json",
+        "packages/content/src/canon-runtime-v1.1-candidate.json"
+      ]
+    },
+    {
+      "name": "actual workspace package resolution stays in this independently installed checkout",
+      "status": "PASS",
+      "modulePaths": [
+        {
+          "name": "contracts",
+          "path": "/workspace/scratch/914b19e157a8/Nine-cloud-r03/packages/contracts/dist/index.js",
+          "sha256": "70d438f239abccfac88a663c3d68dc9d1ba59255a35be5cee07992b00fcc88be"
+        },
+        {
+          "name": "domain",
+          "path": "/workspace/scratch/914b19e157a8/Nine-cloud-r03/packages/domain/dist/index.js",
+          "sha256": "45c788ed45bf82e55c86918719df09ec55d95f7fb7cb014f0f93f295fde51c2e"
+        },
+        {
+          "name": "content",
+          "path": "/workspace/scratch/914b19e157a8/Nine-cloud-r03/packages/content/dist/index.js",
+          "sha256": "870bb9f05b82de1eaadf39b8fd97498360420cd1dfd6aabc3ba1ae06b0b6c35a"
+        },
+        {
+          "name": "scene",
+          "path": "/workspace/scratch/914b19e157a8/Nine-cloud-r03/packages/scene/dist/index.js",
+          "sha256": "24e640d8c3bad8b9eb0b52e34531e0dce0bb6f2d9c33846a183e538d274394af"
+        }
+      ]
+    },
+    {
+      "name": "unmodified disposable source/build fixture is accepted by its real loader",
+      "status": "PASS"
+    },
+    {
+      "name": "raw-bound mutation is rejected by real loader before import",
+      "status": "PASS",
+      "path": "apps/api/src/services/account-save-lock.ts",
+      "changedSourceSha256": "sha256:1ee4544e0ea2c5c0239fbe079077a96393e76e30f34b30fd2315bc5467ea4f22",
+      "historicalAstUnchanged": true
+    },
+    {
+      "name": "raw-bound mutation is rejected by real loader before import",
+      "status": "PASS",
+      "path": "apps/api/src/services/p1-prologue-plugin.ts",
+      "changedSourceSha256": "sha256:a778fc2d2db6c05a056c1f39ae21cec6817d5040f1b835e07313773f8c77a150",
+      "historicalAstUnchanged": true
+    },
+    {
+      "name": "raw-bound mutation is rejected by real loader before import",
+      "status": "PASS",
+      "path": "packages/contracts/src/save.ts",
+      "changedSourceSha256": "sha256:8e1bdef352d85612a56608d55fb0627c5a052cbdc37c2df9f462b0c5a06c2739",
+      "historicalAstUnchanged": true
+    },
+    {
+      "name": "raw-bound mutation is rejected by real loader before import",
+      "status": "PASS",
+      "path": "apps/web/src/tianguang/director.ts",
+      "changedSourceSha256": "sha256:2abfd0056bf9d50f2fd409d6dee4b36d4979c539dc147e65c3efe31f481ae672",
+      "historicalAstUnchanged": true
+    },
+    {
+      "name": "raw-bound mutation is rejected by real loader before import",
+      "status": "PASS",
+      "path": "packages/content/src/canon-runtime.json",
+      "changedSourceSha256": "sha256:43df4bc9df99c87b333ccb796067b0fe7cb364d03348bf6912cfa04d1aa55f49",
+      "historicalAstUnchanged": true
+    }
+  ],
+  "source": {
+    "format": "jiuxiao-transcendence-r03-source-v1",
+    "sha256": "sha256:9ddec0bb5d0afc255997c701e204e76b3420f83461edaed1e813ca92c0d669c3",
+    "legacy": {
+      "format": "jiuxiao-p1-runtime-ast-v2",
+      "typescriptVersion": "6.0.2",
+      "sha256": "sha256:6c3f6c536ee5e520188459e9af8214eb0b7a7527e32f056049603fb679e41ebf",
+      "files": [
+        {
+          "path": "apps/api/src/services/narrative-memory-context.ts",
+          "sha256": "a84ba9f2929b7a026840388137b9dc76a5ab219f1826b2c73f41656b07a6349e"
+        },
+        {
+          "path": "apps/api/src/services/npc-memory-turn-transaction.ts",
+          "sha256": "35ac6416936389dd692c1b2121a8036ec5f3861f54329bbc55f19c56bb64f5ea"
+        },
+        {
+          "path": "apps/api/src/services/p1-memory-policy.ts",
+          "sha256": "dbc9cf2770ab39b96c454d64bac45b2c5b1e3d3be0389b441b0ebaa0c3e7d8d7"
+        },
+        {
+          "path": "apps/api/src/services/p1-nlu-runtime.ts",
+          "sha256": "84a9090c27afff71dee22d80ce2e62cf7b584f29f974da606d2cf2d29f249daf"
+        },
+        {
+          "path": "apps/api/src/services/p1-prologue-plugin.ts",
+          "sha256": "f1a2d306f07b523cc0fe2de4e168878a460030c93578378dfa18d27a204aee26"
+        },
+        {
+          "path": "apps/api/src/services/p1-review-semantic-gate.ts",
+          "sha256": "5e829bf07ece79ab84fe49730836972ccc6c71f366e27cf63d91e2176277eb49"
+        },
+        {
+          "path": "apps/api/src/services/p1-rule-semantic-functions.ts",
+          "sha256": "fea0c8a52e08120229c60f77e94d3a1f763555c8e61713cb684905cbd98e9724"
+        },
+        {
+          "path": "apps/api/src/services/rule-semantic-fingerprint.ts",
+          "sha256": "e54e7549c5a864b9cf2cb819cce72a75db11f64469be670ef340cc175a2dd708"
+        },
+        {
+          "path": "apps/api/src/services/server-turn.ts",
+          "sha256": "60c95121b3f5f4b32427ea29e44696a2d0bf95095ef5abc16f59f30074db4fd9"
+        },
+        {
+          "path": "apps/api/src/services/turn-runtime.ts",
+          "sha256": "debe291d2526624ba0b30f238193fc7b8009ac42a314465f0533dd04ef947527"
+        },
+        {
+          "path": "packages/contracts/package.json",
+          "sha256": "848393d7543af11b15e5bbf6ac5378dff41a413b3c1556d2232a242391ed57f6"
+        },
+        {
+          "path": "packages/contracts/src/action.ts",
+          "sha256": "707cd106b38d68c71fd17d70df0684679d04549f5dbc7d8e5b9721c9cc5be812"
+        },
+        {
+          "path": "packages/contracts/src/decision.ts",
+          "sha256": "8c9072b869e14fbb840e79e3059836649b74bbb6076b4d244f2b9eb2010be7a2"
+        },
+        {
+          "path": "packages/contracts/src/event.ts",
+          "sha256": "110440e802eb9d115d79cdda5d0808206e11d4cff260089062b29b0f6cdc80b5"
+        },
+        {
+          "path": "packages/contracts/src/index.ts",
+          "sha256": "7f8459245591dc661f421aee21ee2c1072b7b38709d409f26f1b8e9756feb0e3"
+        },
+        {
+          "path": "packages/contracts/src/json-bounds.ts",
+          "sha256": "f4360b9ea473173118f61be96fe41dcafcc022ae9a9198d89a7aa6f75fc5989f"
+        },
+        {
+          "path": "packages/contracts/src/prologue.ts",
+          "sha256": "700acd9a8652edce8e252d4aac942fe9fb941acaebc22ef40d0ab80f31847bc7"
+        },
+        {
+          "path": "packages/contracts/src/save.ts",
+          "sha256": "35a437720328d286ff0b8062c74fdeb0cb9148353763547b3358afbacec0d638"
+        },
+        {
+          "path": "packages/contracts/src/state-delta.ts",
+          "sha256": "c420a0681d18ee1af608eade4559a3ef0adde6898583d56ede3efce4ccbc8a4a"
+        },
+        {
+          "path": "packages/contracts/src/turn.ts",
+          "sha256": "54583d18625e39ec14b8f469f8e68a9a9929aff1f4b012f4c871e563a96d2e89"
+        },
+        {
+          "path": "packages/contracts/src/world.ts",
+          "sha256": "aff4a913b0672540e9d7b1ece5a8dedde107206c6e2f13ef354e19a38ded0e9d"
+        },
+        {
+          "path": "packages/domain/package.json",
+          "sha256": "67fdb4765ad138a7bef2df5fd42bc1f4c1bb9abb0982cc4698344643521a24b8"
+        },
+        {
+          "path": "packages/domain/src/event-log.ts",
+          "sha256": "0c06b0ad3a1122ea868d878d668c71de227b9d444518069a6b03b25b7b0ff6ef"
+        },
+        {
+          "path": "packages/domain/src/index.ts",
+          "sha256": "b7e32746cfe7c9e7816d6a65a8c49f1a1a7baa52675a3e5f171ff428148f3f05"
+        },
+        {
+          "path": "packages/domain/src/memory/belief.ts",
+          "sha256": "edb4df5ddcaf121a2b2f79dd8b18ae8dd0ffe67718c6f19d5833fdbe765a0512"
+        },
+        {
+          "path": "packages/domain/src/memory/policy.ts",
+          "sha256": "92a2c1cd91262e1056543f99fd45d4c5fba05b74d526d31f8e1d11374a9b4043"
+        },
+        {
+          "path": "packages/domain/src/memory/turn-journal.ts",
+          "sha256": "ed4adc595d95a55c5e095e4a4d71602c4ad132f94673702b3d69de790d14b8fb"
+        },
+        {
+          "path": "packages/domain/src/nlu/action-parser.ts",
+          "sha256": "9dc1b2df2da738f9eb4e2dc949e50486718111abd0387ba2bac4841779ff2700"
+        },
+        {
+          "path": "packages/domain/src/nlu/index.ts",
+          "sha256": "3beb1713db386c7d1b8ab086f11e91230e6b070dbe974031d3a99ee3a3e8218b"
+        },
+        {
+          "path": "packages/domain/src/nlu/prologue-v1-nlu-fixtures.ts",
+          "sha256": "1a8e37d315a40aa7927ce488e9e53c1672baa3dcb9402e535b2c27f27e5409df"
+        },
+        {
+          "path": "packages/domain/src/prologue-v1-rules.ts",
+          "sha256": "67fdd8b9fd94e994e7e7d835de39beb5715b2ec3806c46e7d37af8241a376c49"
+        },
+        {
+          "path": "packages/domain/src/prologue-v1-time.ts",
+          "sha256": "1af9a9b5b04099126661b61091a06fb5930ff0cf00444ec1525916cd49468637"
+        },
+        {
+          "path": "packages/domain/src/rules.ts",
+          "sha256": "c9fe05500b9296839844f0deba448c64589f5877e5c1f37859b9b26b0584f6a4"
+        },
+        {
+          "path": "packages/domain/src/state-delta.ts",
+          "sha256": "078ff8aae4de7d0b20d724ad79c4db131ab50e181bbe4a6d576c2618c8672ac5"
+        },
+        {
+          "path": "scripts/p1-rule-semantic-source-digest.mjs",
+          "sha256": "566e40c082d9e65130dc50fa3a0d43980e70e5a84ac94c81a87b89d1a63d87c5"
+        }
+      ]
+    },
+    "files": [
+      {
+        "path": "apps/api/src/index.ts",
+        "sha256": "45c84db3072c5d2072645ea1e12feafeb30ff98037aca856bc78ec4cb44a1596"
+      },
+      {
+        "path": "apps/api/src/routes/games.ts",
+        "sha256": "05cc13a679b75383b680f45444de829ea4780fc7fee2ea2769cb11e9262ab257"
+      },
+      {
+        "path": "apps/api/src/services/account-save-lock.ts",
+        "sha256": "6fde51856941c7033d87da682aada2918cff582d8fed36aec6f63a1950692ef9"
+      },
+      {
+        "path": "apps/api/src/services/approved-player-actions.ts",
+        "sha256": "efff8f9c348460e0170375700674304c90d814aa22c6c5347359130a5806babe"
+      },
+      {
+        "path": "apps/api/src/services/author-rules-gate.ts",
+        "sha256": "b5151e5a5a8ecad00fa75f15bac6e991039bfe17adb089956326b2d6d617cb10"
+      },
+      {
+        "path": "apps/api/src/services/authoritative-game.ts",
+        "sha256": "66e286e69ca75d1aa775ab63459779ed4b8d010f32b1894fe9ee97a400e69924"
+      },
+      {
+        "path": "apps/api/src/services/cloud-save-service.ts",
+        "sha256": "0a18b5d5c98760dfedce26e93a158ccd347c3a369d5d91bc6f95a695436efa67"
+      },
+      {
+        "path": "apps/api/src/services/data-policy.ts",
+        "sha256": "aa140bb965ca3f86ed8fd96b2bb8e0b9fbc200dee62dbaa3ad8121f68ff76045"
+      },
+      {
+        "path": "apps/api/src/services/npc-memory-turn-transaction.ts",
+        "sha256": "ac7176324291f6acde35f801117b9401b8a3e237d677080d69f0298b564f38df"
+      },
+      {
+        "path": "apps/api/src/services/p1-memory-policy.ts",
+        "sha256": "82984d77000311cc5ea134607276694f02ad3bc4822938761b1a930014eaab81"
+      },
+      {
+        "path": "apps/api/src/services/p1-nlu-runtime.ts",
+        "sha256": "836e7acb5ac651f4f3947a4d86e72f82b6619c45fc4c679d17d4f0ea735d4a43"
+      },
+      {
+        "path": "apps/api/src/services/p1-prologue-plugin.ts",
+        "sha256": "e3d1fc56643e644841c3aa929a8ef95f24239242da77db1b3e2ad09aa25b2637"
+      },
+      {
+        "path": "apps/api/src/services/p1-review-rule-approval.ts",
+        "sha256": "025eeff4f95e26ea9be8115f0f6027a2f065f87c4470a032edd97f2772cab65e"
+      },
+      {
+        "path": "apps/api/src/services/p1-rule-semantic-functions.ts",
+        "sha256": "b64d39a09fabffe0bf817721d612254f8ec48b3cc078d164651be659d4715b8a"
+      },
+      {
+        "path": "apps/api/src/services/player-world-view.ts",
+        "sha256": "835b21414c35842ef9c4094a298a10da16840fa6e3206ab297223b222fdf4b14"
+      },
+      {
+        "path": "apps/api/src/services/policy-cloud-save-repository.ts",
+        "sha256": "6a85276eb799a188a4587020513d69edd527833ac1c93c69fdc2807e08c262d3"
+      },
+      {
+        "path": "apps/api/src/services/postgres-cloud-save-repository.ts",
+        "sha256": "11e54ed36c4b29566e420b85c9c13164e127f981b64165c5f146239dd5d1044c"
+      },
+      {
+        "path": "apps/api/src/services/postgres-server-turn.ts",
+        "sha256": "bf3f3f7b08a733a5bec2d45667f48a02cf03327cadc1f3d2f0f494794a9b6d6e"
+      },
+      {
+        "path": "apps/api/src/services/preview-release-runtime.ts",
+        "sha256": "8c0a257c1e09df6d0e02029c638908837cae60894edb2ba764dfde77eea8fa81"
+      },
+      {
+        "path": "apps/api/src/services/preview-rule-approval.ts",
+        "sha256": "8c0a3a16ed91b58c60133c61821f612f92594de0cde48d9db2c7543086df1d07"
+      },
+      {
+        "path": "apps/api/src/services/prologue-v11-review-plugin.ts",
+        "sha256": "5adbc24d5123efd16693ddb0ec0a60a49151cfc917113dbfcfd2fff61a8c9cd1"
+      },
+      {
+        "path": "apps/api/src/services/prologue-v12-observation.ts",
+        "sha256": "124b33c0acb4e7b26a7334ad54e6c89d9d12ef352b9efa5965654a3b12042751"
+      },
+      {
+        "path": "apps/api/src/services/prologue-v12-review-plugin.ts",
+        "sha256": "4783265fe8a7d5bf2f8d8d32d363eb911a6676701cfb5e3db7551d73348a56fe"
+      },
+      {
+        "path": "apps/api/src/services/turn-runtime.ts",
+        "sha256": "6c024e4286a2ceaed8044457fabe7f053d9a72d06b5d3946b0ffdfaa262cc050"
+      },
+      {
+        "path": "apps/web/src/routes/CloudGame.tsx",
+        "sha256": "a7cb97b815d69c890a74c5316e166b3e05b35800a23e0ccb45d6b93d4204a044"
+      },
+      {
+        "path": "apps/web/src/tianguang/TianguangScene.tsx",
+        "sha256": "b35be5e00303955a7a14a831f495e4bcb3de984c0e73d1354750003b9b845829"
+      },
+      {
+        "path": "apps/web/src/tianguang/director.ts",
+        "sha256": "e7c1d3a6d8b9e18a1d22166746a579446ec3287139b8d0fb505d052c58a3cd25"
+      },
+      {
+        "path": "packages/content/package.json",
+        "sha256": "5780b4995e4a8778bcbbc4c51c94fce4d36a87bcf86cf814895f355635fbe92b"
+      },
+      {
+        "path": "packages/content/src/canon-runtime-v1.1-candidate.json",
+        "sha256": "04ace8867f5c52e70529a6c0f9a6eaaf647e8ab33dbcc095bd7c83e1f0b88395"
+      },
+      {
+        "path": "packages/content/src/canon-runtime.json",
+        "sha256": "ee4237a75d64729cdfba08937dc40f81855e59c90bd5c88fc4eb24e29a2a4572"
+      },
+      {
+        "path": "packages/content/src/prologue-v11.ts",
+        "sha256": "852ef92fe3f0c0212904b30bcda66c66eb458ef2fe327ce680559575734b4695"
+      },
+      {
+        "path": "packages/content/src/prologue-v12.ts",
+        "sha256": "763f112aad6cb757cf46c868fa7528ea55f4219cd31ded209333dc8a40d2146a"
+      },
+      {
+        "path": "packages/content/src/prologue/prologue-v1.rulebook-candidate.ts",
+        "sha256": "e45ede3035770bc4dcc56c85daddfd567314eea9ac8bfbc3821edda89f6a53c4"
+      },
+      {
+        "path": "packages/content/src/prologue/prologue-v1.ts",
+        "sha256": "5a73149978919112d2ec2e29064a0c82e5c487c68b46444d9b5699b00fb49d7a"
+      },
+      {
+        "path": "packages/content/src/rules/prologue-v1.constants.ts",
+        "sha256": "f759db23414c2987e61d9c45d712686be0a56b2ccf71fb9c8f54881909533e3d"
+      },
+      {
+        "path": "packages/contracts/src/save.ts",
+        "sha256": "cd7a76f0d4e26e6d3dcb078498b035e0e1828b54365bebe18e565af70780e0ed"
+      },
+      {
+        "path": "packages/domain/src/__golden__/prologue-v1-replay.json",
+        "sha256": "8041d8c08e1db70836f134d01449f2735896751aec6bf64436046e81c17e3fd7"
+      },
+      {
+        "path": "packages/domain/src/memory/p4-recall-cues-v1.json",
+        "sha256": "d3dcd20c850741d5095b960488310007a163b03b53cb40aaa60b57dae9031e31"
+      },
+      {
+        "path": "packages/domain/src/memory/p4-recall-policy-v2.json",
+        "sha256": "5da8bd8e61e4859e5492b5393e3f458b12ded9cc36025858415fbe51c27261de"
+      },
+      {
+        "path": "packages/domain/src/nlu/action-parser.ts",
+        "sha256": "fb7374c307998b2a384bfad385e6a5ce19bd9501bc1982b29aade0e2bdd72e70"
+      },
+      {
+        "path": "packages/domain/src/nlu/prologue-v1-nlu-fixtures.ts",
+        "sha256": "53ed4f2b9204cd0ae2220537b32238a1d9bb644eb25285b13da6f90df41b62b5"
+      },
+      {
+        "path": "packages/domain/src/prologue-v1-rules.ts",
+        "sha256": "c8b68595c1c3f38da660c6781edbdde77eb1111a8be0a684440167a8c929319f"
+      },
+      {
+        "path": "packages/domain/src/prologue-v1-time.ts",
+        "sha256": "480171d4e2117024b593bacbd93521149c3e972ade693083f5c2813095d06ffe"
+      },
+      {
+        "path": "packages/scene/src/index.ts",
+        "sha256": "21384bdfe9ac59f957e7bc37628b2bc35f02bf1185bbfda5859eb187a615658d"
+      },
+      {
+        "path": "scripts/p1-frozen-rules.lock.json",
+        "sha256": "f6ce7295443160f92461fe1fca4cc55eb73e00ca4cddea83079bd85dd60abbb4"
+      },
+      {
+        "path": "scripts/p1-frozen-rules.mjs",
+        "sha256": "88aed32215549eb34b0c8ea36be72df7e826ac9c16e64df50f7faf7fb74e62c8"
+      },
+      {
+        "path": "scripts/transcendence-r03-source-digest.mjs",
+        "sha256": "bbcf4b0dc18a9d96a7015b4c2023205774c17c55eb27f10304ea30d4990b7d2c"
+      }
+    ]
+  },
+  "identity": {
+    "scope": "transcendence-r03-integrated-runtime",
+    "kind": "engineering-reviewed-nonproduction-candidate",
+    "authority": "project-transcendence-round-03-user-authorization",
+    "sourceSha256": "sha256:9ddec0bb5d0afc255997c701e204e76b3420f83461edaed1e813ca92c0d669c3",
+    "semanticSha256": "sha256:cb25373b488824cc46f37ff16dbf94182eefa48a030cacee69042e2dbfe9aede"
+  },
+  "builtArtifacts": [
+    {
+      "path": "apps/api/dist/services/turn-runtime.js",
+      "sha256": "af39091121b23a9707f8803290295576e29d31beb56cb235c0370fe8a1dff81e"
+    },
+    {
+      "path": "apps/api/dist/services/transcendence-r03-identity.js",
+      "sha256": "3252826c374e23a6e3a53efd4260bf1ada3e66d3ad3a57d7e69fc5d3b110d687"
+    },
+    {
+      "path": "apps/api/dist/services/account-save-lock.js",
+      "sha256": "74d89e0623645f6545826166a3047da7199e430fe881b5c5db0e5e4a8ff90a85"
+    },
+    {
+      "path": "apps/api/dist/services/npc-memory-turn-transaction.js",
+      "sha256": "8513bbdd82d04a775d910b1288a37d6086647922efcd3c821e0502cd01ba7783"
+    },
+    {
+      "path": "apps/api/dist/services/postgres-cloud-save-repository.js",
+      "sha256": "e6a3db374fafa85d467eb50658291d14cedc257f3e756a6a29ff698500572c83"
+    },
+    {
+      "path": "apps/api/dist/services/postgres-server-turn.js",
+      "sha256": "ebf8e2dd45e5bf07dede1944c5e722ddac491ee63de0de5a57cc0ad96519dbc8"
+    },
+    {
+      "path": "apps/api/dist/services/prologue-v11-review-plugin.js",
+      "sha256": "0cc685e6cc16f03820e1f17ea7c277bfe62f14df5a870be7a1a863998a57b9d7"
+    },
+    {
+      "path": "apps/api/dist/services/prologue-v12-review-plugin.js",
+      "sha256": "fc9363fc3144d6b77c422073f31577624e64365506c774820c0b54a9e39176ba"
+    },
+    {
+      "path": "apps/api/dist/services/prologue-v12-observation.js",
+      "sha256": "549d3794f088f4c1ef797f40faf51b036b3ef9e513382f9a387f6bab26f25886"
+    },
+    {
+      "path": "apps/api/dist/services/player-world-view.js",
+      "sha256": "2d6da49e1f243be365ea1e640ed72df31e47b680dfe1e9264c8674044c57054d"
+    }
+  ],
+  "completedAt": "2026-12-02T07:42:24.836Z"
+}
