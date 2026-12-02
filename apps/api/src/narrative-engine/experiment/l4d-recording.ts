@@ -110,8 +110,16 @@ export function readUsage(body: unknown): L4dUsage {
     outputTokens: typeof output === 'number' ? output : null,
     servedModel: typeof record.model === 'string' ? record.model : null,
     systemFingerprint: typeof record.system_fingerprint === 'string' ? record.system_fingerprint : null,
-    cacheHitTokens: typeof usage.prompt_cache_hit_tokens === 'number' ? usage.prompt_cache_hit_tokens : null,
-    reasoningTokens: typeof completionDetails.reasoning_tokens === 'number' ? completionDetails.reasoning_tokens : null,
+    cacheHitTokens: typeof usage.prompt_cache_hit_tokens === 'number'
+      ? usage.prompt_cache_hit_tokens
+      : typeof usage.cache_read_input_tokens === 'number'
+        ? usage.cache_read_input_tokens
+        : null,
+    reasoningTokens: typeof completionDetails.reasoning_tokens === 'number'
+      ? completionDetails.reasoning_tokens
+      : typeof usage.reasoning_tokens === 'number'
+        ? usage.reasoning_tokens
+        : null,
   };
 }
 

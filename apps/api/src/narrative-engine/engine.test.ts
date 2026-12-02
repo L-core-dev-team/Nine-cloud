@@ -199,6 +199,9 @@ describe('NarrativeEngine', () => {
     expect(captured.some(violation => violation.code === 'FORBIDDEN_FACT')).toBe(true);
     expect(captured.every(violation => !violation.message.includes('药钱已经还清'))).toBe(true);
     expect(captured.every(violation => !violation.detail?.includes('药钱已经还清'))).toBe(true);
+    expect(result.stagedMemory).toBeNull();
+    expect(engine.memory.size).toBe(0);
+    expect(JSON.stringify(result.violations)).not.toContain('药钱已经还清');
   });
 
   it('rejects when a repair introduces a different hard violation', async () => {

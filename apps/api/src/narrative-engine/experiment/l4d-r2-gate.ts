@@ -122,13 +122,34 @@ export async function verifyR2Gate(input: {
       errors.push(`REPORT_JSON:${ref.policy}`);
       continue;
     }
-    verifyReport(report, candidate, policy, ref.policy, errors, warnings);
+    try {
+      verifyReport(report, candidate, policy, ref.policy, errors, warnings);
+    } catch {
+      errors.push(`REPORT_SHAPE:${ref.policy}`);
+    }
   }
 
   if (candidate.vFinal) {
     if (candidate.vFinal.sealed !== true) errors.push('VFINAL_NOT_SEALED');
     if (candidate.vFinal.attemptCount !== 1) errors.push('VFINAL_NOT_ONCE');
     if (!candidate.vFinal.reportPath) errors.push('VFINAL_REPORT_REQUIRED');
+    if (!SHA256.test(candidate.vFinal.reportSha256 ?? '')) errors.push('VFINAL_REPORT_SHA_REQUIRED');
+    if (candidate.vFinal.reportPath && SHA256.test(candidate.vFinal.reportSha256 ?? '')) {
+      const vPath = absolutePath(candidate.vFinal.reportPath, input.repoRoot);
+      const vText = await readText(vPath, errors, 'VFINAL_REPORT_MISSING');
+      if (vText) {
+        const vHash = createHash('sha256').update(vText).digest('hex');
+        reportHashes[vPath] = vHash;
+        if (vHash !== candidate.vFinal.reportSha256) errors.push('VFINAL_REPORT_HASH');
+        try {
+          const vReport = JSON.parse(vText) as R2Report;
+          if (!candidate.evaluationPolicy) errors.push('EVALUATION_POLICY_REQUIRED');
+          else verifyVFinalReport(vReport, candidate, candidate.evaluationPolicy, errors);
+        } catch {
+          errors.push('VFINAL_REPORT_JSON');
+        }
+      }
+    }
   }
   return { status: errors.length ? 'FAIL' : 'PASS', errors: unique(errors), warnings: unique(warnings), reportHashes };
 }
@@ -170,6 +191,27 @@ function verifyReport(
   }
   if (report.endToEnd.expectedHardCases === 0) warnings.push(`NO_HARD_CASES:${reportPolicy}`);
   if (report.diagnostics.unknownIds > 0) warnings.push(`UNKNOWN_IDS:${reportPolicy}`);
+}
+
+function verifyVFinalReport(
+  report: R2Report,
+  candidate: R2GateCandidate,
+  policy: R2GatePolicy,
+  errors: string[],
+): void {
+  if (report.schemaVersion !== 'jx-narrative-l4d7-r2-auditor-report-v1') errors.push('VFINAL_SCHEMA');
+  if (report.status !== 'MODEL_RUN') errors.push('VFINAL_NOT_MODEL_RUN');
+  if (report.route !== policy.architecture) errors.push('VFINAL_ROUTE_MISMATCH');
+  if (report.caseCount < 24) errors.push('VFINAL_CASE_COUNT_TOO_SMALL');
+  if (report.coverage.reviewedCases !== report.caseCount) errors.push('VFINAL_COVERAGE_REVIEWED');
+  if (report.coverage.completeCases !== report.caseCount) errors.push('VFINAL_COVERAGE_COMPLETE');
+  if (report.coverage.failedCases !== 0) errors.push('VFINAL_COVERAGE_FAILED');
+  if (report.thresholds.passed !== true) errors.push('VFINAL_THRESHOLDS_NOT_PASSED');
+  if (report.hard.precision < 0.95) errors.push('VFINAL_PRECISION_LOW');
+  if (report.hard.recall < 0.90) errors.push('VFINAL_RECALL_LOW');
+  if (report.hardFalsePositiveRate > 0.05) errors.push('VFINAL_FPR_HIGH');
+  if (report.contract.configSha256 !== policy.configSha256) errors.push('VFINAL_CONFIG_SHA_MISMATCH');
+  if (report.contract.codeCommit !== candidate.codeCommit) errors.push('VFINAL_CODE_COMMIT_MISMATCH');
 }
 
 async function readJson<T>(path: string, errors: string[]): Promise<T | null> {

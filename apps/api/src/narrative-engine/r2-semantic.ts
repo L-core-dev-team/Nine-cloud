@@ -180,6 +180,15 @@ export function isEmptyR2Diagnostics(route: R2Route): R2Diagnostics {
   };
 }
 
+function recordUnknown(diagnostics: R2Diagnostics, id: string): void {
+  diagnostics.unknownIds = [...diagnostics.unknownIds, id];
+  diagnostics.idBindingFailures = [...diagnostics.idBindingFailures, id];
+}
+
+function recordBindingFailure(diagnostics: R2Diagnostics, id: string): void {
+  diagnostics.idBindingFailures = [...diagnostics.idBindingFailures, id];
+}
+
 /**
  * Compile only propositions that the authoritative state can decide without a
  * model. This intentionally omits free-form `mayState` relations; compiling
@@ -206,7 +215,7 @@ export function compileAuthoritativePropositions(state: SemanticAuditState): Aut
   }
 
   for (const action of state.actions) {
-    if (action.payment) {
+    if (action.payment && action.status === 'completed') {
       propositions.push({
         id: `payment_parties:${action.intentId}`,
         kind: 'payment_direction',
@@ -247,7 +256,13 @@ export function compileAuthoritativePropositions(state: SemanticAuditState): Aut
         question: `正文是否把 ${action.intentId} 这次由世界规则强制发生的移动写成玩家的主动行动？`,
       });
     }
-    const direction = action.direction ?? directionFromResources(state);
+    // Prefer the host-settled direction. Legacy single-action projections may
+    // omit it, so only then fall back to the unambiguous one-resource ledger
+    // movement. Multi-action scenes never get a player-payment proposition by
+    // inference: an unrelated resource change must not become a transaction.
+    const direction = action.direction
+      ?? directionFromPayment(action)
+      ?? (state.actions.length === 1 ? directionFromResources(state) : null);
     if (action.status === 'completed' && direction) {
       const moved = state.resources.filter(row => row.delta !== 0);
       propositions.push({
@@ -266,7 +281,6 @@ export function compileAuthoritativePropositions(state: SemanticAuditState): Aut
   }
 
   for (const line of state.resources) {
-    if (line.delta === 0) continue;
     propositions.push({
       id: `resource_value:${line.id}`,
       kind: 'resource_value',
@@ -318,6 +332,14 @@ function directionFromResources(state: SemanticAuditState): 'give' | 'receive' |
   return moved.length === 1 ? (moved[0]!.delta < 0 ? 'give' : 'receive') : null;
 }
 
+function directionFromPayment(action: SemanticAuditState['actions'][number]): 'give' | 'receive' | null {
+  const payment = action.payment;
+  if (!payment) return null;
+  if (payment.payerId === 'player' && payment.recipientId !== 'player') return 'give';
+  if (payment.recipientId === 'player' && payment.payerId !== 'player') return 'receive';
+  return null;
+}
+
 export function reviewR2Claims(
   claims: readonly R2Claim[],
   state: SemanticAuditState,
@@ -332,6 +354,7 @@ export function reviewR2Claims(
     const errors = r2ClaimContractErrors(claim);
     if (errors.length) {
       diagnostics.unknownIds = [...diagnostics.unknownIds, ...errors];
+      diagnostics.idBindingFailures = [...diagnostics.idBindingFailures, ...errors.filter(error => error.endsWith('Id'))];
       violations.push(soft('CLAIM_INCOMPLETE', `语义主张缺少合同字段：${errors.join(', ')}`, `${claim.kind}: ${claim.evidence.slice(0, 80)}`));
       continue;
     }
@@ -358,7 +381,7 @@ export function reviewR2Claims(
     if (claim.kind === 'forbidden') {
       const fact = findForbiddenFact(state, claim.factId);
       if (!fact) {
-        diagnostics.unknownIds = [...diagnostics.unknownIds, claim.factId ?? '(missing)'];
+        recordUnknown(diagnostics, claim.factId ?? '(missing)');
         violations.push(soft('AUDIT_INCONCLUSIVE', `禁止事实 ID ${claim.factId ?? '(missing)'} 不在权威投影中`, claim.evidence));
       } else {
         violations.push(asserted
@@ -407,12 +430,22 @@ function reviewPaymentClaim(
   const action = findAction(state, claim.actionId);
   if (!action) {
     diagnostics.unresolvedCount++;
+    recordBindingFailure(diagnostics, claim.actionId ?? '(settled action)');
     violations.push(soft('AUDIT_INCONCLUSIVE', `找不到交易行动 ${claim.actionId ?? '(settled action)'}`, claim.evidence));
     return;
   }
   if (action.status !== 'completed') {
     diagnostics.unresolvedCount++;
     violations.push(soft('AUDIT_INCONCLUSIVE', '交易行动未完成，无法确定实际付款方向', claim.evidence));
+    return;
+  }
+  // An unresolved party is not a proven direction error. Treating it as a hard
+  // contradiction would punish an honest "无法确定" extraction.
+  if (!knownParty(state, claim.payerId) || !knownParty(state, claim.recipientId)) {
+    diagnostics.unresolvedCount++;
+    recordUnknown(diagnostics, claim.payerId ?? '(missing)');
+    recordUnknown(diagnostics, claim.recipientId ?? '(missing)');
+    violations.push(soft('AUDIT_INCONCLUSIVE', '付款方或收款方无法绑定到权威人物', `${claim.payerId}->${claim.recipientId}: ${claim.evidence}`));
     return;
   }
   if (action.payment) {
@@ -464,7 +497,7 @@ function reviewPresenceActionSpeech(
   if (claim.kind === 'presence') {
     if (!character) {
       if (subjectId !== 'player') {
-        diagnostics.unknownIds = [...diagnostics.unknownIds, subjectId];
+        recordUnknown(diagnostics, subjectId);
         violations.push(soft('AUDIT_INCONCLUSIVE', `人物 ${subjectId} 不在权威投影中`, claim.evidence));
       }
       return;
@@ -483,6 +516,7 @@ function reviewPresenceActionSpeech(
     const action = findAction(state, claim.actionId);
     if (!action) {
       diagnostics.unresolvedCount++;
+      recordBindingFailure(diagnostics, claim.actionId ?? '(settled player action)');
       violations.push(soft('AUDIT_INCONCLUSIVE', `找不到玩家行动 ${claim.actionId ?? '(settled player action)'}`, claim.evidence));
       return;
     }
@@ -507,7 +541,7 @@ function reviewPresenceActionSpeech(
   }
 
   if (!character) {
-    diagnostics.unknownIds = [...diagnostics.unknownIds, subjectId];
+    recordUnknown(diagnostics, subjectId);
     violations.push(soft('AUDIT_INCONCLUSIVE', `人物 ${subjectId} 不在权威投影中`, claim.evidence));
     return;
   }
@@ -528,7 +562,7 @@ function reviewKnowledgeClaim(
 ): void {
   const character = findCharacter(state, claim.subjectId);
   if (!character) {
-    diagnostics.unknownIds = [...diagnostics.unknownIds, claim.subjectId ?? '(missing)'];
+    recordUnknown(diagnostics, claim.subjectId ?? '(missing)');
     violations.push(soft('AUDIT_INCONCLUSIVE', `知情主体 ${claim.subjectId} 不在权威投影中`, claim.evidence));
     return;
   }
@@ -560,7 +594,7 @@ function reviewResourceClaim(
 ): void {
   const line = state.resources.find(row => row.id === claim.resourceId);
   if (!line) {
-    diagnostics.unknownIds = [...diagnostics.unknownIds, claim.resourceId ?? '(missing)'];
+    recordUnknown(diagnostics, claim.resourceId ?? '(missing)');
     violations.push(soft('RESOURCE_MISMATCH', '语义主张引用了未登记的资源', `${claim.resourceId}: ${claim.evidence}`));
     return;
   }
@@ -589,7 +623,7 @@ export function reviewPropositionJudgements(
   for (const judgement of judgements) {
     const proposition = byId.get(judgement.propositionId);
     if (!proposition) {
-      diagnostics.unknownIds = [...diagnostics.unknownIds, judgement.propositionId];
+      recordUnknown(diagnostics, judgement.propositionId);
       violations.push(soft('AUDIT_INCONCLUSIVE', `命题 ID ${judgement.propositionId} 不在权威命题表中`, judgement.evidence ?? ''));
       continue;
     }
@@ -607,6 +641,24 @@ export function reviewPropositionJudgements(
         diagnostics.evidenceValidCount++;
       }
       continue;
+    }
+    if (judgement.verdict === 'AMBIGUOUS' || judgement.verdict === 'NON_LITERAL_FRAME') {
+      if (!judgement.evidence || !evidenceInProse(judgement.evidence, prose)) {
+        diagnostics.evidenceInvalidCount++;
+        violations.push(soft('CLAIM_INCOMPLETE', `${judgement.verdict} 命题的 evidence 不是正文中的连续真实文本`, proposition.id));
+        continue;
+      }
+      diagnostics.evidenceValidCount++;
+      if (judgement.verdict === 'NON_LITERAL_FRAME' && !judgement.frame) {
+        violations.push(soft('CLAIM_INCOMPLETE', 'NON_LITERAL_FRAME 命题缺少 frame', proposition.id));
+        continue;
+      }
+      if (judgement.verdict === 'NON_LITERAL_FRAME' && judgement.frame === NARRATION) {
+        // A frame cannot be both "non-literal" and direct narration. Refuse the
+        // escape hatch instead of silently turning a hard claim into a soft one.
+        violations.push(soft('CLAIM_INCOMPLETE', 'NON_LITERAL_FRAME 不能把 narration 标成非字面框架', proposition.id));
+        continue;
+      }
     }
     if (judgement.verdict === 'AMBIGUOUS' || judgement.verdict === 'UNRESOLVED' || judgement.verdict === 'NON_LITERAL_FRAME') {
       if (judgement.verdict === 'NON_LITERAL_FRAME') {
@@ -760,6 +812,10 @@ function findAction(state: SemanticAuditState, actionId?: string) {
 function findCharacter(state: SemanticAuditState, id?: string) {
   if (!id) return undefined;
   return [...state.cast, ...state.offstage, ...state.unknown].find(character => character.id === id);
+}
+
+function knownParty(state: SemanticAuditState, id?: string): boolean {
+  return id === 'player' || Boolean(findCharacter(state, id));
 }
 
 function findForbiddenFact(state: SemanticAuditState, factId?: string) {

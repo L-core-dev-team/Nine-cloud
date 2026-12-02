@@ -233,6 +233,7 @@ export function parseR2Judgements(text: string, propositions?: readonly Authorit
       if (!evidence.trim()) throw new Error(`R2_INVALID:EVIDENCE_REQUIRED_${index}`);
     }
     if (verdict === 'CONTRADICTED' && typeof value.frame !== 'string') throw new Error(`R2_INVALID:FRAME_REQUIRED_${index}`);
+    if (verdict === 'NON_LITERAL_FRAME' && typeof value.frame !== 'string') throw new Error(`R2_INVALID:FRAME_REQUIRED_${index}`);
     return {
       propositionId: value.propositionId,
       verdict,

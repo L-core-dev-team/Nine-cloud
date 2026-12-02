@@ -2,7 +2,7 @@ import { mkdtemp, readFile, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { createCallRecorder, type L4dPrice } from './l4d-recording.js';
+import { createCallRecorder, isTruncatedCall, type L4dPrice } from './l4d-recording.js';
 import { evidenceReportConsistency, validateCalls, writeR2EvidenceBundle, type R2EvidenceIo } from './l4d-r2-evidence.js';
 
 const price: L4dPrice = { inputCnyPerMTok: 1, outputCnyPerMTok: 1, sourceUrl: 'https://example.invalid', verifiedOn: '2026-12-02' };
@@ -53,6 +53,19 @@ describe('R2 private evidence bundle', () => {
     expect(() => validateCalls([{ ...record, costCny: null }])).toThrow('L4D_R2_EVIDENCE_COST_UNKNOWN');
     expect(() => validateCalls([{ ...record, responseText: null }])).toThrow('L4D_R2_EVIDENCE_RESPONSE_MISSING');
     expect(() => validateCalls([{ ...record, responseText: 'different' }])).toThrow('L4D_R2_EVIDENCE_RESPONSE_HASH');
+  });
+
+  it('records an output-bound truncation as evidence instead of clean JSON', async () => {
+    const record = await call();
+    const truncated = {
+      ...record,
+      assistantText: '',
+      finishReason: 'length',
+      outputBound: 8,
+      usage: { ...record.usage, outputTokens: 8, reasoningTokens: 8 },
+    };
+    expect(isTruncatedCall(truncated)).toBe(true);
+    expect(() => validateCalls([truncated])).not.toThrow();
   });
 
   it('rejects a report whose call count or cost disagrees with the bundle', async () => {

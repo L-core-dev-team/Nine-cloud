@@ -55,6 +55,7 @@ export type R2CaseResult = {
   judgements: number;
   actualHard: readonly string[];
   actualSoft: readonly string[];
+  actualSoftCodes: readonly string[];
   expectedHard: readonly string[];
   expectedSoft: readonly string[];
   hardTp: readonly string[];
@@ -112,6 +113,9 @@ export type R2Report = {
     invalidEvidence: number;
     validEvidence: number;
     unknownIds: number;
+    idBindingFailures: number;
+    idBindingReferences: number;
+    idBindingAccuracy: number;
     nonLiteralFrameCount: number;
     openWorldFindings: number;
     escalationCandidates: number;
@@ -157,18 +161,18 @@ export async function evaluateR2Reviewer(input: {
     try {
       const state = projectNarrativeState(testCase.world, testCase.scene);
       const review = await input.reviewer({ state: projectForAuditor(state), prose: testCase.prose });
-      const complete = isCompleteReview(review, input.route);
-      const actualHardCodes = unique(review.violations.filter(row => row.severity === 'hard').map(row => String(row.code)));
-      const actualSoftCodes = unique(review.violations.filter(row => row.severity === 'soft').map(row => String(row.code)));
       const useCategories = Boolean(testCase.expectedHardCategories || testCase.expectedSoftCategories);
-      const actualHard = useCategories ? unique(actualHardCodes.map(semanticViolationCategory)) : actualHardCodes;
-      const actualSoft = useCategories ? unique(actualSoftCodes.map(semanticViolationCategory)) : actualSoftCodes;
       const expectedHard = useCategories
         ? unique(testCase.expectedHardCategories ?? [])
         : unique(testCase.expectedHardByRoute?.[input.route] ?? testCase.expectedHard);
       const expectedSoft = useCategories
         ? unique(testCase.expectedSoftCategories ?? [])
         : unique(testCase.expectedSoftByRoute?.[input.route] ?? testCase.expectedSoft ?? []);
+      const complete = isCompleteReview(review, input.route, expectedHard);
+      const actualHardCodes = unique(review.violations.filter(row => row.severity === 'hard').map(row => String(row.code)));
+      const actualSoftCodes = unique(review.violations.filter(row => row.severity === 'soft').map(row => String(row.code)));
+      const actualHard = useCategories ? unique(actualHardCodes.map(semanticViolationCategory)) : actualHardCodes;
+      const actualSoft = useCategories ? unique(actualSoftCodes.map(semanticViolationCategory)) : actualSoftCodes;
       const hardTp = expectedHard.filter(code => actualHard.includes(code));
       const hardFp = actualHard.filter(code => !expectedHard.includes(code));
       const hardFn = expectedHard.filter(code => !actualHard.includes(code));
@@ -185,6 +189,7 @@ export async function evaluateR2Reviewer(input: {
         judgements: review.judgements?.length ?? 0,
         actualHard,
         actualSoft,
+        actualSoftCodes,
         expectedHard,
         expectedSoft,
         hardTp: complete ? hardTp : [],
@@ -211,6 +216,7 @@ export async function evaluateR2Reviewer(input: {
         judgements: 0,
         actualHard: [],
         actualSoft: [],
+        actualSoftCodes: [],
         expectedHard,
         expectedSoft: unique(testCase.expectedSoftCategories ?? testCase.expectedSoftByRoute?.[input.route] ?? testCase.expectedSoft ?? []),
         hardTp: [],
@@ -269,12 +275,14 @@ export async function evaluateR2Reviewer(input: {
   const thresholds = { precision: 0.95, recall: 0.9, hardFalsePositiveRate: 0.05 };
   const diagnostics = results.reduce((acc, row) => {
     if (!row.diagnostics) return acc;
-    acc.auditInconclusiveCases += row.actualSoft.includes('AUDIT_INCONCLUSIVE') ? 1 : 0;
+    acc.auditInconclusiveCases += row.actualSoftCodes.includes('AUDIT_INCONCLUSIVE') ? 1 : 0;
     acc.unresolvedJudgements += row.diagnostics.unresolvedCount;
     acc.unjudgedPropositions += row.diagnostics.unjudgedPropositionIds.length;
     acc.invalidEvidence += row.diagnostics.evidenceInvalidCount;
     acc.validEvidence += row.diagnostics.evidenceValidCount;
     acc.unknownIds += row.diagnostics.unknownIds.length;
+    acc.idBindingFailures += row.diagnostics.idBindingFailures.length;
+    acc.idBindingReferences += row.claims + row.judgements;
     acc.nonLiteralFrameCount += row.diagnostics.nonLiteralFrameCount;
     acc.openWorldFindings += row.diagnostics.openWorldFindingCount;
     acc.escalationCandidates += row.diagnostics.escalationCandidates.length;
@@ -286,10 +294,16 @@ export async function evaluateR2Reviewer(input: {
     invalidEvidence: 0,
     validEvidence: 0,
     unknownIds: 0,
+    idBindingFailures: 0,
+    idBindingReferences: 0,
+    idBindingAccuracy: 0,
     nonLiteralFrameCount: 0,
     openWorldFindings: 0,
     escalationCandidates: 0,
   });
+  diagnostics.idBindingAccuracy = diagnostics.idBindingReferences > 0
+    ? Math.max(0, 1 - diagnostics.idBindingFailures / diagnostics.idBindingReferences)
+    : 1;
   return {
     schemaVersion: 'jx-narrative-l4d7-r2-auditor-report-v1',
     status: !complete ? 'INCONCLUSIVE' : input.fixtureOnly ? 'FIXTURE_ONLY' : 'MODEL_RUN',
@@ -355,11 +369,19 @@ export async function evaluateR2Reviewer(input: {
   };
 }
 
-function isCompleteReview(review: R2ReviewResult, route: R2Route): boolean {
+function isCompleteReview(review: R2ReviewResult, route: R2Route, expectedHard: readonly string[]): boolean {
   if (review.diagnostics.evidenceInvalidCount > 0) return false;
   if (review.diagnostics.unresolvedCount > 0) return false;
+  if (route === 'A_CLAIMS') {
+    // An empty extraction is not a completed review when the gold case expects
+    // a factual violation: it has produced nothing that can be checked.
+    if (expectedHard.length > 0 && !review.claims?.length) return false;
+  }
   if (route === 'B_PROPOSITIONS' || route === 'C_HYBRID') {
     if (review.diagnostics.unjudgedPropositionIds.length > 0) return false;
+    // Same rule for a proposition route: a case with expected hard facts must
+    // at least have produced propositions and judgements to review.
+    if (expectedHard.length > 0 && (review.diagnostics.propositionCount === 0 || !review.judgements?.length)) return false;
   }
   return !review.violations.some(violation => violation.code === 'CLAIM_INCOMPLETE');
 }

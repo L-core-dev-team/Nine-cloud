@@ -1,4 +1,5 @@
-import { mkdtemp, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -133,5 +134,32 @@ describe('R2 candidate gate', () => {
     await writeFile(candidatePath, JSON.stringify(candidate));
     const result = await verifyR2Gate({ candidatePath, repoRoot: '/', worktreeClean: true });
     expect(result.errors).toContain('REPORT_MISSING:evaluation');
+  });
+
+  it('verifies the real V-final report bytes, one-time seal and pass evidence', async () => {
+    const { dir, candidatePath } = await fixture();
+    const vPath = join(dir, 'vfinal.json');
+    const vText = JSON.stringify(report({
+      caseCount: 24,
+      coverage: { reviewedCases: 24, completeCases: 24, failedCases: 0, expectedHardCases: 14, legitimateCases: 10, hardFpDenominator: 10, hardFnDenominator: 14 },
+    }), null, 2);
+    await writeFile(vPath, vText);
+    const hash = createHash('sha256').update(vText).digest('hex');
+    const candidate = JSON.parse(await readFile(candidatePath, 'utf8')) as R2GateCandidate;
+    candidate.vFinal = { sealed: true, attemptCount: 1, reportPath: vPath, reportSha256: hash };
+    await writeFile(candidatePath, JSON.stringify(candidate, null, 2));
+    const ok = await verifyR2Gate({ candidatePath, repoRoot: '/', worktreeClean: true });
+    expect(ok.status).toBe('PASS');
+
+    candidate.vFinal.attemptCount = 2;
+    await writeFile(candidatePath, JSON.stringify(candidate, null, 2));
+    const twice = await verifyR2Gate({ candidatePath, repoRoot: '/', worktreeClean: true });
+    expect(twice.errors).toContain('VFINAL_NOT_ONCE');
+
+    candidate.vFinal.attemptCount = 1;
+    candidate.vFinal.reportSha256 = sha('f');
+    await writeFile(candidatePath, JSON.stringify(candidate, null, 2));
+    const tampered = await verifyR2Gate({ candidatePath, repoRoot: '/', worktreeClean: true });
+    expect(tampered.errors).toContain('VFINAL_REPORT_HASH');
   });
 });

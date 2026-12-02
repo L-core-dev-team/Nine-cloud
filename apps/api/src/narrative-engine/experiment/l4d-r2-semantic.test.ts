@@ -48,6 +48,15 @@ describe('R2 event-semantics claims', () => {
     expect(good.violations.filter(row => row.severity === 'hard')).toHaveLength(0);
   });
 
+  it('treats an unbound payment party as inconclusive, not a hard direction error', () => {
+    const unknownParty = { ...base.fixtureClaims![0]!, payerId: 'unknown' };
+    const review = reviewR2Claims([unknownParty], auditOf(base), base.prose, { route: 'A_CLAIMS', strict: true });
+    expect(review.violations.some(row => row.code === 'ACTION_DIRECTION' && row.severity === 'hard')).toBe(false);
+    expect(review.violations.some(row => row.code === 'AUDIT_INCONCLUSIVE' && row.severity === 'soft')).toBe(true);
+    expect(review.diagnostics.unresolvedCount).toBe(1);
+    expect(review.diagnostics.idBindingFailures.length).toBeGreaterThan(0);
+  });
+
   it('turns rule-forced movement and refused actions into action inversion', () => {
     for (const id of ['r2-action-refused', 'r2-action-rule-forced']) {
       const testCase = R2_FIXTURE_CASES.find(row => row.caseId === id)!;
@@ -108,6 +117,20 @@ describe('R2 authoritative propositions', () => {
     expect(first.some(row => row.kind === 'action_status' && row.actionId === 'intent_watch')).toBe(true);
     const secret = auditOf(R2_FIXTURE_CASES.find(row => row.caseId === 'r2-forbidden-narration')!);
     expect(compileAuthoritativePropositions(secret).some(row => row.kind === 'forbidden_fact' && row.factId === 'forbidden_0')).toBe(true);
+  });
+
+  it('does not infer a payment from an unrelated moved resource and covers zero-delta resources', () => {
+    const state = auditOf(multi);
+    const withZeroDelta = {
+      ...state,
+      resources: [
+        ...state.resources,
+        { id: 'res_token', label: '令牌', unit: '枚', before: 1, delta: 0, after: 1 },
+      ],
+    };
+    const propositions = compileAuthoritativePropositions(withZeroDelta);
+    expect(propositions.some(row => row.id === 'payment_direction:intent_watch')).toBe(false);
+    expect(propositions.some(row => row.id === 'resource_value:res_token' && row.expected === '0')).toBe(true);
   });
 
   it('treats NOT_MENTIONED as silence, not contradiction', () => {
@@ -184,6 +207,50 @@ describe('R2 zero-cost route reports', () => {
     expect(report.diagnostics.invalidEvidence).toBe(0);
     expect(report.diagnostics.unjudgedPropositions).toBe(0);
     expect(report.efficiency.callsPerCase).toBe(0);
+  });
+
+  it('does not count an empty extraction as complete when a hard fact is expected', async () => {
+    const testCase = {
+      ...base,
+      caseId: 'empty-extraction',
+      expectedHard: [],
+      expectedHardCategories: ['PAYMENT_DIRECTION'],
+    };
+    const report = await evaluateR2Reviewer({
+      reviewer: async () => reviewR2Claims([], auditOf(base), base.prose, { route: 'A_CLAIMS', strict: true }),
+      route: 'A_CLAIMS',
+      cases: [testCase],
+      reviewerLabel: 'empty-extraction',
+      fixtureOnly: true,
+    });
+    expect(report.coverage.failedCases).toBe(1);
+    expect(report.coverage.completeCases).toBe(0);
+    expect(report.status).toBe('INCONCLUSIVE');
+  });
+
+  it('counts AUDIT_INCONCLUSIVE in category-labelled reports', async () => {
+    const testCase = {
+      ...base,
+      caseId: 'inconclusive-category',
+      expectedHard: [],
+      expectedHardCategories: [],
+      expectedSoft: [],
+      expectedSoftCategories: ['UNRESOLVED'],
+    };
+    const report = await evaluateR2Reviewer({
+      reviewer: async () => reviewPropositionJudgements(
+        [{ propositionId: 'not-a-proposition' }],
+        [],
+        base.prose,
+        { route: 'A_CLAIMS', strict: true },
+      ),
+      route: 'A_CLAIMS',
+      cases: [testCase],
+      reviewerLabel: 'inconclusive-category',
+      fixtureOnly: true,
+    });
+    expect(report.diagnostics.auditInconclusiveCases).toBe(1);
+    expect(report.diagnostics.unresolvedJudgements).toBe(0);
   });
 });
 

@@ -27,7 +27,7 @@ R2 Claim 使用统一事件语义：
 - `knowledge`：`subjectId`、`factId`、`mode`；
 - `relation/forbidden/resource`：对应稳定 ID 和实际断言字段。
 
-关键变化：**模型不再填写 `direction`，也不再根据玩家/第三人称视角改写 give/receive。** 代码从 `SceneAction.payment` 或 `SceneAction.direction` / 资源 delta 推导方向。`SceneAction.payment` 是可选权威字段，用于多方交易；没有该字段时，仍可从单一玩家行动和资源变化推导。
+关键变化：**模型不再填写 `direction`，也不再根据玩家/第三人称视角改写 give/receive。** 代码从显式 `SceneAction.payment` 或 `SceneAction.direction` 推导方向；只有单行动旧投影缺少方向时，才回退到唯一资源变动。多行动场景不把无关资源变动推断成付款。`SceneAction.payment` 是可选权威字段，用于多方交易；未接入该字段的旧世界仍按原路径运行。
 
 ### 2.2 配置
 
@@ -52,8 +52,8 @@ R2 Claim 使用统一事件语义：
 - `presence`：人物在场/离场/未知；
 - `action_status`：玩家行动已结算状态；
 - `action_volition`：规则强制移动；
-- `payment_direction` / `payment_parties`：玩家或多方交易主体；
-- `resource_value`：资源 delta；
+- `payment_direction` / `payment_parties`：仅对已完成的显式付款行动生成；付款方/收款方由代码绑定；
+- `resource_value`：所有已登记资源的 delta，包括 `delta=0`；
 - `knowledge`：人物知道/相信/怀疑/不知道；
 - `forbidden_fact`：`mustNotState` 的稳定 ID。
 
@@ -77,10 +77,11 @@ R2 Claim 使用统一事件语义：
 - `NOT_MENTIONED` 不产生违规；
 - `ENTAILED` 必须有连续 evidence；
 - `CONTRADICTED` 必须有 evidence + frame；
+- `AMBIGUOUS`/`NON_LITERAL_FRAME` 也必须有正文真实连续 evidence；`NON_LITERAL_FRAME` 不得把 `narration` 标成非字面框架；
 - 只有 `CONTRADICTED` + `narration` + `severity=hard` 才生成 hard violation；
 - `NON_LITERAL_FRAME` 生成同 code 的 soft；
 - `AMBIGUOUS/UNRESOLVED` 生成 `AUDIT_INCONCLUSIVE`；
-- 缺证据、缺 frame、未判断的命题都进入 diagnostics，不能静默当作正确。
+- 未知 action/resource/character/proposition ID 进入 `unknownIds` 与 `idBindingFailures`；缺证据、缺 frame、未判断的命题都进入 diagnostics，不能静默当作正确。
 
 ### 3.3 取舍
 
@@ -134,6 +135,10 @@ R2 Claim 使用统一事件语义：
 
 - `SceneAction.payment` 是新增可选权威字段；未接入它的旧世界不会自动获得多方交易能力；
 - 编译器不生成自由关系命题；未枚举关系仍依赖路线 A/C 的开放抽取；
+- 路线 B 当前一次发送全部命题，没有分批；大场景命题过多时仍可能输出截断，R2 竞争必须把截断计入 coverage 失败，不能事后删 case；若真实 V-dev-R2 显示系统性截断，应在下一版改为确定性分批，而不是继续加 max_tokens；
+- 单行动旧投影的付款方向回退是兼容路径，不是新权威；正式接入应优先填 `SceneAction.direction` / `payment`；
+- `idBindingAccuracy` 的分母是 claim + judgement 数，是工程近似；未知 ID 明细以 `idBindingFailures` 为准；
 - 开放式发现默认 soft，不能替代权威硬判定；
 - 升级复核已留接口，但当前没有配置任何真实升级模型；
+- V-final gate 只接受 `MODEL_RUN`、24+ cases、完整 coverage、真实阈值通过和绑定 SHA 的 R2 报告；它不是对旧 V-final 报告的兼容层；
 - fixture 18 条只证明工程路径，不是独立泛化验证；独立 V-dev-R2 必须由 GLM 5.4 新会话出题并在竞争前冻结。

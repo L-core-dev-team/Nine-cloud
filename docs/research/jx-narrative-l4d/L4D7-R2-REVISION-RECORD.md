@@ -2,7 +2,7 @@
 
 > 日期：2026-12-02（Asia/Shanghai）
 > 角色：实现者工程记录，不是独立 Operator 报告，不是负责人批准文件。
-> 状态：**R2 工程实现、零成本 fixture、TypeScript 与 narrative-engine/provider-protocol 回归已完成；工程提交 `e548037f77f670fef5444a1bffeffb743110d982` 已在本地提交，尚未推送/CI；未执行真实竞争、V-final、先导或正式实验；未发生新的付费模型调用。**
+> 状态：**R2 工程实现、零成本 fixture、TypeScript 与 narrative-engine/provider-protocol 回归已完成；实现提交 `e548037f77f670fef5444a1bffeffb743110d982` 与候选/报告提交 `75c4e29c7d35bf2ea9dd973ad1d8a2c4b3a49624` 已推送，CI `46830388809` 在 `75c4e29c` 上 success（2026-12-02 07:33 UTC）。此后另有审计加固（命题编译、ID 绑定、V-final 门禁）提交，见 §3.11；未执行真实竞争、V-final、先导或正式实验；未发生新的付费模型调用。**
 > 新候选保持 `CANDIDATE_NOT_APPROVED`；本轮不自行批准正式冻结。
 
 ## 1. 授权与边界
@@ -147,18 +147,35 @@
 
 **这些是工程 fixture，不是独立 V-dev-R2，也不是模型验证结果。**
 
+### 3.11 CI 后审计加固
+
+以下改动发生在 `75c4e29c` 的 CI 成功之后，用于修正审计中发现的真实工程缺口：
+
+- 命题编译器不再把任意单条资源变动推断成玩家付款；`payment_direction` 优先使用显式 `action.direction`，仅在单行动旧投影中回退到唯一资源移动；多行动场景不推断。`payment_parties` 只对 `completed` 的 `action.payment` 生成。
+- `resource_value` 覆盖 `delta=0` 的已登记资源，避免“账本无变化但正文声称增减”漏检。
+- 付款方/收款方无法绑定到权威人物时，路线 A 只产生 `AUDIT_INCONCLUSIVE` 软提示，不再误判成硬 `ACTION_DIRECTION`；行动 ID、资源 ID、命题 ID、知识主体等未知引用写入 `idBindingFailures`。
+- `NON_LITERAL_FRAME` 必须有 frame 和正文真实连续 evidence；不能用 `frame=narration` 逃逸硬判定；`AMBIGUOUS` 的 evidence 同样必须可定位。
+- 评测新增 `idBindingFailures`、`idBindingReferences`、`idBindingAccuracy`；`AUDIT_INCONCLUSIVE` 计数改用未映射的原始软错误码，避免类别标签模式下归零。
+- 当 gold case 有 expected hard 时，A 的空 claims、B/C 的空命题或空 judgement 不再算完整 coverage。
+- gate 的 V-final 检查现在打开并校验真实报告字节：`sealed=true`、`attemptCount=1`、报告 SHA 一致、`MODEL_RUN`、24+ cases、完整 coverage、阈值真实通过、config/code commit 绑定；报告结构损坏返回 `REPORT_SHAPE`/`VFINAL_REPORT_JSON`，不让格式错误崩溃门禁。
+- 记录器补充 `cache_read_input_tokens` 与顶层 `reasoning_tokens` 兼容；证据测试加入输出上限截断记录。
+- engine 测试补充：被拒绝的秘密正文不进入 staged memory、不进入结果 violations。
+
+加固后本地回归 **27 文件 / 280 项通过**。三份 fixture 报告与工程候选在加固提交后重新生成并重新绑定。
+
 ## 4. 测试与回归
 
 已通过：
 
 - `.\node_modules\.bin\tsc.CMD -p apps/api/tsconfig.json --noEmit`：通过；
-- `.\node_modules\.bin\vitest.CMD run apps/api/src/narrative-engine packages/domain/src/provider-protocol.test.ts --reporter=dot`：**27 文件 / 274 项通过**；
+- `.\node_modules\.bin\vitest.CMD run apps/api/src/narrative-engine packages/domain/src/provider-protocol.test.ts --reporter=dot`：**27 文件 / 280 项通过**；
 - R2 定向测试：
-  - `l4d-r2-semantic.test.ts` + `l4d-r2-recording.test.ts`：22 项；
+  - `l4d-r2-semantic.test.ts`：20 项（含空抽取 coverage、类别模式 AUDIT_INCONCLUSIVE、未知付款方、零 delta 资源、非字面 frame evidence）；
+  - `l4d-r2-recording.test.ts`：6 项；
   - `l4d-r2-prompts.test.ts`：10 项；
-  - `l4d-r2-evidence.test.ts`：4 项；
-  - `l4d-r2-gate.test.ts`：8 项；
-  - `engine.test.ts`：13 项，含 R2 reviewer 替代旧 auditor、禁止事实 repair 反馈脱敏。
+  - `l4d-r2-evidence.test.ts`：5 项（含截断证据）；
+  - `l4d-r2-gate.test.ts`：9 项（含 V-final 真实字节/一次性 seal）；
+  - `engine.test.ts`：13 项，含 R2 reviewer 替代旧 auditor、禁止事实 repair 反馈脱敏、拒绝后不写入 staged memory。
 
 测试发现并修复一个 fixture 设计问题：早期 `r2-payment-npc-correct` 与倒置案、`r2-resource-mismatch` 与部分断言案共用同一句 prose，导致 fixture reviewer 按 prose 查找串案；已改为不同正文/证据并重新通过。
 
@@ -201,8 +218,8 @@ tsx apps/api/scripts/narrative-engine/l4d-r2-gate.ts \
 
 ## 8. 当前未完成
 
-- R2 代码/文档已在本地提交 `e548037f`，尚未推送、尚未跑真实 CI；
-- PR #142 正文仍为 R1 旧描述，尚未更新；
+- R2 代码/文档已推送；`e548037f` 实现提交、`75c4e29c` 候选/报告提交；CI `46830388809` 在 `75c4e29c` 上 success；
+- PR #142 已是 R2 标题/Draft 正文，并写入 CI `46830388809` 成功；CI 后加固提交另计；
 - 新独立开发集 `V-dev-R2` 未由 GLM 5.4 出题会话生成；当前只有 18 条工程 fixture；
 - 新正式候选未生成；`L4D7-R2-ENGINEERING-CANDIDATE.json` 是工程清单，三份报告均为 `FIXTURE_ONLY`，gate 会拒绝；
 - 付费竞争未执行；共享账本仍为继承值；
@@ -213,11 +230,11 @@ tsx apps/api/scripts/narrative-engine/l4d-r2-gate.ts \
 
 ## 9. 下一步（需独立 Operator / 负责人）
 
-1. 推送 `e548037f`，跑真实 CI，确认成功；
-2. 更新 PR #142 Draft 正文为 R2 真实状态；
+1. 推送 CI 后加固提交，跑真实 CI，确认成功；
+2. 重新生成三份 fixture 报告并更新工程候选绑定；
 3. 由独立 GLM 5.4 新会话按任务书生成并冻结 12 条 V-dev-R2；
-4. 由负责人批准 R2 竞争任务与预算；
-5. 独立 Qwen Operator 执行 B/C 真实竞争；
+4. 由负责人批准 R2 竞争任务、模型/价格与预算；
+5. 独立 Qwen Operator 执行选定的两条真实竞争路线；
 6. 根据预注册选择规则给出建议，负责人决定是否批准正式候选；
 7. 未经批准不执行 V-final/Pilot/Main。
 

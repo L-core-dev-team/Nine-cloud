@@ -1,7 +1,7 @@
 # L4d.7-R2 失败退出方案
 
 > 日期：2026-12-02
-> 触发条件：B/C 在冻结 V-dev-R2 上均未满足 hard precision ≥0.95、hard recall ≥0.90、hardFPR ≤0.05，或 coverage 不完整且无法在预算内解释/修复。
+> 触发条件：入选的两条 R2 路线（A/B/C 中按预注册选出的两条）在冻结 V-dev-R2 上均未满足 hard precision ≥0.95、hard recall ≥0.90、hardFPR ≤0.05，或 coverage 不完整且无法在预算内解释/修复。
 > 本文件不是新实验授权；任何替代实验都需新的预注册和负责人批准。
 
 ## 1. 立即停止
