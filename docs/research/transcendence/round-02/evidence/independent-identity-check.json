@@ -1,0 +1,117 @@
+{
+  "base": "177d60f0584606e22e44ecfbef2099e322e373bf",
+  "scope": "byte-for-byte source and existing artifact comparison, independent of freeze normalizer",
+  "passed": true,
+  "files": [
+    {
+      "path": "apps/api/src/services/p1-memory-policy.ts",
+      "exactBytesUnchanged": true,
+      "sha256": "82984d77000311cc5ea134607276694f02ad3bc4822938761b1a930014eaab81"
+    },
+    {
+      "path": "apps/api/src/services/p1-nlu-runtime.ts",
+      "exactBytesUnchanged": true,
+      "sha256": "836e7acb5ac651f4f3947a4d86e72f82b6619c45fc4c679d17d4f0ea735d4a43"
+    },
+    {
+      "path": "apps/api/src/services/p1-prologue-plugin.ts",
+      "exactBytesUnchanged": true,
+      "sha256": "e3d1fc56643e644841c3aa929a8ef95f24239242da77db1b3e2ad09aa25b2637"
+    },
+    {
+      "path": "apps/api/src/services/p1-rule-semantic-functions.ts",
+      "exactBytesUnchanged": true,
+      "sha256": "b64d39a09fabffe0bf817721d612254f8ec48b3cc078d164651be659d4715b8a"
+    },
+    {
+      "path": "packages/content/src/prologue/prologue-v1.rulebook-candidate.ts",
+      "exactBytesUnchanged": true,
+      "sha256": "e45ede3035770bc4dcc56c85daddfd567314eea9ac8bfbc3821edda89f6a53c4"
+    },
+    {
+      "path": "packages/content/src/prologue/prologue-v1.ts",
+      "exactBytesUnchanged": true,
+      "sha256": "5a73149978919112d2ec2e29064a0c82e5c487c68b46444d9b5699b00fb49d7a"
+    },
+    {
+      "path": "packages/content/src/rules/prologue-v1.constants.ts",
+      "exactBytesUnchanged": true,
+      "sha256": "f759db23414c2987e61d9c45d712686be0a56b2ccf71fb9c8f54881909533e3d"
+    },
+    {
+      "path": "packages/domain/src/__golden__/prologue-v1-replay.json",
+      "exactBytesUnchanged": true,
+      "sha256": "8041d8c08e1db70836f134d01449f2735896751aec6bf64436046e81c17e3fd7"
+    },
+    {
+      "path": "packages/domain/src/memory/p4-recall-cues-v1.json",
+      "exactBytesUnchanged": true,
+      "sha256": "d3dcd20c850741d5095b960488310007a163b03b53cb40aaa60b57dae9031e31"
+    },
+    {
+      "path": "packages/domain/src/memory/p4-recall-policy-v2.json",
+      "exactBytesUnchanged": true,
+      "sha256": "5da8bd8e61e4859e5492b5393e3f458b12ded9cc36025858415fbe51c27261de"
+    },
+    {
+      "path": "packages/domain/src/nlu/action-parser.ts",
+      "exactBytesUnchanged": true,
+      "sha256": "fb7374c307998b2a384bfad385e6a5ce19bd9501bc1982b29aade0e2bdd72e70"
+    },
+    {
+      "path": "packages/domain/src/nlu/prologue-v1-nlu-fixtures.ts",
+      "exactBytesUnchanged": true,
+      "sha256": "53ed4f2b9204cd0ae2220537b32238a1d9bb644eb25285b13da6f90df41b62b5"
+    },
+    {
+      "path": "packages/domain/src/prologue-v1-rules.ts",
+      "exactBytesUnchanged": true,
+      "sha256": "c8b68595c1c3f38da660c6781edbdde77eb1111a8be0a684440167a8c929319f"
+    },
+    {
+      "path": "packages/domain/src/prologue-v1-time.ts",
+      "exactBytesUnchanged": true,
+      "sha256": "480171d4e2117024b593bacbd93521149c3e972ade693083f5c2813095d06ffe"
+    },
+    {
+      "path": "apps/api/src/services/prologue-v11-review-plugin.ts",
+      "exactBytesUnchanged": true,
+      "sha256": "beeb6923a78d0472353b0d7f9efc196cc0f7af6ecf5e36cd72a9bc633e3a94aa"
+    },
+    {
+      "path": "packages/content/src/prologue-v11.ts",
+      "exactBytesUnchanged": true,
+      "sha256": "852ef92fe3f0c0212904b30bcda66c66eb458ef2fe327ce680559575734b4695"
+    },
+    {
+      "path": "packages/content/src/canon-runtime-v1.1-candidate.json",
+      "exactBytesUnchanged": true,
+      "sha256": "04ace8867f5c52e70529a6c0f9a6eaaf647e8ab33dbcc095bd7c83e1f0b88395"
+    },
+    {
+      "path": "apps/api/src/services/p1-review-rule-approval.ts",
+      "exactBytesUnchanged": true,
+      "sha256": "025eeff4f95e26ea9be8115f0f6027a2f065f87c4470a032edd97f2772cab65e"
+    },
+    {
+      "path": "apps/api/src/services/author-rules-gate.ts",
+      "exactBytesUnchanged": true,
+      "sha256": "b5151e5a5a8ecad00fa75f15bac6e991039bfe17adb089956326b2d6d617cb10"
+    },
+    {
+      "path": "apps/api/src/services/turn-runtime.ts",
+      "exactBytesUnchanged": true,
+      "sha256": "7784b171b3441b344435c3e16252bfe621b2bf056c92294f4d6260e786371447"
+    },
+    {
+      "path": "scripts/p1-frozen-rules.lock.json",
+      "exactBytesUnchanged": true,
+      "sha256": "f6ce7295443160f92461fe1fca4cc55eb73e00ca4cddea83079bd85dd60abbb4"
+    },
+    {
+      "path": "scripts/p1-frozen-rules.mjs",
+      "exactBytesUnchanged": true,
+      "sha256": "88aed32215549eb34b0c8ea36be72df7e826ac9c16e64df50f7faf7fb74e62c8"
+    }
+  ]
+}

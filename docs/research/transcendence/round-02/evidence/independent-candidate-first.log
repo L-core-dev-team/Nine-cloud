@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /workspace/scratch/914b19e157a8/Nine-cloud-r02
+
+ ❯ apps/api/src/services/prologue-v12-independent.test.ts (30 tests | 3 failed) 618ms
+   ❯ R02 independent component counterfactuals (not playable paths) (18)
+     × C-prose: a forged stable-target receipt with wrong clue ID cannot publish an unrelated clue 8ms
+     × C-prose: a forged stable-target receipt with scan has no discovery binding cannot publish an unrelated clue 2ms
+     × C-prose: a forged stable-target receipt with wrong clue level cannot publish an unrelated clue 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/api/src/services/prologue-v12-independent.test.ts > R02 independent component counterfactuals (not playable paths) > C-prose: a forged stable-target receipt with wrong clue ID cannot publish an unrelated clue
+ FAIL  apps/api/src/services/prologue-v12-independent.test.ts > R02 independent component counterfactuals (not playable paths) > C-prose: a forged stable-target receipt with scan has no discovery binding cannot publish an unrelated clue
+ FAIL  apps/api/src/services/prologue-v12-independent.test.ts > R02 independent component counterfactuals (not playable paths) > C-prose: a forged stable-target receipt with wrong clue level cannot publish an unrelated clue
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ apps/api/src/services/prologue-v12-independent.test.ts:281:44
+    279|     if (forged.decision.status !== 'accepted') throw new Error('Expect…
+    280|     Object.assign(forged.decision.events[0]!.payload, patch);
+    281|     expect(() => prose(candidate, forged)).toThrow('PROLOGUE_V12_OBSER…
+       |                                            ^
+    282|   });
+    283|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 27 passed (30)
+   Start at  01:53:04
+   Duration  1.76s (transform 50%, tests 38%, import 12%)
+

@@ -1,0 +1,91 @@
+{
+  "localCodeCommit": "8f5cb05df85f115b417d5bcde40fc4ea9365dd49",
+  "commands": [
+    {
+      "name": "frozen-semantic",
+      "command": [
+        "node",
+        "scripts/p1-frozen-rules.mjs",
+        "--semantic"
+      ],
+      "startedAtUtc": "2026-12-02T07:01:00.125385+00:00",
+      "completedAtUtc": "2026-12-02T07:01:01.591218+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "typecheck",
+      "command": [
+        "pnpm",
+        "typecheck"
+      ],
+      "startedAtUtc": "2026-12-02T07:01:01.591532+00:00",
+      "completedAtUtc": "2026-12-02T07:01:09.506897+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "test",
+      "command": [
+        "pnpm",
+        "test"
+      ],
+      "startedAtUtc": "2026-12-02T07:01:09.507579+00:00",
+      "completedAtUtc": "2026-12-02T07:01:24.239516+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "build",
+      "command": [
+        "pnpm",
+        "build"
+      ],
+      "startedAtUtc": "2026-12-02T07:01:24.239903+00:00",
+      "completedAtUtc": "2026-12-02T07:01:28.107784+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "contract-gate",
+      "command": [
+        "node",
+        "scripts/audit/contract-snapshot-gate.mjs"
+      ],
+      "startedAtUtc": "2026-12-02T07:01:28.108176+00:00",
+      "completedAtUtc": "2026-12-02T07:01:28.189354+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "readiness-boundary",
+      "command": [
+        "node",
+        "docs/research/transcendence/round-02/core-readiness-review.mjs",
+        "."
+      ],
+      "startedAtUtc": "2026-12-02T07:01:28.189660+00:00",
+      "completedAtUtc": "2026-12-02T07:01:28.586600+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "integration",
+      "command": [
+        "node",
+        "scripts/dev/transcendence-r02.mjs",
+        "--integration",
+        "/workspace/scratch/914b19e157a8/r02-final-gates/integration"
+      ],
+      "startedAtUtc": "2026-12-02T07:01:28.586940+00:00",
+      "completedAtUtc": "2026-12-02T07:01:41.291794+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "browser",
+      "command": [
+        "node",
+        "scripts/dev/transcendence-r02.mjs",
+        "--verify",
+        "/workspace/scratch/914b19e157a8/r02-final-gates/browser"
+      ],
+      "startedAtUtc": "2026-12-02T07:01:41.296536+00:00",
+      "completedAtUtc": "2026-12-02T07:03:01.801746+00:00",
+      "exitCode": 0
+    }
+  ]
+}

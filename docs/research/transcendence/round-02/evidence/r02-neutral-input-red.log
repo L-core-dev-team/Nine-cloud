@@ -1,0 +1,71 @@
+
+ RUN  v5.0.3 /workspace/scratch/914b19e157a8/Nine-cloud-r02
+
+ ❯ apps/api/src/services/prologue-v12-review-plugin.test.ts (20 tests | 5 failed) 372ms
+   ❯ prologue-v1.2 observation candidate (20)
+     × accepts old and neutral names for the same blocked scan action without merging their request identities 10ms
+     × accepts old and neutral names for the same blocked study action without merging their request identities 5ms
+     × accepts old and neutral names for the same clear scan action without merging their request identities 6ms
+     × accepts old and neutral names for the same clear study action without merging their request identities 5ms
+     × emits executable neutral observation suggestions without changing v1.1 suggestions 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/api/src/services/prologue-v12-review-plugin.test.ts > prologue-v1.2 observation candidate > accepts old and neutral names for the same blocked scan action without merging their request identities
+ FAIL  apps/api/src/services/prologue-v12-review-plugin.test.ts > prologue-v1.2 observation candidate > accepts old and neutral names for the same blocked study action without merging their request identities
+ FAIL  apps/api/src/services/prologue-v12-review-plugin.test.ts > prologue-v1.2 observation candidate > accepts old and neutral names for the same clear scan action without merging their request identities
+ FAIL  apps/api/src/services/prologue-v12-review-plugin.test.ts > prologue-v1.2 observation candidate > accepts old and neutral names for the same clear study action without merging their request identities
+AssertionError: expected 'recorded' to be 'prepared' // Object.is equality
+
+Expected: "prepared"
+Received: "recorded"
+
+ ❯ apps/api/src/services/prologue-v12-review-plugin.test.ts:272:28
+    270|       decide: candidate.rules.decide, reduce: candidate.rules.reduce }…
+    271|     expect(original.status).toBe('prepared');
+    272|     expect(neutral.status).toBe('prepared');
+       |                            ^
+    273|     if (original.status !== 'prepared' || neutral.status !== 'prepared…
+    274|     expect(observation(neutral.receipt).payload).toEqual(observation(o…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  apps/api/src/services/prologue-v12-review-plugin.test.ts > prologue-v1.2 observation candidate > emits executable neutral observation suggestions without changing v1.1 suggestions
+AssertionError: expected [ [ …(3) ], [ …(3) ] ] to deeply equal [ [ …(3) ], [ …(3) ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      "observe:obstacle_rockslide:scan",
+-     "观察渡槽落石",
+-     "观察渡槽落石",
++     "观察落石堵渡",
++     "观察落石堵渡",
+    ],
+    [
+      "observe:obstacle_rockslide:study",
+-     "细察渡槽落石",
+-     "细察渡槽落石",
++     "细察落石堵渡",
++     "细察落石堵渡",
+    ],
+  ]
+
+ ❯ apps/api/src/services/prologue-v12-review-plugin.test.ts:286:67
+    284|     await run.act('move', { destinationId: 'loc_wangqitai' });
+    285|     const suggestions = candidate.actionSuggestions!(run.save).filter(…
+    286|     expect(suggestions.map(row => [row.id, row.label, row.text])).toEq…
+       |                                                                   ^
+    287|       ['observe:obstacle_rockslide:scan', '观察渡槽落石', '观察渡槽落石'],
+    288|       ['observe:obstacle_rockslide:study', '细察渡槽落石', '细察渡槽落石'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 15 passed (20)
+   Start at  01:57:08
+   Duration  1.24s (transform 48%, tests 35%, import 17%)
+

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "round": 2,
+  "userDate": "2026-12-01",
+  "userTimezone": "America/Los_Angeles",
+  "observedAtUtc": "2026-12-02T06:52:43.116242+00:00",
+  "repository": "L-core-dev-team/Nine-cloud",
+  "branch": "transcendence/r02-observation-consistency",
+  "baseBranch": "claude/jx-exec-r1",
+  "baseCommit": "177d60f0584606e22e44ecfbef2099e322e373bf",
+  "basePR": 127,
+  "main": "684aced90726dc9366cb0f156629a992c5e756a4",
+  "round1": {
+    "pr": 150,
+    "remoteHead": "6b3dff58570b1f2be8fd963b2a87816848c07baa",
+    "localHead": "26a5f357e22ca67005e50ecd9dc29df0ffd84759",
+    "identicalTree": "5d92d97e3aeb8f0fa691b0446c981c341ef9afdf",
+    "workflow": 46823221328,
+    "conclusion": "success",
+    "completedAt": "2026-12-02T06:38:47Z",
+    "integratedIntoR02": false
+  },
+  "otherRepositories": [
+    {
+      "repository": "Nine-cloud-Yingjie",
+      "pr": 3,
+      "head": "4d359921032866ed280137803401fd24be02ff3f",
+      "base": "d7891dc7439640cc836be19baa26c81064f823c1",
+      "baseBranch": "codex/yj-p05-visual-repair-01",
+      "upstreamMainPin": "f1fe6ea561c5ef4d1ec670b7a406625ce5df774c",
+      "consumesMainWorldView": false,
+      "r02Changes": false
+    },
+    {
+      "repository": "Nine-cloud-Genesis-of-Destiny",
+      "pr": 2,
+      "head": "375e1b1e6ac4f71a3ee966f4060702bd29c69e6e",
+      "base": "05ee00f10f46a7bcb84b1da4f5f2617d645ea72e",
+      "r02Changes": false,
+      "runtime": "design/research only"
+    }
+  ],
+  "notes": [
+    "All four PRs were open draft/unmerged at recovery; relevant remote heads unchanged.",
+    "PR150 quota/lock changes are not included in this #127-based candidate. Integrate explicitly later; do not merge development histories into main.",
+    "Production build SHA remains unverified; no deployment performed.",
+    "Local and remote R01 commit metadata differ, but the tree is equal."
+  ]
+}
