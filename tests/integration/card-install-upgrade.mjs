@@ -34,6 +34,7 @@ const install=await readFile(join(sqlDir,'0025_card_install_upgrade.sql'),'utf8'
 const governance=await readFile(join(sqlDir,'0026_account_recovery_governance.sql'),'utf8');
 const acl=await readFile(join(root,'packages/db/permissions/card-access.sql'),'utf8');
 const evidence=[],instances=[],pools=[];
+const clientDisconnects=[];
 const ok=name=>{evidence.push(name);console.log('PASS',name);};
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const flags={windowsHide:true,timeout:60000};
@@ -47,6 +48,8 @@ async function port(){
 }
 function connection(db,database='postgres',user='fixture_installer'){
   const p=new Pool({host:'127.0.0.1',port:db.port,password,user,database,connectionTimeoutMillis:2500,allowExitOnIdle:true});
+  // pg-pool can resolve end() while the client termination handshake is outstanding.
+  p.on('connect', client => clientDisconnects.push(new Promise(done => client.once('end', done))));
   pools.push(p);
   return p;
 }
@@ -290,6 +293,14 @@ try {
 } catch(e){primaryError=e;}
 const failed=[];
 for(const p of pools)try{await p.end();}catch(e){failed.push(e);}
+let disconnectTimeout;
+try {
+  await Promise.race([
+    Promise.all(clientDisconnects),
+    new Promise((_,reject) => { disconnectTimeout=setTimeout(() => reject(Error('Fixture clients did not disconnect before shutdown')),10000); }),
+  ]);
+} catch(error) { failed.push(error); }
+finally { clearTimeout(disconnectTimeout); }
 for(const inst of instances.reverse()){
   if(!inst.started)continue;
   try{
