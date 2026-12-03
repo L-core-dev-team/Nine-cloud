@@ -1,0 +1,91 @@
+{
+  "format": "transcendence-r05-ci-boundary-correction-v1",
+  "baseline": {
+    "localHead": "49e6d42ebb46f99ca69b2d339f096b59ec47a299",
+    "localTree": "707396a1460156a4b6bd0603034ced5e194ccde0",
+    "remoteHead": "1de7660f9a8aa27ababd9feecbc095cefd06e4dd",
+    "remoteRun": 47035702181,
+    "remoteConclusion": "failure"
+  },
+  "scope": "Explicit R05 test admission mode; unchanged real runtime refusals; no product or approval change",
+  "executed": {
+    "ownControlledBoundary": "PASS",
+    "ordinaryAuthenticatedGuestActionStory": "PASS",
+    "engineeringIdentityFields": 5,
+    "hostRefusals": [
+      {
+        "label": "ordinary engineering review with T1",
+        "diagnostic": "NARRATIVE_T1_ISOLATED_PAIRED_RUNTIME_REQUIRED"
+      },
+      {
+        "label": "v1.2 with T1",
+        "diagnostic": "NARRATIVE_T1_ISOLATED_PAIRED_RUNTIME_REQUIRED"
+      },
+      {
+        "label": "historical host approval on the R05 tree",
+        "diagnostic": "PREVIEW_RULE_SEMANTIC_MISMATCH"
+      }
+    ],
+    "fiveTableRowCountsUnchanged": true,
+    "ownedPostgresClusterRemoved": true
+  },
+  "notRun": {
+    "historicalT1BrowserPositive": "NOT_RUN_ON_R05",
+    "completeCorrectedRemoteCI": "Awaiting root publication and CI",
+    "externalModels": "NOT_RUN",
+    "productionDeployment": "NOT_RUN"
+  },
+  "sourceBytesAtArchive": [
+    {
+      "path": "tests/e2e/t1-admission.mjs",
+      "sha256": "81ecd3fc8e6a60d53089d026a512a8f42d47205167dfbe59ed6f819f4513f4e9"
+    },
+    {
+      "path": "scripts/build/t1-authority-ci.mjs",
+      "sha256": "28e50fd6b31aa5b39f2145b5f1f33e0e045b00695c40740c3a10c61e8c15bdde"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "fbde972fceaaa8f840692c1f3e5d3e605d54072d12beb14f27284c83cb6c30c3"
+    },
+    {
+      "path": "apps/api/src/services/transcendence-r03-identity.ts",
+      "sha256": "c3339ae80cf3dcde95092d8ccac56201d40703682a144444f0bbf915601758e7"
+    },
+    {
+      "path": "apps/api/src/services/transcendence-r05-identity.ts",
+      "sha256": "8e75ce9d3d7063a197f6001fdd16d466a059f7df35329a728576de1fb35024be"
+    },
+    {
+      "path": "apps/api/dist/services/transcendence-r03-identity.js",
+      "sha256": "3252826c374e23a6e3a53efd4260bf1ada3e66d3ad3a57d7e69fc5d3b110d687"
+    },
+    {
+      "path": "apps/api/dist/services/transcendence-r05-identity.js",
+      "sha256": "993ea1e0f6f71dba449b539725a3069b8e605bffd06ad64db9d081bf32b68c4e"
+    },
+    {
+      "path": "docs/research/transcendence/round-03/t1-owned-fixture.mjs",
+      "sha256": "87be92aa366745aff77f9916ef3bdef8fdfdf28ac1ad984cc92eae73a92e6682"
+    }
+  ],
+  "sourceClaim": "These hashes identify the archived implementation and compiled identities. No before/after source-stability measurement is inferred from this own run.",
+  "log": {
+    "rawSha256": "d086a73f82bc71040c53d39dbd4c86599e16cd7ed1a0719287b8f3e35794b424",
+    "textSha256": "e23c272ef61f37ea0a8746ab749a04a6161c2b2bc837db25958d8c6ed932f684",
+    "normalization": "ANSI escapes and trailing whitespace removed from readable copy; exact original bytes retained in .raw.log.gz"
+  },
+  "reproduce": {
+    "workingDirectory": "/workspace/scratch/914b19e157a8/Nine-cloud-r05",
+    "environment": {
+      "JIUXIAO_TEST_PG_BIN": "/absolute/path/to/PostgreSQL17/bin"
+    },
+    "argv": [
+      "node",
+      "docs/research/transcendence/round-05/evidence/backend/ci-boundary/t1-owned-boundary.mjs",
+      "/absolute/path/to/checkout",
+      "/absolute/path/to/nonexistent-output",
+      "r05-boundary"
+    ]
+  }
+}

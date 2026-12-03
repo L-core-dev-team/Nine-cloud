@@ -22,7 +22,7 @@
 
 恢复时上述起点和历史 PR 未被合并或改写。R04 主仓最终 CI `46927147579` 已恢复为 success，原先报告中的写作时状态保留。正式站可信构建 SHA 仍未知。本轮不把 #127、R03 或候选分支当成生产版本，也不把映界原来领先 main 的 192 个提交误并到 main。
 
-主仓产品代码检查点：本地 `dff8d3213b6e84c29554e650b4ee480e58194d46`，远端同树提交 `c15efb5d453b16099bb77adfdf7f2d126bbeff42`，tree `db3068eb577a5d13dc088c94ab938725f1169857`。后续证据、交接与扫描配置提交不改变该产品源码摘要。完整身份、远端状态与例外见 [candidate-identity.md](candidate-identity.md) 和 [verification.json](verification.json)，不要用一个移动分支名替代已测对象。
+主仓产品代码检查点：本地 `dff8d3213b6e84c29554e650b4ee480e58194d46`，远端同树提交 `c15efb5d453b16099bb77adfdf7f2d126bbeff42`，tree `db3068eb577a5d13dc088c94ab938725f1169857`。后续证据、交接、扫描配置及显式 R05 测试门禁适配不改变该产品源码摘要。完整身份、远端状态与例外见 [candidate-identity.md](candidate-identity.md) 和 [verification.json](verification.json)，不要用一个移动分支名替代已测对象。
 
 ## 二、修复的根因及实际行为
 
@@ -87,6 +87,14 @@ R05 映界提供器只接受已审的 v1.2 规则/Canon 身份与望气台 detai
 
 浏览器最终达到 revision 8：6 条普通 UI 记录，另有一次为 CAS 反例执行的真实认证行动，以及一次实际提交后丢弃响应、按原 journal 恢复的 typed UI 行动。Node 24.22.3、Playwright 1.63.0；截图可见 [清障前](evidence/root/r05-browser-second/blocked-main.png)、[清障后](evidence/root/r05-browser-second/clear-main.png)、[注销后](evidence/root/r05-browser-second/session-retired.png)。
 
+### 远端 CI 发现的版本接续遗漏
+
+完整交付提交 `1de7660f9a8aa27ababd9feecbc095cefd06e4dd` 的 CI `47035702181` 实际为 **FAIL**：verify 42 个步骤成功、1 个失败、10 个跳过；main-only badge 按条件跳过。类型、unit、build、发布目标产物、真实容器构建/启动、官方 PG 63 和 T1 组件 13 已通过，但旧 T1 boundary 的 `beforeInstall` 仍导入 R03 身份，对正确 R05 身份逐字段比较失败，因此本次尚未进入宿主拒绝断言和后续浏览器门禁。[原始步骤与归属](evidence/delivery/ci-47035702181.json) 保留。
+
+修复仅涉及 CI/验收入口：新增明确 `r05-boundary` / `T1_ADMISSION_R05_BOUNDARY=true`，选择 R05 常量继续逐字段严格核对；R03 模式与历史浏览器模式保持独立且互斥。没有从运行输出自动猜身份，没有修改生产 runtime、批准常量或历史作者签名。新开关只接受未设、`false`、`true`，其它值报错，避免拼写错误退回组件模式而假绿。
+
+新的 owned PostgreSQL 实跑完成普通候选的真实访客、合法行动和 story 前置控制，再验证普通 T1、v1.2 T1 和历史 host approval 三项真实启动拒绝，五张表行数前后相同。历史 T1 正向浏览器路径仍是 `NOT_RUN_ON_R05`；该拒绝检查没有引入或冒称浏览器测试。原 R03 owned fixture 字节不改，R05 wrapper 单独归档在 [边界证据目录](evidence/backend/ci-boundary/)。非实现者另外实跑 4 组：原样透传的 spawn 观察器看见 4 次真实 API 启动及 3 个拒绝退出，显式 R03 模式仍拒绝当前 R05，6 项 CLI 与 3 项 helper 防误用控制通过。两份 owned PG 已关闭删除；这些补充组不加进原 17 项或 T1 13 组件。[独立记录](evidence/independent/ci-boundary-review/review.json) 如实保留运行时 49e6d42 + 未提交修复状态，另用 [逐字节绑定](evidence/independent/ci-boundary-review/commit-binding.json) 确认四个输入等于 117e200 的已提交 blob，不假称在后来 SHA 复跑。独立 wrapper 首次缺少括号的 SyntaxError 为 SETUP_FAILED/0 case，原脚本和记录保留。最终修复提交的 CI 需要在新的 exact head 实际执行，不能继承 `1de…` 已通过的步骤。
+
 ### 保留失败，不用最终 PASS 擦掉过程
 
 - 官方 PG 初次 62 PASS / 1 FAIL：多个文件共享同一数据库，已有 Supabase 测试的全表账户计数从 28 变 26。证据不足以归因到某个删除者，不能报成认证产品漏洞。只将官方脚本设为 `--no-file-parallelism`，所有 63 断言和文件内并发保留；修正后完整一次 63 PASS。实测测试时长由 4.15 到 9.53 秒，不把两次样本当性能统计。
@@ -95,7 +103,7 @@ R05 映界提供器只接受已审的 v1.2 规则/Canon 身份与望气台 detai
 - 正文 schema、正文复制超限、typed action 测试误用文字、T1 已存在输出目录、旧浏览器启动参数导致的 Origin 失败，均保留原日志和解释，不把环境/setup 失败升级为产品漏洞。
 - 原秘密扫描对产品检查点报 11 项，对已归档证据范围报 105 项。逐项核验为公开回执 UUID 和文件指纹后才做精确配置校准；原 FAIL、负控、新扫描与独立复核分别记录。新增例外只绑定 12 个确切路径与 96 组完整字段/值；实现者 96 正例 / 384 负例、非实现者独立 96 正例 / 672 负例均通过，含同一行额外模拟 apiKey 仍被检测；不是通用 UUID/hash 豁免。后续完整归档又检出保存的旧配置中两行公开 R03 策略字面量，保留这次 FAIL2，再仅对该确切路径和两条完整行校准；独立增量 2 正 / 8 负通过。最终配置共 13 路径、96 JSON 行 + 2 policy 字面量，原控制和原失败不回写。主仓初次远端 CI `47033591242` 因此失败，后续步骤 skipped。最终精确 head 状态以机器验证与实际 GitHub run 为准，不能借用前一 head 的结果。
 
-包含全部根报告、连续记忆、两位代理归档与最终配置的完整本地范围 `69b541b… → 61e02cce745931f3067207559e2bb95542f6beae` 已由主代理用正式 secret-scan wrapper 实跑 **PASS / 0 findings**；见 [最终完整范围记录](evidence/delivery/final-complete-range-scan.json)。该记录自身是后续证据，发布时对最终提交再扫，不把文件的自我描述当验证。
+首次完整交付中，包含当时根报告、连续记忆、两位代理归档与扫描配置的本地范围 `69b541b… → 61e02cce745931f3067207559e2bb95542f6beae` 已由主代理用正式 secret-scan wrapper 实跑 **PASS / 0 findings**；见 [最终完整范围记录](evidence/delivery/final-complete-range-scan.json)。该记录自身是后续证据，发布时对最终提交再扫，不把文件的自我描述当验证。T1 门禁适配后，包含全部修复/独立归档/更新报告的范围 `69b541b… → 2fdfe47b8edc5b37fe11d49a087e482194a9a007` 又实际 **PASS / 0**，见 [修正后完整范围记录](evidence/delivery/after-ci-repair-range-scan.json)。
 
 扫描细节：[精确校准](evidence/backend/gitleaks-calibration/REVIEW.md)、[独立扫描复核](evidence/independent/gitleaks-review/review.json)、[两行增量复核](evidence/independent/gitleaks-review/POLICY-DELTA-REVIEW.md)。这些控制不加进原 17 项 PostgreSQL/HTTP 独立案例。
 

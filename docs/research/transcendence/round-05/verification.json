@@ -1,6 +1,6 @@
 {
   "format": "transcendence-round-05-verification-v1",
-  "recordedAt": "2026-12-03T04:28:37.729532+00:00",
+  "recordedAt": "2026-12-03T04:42:29.867409+00:00",
   "userDate": "2026-12-02",
   "userTimezone": "America/Los_Angeles",
   "round": 5,
@@ -27,7 +27,7 @@
       "equivalentRemoteCodeCommit": "c15efb5d453b16099bb77adfdf7f2d126bbeff42",
       "codeTree": "db3068eb577a5d13dc088c94ab938725f1169857",
       "sameTreeVerified": true,
-      "laterDeliveryCommits": "Evidence, reports, scanner calibration and CI step label; fetch actual PR head. Original execution identity is not relabelled."
+      "laterDeliveryCommits": "Evidence, reports, exact scanner configuration, and explicit R05 T1 test/CI mode; product runtime source pin unchanged. Fetch exact final PR head."
     },
     "genesis": {
       "repo": "L-core-dev-team/Nine-cloud-Genesis-of-Destiny",
@@ -68,7 +68,8 @@
     "legacyAstEntries": 35,
     "frozenFilesUnchanged": 14,
     "historicalAuthorApprovalInherited": false,
-    "productionApproved": false
+    "productionApproved": false,
+    "kind": "engineering-reviewed-nonproduction-candidate"
   },
   "execution": {
     "node": "24.22.3",
@@ -187,7 +188,33 @@
       "originalSchemasUnchanged": 26,
       "newExports": 5
     },
-    "countingPolicy": "Do not sum repeats, overlaps, nested comparisons or controls into one unique-test total."
+    "countingPolicy": "Do not sum repeats, overlaps, nested comparisons or controls into one unique-test total.",
+    "r05T1Boundary": {
+      "status": "PASS_REAL_HOST_AND_INDEPENDENT_CONTROLS",
+      "ordinaryGuestTurnAndStory": "PASS",
+      "hostRefusals": 3,
+      "fiveTableCountsUnchanged": true,
+      "historicalPositiveBrowser": "NOT_RUN_ON_R05",
+      "productRuntimeChanged": false,
+      "evidenceDirectory": "evidence/backend/ci-boundary",
+      "implementationTestCommit": "117e200ec81fc8fa2519a9dfca890a10d630491d",
+      "evidence": "evidence/backend/ci-boundary/verification.json",
+      "independentGroups": 4,
+      "independentCliControls": 6,
+      "independentHelperControls": 3,
+      "independentObservedRealApiStarts": 4,
+      "independentObservedRejectedStarts": 3,
+      "oldR03ModeStillRejectsR05": true,
+      "independentSourceBytesStable": true,
+      "oldR03PositiveRerun": "NOT_RUN",
+      "historyNote": "Separate supplemental admission review; do not add to original 17 independent cases or 13 T1 component cases.",
+      "independentEvidence": "evidence/independent/ci-boundary-review/review.json",
+      "postrunCommitBinding": "evidence/independent/ci-boundary-review/commit-binding.json",
+      "independentRunBase": "49e6d42ebb46f99ca69b2d339f096b59ec47a299",
+      "independentRunHadUncommittedRepair": true,
+      "allFourInputsMatchCommitted117e200": true,
+      "independentArchiveCommit": "3263139b7fa84b5dbb4b39db0c054b6866d4e158"
+    }
   },
   "counterexamples": [
     {
@@ -256,12 +283,28 @@
       "status": "completed",
       "conclusion": "success"
     },
-    "finalMainHead": "Not created when this record was written. Query PR155 exact head; do not inherit any earlier run.",
+    "finalMainHead": "New R05 boundary test repair follows 1de7660. Query actual PR155 exact head and run; previous successful steps are not inherited.",
     "evidence": "evidence/delivery/remote-observations-initial.json",
-    "latestStatusLocation": "PR155 body and exact-head Actions runs are updated after publication. This committed file records observations available before its own commit; no self-referential final HEAD is asserted."
+    "latestStatusLocation": "PR155 body and exact-head Actions runs are updated after publication. This committed file records observations available before its own commit; no self-referential final HEAD is asserted.",
+    "firstFullDelivery": {
+      "head": "1de7660f9a8aa27ababd9feecbc095cefd06e4dd",
+      "tree": "707396a1460156a4b6bd0603034ced5e194ccde0",
+      "run": 47035702181,
+      "status": "completed",
+      "conclusion": "failure",
+      "verifySteps": {
+        "success": 42,
+        "failure": 1,
+        "skipped": 10
+      },
+      "failedStep": "Check R03 T1 host refusal and historical preview refusal",
+      "reason": "R03 identity prerequisite on correct R05 runtime; refusal/browser checks not reached.",
+      "badge": "skipped: main-only",
+      "evidence": "evidence/delivery/ci-47035702181.json"
+    }
   },
   "scannerCalibration": {
-    "status": "PASS_COMPLETE_DELIVERY_RANGE_AND_EXACT_SCOPE_CONTROLS",
+    "status": "PASS_COMPLETE_CI_REPAIR_RANGE_AND_EXACT_SCOPE_CONTROLS",
     "version": "8.30.1",
     "originalCodeRangeFindings": 11,
     "originalArchiveRangeFindings": 105,
@@ -348,6 +391,12 @@
       "beforeMatches": 16,
       "afterMatches": 14,
       "evidence": "evidence/backend/gitleaks-calibration/policy-delta/result.json"
+    },
+    "afterCiRepairRange": {
+      "head": "2fdfe47b8edc5b37fe11d49a087e482194a9a007",
+      "status": "PASS",
+      "findings": 0,
+      "evidence": "evidence/delivery/after-ci-repair-range-scan.json"
     }
   },
   "retainedFailures": [
@@ -402,6 +451,21 @@
       "head": "c7425162c94da34f5c3f05b6512cc8b7ae9b2214",
       "findings": 2,
       "repair": "Exact two full public policy literal lines in one exact original-config archive path; no broad exclusion"
+    },
+    {
+      "type": "CI_IDENTITY_VERSION_HANDOFF_FAILURE",
+      "head": "1de7660f9a8aa27ababd9feecbc095cefd06e4dd",
+      "run": 47035702181,
+      "repair": "Explicit mutually exclusive R05 boundary test mode, strict per-field identity, same refusals; runtime and author approvals unchanged.",
+      "actualRuntimeScope": "transcendence-r05-unified-runtime",
+      "oldTestExpectedScope": "transcendence-r03-integrated-runtime"
+    },
+    {
+      "type": "INDEPENDENT_ADMISSION_WRAPPER_SETUP_FAILURE",
+      "executedCases": 0,
+      "productExecuted": false,
+      "countsAsPass": false,
+      "evidence": "evidence/independent/ci-boundary-review/ci-boundary-setup-failed.json"
     }
   ],
   "capabilityStatus": {
@@ -438,7 +502,7 @@
       "new image generation",
       "human comparative playtest",
       "production deployment",
-      "local Docker/Caddy/release-target gates"
+      "local Docker/Caddy/release-target gates were not run locally; they passed remotely at 1de7660 in otherwise failing CI47035702181"
     ],
     "notProved": [
       "universal noninterference",
@@ -477,6 +541,18 @@
     ],
     "relativeLinksChecked": 5,
     "brokenRelativeLinks": 0,
-    "evidence": "evidence/delivery/final-complete-range-scan.json"
+    "evidence": "evidence/delivery/final-complete-range-scan.json",
+    "note": "This fixed 61e02cc record precedes the later T1 test/CI adapter. The adapter does not change the runtime source; final repair-range proof is separate."
+  },
+  "runtimeAfterCiRepair": {
+    "head": "2fdfe47b8edc5b37fe11d49a087e482194a9a007",
+    "sourceSha256": "sha256:96f66e4872492f205b164d2a28b4c17a0a9ad629fd8419eb26dcc025b2f165c1",
+    "runtimeUnchanged": true,
+    "onlyAdditionalNonDocumentationFiles": [
+      "scripts/build/t1-authority-ci.mjs",
+      "tests/e2e/t1-admission.mjs",
+      ".github/workflows/ci.yml"
+    ],
+    "relativeDocumentationLinks": "PASS"
   }
 }

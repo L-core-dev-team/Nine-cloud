@@ -17,7 +17,7 @@
 
 主产品代码本地 `dff8d3213b6e84c29554e650b4ee480e58194d46` 和远端 `c15efb5d453b16099bb77adfdf7f2d126bbeff42` 同 tree `db3068eb577a5d13dc088c94ab938725f1169857`。后续主仓报告/扫描配置提交是交付后代，不是原执行 commit。源码 pin 为 `sha256:96f66e4872492f205b164d2a28b4c17a0a9ad629fd8419eb26dcc025b2f165c1`。
 
-Genesis 远端 `45d717be5d5be035d68f8518fd4f57bcc87aad3d`，Yingjie 远端 `e22798b91d603a22badb00be9ea0d47c3e932d33`。两仓组件 CI 已在这些确切 head success。主仓初次远端 CI47033591242 在原秘密扫描规则上 FAIL，后续 skipped；公开证据误报的精确校准、负控和后续 head 的实际 CI 状态分别记录，不能借用其它提交成绩。含全部报告/归档的本地完整范围 69b541b→61e02cce 已实扫 PASS/0；[证据](round-05/evidence/delivery/final-complete-range-scan.json)保留确切身份，最终远端状态另查。
+Genesis 远端 `45d717be5d5be035d68f8518fd4f57bcc87aad3d`，Yingjie 远端 `e22798b91d603a22badb00be9ea0d47c3e932d33`。两仓组件 CI 已在这些确切 head success。主仓初次远端 CI47033591242 在原秘密扫描规则上 FAIL，后续 skipped；公开证据误报的精确校准、负控和后续 head 的实际 CI 状态分别记录，不能借用其它提交成绩。首次交付含当时全部报告/归档的本地完整范围 69b541b→61e02cce 已实扫 PASS/0；[证据](round-05/evidence/delivery/final-complete-range-scan.json)保留确切身份，最终远端状态另查。
 
 ## 本轮验证与保留限制
 
@@ -33,6 +33,8 @@ Genesis 远端 `45d717be5d5be035d68f8518fd4f57bcc87aad3d`，Yingjie 远端 `e227
 - 非 root 世界、后来再次堵塞、晚知早事等未支持行为没有靠合成状态冒充完成。
 - 新消费者只在显式候选模式启用；生产 SHA 未知，没有部署。
 - 有限公共状态差分不是通用非干涉，源码/构建摘要不是完整供应链证明；文学优越性与原创玩法价值尚待真实受控体验。
+
+完整交付 `1de7660…` 的 CI47035702181 又发现旧 T1 boundary 仍逐字段期待 R03 身份，实际 R05 被拒；该 run 为 FAIL，后续门禁被跳过。已以明确 R05 mode 修正测试入口，保留严格身份和原三个拒绝边界，产品 runtime/旧批准不改。新 flag 非法值不能静默退回组件模式。原失败、独立反例及修复后的实际 head 验证各自保留；[详情](round-05/REPORT.md)。
 
 ## 第 5 轮起持续有效的追加授权
 

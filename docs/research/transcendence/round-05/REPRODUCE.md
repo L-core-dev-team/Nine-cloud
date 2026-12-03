@@ -70,6 +70,25 @@ node docs/research/transcendence/round-03/t1-owned-fixture.mjs \
 
 实际 13 项 PASS，0 SKIP。pending SQL 只在此新 fixture 应用。该调用不会替代浏览器验收，也不批准生产迁移。
 
+### 追加 T1 宿主拒绝门禁：须用修复后的交付 checkout
+
+固定产品代码 c15 的旧 T1 检查仍硬编码 R03 身份；本轮远端 CI 真实发现并修正了该验收入口遗漏。因此这项单独使用 PR155 的修复后确切 HEAD，不能对 c15 设置新 flag 后声称检查了 R05。先 fetch 当前交付、记录实际 40 位提交，再建立独立 checkout 并 frozen install / build；产品源码摘要仍应为本轮 96f66…。
+
+```sh
+git fetch origin transcendence/r05-unified-runtime
+git worktree add --detach ../main-delivery FETCH_HEAD
+cd ../main-delivery
+git rev-parse HEAD
+pnpm install --frozen-lockfile
+pnpm build
+NODE_ENV=test \
+JIUXIAO_TEST_PG_BIN=/absolute/path/to/postgresql-17/bin \
+node docs/research/transcendence/round-05/evidence/backend/ci-boundary/t1-owned-boundary.mjs \
+  /absolute/path/to/main-delivery /absolute/path/to/new-r05-boundary-results r05-boundary
+```
+
+此 wrapper 使用自己新建的 owned PostgreSQL，不接受生产数据库。实际验证访客、合法行动、原 story、R05 逐字段身份，以及三项宿主拒绝和行数不变；历史 T1 正向浏览器保持 NOT_RUN_ON_R05。新 flag 拼写非法或模式冲突必须明确失败，不能退到组件模式记 PASS。其结果与前面的 T1 13 组件用例分开记录。
+
 ## 4. 三仓真实主页面与自动旅程
 
 在已构建的主仓运行，两个 roots 必须是上述两仓实际 checkout 根目录。安装当前 Playwright 所需 Chromium；如使用明确的兼容 executable，可设置 `PLAYWRIGHT_BROWSER_EXECUTABLE`。本轮官方下载曾受限，实际使用单独取得的 Chromium；没有关掉浏览器 Origin 安全来让旅程通过。`PLAYWRIGHT_CHROMIUM_ARGS` 如设置须为 JSON 数组，runner 会去掉 `--disable-web-security`。

@@ -1,0 +1,506 @@
+{
+  "recordedAt": "2026-12-03 04:35:04 UTC",
+  "repo": "L-core-dev-team/Nine-cloud",
+  "head": "1de7660f9a8aa27ababd9feecbc095cefd06e4dd",
+  "run": 47035702181,
+  "summary": {
+    "verifySuccess": 42,
+    "verifyFailure": 1,
+    "verifySkipped": 10,
+    "badge": "skipped: main branch only",
+    "reason": "Old R03 boundary mode compared against R03 identity before host/refusal tests; current actual runtime is R05. Production/runtime source unchanged."
+  },
+  "jobs": [
+    {
+      "id": 144011233126,
+      "run_id": 47035702181,
+      "workflow_name": "jiuxiao-workspace",
+      "head_branch": "transcendence/r05-unified-runtime",
+      "run_url": "https://api.github.com/repos/L-core-dev-team/Nine-cloud/actions/runs/47035702181",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUikriM8AAAAhh70HZg",
+      "head_sha": "1de7660f9a8aa27ababd9feecbc095cefd06e4dd",
+      "url": "https://api.github.com/repos/L-core-dev-team/Nine-cloud/actions/jobs/144011233126",
+      "html_url": "https://github.com/L-core-dev-team/Nine-cloud/actions/runs/47035702181/job/144011233126",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-03T04:30:04Z",
+      "started_at": "2026-12-03T04:30:06Z",
+      "completed_at": "2026-12-03T04:32:49Z",
+      "name": "verify",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T04:30:07Z",
+          "completed_at": "2026-12-03T04:30:08Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T04:30:08Z",
+          "completed_at": "2026-12-03T04:30:22Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T04:30:22Z",
+          "completed_at": "2026-12-03T04:30:36Z"
+        },
+        {
+          "name": "Run pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T04:30:36Z",
+          "completed_at": "2026-12-03T04:30:40Z"
+        },
+        {
+          "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T04:30:40Z",
+          "completed_at": "2026-12-03T04:30:41Z"
+        },
+        {
+          "name": "Run pnpm install --frozen-lockfile --registry https://registry.npmjs.org",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T04:30:41Z",
+          "completed_at": "2026-12-03T04:30:45Z"
+        },
+        {
+          "name": "Install the pinned secret scanner",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T04:30:45Z",
+          "completed_at": "2026-12-03T04:30:45Z"
+        },
+        {
+          "name": "Scan the reviewed commit range for credentials",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-03T04:30:45Z",
+          "completed_at": "2026-12-03T04:30:46Z"
+        },
+        {
+          "name": "Exercise the secret scanner on synthetic commits",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-03T04:30:46Z",
+          "completed_at": "2026-12-03T04:30:53Z"
+        },
+        {
+          "name": "Audit production dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-03T04:30:53Z",
+          "completed_at": "2026-12-03T04:30:53Z"
+        },
+        {
+          "name": "Test engineering guard failure cases",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-03T04:30:53Z",
+          "completed_at": "2026-12-03T04:30:55Z"
+        },
+        {
+          "name": "Check contract compatibility evidence and response headers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-03T04:30:55Z",
+          "completed_at": "2026-12-03T04:30:55Z"
+        },
+        {
+          "name": "Migrate ephemeral test database",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-03T04:30:55Z",
+          "completed_at": "2026-12-03T04:30:57Z"
+        },
+        {
+          "name": "Run pnpm license:check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-03T04:30:57Z",
+          "completed_at": "2026-12-03T04:30:57Z"
+        },
+        {
+          "name": "Verify fresh and existing database migration paths",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-03T04:30:57Z",
+          "completed_at": "2026-12-03T04:30:59Z"
+        },
+        {
+          "name": "Test the dependency licence policy",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-03T04:30:59Z",
+          "completed_at": "2026-12-03T04:30:59Z"
+        },
+        {
+          "name": "Test GitHub evidence synchronization gate",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-03T04:30:59Z",
+          "completed_at": "2026-12-03T04:30:59Z"
+        },
+        {
+          "name": "Test fail-closed media publication gate",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-03T04:30:59Z",
+          "completed_at": "2026-12-03T04:30:59Z"
+        },
+        {
+          "name": "Validate the production Caddyfile",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-03T04:30:59Z",
+          "completed_at": "2026-12-03T04:31:04Z"
+        },
+        {
+          "name": "Run pnpm typecheck",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-03T04:31:04Z",
+          "completed_at": "2026-12-03T04:31:08Z"
+        },
+        {
+          "name": "Run pnpm test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-03T04:31:08Z",
+          "completed_at": "2026-12-03T04:31:28Z"
+        },
+        {
+          "name": "Test the Pages API relay and Route A boundary",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-03T04:31:28Z",
+          "completed_at": "2026-12-03T04:31:29Z"
+        },
+        {
+          "name": "Verify isolated playtest invitation and proxy boundaries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-03T04:31:29Z",
+          "completed_at": "2026-12-03T04:31:29Z"
+        },
+        {
+          "name": "Verify the independent invited playtest entry",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-03T04:31:29Z",
+          "completed_at": "2026-12-03T04:31:29Z"
+        },
+        {
+          "name": "Run pnpm build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-03T04:31:29Z",
+          "completed_at": "2026-12-03T04:31:32Z"
+        },
+        {
+          "name": "Verify R05 source identity and real loader mutation rejection",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-12-03T04:31:32Z",
+          "completed_at": "2026-12-03T04:31:40Z"
+        },
+        {
+          "name": "Scan the workspace web build for prohibited artifacts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-03T04:31:40Z",
+          "completed_at": "2026-12-03T04:31:40Z"
+        },
+        {
+          "name": "Prove the release-target build passes with verified media licenses",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28,
+          "started_at": "2026-12-03T04:31:40Z",
+          "completed_at": "2026-12-03T04:31:41Z"
+        },
+        {
+          "name": "Scan the release-target web build for prohibited artifacts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29,
+          "started_at": "2026-12-03T04:31:41Z",
+          "completed_at": "2026-12-03T04:31:42Z"
+        },
+        {
+          "name": "Build and smoke the production API container",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30,
+          "started_at": "2026-12-03T04:31:42Z",
+          "completed_at": "2026-12-03T04:32:03Z"
+        },
+        {
+          "name": "Run PostgreSQL integration tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31,
+          "started_at": "2026-12-03T04:32:03Z",
+          "completed_at": "2026-12-03T04:32:13Z"
+        },
+        {
+          "name": "Test card sessions and restricted erasure in separate ephemeral databases",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32,
+          "started_at": "2026-12-03T04:32:13Z",
+          "completed_at": "2026-12-03T04:32:19Z"
+        },
+        {
+          "name": "Rehearse card catalog upgrade and restoration in two new clusters",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33,
+          "started_at": "2026-12-03T04:32:19Z",
+          "completed_at": "2026-12-03T04:32:26Z"
+        },
+        {
+          "name": "Verify M3 evidence integrity and retention policy (offline)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 34,
+          "started_at": "2026-12-03T04:32:26Z",
+          "completed_at": "2026-12-03T04:32:26Z"
+        },
+        {
+          "name": "Install Chromium with bounded official-source recovery",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 35,
+          "started_at": "2026-12-03T04:32:26Z",
+          "completed_at": "2026-12-03T04:32:36Z"
+        },
+        {
+          "name": "Check T1 protocol components on separate ephemeral PostgreSQL",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 36,
+          "started_at": "2026-12-03T04:32:36Z",
+          "completed_at": "2026-12-03T04:32:39Z"
+        },
+        {
+          "name": "Check R03 T1 host refusal and historical preview refusal",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 37,
+          "started_at": "2026-12-03T04:32:39Z",
+          "completed_at": "2026-12-03T04:32:41Z"
+        },
+        {
+          "name": "Exercise local model protocol through browser, session and disposable PostgreSQL",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 38,
+          "started_at": "2026-12-03T04:32:41Z",
+          "completed_at": "2026-12-03T04:32:41Z"
+        },
+        {
+          "name": "Verify card entry mounting capability (mock API browser display)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 39,
+          "started_at": "2026-12-03T04:32:41Z",
+          "completed_at": "2026-12-03T04:32:41Z"
+        },
+        {
+          "name": "Run pnpm test:e2e",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 40,
+          "started_at": "2026-12-03T04:32:41Z",
+          "completed_at": "2026-12-03T04:32:41Z"
+        },
+        {
+          "name": "Verify both stored rule versions through the HTTP host",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 41,
+          "started_at": "2026-12-03T04:32:41Z",
+          "completed_at": "2026-12-03T04:32:41Z"
+        },
+        {
+          "name": "Test durable turn UI recovery with synthetic receipts",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 42,
+          "started_at": "2026-12-03T04:32:41Z",
+          "completed_at": "2026-12-03T04:32:41Z"
+        },
+        {
+          "name": "Test isolated SMTP and cloud browser path",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 43,
+          "started_at": "2026-12-03T04:32:41Z",
+          "completed_at": "2026-12-03T04:32:41Z"
+        },
+        {
+          "name": "Verify isolated database backup restoration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 44,
+          "started_at": "2026-12-03T04:32:41Z",
+          "completed_at": "2026-12-03T04:32:42Z"
+        },
+        {
+          "name": "Bind review artifacts to the tested commit",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 45,
+          "started_at": "2026-12-03T04:32:42Z",
+          "completed_at": "2026-12-03T04:32:42Z"
+        },
+        {
+          "name": "Generate exact-build G1 and Canon review packets",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 46,
+          "started_at": "2026-12-03T04:32:42Z",
+          "completed_at": "2026-12-03T04:32:42Z"
+        },
+        {
+          "name": "Upload engineering review artifacts and evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 47,
+          "started_at": "2026-12-03T04:32:42Z",
+          "completed_at": "2026-12-03T04:32:42Z"
+        },
+        {
+          "name": "Preserve CI installation and test diagnostics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 48,
+          "started_at": "2026-12-03T04:32:42Z",
+          "completed_at": "2026-12-03T04:32:43Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 93,
+          "started_at": "2026-12-03T04:32:43Z",
+          "completed_at": "2026-12-03T04:32:43Z"
+        },
+        {
+          "name": "Post Run pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 94,
+          "started_at": "2026-12-03T04:32:43Z",
+          "completed_at": "2026-12-03T04:32:43Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 95,
+          "started_at": "2026-12-03T04:32:43Z",
+          "completed_at": "2026-12-03T04:32:43Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 96,
+          "started_at": "2026-12-03T04:32:43Z",
+          "completed_at": "2026-12-03T04:32:47Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 97,
+          "started_at": "2026-12-03T04:32:47Z",
+          "completed_at": "2026-12-03T04:32:47Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/L-core-dev-team/Nine-cloud/check-runs/144011233126",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000000980,
+      "runner_name": "GitHub Actions 1000000980",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 144012402904,
+      "run_id": 47035702181,
+      "workflow_name": "jiuxiao-workspace",
+      "head_branch": "transcendence/r05-unified-runtime",
+      "run_url": "https://api.github.com/repos/L-core-dev-team/Nine-cloud/actions/runs/47035702181",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUikriM8AAAAhh87g2A",
+      "head_sha": "1de7660f9a8aa27ababd9feecbc095cefd06e4dd",
+      "url": "https://api.github.com/repos/L-core-dev-team/Nine-cloud/actions/jobs/144012402904",
+      "html_url": "https://github.com/L-core-dev-team/Nine-cloud/actions/runs/47035702181/job/144012402904",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-03T04:32:49Z",
+      "started_at": "2026-12-03T04:32:49Z",
+      "completed_at": "2026-12-03T04:32:49Z",
+      "name": "badge",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/L-core-dev-team/Nine-cloud/check-runs/144012402904",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": null,
+      "runner_name": null,
+      "runner_group_id": null,
+      "runner_group_name": null
+    }
+  ],
+  "remoteTreeAndScan": {
+    "recordedAt": "2026-12-03T04:30:56.926465+00:00",
+    "status": "PASS",
+    "local": "49e6d42ebb46f99ca69b2d339f096b59ec47a299",
+    "remoteFetched": "1de7660f9a8aa27ababd9feecbc095cefd06e4dd",
+    "tree": "707396a1460156a4b6bd0603034ced5e194ccde0",
+    "sameTree": true,
+    "localWorktreeClean": true,
+    "remoteRange": "69b541b66ec24f2b4b36f251f24586e0cab10e47..1de7660f9a8aa27ababd9feecbc095cefd06e4dd",
+    "scannerExitCode": 0,
+    "scannerOutput": "Secret scan passed: gitleaks 8.30.1 found no leaks in 69b541b66ec2..1de7660f9a8a."
+  }
+}

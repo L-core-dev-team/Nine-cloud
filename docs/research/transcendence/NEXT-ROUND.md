@@ -40,6 +40,8 @@ H3B2S历史 false admission expected0/actual1 **FAIL仍在**；清后鸟群未�
 
 本地全量build的manifest是原base+dirty，不能称干净dff8 release。远端CI是另一个exact-head证据，源码/tree等价有边界，不能变成全供应链证明。独立复现请fetch远端c15并把实际HEAD传给wrapper，原证据仍如实记录本地dff8。
 
+R05 收口还修复一次 CI 版本接续遗漏：remote1de7660f9a8aa27ababd9feecbc095cefd06e4dd / run47035702181 的 T1 boundary 前置仍严格期待 R03，正确 R05因此失败，42step成功/1失败/10skip，后续不能算通过。后续只在测试/CI中新增明确 r05-boundary / T1_ADMISSION_R05_BOUNDARY=true，仍逐字段核验R05身份、三项真实host拒绝和行数不变；旧R03/historical模式保留，新flag非法值与模式冲突fail-fast。产品96f66摘要/批准不改，历史T1正向browser仍NOT_RUN_ON_R05。该门禁必须用PR155修复后交付commit复现，c15旧代码点不含新mode；不要将未识别的新flag退成组件PASS。最新CI以实际head查询为准。
+
 ## 第6轮默认主攻：从共享读模型进入长期后果
 
 在保留上述成果的基础上，直接检查三仓共同写入后的**事件→人物/记忆→叙事发布→取消/删除→重载/回执后果**。找到真正重要的现有缺陷或缺失能力，做一条完整、真实可运行、可恢复的闭环。并行推进可独立的后端安全/一致性反例和另外两仓领域实现，不因为局部问题阻塞全部研究。

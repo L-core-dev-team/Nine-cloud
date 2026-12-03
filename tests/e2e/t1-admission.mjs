@@ -14,15 +14,16 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
 export async function openAdmissionCheck(root, temp, admin, evidenceDir, legacyRoot = root,
   mode = 'historical-preview-browser') {
-  assert.ok(['historical-preview-browser', 'r03-boundary'].includes(mode), 'Unknown T1 admission mode');
-  const r03Boundary = mode === 'r03-boundary';
-  if (r03Boundary) {
-    assert.notEqual(process.env.NODE_ENV, 'production', 'R03 boundary fixture is test-only');
-    assert.equal(legacyRoot, root, 'R03 boundary controls must exercise this same source tree');
+  assert.ok(['historical-preview-browser', 'r03-boundary', 'r05-boundary'].includes(mode), 'Unknown T1 admission mode');
+  const boundaryRound = { 'r03-boundary': 'R03', 'r05-boundary': 'R05' }[mode];
+  const engineeringBoundary = boundaryRound !== undefined;
+  if (engineeringBoundary) {
+    assert.notEqual(process.env.NODE_ENV, 'production', `${boundaryRound} boundary fixture is test-only`);
+    assert.equal(legacyRoot, root, `${boundaryRound} boundary controls must exercise this same source tree`);
   }
   mkdirSync(evidenceDir, { recursive: true });
   const dist = join(root, 'apps/web/dist');
-  if (!r03Boundary) assert.ok(existsSync(join(dist, 'index.html')));
+  if (!engineeringBoundary) assert.ok(existsSync(join(dist, 'index.html')));
   let child, apiPort;
   const secret = randomBytes(32).toString('hex');
   const server = createServer((req, res) => {
@@ -49,7 +50,7 @@ export async function openAdmissionCheck(root, temp, admin, evidenceDir, legacyR
   const { playerReceipt } = await import(pathToFileURL(join(root, 'apps/api/dist/services/player-world-view.js')).href);
   const approval = join(temp, 'approval.json');
   let token, legacy;
-  const evidence = { ...(r03Boundary ? { scope: 'R03_T1_ADMISSION_BOUNDARY', mode } : {}),
+  const evidence = { ...(engineeringBoundary ? { scope: `${boundaryRound}_T1_ADMISSION_BOUNDARY`, mode } : {}),
     source: {}, negative: [], modelCalls: 0 };
   async function stop() {
     if (!child || child.exitCode !== null || child.signalCode !== null) return;
@@ -58,7 +59,7 @@ export async function openAdmissionCheck(root, temp, admin, evidenceDir, legacyR
     await ended;
   }
   async function start(source, settings) {
-    if (r03Boundary) assert.ok(settings.NODE_ENV === undefined || settings.NODE_ENV === 'test');
+    if (engineeringBoundary) assert.ok(settings.NODE_ENV === undefined || settings.NODE_ENV === 'test');
     await stop();
     const reserv = createServer().listen(0, host);
     await once(reserv, 'listening');
@@ -81,7 +82,7 @@ export async function openAdmissionCheck(root, temp, admin, evidenceDir, legacyR
       }
       try {
         if ((await fetch('http://' + host + ':' + apiPort + '/ready')).ok) {
-          const event = r03Boundary ? 'transcendence_engineering_candidate_loaded' : 'preview_rules_loaded';
+          const event = engineeringBoundary ? 'transcendence_engineering_candidate_loaded' : 'preview_rules_loaded';
           return stdout.split(/\r?\n/).filter(line => line.includes('"event":"' + event + '"')).map(line => JSON.parse(line)).at(-1);
         }
       } catch { /* wait for listening */ }
@@ -130,9 +131,14 @@ export async function openAdmissionCheck(root, temp, admin, evidenceDir, legacyR
     async beforeInstall(legacyUrl) {
       const loaded = await start(legacyRoot, { DATABASE_URL: legacyUrl, STORY_ARCHIVE_ENABLED: 'true',
         TURN_RULES_MODULE: join(legacyRoot, 'apps/api/dist/services/p1-prologue-plugin.js') });
-      if (r03Boundary) {
-        const { TRANSCENDENCE_R03_ENGINEERING_IDENTITY: candidate } = await import(
-          pathToFileURL(join(root, 'apps/api/dist/services/transcendence-r03-identity.js')).href);
+      if (engineeringBoundary) {
+        // The caller selects exactly one reviewed candidate. Never infer a newer
+        // identity from the running host or accept either historical identity.
+        const candidate = mode === 'r05-boundary'
+          ? (await import(pathToFileURL(join(root, 'apps/api/dist/services/transcendence-r05-identity.js')).href))
+            .TRANSCENDENCE_R05_ENGINEERING_IDENTITY
+          : (await import(pathToFileURL(join(root, 'apps/api/dist/services/transcendence-r03-identity.js')).href))
+            .TRANSCENDENCE_R03_ENGINEERING_IDENTITY;
         assert.equal(loaded?.event, 'transcendence_engineering_candidate_loaded');
         for (const [key, value] of Object.entries(candidate)) assert.equal(loaded[key], value);
         evidence.source.engineeringCandidate = loaded;
@@ -151,12 +157,12 @@ export async function openAdmissionCheck(root, temp, admin, evidenceDir, legacyR
       assert.equal(story.body.items[0].text, old.narrative.text);
       legacy = { save, key, receipt: old.receipt, story: story.body.items[0], stored: await legacyBytes(save.saveId, key) };
       assert.ok(legacy.stored?.receipt);
-      if (r03Boundary) evidence.preFenceControl = { status: 'PASS', runtime: 'ordinary-engineering-review',
+      if (engineeringBoundary) evidence.preFenceControl = { status: 'PASS', runtime: 'ordinary-engineering-review',
         ruleVersion: save.ruleVersion, revision: old.receipt.resultingRevision, retainedNarrative: 'received' };
       await stop();
     },
     async afterInstall(env, renderer, installation) {
-      const issuer = r03Boundary ? 'PROJECT TRANSCENDENCE R03 - synthetic refusal fixture'
+      const issuer = engineeringBoundary ? `PROJECT TRANSCENDENCE ${boundaryRound} - synthetic refusal fixture`
         : 'Linjiangxian (Codex) - isolated candidate';
       execFileSync(process.execPath, [join(root, 'scripts/write-preview-rule-approval.mjs'), '--plugin', plugin,
         '--out', approval, '--issued-by', issuer, '--days', '2'], { cwd: root });
@@ -176,7 +182,7 @@ export async function openAdmissionCheck(root, temp, admin, evidenceDir, legacyR
         await assert.rejects(start(root, { ...config, ...settings }), { message: expected });
         evidence.negative.push({ label, diagnostic: expected });
       }
-      if (r03Boundary) {
+      if (engineeringBoundary) {
         // This candidate has no host-preview approval. Exercise the unchanged
         // real index.ts refusals; do not turn this into the historical A/B/C
         // browser admission/recovery positive path below.
@@ -192,18 +198,18 @@ export async function openAdmissionCheck(root, temp, admin, evidenceDir, legacyR
           'NARRATIVE_T1_ISOLATED_PAIRED_RUNTIME_REQUIRED');
         await rejected('v1.2 with T1', { JIUXIAO_PROLOGUE_V12_REVIEW: 'true' },
           'NARRATIVE_T1_ISOLATED_PAIRED_RUNTIME_REQUIRED');
-        await rejected('historical host approval on the R03 tree', {}, 'PREVIEW_RULE_SEMANTIC_MISMATCH');
+        await rejected(`historical host approval on the ${boundaryRound} tree`, {}, 'PREVIEW_RULE_SEMANTIC_MISMATCH');
         const after = await storedCounts();
         assert.deepEqual(after, before);
         evidence.source.historicalApproval = approved;
         evidence.installation = installation;
         evidence.rejectedHostRowCounts = { unchanged: true, before, after };
-        evidence.historicalPreviewBrowser = { status: 'NOT_RUN_ON_R03',
+        evidence.historicalPreviewBrowser = { status: `NOT_RUN_ON_${boundaryRound}`,
           reason: 'The preserved historical mode requires its own matching implementation identity.' };
-        writeFileSync(join(evidenceDir, 'r03-admission-boundary.json'), JSON.stringify(evidence, null, 2) + '\n');
-        console.log(JSON.stringify({ scope: 'R03_T1_ADMISSION_BOUNDARY', ordinaryReview: 'PASS',
+        writeFileSync(join(evidenceDir, `${boundaryRound.toLowerCase()}-admission-boundary.json`), JSON.stringify(evidence, null, 2) + '\n');
+        console.log(JSON.stringify({ scope: `${boundaryRound}_T1_ADMISSION_BOUNDARY`, ordinaryReview: 'PASS',
           hostRefusals: evidence.negative.length, rowCountsUnchanged: true,
-          t1BrowserPositive: 'NOT_RUN_ON_R03', modelCalls: 0 }));
+          t1BrowserPositive: `NOT_RUN_ON_${boundaryRound}`, modelCalls: 0 }));
         return;
       }
       await rejected('missing approval', { TURN_RULES_APPROVAL_PATH: '' }, 'NARRATIVE_AUTHORIZED_RULES_REQUIRED');

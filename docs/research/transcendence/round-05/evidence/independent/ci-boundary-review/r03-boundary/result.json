@@ -1,0 +1,69 @@
+{
+  "format": "transcendence-r05-owned-t1-boundary-v1",
+  "mode": "r03-boundary",
+  "repo": "/workspace/scratch/914b19e157a8/Nine-cloud-r05",
+  "out": "/workspace/scratch/914b19e157a8/r05-independent/ci-boundary-observed-1/r03-boundary",
+  "startedAt": "2026-12-03T04:38:26.860Z",
+  "commands": [
+    {
+      "command": [
+        "/workspace/scratch/914b19e157a8/r01-tools/node_modules/@embedded-postgres/linux-x64/native/bin/initdb",
+        "-D",
+        "/workspace/scratch/914b19e157a8/r05-independent/ci-boundary-observed-1/r03-boundary/pg-1U51KL/data",
+        "-A",
+        "trust",
+        "-U",
+        "postgres",
+        "--no-locale",
+        "-E",
+        "UTF8"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "scripts/assert-test-database.mjs"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "command": [
+        "pnpm",
+        "--filter",
+        "@jiuxiao/db",
+        "db:migrate"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "--import",
+        "/workspace/scratch/914b19e157a8/r05-independent/observe-t1-host-processes.mjs",
+        "scripts/build/t1-authority-ci.mjs"
+      ],
+      "code": 1,
+      "signal": null
+    }
+  ],
+  "status": "FAIL",
+  "head": "49e6d42ebb46f99ca69b2d339f096b59ec47a299",
+  "tree": "707396a1460156a4b6bd0603034ced5e194ccde0",
+  "worktreeStatus": "M  .github/workflows/ci.yml\nA  docs/research/transcendence/round-05/evidence/backend/ci-boundary/README.md\nA  docs/research/transcendence/round-05/evidence/backend/ci-boundary/file-manifest.json\nA  docs/research/transcendence/round-05/evidence/backend/ci-boundary/owned-fixture-result.json\nA  docs/research/transcendence/round-05/evidence/backend/ci-boundary/owned-fixture.log\nA  docs/research/transcendence/round-05/evidence/backend/ci-boundary/owned-fixture.raw.log.gz\nA  docs/research/transcendence/round-05/evidence/backend/ci-boundary/r05-admission-boundary.json\nA  docs/research/transcendence/round-05/evidence/backend/ci-boundary/remote-before-failure.log\nA  docs/research/transcendence/round-05/evidence/backend/ci-boundary/remote-before-failure.raw.log.gz\nA  docs/research/transcendence/round-05/evidence/backend/ci-boundary/remote-before-jobs.json\nA  docs/research/transcendence/round-05/evidence/backend/ci-boundary/t1-owned-boundary.mjs\nA  docs/research/transcendence/round-05/evidence/backend/ci-boundary/verification.json\nM  scripts/build/t1-authority-ci.mjs\nM  tests/e2e/t1-admission.mjs\n?? docs/research/transcendence/round-05/evidence/delivery/ci-47035702181.json",
+  "database": {
+    "version": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+    "directory": "/workspace/scratch/914b19e157a8/r05-independent/ci-boundary-observed-1/r03-boundary/pg-1U51KL/data",
+    "isolation": "read committed",
+    "owner": "postgres"
+  },
+  "error": "AssertionError [ERR_ASSERTION]: Fixture command failed: /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node\n\n1 !== 0\n",
+  "cleanup": {
+    "ownedClusterRemoved": true,
+    "directory": "/workspace/scratch/914b19e157a8/r05-independent/ci-boundary-observed-1/r03-boundary/pg-1U51KL"
+  },
+  "completedAt": "2026-12-03T04:38:31.422Z"
+}

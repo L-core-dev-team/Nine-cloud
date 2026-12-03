@@ -1,0 +1,92 @@
+{
+  "scope": "R05_T1_ADMISSION_BOUNDARY",
+  "mode": "r05-boundary",
+  "source": {
+    "engineeringCandidate": {
+      "event": "transcendence_engineering_candidate_loaded",
+      "scope": "transcendence-r05-unified-runtime",
+      "kind": "engineering-reviewed-nonproduction-candidate",
+      "authority": "project-transcendence-round-05-user-authorization",
+      "sourceSha256": "sha256:96f66e4872492f205b164d2a28b4c17a0a9ad629fd8419eb26dcc025b2f165c1",
+      "semanticSha256": "sha256:db80f7e3aac487ff8bfae601689d4023f91f22a60894a6a92611799db26792c9",
+      "historicalRuleScope": "p1-review-candidate-v1",
+      "bundlePinMatches": false,
+      "pluginSourcePinMatches": false
+    },
+    "historicalApproval": {
+      "format": "jiuxiao-preview-rule-approval-v2",
+      "scope": "jiuxiao-preview-1",
+      "ruleVersion": "prologue-v1-candidate-20261005",
+      "canonVersion": "prologue-canon-candidate-20261005",
+      "memoryPolicyVersion": "p1-memory-policy-v1",
+      "semanticSha256": "sha256:f305b8cf1d5dad46ce7197f9f5fea85b50cc2c9193a8eb2301dc6f18d55c352e",
+      "pluginSha256": "sha256:836a216fdd1f84ada501c4064c9d747ce0bac6c767f42285c2d94b4e6413fa78",
+      "authorization": {
+        "owner": "LYL",
+        "source": "https://github.com/L-core-dev-team/Nine-cloud/pull/124#issuecomment-7196351027",
+        "grantedAt": "2026-11-26T15:29:55Z"
+      },
+      "issuedBy": "PROJECT TRANSCENDENCE R05 - synthetic refusal fixture",
+      "issuedAt": "2026-12-03T04:36:03Z",
+      "expiresAt": "2026-12-05T04:36:03Z"
+    }
+  },
+  "negative": [
+    {
+      "label": "ordinary engineering review with T1",
+      "diagnostic": "NARRATIVE_T1_ISOLATED_PAIRED_RUNTIME_REQUIRED"
+    },
+    {
+      "label": "v1.2 with T1",
+      "diagnostic": "NARRATIVE_T1_ISOLATED_PAIRED_RUNTIME_REQUIRED"
+    },
+    {
+      "label": "historical host approval on the R05 tree",
+      "diagnostic": "PREVIEW_RULE_SEMANTIC_MISMATCH"
+    }
+  ],
+  "modelCalls": 0,
+  "preFenceControl": {
+    "status": "PASS",
+    "runtime": "ordinary-engineering-review",
+    "ruleVersion": "prologue-v1-candidate-20261005",
+    "revision": 1,
+    "retainedNarrative": "received"
+  },
+  "installation": {
+    "automaticMigrations": 29,
+    "pending": [
+      {
+        "name": "0027_narrative_publication.sql",
+        "sha256": "e7790fb3c1fdd7084ce21f3510e6d3c785894afd46b4c4bee38818f459e92f12"
+      },
+      {
+        "name": "0028_narrative_ownership.sql",
+        "sha256": "d85007a0dc5922668261081bb6c3ae66f102cdd2bb004349f7d7dde46fbae015"
+      }
+    ],
+    "explicit": true,
+    "database": "disposable fixture"
+  },
+  "rejectedHostRowCounts": {
+    "unchanged": true,
+    "before": {
+      "saves": 1,
+      "receipts": 1,
+      "events": 1,
+      "ownership": 0,
+      "generations": 0
+    },
+    "after": {
+      "saves": 1,
+      "receipts": 1,
+      "events": 1,
+      "ownership": 0,
+      "generations": 0
+    }
+  },
+  "historicalPreviewBrowser": {
+    "status": "NOT_RUN_ON_R05",
+    "reason": "The preserved historical mode requires its own matching implementation identity."
+  }
+}

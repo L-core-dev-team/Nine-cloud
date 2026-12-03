@@ -1,0 +1,55 @@
+{
+  "format": "transcendence-r05-ci-boundary-artifact-manifest-v1",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "b027e3b00086014720cfbe0361e7146307bf6ab6b351d06437f691644940a432",
+      "bytes": 4478
+    },
+    {
+      "path": "owned-fixture-result.json",
+      "sha256": "7f2ae148999c3218cd4503393998a786a65532b8b90991e26bbaf7173eefafa5",
+      "bytes": 2488
+    },
+    {
+      "path": "owned-fixture.log",
+      "sha256": "e23c272ef61f37ea0a8746ab749a04a6161c2b2bc837db25958d8c6ed932f684",
+      "bytes": 57666
+    },
+    {
+      "path": "owned-fixture.raw.log.gz",
+      "sha256": "b54874ab270b36b1694039792dbb1e31aaebd0eb92f964d71be7b20cbb7ac355",
+      "bytes": 8423
+    },
+    {
+      "path": "r05-admission-boundary.json",
+      "sha256": "8a29ce3c630e041c533120f91007a5dd3f73b2868a07017aca279a707b130bc0",
+      "bytes": 3067
+    },
+    {
+      "path": "remote-before-failure.log",
+      "sha256": "0cafa9ac0a38bd9fa388ea05af62c84933cff82d596317b6b70f571621faf46c",
+      "bytes": 2705
+    },
+    {
+      "path": "remote-before-failure.raw.log.gz",
+      "sha256": "e0c9d901bbdd5b3bad3664033e4ec37a62cbb6dd5e532d326610e66aaba3d4e9",
+      "bytes": 956
+    },
+    {
+      "path": "remote-before-jobs.json",
+      "sha256": "add1a580df45a66b00eec19c0ebd5de8c032f5004d063cd2a8b13453d558d90a",
+      "bytes": 16010
+    },
+    {
+      "path": "t1-owned-boundary.mjs",
+      "sha256": "dadac7c23a8541618271e0e455b5f1548c98182d01ccf0db9d75078387d14951",
+      "bytes": 8224
+    },
+    {
+      "path": "verification.json",
+      "sha256": "315bcd7fdb8550efd804ae71aff5fbdc5a44a973986c882201701eb758b35849",
+      "bytes": 3511
+    }
+  ]
+}

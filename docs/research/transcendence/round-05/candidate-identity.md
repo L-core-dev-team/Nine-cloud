@@ -10,7 +10,7 @@
 | Genesis 最终模块与 CI | `8a3a9160e53a548a97e101109bbedb439c2834e0` | `45d717be5d5be035d68f8518fd4f57bcc87aad3d` | `60a34e4abb4ef8d2fcf9604a7e18f4aa0a5e7b92` |
 | Yingjie 最终模块与 CI | `20b9c56286e016322bfdad38c4ea42233495d7f9` | `e22798b91d603a22badb00be9ea0d47c3e932d33` | `10a52355efd42c68aa50da8a485a091c5a84fe40` |
 
-远端通过 Git 数据对象创建，提交元数据不同，所以 commit SHA 不同；逐树校验相等。不能声称本地曾执行远端 commit SHA。主仓随后提交独立证据、报告、交接和扫描配置，其 HEAD/tree 将不同于代码检查点；产品源码由下列身份约束。最终交付后以 PR155 实际 head、同树记录和 CI 查询补充该区别，不制造自包含文件引用自身提交摘要的循环。
+远端通过 Git 数据对象创建，提交元数据不同，所以 commit SHA 不同；逐树校验相等。不能声称本地曾执行远端 commit SHA。主仓随后提交独立证据、报告、交接、扫描配置及显式 R05 T1 验收入口适配，其 HEAD/tree 将不同于代码检查点；产品源码由下列身份约束。最终交付后以 PR155 实际 head、同树记录和 CI 查询补充该区别，不制造自包含文件引用自身提交摘要的循环。
 
 ## 实际源码摘要
 
@@ -31,6 +31,10 @@
 - Yingjie `transcendence/r05-unified-consumer` → base `transcendence/r04-authoritative-visual@83cdeb196ea500dff5463c00b5ff45f3d6309789`，Draft PR6。
 
 三个 PR 均不以 main 为本轮差异基线。不要合并整段未审研发史，不覆盖其它分支。R03/R04 旧运行 pin、证据及入口保留；旧主运行 `79dedeeac185d84abdf39c21a492ed048fbd87fd` 只作明确的基线对象。
+
+## 验收入口的版本区别
+
+CI47035702181 在远端 `1de7660f9a8aa27ababd9feecbc095cefd06e4dd` 真实失败：旧 R03 T1 boundary 前置身份检查与正确的 R05 宿主不符。后续新增 `r05-boundary` 和严格的新 flag，仅改变测试/CI 入口；产品 scope/source/semantic pin 不变。R03 模式仍要求 R03 常量，历史正向 browser 不被放行。复现这项修复应使用 PR155 后续修复提交，固定产品检查点 c15 中尚无新模式。
 
 ## 运行与批准范围
 

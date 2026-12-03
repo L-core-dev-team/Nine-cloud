@@ -1,0 +1,92 @@
+Readable transcript; exact original bytes and SHA-256 are in run.raw.json.
+Owned PostgreSQL T1 fixture; synthetic data; explicitly selected R03/R05 boundary mode.
+
+COMMAND ["/workspace/scratch/914b19e157a8/r01-tools/node_modules/@embedded-postgres/linux-x64/native/bin/initdb","-D","/workspace/scratch/914b19e157a8/r05-independent/ci-boundary-observed-1/r03-boundary/pg-1U51KL/data","-A","trust","-U","postgres","--no-locale","-E","UTF8"]
+The files belonging to this database system will be owned by user "agent".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /workspace/scratch/914b19e157a8/r05-independent/ci-boundary-observed-1/r03-boundary/pg-1U51KL/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default "max_connections" ... 100
+selecting default "shared_buffers" ... 128MB
+selecting default time zone ... America/New_York
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+Success. You can now start the database server using:
+
+    '/workspace/scratch/914b19e157a8/r01-tools/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /workspace/scratch/914b19e157a8/r05-independent/ci-boundary-observed-1/r03-boundary/pg-1U51KL/data -l logfile start
+
+COMMAND_EXIT {"code":0,"signal":null}
+
+COMMAND ["/workspace/scratch/914b19e157a8/r01-tools/node_modules/@embedded-postgres/linux-x64/native/bin/postgres","-D","/workspace/scratch/914b19e157a8/r05-independent/ci-boundary-observed-1/r03-boundary/pg-1U51KL/data","-h","127.0.0.1","-p","40823","-c","unix_socket_directories="]
+2026-12-02 23:38:27.580 EST [241] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+2026-12-02 23:38:27.580 EST [241] LOG:  listening on IPv4 address "127.0.0.1", port 40823
+2026-12-02 23:38:27.588 EST [244] LOG:  database system was shut down at 2026-12-02 23:38:27 EST
+2026-12-02 23:38:27.592 EST [241] LOG:  database system is ready to accept connections
+DATABASE_IDENTITY {"version":"PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit","directory":"/workspace/scratch/914b19e157a8/r05-independent/ci-boundary-observed-1/r03-boundary/pg-1U51KL/data","isolation":"read committed","owner":"postgres"}
+
+COMMAND ["/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","scripts/assert-test-database.mjs"]
+COMMAND_EXIT {"code":0,"signal":null}
+
+COMMAND ["pnpm","--filter","@jiuxiao/db","db:migrate"]
+$ drizzle-kit migrate
+No config path provided, using default 'drizzle.config.ts'
+Reading config file '/workspace/scratch/914b19e157a8/Nine-cloud-r05/packages/db/drizzle.config.ts'
+Using 'pg' driver for database querying
+[⣷] applying migrations...[2K[1G[⣯] applying migrations...[2K[1G[✓] migrations applied successfully!COMMAND_EXIT {"code":0,"signal":null}
+
+COMMAND ["/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","--import","/workspace/scratch/914b19e157a8/r05-independent/observe-t1-host-processes.mjs","scripts/build/t1-authority-ci.mjs"]
+2026-12-02 23:38:31.204 EST [242] LOG:  checkpoint starting: immediate force wait
+2026-12-02 23:38:31.364 EST [242] LOG:  checkpoint complete: wrote 1047 buffers (6.4%); 1 WAL file(s) added, 0 removed, 0 recycled; write=0.016 s, sync=0.108 s, total=0.160 s; sync files=503, longest=0.002 s, average=0.001 s; distance=11085 kB, estimate=11085 kB; lsn=0/1FDBA38, redo lsn=0/1FDB9E0
+file:///workspace/scratch/914b19e157a8/Nine-cloud-r05/scripts/build/t1-authority-ci.mjs:163
+if(primary || cleanup.length) throw new AggregateError([...(primary?[primary]:[]),...cleanup],'T1 isolated verification or cleanup failed');
+                                    ^
+
+AggregateError: T1 isolated verification or cleanup failed
+    at file:///workspace/scratch/914b19e157a8/Nine-cloud-r05/scripts/build/t1-authority-ci.mjs:163:37
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  [errors]: [
+    AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+    + actual - expected
+
+    + 'transcendence-r05-unified-runtime'
+    - 'transcendence-r03-integrated-runtime'
+                       ^
+
+        at Object.beforeInstall (file:///workspace/scratch/914b19e157a8/Nine-cloud-r05/tests/e2e/t1-admission.mjs:143:70)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async file:///workspace/scratch/914b19e157a8/Nine-cloud-r05/scripts/build/t1-authority-ci.mjs:89:5 {
+      generatedMessage: true,
+      code: 'ERR_ASSERTION',
+      actual: 'transcendence-r05-unified-runtime',
+      expected: 'transcendence-r03-integrated-runtime',
+      operator: 'strictEqual',
+      diff: 'simple'
+    }
+  ]
+}
+
+Node.js v24.22.3
+COMMAND_EXIT {"code":1,"signal":null}
+FIXTURE_FAILED AssertionError [ERR_ASSERTION]: Fixture command failed: /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node
+
+1 !== 0
+
+2026-12-02 23:38:31.379 EST [241] LOG:  received fast shutdown request
+2026-12-02 23:38:31.380 EST [241] LOG:  aborting any active transactions
+2026-12-02 23:38:31.381 EST [241] LOG:  background worker "logical replication launcher" (PID 247) exited with exit code 1
+2026-12-02 23:38:31.381 EST [242] LOG:  shutting down
+2026-12-02 23:38:31.382 EST [242] LOG:  checkpoint starting: shutdown immediate
+2026-12-02 23:38:31.386 EST [242] LOG:  checkpoint complete: wrote 4 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.006 s; sync files=4, longest=0.001 s, average=0.001 s; distance=4 kB, estimate=9977 kB; lsn=0/1FDCA70, redo lsn=0/1FDCA70
+2026-12-02 23:38:31.389 EST [241] LOG:  database system is shut down
+OWNED_CLUSTER_REMOVED
+FIXTURE_RESULT {"status":"FAIL","mode":"r03-boundary","out":"/workspace/scratch/914b19e157a8/r05-independent/ci-boundary-observed-1/r03-boundary","ownedClusterRemoved":true}
