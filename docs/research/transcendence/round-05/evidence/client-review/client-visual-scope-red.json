@@ -1,0 +1,50 @@
+{
+  "scope": "Actual captured public packets at frontend parser; controlled wire changes, no HTTP/DB/browser in probe",
+  "sourceSha256": "e2cd64932e17d1ca0f4ab0dac5f1222aed0ed74ddd9dcca8735739bc831144c7",
+  "probeSha256": "c25e88b28074c4c3562eef18566ede737143932a5d06da3bc054d419347d96d7",
+  "count": 8,
+  "passed": 3,
+  "failed": 5,
+  "rows": [
+    {
+      "name": "reject-consistent-unreviewed-ruleVersion",
+      "passed": false,
+      "error": null
+    },
+    {
+      "name": "keep-text-for-unreviewed-ruleVersion",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "reject-consistent-unreviewed-canonVersion",
+      "passed": false,
+      "error": null
+    },
+    {
+      "name": "keep-text-for-unreviewed-canonVersion",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "reject-consistent-unreviewed-canonArtifactHash",
+      "passed": false,
+      "error": null
+    },
+    {
+      "name": "keep-text-for-unreviewed-canonArtifactHash",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "old-provider-token-cannot-reuse-different-frame",
+      "passed": false,
+      "error": null
+    },
+    {
+      "name": "same-frame-ignores-opaque-token-churn",
+      "passed": false,
+      "error": null
+    }
+  ]
+}

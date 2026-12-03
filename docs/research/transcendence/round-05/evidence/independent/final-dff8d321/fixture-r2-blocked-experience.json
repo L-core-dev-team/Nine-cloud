@@ -1,0 +1,785 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "saveId": "game-f2a089715e26ec20869ed6c4d14c1348d709592c36a2df0f1bd3139217e61058",
+    "branchId": "root",
+    "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+    "canonVersion": "prologue-canon-v1.1-candidate",
+    "canonArtifactHash": "sha256:04ace8867f5c52e70529a6c0f9a6eaaf647e8ab33dbcc095bd7c83e1f0b88395"
+  },
+  "revision": 2,
+  "game": {
+    "save": {
+      "schemaVersion": 3,
+      "saveId": "game-f2a089715e26ec20869ed6c4d14c1348d709592c36a2df0f1bd3139217e61058",
+      "canonVersion": "prologue-canon-v1.1-candidate",
+      "canonArtifactHash": "sha256:04ace8867f5c52e70529a6c0f9a6eaaf647e8ab33dbcc095bd7c83e1f0b88395",
+      "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+      "memoryPolicyVersion": "p1-memory-policy-v1",
+      "memoryMode": "continue",
+      "memoryPolicy": {
+        "mode": "continue",
+        "policyVersion": "p1-memory-policy-v1",
+        "schemaVersion": 1,
+        "clockBasis": "game-minute+npc-grant-sequence-v1",
+        "policyArtifactHash": "sha256:5da8bd8e61e4859e5492b5393e3f458b12ded9cc36025858415fbe51c27261de",
+        "cueDictionaryHash": "sha256:d3dcd20c850741d5095b960488310007a163b03b53cb40aaa60b57dae9031e31",
+        "normalizerVersion": "NFKC-lowercase-space-v1",
+        "retrievalVersion": "authorized-cue-recall-v2",
+        "visibilityPolicyVersion": "p1-direct-npc-participant-v1",
+        "visibilityPolicyHash": "sha256:52b0274b0c90344d47c2337ffc0a092ad0b3e7c8112e16c14843eb78d1d4a4c3",
+        "createdAtRevision": 0
+      },
+      "branchId": "root",
+      "parentBranchId": null,
+      "forkRevision": 0,
+      "createdPolicyVersion": "p1-memory-policy-v1",
+      "sourceMigrationId": null,
+      "revision": 2,
+      "state": {
+        "playerId": "player-47210d354ec92a7e0549e581",
+        "locationId": "loc_wangqitai",
+        "elapsedMinutes": 30,
+        "facts": {
+          "gameMinute": 330,
+          "stamina": 92,
+          "spiritStamina": 100,
+          "cultivationProgress": 0,
+          "questState": {
+            "status": "unavailable",
+            "rewardClaimed": false
+          },
+          "idleCount": 0,
+          "currentSublocationId": null,
+          "inventory": [],
+          "clues": [
+            "clue_rockslide"
+          ],
+          "knownLocations": [
+            "loc_luhuadu",
+            "loc_wangqitai"
+          ],
+          "knownTechniques": [
+            "tech_breath_basic"
+          ],
+          "injuryFlags": [],
+          "observationLog": [
+            {
+              "targetId": "obstacle_rockslide",
+              "method": "scan",
+              "result": "found",
+              "clueId": "clue_rockslide",
+              "clueLevel": 1
+            }
+          ]
+        }
+      }
+    },
+    "latestReceipt": {
+      "idempotencyKey": "1ae603d3-fb06-4cc9-87cb-a79481fa8884",
+      "saveId": "game-f2a089715e26ec20869ed6c4d14c1348d709592c36a2df0f1bd3139217e61058",
+      "requestFingerprint": "sha256:v1:e37cbf1da23ba406fab4e8ec75fea60c258b2e54fe82e3ff5e55e7ab52517ad0",
+      "branchId": "root",
+      "rulesVersion": "prologue-v1.2-transcendence-r02-candidate",
+      "clockMinute": 330,
+      "rng": {
+        "seed": null,
+        "draws": 0
+      },
+      "decision": {
+        "status": "accepted",
+        "outcome": "success",
+        "events": [
+          {
+            "id": "a695847b-d863-8ca4-ad29-9d68c345058c",
+            "saveId": "game-f2a089715e26ec20869ed6c4d14c1348d709592c36a2df0f1bd3139217e61058",
+            "type": "observe.result",
+            "beforeRevision": 1,
+            "afterRevision": 2,
+            "occurredAt": "2026-12-03T03:59:13.378Z",
+            "source": "RULES",
+            "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+            "payload": {
+              "kecCount": 1,
+              "targetId": "obstacle_rockslide",
+              "method": "scan",
+              "result": "found",
+              "clueId": "clue_rockslide",
+              "clueLevel": 1,
+              "observation": {
+                "schemaVersion": 1,
+                "atRevision": 2,
+                "condition": "rockslide_blocked"
+              },
+              "stateDelta": {
+                "timeChange": 15,
+                "locationChange": null,
+                "factChanges": [
+                  {
+                    "key": "clues",
+                    "before": {
+                      "present": true,
+                      "value": []
+                    },
+                    "after": {
+                      "present": true,
+                      "value": [
+                        "clue_rockslide"
+                      ]
+                    }
+                  },
+                  {
+                    "key": "gameMinute",
+                    "before": {
+                      "present": true,
+                      "value": 315
+                    },
+                    "after": {
+                      "present": true,
+                      "value": 330
+                    }
+                  },
+                  {
+                    "key": "observationLog",
+                    "before": {
+                      "present": true,
+                      "value": []
+                    },
+                    "after": {
+                      "present": true,
+                      "value": [
+                        {
+                          "targetId": "obstacle_rockslide",
+                          "method": "scan",
+                          "result": "found",
+                          "clueId": "clue_rockslide",
+                          "clueLevel": 1
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": "stamina",
+                    "before": {
+                      "present": true,
+                      "value": 95
+                    },
+                    "after": {
+                      "present": true,
+                      "value": 92
+                    }
+                  }
+                ]
+              }
+            },
+            "branchId": "root"
+          }
+        ],
+        "nextRevision": 2
+      },
+      "resultingRevision": 2
+    },
+    "opening": [
+      "船底擦过沙洲，芦花没到膝。",
+      "渡口那边本该有船。",
+      "岸上一行新脚印，进去就没了。",
+      "篙在身后一点。「喏，到了。」"
+    ],
+    "scene": {
+      "location": "望气台",
+      "inventory": []
+    }
+  },
+  "view": {
+    "saveId": "game-f2a089715e26ec20869ed6c4d14c1348d709592c36a2df0f1bd3139217e61058",
+    "branchId": "root",
+    "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+    "canonVersion": "prologue-canon-v1.1-candidate",
+    "canonArtifactHash": "sha256:04ace8867f5c52e70529a6c0f9a6eaaf647e8ab33dbcc095bd7c83e1f0b88395",
+    "schemaVersion": 1,
+    "revision": 2,
+    "gameMinute": 330,
+    "place": {
+      "id": "loc_wangqitai",
+      "label": "望气台"
+    },
+    "sublocationId": null,
+    "knownPlaces": [
+      {
+        "id": "loc_wangqitai",
+        "label": "望气台"
+      },
+      {
+        "id": "loc_luhuadu",
+        "label": "芦花渡"
+      }
+    ],
+    "knownFacts": [
+      {
+        "id": "clue_rockslide",
+        "label": "落石堵槽"
+      }
+    ],
+    "currentFacts": [
+      {
+        "id": "clue_rockslide",
+        "label": "落石堵槽"
+      }
+    ],
+    "obstacleCleared": false,
+    "currentObservation": {
+      "schemaVersion": 1,
+      "atRevision": 2,
+      "condition": "rockslide_blocked",
+      "eventId": "a695847b-d863-8ca4-ad29-9d68c345058c",
+      "turnId": "1ae603d3-fb06-4cc9-87cb-a79481fa8884",
+      "targetId": "obstacle_rockslide",
+      "method": "scan"
+    },
+    "presentNpcs": [],
+    "visibleObjects": [
+      {
+        "id": "obstacle_rockslide",
+        "label": "渡槽落石"
+      }
+    ],
+    "quest": [],
+    "factExcerpts": {
+      "clue_rockslide": [
+        "台上没有人。木头朽了，踩上去还有声。",
+        "渡口一览无余。石从上游下来，堆在渡槽口，最大的那块有门板高。",
+        "灰羽鸦在石上落着，几十只，一动不动。"
+      ]
+    },
+    "sceneSpec": {
+      "schemaVersion": 0,
+      "clearance": false,
+      "visibleObjects": [
+        {
+          "id": "obstacle_rockslide",
+          "label": "渡槽落石"
+        }
+      ],
+      "stand": {
+        "saveId": "game-f2a089715e26ec20869ed6c4d14c1348d709592c36a2df0f1bd3139217e61058",
+        "branchId": "root",
+        "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+        "canonVersion": "prologue-canon-v1.1-candidate",
+        "canonArtifactHash": "sha256:04ace8867f5c52e70529a6c0f9a6eaaf647e8ab33dbcc095bd7c83e1f0b88395",
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "revision": 2,
+        "gameMinute": 330
+      },
+      "time": {
+        "day": 0,
+        "clock": "05:30",
+        "solarTerm": "秋分"
+      },
+      "seed": "99564d09d8334111",
+      "light": {
+        "sun": {
+          "altitudeDeg": 6.361660698312673,
+          "azimuthDeg": 93.96679147105831,
+          "declinationDeg": -0.23840662082597888,
+          "hourAngleDeg": -82.511014
+        },
+        "moon": {
+          "altitudeDeg": 3.587438628488686,
+          "azimuthDeg": 93.63607913164888,
+          "phase": 0.0005942543999652439,
+          "label": "朔"
+        },
+        "weather": null
+      },
+      "anchors": [
+        {
+          "id": "fact:clue_rockslide",
+          "kind": "fact",
+          "factId": "clue_rockslide",
+          "objectId": "obstacle_rockslide",
+          "label": "落石堵槽"
+        },
+        {
+          "id": "ambient:sky",
+          "kind": "ambient",
+          "label": "天空"
+        }
+      ],
+      "cameraFamilies": [
+        {
+          "id": "wide",
+          "safeAreas": {
+            "wide": [
+              0.08,
+              0.1,
+              0.84,
+              0.62
+            ],
+            "tablet": [
+              0.1,
+              0.1,
+              0.8,
+              0.52
+            ],
+            "phone": [
+              0.12,
+              0.08,
+              0.76,
+              0.4
+            ]
+          }
+        },
+        {
+          "id": "approach",
+          "safeAreas": {
+            "wide": [
+              0.14,
+              0.12,
+              0.72,
+              0.62
+            ],
+            "tablet": [
+              0.12,
+              0.1,
+              0.76,
+              0.6
+            ],
+            "phone": [
+              0.1,
+              0.08,
+              0.8,
+              0.5
+            ]
+          }
+        },
+        {
+          "id": "interaction",
+          "safeAreas": {
+            "wide": [
+              0.2,
+              0.16,
+              0.6,
+              0.57
+            ],
+            "tablet": [
+              0.16,
+              0.12,
+              0.68,
+              0.57
+            ],
+            "phone": [
+              0.12,
+              0.1,
+              0.76,
+              0.51
+            ]
+          }
+        },
+        {
+          "id": "detail",
+          "safeAreas": {
+            "wide": [
+              0.24,
+              0.18,
+              0.52,
+              0.57
+            ],
+            "tablet": [
+              0.2,
+              0.16,
+              0.6,
+              0.55
+            ],
+            "phone": [
+              0.14,
+              0.1,
+              0.72,
+              0.5
+            ]
+          }
+        }
+      ],
+      "fallback": {
+        "kind": "text",
+        "altText": "望气台 · 05:30"
+      }
+    }
+  },
+  "story": {
+    "items": [
+      {
+        "receipt": {
+          "idempotencyKey": "2383e392-cffc-4180-a5e3-37e890f27932",
+          "saveId": "game-f2a089715e26ec20869ed6c4d14c1348d709592c36a2df0f1bd3139217e61058",
+          "requestFingerprint": "sha256:v1:bf5ee2d5e64ee3514eceae0ee7d0f98b2795e4aa780c49f0bed928a657163151",
+          "branchId": "root",
+          "rulesVersion": "prologue-v1.2-transcendence-r02-candidate",
+          "clockMinute": 315,
+          "rng": {
+            "seed": null,
+            "draws": 0
+          },
+          "decision": {
+            "status": "accepted",
+            "outcome": "success",
+            "events": [
+              {
+                "id": "33fdb7dc-8d50-8102-865e-eab5522e5aa9",
+                "saveId": "game-f2a089715e26ec20869ed6c4d14c1348d709592c36a2df0f1bd3139217e61058",
+                "type": "move.arrived",
+                "beforeRevision": 0,
+                "afterRevision": 1,
+                "occurredAt": "2026-12-03T03:59:13.344Z",
+                "source": "RULES",
+                "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+                "payload": {
+                  "from": "loc_luhuadu",
+                  "to": "loc_wangqitai",
+                  "kecCount": 1,
+                  "stateDelta": {
+                    "timeChange": 15,
+                    "locationChange": {
+                      "before": "loc_luhuadu",
+                      "after": "loc_wangqitai"
+                    },
+                    "factChanges": [
+                      {
+                        "key": "gameMinute",
+                        "before": {
+                          "present": true,
+                          "value": 300
+                        },
+                        "after": {
+                          "present": true,
+                          "value": 315
+                        }
+                      },
+                      {
+                        "key": "stamina",
+                        "before": {
+                          "present": true,
+                          "value": 100
+                        },
+                        "after": {
+                          "present": true,
+                          "value": 95
+                        }
+                      }
+                    ]
+                  }
+                },
+                "branchId": "root"
+              }
+            ],
+            "nextRevision": 1
+          },
+          "resultingRevision": 1
+        },
+        "text": null,
+        "source": null
+      },
+      {
+        "receipt": {
+          "idempotencyKey": "1ae603d3-fb06-4cc9-87cb-a79481fa8884",
+          "saveId": "game-f2a089715e26ec20869ed6c4d14c1348d709592c36a2df0f1bd3139217e61058",
+          "requestFingerprint": "sha256:v1:e37cbf1da23ba406fab4e8ec75fea60c258b2e54fe82e3ff5e55e7ab52517ad0",
+          "branchId": "root",
+          "rulesVersion": "prologue-v1.2-transcendence-r02-candidate",
+          "clockMinute": 330,
+          "rng": {
+            "seed": null,
+            "draws": 0
+          },
+          "decision": {
+            "status": "accepted",
+            "outcome": "success",
+            "events": [
+              {
+                "id": "a695847b-d863-8ca4-ad29-9d68c345058c",
+                "saveId": "game-f2a089715e26ec20869ed6c4d14c1348d709592c36a2df0f1bd3139217e61058",
+                "type": "observe.result",
+                "beforeRevision": 1,
+                "afterRevision": 2,
+                "occurredAt": "2026-12-03T03:59:13.378Z",
+                "source": "RULES",
+                "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+                "payload": {
+                  "kecCount": 1,
+                  "targetId": "obstacle_rockslide",
+                  "method": "scan",
+                  "result": "found",
+                  "clueId": "clue_rockslide",
+                  "clueLevel": 1,
+                  "observation": {
+                    "schemaVersion": 1,
+                    "atRevision": 2,
+                    "condition": "rockslide_blocked"
+                  },
+                  "stateDelta": {
+                    "timeChange": 15,
+                    "locationChange": null,
+                    "factChanges": [
+                      {
+                        "key": "clues",
+                        "before": {
+                          "present": true,
+                          "value": []
+                        },
+                        "after": {
+                          "present": true,
+                          "value": [
+                            "clue_rockslide"
+                          ]
+                        }
+                      },
+                      {
+                        "key": "gameMinute",
+                        "before": {
+                          "present": true,
+                          "value": 315
+                        },
+                        "after": {
+                          "present": true,
+                          "value": 330
+                        }
+                      },
+                      {
+                        "key": "observationLog",
+                        "before": {
+                          "present": true,
+                          "value": []
+                        },
+                        "after": {
+                          "present": true,
+                          "value": [
+                            {
+                              "targetId": "obstacle_rockslide",
+                              "method": "scan",
+                              "result": "found",
+                              "clueId": "clue_rockslide",
+                              "clueLevel": 1
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "key": "stamina",
+                        "before": {
+                          "present": true,
+                          "value": 95
+                        },
+                        "after": {
+                          "present": true,
+                          "value": 92
+                        }
+                      }
+                    ]
+                  }
+                },
+                "branchId": "root"
+              }
+            ],
+            "nextRevision": 2
+          },
+          "resultingRevision": 2
+        },
+        "text": null,
+        "source": null
+      }
+    ],
+    "nextBefore": null
+  },
+  "actions": [
+    {
+      "id": "move:loc_luhuadu",
+      "kind": "move",
+      "label": "前往芦花渡",
+      "text": "去芦花渡"
+    },
+    {
+      "id": "move:subloc_reef_ledge",
+      "kind": "move",
+      "label": "前往礁石小径",
+      "text": "去礁石小径"
+    },
+    {
+      "id": "observe:obstacle_rockslide:scan",
+      "kind": "observe",
+      "label": "观察渡槽落石",
+      "text": "观察渡槽落石"
+    },
+    {
+      "id": "observe:obstacle_rockslide:study",
+      "kind": "observe",
+      "label": "细察渡槽落石",
+      "text": "细察渡槽落石"
+    }
+  ],
+  "integrations": {
+    "genesis": {
+      "schemaVersion": 1,
+      "providerVersion": "genesis-public-opportunities-r05-v1",
+      "identity": {
+        "saveId": "game-f2a089715e26ec20869ed6c4d14c1348d709592c36a2df0f1bd3139217e61058",
+        "branchId": "root",
+        "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+        "canonVersion": "prologue-canon-v1.1-candidate",
+        "canonArtifactHash": "sha256:04ace8867f5c52e70529a6c0f9a6eaaf647e8ab33dbcc095bd7c83e1f0b88395"
+      },
+      "actorId": "player-47210d354ec92a7e0549e581",
+      "sourceRevision": 2,
+      "opportunities": [
+        {
+          "id": "genesis:move:loc_luhuadu",
+          "actionId": "move:loc_luhuadu",
+          "kind": "move",
+          "title": "前往芦花渡",
+          "titleTruncated": false,
+          "text": "去芦花渡",
+          "optional": true,
+          "promisesOutcome": false
+        },
+        {
+          "id": "genesis:move:subloc_reef_ledge",
+          "actionId": "move:subloc_reef_ledge",
+          "kind": "move",
+          "title": "前往礁石小径",
+          "titleTruncated": false,
+          "text": "去礁石小径",
+          "optional": true,
+          "promisesOutcome": false
+        },
+        {
+          "id": "genesis:observe:obstacle_rockslide:scan",
+          "actionId": "observe:obstacle_rockslide:scan",
+          "kind": "observe",
+          "title": "观察渡槽落石",
+          "titleTruncated": false,
+          "text": "观察渡槽落石",
+          "optional": true,
+          "promisesOutcome": false
+        },
+        {
+          "id": "genesis:observe:obstacle_rockslide:study",
+          "actionId": "observe:obstacle_rockslide:study",
+          "kind": "observe",
+          "title": "细察渡槽落石",
+          "titleTruncated": false,
+          "text": "细察渡槽落石",
+          "optional": true,
+          "promisesOutcome": false
+        }
+      ],
+      "memories": [
+        {
+          "id": "memory:game-f2a089715e26ec20869ed6c4d14c1348d709592c36a2df0f1bd3139217e61058:2383e392-cffc-4180-a5e3-37e890f27932",
+          "revision": 1,
+          "turnId": "2383e392-cffc-4180-a5e3-37e890f27932",
+          "title": "一次抵达",
+          "outcome": "success",
+          "source": {
+            "kind": "committed-public-receipt",
+            "identity": {
+              "saveId": "game-f2a089715e26ec20869ed6c4d14c1348d709592c36a2df0f1bd3139217e61058",
+              "branchId": "root",
+              "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+              "canonVersion": "prologue-canon-v1.1-candidate",
+              "canonArtifactHash": "sha256:04ace8867f5c52e70529a6c0f9a6eaaf647e8ab33dbcc095bd7c83e1f0b88395"
+            },
+            "revision": 1,
+            "turnId": "2383e392-cffc-4180-a5e3-37e890f27932",
+            "events": [
+              {
+                "eventId": "33fdb7dc-8d50-8102-865e-eab5522e5aa9",
+                "type": "move.arrived",
+                "occurredAt": "2026-12-03T03:59:13.344Z"
+              }
+            ],
+            "omittedEventCount": 0
+          },
+          "textPreview": null,
+          "textTruncated": false,
+          "textSource": null
+        },
+        {
+          "id": "memory:game-f2a089715e26ec20869ed6c4d14c1348d709592c36a2df0f1bd3139217e61058:1ae603d3-fb06-4cc9-87cb-a79481fa8884",
+          "revision": 2,
+          "turnId": "1ae603d3-fb06-4cc9-87cb-a79481fa8884",
+          "title": "一次观察",
+          "outcome": "success",
+          "source": {
+            "kind": "committed-public-receipt",
+            "identity": {
+              "saveId": "game-f2a089715e26ec20869ed6c4d14c1348d709592c36a2df0f1bd3139217e61058",
+              "branchId": "root",
+              "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+              "canonVersion": "prologue-canon-v1.1-candidate",
+              "canonArtifactHash": "sha256:04ace8867f5c52e70529a6c0f9a6eaaf647e8ab33dbcc095bd7c83e1f0b88395"
+            },
+            "revision": 2,
+            "turnId": "1ae603d3-fb06-4cc9-87cb-a79481fa8884",
+            "events": [
+              {
+                "eventId": "a695847b-d863-8ca4-ad29-9d68c345058c",
+                "type": "observe.result",
+                "occurredAt": "2026-12-03T03:59:13.378Z"
+              }
+            ],
+            "omittedEventCount": 0
+          },
+          "textPreview": null,
+          "textTruncated": false,
+          "textSource": null
+        }
+      ],
+      "nextBefore": null,
+      "opportunityWindow": {
+        "pageCount": 4,
+        "omittedCount": 0,
+        "hasMore": false
+      },
+      "memoryWindow": {
+        "pageCount": 2,
+        "omittedCount": 0,
+        "hasMore": false
+      }
+    },
+    "visual": {
+      "schemaVersion": 1,
+      "providerVersion": "yingjie-public-visual-r05-v1",
+      "identity": {
+        "saveId": "game-f2a089715e26ec20869ed6c4d14c1348d709592c36a2df0f1bd3139217e61058",
+        "branchId": "root",
+        "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+        "canonVersion": "prologue-canon-v1.1-candidate",
+        "canonArtifactHash": "sha256:04ace8867f5c52e70529a6c0f9a6eaaf647e8ab33dbcc095bd7c83e1f0b88395"
+      },
+      "sourceRevision": 2,
+      "eligible": true,
+      "reason": "CURRENT_BLOCKED_OBSERVATION",
+      "token": "{\"providerVersion\":\"yingjie-public-visual-r05-v1\",\"identity\":{\"saveId\":\"game-f2a089715e26ec20869ed6c4d14c1348d709592c36a2df0f1bd3139217e61058\",\"branchId\":\"root\",\"ruleVersion\":\"prologue-v1.2-transcendence-r02-candidate\",\"canonVersion\":\"prologue-canon-v1.1-candidate\",\"canonArtifactHash\":\"sha256:04ace8867f5c52e70529a6c0f9a6eaaf647e8ab33dbcc095bd7c83e1f0b88395\"},\"sourceRevision\":2,\"frame\":{\"placeId\":\"loc_wangqitai\",\"sublocationId\":null,\"camera\":\"detail\",\"cleared\":false,\"gameMinute\":330,\"sun\":{\"altitudeDeg\":6.361660698312673,\"azimuthDeg\":93.96679147105831}},\"plate\":\"/tianguang/loc_wangqitai/detail\",\"layers\":[{\"src\":\"/tianguang/loc_wangqitai/detail.flock.webp\",\"kind\":\"flock\",\"alt\":\"石上停着灰羽鸦\",\"brightness\":1}],\"witness\":\"clue_rockslide:current\"}",
+      "frame": {
+        "placeId": "loc_wangqitai",
+        "sublocationId": null,
+        "camera": "detail",
+        "cleared": false,
+        "gameMinute": 330,
+        "sun": {
+          "altitudeDeg": 6.361660698312673,
+          "azimuthDeg": 93.96679147105831
+        }
+      },
+      "plate": "/tianguang/loc_wangqitai/detail",
+      "layers": [
+        {
+          "src": "/tianguang/loc_wangqitai/detail.flock.webp",
+          "kind": "flock",
+          "alt": "石上停着灰羽鸦",
+          "brightness": 1
+        }
+      ],
+      "caption": "望气台 · 当前观察所见的落石与灰羽鸦，局部近景。"
+    }
+  }
+}

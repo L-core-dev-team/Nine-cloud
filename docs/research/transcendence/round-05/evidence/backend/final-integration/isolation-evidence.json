@@ -1,0 +1,117 @@
+{
+  "format": "r05-shared-database-test-isolation-v1",
+  "recordedAt": "2026-12-03T03:55:00.671169+00:00",
+  "scope": "Existing local integration fixtures; no hosted Supabase, provider, or auth product changes",
+  "globalAssertion": {
+    "path": "apps/api/src/services/supabase-auth.integration.test.ts",
+    "lines": [
+      95,
+      100
+    ],
+    "query": "SELECT count(*)::int AS count FROM auth_accounts",
+    "before": 28,
+    "after": 26
+  },
+  "schema": {
+    "accountTable": "public.auth_accounts",
+    "primaryKey": "id text",
+    "sessionsOwnerFk": "ON DELETE CASCADE",
+    "externalIdentityOwnerFk": "ON DELETE CASCADE",
+    "definitionFiles": [
+      "packages/db/drizzle/0003_s6_email_auth.sql",
+      "packages/db/drizzle/0016_supabase_external_identity.sql",
+      "packages/db/drizzle/0011_test_cleanup_database_guard.sql"
+    ]
+  },
+  "existingAccountDeleteStatements": [
+    {
+      "path": "apps/api/src/services/player-experience.integration.test.ts",
+      "line": 43,
+      "source": "await client.query('DELETE FROM auth_accounts WHERE id=ANY($1::text[])', [owners]);"
+    },
+    {
+      "path": "apps/api/src/services/account-quota-concurrency.integration.test.ts",
+      "line": 109,
+      "source": "await client.query('DELETE FROM auth_accounts WHERE id = ANY($1::text[])', [owners]);"
+    },
+    {
+      "path": "apps/api/src/services/story-archive.integration.test.ts",
+      "line": 44,
+      "source": "await client.query('DELETE FROM auth_accounts WHERE id=$1',[owner]);"
+    },
+    {
+      "path": "apps/api/src/services/email-auth.integration.test.ts",
+      "line": 42,
+      "source": "await client.query('DELETE FROM auth_accounts WHERE id=ANY($1::text[])', [guestOwners]);"
+    },
+    {
+      "path": "apps/api/src/services/email-auth.integration.test.ts",
+      "line": 44,
+      "source": "await client.query('DELETE FROM auth_accounts WHERE email=ANY($1::text[])', [emails]);"
+    },
+    {
+      "path": "apps/api/src/services/email-auth.integration.test.ts",
+      "line": 46,
+      "source": "await pool.query('DELETE FROM auth_accounts WHERE email = ANY($1::text[])', [emails]);"
+    },
+    {
+      "path": "apps/api/src/services/supabase-auth.integration.test.ts",
+      "line": 53,
+      "source": "await client.query('DELETE FROM auth_accounts WHERE id=ANY($1::text[])', [owners]);"
+    },
+    {
+      "path": "apps/api/src/services/p3-guest-supabase.integration.test.ts",
+      "line": 27,
+      "source": "await c.query('DELETE FROM auth_accounts WHERE id=ANY($1::text[])', [owners]); await c.query('COMMIT');"
+    },
+    {
+      "path": "apps/api/src/services/p3-guest-supabase.integration.test.ts",
+      "line": 124,
+      "source": "if (owner) { const c = await pool.connect(); try { await c.query('BEGIN'); await c.query(\"SELECT set_config('jiuxiao.account_erasure_operation','test-cleanup',true)\"); await c.query('DELETE FROM auth_accounts WHERE id=$1', [owner]); await c.query('COMMIT'); } finally { c.release(); } }"
+    },
+    {
+      "path": "apps/api/src/services/account-lifecycle.integration.test.ts",
+      "line": 22,
+      "source": "afterAll(async()=>{const client=await pool.connect();try{await client.query('BEGIN');await client.query(\"SELECT set_config('jiuxiao.account_erasure_operation','test-cleanup',true)\");for(const id of ids){await client.query('DELETE FROM cloud_archive_trash WHERE save_id=$1',[id]);await client.query('DELETE FROM turn_events WHERE save_id=$1',[id]);await client.query('DELETE FROM turn_requests WHERE save_id=$1',[id]);await client.query('DELETE FROM game_saves WHERE id=$1',[id]);}await client.query('DELETE FROM auth_accounts WHERE id=ANY($1::text[])',[owners]);await client.query('DELETE FROM auth_challenges WHERE email=ANY($1::text[])',[emails]);await client.query('COMMIT');}catch(error){await client.query('ROLLBACK');throw error;}finally{client.release();}await pool.end();});"
+    },
+    {
+      "path": "apps/api/src/services/data-policy.integration.test.ts",
+      "line": 12,
+      "source": "afterAll(async()=>{const client=await pool.connect();try{await client.query('BEGIN');await client.query(\"SELECT set_config('jiuxiao.account_erasure_operation','test-cleanup',true)\");await client.query('DELETE FROM cloud_archive_trash WHERE owner_id=$1',[owner]);await client.query('DELETE FROM game_saves WHERE owner_id=$1',[owner]);await client.query('DELETE FROM auth_accounts WHERE id=$1',[owner]);await client.query('COMMIT');}catch(error){await client.query('ROLLBACK');throw error;}finally{client.release();await pool.end();}});"
+    }
+  ],
+  "operationReasoning": "verifyPhone resolves the verified subject through mapPhoneLogin; an absent mapping executes BEGIN, a SELECT join, then ROLLBACK and null. That path does not create or delete auth_accounts. Other files share the same committed account table and legitimately insert/delete their own rows, which still change this unscoped total.",
+  "attributionLimit": "The failing run did not log each successful DELETE statement and therefore cannot identify which two owner rows disappeared between the two counts.",
+  "sourceHashes": [
+    {
+      "path": "apps/api/src/services/supabase-auth.integration.test.ts",
+      "sha256": "e145fff3faf314b7a5dfc71442c2631505c973bbde1e08d79e0e25bf8180427e"
+    },
+    {
+      "path": "apps/api/src/services/supabase-auth.ts",
+      "sha256": "689ebe6154a580f7c0b6c7ab80b64deeaffa0a0119cd0d2c66285c3b64da482f"
+    },
+    {
+      "path": "packages/db/drizzle/0003_s6_email_auth.sql",
+      "sha256": "581214973cadd1a37ac0157d5dbbd90d32125d47502dabcc9bb0b0173ae719cb"
+    },
+    {
+      "path": "packages/db/drizzle/0016_supabase_external_identity.sql",
+      "sha256": "3eaadd2f9c07e41dfe90398f80a21de6cfe4e74377bd806b106b24ed4315401d"
+    },
+    {
+      "path": "packages/db/drizzle/0011_test_cleanup_database_guard.sql",
+      "sha256": "822d18d761301ca77880d59a465d6e8cc36a1d0e3025665d197dea3ff1b3fee1"
+    },
+    {
+      "path": "scripts/dev/transcendence-r02.mjs",
+      "sha256": "f89e103c7b09397b4d213e1361ef406854e2cf8d12e18089128202660e9be4c0"
+    }
+  ],
+  "installedVitest": "5.0.3",
+  "cliHelp": "--fileParallelism: Should all test files run in parallel. Use --no-file-parallelism to disable (default: true)",
+  "officialDocumentation": "https://vitest.dev/config/fileparallelism.html",
+  "change": "Only apps/api/package.json scripts.test:integration adds --no-file-parallelism; all 15 filters and all test source/assertions remain unchanged.",
+  "intraFileConcurrency": "Explicit concurrent PostgreSQL operations in quota, turn, archive and experience tests still run; only cross-file shared-fixture overlap is removed.",
+  "futureOption": "Per-file databases could restore cross-file parallel execution if suite cost becomes material; they are not implemented here."
+}

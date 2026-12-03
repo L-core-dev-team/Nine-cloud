@@ -1,0 +1,38 @@
+{
+  "format": "r05-independent-scanner-review-archive-v1",
+  "readOnlyProductAndConfiguration": true,
+  "files": [
+    {
+      "path": "REVIEW.md",
+      "sha256": "b496ad854de64a727e409c314ad8737d39fcf0897972aa5c10f69e31f255a6e8"
+    },
+    {
+      "path": "controls-candidate.log",
+      "sha256": "0c6e10e67da3da063c73ace6eced175f08ccdf82f4bc78ebc382e1d6302ad215"
+    },
+    {
+      "path": "controls-original.log",
+      "sha256": "37499f7f102783f883f5465f87c380aa2c04d4929c58d95a300aaea5725d5396"
+    },
+    {
+      "path": "fixed-range-candidate.log",
+      "sha256": "367b2372c9f6b442f7943bb78ddc93fb7c580ee570e9c5185d959493c99e99b8"
+    },
+    {
+      "path": "fixed-range-original.log",
+      "sha256": "a988464093ae9b63315322af3af16a48bbd1716fc232a82742e149adbafe000c"
+    },
+    {
+      "path": "review-gitleaks-exceptions.py",
+      "sha256": "7c98a9ca63556815df9c441bb39ba0069ff5c3398b9b33efde86d0826d4b7ec9"
+    },
+    {
+      "path": "review.json",
+      "sha256": "1ee726814fa1561f1bbece3739c90bb2f72077ea182af764b052ead2fc9c21fe"
+    },
+    {
+      "path": "source-proofs.json",
+      "sha256": "5d5da94fe74d4918b0810ea6a3063b5ae0a065bb973e4182576fab04e90c0c27"
+    }
+  ]
+}

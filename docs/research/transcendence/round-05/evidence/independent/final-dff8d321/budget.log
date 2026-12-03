@@ -1,0 +1,2 @@
+{"name":"B1 legal stored narrative history remains readable after actual Genesis decoration","status":"PASS","textSizes":[{"characters":98000,"utf8Bytes":294000},{"characters":98000,"utf8Bytes":294000}],"coreBytes":597953,"unpaginatedDecoratedBytes":601668,"pages":[{"httpStatus":200,"bytes":601668,"code":null,"revisions":[1,2],"nextBefore":null}]}
+{"status":"PASS","pass":1,"fail":0,"sourceStable":true}

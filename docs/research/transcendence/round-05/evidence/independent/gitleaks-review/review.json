@@ -1,0 +1,136 @@
+{
+  "format": "r05-independent-gitleaks-exception-review-v1",
+  "agent": "/root/r05_independent",
+  "role": "NONIMPLEMENTING_REVIEWER",
+  "startedAt": "2026-12-03T04:18:46.041108+00:00",
+  "status": "PASS",
+  "scannerVersion": "8.30.1",
+  "scannerSha256": "88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509",
+  "originalConfigSha256": "111fadd4a81df19fd3ebfc0c640c068b09fd8a300a76afce73cd4f266d7bde94",
+  "candidateConfigSha256": "2bea626c1ac9bb445d75318c0f3a92a77891f05a3226507e57e9e422221c9717",
+  "limitations": [
+    "Tests the new R05 exception scope, not every default scanner heuristic or the older R02/R03 exception design.",
+    "Fixed Git text-diff range; does not certify unscanned future commits or binary asset contents.",
+    "The two same-line controls use public high-entropy digests in a synthetic apiKey field; no real secrets."
+  ],
+  "sourceReview": {
+    "findingsIndependentlyReclassified": 105,
+    "classCounts": {
+      "public-receipt-uuid": 31,
+      "recomputed-file-sha256": 74
+    },
+    "exactTriples": 96,
+    "exactPaths": 12,
+    "otherConfigUnchanged": true,
+    "allNewExceptionsEqualDerivedExactRows": true
+  },
+  "fixedRange": {
+    "base": "69b541b66ec24f2b4b36f251f24586e0cab10e47",
+    "head": "bce276236d19e9f8c59d787494453f03d760d736",
+    "headTree": "db7e23b184758d437ca1faa422526741ecbd9c33",
+    "original": {
+      "exitCode": 1,
+      "findingsCount": 105,
+      "command": [
+        "/workspace/scratch/914b19e157a8/r02-tools/gitleaks",
+        "git",
+        "--no-banner",
+        "--no-color",
+        "--redact=100",
+        "--exit-code",
+        "1",
+        "--config",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-r05/test-results/r05-gitleaks-calibration-20261203T041141Z/original-config.toml",
+        "--log-opts=69b541b66ec24f2b4b36f251f24586e0cab10e47..bce276236d19e9f8c59d787494453f03d760d736",
+        "--report-format",
+        "json",
+        "--report-path",
+        "/workspace/scratch/914b19e157a8/r05-independent/gitleaks-independent-1/fixed-range-original-native.json",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-r05"
+      ]
+    },
+    "candidate": {
+      "exitCode": 0,
+      "findingsCount": 0,
+      "command": [
+        "/workspace/scratch/914b19e157a8/r02-tools/gitleaks",
+        "git",
+        "--no-banner",
+        "--no-color",
+        "--redact=100",
+        "--exit-code",
+        "1",
+        "--config",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-r05/.gitleaks.toml",
+        "--log-opts=69b541b66ec24f2b4b36f251f24586e0cab10e47..bce276236d19e9f8c59d787494453f03d760d736",
+        "--report-format",
+        "json",
+        "--report-path",
+        "/workspace/scratch/914b19e157a8/r05-independent/gitleaks-independent-1/fixed-range-candidate-native.json",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-r05"
+      ]
+    }
+  },
+  "independentControls": {
+    "temporaryBase": "cfbb347ed0ae480caca9f56120cc8c31dfc716cd",
+    "temporaryHead": "9ca3cd1b472b045dcca4171e58176d7b415be99c",
+    "positiveCases": 96,
+    "negativeCases": 672,
+    "categories": {
+      "exact-public-row": 96,
+      "same-value-other-field": 96,
+      "different-reviewed-value": 96,
+      "other-path": 96,
+      "path-suffix": 96,
+      "other-allowlisted-path": 96,
+      "same-line-secret-after": 96,
+      "same-line-secret-before": 96
+    },
+    "sameLineControlsPreserveBothDetectedMatches": true,
+    "original": {
+      "exitCode": 1,
+      "findingsCount": 960,
+      "command": [
+        "/workspace/scratch/914b19e157a8/r02-tools/gitleaks",
+        "git",
+        "--no-banner",
+        "--no-color",
+        "--redact=100",
+        "--exit-code",
+        "1",
+        "--config",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-r05/test-results/r05-gitleaks-calibration-20261203T041141Z/original-config.toml",
+        "--log-opts=cfbb347ed0ae480caca9f56120cc8c31dfc716cd..9ca3cd1b472b045dcca4171e58176d7b415be99c",
+        "--report-format",
+        "json",
+        "--report-path",
+        "/workspace/scratch/914b19e157a8/r05-independent/gitleaks-independent-1/controls-original-native.json",
+        "/tmp/r05-independent-scanner-3bffdta9"
+      ]
+    },
+    "candidate": {
+      "exitCode": 1,
+      "findingsCount": 864,
+      "command": [
+        "/workspace/scratch/914b19e157a8/r02-tools/gitleaks",
+        "git",
+        "--no-banner",
+        "--no-color",
+        "--redact=100",
+        "--exit-code",
+        "1",
+        "--config",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-r05/.gitleaks.toml",
+        "--log-opts=cfbb347ed0ae480caca9f56120cc8c31dfc716cd..9ca3cd1b472b045dcca4171e58176d7b415be99c",
+        "--report-format",
+        "json",
+        "--report-path",
+        "/workspace/scratch/914b19e157a8/r05-independent/gitleaks-independent-1/controls-candidate-native.json",
+        "/tmp/r05-independent-scanner-3bffdta9"
+      ]
+    },
+    "failed": []
+  },
+  "temporaryRepositoryRemoved": true,
+  "completedAt": "2026-12-03T04:18:49.122132+00:00"
+}

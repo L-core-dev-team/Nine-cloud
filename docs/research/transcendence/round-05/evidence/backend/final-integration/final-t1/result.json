@@ -1,0 +1,66 @@
+{
+  "format": "transcendence-r03-owned-t1-fixture-v1",
+  "mode": "components",
+  "repo": "/workspace/scratch/914b19e157a8/Nine-cloud-r05",
+  "out": "/workspace/scratch/914b19e157a8/Nine-cloud-r05/test-results/r05-final-t1-20261203T035423Z-owned",
+  "startedAt": "2026-12-03T03:54:38.661Z",
+  "commands": [
+    {
+      "command": [
+        "/workspace/scratch/914b19e157a8/r01-tools/node_modules/@embedded-postgres/linux-x64/native/bin/initdb",
+        "-D",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-r05/test-results/r05-final-t1-20261203T035423Z-owned/pg-bmDsHp/data",
+        "-A",
+        "trust",
+        "-U",
+        "postgres",
+        "--no-locale",
+        "-E",
+        "UTF8"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "scripts/assert-test-database.mjs"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "command": [
+        "pnpm",
+        "--filter",
+        "@jiuxiao/db",
+        "db:migrate"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "scripts/build/t1-authority-ci.mjs"
+      ],
+      "code": 0,
+      "signal": null
+    }
+  ],
+  "status": "PASS",
+  "head": "67c6e2951d54ee1227ba8fc3db41b92c28a28710",
+  "tree": "5e81a35d720708a9eb3f00600e7189dd3d4783e8",
+  "worktreeStatus": "M .github/workflows/ci.yml\n M apps/api/package.json\n M apps/api/src/app.ts\n M apps/api/src/index.ts\n M apps/api/src/services/p1-review-rule-approval.test.ts\n M apps/api/src/services/prologue-v11-review-plugin.ts\n M apps/api/src/services/transcendence-r03-identity.test.ts\n M apps/api/src/services/turn-runtime.ts\n M apps/web/src/routes/CloudGame.tsx\n M apps/web/src/tianguang/tianguang.css\n?? apps/api/src/services/experience-provider-pins.ts\n?? apps/api/src/services/experience-providers.ts\n?? apps/api/src/services/transcendence-r05-identity.test.ts\n?? apps/api/src/services/transcendence-r05-identity.ts\n?? apps/web/src/experience-client.test.ts\n?? apps/web/src/experience-client.ts\n?? apps/web/src/test-fixtures/experience-r05/README.md\n?? apps/web/src/test-fixtures/experience-r05/fixture-r0-experience.json\n?? apps/web/src/test-fixtures/experience-r05/fixture-r1-unobserved-experience.json\n?? apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json\n?? apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json\n?? apps/web/src/tianguang/IntegratedVisual.tsx\n?? docs/research/transcendence/round-05/DECISIONS.md\n?? docs/research/transcendence/round-05/baseline.json\n?? docs/research/transcendence/round-05/evidence/client-review/REPORT.md\n?? docs/research/transcendence/round-05/evidence/client-review/client-boundaries-probe.mjs\n?? docs/research/transcendence/round-05/evidence/client-review/client-boundary-green.json\n?? docs/research/transcendence/round-05/evidence/client-review/client-boundary-red.json\n?? docs/research/transcendence/round-05/evidence/client-review/client-original-format-red.json\n?? docs/research/transcendence/round-05/evidence/client-review/client-visual-scope-green.json\n?? docs/research/transcendence/round-05/evidence/client-review/client-visual-scope-probe.mjs\n?? docs/research/transcendence/round-05/evidence/client-review/client-visual-scope-red.json\n?? docs/research/transcendence/round-05/evidence/client-review/frontend-baseline.json\n?? docs/research/transcendence/round-05/evidence/client-review/frontend-component-final.log\n?? docs/research/transcendence/round-05/evidence/client-review/frontend-typecheck.log\n?? docs/research/transcendence/round-05/evidence/client-review/genesis-component-final.log\n?? docs/research/transcendence/round-05/evidence/client-review/genesis-design-check.log\n?? docs/research/transcendence/round-05/evidence/client-review/genesis-r01-probe.json\n?? docs/research/transcendence/round-05/evidence/client-review/source/experience-client-before-defense.ts\n?? docs/research/transcendence/round-05/evidence/client-review/source/experience-client-before-visual-scope.ts\n?? docs/research/transcendence/round-05/evidence/client-review/source/experience-client-before.ts\n?? docs/research/transcendence/round-05/evidence/client-review/verification.json\n?? docs/research/transcendence/round-05/evidence/client-review/yingjie-component-final.log\n?? scripts/dev/transcendence-r05.mjs\n?? scripts/transcendence-r05-identity-check.mjs\n?? scripts/transcendence-r05-source-digest.mjs\n?? tests/e2e/transcendence-r05.mjs",
+  "database": {
+    "version": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+    "directory": "/workspace/scratch/914b19e157a8/Nine-cloud-r05/test-results/r05-final-t1-20261203T035423Z-owned/pg-bmDsHp/data",
+    "isolation": "read committed",
+    "owner": "postgres"
+  },
+  "cleanup": {
+    "ownedClusterRemoved": true,
+    "directory": "/workspace/scratch/914b19e157a8/Nine-cloud-r05/test-results/r05-final-t1-20261203T035423Z-owned/pg-bmDsHp"
+  },
+  "completedAt": "2026-12-03T03:54:44.353Z"
+}

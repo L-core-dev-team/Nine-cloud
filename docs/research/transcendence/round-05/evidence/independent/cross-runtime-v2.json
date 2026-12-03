@@ -1,0 +1,152 @@
+{
+  "agent": "/root/r05_independent",
+  "role": "NONIMPLEMENTING_ADVERSARY",
+  "level": "REAL_POSTGRES_AND_HTTP_WITH_DECLARED_OWNER_FIXTURE",
+  "startedAt": "2026-12-03T03:38:18.263Z",
+  "head": "69b541b66ec24f2b4b36f251f24586e0cab10e47",
+  "tree": "922dda03c0f7dec0a714168e6d15568d68ccaddc",
+  "sourceBefore": {
+    "apps/api/src/services/postgres-cloud-save-repository.ts": "631edfeb1515373b0ac57cac88921b7a82268db6832e586af0acc2bbd8b11730",
+    "apps/api/dist/services/postgres-cloud-save-repository.js": "8d5779670170ce978e190d084952620f355b8f942a69e0e07fccdc24e5a6fcfb",
+    "apps/api/src/services/authoritative-game.ts": "0cce33d33224639540fe63b0ba8b111ea48dd09d18f68306af99931443887567",
+    "apps/api/dist/services/authoritative-game.js": "43fdf7070c399b194850468b710cd7bd8ce253f1a28a598292f50f7716dd8576",
+    "apps/api/src/services/postgres-server-turn.ts": "bf3f3f7b08a733a5bec2d45667f48a02cf03327cadc1f3d2f0f494794a9b6d6e",
+    "apps/api/dist/services/postgres-server-turn.js": "ebf8e2dd45e5bf07dede1944c5e722ddac491ee63de0de5a57cc0ad96519dbc8",
+    "apps/api/src/services/server-turn.ts": "29a2de0396ffced3cffdb851a23395226522170f147731ff8944aa5d2662fffe",
+    "apps/api/dist/services/server-turn.js": "e9d541d4397377976b1ebc9b83b144f58de77fe9e46430a94a6a471aab4d7cf4",
+    "apps/api/src/routes/games.ts": "7f030792cdb9fa039b9e49b8821a56be7f2345ed4aa58b10e51149f7b6d9b204",
+    "apps/api/dist/routes/games.js": "5450a922eb07b83a18691c57c82fdcd727482209ddfcc7fb421f461e030127b1",
+    "apps/api/src/services/player-experience.ts": "a0474d7dd886ec87c4556fdeefae68b357342f9a3caeb001a67382ee2111cbd8",
+    "apps/api/dist/services/player-experience.js": "da089b7da6c5e53075e8a88ea8a759022fa39a7c5b95932d08b4033a5ef48e75",
+    "apps/api/src/services/story-archive.ts": "0b8b3ad0e6f797d7547c2c07dc5e8c5cd0c3a44cb8c6783f501306e05307c5be",
+    "apps/api/dist/services/story-archive.js": "92e12db066ec92734c51d0ea1fd1ae6f5e068bb1ebb64a238fb5aa1d90c432ad"
+  },
+  "testSha256": "fed4d23d98d850e173a22e37bbca178c3223ceef624492316e522d1b51de0d4e",
+  "cases": [
+    {
+      "name": "X1 an opportunity selected at R0 cannot silently execute after another request reaches R1",
+      "status": "PASS",
+      "observed": {
+        "httpStatus": 409,
+        "code": "REVISION_CONFLICT",
+        "currentRevision": 1
+      },
+      "database": {
+        "revision": 1,
+        "receipts": 1
+      }
+    },
+    {
+      "name": "X2 lost-response retry recovers its original receipt after R2; reusing its key for new text conflicts",
+      "status": "PASS",
+      "observed": {
+        "retryHttpStatus": 200,
+        "duplicate": true,
+        "recoveredRevision": 1,
+        "conflictHttpStatus": 409,
+        "conflictCode": "IDEMPOTENCY_CONFLICT"
+      },
+      "database": {
+        "revision": 2,
+        "receipts": 2
+      }
+    },
+    {
+      "name": "X3 deterministic text arriving at the same world revision updates readable history without replacing receipt identity",
+      "status": "PASS",
+      "observed": {
+        "beforeRevision": 1,
+        "afterRevision": 1,
+        "beforeText": null,
+        "afterText": "你到了望气台。\n从望气台往南看。\n压在山脊上的那片白，不是云。",
+        "receiptUnchanged": true,
+        "memoryIdsUnchanged": true
+      },
+      "database": {
+        "revision": 1,
+        "receipts": 1
+      }
+    },
+    {
+      "name": "X4 foreign scope, mixed revision and poisoned receipt frames are rejected while unknown secret extensions cannot change proposals",
+      "status": "PASS",
+      "rejected": [
+        "view-revision",
+        "view-save",
+        "view-rule",
+        "scene-place",
+        "receipt-save",
+        "receipt-key",
+        "event-revision",
+        "event-rule",
+        "duplicate-action-id"
+      ],
+      "publicInputClosure": "equal outputs for declared unknown-field fixtures"
+    },
+    {
+      "name": "X5 authenticated owner/save boundaries and account closure block experience and recovery reads",
+      "status": "PASS",
+      "statuses": {
+        "anonymous": 401,
+        "expected-owner-mismatch": 401,
+        "other-owner-experience": 404,
+        "other-owner-receipt": 404,
+        "wrong-save": 404,
+        "closedExperience": 404,
+        "closedReceipt": 404
+      }
+    },
+    {
+      "name": "X6 a typed acquisition executes through the existing authoritative route and its disappeared opportunity still recovers exactly once",
+      "status": "PASS",
+      "observed": {
+        "typedRoute": "/api/turns",
+        "firstRevision": 1,
+        "opportunityDisappeared": true,
+        "currentRevision": 3,
+        "duplicate": true,
+        "recoveredRevision": 1,
+        "conflictHttpStatus": 409,
+        "conflictCode": "IDEMPOTENCY_CONFLICT"
+      },
+      "database": {
+        "revision": 3,
+        "receipts": 3
+      }
+    }
+  ],
+  "limitations": [
+    "The HTTP owner resolver is an explicit synthetic fixture; no claim of browser/login-cookie authentication coverage.",
+    "No SQL result, reducer, rule decision, state envelope or receipt is mocked.",
+    "Scheduling barriers control order after real reads or before the real receipt read.",
+    "No production, external model or new gameplay rule was used.",
+    "Secret-extension and malformed-frame cases are explicit wire fixtures, not a universal information-flow proof.",
+    "Account closure is set directly on this probe-owned fixture account; the account lifecycle UI is not exercised."
+  ],
+  "provider": {
+    "path": "/workspace/scratch/914b19e157a8/Nine-cloud-Genesis-r05/packages/runtime-r05/index.mjs",
+    "sha256": "42b686532917aad6a96a22ed654984cf2e237cdde044ab09f883d021cd6fc3a9",
+    "sha256After": "42b686532917aad6a96a22ed654984cf2e237cdde044ab09f883d021cd6fc3a9"
+  },
+  "postgres": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+  "sourceAfter": {
+    "apps/api/src/services/postgres-cloud-save-repository.ts": "631edfeb1515373b0ac57cac88921b7a82268db6832e586af0acc2bbd8b11730",
+    "apps/api/dist/services/postgres-cloud-save-repository.js": "8d5779670170ce978e190d084952620f355b8f942a69e0e07fccdc24e5a6fcfb",
+    "apps/api/src/services/authoritative-game.ts": "0cce33d33224639540fe63b0ba8b111ea48dd09d18f68306af99931443887567",
+    "apps/api/dist/services/authoritative-game.js": "43fdf7070c399b194850468b710cd7bd8ce253f1a28a598292f50f7716dd8576",
+    "apps/api/src/services/postgres-server-turn.ts": "bf3f3f7b08a733a5bec2d45667f48a02cf03327cadc1f3d2f0f494794a9b6d6e",
+    "apps/api/dist/services/postgres-server-turn.js": "ebf8e2dd45e5bf07dede1944c5e722ddac491ee63de0de5a57cc0ad96519dbc8",
+    "apps/api/src/services/server-turn.ts": "29a2de0396ffced3cffdb851a23395226522170f147731ff8944aa5d2662fffe",
+    "apps/api/dist/services/server-turn.js": "e9d541d4397377976b1ebc9b83b144f58de77fe9e46430a94a6a471aab4d7cf4",
+    "apps/api/src/routes/games.ts": "7f030792cdb9fa039b9e49b8821a56be7f2345ed4aa58b10e51149f7b6d9b204",
+    "apps/api/dist/routes/games.js": "5450a922eb07b83a18691c57c82fdcd727482209ddfcc7fb421f461e030127b1",
+    "apps/api/src/services/player-experience.ts": "a0474d7dd886ec87c4556fdeefae68b357342f9a3caeb001a67382ee2111cbd8",
+    "apps/api/dist/services/player-experience.js": "da089b7da6c5e53075e8a88ea8a759022fa39a7c5b95932d08b4033a5ef48e75",
+    "apps/api/src/services/story-archive.ts": "0b8b3ad0e6f797d7547c2c07dc5e8c5cd0c3a44cb8c6783f501306e05307c5be",
+    "apps/api/dist/services/story-archive.js": "92e12db066ec92734c51d0ea1fd1ae6f5e068bb1ebb64a238fb5aa1d90c432ad"
+  },
+  "sourceStable": true,
+  "providerStable": true,
+  "status": "PASS",
+  "completedAt": "2026-12-03T03:38:18.648Z"
+}

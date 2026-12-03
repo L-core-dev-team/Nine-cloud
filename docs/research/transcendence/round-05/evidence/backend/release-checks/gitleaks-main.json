@@ -1,0 +1,128 @@
+{
+  "format": "r05-fixed-range-gitleaks-v1",
+  "repository": "main",
+  "base": "69b541b66ec24f2b4b36f251f24586e0cab10e47",
+  "head": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+  "range": "69b541b66ec24f2b4b36f251f24586e0cab10e47..dff8d3213b6e84c29554e650b4ee480e58194d46",
+  "headTree": "db3068eb577a5d13dc088c94ab938725f1169857",
+  "commitCount": 3,
+  "scannerVersion": "8.30.1",
+  "scannerSha256": "88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509",
+  "config": "unchanged main config from selected head",
+  "configSha256": "111fadd4a81df19fd3ebfc0c640c068b09fd8a300a76afce73cd4f266d7bde94",
+  "pathExclusionsAdded": [],
+  "baselineIgnoreFile": null,
+  "startedAt": "2026-12-03T04:01:47.010206+00:00",
+  "durationSeconds": 0.663,
+  "exitCode": 1,
+  "status": "FINDINGS",
+  "findingsCount": 11,
+  "findings": [
+    {
+      "ruleId": "generic-api-key",
+      "file": "apps/web/src/test-fixtures/experience-r05/fixture-r1-unobserved-experience.json",
+      "startLine": 69,
+      "endLine": 69,
+      "commit": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+      "fingerprint": "dff8d3213b6e84c29554e650b4ee480e58194d46:apps/web/src/test-fixtures/experience-r05/fixture-r1-unobserved-experience.json:generic-api-key:69"
+    },
+    {
+      "ruleId": "generic-api-key",
+      "file": "apps/web/src/test-fixtures/experience-r05/fixture-r1-unobserved-experience.json",
+      "startLine": 335,
+      "endLine": 335,
+      "commit": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+      "fingerprint": "dff8d3213b6e84c29554e650b4ee480e58194d46:apps/web/src/test-fixtures/experience-r05/fixture-r1-unobserved-experience.json:generic-api-key:335"
+    },
+    {
+      "ruleId": "generic-api-key",
+      "file": "apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json",
+      "startLine": 79,
+      "endLine": 79,
+      "commit": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+      "fingerprint": "dff8d3213b6e84c29554e650b4ee480e58194d46:apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json:generic-api-key:79"
+    },
+    {
+      "ruleId": "generic-api-key",
+      "file": "apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json",
+      "startLine": 413,
+      "endLine": 413,
+      "commit": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+      "fingerprint": "dff8d3213b6e84c29554e650b4ee480e58194d46:apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json:generic-api-key:413"
+    },
+    {
+      "ruleId": "generic-api-key",
+      "file": "apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json",
+      "startLine": 484,
+      "endLine": 484,
+      "commit": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+      "fingerprint": "dff8d3213b6e84c29554e650b4ee480e58194d46:apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json:generic-api-key:484"
+    },
+    {
+      "ruleId": "generic-api-key",
+      "file": "docs/research/transcendence/round-05/evidence/backend/legacy-visual-second/turn.json",
+      "startLine": 5,
+      "endLine": 5,
+      "commit": "67c6e2951d54ee1227ba8fc3db41b92c28a28710",
+      "fingerprint": "67c6e2951d54ee1227ba8fc3db41b92c28a28710:docs/research/transcendence/round-05/evidence/backend/legacy-visual-second/turn.json:generic-api-key:5"
+    },
+    {
+      "ruleId": "generic-api-key",
+      "file": "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json",
+      "startLine": 81,
+      "endLine": 81,
+      "commit": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+      "fingerprint": "dff8d3213b6e84c29554e650b4ee480e58194d46:apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json:generic-api-key:81"
+    },
+    {
+      "ruleId": "generic-api-key",
+      "file": "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json",
+      "startLine": 364,
+      "endLine": 364,
+      "commit": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+      "fingerprint": "dff8d3213b6e84c29554e650b4ee480e58194d46:apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json:generic-api-key:364"
+    },
+    {
+      "ruleId": "generic-api-key",
+      "file": "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json",
+      "startLine": 435,
+      "endLine": 435,
+      "commit": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+      "fingerprint": "dff8d3213b6e84c29554e650b4ee480e58194d46:apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json:generic-api-key:435"
+    },
+    {
+      "ruleId": "generic-api-key",
+      "file": "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json",
+      "startLine": 543,
+      "endLine": 543,
+      "commit": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+      "fingerprint": "dff8d3213b6e84c29554e650b4ee480e58194d46:apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json:generic-api-key:543"
+    },
+    {
+      "ruleId": "generic-api-key",
+      "file": "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json",
+      "startLine": 667,
+      "endLine": 667,
+      "commit": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+      "fingerprint": "dff8d3213b6e84c29554e650b4ee480e58194d46:apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json:generic-api-key:667"
+    }
+  ],
+  "scopeLimit": "Only the fixed commit range; Git text diffs, not future commits or binary image semantics.",
+  "command": [
+    "/workspace/scratch/914b19e157a8/r02-tools/gitleaks",
+    "git",
+    "--no-banner",
+    "--no-color",
+    "--redact=100",
+    "--exit-code",
+    "1",
+    "--report-format",
+    "json",
+    "--report-path",
+    "/workspace/scratch/914b19e157a8/Nine-cloud-r05/test-results/r05-release-checks-20261203T040113Z/main-native-report.json",
+    "--log-opts=69b541b66ec24f2b4b36f251f24586e0cab10e47..dff8d3213b6e84c29554e650b4ee480e58194d46",
+    "--config",
+    "/workspace/scratch/914b19e157a8/Nine-cloud-r05/test-results/r05-release-checks-20261203T040113Z/main-gitleaks.toml",
+    "/workspace/scratch/914b19e157a8/Nine-cloud-r05"
+  ]
+}

@@ -1,0 +1,11 @@
+2026-12-02 22:30:39.417 EST [30] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+2026-12-02 22:30:39.417 EST [30] LOG:  listening on IPv4 address "127.0.0.1", port 44435
+2026-12-02 22:30:39.419 EST [33] LOG:  database system was shut down at 2026-12-02 22:30:39 EST
+2026-12-02 22:30:39.421 EST [30] LOG:  database system is ready to accept connections
+2026-12-02 22:30:41.310 EST [30] LOG:  received fast shutdown request
+2026-12-02 22:30:41.310 EST [30] LOG:  aborting any active transactions
+2026-12-02 22:30:41.311 EST [30] LOG:  background worker "logical replication launcher" (PID 36) exited with exit code 1
+2026-12-02 22:30:41.312 EST [31] LOG:  shutting down
+2026-12-02 22:30:41.312 EST [31] LOG:  checkpoint starting: shutdown immediate
+2026-12-02 22:30:41.316 EST [31] LOG:  checkpoint complete: wrote 1066 buffers (6.5%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.004 s, sync=0.001 s, total=0.005 s; sync files=496, longest=0.001 s, average=0.000 s; distance=5542 kB, estimate=5542 kB; lsn=0/1A71B68, redo lsn=0/1A71B68
+2026-12-02 22:30:41.318 EST [30] LOG:  database system is shut down

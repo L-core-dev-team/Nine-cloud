@@ -1,0 +1,111 @@
+{
+  "format": "r05-policy-literal-delta-v1",
+  "startedAt": "2026-12-03T04:25:34.040205+00:00",
+  "status": "PASS",
+  "priorConfigSha256": "2bea626c1ac9bb445d75318c0f3a92a77891f05a3226507e57e9e422221c9717",
+  "candidateConfigSha256": "d9eecea79006d2d131b6f10fb4ae5cf97d2435896fee0ea9df4d4f4e73f4866a",
+  "scope": {
+    "existingJsonPaths": 12,
+    "existingJsonTriples": 96,
+    "additionalPolicyPath": "docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml",
+    "additionalPolicyLiteralLines": 2,
+    "totalPaths": 13,
+    "totalItems": 98
+  },
+  "proof": [
+    {
+      "finding": {
+        "ruleId": "generic-api-key",
+        "file": "docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml",
+        "line": 31,
+        "commit": "d71146083550863ffed7b3328a4b4223daf41fe5"
+      },
+      "snapshotEqualsR05BaseConfig": true,
+      "fileSha256": "111fadd4a81df19fd3ebfc0c640c068b09fd8a300a76afce73cd4f266d7bde94",
+      "classification": "literal regular expression for previously reviewed public R03 policyVersion argument; no credential value"
+    },
+    {
+      "finding": {
+        "ruleId": "generic-api-key",
+        "file": "docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml",
+        "line": 32,
+        "commit": "d71146083550863ffed7b3328a4b4223daf41fe5"
+      },
+      "snapshotEqualsR05BaseConfig": true,
+      "fileSha256": "111fadd4a81df19fd3ebfc0c640c068b09fd8a300a76afce73cd4f266d7bde94",
+      "classification": "literal regular expression for previously reviewed public R03 policyVersion argument; no credential value"
+    }
+  ],
+  "positiveControls": 2,
+  "negativeControls": 10,
+  "beforeDelta": {
+    "exitCode": 1,
+    "findingsCount": 16,
+    "caseCounts": {
+      "0-different-path": 1,
+      "1-different-path": 1,
+      "0-positive": 1,
+      "0-different-policy-value": 1,
+      "0-different-literal-structure": 1,
+      "0-extra-api-key-before": 2,
+      "0-extra-api-key-after": 2,
+      "1-positive": 1,
+      "1-different-policy-value": 1,
+      "1-different-literal-structure": 1,
+      "1-extra-api-key-before": 2,
+      "1-extra-api-key-after": 2
+    },
+    "command": [
+      "/workspace/scratch/914b19e157a8/r02-tools/gitleaks",
+      "git",
+      "--no-banner",
+      "--no-color",
+      "--redact=100",
+      "--exit-code",
+      "1",
+      "--config",
+      "/workspace/scratch/914b19e157a8/Nine-cloud-r05/test-results/r05-gitleaks-calibration-20261203T041141Z/policy-delta/prior-config-runtime.toml",
+      "--log-opts=fc3592b2cd6eb88f8a98f3fa4ceec8946dc02392..d6f2138d4e56fb0b57d52afb563ac48e27e54317",
+      "--report-format",
+      "json",
+      "--report-path",
+      "/workspace/scratch/914b19e157a8/Nine-cloud-r05/test-results/r05-gitleaks-calibration-20261203T041141Z/policy-delta-final-runner/before-delta-native.json",
+      "/tmp/r05-gitleaks-policy-delta-0vd36z60"
+    ]
+  },
+  "afterDelta": {
+    "exitCode": 1,
+    "findingsCount": 14,
+    "caseCounts": {
+      "0-different-path": 1,
+      "1-different-path": 1,
+      "0-different-policy-value": 1,
+      "0-different-literal-structure": 1,
+      "0-extra-api-key-before": 2,
+      "0-extra-api-key-after": 2,
+      "1-different-policy-value": 1,
+      "1-different-literal-structure": 1,
+      "1-extra-api-key-before": 2,
+      "1-extra-api-key-after": 2
+    },
+    "command": [
+      "/workspace/scratch/914b19e157a8/r02-tools/gitleaks",
+      "git",
+      "--no-banner",
+      "--no-color",
+      "--redact=100",
+      "--exit-code",
+      "1",
+      "--config",
+      "/workspace/scratch/914b19e157a8/Nine-cloud-r05/test-results/r05-gitleaks-calibration-20261203T041141Z/policy-delta-final-runner/candidate-config.toml",
+      "--log-opts=fc3592b2cd6eb88f8a98f3fa4ceec8946dc02392..d6f2138d4e56fb0b57d52afb563ac48e27e54317",
+      "--report-format",
+      "json",
+      "--report-path",
+      "/workspace/scratch/914b19e157a8/Nine-cloud-r05/test-results/r05-gitleaks-calibration-20261203T041141Z/policy-delta-final-runner/after-delta-native.json",
+      "/tmp/r05-gitleaks-policy-delta-0vd36z60"
+    ]
+  },
+  "temporaryRepositoryRemoved": true,
+  "completedAt": "2026-12-03T04:25:34.918066+00:00"
+}

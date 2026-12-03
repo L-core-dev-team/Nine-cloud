@@ -1,0 +1,207 @@
+{
+  "format": "r05-final-integration-artifact-manifest-v1",
+  "recordedAt": "2026-12-03T03:56:02.737064+00:00",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 5542,
+      "sha256": "986cfc783f33b3bb849947c4ebe4fc594492efb2d1c94480c02eea26106cabbf"
+    },
+    {
+      "path": "final-serial/attempt-result.json",
+      "bytes": 713,
+      "sha256": "9dbae2cac962213c159005cf631b61c20e4dd12c367b916bc8747059e79b7735"
+    },
+    {
+      "path": "final-serial/database-guard.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "final-serial/host-result.json",
+      "bytes": 278,
+      "sha256": "431b1c35bb5ad2225964dd85f76cf5848f8d16c3fb706a6aeae4db798d587620"
+    },
+    {
+      "path": "final-serial/initdb.log",
+      "bytes": 934,
+      "sha256": "91e376938b2c967ad6c5588d16e065ecb725a3238be4d44ce54bc72a1e70bc6e"
+    },
+    {
+      "path": "final-serial/initdb.log.raw.gz",
+      "bytes": 526,
+      "sha256": "2fba5d847da50cb85ae1af0a983ba3d145a22ae51c4e72746c936a6560fa8265"
+    },
+    {
+      "path": "final-serial/integration.log",
+      "bytes": 6534,
+      "sha256": "74ee4c7ac2b970b063704070b4cea96cb884303d9b5319dee7a17a7562ffc268"
+    },
+    {
+      "path": "final-serial/integration.log.raw.gz",
+      "bytes": 1684,
+      "sha256": "ec6ca0ac32aa6b1ccfc01beae154b74904a0293c958a79c58471c2cb7d393aa8"
+    },
+    {
+      "path": "final-serial/migrate.log",
+      "bytes": 331,
+      "sha256": "fbb62ae5b64fe8a499eaacf8fd3fa2f3acfa1cba5e9ad4f34d3e132b38d86a56"
+    },
+    {
+      "path": "final-serial/migrate.log.raw.gz",
+      "bytes": 245,
+      "sha256": "8c734d14d05ae4a7beace28284d3a56d5309300e43bfc2536209b7e186ac78bc"
+    },
+    {
+      "path": "final-serial/postgres.log",
+      "bytes": 12004,
+      "sha256": "0ee5dd202d5586dd42d36c037944b2a834019b66607cf6be58f9944fbaa11138"
+    },
+    {
+      "path": "final-serial/runner.log",
+      "bytes": 253,
+      "sha256": "077d531e14927ae339f6c2fa2e6d14331961d85983966105296e7443f2b11a85"
+    },
+    {
+      "path": "final-serial/source-after.json",
+      "bytes": 106465,
+      "sha256": "e5149c200982340220c719466c8770ad7167b8435368e0ddc7192a5200051e5a"
+    },
+    {
+      "path": "final-serial/source-before.json",
+      "bytes": 107595,
+      "sha256": "6081762cf6e37d45e3196aa941269842c1bbbb81b020f4199ba83d9123a60195"
+    },
+    {
+      "path": "final-t1/attempt-result.json",
+      "bytes": 1877,
+      "sha256": "56f48c3bceea51d89308d56dd144ba6ad3661752ca3bf2e7809557df4da57c0a"
+    },
+    {
+      "path": "final-t1/result.json",
+      "bytes": 5179,
+      "sha256": "0a3074bd92ff66bc082935550ff79588c58e5ec2d152f5dafd382edc23a228c0"
+    },
+    {
+      "path": "final-t1/run.log",
+      "bytes": 60696,
+      "sha256": "a189657aac4f245e02cf4a71fa9117fa03d6a32401f4879107aa5a64c939835d"
+    },
+    {
+      "path": "final-t1/run.log.raw.gz",
+      "bytes": 9060,
+      "sha256": "64c08ba3594a00116800689c25d33a7f8eaa2040022cb37b745288f6771162f0"
+    },
+    {
+      "path": "final-t1/runner.log",
+      "bytes": 60617,
+      "sha256": "6ad92f9607e0b6182b7e786d65a81a7dcdf83fedf8846345008f17936076eb90"
+    },
+    {
+      "path": "final-t1/runner.log.raw.gz",
+      "bytes": 9022,
+      "sha256": "4fe121f1b03caa24882ea01760c42feacb0efd9c79a07f08922bdfcd17cccb0c"
+    },
+    {
+      "path": "final-t1/source-before.json",
+      "bytes": 1390,
+      "sha256": "728ab87acb0028430c91d99d4736b1cca282325991acdc18c529fa77e8ab5432"
+    },
+    {
+      "path": "first-parallel/attempt-result.json",
+      "bytes": 1054,
+      "sha256": "5f007e837f89b8a85a2ac85ba833274234ade22af4f14681dedc1a3531e01412"
+    },
+    {
+      "path": "first-parallel/database-guard.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "first-parallel/host-result.json",
+      "bytes": 476,
+      "sha256": "b61f34fc72acbba9c3dce5c73634bbd50fb66b3006f23ed3d5957a1c82897235"
+    },
+    {
+      "path": "first-parallel/initdb.log",
+      "bytes": 934,
+      "sha256": "12a488f67d81e52301c41517727f2d2039ae912ced85bceb0f7bd97a097e432f"
+    },
+    {
+      "path": "first-parallel/initdb.log.raw.gz",
+      "bytes": 527,
+      "sha256": "143f96c857d2529251f6e83e2b64ea46963a8e43ccf492cbaa7ad60ec26011c5"
+    },
+    {
+      "path": "first-parallel/integration.log",
+      "bytes": 9212,
+      "sha256": "46831f79ec534c100aa4b6cfedeec201e9a43109d01b407d3b0e7c15554f742b"
+    },
+    {
+      "path": "first-parallel/migrate.log",
+      "bytes": 331,
+      "sha256": "fbb62ae5b64fe8a499eaacf8fd3fa2f3acfa1cba5e9ad4f34d3e132b38d86a56"
+    },
+    {
+      "path": "first-parallel/migrate.log.raw.gz",
+      "bytes": 245,
+      "sha256": "8c734d14d05ae4a7beace28284d3a56d5309300e43bfc2536209b7e186ac78bc"
+    },
+    {
+      "path": "first-parallel/postgres.log",
+      "bytes": 11928,
+      "sha256": "6f3b93a69d4aedfe6df606bce9837374eb43fd2481bcb08a934aa347e36cb571"
+    },
+    {
+      "path": "first-parallel/runner.log",
+      "bytes": 1053,
+      "sha256": "2964f69cdf6d4cbf6ee418c3ce4e507d229927e8e4cfbf5252cc47c6f5bbd2d9"
+    },
+    {
+      "path": "first-parallel/source-after.json",
+      "bytes": 97828,
+      "sha256": "90cb9b60b5872732f1b24a84cb79e32f2e9724b2a7e35f9691946c85b98eada5"
+    },
+    {
+      "path": "first-parallel/source-before.json",
+      "bytes": 98932,
+      "sha256": "6b598ee5857ecfb663aabf769e972dce4722c918b27e80cc6c8dfae1a1990b2a"
+    },
+    {
+      "path": "isolation-evidence.json",
+      "bytes": 6791,
+      "sha256": "ae48ceffed15f8c39c07f013b0395b9aa5519f8fd7eda3cd87888cc7fb06f5af"
+    },
+    {
+      "path": "package-change.diff",
+      "bytes": 2435,
+      "sha256": "deea5c3f94ba373eddc54c0930b35c403e7cdd0c0f62761ce88d8fb8ac26b57e"
+    },
+    {
+      "path": "t1-setup-failure/attempt-result.json",
+      "bytes": 372,
+      "sha256": "bc8d4ba18c25705202a56a91804bb53ed4d0e9c5b52aabeda28b7b3966fba7e9"
+    },
+    {
+      "path": "t1-setup-failure/runner.log",
+      "bytes": 573,
+      "sha256": "8c15382d776b555087f0b4186d44288e3cc9a4f081f0ebbbb2f84bfe03c3d706"
+    },
+    {
+      "path": "t1-setup-failure/source-before.json",
+      "bytes": 1390,
+      "sha256": "728ab87acb0028430c91d99d4736b1cca282325991acdc18c529fa77e8ab5432"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 5074,
+      "sha256": "23136e89601feacefa637ef5dc4b79a7d0fee1ba3e63faf6743b67702d48b8ac"
+    }
+  ],
+  "packageJsonSha256": "d9107b1116c3dffaa5176afc9132ad6b9cd0687159465f8946301be31134d664",
+  "credentialPatternScan": {
+    "status": "NO_MATCH",
+    "matches": [],
+    "scope": "Archived text and decompressed raw logs; limited pattern scan, not a universal secret-freedom proof."
+  }
+}

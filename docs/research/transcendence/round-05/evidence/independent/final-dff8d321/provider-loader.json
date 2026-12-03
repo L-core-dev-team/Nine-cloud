@@ -1,0 +1,75 @@
+{
+  "agent": "/root/r05_independent",
+  "role": "NONIMPLEMENTING_ADVERSARY",
+  "level": "ACTUAL_COMPILED_LOADER_WITH_REAL_FILES_AND_DECLARED_FILESYSTEM_SCHEDULE_BARRIER",
+  "startedAt": "2026-12-03T03:59:13.494Z",
+  "head": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+  "testSha256": "4c4d3d39322ed994a551d57435304f1dca01f0300f82b1db548bfb1078649094",
+  "providerHashes": {
+    "genesis": "42b686532917aad6a96a22ed654984cf2e237cdde044ab09f883d021cd6fc3a9",
+    "visual": "921c5d44f4fe51bd3ec5d1a6b741b7028d99361865aa29fec72fda9c9b29b204"
+  },
+  "sourceBefore": {
+    "apps/api/src/services/experience-providers.ts": "42a4d24117a279970c6500bcfea9a6b647f354bbcb20796c7dc3cdf538d9aff6",
+    "apps/api/dist/services/experience-providers.js": "d7c67ae7fd53e2414464a3092e52846c196f6c41ef7d295f585d39c0d3b8a0e0",
+    "apps/api/src/services/experience-provider-pins.ts": "08a355048b316d62673c02c004a2b0b635d216cb9cdc9f02cb689e5261c2b071",
+    "apps/api/dist/services/experience-provider-pins.js": "c6653b18705a347432e32515400f9a24fc6671b4ebe6a2097c95b204e6eccf83"
+  },
+  "cases": [
+    {
+      "name": "L1 disabled, partial, relative and production configuration boundaries are explicit",
+      "status": "PASS",
+      "observed": [
+        "disabled returns undefined",
+        "partial rejects",
+        "relative rejects",
+        "production rejects"
+      ]
+    },
+    {
+      "name": "L2 both reviewed repositories really load and return a detached bounded same-scope projection",
+      "status": "PASS",
+      "observed": {
+        "revision": 2,
+        "genesisBytes": 3191,
+        "visualBytes": 1726,
+        "inputUnchanged": true
+      }
+    },
+    {
+      "name": "L3 changed source is rejected before even a harmless module side effect can execute",
+      "status": "PASS",
+      "moduleExecuted": false
+    },
+    {
+      "name": "L4 a byte-identical module symlink outside its configured repository is refused",
+      "status": "PASS",
+      "observed": "R05_PROVIDER_PATH_ESCAPE"
+    },
+    {
+      "name": "L5 actual post-read file replacement cannot change executed code; a later fresh load notices replacement",
+      "status": "PASS",
+      "observed": {
+        "actualFileRead": true,
+        "replacedBeforeImport": true,
+        "uncheckedCodeExecuted": false,
+        "verifiedProviderStillWorks": true,
+        "freshLoad": "R05_PROVIDER_SOURCE_MISMATCH"
+      }
+    }
+  ],
+  "limitations": [
+    "Uses a previously independently captured synthetic-account public frame; no browser/cookie authentication or production startup claim.",
+    "The race changes an owned temporary module file after actual readFile completes but before its verified bytes are imported.",
+    "Tests a trusted pinned-module loader, not sandboxing of arbitrary third-party JavaScript."
+  ],
+  "sourceAfter": {
+    "apps/api/src/services/experience-providers.ts": "42a4d24117a279970c6500bcfea9a6b647f354bbcb20796c7dc3cdf538d9aff6",
+    "apps/api/dist/services/experience-providers.js": "d7c67ae7fd53e2414464a3092e52846c196f6c41ef7d295f585d39c0d3b8a0e0",
+    "apps/api/src/services/experience-provider-pins.ts": "08a355048b316d62673c02c004a2b0b635d216cb9cdc9f02cb689e5261c2b071",
+    "apps/api/dist/services/experience-provider-pins.js": "c6653b18705a347432e32515400f9a24fc6671b4ebe6a2097c95b204e6eccf83"
+  },
+  "sourceStable": true,
+  "status": "PASS",
+  "completedAt": "2026-12-03T03:59:13.515Z"
+}

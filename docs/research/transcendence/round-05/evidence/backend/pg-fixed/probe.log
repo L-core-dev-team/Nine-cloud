@@ -1,0 +1,9 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/workspace/scratch/914b19e157a8/Nine-cloud-r05/apps/api[39m
+
+ [32m✓[39m src/services/player-experience.integration.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 282[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 22:36:46
+[2m   Duration [22m 998ms[2m (transform 49%, tests 32%, import 19%)[22m

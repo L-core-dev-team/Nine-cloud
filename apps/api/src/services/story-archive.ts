@@ -1,6 +1,7 @@
-import type { Pool } from 'pg';
+import type { Pool, PoolClient } from 'pg';
 import { isDeepStrictEqual } from 'node:util';
 import { TurnReceiptSchema, type TurnReceipt } from '@jiuxiao/contracts';
+import type { StoryPage } from './game-read-snapshot.js';
 
 /** Stores only the exact text returned by a host narrator after a committed receipt. */
 export class StoryArchive {
@@ -18,9 +19,20 @@ export class StoryArchive {
   if(!winner.rows[0])throw new Error('STORY_NOT_SAVED');
   return winner.rows[0].narrative_text;
  }
- async read(ownerId:string,saveId:string,throughRevision:number,before?:number) {
+ async read(ownerId:string,saveId:string,throughRevision:number,before?:number):Promise<StoryPage> {
+  return readStoryPage(this.pool,ownerId,saveId,throughRevision,before);
+ }
+ /** Uses the caller's short read-only snapshot; never checks out a second connection. */
+ async readInSnapshot(client:PoolClient,ownerId:string,saveId:string,throughRevision:number,before?:number):Promise<StoryPage> {
+  return readStoryPage(client,ownerId,saveId,throughRevision,before);
+ }
+}
+
+async function readStoryPage(client:Pick<Pool,'query'>,ownerId:string,saveId:string,throughRevision:number,before?:number):Promise<StoryPage> {
+  if (!Number.isSafeInteger(throughRevision) || throughRevision < 0
+    || (before !== undefined && (!Number.isSafeInteger(before) || before < 0))) throw Error('INVALID_STORY_CURSOR');
   const boundary=Math.min(throughRevision,before??throughRevision);
-  const rows=await this.pool.query(`SELECT r.result,n.narrative_text,n.source FROM turn_requests r
+  const rows=await client.query(`SELECT r.result,n.narrative_text,n.source FROM turn_requests r
    JOIN game_saves s ON s.id=r.save_id LEFT JOIN story_narratives n ON n.save_id=r.save_id AND n.idempotency_key=r.idempotency_key
    WHERE s.id=$1 AND s.owner_id=$2 AND r.result->'decision'->>'status'='accepted'
     AND (r.result->>'resultingRevision')::int <= $3
@@ -40,5 +52,4 @@ export class StoryArchive {
   const hasMore=rows.rows.length>descending.length;
   const items=descending.reverse();
   return {items,nextBefore:hasMore?items[0]!.receipt.resultingRevision-1:null};
- }
 }

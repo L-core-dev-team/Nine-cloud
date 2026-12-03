@@ -1,0 +1,33 @@
+{
+  "format": "r05-ci-boundary-postrun-commit-binding-v1",
+  "actualRunBase": "49e6d42ebb46f99ca69b2d339f096b59ec47a299",
+  "actualRunWasBeforeImplementationCommit": true,
+  "implementationCommit": "117e200ec81fc8fa2519a9dfca890a10d630491d",
+  "implementationTree": "58a5b6939cc4d88d564fc6d1da6d587653756c4a",
+  "allFourTrackedInputsMatchExecutedBytes": true,
+  "files": [
+    {
+      "path": "tests/e2e/t1-admission.mjs",
+      "sha256": "81ecd3fc8e6a60d53089d026a512a8f42d47205167dfbe59ed6f819f4513f4e9",
+      "matchesCommittedBlob": true
+    },
+    {
+      "path": "scripts/build/t1-authority-ci.mjs",
+      "sha256": "28e50fd6b31aa5b39f2145b5f1f33e0e045b00695c40740c3a10c61e8c15bdde",
+      "matchesCommittedBlob": true
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "fbde972fceaaa8f840692c1f3e5d3e605d54072d12beb14f27284c83cb6c30c3",
+      "matchesCommittedBlob": true
+    },
+    {
+      "path": "docs/research/transcendence/round-05/evidence/backend/ci-boundary/t1-owned-boundary.mjs",
+      "sha256": "dadac7c23a8541618271e0e455b5f1548c98182d01ccf0db9d75078387d14951",
+      "matchesCommittedBlob": true
+    }
+  ],
+  "compiledInputsStillMatchActualRun": true,
+  "actualEngineeringSourceSha256": "sha256:96f66e4872492f205b164d2a28b4c17a0a9ad629fd8419eb26dcc025b2f165c1",
+  "notClaimed": "This is a post-run exact-byte binding, not another execution at the later commit."
+}

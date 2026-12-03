@@ -1,0 +1,7 @@
+{
+  "status": "INCOMPLETE_HARNESS_ERROR",
+  "checksBeforeError": 7,
+  "reason": "Playwright unroute was called before the pending route.fulfill completed; Route is already handled. The runtime checks before this boundary passed; no full-browser PASS is claimed.",
+  "scriptSha256": "3d9c4c43895c3018e8d5d8aba1703cb8b8209e357c61b652e11cb8971745cb84",
+  "originalBrowserResult": "RUNNING retained from last checkpoint; host-result.json is FAIL; browser.log is authoritative termination evidence."
+}

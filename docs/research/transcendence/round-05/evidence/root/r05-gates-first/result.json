@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "name": "typecheck",
+      "command": [
+        "pnpm",
+        "typecheck"
+      ],
+      "exit": 0,
+      "log": "test-results/r05-gates-first/typecheck.log"
+    },
+    {
+      "name": "unit",
+      "command": [
+        "pnpm",
+        "test"
+      ],
+      "exit": 1,
+      "log": "test-results/r05-gates-first/unit.log"
+    }
+  ]
+}

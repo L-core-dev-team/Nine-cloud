@@ -1,0 +1,125 @@
+{
+  "format": "r05-backend-evidence-v1",
+  "archivedAt": "2026-12-03T03:49:12.560253+00:00",
+  "candidateBaseline": "69b541b66ec24f2b4b36f251f24586e0cab10e47",
+  "candidateState": "uncommitted R05 implementation when these tests ran; final integrated identity is owned by the parent report",
+  "results": [
+    {
+      "id": "pg-first",
+      "status": "FAIL",
+      "testFiles": 1,
+      "passed": 3,
+      "failed": 2,
+      "additionalSuiteFailure": "afterAll immutable-row cleanup reason rejected",
+      "evidence": [
+        "pg-first/probe.log",
+        "pg-first/host-result.json"
+      ],
+      "interpretation": "Test protocol assumed free text for typed suggestions; preserved as a real failed attempt, not a product regression fixed by rule changes."
+    },
+    {
+      "id": "pg-fixed",
+      "status": "PASS",
+      "testFiles": 1,
+      "passed": 5,
+      "failed": 0,
+      "evidence": [
+        "pg-fixed/probe.log",
+        "pg-fixed/host-result.json"
+      ],
+      "newCases": 5
+    },
+    {
+      "id": "t1-snapshot",
+      "status": "PASS",
+      "testFiles": 1,
+      "passed": 13,
+      "failed": 0,
+      "newCases": 1,
+      "existingCases": 12,
+      "evidence": [
+        "t1-snapshot/run.log",
+        "t1-snapshot/result.json"
+      ]
+    },
+    {
+      "id": "compatibility",
+      "status": "PASS",
+      "testFiles": 7,
+      "passed": 54,
+      "failed": 0,
+      "evidence": [
+        "compatibility.log"
+      ],
+      "archivalRerun": true
+    },
+    {
+      "id": "contracts",
+      "status": "PASS",
+      "testFiles": 3,
+      "passed": 19,
+      "failed": 0,
+      "evidence": [
+        "contracts.log"
+      ],
+      "archivalRerun": true
+    },
+    {
+      "id": "contract-definitions",
+      "status": "PASS",
+      "originalSchemas": 26,
+      "unchangedOriginalSchemas": 26,
+      "newSchemas": 5,
+      "evidence": [
+        "contract-comparison.json",
+        "compare-contract-schemas.mjs"
+      ]
+    },
+    {
+      "id": "legacy-identity",
+      "status": "PASS",
+      "checks": 10,
+      "evidence": [
+        "legacy-r03-identity.log"
+      ],
+      "archivalRerun": true
+    },
+    {
+      "id": "legacy-browser-first",
+      "status": "SETUP_FAIL",
+      "productVerdict": "NOT_RUN",
+      "observed": "Guest POST 403; no game creation",
+      "evidence": [
+        "legacy-visual-first/result.json",
+        "legacy-visual-first/owned-host.log"
+      ]
+    },
+    {
+      "id": "legacy-browser-second",
+      "status": "PASS",
+      "finding": "REPRODUCED",
+      "productVerdict": "Old unknown state is folded to the false asset branch",
+      "evidence": [
+        "legacy-visual-second/result.json",
+        "legacy-visual-second/view.json",
+        "legacy-visual-second/turn.json",
+        "legacy-visual-second/dom.json",
+        "legacy-visual-second/unobserved-wangqitai-scene.png"
+      ],
+      "manualScreenshotInspected": true
+    }
+  ],
+  "passingTestCases": 91,
+  "newTestCases": 6,
+  "firstAttemptPassingCasesAlreadyIncludedInFixedSuite": 3,
+  "externalModel": "NOT_RUN",
+  "imageGeneration": "NOT_RUN",
+  "productionDeployment": "NOT_RUN",
+  "limitations": [
+    "The two new PG barrier tests received a fail-fast Promise.race helper after their preserved PASS runs; final integrated gates must cover the final test bytes.",
+    "The first browser runner bytes were not frozen; the archived runner is the exact second successful script.",
+    "An in-process synthetic owner resolver is used in PG route tests; actual guest browser authentication is separately exercised only in the legacy UI journey.",
+    "Legacy screenshot proves the loaded/rendered asset path, not that a player visually inferred blockage from the approach shot, and not universal information-flow security.",
+    "Independent adversarial results and final parent gates are separate and not included in these 91 cases."
+  ]
+}

@@ -1,0 +1,43 @@
+# Inherit upstream secret rules. Exceptions need evidence and a narrow match.
+title = "jiuxiao gitleaks config"
+
+[extend]
+useDefault = true
+
+# R02's three immutable browser evidence files contain public UUIDv4 request
+# correlation IDs from owned disposable games, not authentication credentials.
+# See docs/research/transcendence/round-02/secret-scan-review.md. Only this rule,
+# these exact files, and a whole JSON line with that field may be exempted.
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "R02 synthetic browser receipt idempotency UUIDs; no credential values"
+condition = "AND"
+regexTarget = "line"
+paths = ['''^docs/research/transcendence/round-02/evidence/(final-browser|browser-first-dom-whitespace-fail|browser-intermediate-before-label-review)\.json$''']
+regexes = ['''^\s*"idempotencyKey": "[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}",?\s*$''']
+
+# R03's independent disposable-PG probe passes a public policyVersion as the
+# fourth AccountLifecycle argument. The rule misreads the preceding variable
+# name "secret" as assigning that policy string. Preserve the probe bytes and
+# exempt only the two exact constructor statements; no credential line is exempt.
+[[rules.allowlists]]
+description = "R03 synthetic lifecycle policyVersion argument, not a credential"
+condition = "AND"
+regexTarget = "line"
+paths = ['''^tests/integration/r03-independent-quota\.mjs$''']
+regexes = [
+  '''^\s*const normalLifecycle = new lifecycleModule\.AccountLifecycle\(pool, sent, secret, 'r03-synthetic-test-policy', true\);\s*$''',
+  '''^\s*const lifecycle = new lifecycleModule\.AccountLifecycle\(deletion\.pool, sent, secret, 'r03-synthetic-test-policy', true\);\s*$''',
+]
+
+# The R03 rerun preserves the actual R02 browser script's raw receipts. Its 18
+# UUIDv4 idempotency keys correlate owned synthetic turns; authentication remains
+# in an unrecorded HttpOnly session cookie. See round-03/secret-scan-review.md.
+[[rules.allowlists]]
+description = "R03 owned-browser raw receipt UUIDv4 correlation IDs, not credentials"
+condition = "AND"
+regexTarget = "line"
+paths = ['''^docs/research/transcendence/round-03/evidence/r03-final-r02-browser\.json$''']
+regexes = ['''^\s*"idempotencyKey": "[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}",?\s*$''']

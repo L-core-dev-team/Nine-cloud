@@ -1,0 +1,171 @@
+{
+  "agent": "/root/r05_independent",
+  "role": "NONIMPLEMENTING_ADVERSARY",
+  "startedAt": "2026-12-03T03:59:11.354Z",
+  "status": "PASS",
+  "node": "v24.22.3",
+  "main": {
+    "head": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+    "tree": "db3068eb577a5d13dc088c94ab938725f1169857",
+    "worktreeStatus": ""
+  },
+  "genesis": {
+    "head": "8a3a9160e53a548a97e101109bbedb439c2834e0",
+    "tree": "60a34e4abb4ef8d2fcf9604a7e18f4aa0a5e7b92",
+    "entrySha256": "42b686532917aad6a96a22ed654984cf2e237cdde044ab09f883d021cd6fc3a9"
+  },
+  "visual": {
+    "head": "20b9c56286e016322bfdad38c4ea42233495d7f9",
+    "tree": "10a52355efd42c68aa50da8a485a091c5a84fe40",
+    "entrySha256": "921c5d44f4fe51bd3ec5d1a6b741b7028d99361865aa29fec72fda9c9b29b204"
+  },
+  "suiteScriptSha256": "eac34323619f02c62c397be87fe41ec3b5f478227139b39fe40388996bf66ddc",
+  "components": [
+    {
+      "name": "atomic",
+      "script": "atomic-read-adversaries-v2.mjs",
+      "scriptSha256": "249cd9bcd88a174a527cd0200f84a285c1452fbff4ecfd18f61992104790ee4d",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/scratch/914b19e157a8/r05-independent/atomic-read-adversaries-v2.mjs",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-r05",
+        "/workspace/scratch/914b19e157a8/r05-independent/final-dff8d321/atomic.json"
+      ],
+      "expectedCases": 2,
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "status": "PASS",
+      "pass": 2,
+      "fail": 0,
+      "sourceStable": true,
+      "scriptUnchanged": true
+    },
+    {
+      "name": "budget",
+      "script": "experience-budget-adversary.mjs",
+      "scriptSha256": "1e6f32b6c1654123d5c2f8a599911a6f8ccc77fd964ae2a5d9f8ab1248916cb6",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/scratch/914b19e157a8/r05-independent/experience-budget-adversary.mjs",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-r05",
+        "/workspace/scratch/914b19e157a8/r05-independent/final-dff8d321/budget.json",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-Genesis-r05/packages/runtime-r05/index.mjs"
+      ],
+      "expectedCases": 1,
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "status": "PASS",
+      "pass": 1,
+      "fail": 0,
+      "sourceStable": true,
+      "scriptUnchanged": true
+    },
+    {
+      "name": "cross-runtime",
+      "script": "cross-runtime-adversaries-v2.mjs",
+      "scriptSha256": "fed4d23d98d850e173a22e37bbca178c3223ceef624492316e522d1b51de0d4e",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/scratch/914b19e157a8/r05-independent/cross-runtime-adversaries-v2.mjs",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-r05",
+        "/workspace/scratch/914b19e157a8/r05-independent/final-dff8d321/cross-runtime.json",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-Genesis-r05/packages/runtime-r05/index.mjs"
+      ],
+      "expectedCases": 6,
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "status": "PASS",
+      "pass": 6,
+      "fail": 0,
+      "sourceStable": true,
+      "scriptUnchanged": true
+    },
+    {
+      "name": "host-public-boundary",
+      "script": "host-public-boundary-adversaries.mjs",
+      "scriptSha256": "5ff4a5a79fde3b27ccbf4676095413b021ea369b9e2d4930991ea972cbe68875",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/scratch/914b19e157a8/r05-independent/host-public-boundary-adversaries.mjs",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-r05",
+        "/workspace/scratch/914b19e157a8/r05-independent/final-dff8d321/host-public-boundary.json"
+      ],
+      "expectedCases": 2,
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "status": "PASS",
+      "pass": 2,
+      "fail": 0,
+      "sourceStable": true,
+      "scriptUnchanged": true
+    },
+    {
+      "name": "three-repo-visual",
+      "script": "three-repo-visual-adversary.mjs",
+      "scriptSha256": "9d7cdfee466d7f93eb08a68e03c0647fb2686da64f09e3b24f434aab0a210d96",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/scratch/914b19e157a8/r05-independent/three-repo-visual-adversary.mjs",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-r05",
+        "/workspace/scratch/914b19e157a8/r05-independent/final-dff8d321/three-repo-visual.json",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-Genesis-r05/packages/runtime-r05/index.mjs",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-Yingjie-r05/packages/runtime-r05/index.mjs"
+      ],
+      "expectedCases": 1,
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "status": "PASS",
+      "pass": 1,
+      "fail": 0,
+      "sourceStable": true,
+      "scriptUnchanged": true
+    },
+    {
+      "name": "provider-loader",
+      "script": "provider-loader-adversaries.mjs",
+      "scriptSha256": "4c4d3d39322ed994a551d57435304f1dca01f0300f82b1db548bfb1078649094",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/scratch/914b19e157a8/r05-independent/provider-loader-adversaries.mjs",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-r05",
+        "/workspace/scratch/914b19e157a8/r05-independent/final-dff8d321/provider-loader.json",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-Genesis-r05",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-Yingjie-r05"
+      ],
+      "expectedCases": 5,
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "status": "PASS",
+      "pass": 5,
+      "fail": 0,
+      "sourceStable": true,
+      "scriptUnchanged": true
+    }
+  ],
+  "limitations": [
+    "Owned PostgreSQL, actual rules/services/HTTP, with a declared synthetic owner resolver; this is not the browser/cookie login run.",
+    "The hidden-state matrix contains declared schema-valid counterfactuals, not a universal noninterference proof.",
+    "The large-text case is a deterministic size fixture; no paid model, production or artistic superiority claim.",
+    "The visual case executes real providers over actual HTTP frames; no pixel/image-decoding claim by this agent.",
+    "The 17 cases are not added to implementation-authored tests; nested pairs and rejected wire variants are not counted as independent suites."
+  ],
+  "runtimeBefore": {
+    "sha256": "9e291f28ca17eb4be43d791e5d6ff53cc5fd5540957e963817f37e7ed69503b1",
+    "fileCount": 540
+  },
+  "runtimeAfter": {
+    "sha256": "9e291f28ca17eb4be43d791e5d6ff53cc5fd5540957e963817f37e7ed69503b1",
+    "fileCount": 540
+  },
+  "runtimeStable": true,
+  "finalHead": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+  "providersStable": true,
+  "independentCases": 17,
+  "completedAt": "2026-12-03T03:59:13.536Z"
+}

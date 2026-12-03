@@ -1,0 +1,8 @@
+{
+  "format": "r05-gitleaks-calibration-start-v1",
+  "startedAt": "2026-12-03T04:11:41.577071+00:00",
+  "base": "69b541b66ec24f2b4b36f251f24586e0cab10e47",
+  "fixedOldHead": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+  "fullHead": "bce276236d19e9f8c59d787494453f03d760d736",
+  "originalConfigSha256": "111fadd4a81df19fd3ebfc0c640c068b09fd8a300a76afce73cd4f266d7bde94"
+}

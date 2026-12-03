@@ -3,6 +3,9 @@ import {ISOLATED_PLAYTEST} from '../playtest-channel';
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import { EvidenceSchema, ActionIntentSchema, SaveEnvelopeSchema, TurnReceiptSchema, type SaveEnvelope, type TurnReceipt } from '@jiuxiao/contracts';
 import { CloudHttpError, cloudRequest } from '../cloud-sync';
+import {createExperienceCursor,readExperience,type Experience} from '../experience-client';
+import {IntegratedVisual} from '../tianguang/IntegratedVisual';
+const unifiedExperience=import.meta.env.VITE_R05_EXPERIENCE==='true';
 import { createIdempotencyKey, readActionDraft, writeActionDraft } from '../storage';
 import { formatReceiptDelta, projectReceiptEvents } from '../receipt-event-view';
 import { GameShell, GameInfoDialog } from '../components/GameShell';
@@ -18,7 +21,7 @@ import { direct, quoteParts, readView, sceneEnabled, type Citation, type View, t
 import type { InkCue } from '../tianguang/TianguangScene';
 const TianguangScene = lazy(()=>import('../tianguang/TianguangScene').then(module=>({default:module.TianguangScene})));
 
-type ActionSuggestion = { id: string; kind: string; label: string; text: string; intent?: {kind: string; payload: Record<string, unknown>} };
+type ActionSuggestion = { sourceRevision?: number; opportunityId?: string; id: string; kind: string; label: string; text: string; intent?: {kind: string; payload: Record<string, unknown>} | undefined };
 type PendingTurn = { evidence?:Citation[]; idempotencyKey: string; text: string; expectedRevision: number; clarificationOf?: string; action?: {kind:string;payload:Record<string,unknown>} };
 type RefreshOutcome = { rulesUnavailable: boolean; suggestionsUnavailable: boolean };
 type CloudGameProps = { saveId: string; onBack: () => void; onHome: () => void; onLogin: () => void; onWorld: () => void };
@@ -42,6 +45,9 @@ export function CloudGame(props: CloudGameProps) {
 
 function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGameProps) {
   const [showState, setShowState] = useState(false);
+  const [experience,setExperience]=useState<Experience|null>(null);
+  const experienceCursor=useRef(createExperienceCursor());
+  const acceptedExperience=useRef<Experience|null>(null);
   const [profile, setProfile] = useState<CharacterProfile | null>(null);
   const [save, setSave] = useState<SaveEnvelope | null>(null);
   const [suggestions, setSuggestions] = useState<ActionSuggestion[]>([]);
@@ -75,18 +81,30 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
   const [pendingTurn, setPendingTurn] = useState<PendingTurn | null>(() => readPendingTurn(saveId));
   const bridge=useRef<CloudGameCacheBridge|null>(null);
   const [cacheReady,setCacheReady]=useState(false);
+  const cacheBoot=useRef<Promise<{local:CloudGameCacheBridge;cached:Awaited<ReturnType<CloudGameCacheBridge['open']>>}>|null>(null);
+  const cacheRestored=useRef(false);
   const [draftConflict,setDraftConflict]=useState<string>();
   const [readingPosition,setReadingPosition]=useState<ReadingPosition>();
   const [cacheKey,setCacheKey]=useState<string>();
   const abort=useRef(new AbortController());
   const gameRequest=useCallback(async(path:string,method='GET',body?:unknown)=>{
-    const response=await cloudRequest(path,method,body,bridge.current?.scope.ownerId,abort.current.signal);
-    if(abort.current.signal.aborted)throw new Error('GAME_SESSION_CHANGED');return response;
+    const epoch=experienceCursor.current.begin();
+    try{
+      const response=await cloudRequest(path,method,body,bridge.current?.scope.ownerId,abort.current.signal);
+      if(abort.current.signal.aborted||epoch!==experienceCursor.current.begin())throw new Error('GAME_SESSION_CHANGED');return response;
+    }catch(error){
+      if(unifiedExperience&&saveCannotBeRead(error)){
+        experienceCursor.current.invalidate();acceptedExperience.current=null;
+        setExperience(null);setProjected(null);setSave(null);setHistory([]);setNarrative('');setReceipt(null);
+        setOpening([]);setSuggestions([]);setProfile(null);setInventory([]);setScene('行旅');setCue(null);setCitations([]);setText('');setSelected(null);setCacheReady(false);
+      }
+      throw error;
+    }
   },[]);
   useEffect(()=>{
-    const invalidate=()=>{try{bridge.current?.discardJournal();}catch{}abort.current.abort();setSave(null);setHistory([]);setOpening([]);setReceipt(null);setNarrative('');setText('');setPendingTurn(null);setSuggestions([]);setCacheReady(false);setFailure({next:'account',diagnostic:'GAME_SESSION_CHANGED'});setNotice('账号已改变，请重新进入这份存档。');};
+    const invalidate=()=>{experienceCursor.current.invalidate();acceptedExperience.current=null;setExperience(null);setProjected(null);setProfile(null);setInventory([]);setScene('行旅');setCue(null);setCitations([]);setSelected(null);try{bridge.current?.discardJournal();}catch{}abort.current.abort();setSave(null);setHistory([]);setOpening([]);setReceipt(null);setNarrative('');setText('');setPendingTurn(null);setSuggestions([]);setCacheReady(false);setFailure({next:'account',diagnostic:'GAME_SESSION_CHANGED'});setNotice('账号已改变，请重新进入这份存档。');};
     const check=()=>{const local=bridge.current;if(!local||document.visibilityState==='hidden'||abort.current.signal.aborted)return;
-      void cloudRequest('/api/auth/session').then(result=>{if((result.account as {id?:unknown}|undefined)?.id!==local.scope.ownerId)invalidate();}).catch(()=>{});};
+      void cloudRequest('/api/auth/session').then(result=>{if((result.account as {id?:unknown}|undefined)?.id!==local.scope.ownerId)invalidate();}).catch(error=>{if(error instanceof CloudHttpError&&error.status===401)invalidate();});};
     const channel=typeof BroadcastChannel==='undefined'?null:new BroadcastChannel('jiuxiao-cloud-game-session');
     if(channel)channel.onmessage=event=>{if(event.data?.ownerId===bridge.current?.scope.ownerId&&event.data?.apiBase===bridge.current?.scope.apiBase)invalidate();};
     window.addEventListener('focus',check);document.addEventListener('visibilitychange',check);
@@ -102,14 +120,14 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
     const turnId = confirmed.idempotencyKey;
     if (narrationReads.current.has(turnId) || confirmed.decision.status !== 'accepted') return;
     narrationReads.current.add(turnId);
-    const signal = abort.current.signal;
+    const signal = abort.current.signal, epoch=experienceCursor.current.begin();
     void readPublishedNarrative(gameRequest, saveId, turnId, signal)
       .then(published => {
-        if (signal.aborted) return;
+        if (signal.aborted||epoch!==experienceCursor.current.begin()) return;
         if (published) setHistory(previous => mergeHistory(previous, [{ receipt: confirmed, ...published }]));
         else if (presentingReceipt.current === turnId) setNarrative('行动已结算，正文可稍后刷新读取。');
       }).catch(() => {
-        if (!signal.aborted && presentingReceipt.current === turnId) setNarrative('行动已结算，正文暂时无法读取。');
+        if (!signal.aborted && epoch===experienceCursor.current.begin() && presentingReceipt.current === turnId) setNarrative('行动已结算，正文暂时无法读取。');
       }).finally(() => { narrationReads.current.delete(turnId); });
   }, [gameRequest, saveId]);
   // P3 cache uses API/account/save scope; legacy draft is read only during owned-save migration.
@@ -123,7 +141,41 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
     } catch { /* The in-memory recovery request remains available. */ }
   }, [saveId, pendingTurn]);
 
-  const refresh = useCallback(async (restorePresentation = false) => {
+  const ensureCache=useCallback(async()=>{
+    if(!cacheBoot.current){
+      const epoch=experienceCursor.current.begin();
+      cacheBoot.current=(async()=>{
+        const session=await gameRequest('/api/auth/session');const account=session.account as {id?:unknown}|undefined;
+        if(typeof account?.id!=='string')throw Error('INVALID_SESSION');
+        const local=new CloudGameCacheBridge(account.id,saveId),cached=await local.open();
+        if(abort.current.signal.aborted||epoch!==experienceCursor.current.begin())throw Error('GAME_SESSION_CHANGED');
+        bridge.current=local;return {local,cached};
+      })().catch(error=>{cacheBoot.current=null;throw error;});
+    }
+    return cacheBoot.current;
+  },[gameRequest,saveId]);
+  const restoreCache=useCallback(async(next:SaveEnvelope,restorePresentation:boolean)=>{
+    const epoch=experienceCursor.current.begin(),{local,cached}=await ensureCache();
+    if(abort.current.signal.aborted||epoch!==experienceCursor.current.begin())throw Error('GAME_SESSION_CHANGED');
+    if(!cacheRestored.current){
+      const migrated=restorePresentation?(cached.draft||readActionDraft(`cloud-${saveId}`)):'';
+      if(restorePresentation&&!cached.draft&&migrated)await local.edit(migrated);
+      if(abort.current.signal.aborted||epoch!==experienceCursor.current.begin())throw Error('GAME_SESSION_CHANGED');
+      cacheRestored.current=true;
+      setDraftConflict(local.recoveryDraft);setCacheKey(cached.key);setReadingPosition(cached.position);
+      if(restorePresentation){
+        setText(migrated);
+        const legacyPending=readPendingTurn(saveId);
+        if(cached.pending)setPendingTurn(cached.pending);
+        else if(!legacyPending||cached.history.some(row=>row.id===legacyPending.idempotencyKey))setPendingTurn(null);
+        const last=cached.history.at(-1);if(last&&last.revision<=next.revision){setReceipt(last.receipt);setNarrative(last.text);}
+        setHistory(previous=>mergeHistory(previous,cached.history.filter(row=>row.receipt.decision.status==='accepted'&&row.revision<=next.revision).map(row=>({receipt:row.receipt,text:row.text,source:'local-cache'}))));
+      }
+    }
+    setCacheReady(local.recoveryDraft===undefined);
+  },[ensureCache,saveId]);
+
+  const refreshLegacy = useCallback(async (restorePresentation = false) => {
     setNotFound(false);
     setSaveNeedsRefresh(true);
     let response: Record<string, unknown>;
@@ -138,21 +190,7 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
     }
     const next = SaveEnvelopeSchema.parse(response.save);
     if (next.saveId !== saveId) throw new Error('INVALID_GAME_RESPONSE');
-    if(!bridge.current) {
-      const session=await gameRequest('/api/auth/session');const account=session.account as {id?:unknown}|undefined;
-      if(typeof account?.id!=='string')throw new Error('INVALID_SESSION');
-      const local=new CloudGameCacheBridge(account.id,saveId);const cached=await local.open();bridge.current=local;
-      setCacheReady(local.recoveryDraft===undefined);setDraftConflict(local.recoveryDraft);setCacheKey(cached.key);setReadingPosition(cached.position);
-      if(restorePresentation){
-        const migrated=cached.draft||readActionDraft(`cloud-${saveId}`);setText(migrated);
-        if(!cached.draft&&migrated)await local.edit(migrated);
-        const legacyPending=readPendingTurn(saveId);
-        if(cached.pending)setPendingTurn(cached.pending);
-        else if(!legacyPending||cached.history.some(row=>row.id===legacyPending.idempotencyKey))setPendingTurn(null);
-        const last=cached.history.at(-1);if(last&&last.revision<=next.revision){setReceipt(last.receipt);setNarrative(last.text);}
-        setHistory(previous=>mergeHistory(previous,cached.history.filter(row=>row.receipt.decision.status==='accepted').map(row=>({receipt:row.receipt,text:row.text,source:'local-cache'}))));
-      }
-    }
+    await restoreCache(next,restorePresentation);
     if(abort.current.signal.aborted)throw new Error('GAME_SESSION_CHANGED');
     setProfile(isCharacterProfile(response.characterProfile) ? response.characterProfile : null);
     // Commit the scene and save together so an ordinary turn keeps its sound and camera.
@@ -204,7 +242,70 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
     setRulesUnavailable(nextRulesUnavailable);
     setSaveNeedsRefresh(false);
     return { save: next, rulesUnavailable: nextRulesUnavailable, suggestionsUnavailable: nextSuggestionsUnavailable } satisfies RefreshOutcome & { save: SaveEnvelope };
-  }, [saveId,gameRequest,refreshNarration]);
+  }, [saveId,gameRequest,refreshNarration,restoreCache]);
+
+  const refresh=useCallback(async(restorePresentation=false)=>{
+    if(!unifiedExperience)return refreshLegacy(restorePresentation);
+    const ticket=experienceCursor.current.begin();
+    setNotFound(false);setSaveNeedsRefresh(true);
+    let incoming:Experience;
+    // Bind the account before the first game read; x-jiuxiao-account prevents
+    // an account switch between auth/session and this response crossing scopes.
+    await ensureCache();
+    if(ticket!==experienceCursor.current.begin())throw Error('GAME_SESSION_CHANGED');
+    try{incoming=readExperience(await gameRequest(`/api/games/${encodeURIComponent(saveId)}/experience`),saveId);}
+    catch(error){
+      if(saveCannotBeRead(error)){
+        experienceCursor.current.invalidate();acceptedExperience.current=null;
+        setSave(null);setProjected(null);setExperience(null);setSuggestions([]);setHistory([]);setNarrative('');setReceipt(null);
+        setNotFound(error instanceof CloudHttpError&&error.code==='NOT_FOUND');
+      }
+      throw error;
+    }
+    const next=incoming.game.save;
+    if(ticket!==experienceCursor.current.begin())throw Error('GAME_SESSION_CHANGED');
+    await restoreCache(next,restorePresentation);
+    if(abort.current.signal.aborted)throw Error('GAME_SESSION_CHANGED');
+    if(!experienceCursor.current.accept(ticket,incoming)){
+      const current=acceptedExperience.current;
+      if(!current)throw Error('GAME_SESSION_CHANGED');
+      if(current.revision<experienceCursor.current.minimumRevision())throw Error('GAME_CHANGED_DURING_READ');
+      setSaveNeedsRefresh(false);
+      return {save:current.game.save,rulesUnavailable:false,suggestionsUnavailable:false};
+    }
+    const previous=acceptedExperience.current;
+    // A late null publication at the same revision cannot erase an already
+    // received text preview. The full original text is retained by mergeHistory.
+    if(previous?.revision===incoming.revision&&previous.integrations&&incoming.integrations){
+      const published=new Map(previous.story.items.map(row=>[row.receipt.idempotencyKey,row]));
+      incoming.story.items=incoming.story.items.map(row=>!row.text&&published.get(row.receipt.idempotencyKey)?.text
+        ?published.get(row.receipt.idempotencyKey)!:row);
+      const retained=new Map(previous.integrations.genesis.memories.map(row=>[row.id,row]));
+      incoming.integrations.genesis.memories=incoming.integrations.genesis.memories.map(row=>
+        !row.textPreview&&retained.get(row.id)?.textPreview?retained.get(row.id)!:row);
+    }
+    acceptedExperience.current=incoming;setExperience(incoming);
+    setProfile(isCharacterProfile(incoming.game.characterProfile)?incoming.game.characterProfile:null);
+    const nextView=sceneActive.current?readView(incoming.view,next.revision,next.schemaVersion===3?next.branchId:'root',next.state.locationId,{
+      saveId:next.saveId,ruleVersion:next.ruleVersion,canonVersion:next.canonVersion,
+      canonArtifactHash:next.schemaVersion===3?next.canonArtifactHash:null,
+    }):null;
+    setProjected(nextView);setSave(next);setScene(incoming.game.scene.location);setInventory(incoming.game.scene.inventory);
+    setHistory(prior=>mergeHistory(prior,incoming.story.items));setNextBefore(incoming.story.nextBefore);setHistoryUnavailable(false);
+    setOpening(incoming.game.opening);
+    if(restorePresentation&&incoming.game.latestReceipt){
+      const prior=incoming.game.latestReceipt;setReceipt(prior);
+      const text=incoming.story.items.find(row=>row.receipt.idempotencyKey===prior.idempotencyKey)?.text;
+      setNarrative(text??'行动已结算，正文可稍后刷新读取。');
+      if(!text)refreshNarration(prior);
+    }
+    const proposals=incoming.integrations?.genesis.opportunities;
+    setSuggestions(proposals?proposals.map(proposal=>({...incoming.actions.find(action=>action.id===proposal.actionId)!,
+      label:proposal.title,sourceRevision:incoming.revision,opportunityId:proposal.id})):
+      incoming.actions.map(action=>({...action,sourceRevision:incoming.revision})));
+    setRulesUnavailable(false);setSaveNeedsRefresh(false);
+    return {save:next,rulesUnavailable:false,suggestionsUnavailable:false};
+  },[saveId,gameRequest,refreshLegacy,refreshNarration,restoreCache,ensureCache]);
 
   useEffect(() => {
     let active = true;
@@ -245,6 +346,7 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
 
   async function sendTurn(request: PendingTurn, requestNarrative: boolean, recovering: boolean) {
     if (!save || busy || sending.current || refreshBusy || save.saveId !== saveId || (!recovering && saveNeedsRefresh)) return;
+    const epoch=experienceCursor.current.begin();
     sending.current = true;
     setPendingTurn(request);
     setBusy(true);
@@ -259,6 +361,7 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
     try {
       if(!bridge.current)throw new Error('GAME_CACHE_UNAVAILABLE');
       await bridge.current.prepare(request);
+      if(epoch!==experienceCursor.current.begin()||abort.current.signal.aborted)throw Error('GAME_SESSION_CHANGED');
       setNotice(recovering ? '正在用原请求编号核对状态回执……' : '正在提交行动并等待服务器回执……');
       let result: Record<string, unknown>;
       try {
@@ -314,6 +417,12 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
         return;
       }
       presentingReceipt.current=nextReceipt.idempotencyKey;
+      if(unifiedExperience&&nextReceipt.decision.status==='accepted'){
+        experienceCursor.current.confirmRevision(nextReceipt.resultingRevision);
+        if(nextReceipt.resultingRevision>(acceptedExperience.current?.revision??-1)){
+          setProjected(null);setSaveNeedsRefresh(true);setShowState(false);
+        }
+      }
       setReceipt(nextReceipt);
       const resultNarrative = result.narrative && typeof result.narrative === 'object'
         ? result.narrative as Record<string, unknown> : undefined;
@@ -327,6 +436,7 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
           : decision.status === 'rejected' ? decision.message
             : narrativePending ? '行动已结算，正文正在生成。' : recovering ? '行动已确认。' : '行动已执行。');
       const local=await bridge.current.finish(request.idempotencyKey,nextReceipt,typeof resultNarrative?.text==='string'?resultNarrative.text:decision.status==='clarify'?decision.question:decision.status==='rejected'?decision.message:'行动已确认。');
+      if(epoch!==experienceCursor.current.begin()||abort.current.signal.aborted)throw Error('GAME_SESSION_CHANGED');
       setPendingTurn(null);
       if(decision.status==='accepted') {
         const received=typeof resultNarrative?.text==='string'?resultNarrative.text:null;
@@ -354,6 +464,7 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
           : '行动回执已收到，但最新存档暂未刷新。请重新读取状态后继续；本次回执仍显示在页面上。');
       }
     } catch {
+      if(epoch!==experienceCursor.current.begin()||abort.current.signal.aborted)return;
       setPendingTurn(request);setFailure({next:'same-request',diagnostic:'GAME_CACHE_UNAVAILABLE'});
       setNotice('本机记录未能确认保存，原请求已保留。请先查询服务端结果，避免重复行动。');
     } finally {
@@ -371,7 +482,7 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
     const request: PendingTurn = {
       text: utterance,
       ...(view && citations.length ? {evidence:citations.filter(c=>view.facts.some(f=>f.id===c.factId))}:{}),
-      expectedRevision: save.revision,
+      expectedRevision: selected?.text.trim()===utterance ? selected.sourceRevision??save.revision : save.revision,
       idempotencyKey: createIdempotencyKey(),
       ...(clarificationOf ? { clarificationOf } : {}),
       ...(selected?.intent && selected.text.trim()===utterance ? {action:selected.intent}:{}),
@@ -382,14 +493,22 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
   async function queryPendingTurn(known?:PendingTurn) {
     const target=known??pendingTurn;
     if(!target||busy||(!known&&refreshBusy))return;
+    const epoch=experienceCursor.current.begin();
     setBusy(true);
     try {
       const result=await gameRequest(`/api/games/${encodeURIComponent(saveId)}/receipts/${target.idempotencyKey}`);
       if(result.status!=='confirmed'||!result.receipt){setNotice('尚未查询到回执，结果仍待核实。可以再次查询，或用原请求编号核对。');return;}
       const confirmed=TurnReceiptSchema.parse(result.receipt);
       if(confirmed.saveId!==saveId||confirmed.idempotencyKey!==target.idempotencyKey)throw new Error('INVALID_RECEIPT');
+      if(unifiedExperience&&confirmed.decision.status==='accepted'){
+        experienceCursor.current.confirmRevision(confirmed.resultingRevision);
+        if(confirmed.resultingRevision>(acceptedExperience.current?.revision??-1)){
+          setProjected(null);setSaveNeedsRefresh(true);setShowState(false);
+        }
+      }
       const local=await bridge.current?.finish(target.idempotencyKey,confirmed,'服务端已确认此行动；原正文将从剧情记录读取。');
       if(!local)throw new Error('GAME_CACHE_UNAVAILABLE');
+      if(epoch!==experienceCursor.current.begin()||abort.current.signal.aborted)throw Error('GAME_SESSION_CHANGED');
       presentingReceipt.current=confirmed.idempotencyKey;
       setReceipt(confirmed);setPendingTurn(null);setText(local.draft);await refresh();setNotice('已从服务端恢复回执；没有重新结算。');
     }catch{setNotice('暂时无法查询，待决请求保持不变。');}finally{setBusy(false);}
@@ -406,12 +525,17 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
     document.getElementById('p2-action-input')?.focus();
   }
   function suggestionButton(item:ActionSuggestion) {
-    return <button type="button" className="story-suggestion" key={item.id}
+    return <button type="button" className="story-suggestion" key={item.id} data-opportunity-id={item.opportunityId} data-source-revision={item.sourceRevision}
       disabled={busy||refreshBusy||saveNeedsRefresh||!!pendingTurn||rulesUnavailable} onClick={()=>chooseSuggestion(item)}>{item.label}</button>;
   }
   async function loadEarlier() {
     if(nextBefore===null||!save)return;
-    try{const result=await gameRequest(`/api/games/${encodeURIComponent(saveId)}/story?before=${nextBefore}`);
+    const epoch=experienceCursor.current.begin();
+    try{
+      const result=unifiedExperience
+        ?readExperience(await gameRequest(`/api/games/${encodeURIComponent(saveId)}/experience?before=${nextBefore}`),saveId).story
+        :await gameRequest(`/api/games/${encodeURIComponent(saveId)}/story?before=${nextBefore}`);
+      if(abort.current.signal.aborted||epoch!==experienceCursor.current.begin())return;
       setHistory(previous=>mergeHistory(previous,parseHistory(result.items,saveId,save.revision)));
       setNextBefore(typeof result.nextBefore==='number'?result.nextBefore:null);
     }catch{setNotice('较早的经历暂时无法读取，请稍后重试。');}
@@ -463,21 +587,29 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
     }
   },[busy]);
   const canAct=cacheReady&&!!save&&!busy&&!refreshBusy&&!saveNeedsRefresh&&!pendingTurn&&!rulesUnavailable;
-  const focusedStory = !!view && mode !== 'du' && history.length > 0;
+  const focusedStory = !experience?.integrations && !!view && mode !== 'du' && history.length > 0;
   const shownHistory = focusedStory ? history.slice(-1) : history;
   const realm=realmStatusFromSave(save);
   const [showRealm,setShowRealm]=useState(false);
   return <GameShell saveId={saveId} readingReady={!!save&&cacheReady&&!refreshBusy} immersive readingScope={cacheKey} readingPosition={readingPosition} onReadingPositionChange={rememberPosition}>
-    {view&&<Suspense fallback={null}><TianguangScene view={view} camera={camera} mode={mode} duration={motionSkipped?0:plan.duration}
+    {view&&!experience?.integrations&&<Suspense fallback={null}><TianguangScene view={view} camera={camera} mode={mode} duration={motionSkipped?0:plan.duration}
       locked={!!manualCamera||!!preference} unlock={()=>{setManualCamera(null);setPreference(null);}} skip={()=>setMotionSkipped(true)}
       setCamera={setManualCamera} setMode={switchMode} add={addCitation} cue={cue} openJourney={()=>setShowState(true)} exit={onBack}/></Suspense>}
     <header className="story-header"><div><span className="eyebrow">{ISOLATED_PLAYTEST?'九霄 · 隔离试玩':'九霄 · 行旅'}</span><h1>{scene}</h1></div>
       {realm&&<RealmPlaque status={realm} onOpen={()=>setShowRealm(true)}/>}
       <div className="story-utilities"><span aria-live="polite">{busy?'正在记录…':pendingTurn?'结果待确认':save?(historyUnavailable?'进度已保存':'经历已保存'):'正在读取…'}</span>
-      <button className="quiet-action" onClick={()=>setShowState(true)}>人物 · 行囊</button><button className="quiet-action" onClick={onBack}>离开此局</button></div>
+      <button className="quiet-action" disabled={unifiedExperience&&saveNeedsRefresh} onClick={()=>setShowState(true)}>人物 · 行囊</button>{unifiedExperience&&<button className="quiet-action" disabled={busy||refreshBusy} onClick={()=>void reloadSave()}>重读当前经历</button>}<button className="quiet-action" onClick={onBack}>离开此局</button></div>
     </header>
     <div className="story-first-workspace" data-testid="p2-cloud-game">
       <div className="story-reading" role="region" tabIndex={0} aria-label="剧情记录">
+        {view&&experience?.integrations&&<IntegratedVisual plan={experience.integrations.visual} scope={cacheKey??saveId}/>}
+        {save&&experience?.integrations&&experience.integrations.genesis.memories.length>0&&<details className="r05-memories" data-testid="r05-memories"><summary>留下的经历</summary>
+          <p className="quiet-note">这些记载来自已经结算的行动；回看不会再次改变世界。</p>
+          {experience.integrations.genesis.memories.map(memory=><article key={memory.id} data-memory-id={memory.id} data-memory-turn={memory.turnId}>
+            <strong>{memory.title}</strong><p>{memory.textPreview||'行动已记下，原文尚未留存。'}{memory.textTruncated?'…':''}</p>
+            <button className="quiet-action" type="button" onClick={()=>document.querySelector(`[data-reading-id="${memory.turnId}"]`)?.scrollIntoView({block:'start'})}>回看这段经历</button>
+          </article>)}
+        </details>}
         {!focusedStory&&nextBefore!==null&&<button className="quiet-action" onClick={()=>void loadEarlier()}>读取更早的经历</button>}
         {save&&!focusedStory&&!!opening.length&&<article className="story-prose" data-reading-id="opening" aria-label="故事开场">{opening.map((line,index)=><p key={index}>{line}</p>)}</article>}
         {save&&shownHistory.map(row=><article ref={row.receipt.idempotencyKey===receipt?.idempotencyKey?resultRegion:undefined} className="story-prose story-history-entry" data-reading-id={row.receipt.idempotencyKey} data-story-revision={row.receipt.resultingRevision} key={row.receipt.idempotencyKey}>

@@ -1,0 +1,58 @@
+{
+  "format": "r05-calibrated-secret-gate-v1",
+  "recordedAt": "2026-12-03T04:21:03.714754+00:00",
+  "status": "PASS",
+  "base": "69b541b66ec24f2b4b36f251f24586e0cab10e47",
+  "fixedOldHead": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+  "fixedCompleteHead": "bce276236d19e9f8c59d787494453f03d760d736",
+  "configSha256": "2bea626c1ac9bb445d75318c0f3a92a77891f05a3226507e57e9e422221c9717",
+  "scannerVersion": "8.30.1",
+  "scannerSha256": "88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509",
+  "originalFindings": {
+    "oldCodeRange": 11,
+    "completeArchiveRange": 105,
+    "publicReceiptUuid": 31,
+    "recomputedFileDigest": 74
+  },
+  "exactExceptionPaths": 12,
+  "exactExceptionTriples": 96,
+  "calibratedFindings": {
+    "oldCodeRange": 0,
+    "completeArchiveRange": 0
+  },
+  "initialControlAttempt": {
+    "status": "FAIL",
+    "originalDetected": 479,
+    "calibratedDetected": 383,
+    "originalBaselineMisses": [
+      "080-different-value"
+    ],
+    "additionalNewMisses": []
+  },
+  "finalControls": {
+    "status": "PASS",
+    "positiveCases": 96,
+    "negativeCases": 384,
+    "originalDetected": 480,
+    "calibratedDetected": 384,
+    "missingNegatives": [],
+    "incorrectPositiveDetections": [],
+    "temporaryRepositoryRemoved": true
+  },
+  "independentReview": {
+    "status": "PASS",
+    "reportSha256": "1ee726814fa1561f1bbece3739c90bb2f72077ea182af764b052ead2fc9c21fe",
+    "reportPath": "/workspace/scratch/914b19e157a8/Nine-cloud-r05/docs/research/transcendence/round-05/evidence/independent/gitleaks-review/review.json",
+    "positiveCases": 96,
+    "negativeCases": 672,
+    "originalFindings": 960,
+    "calibratedFindings": 864,
+    "postCommitRangeScan": "PENDING: independent agent will scan the actual combined commit after configuration/evidence commits"
+  },
+  "scopeLimits": [
+    "Historical FAIL/11 and FAIL/105 remain in their original evidence.",
+    "PASS uses the explicitly hashed calibrated rules; it is not a retrospective PASS for the original rules.",
+    "This report does not cover the commit containing itself or subsequent parent documentation; those are scanned separately.",
+    "No authentication, world-rule, runtime, production or provider permission behavior was changed."
+  ]
+}

@@ -1,0 +1,2983 @@
+{
+  "format": "r05-final-integration-source-snapshot-v1",
+  "capturedAt": "2026-12-03T03:53:20.038647+00:00",
+  "head": "67c6e2951d54ee1227ba8fc3db41b92c28a28710",
+  "worktreeStatus": " M .github/workflows/ci.yml\n M apps/api/package.json\n M apps/api/src/app.ts\n M apps/api/src/index.ts\n M apps/api/src/services/p1-review-rule-approval.test.ts\n M apps/api/src/services/prologue-v11-review-plugin.ts\n M apps/api/src/services/transcendence-r03-identity.test.ts\n M apps/api/src/services/turn-runtime.ts\n M apps/web/src/routes/CloudGame.tsx\n M apps/web/src/tianguang/tianguang.css\n?? apps/api/src/services/experience-provider-pins.ts\n?? apps/api/src/services/experience-providers.ts\n?? apps/api/src/services/transcendence-r05-identity.test.ts\n?? apps/api/src/services/transcendence-r05-identity.ts\n?? apps/web/src/experience-client.test.ts\n?? apps/web/src/experience-client.ts\n?? apps/web/src/test-fixtures/\n?? apps/web/src/tianguang/IntegratedVisual.tsx\n?? docs/research/transcendence/round-05/DECISIONS.md\n?? docs/research/transcendence/round-05/baseline.json\n?? docs/research/transcendence/round-05/evidence/client-review/\n?? scripts/dev/transcendence-r05.mjs\n?? scripts/transcendence-r05-identity-check.mjs\n?? scripts/transcendence-r05-source-digest.mjs\n?? tests/e2e/transcendence-r05.mjs\n",
+  "files": [
+    {
+      "path": "apps/api/dist/app.js",
+      "bytes": 3101,
+      "sha256": "8d6b3c9e08046954f35962172d78912ebc329e35532d16f54398d2b7afff94ce"
+    },
+    {
+      "path": "apps/api/dist/card-import/card-model-provider.js",
+      "bytes": 829,
+      "sha256": "55eff3c76412cf5178bad6a0a2f2d26fec7dcf6b0c06921e9ff8bf033857112a"
+    },
+    {
+      "path": "apps/api/dist/card-import/card-provider-runtime.js",
+      "bytes": 567,
+      "sha256": "099da7770fc57bb75a147c9997205a76f5821cb5de2eb60a82e94e539cabc501"
+    },
+    {
+      "path": "apps/api/dist/card-import/context.js",
+      "bytes": 1937,
+      "sha256": "e91aa0d79139ad2d52a3cdd7ad260c4ec365e2413b33a5cb3407dc307710b890"
+    },
+    {
+      "path": "apps/api/dist/card-import/export.js",
+      "bytes": 2989,
+      "sha256": "da493946a6ad093456491d9e7feb178742eb8f468d24bbdff2e09894c57a94df"
+    },
+    {
+      "path": "apps/api/dist/card-import/history-recall.js",
+      "bytes": 4263,
+      "sha256": "49b7722efcd968b9ec3ded2bb75a885bde9ba56e21c8ff15d95b88ea24fff8f2"
+    },
+    {
+      "path": "apps/api/dist/card-import/host.js",
+      "bytes": 1994,
+      "sha256": "107bd8fc1a175a27a6ce4c1fc274bc572275acc9f5d8034bfb323ecf76a871a9"
+    },
+    {
+      "path": "apps/api/dist/card-import/local-provider.js",
+      "bytes": 9185,
+      "sha256": "cf2fad452ec821a1aa378ab0ae3e0e2bd58c83b1b59581866683e61e42aa02d8"
+    },
+    {
+      "path": "apps/api/dist/card-import/local-runtime.js",
+      "bytes": 3248,
+      "sha256": "17de339c8a1b972f06e12dc949e5205b580eda21d50cd0a9a360ff4d8a97437f"
+    },
+    {
+      "path": "apps/api/dist/card-import/model-access.js",
+      "bytes": 51,
+      "sha256": "1bb571d9af6e8ea5078059bce815da5bab27a9a193dbcb885431b80d48f77493"
+    },
+    {
+      "path": "apps/api/dist/card-import/model-budget.js",
+      "bytes": 2457,
+      "sha256": "f7dd4890e9e6b281ab2a18cf0d6c51f7ab24834c68e6faebdb5e5aa145008ee2"
+    },
+    {
+      "path": "apps/api/dist/card-import/parser.js",
+      "bytes": 6327,
+      "sha256": "7fb2e4aadb2a0ac54c8f3e51216ffd1ac2eff459c79ebb7be8b19ab75fa92f5b"
+    },
+    {
+      "path": "apps/api/dist/card-import/provider-egress.js",
+      "bytes": 3489,
+      "sha256": "01bd66ef3d0b220e2fce34ef5147d147a212f4de1c4d0c48eb866f5d300e5fca"
+    },
+    {
+      "path": "apps/api/dist/card-import/router.js",
+      "bytes": 16316,
+      "sha256": "2d1f67d2878660ac652f97e5d38a30f2da5c56faa5125f0aa1cffb94ca771eea"
+    },
+    {
+      "path": "apps/api/dist/card-import/service.js",
+      "bytes": 50269,
+      "sha256": "bf75bc840f9ce80a6b213c48ee5a6a598f31d991e599c704081d658a08f3b53d"
+    },
+    {
+      "path": "apps/api/dist/card-import/thumbnail-worker.js",
+      "bytes": 738,
+      "sha256": "9b4f4241cb13b2fc8bd8e2859a56c74118e7ac9b2e1265645afc0c5fe974682b"
+    },
+    {
+      "path": "apps/api/dist/card-import/thumbnail.js",
+      "bytes": 6908,
+      "sha256": "6d1abc4ec78d5fb10233658d30535180f6b34d1fdeacb3afaeee19b5ca19069b"
+    },
+    {
+      "path": "apps/api/dist/card-import/worldbook.js",
+      "bytes": 9477,
+      "sha256": "5c6c152506b4c538b2794ebd489e17c20a98b6b2d2c218df8faaff930f861452"
+    },
+    {
+      "path": "apps/api/dist/index.js",
+      "bytes": 12701,
+      "sha256": "1ce6109203cee251846d86229e3d402d1deaaa2652e841e43eb606d63e21e4c9"
+    },
+    {
+      "path": "apps/api/dist/routes/account.js",
+      "bytes": 4441,
+      "sha256": "1c945d4afa1c0fef9dafa01290654374118bc51720a6ebea24156f916fb707ce"
+    },
+    {
+      "path": "apps/api/dist/routes/auth.js",
+      "bytes": 12324,
+      "sha256": "87a90c0a175f8bdbc2b2f57b6bb79d219728cfb028a7eaca69542c537286be00"
+    },
+    {
+      "path": "apps/api/dist/routes/games.js",
+      "bytes": 17871,
+      "sha256": "5450a922eb07b83a18691c57c82fdcd727482209ddfcc7fb421f461e030127b1"
+    },
+    {
+      "path": "apps/api/dist/routes/narrative-publications.js",
+      "bytes": 3122,
+      "sha256": "40c465edd268363338d5217b618e9d9b5638d668d1cceb5856e9fde6c3629085"
+    },
+    {
+      "path": "apps/api/dist/routes/saves.js",
+      "bytes": 9610,
+      "sha256": "6f1e4e655410b857d2d1a104278c63c9c3b789baf9e96602823f733a9f8c68ec"
+    },
+    {
+      "path": "apps/api/dist/routes/supabase-auth.js",
+      "bytes": 4655,
+      "sha256": "6c32a19b327a92cc68341bb7050f0847575cfc433fbe3f51352043aff1e55f1a"
+    },
+    {
+      "path": "apps/api/dist/routes/turn-http.js",
+      "bytes": 1373,
+      "sha256": "ba2893f0c1c08b3c4b8b1f366faf74abb13c491558c76e8b1825571d97b8a293"
+    },
+    {
+      "path": "apps/api/dist/routes/turns.js",
+      "bytes": 2914,
+      "sha256": "8d963705f28b1b01d5b79942e3a72c0f93048b083e52a8ba163789bf9c5dcf81"
+    },
+    {
+      "path": "apps/api/dist/services/account-export.js",
+      "bytes": 4256,
+      "sha256": "7aca5694ca56eb638c4b78fc29120e665d577570e968928fd5688251c306a2cd"
+    },
+    {
+      "path": "apps/api/dist/services/account-lifecycle.js",
+      "bytes": 19838,
+      "sha256": "06c5835c6ab72696bb13bbe849dd7a8efde82813cc422ba64cfe80cece23ea2e"
+    },
+    {
+      "path": "apps/api/dist/services/account-rate-limit.js",
+      "bytes": 1781,
+      "sha256": "47f6fa592a69cc2d34586550f9fc25a8a8c864b437bd048504d30e5306a2ff5f"
+    },
+    {
+      "path": "apps/api/dist/services/account-save-lock.js",
+      "bytes": 447,
+      "sha256": "74d89e0623645f6545826166a3047da7199e430fe881b5c5db0e5e4a8ff90a85"
+    },
+    {
+      "path": "apps/api/dist/services/approved-player-actions.js",
+      "bytes": 3519,
+      "sha256": "a9cf0a559e9460e084ccc8aa706a7def4d869aca3c334d6bd3231488407f8194"
+    },
+    {
+      "path": "apps/api/dist/services/auth-failure.js",
+      "bytes": 1006,
+      "sha256": "9afbd35c1ea6ead02744ff31b9a26b0d284bc055d571061cc6055e0962766d24"
+    },
+    {
+      "path": "apps/api/dist/services/auth-runtime.js",
+      "bytes": 15037,
+      "sha256": "1d4d9818d7636fec869ce8d3886cdc5afa0c6282aa734850e987a15e8c8a6116"
+    },
+    {
+      "path": "apps/api/dist/services/author-rules-gate.js",
+      "bytes": 1200,
+      "sha256": "29b2a18fa06449fe376d45138c17fd940eba41779c366ec19823a4c2f15d6090"
+    },
+    {
+      "path": "apps/api/dist/services/authoritative-game.js",
+      "bytes": 12294,
+      "sha256": "43fdf7070c399b194850468b710cd7bd8ce253f1a28a598292f50f7716dd8576"
+    },
+    {
+      "path": "apps/api/dist/services/cloud-archive-lifecycle.js",
+      "bytes": 5705,
+      "sha256": "0724b7584ccf190a8e43e29dd2d5ec927dcb463322469628eeb27c308a7a6f85"
+    },
+    {
+      "path": "apps/api/dist/services/cloud-save-service.js",
+      "bytes": 5713,
+      "sha256": "220d1395e04ec12fe2c3010008609abb1487f3fd4223569b9ade1339d4c485a7"
+    },
+    {
+      "path": "apps/api/dist/services/data-policy-node.js",
+      "bytes": 474,
+      "sha256": "1723a9f9ad507f2a9a2e2dda022580de004fcef6ddaa41c07b9c436df346844b"
+    },
+    {
+      "path": "apps/api/dist/services/data-policy.js",
+      "bytes": 1468,
+      "sha256": "06b56cc1df1fed5e91a4dd6667c6c90bf97d2f65f001b38ab410f2284587c708"
+    },
+    {
+      "path": "apps/api/dist/services/data-retention.js",
+      "bytes": 2246,
+      "sha256": "c975d2c5b255900c20e47b39bb1f49f1e4b83850e010ac5e126a67d8b402c89f"
+    },
+    {
+      "path": "apps/api/dist/services/email-auth.js",
+      "bytes": 6685,
+      "sha256": "4027472fa324b20926be88724cbfa22b7942539f18392f30e9444cf9bd5ee975"
+    },
+    {
+      "path": "apps/api/dist/services/entitlement-ledger.js",
+      "bytes": 2820,
+      "sha256": "c00e8c5ba1bebf09760e0ce79f4a6b6c47d2d993f2fe034ce9abd1316f4785de"
+    },
+    {
+      "path": "apps/api/dist/services/experience-provider-pins.js",
+      "bytes": 1028,
+      "sha256": "c6653b18705a347432e32515400f9a24fc6671b4ebe6a2097c95b204e6eccf83"
+    },
+    {
+      "path": "apps/api/dist/services/experience-providers.js",
+      "bytes": 3688,
+      "sha256": "d7c67ae7fd53e2414464a3092e52846c196f6c41ef7d295f585d39c0d3b8a0e0"
+    },
+    {
+      "path": "apps/api/dist/services/external-erasure.js",
+      "bytes": 2611,
+      "sha256": "371a0d32396e69cd655bf5b25364910c92ff58803b19afb98c2ceee7de1f0dca"
+    },
+    {
+      "path": "apps/api/dist/services/game-read-snapshot.js",
+      "bytes": 57,
+      "sha256": "312c5053362729626b1e61129fe8d99ca149727bbf7b68f405dd3f734aff73b0"
+    },
+    {
+      "path": "apps/api/dist/services/gameplay-runtime.js",
+      "bytes": 762,
+      "sha256": "ecc8565bedb63675dcd1812dfa49506eb431569eb3c762ba31296f6838dcb242"
+    },
+    {
+      "path": "apps/api/dist/services/narrative-memory-context.js",
+      "bytes": 3968,
+      "sha256": "26717552db22fd521e75001c2c8dadb8f9944ef4ac684238d40bd4742dd0271b"
+    },
+    {
+      "path": "apps/api/dist/services/narrative-outbox-worker.js",
+      "bytes": 3342,
+      "sha256": "c5139a8d3cab3b8fd3f87a7a76895cd2d6dfe11ba493f7c1a60f441ab4c1d3c2"
+    },
+    {
+      "path": "apps/api/dist/services/narrative-ownership-v2.js",
+      "bytes": 3222,
+      "sha256": "c960c37d89434e37d67d204d557591fd5c14abda7e0fdf994f343064795aae41"
+    },
+    {
+      "path": "apps/api/dist/services/narrative-publication-repository.js",
+      "bytes": 32275,
+      "sha256": "34fe69253b8047bacce8a53a5d3d8a9233478bb0367d9487ed90cb6940b912d2"
+    },
+    {
+      "path": "apps/api/dist/services/narrative-scheduler.js",
+      "bytes": 100,
+      "sha256": "bdb66358b30c5de5f59fd79be7017746fe4b7238dbb5405217b92993dec7637f"
+    },
+    {
+      "path": "apps/api/dist/services/narrative-v2-runtime.js",
+      "bytes": 3628,
+      "sha256": "86b1933b0f743535d6c77cf715ae4d1e7bf78906019e26b68922fb1f202a5e44"
+    },
+    {
+      "path": "apps/api/dist/services/npc-memory-recall.js",
+      "bytes": 5906,
+      "sha256": "b9b607fdc691ef0d1f83bd568d6a5e921c43cb87bc0323b1bb4a4af4bfec6d6b"
+    },
+    {
+      "path": "apps/api/dist/services/npc-memory-turn-transaction.js",
+      "bytes": 30778,
+      "sha256": "8513bbdd82d04a775d910b1288a37d6086647922efcd3c821e0502cd01ba7783"
+    },
+    {
+      "path": "apps/api/dist/services/p1-memory-policy.js",
+      "bytes": 6807,
+      "sha256": "3d2376861006eb3665d72ff5ed1aba68264f90d95291fc94a77d62bb670e83ed"
+    },
+    {
+      "path": "apps/api/dist/services/p1-narrative-hints.js",
+      "bytes": 3829,
+      "sha256": "81b39198f5f2ed9f1162d664a099fcac06d2cc5561b89c9f0da9794b078dbdfb"
+    },
+    {
+      "path": "apps/api/dist/services/p1-nlu-runtime.js",
+      "bytes": 12098,
+      "sha256": "e64e72cdd62bf4b30d4ccb71afdea0372e75509dfdfbdf366b285cfc4afdae76"
+    },
+    {
+      "path": "apps/api/dist/services/p1-prologue-plugin.js",
+      "bytes": 10713,
+      "sha256": "836a216fdd1f84ada501c4064c9d747ce0bac6c767f42285c2d94b4e6413fa78"
+    },
+    {
+      "path": "apps/api/dist/services/p1-review-rule-approval.js",
+      "bytes": 3528,
+      "sha256": "91b8132f46ef94d36efdf7a9ef7ccbf8468e591cbec79bf8f39d9aa1b484e291"
+    },
+    {
+      "path": "apps/api/dist/services/p1-review-semantic-gate.js",
+      "bytes": 1002,
+      "sha256": "096e1a391f1a7bbc90df721c34bf3d0f9eba9a07080b98fd461f45c4e30891a9"
+    },
+    {
+      "path": "apps/api/dist/services/p1-rule-semantic-functions.js",
+      "bytes": 4171,
+      "sha256": "305d208ea7190f875413e33522ea108c8f2f52fa6a132b5fad3adf7a2ee0d4a3"
+    },
+    {
+      "path": "apps/api/dist/services/player-experience.js",
+      "bytes": 2988,
+      "sha256": "da089b7da6c5e53075e8a88ea8a759022fa39a7c5b95932d08b4033a5ef48e75"
+    },
+    {
+      "path": "apps/api/dist/services/player-world-view.js",
+      "bytes": 15014,
+      "sha256": "2d6da49e1f243be365ea1e640ed72df31e47b680dfe1e9264c8674044c57054d"
+    },
+    {
+      "path": "apps/api/dist/services/policy-cloud-save-repository.js",
+      "bytes": 722,
+      "sha256": "b24df8f53b96870e2d5d9386afe16e90b8e18a70fb0d2db648a8ca266895077e"
+    },
+    {
+      "path": "apps/api/dist/services/postgres-cloud-save-repository.js",
+      "bytes": 19332,
+      "sha256": "8d5779670170ce978e190d084952620f355b8f942a69e0e07fccdc24e5a6fcfb"
+    },
+    {
+      "path": "apps/api/dist/services/postgres-email-auth.js",
+      "bytes": 18176,
+      "sha256": "7407480606a3456bed4bbf4a1bf990b7e749b42b70f1c33d90a09d967c3cfcfe"
+    },
+    {
+      "path": "apps/api/dist/services/postgres-entitlement-ledger.js",
+      "bytes": 4909,
+      "sha256": "2e295fb5a43e9f2dad893a55be5f23f7ab2fb15169873c50602cda368c0a1442"
+    },
+    {
+      "path": "apps/api/dist/services/postgres-server-turn.js",
+      "bytes": 4968,
+      "sha256": "ebf8e2dd45e5bf07dede1944c5e722ddac491ee63de0de5a57cc0ad96519dbc8"
+    },
+    {
+      "path": "apps/api/dist/services/preview-release-runtime.js",
+      "bytes": 3711,
+      "sha256": "a42f091bbce5578f06d41182fe8aaf1cf8e68a0b4637609bc3b0ae157419dd11"
+    },
+    {
+      "path": "apps/api/dist/services/preview-rule-approval.js",
+      "bytes": 4539,
+      "sha256": "33b3529c805b8c6f99bf5f5c879c027dfd1f21a6fc6aaaf645bc7804c28a408b"
+    },
+    {
+      "path": "apps/api/dist/services/prologue-v11-review-plugin.js",
+      "bytes": 6014,
+      "sha256": "136dd699626c840ea9da7d11d197742f976e279d9e5e1c47b45c978c9cd30254"
+    },
+    {
+      "path": "apps/api/dist/services/prologue-v12-observation.js",
+      "bytes": 2206,
+      "sha256": "549d3794f088f4c1ef797f40faf51b036b3ef9e513382f9a387f6bab26f25886"
+    },
+    {
+      "path": "apps/api/dist/services/prologue-v12-review-plugin.js",
+      "bytes": 13685,
+      "sha256": "fc9363fc3144d6b77c422073f31577624e64365506c774820c0b54a9e39176ba"
+    },
+    {
+      "path": "apps/api/dist/services/provider-narrative.js",
+      "bytes": 1684,
+      "sha256": "2f21fd8057026a0b4c34c94a10831d3845ddab862771d93d5109ffc6294bcd2b"
+    },
+    {
+      "path": "apps/api/dist/services/rule-resolver.js",
+      "bytes": 3865,
+      "sha256": "b3781107e14963c8cdac3029aa927e70f8f1605391ca976a4091c2df796b45c6"
+    },
+    {
+      "path": "apps/api/dist/services/rule-semantic-fingerprint.js",
+      "bytes": 4544,
+      "sha256": "fbe340771f14b8d1140f80d0423c712fddf7e199a04e5cd040dd9c6928b1c1dd"
+    },
+    {
+      "path": "apps/api/dist/services/save-storage-contract.js",
+      "bytes": 815,
+      "sha256": "9bff69284495af5d2111cb73f14bf470bf210a5c5d9ec2cfecfda74c875db733"
+    },
+    {
+      "path": "apps/api/dist/services/server-turn.js",
+      "bytes": 14738,
+      "sha256": "e9d541d4397377976b1ebc9b83b144f58de77fe9e46430a94a6a471aab4d7cf4"
+    },
+    {
+      "path": "apps/api/dist/services/story-archive.js",
+      "bytes": 3882,
+      "sha256": "92e12db066ec92734c51d0ea1fd1ae6f5e068bb1ebb64a238fb5aa1d90c432ad"
+    },
+    {
+      "path": "apps/api/dist/services/supabase-auth.js",
+      "bytes": 33569,
+      "sha256": "2623202db07d925f6190d477912b4d188bd0136eaf36a63faadd37dbec802d13"
+    },
+    {
+      "path": "apps/api/dist/services/tencent-ses-api.js",
+      "bytes": 6836,
+      "sha256": "76eddd9867ec2d0e66683b993c0ad92d64914de5aa3cfef01f239912683d6ea5"
+    },
+    {
+      "path": "apps/api/dist/services/transcendence-r03-identity.js",
+      "bytes": 894,
+      "sha256": "3252826c374e23a6e3a53efd4260bf1ada3e66d3ad3a57d7e69fc5d3b110d687"
+    },
+    {
+      "path": "apps/api/dist/services/transcendence-r05-identity.js",
+      "bytes": 799,
+      "sha256": "993ea1e0f6f71dba449b539725a3069b8e605bffd06ad64db9d081bf32b68c4e"
+    },
+    {
+      "path": "apps/api/dist/services/turn-runtime.js",
+      "bytes": 10636,
+      "sha256": "aab483fe8b1f89c9949a85399e9f9c338910cead3e79ceb7ee1e4a6d250f8a92"
+    },
+    {
+      "path": "apps/api/dist/services/turnstile.js",
+      "bytes": 2063,
+      "sha256": "97d8e92aee7ed302dd01d1523081c52c70cb5a1e932a6bd346697364ad92521f"
+    },
+    {
+      "path": "apps/api/dist/worker.js",
+      "bytes": 9576,
+      "sha256": "50b3ffc6c7af6dbd212b49fcf3990775f4e6ac3514b7420360c3407fd62bdea7"
+    },
+    {
+      "path": "apps/api/package.json",
+      "bytes": 2371,
+      "sha256": "d9107b1116c3dffaa5176afc9132ad6b9cd0687159465f8946301be31134d664"
+    },
+    {
+      "path": "apps/api/src/app.integration.test.ts",
+      "bytes": 1922,
+      "sha256": "0d49bbec9f54bb289e96d13749e7e812875d6ac1739677316698f05bb5204142"
+    },
+    {
+      "path": "apps/api/src/app.ts",
+      "bytes": 4929,
+      "sha256": "5bbe798249602b7d426772e4e322717a017029e9c08990d793471a6feb840679"
+    },
+    {
+      "path": "apps/api/src/card-import/capability.test.ts",
+      "bytes": 1469,
+      "sha256": "7b43e0f7ac2eee0f039c728a3c78dfeeede228a71c35438ce820712aabe19ef5"
+    },
+    {
+      "path": "apps/api/src/card-import/card-import.integration.test.ts",
+      "bytes": 7809,
+      "sha256": "3c876762d0ffc3350e771cba38ac192b6a9662b812c05c5bc4cfcc40137c0ff4"
+    },
+    {
+      "path": "apps/api/src/card-import/card-model-provider.test.ts",
+      "bytes": 2733,
+      "sha256": "3dde411c6c93a72fe43d8e1e60cf0d6f6a8434793e03622ec65e92f6d734c9fe"
+    },
+    {
+      "path": "apps/api/src/card-import/card-model-provider.ts",
+      "bytes": 926,
+      "sha256": "dcc9a23b311b5d4240b0dd9c39068af335fc29032d2143b1755dcfe8f1e565b3"
+    },
+    {
+      "path": "apps/api/src/card-import/card-provider-runtime.ts",
+      "bytes": 620,
+      "sha256": "7de47dc0aee913c3a0528e0e3dfac10fcf210b4ed9342dc9e9db4fd2596488d9"
+    },
+    {
+      "path": "apps/api/src/card-import/commit-recovery.integration.test.ts",
+      "bytes": 5344,
+      "sha256": "5412b29a9c58a23d17c94af3ce360d388b5899a494d67dea5ab554580b7749c3"
+    },
+    {
+      "path": "apps/api/src/card-import/context-service.test.ts",
+      "bytes": 1960,
+      "sha256": "d0c3869cd8c56adbac09df64538ba539d5194b8b0bb070a6adbcbb439326d7c7"
+    },
+    {
+      "path": "apps/api/src/card-import/context.test.ts",
+      "bytes": 2011,
+      "sha256": "9be3d7f64f989f435278598ee9acc0a2c0288368f76cad3699b60725b442a595"
+    },
+    {
+      "path": "apps/api/src/card-import/context.ts",
+      "bytes": 2405,
+      "sha256": "884484ec26a7380dbdec59baf5dce36f9902abff09ecaa6a5f48ecac019ab94f"
+    },
+    {
+      "path": "apps/api/src/card-import/export.test.ts",
+      "bytes": 1293,
+      "sha256": "0e17bc1eb90f7f7b120acee601555046b4bb6517ef4749e8c95d537fcae78bfe"
+    },
+    {
+      "path": "apps/api/src/card-import/export.ts",
+      "bytes": 2514,
+      "sha256": "a9bb741ea84ec0cb47f1612d532f44afbe24239fd9c9586e6835706b9dc8df1f"
+    },
+    {
+      "path": "apps/api/src/card-import/group-instructions.test.ts",
+      "bytes": 7594,
+      "sha256": "7dc29fc38e1eed52c798162b9c92778950467a9a9e86abcf7bf8622c470934ae"
+    },
+    {
+      "path": "apps/api/src/card-import/history-recall.test.ts",
+      "bytes": 1855,
+      "sha256": "3d19aeb8b4c20d8627722d4a2cc57dc12395c8c18aafc8a2fb037048aaed58be"
+    },
+    {
+      "path": "apps/api/src/card-import/history-recall.ts",
+      "bytes": 4700,
+      "sha256": "033a6e20406520df6a1d419d701426027f1ba95742585dd590cf3cfcea2a5bd0"
+    },
+    {
+      "path": "apps/api/src/card-import/host.integration.test.ts",
+      "bytes": 57198,
+      "sha256": "0ca6f0e1adb8a362f2de9743d1f6a4c0106a3175f81823358d32d1ddac4e59b2"
+    },
+    {
+      "path": "apps/api/src/card-import/host.ts",
+      "bytes": 2263,
+      "sha256": "fd4b342d4db8450b9248e1d0c496a2d52c1a0ceea4f643e6a03ac50a48d536ef"
+    },
+    {
+      "path": "apps/api/src/card-import/joint-host.integration.test.ts",
+      "bytes": 6636,
+      "sha256": "4c45ec59dde0680d802b7f6ffbcb26ed4c2ba6914b13ada185fe49044181b0c9"
+    },
+    {
+      "path": "apps/api/src/card-import/local-provider.ts",
+      "bytes": 7935,
+      "sha256": "0ebb4874606cdeaf07793f0ddc9ceb8add92330ffffaa99c32ea63769838d5d5"
+    },
+    {
+      "path": "apps/api/src/card-import/local-runtime.test.ts",
+      "bytes": 2455,
+      "sha256": "e5175b34146a205bc054b68ba6d9924c145acf0bd1775aa8b64a944fb9fcdd5b"
+    },
+    {
+      "path": "apps/api/src/card-import/local-runtime.ts",
+      "bytes": 3144,
+      "sha256": "f3c570a913427d8dfae7fe1fb00ae0e5e7c5d3630aa0a0c7ce3ef66a6a0d297d"
+    },
+    {
+      "path": "apps/api/src/card-import/model-access.ts",
+      "bytes": 709,
+      "sha256": "5bd402b1d13434843828ced61d8e8ae3496b82eefb4ec6a6da69536a224e30fd"
+    },
+    {
+      "path": "apps/api/src/card-import/model-budget.test.ts",
+      "bytes": 4747,
+      "sha256": "927dbc854a33ffda04bfa526adef519195fdde4f0f89a043b39e3f00a43bc4c9"
+    },
+    {
+      "path": "apps/api/src/card-import/model-budget.ts",
+      "bytes": 2449,
+      "sha256": "24547bb604e549dbce2864d9032f9e80dd12dfd97ba0252fb1c78920f9309ce3"
+    },
+    {
+      "path": "apps/api/src/card-import/parser.test.ts",
+      "bytes": 2384,
+      "sha256": "39f6564225b411333f3c72b7ee5a5a0a9099747e4b33094546f510678325d086"
+    },
+    {
+      "path": "apps/api/src/card-import/parser.ts",
+      "bytes": 6091,
+      "sha256": "9fb379d50d5d9af2e845f54b473fb9cc4e9f13096eccde754d9afa78bb5585da"
+    },
+    {
+      "path": "apps/api/src/card-import/provider-egress-pinning.test.ts",
+      "bytes": 1538,
+      "sha256": "7d3d904afd24430d647e4afcfde7d41c3267b7a05d5e2f2b72ce4dd54ed66b8b"
+    },
+    {
+      "path": "apps/api/src/card-import/provider-egress.test.ts",
+      "bytes": 2915,
+      "sha256": "ee68a58ee4e6d3171ebf0e795738c33518e827647a8b95dc619b861ca695b6ae"
+    },
+    {
+      "path": "apps/api/src/card-import/provider-egress.ts",
+      "bytes": 3412,
+      "sha256": "5a27e8f095c6212c61aa7b7ef9f33ca183449d9146b0ad07c9b4a73003364abc"
+    },
+    {
+      "path": "apps/api/src/card-import/router.test.ts",
+      "bytes": 2170,
+      "sha256": "406764b795172c624fb9e04ec2bc8132cb9d9c5f69cc657d58f80baa834bbb00"
+    },
+    {
+      "path": "apps/api/src/card-import/router.ts",
+      "bytes": 15245,
+      "sha256": "a87d48585d150d1512c208a9550304a4dd662a8142b23242c4cb04f4257628c7"
+    },
+    {
+      "path": "apps/api/src/card-import/service.ts",
+      "bytes": 46376,
+      "sha256": "d913f4c09a880c21b9b9ab03636a866127dda2d4f5a0640705339ad82f42dd0f"
+    },
+    {
+      "path": "apps/api/src/card-import/thumbnail-worker.ts",
+      "bytes": 715,
+      "sha256": "c754ad2d333217d3071c52641507d8a48a318274bc9f58539278ba68eabb140e"
+    },
+    {
+      "path": "apps/api/src/card-import/thumbnail.test.ts",
+      "bytes": 5255,
+      "sha256": "963e8a1e6280d4312e5540e87d092b7d7d7d7b151e48f6de6f012895b85e457a"
+    },
+    {
+      "path": "apps/api/src/card-import/thumbnail.ts",
+      "bytes": 6805,
+      "sha256": "dbbc07f885b115e3d26d72a366dd04f107f5a88f46e90e9949c6cf6a71b91ab4"
+    },
+    {
+      "path": "apps/api/src/card-import/worldbook.test.ts",
+      "bytes": 5414,
+      "sha256": "54d5e7d5f077de6308b96bea1e16777cedfbeec82519d4077e8b09bddcb88723"
+    },
+    {
+      "path": "apps/api/src/card-import/worldbook.ts",
+      "bytes": 7886,
+      "sha256": "2913980799ce481de914c55f214c549b5bcf4d117855f7bee8d40dc5edcf2ab0"
+    },
+    {
+      "path": "apps/api/src/index.ts",
+      "bytes": 12607,
+      "sha256": "0ba8a5ee235a5bbd51ecaf829bcce775b17b0400176b7c0e8b923ad086762c9e"
+    },
+    {
+      "path": "apps/api/src/routes/account.test.ts",
+      "bytes": 2493,
+      "sha256": "08ed252c2bd31ac9fbe8a2f954a79838cbc10c0338a2bd0e63a910a804bb6895"
+    },
+    {
+      "path": "apps/api/src/routes/account.ts",
+      "bytes": 3944,
+      "sha256": "cf0fc31924365c66638563d2ff25cd147f885e510221f46a32a011f5fee58e9c"
+    },
+    {
+      "path": "apps/api/src/routes/auth.test.ts",
+      "bytes": 853,
+      "sha256": "191bc7207f9dd5d70fbf9f9d56d2fa3336f6fc4039c99e5e5e9309e45f184f7d"
+    },
+    {
+      "path": "apps/api/src/routes/auth.ts",
+      "bytes": 12523,
+      "sha256": "8cda20a6249cda14ebb02e75cee1d5cd2c044b8565e3b4f3f2c0b27bdd0b49f3"
+    },
+    {
+      "path": "apps/api/src/routes/game-recovery.test.ts",
+      "bytes": 2788,
+      "sha256": "0e3cfb3b00bf7a6d823568b2bdc60603e9670c950eaed136d6ef6e9f16854311"
+    },
+    {
+      "path": "apps/api/src/routes/games-memory-recall.test.ts",
+      "bytes": 6414,
+      "sha256": "b11642f986d1f74d52366b0f5a974efe7f05b41bda9ffb4b12e371e3ceb8c59d"
+    },
+    {
+      "path": "apps/api/src/routes/games.test.ts",
+      "bytes": 4639,
+      "sha256": "34e2fbf1ff5948c780c91e3dd3c42c7f8e4e0a15d272a63b06fbf121c07ea854"
+    },
+    {
+      "path": "apps/api/src/routes/games.ts",
+      "bytes": 16081,
+      "sha256": "7f030792cdb9fa039b9e49b8821a56be7f2345ed4aa58b10e51149f7b6d9b204"
+    },
+    {
+      "path": "apps/api/src/routes/narrative-publications.ts",
+      "bytes": 2767,
+      "sha256": "27cb4028237d375bb582e9566406ca5c7e8384e33930003554efa44a6beeb43d"
+    },
+    {
+      "path": "apps/api/src/routes/player-world-view.test.ts",
+      "bytes": 7331,
+      "sha256": "8b3dfcaca885238ec9a47a31f614b2b45d0133c1cbc371342b23b594a6d2a3e5"
+    },
+    {
+      "path": "apps/api/src/routes/saves.test.ts",
+      "bytes": 9941,
+      "sha256": "64999d2078981f7f768f01671a89b6254f701fc31ffd361c370a3cf1b772d381"
+    },
+    {
+      "path": "apps/api/src/routes/saves.ts",
+      "bytes": 9009,
+      "sha256": "067b6bd14afdb79eb0be034cc7b8e637ed35b4592677d09e7aa233c5eae33450"
+    },
+    {
+      "path": "apps/api/src/routes/supabase-auth.test.ts",
+      "bytes": 3527,
+      "sha256": "8bcdebd57a43e97be64a1d65dd6c5ba00de8ff186d60b41c2e0b0dd5ed5fca6f"
+    },
+    {
+      "path": "apps/api/src/routes/supabase-auth.ts",
+      "bytes": 4421,
+      "sha256": "a06e5dd8ad760cd6d0ee54a978cbef9b4ff094bf13e48f83382d6935b05fedb8"
+    },
+    {
+      "path": "apps/api/src/routes/turn-http.ts",
+      "bytes": 1494,
+      "sha256": "27507c8b45d113c610677c6776bddcf55226be6da248f205a5e5bf2bc8f2d2e8"
+    },
+    {
+      "path": "apps/api/src/routes/turns.test.ts",
+      "bytes": 4660,
+      "sha256": "50a8d16d1ed4cdcb96ef05aaa8e6a83642b04b83d12194b5eccc661b81f2c53a"
+    },
+    {
+      "path": "apps/api/src/routes/turns.ts",
+      "bytes": 2911,
+      "sha256": "58a929fb36f72213dead6b5ff2665baeeb0d142c6d08eb703a442f23153abf03"
+    },
+    {
+      "path": "apps/api/src/services/account-export.ts",
+      "bytes": 3368,
+      "sha256": "6fab17b58143a9fe3d7dd220e7f49c6f300ef6bf2abf89f6e5bc02b0f7f90117"
+    },
+    {
+      "path": "apps/api/src/services/account-lifecycle.integration.test.ts",
+      "bytes": 16469,
+      "sha256": "17eafd29fbd6399be42af10c582f6283af03962d8a5bebad1ab7fdd0351180d9"
+    },
+    {
+      "path": "apps/api/src/services/account-lifecycle.ts",
+      "bytes": 16438,
+      "sha256": "436de3d23a91c9e6a1fa5178240bdcbec5cd48d695a1b9caebf86f169384fce0"
+    },
+    {
+      "path": "apps/api/src/services/account-quota-concurrency.integration.test.ts",
+      "bytes": 11116,
+      "sha256": "f7aa5f8695903e57a23618f0aeed5cdeeb559621564cde3b87f8fb3d3d6abe2b"
+    },
+    {
+      "path": "apps/api/src/services/account-rate-limit.ts",
+      "bytes": 1846,
+      "sha256": "534263e0189991b498e0556970cce2e407bfd8b6098de8d0b3469318203723a3"
+    },
+    {
+      "path": "apps/api/src/services/account-save-lock.ts",
+      "bytes": 489,
+      "sha256": "6fde51856941c7033d87da682aada2918cff582d8fed36aec6f63a1950692ef9"
+    },
+    {
+      "path": "apps/api/src/services/approved-player-actions.ts",
+      "bytes": 3317,
+      "sha256": "efff8f9c348460e0170375700674304c90d814aa22c6c5347359130a5806babe"
+    },
+    {
+      "path": "apps/api/src/services/auth-failure.test.ts",
+      "bytes": 3585,
+      "sha256": "41f71bff337fd977d33e09f46273a4fc14a09b6a3a47f783cbff756825ada5e8"
+    },
+    {
+      "path": "apps/api/src/services/auth-failure.ts",
+      "bytes": 1143,
+      "sha256": "b02897f723630a7bf648ec3fbd01a89d829e4ae87016096fddc97044d680945f"
+    },
+    {
+      "path": "apps/api/src/services/auth-mail.test.ts",
+      "bytes": 2816,
+      "sha256": "c4585e85347c800f986fa06db786fdfae878fc03cf284bc1ea75d7d041952226"
+    },
+    {
+      "path": "apps/api/src/services/auth-runtime.test.ts",
+      "bytes": 1907,
+      "sha256": "e15e19bd2941dd9c011c52d01d9859d8821d14053a7f4ce9e39495d993af12a3"
+    },
+    {
+      "path": "apps/api/src/services/auth-runtime.ts",
+      "bytes": 14315,
+      "sha256": "c6a76977cbb19f5070b1210635993d692d2511e3888fcf6beea823e5cca3c54e"
+    },
+    {
+      "path": "apps/api/src/services/author-rules-gate.ts",
+      "bytes": 1791,
+      "sha256": "b5151e5a5a8ecad00fa75f15bac6e991039bfe17adb089956326b2d6d617cb10"
+    },
+    {
+      "path": "apps/api/src/services/authoritative-game.ts",
+      "bytes": 12297,
+      "sha256": "0cce33d33224639540fe63b0ba8b111ea48dd09d18f68306af99931443887567"
+    },
+    {
+      "path": "apps/api/src/services/cloud-archive-lifecycle.integration.test.ts",
+      "bytes": 4861,
+      "sha256": "2ea1270224c0f8ee01287d0d9f476e052b7fd799c934b4169a9859e199238d6e"
+    },
+    {
+      "path": "apps/api/src/services/cloud-archive-lifecycle.test.ts",
+      "bytes": 757,
+      "sha256": "9aa57c98409f611547ae48a2bd06d11f3117bbdc178a36da882e56a85f6f88f4"
+    },
+    {
+      "path": "apps/api/src/services/cloud-archive-lifecycle.ts",
+      "bytes": 5212,
+      "sha256": "8eacee6bc00f1db90eb0e2f71cbe2d89bbb23e74630c19a1b157402dc87ae2ed"
+    },
+    {
+      "path": "apps/api/src/services/cloud-save-repository.integration.test.ts",
+      "bytes": 12219,
+      "sha256": "603d8b7d0e5c7905dded2f31a6bf7b01309d54b777c30f7691f525e5146321ce"
+    },
+    {
+      "path": "apps/api/src/services/cloud-save-service.test.ts",
+      "bytes": 9178,
+      "sha256": "9cd6ee2ea6a7f7e421e3da82ab373fabc70fbb3b970271cba8caa5d987c98f19"
+    },
+    {
+      "path": "apps/api/src/services/cloud-save-service.ts",
+      "bytes": 6604,
+      "sha256": "0a18b5d5c98760dfedce26e93a158ccd347c3a369d5d91bc6f95a695436efa67"
+    },
+    {
+      "path": "apps/api/src/services/data-policy-node.ts",
+      "bytes": 464,
+      "sha256": "72062d770a9a606bdbb609cf38c90f664dc56675c9c8de50c8c0efbe37490f0d"
+    },
+    {
+      "path": "apps/api/src/services/data-policy.integration.test.ts",
+      "bytes": 3227,
+      "sha256": "8fd6013f855265e0a11de0008ece416364f56693633de8baafb06ed591d459f7"
+    },
+    {
+      "path": "apps/api/src/services/data-policy.test.ts",
+      "bytes": 1314,
+      "sha256": "92eee69380d509e3e5333346b5fbca9adb05bfa8576903af7a0eb3f1b432562c"
+    },
+    {
+      "path": "apps/api/src/services/data-policy.ts",
+      "bytes": 1558,
+      "sha256": "aa140bb965ca3f86ed8fd96b2bb8e0b9fbc200dee62dbaa3ad8121f68ff76045"
+    },
+    {
+      "path": "apps/api/src/services/data-retention.ts",
+      "bytes": 2000,
+      "sha256": "59f2339ff77101847d13c0c4b1954bd903c3c076e91c5786ded3025d5b024eb6"
+    },
+    {
+      "path": "apps/api/src/services/email-auth.integration.test.ts",
+      "bytes": 19019,
+      "sha256": "bdd7c7b8562b49d409a1363620a51f5aee285cd58d54dc2ca8edc28c9e2658cd"
+    },
+    {
+      "path": "apps/api/src/services/email-auth.test.ts",
+      "bytes": 27891,
+      "sha256": "eaf05f8bbcad9dbc946c3c9e2c209ca9bbe237d7676ef1d31a54d39d9bbe0900"
+    },
+    {
+      "path": "apps/api/src/services/email-auth.ts",
+      "bytes": 8239,
+      "sha256": "d9ee44f80a9762cd903087fcefd6f23027c29d1cc4d1e331a235c963cdb2d873"
+    },
+    {
+      "path": "apps/api/src/services/entitlement-ledger.integration.test.ts",
+      "bytes": 5010,
+      "sha256": "4019bcccfdc7d09009d3f8489cdf112eef15f7167f9df4820d7cb4436e12f9ca"
+    },
+    {
+      "path": "apps/api/src/services/entitlement-ledger.test.ts",
+      "bytes": 3233,
+      "sha256": "6a95695f1375c4e9b6aa78f031363a1fba1e5601be6f60738b14190b678dea26"
+    },
+    {
+      "path": "apps/api/src/services/entitlement-ledger.ts",
+      "bytes": 3903,
+      "sha256": "cf7583ef35e1b1ddff43eb514a3facf009bec55239134fb2ee3fa3dc9ada476a"
+    },
+    {
+      "path": "apps/api/src/services/experience-provider-pins.ts",
+      "bytes": 920,
+      "sha256": "08a355048b316d62673c02c004a2b0b635d216cb9cdc9f02cb689e5261c2b071"
+    },
+    {
+      "path": "apps/api/src/services/experience-providers.ts",
+      "bytes": 3868,
+      "sha256": "42a4d24117a279970c6500bcfea9a6b647f354bbcb20796c7dc3cdf538d9aff6"
+    },
+    {
+      "path": "apps/api/src/services/external-erasure.ts",
+      "bytes": 2645,
+      "sha256": "b228ee464934bba0f9a2f3ca19b02d1c3c2ebf8788026e9b83b0ea9bd96499c4"
+    },
+    {
+      "path": "apps/api/src/services/game-read-snapshot.ts",
+      "bytes": 1073,
+      "sha256": "163cfe8d91baac2343ac7f6755581cb0e84c7284e41a260416f21799678c15f3"
+    },
+    {
+      "path": "apps/api/src/services/gameplay-runtime.ts",
+      "bytes": 956,
+      "sha256": "ddff1ec691026dc3ddde5a342df8fe4e9acfb18c2abcdf7f6bea68b6b09409f7"
+    },
+    {
+      "path": "apps/api/src/services/main-integration-lifecycle.integration.test.ts",
+      "bytes": 16641,
+      "sha256": "4be468a243c7414e67f268952f233106902848a9940838d4948e202244264843"
+    },
+    {
+      "path": "apps/api/src/services/narrative-memory-context.test.ts",
+      "bytes": 5342,
+      "sha256": "9b86c29a2f7c81c302d5fe4c7bd2ca20e100a30e74186a8460cff0f7d0339eae"
+    },
+    {
+      "path": "apps/api/src/services/narrative-memory-context.ts",
+      "bytes": 4372,
+      "sha256": "7dd21c6e23a39ad6d91b1fbdb339e075820f4f9189d053c43e78bee3949bd6fa"
+    },
+    {
+      "path": "apps/api/src/services/narrative-outbox-worker.ts",
+      "bytes": 3277,
+      "sha256": "c82e2d191388873d2808d52a475da7f0d078d55d76b614a24f72b287151e91ae"
+    },
+    {
+      "path": "apps/api/src/services/narrative-ownership-v2.ts",
+      "bytes": 3501,
+      "sha256": "2f9ece160e71eb80f3aef24ece8c5ee937bcdbb4a9b47a1173ee1a2f02865857"
+    },
+    {
+      "path": "apps/api/src/services/narrative-publication-repository.ts",
+      "bytes": 32807,
+      "sha256": "f6d159771599e5318c06626687553e27fa62c623f6163279b9bdd496ee7a487a"
+    },
+    {
+      "path": "apps/api/src/services/narrative-publication.integration.test.ts",
+      "bytes": 33913,
+      "sha256": "4184c9311b289c1af6e75c0499a152f6437e2bb53a863177754dad0c3a91c404"
+    },
+    {
+      "path": "apps/api/src/services/narrative-scheduler.test.ts",
+      "bytes": 6329,
+      "sha256": "d7076657e4e04176200f4006624d4e25bc8aa8ba613348213d89d6bf4401022e"
+    },
+    {
+      "path": "apps/api/src/services/narrative-scheduler.ts",
+      "bytes": 53,
+      "sha256": "069c877a1954b1ced1df1bd95b7967645f5bb2ea36d26fd6483f08aee9c866af"
+    },
+    {
+      "path": "apps/api/src/services/narrative-v2-runtime.ts",
+      "bytes": 3659,
+      "sha256": "99b5fb09a03b1ce52826bc597453b3c76d434af176192695705b33a5618ba5bf"
+    },
+    {
+      "path": "apps/api/src/services/npc-memory-recall.test.ts",
+      "bytes": 8284,
+      "sha256": "48ab76ff03e4f14da641c4c65e8fb030a503ed683171138d2fdf3b120dde1836"
+    },
+    {
+      "path": "apps/api/src/services/npc-memory-recall.ts",
+      "bytes": 6628,
+      "sha256": "a494821ec2941564ffb01a086d66e744abdf3aa6b5ede50ad5d6f36c45f9c800"
+    },
+    {
+      "path": "apps/api/src/services/npc-memory-turn-transaction.integration.test.ts",
+      "bytes": 22535,
+      "sha256": "973e3e91b83d91b7f3e56bb8a22b8e758c9d637bb0244e80fe4fec55223be54d"
+    },
+    {
+      "path": "apps/api/src/services/npc-memory-turn-transaction.test.ts",
+      "bytes": 12648,
+      "sha256": "28eef25846a1e0ac52625477768bcce48cd17eb1d2a655063ee554de592bcbaf"
+    },
+    {
+      "path": "apps/api/src/services/npc-memory-turn-transaction.ts",
+      "bytes": 33045,
+      "sha256": "ac7176324291f6acde35f801117b9401b8a3e237d677080d69f0298b564f38df"
+    },
+    {
+      "path": "apps/api/src/services/p1-memory-policy.test.ts",
+      "bytes": 7867,
+      "sha256": "fcd1d4a0449664dbfe6b9926cb126378d58b772d0c3af9b2b97fdc95e9783e0b"
+    },
+    {
+      "path": "apps/api/src/services/p1-memory-policy.ts",
+      "bytes": 6855,
+      "sha256": "82984d77000311cc5ea134607276694f02ad3bc4822938761b1a930014eaab81"
+    },
+    {
+      "path": "apps/api/src/services/p1-narrative-hints.test.ts",
+      "bytes": 5067,
+      "sha256": "d588ca041ae7085aadcd2b1ecb37898f7638e9e3ad0065c34523fe47598bd5a7"
+    },
+    {
+      "path": "apps/api/src/services/p1-narrative-hints.ts",
+      "bytes": 4048,
+      "sha256": "60a774390f82b50c85bb4e1305c668e2f8586160c192de83f0d72335c53430e2"
+    },
+    {
+      "path": "apps/api/src/services/p1-nlu-runtime.test.ts",
+      "bytes": 7657,
+      "sha256": "126561a8447ff95b29c98a45f9a7cba6d80a4a955a1655a80def77513bee7cf3"
+    },
+    {
+      "path": "apps/api/src/services/p1-nlu-runtime.ts",
+      "bytes": 13060,
+      "sha256": "836e7acb5ac651f4f3947a4d86e72f82b6619c45fc4c679d17d4f0ea735d4a43"
+    },
+    {
+      "path": "apps/api/src/services/p1-prologue-plugin.ts",
+      "bytes": 10904,
+      "sha256": "e3d1fc56643e644841c3aa929a8ef95f24239242da77db1b3e2ad09aa25b2637"
+    },
+    {
+      "path": "apps/api/src/services/p1-review-rule-approval.test.ts",
+      "bytes": 5710,
+      "sha256": "b500d1a73760c7645d83ceba5eb2b1b4e99316bea1a282ae54b1a72c1205592e"
+    },
+    {
+      "path": "apps/api/src/services/p1-review-rule-approval.ts",
+      "bytes": 3532,
+      "sha256": "025eeff4f95e26ea9be8115f0f6027a2f065f87c4470a032edd97f2772cab65e"
+    },
+    {
+      "path": "apps/api/src/services/p1-review-semantic-gate.ts",
+      "bytes": 1592,
+      "sha256": "f14b4db5c79dd0bd1d5ae4dbaf277e77970175598833f8f7743e6276ebf8e55c"
+    },
+    {
+      "path": "apps/api/src/services/p1-rule-semantic-functions.ts",
+      "bytes": 5150,
+      "sha256": "b64d39a09fabffe0bf817721d612254f8ec48b3cc078d164651be659d4715b8a"
+    },
+    {
+      "path": "apps/api/src/services/p1-writing-gates.test.ts",
+      "bytes": 3813,
+      "sha256": "e967b133cc950bffca3368064def94da154b2f9e61ae653022153ad761fa404f"
+    },
+    {
+      "path": "apps/api/src/services/p3-guest-supabase.integration.test.ts",
+      "bytes": 9769,
+      "sha256": "201ffc94f0e5fadb5129479e0f59c8a335f2c1ecf5d6a0a7fb5d2aaa00e0952c"
+    },
+    {
+      "path": "apps/api/src/services/player-experience.integration.test.ts",
+      "bytes": 12716,
+      "sha256": "c7f18e7192b262def77a4691c63dc1bf44e2f616c7ba06b6a6cf3803957a36f6"
+    },
+    {
+      "path": "apps/api/src/services/player-experience.ts",
+      "bytes": 3262,
+      "sha256": "a0474d7dd886ec87c4556fdeefae68b357342f9a3caeb001a67382ee2111cbd8"
+    },
+    {
+      "path": "apps/api/src/services/player-world-view-r02.test.ts",
+      "bytes": 10199,
+      "sha256": "5292c8b7344dc16da5a7297a5fb4187a89a6bf3adbf2d4e6a74d3c4a293eb937"
+    },
+    {
+      "path": "apps/api/src/services/player-world-view.ts",
+      "bytes": 15309,
+      "sha256": "835b21414c35842ef9c4094a298a10da16840fa6e3206ab297223b222fdf4b14"
+    },
+    {
+      "path": "apps/api/src/services/policy-cloud-save-repository.ts",
+      "bytes": 992,
+      "sha256": "6a85276eb799a188a4587020513d69edd527833ac1c93c69fdc2807e08c262d3"
+    },
+    {
+      "path": "apps/api/src/services/postgres-cloud-save-repository.ts",
+      "bytes": 20096,
+      "sha256": "631edfeb1515373b0ac57cac88921b7a82268db6832e586af0acc2bbd8b11730"
+    },
+    {
+      "path": "apps/api/src/services/postgres-email-auth.ts",
+      "bytes": 16760,
+      "sha256": "ce327b3f5f8fb5df9e89d820bf0a56cae45703314e5e0608f4c8f65d30e68973"
+    },
+    {
+      "path": "apps/api/src/services/postgres-entitlement-ledger.ts",
+      "bytes": 5359,
+      "sha256": "06d1151c7045fcea16fb59152053ac83ef3c0b354452ce4d8d43dd37c6ff5d7d"
+    },
+    {
+      "path": "apps/api/src/services/postgres-server-turn.ts",
+      "bytes": 5041,
+      "sha256": "bf3f3f7b08a733a5bec2d45667f48a02cf03327cadc1f3d2f0f494794a9b6d6e"
+    },
+    {
+      "path": "apps/api/src/services/preview-release-runtime.ts",
+      "bytes": 3716,
+      "sha256": "8c0a257c1e09df6d0e02029c638908837cae60894edb2ba764dfde77eea8fa81"
+    },
+    {
+      "path": "apps/api/src/services/preview-rule-approval.test.ts",
+      "bytes": 3969,
+      "sha256": "bb025f6f8716a4f45581ce69e93a842570b6ce841f591170c48c77376dab4beb"
+    },
+    {
+      "path": "apps/api/src/services/preview-rule-approval.ts",
+      "bytes": 5068,
+      "sha256": "8c0a3a16ed91b58c60133c61821f612f92594de0cde48d9db2c7543086df1d07"
+    },
+    {
+      "path": "apps/api/src/services/prologue-v11-review-plugin.test.ts",
+      "bytes": 6967,
+      "sha256": "1a0cdba534a80e37db21446d82060e453c0793c801394b5c8c38de12c85ea28e"
+    },
+    {
+      "path": "apps/api/src/services/prologue-v11-review-plugin.ts",
+      "bytes": 5684,
+      "sha256": "4522dad87e6daf0134862a211d83c2f510c6e3e1078ab990a700d21caa81053f"
+    },
+    {
+      "path": "apps/api/src/services/prologue-v12-independent.test.ts",
+      "bytes": 18994,
+      "sha256": "24e4ce2a3d449cd13628dade8b36ee7acfc6f86b9163251810304af1704aefba"
+    },
+    {
+      "path": "apps/api/src/services/prologue-v12-observation.ts",
+      "bytes": 2473,
+      "sha256": "124b33c0acb4e7b26a7334ad54e6c89d9d12ef352b9efa5965654a3b12042751"
+    },
+    {
+      "path": "apps/api/src/services/prologue-v12-review-plugin.test.ts",
+      "bytes": 23006,
+      "sha256": "8801f0786f2e0c41e7c8b5c744b3a8125e786adcc50929e664de89aa1f6625ef"
+    },
+    {
+      "path": "apps/api/src/services/prologue-v12-review-plugin.ts",
+      "bytes": 13331,
+      "sha256": "4783265fe8a7d5bf2f8d8d32d363eb911a6676701cfb5e3db7551d73348a56fe"
+    },
+    {
+      "path": "apps/api/src/services/provider-golden.test.ts",
+      "bytes": 2225,
+      "sha256": "edee8de5b4cfc42f42f55b300f69512fd284c9acf30c6a6b2a55da159d81add5"
+    },
+    {
+      "path": "apps/api/src/services/provider-narrative.test.ts",
+      "bytes": 4977,
+      "sha256": "9c9d77f517c85147f89d13aa83c08d172434515eb6d5e948c079b10101bca2a0"
+    },
+    {
+      "path": "apps/api/src/services/provider-narrative.ts",
+      "bytes": 1611,
+      "sha256": "5dbc4cfe75519327e87c5086844ff1e1a9cc776728acb252eb52252506a962dd"
+    },
+    {
+      "path": "apps/api/src/services/provider-transport-boundary.test.ts",
+      "bytes": 1324,
+      "sha256": "dd984ba9187ff88828fec0902d2e565e481c702cbb28a59195e8221a61985dd6"
+    },
+    {
+      "path": "apps/api/src/services/rule-resolver.test.ts",
+      "bytes": 5717,
+      "sha256": "24e44aba39c5146c1cfeeaac0169cb1400b27eb8686071d1b5d97842788d1dfb"
+    },
+    {
+      "path": "apps/api/src/services/rule-resolver.ts",
+      "bytes": 4367,
+      "sha256": "502ebf2260788a24141effc4b4613ec85938064c5b913e1c15318a48167a6712"
+    },
+    {
+      "path": "apps/api/src/services/rule-semantic-fingerprint.test.ts",
+      "bytes": 12050,
+      "sha256": "2cdebf2de5b6e16a7733aa6293b6f58ba242c71e6b225cc4200354ad661355dd"
+    },
+    {
+      "path": "apps/api/src/services/rule-semantic-fingerprint.ts",
+      "bytes": 4553,
+      "sha256": "8e5793ccd50540d3270dc5ee89365e5beada116bf245911a210618a7ea989720"
+    },
+    {
+      "path": "apps/api/src/services/runtime-controls.integration.test.ts",
+      "bytes": 2390,
+      "sha256": "343229e25acc58fb914566f5f191fd0e94b02a11e481e2beb5f926988421e00e"
+    },
+    {
+      "path": "apps/api/src/services/save-storage-contract.ts",
+      "bytes": 875,
+      "sha256": "f5c29dd49ee4057cbb93ecfe5a47523d443078fc1c7831683c211616ec6aa5b4"
+    },
+    {
+      "path": "apps/api/src/services/server-turn.integration.test.ts",
+      "bytes": 27207,
+      "sha256": "b528748f16a8e6ca78558c09217fcdbc645c8d3d615d5fd200ca197e9d8ad1bd"
+    },
+    {
+      "path": "apps/api/src/services/server-turn.test.ts",
+      "bytes": 22807,
+      "sha256": "b8b8eb2a819ea79d84976f087903e06c4940a2ee694548d579a7ecf6e6c806c2"
+    },
+    {
+      "path": "apps/api/src/services/server-turn.ts",
+      "bytes": 16020,
+      "sha256": "29a2de0396ffced3cffdb851a23395226522170f147731ff8944aa5d2662fffe"
+    },
+    {
+      "path": "apps/api/src/services/story-archive.integration.test.ts",
+      "bytes": 7025,
+      "sha256": "68c97373d90ee32b0dd7ded8c482c04f1a22648a67b917021e5e1ca25ede7c1b"
+    },
+    {
+      "path": "apps/api/src/services/story-archive.ts",
+      "bytes": 3891,
+      "sha256": "0b8b3ad0e6f797d7547c2c07dc5e8c5cd0c3a44cb8c6783f501306e05307c5be"
+    },
+    {
+      "path": "apps/api/src/services/supabase-auth.integration.test.ts",
+      "bytes": 5456,
+      "sha256": "e145fff3faf314b7a5dfc71442c2631505c973bbde1e08d79e0e25bf8180427e"
+    },
+    {
+      "path": "apps/api/src/services/supabase-auth.test.ts",
+      "bytes": 10982,
+      "sha256": "caf8634554ece3a34640de8c0d18f2f6ce0779d9240465332181904a3c681503"
+    },
+    {
+      "path": "apps/api/src/services/supabase-auth.ts",
+      "bytes": 32479,
+      "sha256": "689ebe6154a580f7c0b6c7ab80b64deeaffa0a0119cd0d2c66285c3b64da482f"
+    },
+    {
+      "path": "apps/api/src/services/tencent-ses-api.test.ts",
+      "bytes": 2723,
+      "sha256": "16dd59606aaa00d47711ba98a353c1368d545023bd24dbd6b973c57a3857acc4"
+    },
+    {
+      "path": "apps/api/src/services/tencent-ses-api.ts",
+      "bytes": 7468,
+      "sha256": "96efc2aa7115aff5406ce414ecbef5a361a529d1fc527a9096e267f2381c12c9"
+    },
+    {
+      "path": "apps/api/src/services/transcendence-r03-identity.test.ts",
+      "bytes": 3943,
+      "sha256": "6abe5290366b54cb7c2ee88a29a9887db596406a854119c69fa8e9adc225dd15"
+    },
+    {
+      "path": "apps/api/src/services/transcendence-r03-identity.ts",
+      "bytes": 937,
+      "sha256": "c3339ae80cf3dcde95092d8ccac56201d40703682a144444f0bbf915601758e7"
+    },
+    {
+      "path": "apps/api/src/services/transcendence-r05-identity.test.ts",
+      "bytes": 4027,
+      "sha256": "4f51be05ae41439c9e691d34a0a03920356368fcc0761dc829638e0ad2a06aa3"
+    },
+    {
+      "path": "apps/api/src/services/transcendence-r05-identity.ts",
+      "bytes": 841,
+      "sha256": "8e75ce9d3d7063a197f6001fdd16d466a059f7df35329a728576de1fb35024be"
+    },
+    {
+      "path": "apps/api/src/services/turn-runtime.test.ts",
+      "bytes": 7503,
+      "sha256": "1d20561c20b49944af1a856311f2c48dfd1b61e9afe1617f824e969197656b15"
+    },
+    {
+      "path": "apps/api/src/services/turn-runtime.ts",
+      "bytes": 11193,
+      "sha256": "7e514d3e574d1f7882cc01960e504084fee3c92281a3f283ca9015bb408439bc"
+    },
+    {
+      "path": "apps/api/src/services/turnstile.test.ts",
+      "bytes": 3251,
+      "sha256": "d2c565b8749ee62e6a06aba381b3c0c0c221270c466b2ec71d4f8bd25b676182"
+    },
+    {
+      "path": "apps/api/src/services/turnstile.ts",
+      "bytes": 1973,
+      "sha256": "a73d0ce593998b23c181cdf3bcf7eb10617cc522a1c369afe4d83b2a9129ae88"
+    },
+    {
+      "path": "apps/api/src/worker-configuration.d.ts",
+      "bytes": 623201,
+      "sha256": "349a76452453ca3a2210b9566691ccc03a50f2544526baaeeed1b038922ba913"
+    },
+    {
+      "path": "apps/api/src/worker.ts",
+      "bytes": 10651,
+      "sha256": "f4852f2005e901c07a6f8c99894d852c87f78e78b267ff04a6f4854f1592aae7"
+    },
+    {
+      "path": "packages/content/dist/canon-artifact.d.ts",
+      "bytes": 307,
+      "sha256": "e4c3a5c11eafb315341115175ba03786998274834672b96c347fc6a494ce49d9"
+    },
+    {
+      "path": "packages/content/dist/canon-artifact.js",
+      "bytes": 525,
+      "sha256": "545b3a961d3beb356754f512c3c3a36b1f542f62941ff56ed4ee54a8940b87a8"
+    },
+    {
+      "path": "packages/content/dist/canon-artifact.js.map",
+      "bytes": 456,
+      "sha256": "8ed770412ba15719731a4450590325784e15e7fc00d671a9fa4ee7b1b3ce0703"
+    },
+    {
+      "path": "packages/content/dist/canon-receipts.json",
+      "bytes": 26305,
+      "sha256": "140ed1ce53b940a476972578e9af744c5d654a41a29f9d2a7b03f2a7b7c83353"
+    },
+    {
+      "path": "packages/content/dist/canon-runtime-v1.1-candidate.json",
+      "bytes": 242407,
+      "sha256": "85aac1f0d1df741389878f63481e0d3aa943bb33404f5d900d539fc1773a2742"
+    },
+    {
+      "path": "packages/content/dist/canon-runtime.json",
+      "bytes": 243158,
+      "sha256": "f8cbacbe393a8722c6cd465b27d55768dd499e11e640db35b577fba1932e0b7c"
+    },
+    {
+      "path": "packages/content/dist/canon.registry.json",
+      "bytes": 335179,
+      "sha256": "dc756676c3584667b81af5a461b1e8d151c7038bd49fd50d42340fcd2e0c6d80"
+    },
+    {
+      "path": "packages/content/dist/index.d.ts",
+      "bytes": 191,
+      "sha256": "b46be0f4e70c868ea0910abc2904270d614403c4929e800547429f16e8a8c277"
+    },
+    {
+      "path": "packages/content/dist/index.js",
+      "bytes": 224,
+      "sha256": "870bb9f05b82de1eaadf39b8fd97498360420cd1dfd6aabc3ba1ae06b0b6c35a"
+    },
+    {
+      "path": "packages/content/dist/index.js.map",
+      "bytes": 215,
+      "sha256": "b3bd66df0686226c03d4a526da25624bfee639a4d29af85e3dcd4cfe5797462b"
+    },
+    {
+      "path": "packages/content/dist/p1-review-candidate.d.ts",
+      "bytes": 243,
+      "sha256": "d50a57870bec999721fafc02b7f70025ea6c4206aa85632054411b5aa024281d"
+    },
+    {
+      "path": "packages/content/dist/p1-review-candidate.js",
+      "bytes": 290,
+      "sha256": "8c2552e79da951df280be2fb2ed2d7d221ad24d3a4c774c3224363d9cecd6c99"
+    },
+    {
+      "path": "packages/content/dist/p1-review-candidate.js.map",
+      "bytes": 231,
+      "sha256": "58a9d76a5e0c47f4dab4070e0668ab2b936065cfe5422669910e715f0a5becb4"
+    },
+    {
+      "path": "packages/content/dist/prologue/prologue-v1.d.ts",
+      "bytes": 11834,
+      "sha256": "28ce4bcbcf7e3ba07cfec136a91edea4bafa0b3a2422c109e3b7352c185ef770"
+    },
+    {
+      "path": "packages/content/dist/prologue/prologue-v1.js",
+      "bytes": 14278,
+      "sha256": "470cdac4f38e12fd6ba9abd5e5241e52f749ae65a404d2a81882d3ce5854c8f6"
+    },
+    {
+      "path": "packages/content/dist/prologue/prologue-v1.js.map",
+      "bytes": 7368,
+      "sha256": "12823c212bf61e3b13f1db2c1086a66162ffc4a9e65d71389b65e9643584b040"
+    },
+    {
+      "path": "packages/content/dist/prologue/prologue-v1.rulebook-candidate.d.ts",
+      "bytes": 5756,
+      "sha256": "68e137668f580a6ae07501a937e9a80402b751fd78246743ac74940edaed4a94"
+    },
+    {
+      "path": "packages/content/dist/prologue/prologue-v1.rulebook-candidate.js",
+      "bytes": 4806,
+      "sha256": "058d3dcf40c577da4fa7277a3bebad1f422699e346220a643a73131fca825913"
+    },
+    {
+      "path": "packages/content/dist/prologue/prologue-v1.rulebook-candidate.js.map",
+      "bytes": 3144,
+      "sha256": "8fb83b442b975c5d72e529d35159e58e644e9b5e6a8dce2be81dfeb57c4c3b23"
+    },
+    {
+      "path": "packages/content/dist/prologue/prologue-v1.test.d.ts",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "packages/content/dist/prologue/prologue-v1.test.js",
+      "bytes": 7324,
+      "sha256": "65b2f24eef8731de8800fb1d83f7e6a149b8800ec58f9a04a507631c700837c4"
+    },
+    {
+      "path": "packages/content/dist/prologue/prologue-v1.test.js.map",
+      "bytes": 6644,
+      "sha256": "4c6fdba787f8a54431ec22482e9ff4b7556c00325c64651bf60b5b83983dd6ef"
+    },
+    {
+      "path": "packages/content/dist/prologue-v11.d.ts",
+      "bytes": 39603,
+      "sha256": "7253e1834012e145bf40a3b9cdf62bf6ce50079f6a911d11023e4fd5ef7f8a54"
+    },
+    {
+      "path": "packages/content/dist/prologue-v11.js",
+      "bytes": 1129,
+      "sha256": "3476db8ef6b72b185d73e291cde2c69acda75a8617bebdf04a2671909b05b3b8"
+    },
+    {
+      "path": "packages/content/dist/prologue-v11.js.map",
+      "bytes": 1167,
+      "sha256": "caafb60bdcf36a8e6b442a48e3756e6b7ca29fbdd7482ba0e7b1f4a5cb8a6e5e"
+    },
+    {
+      "path": "packages/content/dist/prologue-v12.d.ts",
+      "bytes": 6713,
+      "sha256": "e101368f8f92f7e26ed4d99ad18eec2893bf7b5a37b9b270a893842428d791ab"
+    },
+    {
+      "path": "packages/content/dist/prologue-v12.js",
+      "bytes": 1571,
+      "sha256": "23fde2e2078ece1f6f056dbaac2d90305992d2d8016de20ccfc9bce7fa401522"
+    },
+    {
+      "path": "packages/content/dist/prologue-v12.js.map",
+      "bytes": 1097,
+      "sha256": "29fecaba8f3e357baa4a9ccf4281f80335a1b62e78f595cb208e97c05833a633"
+    },
+    {
+      "path": "packages/content/dist/realm-order.d.ts",
+      "bytes": 252,
+      "sha256": "f3563eaeb1b89438f2962fc2073ec6ec00cd0b24ceb00e2b7d290abe87f3d084"
+    },
+    {
+      "path": "packages/content/dist/realm-order.js",
+      "bytes": 282,
+      "sha256": "271f7f1409499b10b14bcf2acf12af14a48383569f8ff3f5fbc03212b45fbbc4"
+    },
+    {
+      "path": "packages/content/dist/realm-order.js.map",
+      "bytes": 258,
+      "sha256": "f88a6fa44c465031b408b49887dd15ff31e54672920dfa5bdeb21d8d2710b419"
+    },
+    {
+      "path": "packages/content/dist/rules/prologue-v1.constants.d.ts",
+      "bytes": 6347,
+      "sha256": "075daafb4908bf76d5f2ed507adc426ac5aa61d21b224e7114f47d99e90a309a"
+    },
+    {
+      "path": "packages/content/dist/rules/prologue-v1.constants.js",
+      "bytes": 5758,
+      "sha256": "d75889c7964cf2e20956f4fd8ef06c6b252866ba4b3b5fcccad27052ae64811b"
+    },
+    {
+      "path": "packages/content/dist/rules/prologue-v1.constants.js.map",
+      "bytes": 2867,
+      "sha256": "ba8bfd5265e93b77720b98d2a14dd6d2ca8409e56614754f8d150a72837f9512"
+    },
+    {
+      "path": "packages/content/dist/rules/prologue-v1.constants.test.d.ts",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "packages/content/dist/rules/prologue-v1.constants.test.js",
+      "bytes": 1815,
+      "sha256": "ce0767e0a5a05cab4f4220ad8ed2a4170da08287988ce965f616f6bc82f1dfb2"
+    },
+    {
+      "path": "packages/content/dist/rules/prologue-v1.constants.test.js.map",
+      "bytes": 1726,
+      "sha256": "1caeda43a6a40d7453efcbb3960240ddc3713b68bc1791e46aa4f4e568a62fe6"
+    },
+    {
+      "path": "packages/content/dist/scenes/manifest.d.ts",
+      "bytes": 2314,
+      "sha256": "7383392e7e36428ad02f1d6afc686b88d1a36f82f8be149aa4a1e5f6773a56d1"
+    },
+    {
+      "path": "packages/content/dist/scenes/manifest.js",
+      "bytes": 2272,
+      "sha256": "a190602334cbe5f05bb6e242e89412aac9fa289473f958255b5e2f53dcd064f3"
+    },
+    {
+      "path": "packages/content/dist/scenes/manifest.js.map",
+      "bytes": 1445,
+      "sha256": "2c93feb08204481e00c587e5b49874edbae7e14febf23508412917e79fdf5a10"
+    },
+    {
+      "path": "packages/content/dist/scenes/manifest.test.d.ts",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "packages/content/dist/scenes/manifest.test.js",
+      "bytes": 1027,
+      "sha256": "d6d362d9b8c5bff4e202c619301ae63de473d3366cb1f9ad60ebe037483d7650"
+    },
+    {
+      "path": "packages/content/dist/scenes/manifest.test.js.map",
+      "bytes": 1179,
+      "sha256": "ecee9d03000f4d329ee430102984922cd276d8d7cbbcad1f727298ce358735e4"
+    },
+    {
+      "path": "packages/content/dist/source-register.d.ts",
+      "bytes": 467,
+      "sha256": "b14f75706ec707c48bbb0184e62a1de41723c7f4abc774ed70a8c1311ad944f6"
+    },
+    {
+      "path": "packages/content/dist/source-register.js",
+      "bytes": 832,
+      "sha256": "6536bfb9f013bc5054a8336a2470c394a90dada59c8e3325b5f6a48abf74ef76"
+    },
+    {
+      "path": "packages/content/dist/source-register.js.map",
+      "bytes": 1102,
+      "sha256": "340da6b7f9488bed05543d74ccf3c3b511162060f077533540a5bda4e9d609fa"
+    },
+    {
+      "path": "packages/content/dist/worldbook-publisher.d.ts",
+      "bytes": 1409,
+      "sha256": "97aa9f68949b32246f08dda87853ff8580b836ed25bc27f7b0ea86920a8398fd"
+    },
+    {
+      "path": "packages/content/dist/worldbook-publisher.js",
+      "bytes": 2987,
+      "sha256": "07bd5495adeebf0927f479c2ce8b02fceac209ec0965dda30ff5a7d3ef72d675"
+    },
+    {
+      "path": "packages/content/dist/worldbook-publisher.js.map",
+      "bytes": 2896,
+      "sha256": "3ba0d18350967ebc62933ee57e4f7296c2128bcff13641a57a29693087694af5"
+    },
+    {
+      "path": "packages/content/dist/worldbook-publisher.test.d.ts",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "packages/content/dist/worldbook-publisher.test.js",
+      "bytes": 3010,
+      "sha256": "dfa4546d5186a123adcd4c7a7b0ca88beb2207631ae137217dcc81f48066c983"
+    },
+    {
+      "path": "packages/content/dist/worldbook-publisher.test.js.map",
+      "bytes": 3299,
+      "sha256": "62d849d51744dde51d56cc44b4ec52371cbe134139018c0fbb0f4a736ec78416"
+    },
+    {
+      "path": "packages/content/dist/worldbook.d.ts",
+      "bytes": 1104,
+      "sha256": "5dba38a1d0fc7e2bd950b1872cef4610a6a46b91a2f420a5e3e0a6b94ab43d30"
+    },
+    {
+      "path": "packages/content/dist/worldbook.js",
+      "bytes": 3630,
+      "sha256": "4a84eca891bf3762d3684773684922a012f220e0a184c6e25c21c4c24b5ccaf2"
+    },
+    {
+      "path": "packages/content/dist/worldbook.js.map",
+      "bytes": 4003,
+      "sha256": "743564f4bde4b30d0d916e7818625b8f740070540bc4041b0f2a172606f26f90"
+    },
+    {
+      "path": "packages/content/dist/worldbook.test.d.ts",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "packages/content/dist/worldbook.test.js",
+      "bytes": 5087,
+      "sha256": "2daf8b265a83652ce4f71c902d5877200cad1fe88e273750f5fef2da9ed5119f"
+    },
+    {
+      "path": "packages/content/dist/worldbook.test.js.map",
+      "bytes": 4769,
+      "sha256": "7b4b16996173892ecfaa102571f0dd4ac68abf48a2e62d9597266641d107101d"
+    },
+    {
+      "path": "packages/content/src/canon-artifact.ts",
+      "bytes": 501,
+      "sha256": "dfe5cbdf92f1bd7b7c31e565e173188ebfcb543f2fc3c6fe4e2f70cf701b4d26"
+    },
+    {
+      "path": "packages/content/src/canon-receipts.json",
+      "bytes": 22020,
+      "sha256": "9b47fd7db0ac756437f4658afb02c5ad0040b08fcdccb92092da90b333330e60"
+    },
+    {
+      "path": "packages/content/src/canon-receipts.test.mjs",
+      "bytes": 3651,
+      "sha256": "671a420203541f2a49100df6418bbb329ace6c41fb6b70587136e7879d4e6142"
+    },
+    {
+      "path": "packages/content/src/canon-runtime-v1.1-candidate.json",
+      "bytes": 232837,
+      "sha256": "04ace8867f5c52e70529a6c0f9a6eaaf647e8ab33dbcc095bd7c83e1f0b88395"
+    },
+    {
+      "path": "packages/content/src/canon-runtime-v11.test.mjs",
+      "bytes": 1985,
+      "sha256": "5f2a33faacfc6e6ac8fa2b892890314ebd7d70f7599cef15aeffb84c00a5d302"
+    },
+    {
+      "path": "packages/content/src/canon-runtime.json",
+      "bytes": 233588,
+      "sha256": "ee4237a75d64729cdfba08937dc40f81855e59c90bd5c88fc4eb24e29a2a4572"
+    },
+    {
+      "path": "packages/content/src/canon.registry.json",
+      "bytes": 311367,
+      "sha256": "2fbaab0609bf51edae91996be32e8a6c76a1b496b2a6d80bb926dcef8b391943"
+    },
+    {
+      "path": "packages/content/src/index.ts",
+      "bytes": 191,
+      "sha256": "b46be0f4e70c868ea0910abc2904270d614403c4929e800547429f16e8a8c277"
+    },
+    {
+      "path": "packages/content/src/p1-review-candidate.ts",
+      "bytes": 243,
+      "sha256": "d50a57870bec999721fafc02b7f70025ea6c4206aa85632054411b5aa024281d"
+    },
+    {
+      "path": "packages/content/src/prologue/prologue-v1.rulebook-candidate.ts",
+      "bytes": 4147,
+      "sha256": "e45ede3035770bc4dcc56c85daddfd567314eea9ac8bfbc3821edda89f6a53c4"
+    },
+    {
+      "path": "packages/content/src/prologue/prologue-v1.test.ts",
+      "bytes": 6888,
+      "sha256": "cc3231e3ee26a0138485ad21a7769dbca5156461295dc044a04e0b106941771e"
+    },
+    {
+      "path": "packages/content/src/prologue/prologue-v1.ts",
+      "bytes": 15753,
+      "sha256": "5a73149978919112d2ec2e29064a0c82e5c487c68b46444d9b5699b00fb49d7a"
+    },
+    {
+      "path": "packages/content/src/prologue-v11.ts",
+      "bytes": 1092,
+      "sha256": "852ef92fe3f0c0212904b30bcda66c66eb458ef2fe327ce680559575734b4695"
+    },
+    {
+      "path": "packages/content/src/prologue-v12.ts",
+      "bytes": 1530,
+      "sha256": "763f112aad6cb757cf46c868fa7528ea55f4219cd31ded209333dc8a40d2146a"
+    },
+    {
+      "path": "packages/content/src/realm-order.ts",
+      "bytes": 250,
+      "sha256": "9847047e4fe5026654326317b8ae10f1da6d1e214851664978859a7cbb7fd616"
+    },
+    {
+      "path": "packages/content/src/rules/prologue-v1.constants.test.ts",
+      "bytes": 1706,
+      "sha256": "dcf6744b9fe5b82ce8ca9459188c820f1eb58e8d18832d3f9600f3e853a3f274"
+    },
+    {
+      "path": "packages/content/src/rules/prologue-v1.constants.ts",
+      "bytes": 5628,
+      "sha256": "f759db23414c2987e61d9c45d712686be0a56b2ccf71fb9c8f54881909533e3d"
+    },
+    {
+      "path": "packages/content/src/scenes/manifest.test.ts",
+      "bytes": 954,
+      "sha256": "969e1d81f44f9a3f9b954dcefc4a55a308b67bbb371484c4cd1510da535ce412"
+    },
+    {
+      "path": "packages/content/src/scenes/manifest.ts",
+      "bytes": 2275,
+      "sha256": "27227fcc154cbd9c7b169294b17b48c93944d17086c4a784edf4ec2deaf966c7"
+    },
+    {
+      "path": "packages/content/src/source-register.ts",
+      "bytes": 1129,
+      "sha256": "bf85252796ad4e41b3d2d422eaa61cf34c751d3ae739be2065b23eba1fba9e22"
+    },
+    {
+      "path": "packages/content/src/worldbook-publisher.test.ts",
+      "bytes": 2954,
+      "sha256": "57afc31590170806bf7b84041d902d94563d6ad4bb57fcd284ed61d5865ae4ee"
+    },
+    {
+      "path": "packages/content/src/worldbook-publisher.ts",
+      "bytes": 3661,
+      "sha256": "421468c5c9cf6972a969a9a68cb00e40e9012d7a865320684d3e6440503ebe1a"
+    },
+    {
+      "path": "packages/content/src/worldbook.test.ts",
+      "bytes": 5219,
+      "sha256": "84dc4b4485eb1f0a80a9b3e50323d68169530c50a554cf6a2dcd2490b9a3a536"
+    },
+    {
+      "path": "packages/content/src/worldbook.ts",
+      "bytes": 4204,
+      "sha256": "c58637ad8a86ff8ccd90dfe7501dbf113b0d49ee097b631e0cb3aec8eedbf532"
+    },
+    {
+      "path": "packages/contracts/dist/action.d.ts",
+      "bytes": 6956,
+      "sha256": "1a65f83304864c01ae24ef7a85fabe883ef0edbecb249892185b90230302a48a"
+    },
+    {
+      "path": "packages/contracts/dist/action.js",
+      "bytes": 2532,
+      "sha256": "2005dd2bda2bbe789051ea53942a8cfb705b33a86708ff116bfff5d412baae8b"
+    },
+    {
+      "path": "packages/contracts/dist/action.js.map",
+      "bytes": 3600,
+      "sha256": "7dae699718c12cc74cc4c28d0f4e9027a7103e0a136a32a3496db19a56b4ba47"
+    },
+    {
+      "path": "packages/contracts/dist/character-profile.d.ts",
+      "bytes": 387,
+      "sha256": "0b2dc4c2c089bc41dbc2f95dcb031a77388c3564d0bbb7d68fa2ac3ee32df6b7"
+    },
+    {
+      "path": "packages/contracts/dist/character-profile.js",
+      "bytes": 833,
+      "sha256": "3615e6e155ba5b1a591e8cc2aefe552b0463deeb0ea49d9b47a2221347c19098"
+    },
+    {
+      "path": "packages/contracts/dist/character-profile.js.map",
+      "bytes": 982,
+      "sha256": "88740d94d69ad8c1c726b5d7a3ac7a9986a97d6debc1ad9dd94bc75746210dd9"
+    },
+    {
+      "path": "packages/contracts/dist/decision.d.ts",
+      "bytes": 5787,
+      "sha256": "fe6f38e867e84a923a763578100d07b8d29eaa86cc7002cbe6740b2e3dd83d2a"
+    },
+    {
+      "path": "packages/contracts/dist/decision.js",
+      "bytes": 4100,
+      "sha256": "f2c9ae268435cb03d1347262067148f4189f5eed2ffe7dda12385a3b36093af7"
+    },
+    {
+      "path": "packages/contracts/dist/decision.js.map",
+      "bytes": 4549,
+      "sha256": "10f747510327a13e28905ceb8be468b53c042ff384628c1830d75546dac958aa"
+    },
+    {
+      "path": "packages/contracts/dist/errors.d.ts",
+      "bytes": 892,
+      "sha256": "1d7962afd8aa1ba6811756040d99bd967e9f5828e6f616c7ded1d10d7ab8c9ad"
+    },
+    {
+      "path": "packages/contracts/dist/errors.js",
+      "bytes": 399,
+      "sha256": "7ad27218d5bb998fb894d6a76df3791d18e22978d0792cb658a3e37e583bf7ce"
+    },
+    {
+      "path": "packages/contracts/dist/errors.js.map",
+      "bytes": 516,
+      "sha256": "524763613c0b3d55a51f031b537e097ae012a04ab72fa2b6cdc6a4809e961127"
+    },
+    {
+      "path": "packages/contracts/dist/event.d.ts",
+      "bytes": 1029,
+      "sha256": "ae684fc745354e25fd402bd920d49d94adf09e16121b8e158269a25233eddf5b"
+    },
+    {
+      "path": "packages/contracts/dist/event.js",
+      "bytes": 1037,
+      "sha256": "c834ec8d6122f636185fc35ad14f78479267cec3da5f3289338601a2821a4745"
+    },
+    {
+      "path": "packages/contracts/dist/event.js.map",
+      "bytes": 1284,
+      "sha256": "d799cd06829de5d7773b8a784f8686e8cd7b6f2537902ca598c181878bd5e013"
+    },
+    {
+      "path": "packages/contracts/dist/experience.d.ts",
+      "bytes": 32043,
+      "sha256": "9d11107a8a95afd497c5ddae84669dccdadc7ddbdacdd6721cb6591824f80b63"
+    },
+    {
+      "path": "packages/contracts/dist/experience.js",
+      "bytes": 9518,
+      "sha256": "cf8ca359b81cd32238b7a9207ccdffda2df9f2a3b735affd5e779f755475071a"
+    },
+    {
+      "path": "packages/contracts/dist/experience.js.map",
+      "bytes": 11569,
+      "sha256": "6adc2246213b17626d0241a3f8214137ebab3fa23e9286304171d2f13f415377"
+    },
+    {
+      "path": "packages/contracts/dist/index.d.ts",
+      "bytes": 331,
+      "sha256": "d5bbcc55faaf4bbbb219fab8f149345373bacc53608acd47532d9b1ac7d8b3cb"
+    },
+    {
+      "path": "packages/contracts/dist/index.js",
+      "bytes": 364,
+      "sha256": "d87a5ac11567bb3a755a4271afa760bdb345018e9a3864be2e37dcfae9d04df1"
+    },
+    {
+      "path": "packages/contracts/dist/index.js.map",
+      "bytes": 337,
+      "sha256": "db1e7be73fa3ff87209f1a98f52a7d6c22fa7558e32f487bdcb3013717686d72"
+    },
+    {
+      "path": "packages/contracts/dist/json-bounds.d.ts",
+      "bytes": 184,
+      "sha256": "10b896276542532d158b19e601597648c664dc0ba85cdfce070bc64fa0402ccf"
+    },
+    {
+      "path": "packages/contracts/dist/json-bounds.js",
+      "bytes": 1237,
+      "sha256": "f28a4d9f42aeaccaffb73b23b67ca193bb22fdb0b19d0c232b5db6dc0455e39a"
+    },
+    {
+      "path": "packages/contracts/dist/json-bounds.js.map",
+      "bytes": 1372,
+      "sha256": "62bcb2cb63d79be8d91cfa93cc68de2b36bf8a609e149421939a6a9daa55f983"
+    },
+    {
+      "path": "packages/contracts/dist/legacy-save.d.ts",
+      "bytes": 2845,
+      "sha256": "682c4e8dc035596a6da9573990491de740243915547b6dbcc1b6fb1303c3d5ea"
+    },
+    {
+      "path": "packages/contracts/dist/legacy-save.js",
+      "bytes": 1696,
+      "sha256": "7af36fffc5f116c2c0de0e50421f589f299deb3511075a4a3614de7ed9d2de53"
+    },
+    {
+      "path": "packages/contracts/dist/legacy-save.js.map",
+      "bytes": 1882,
+      "sha256": "6355d77f76a687f14a890a639853412c5fb8a5d098a58cea8bde1a411117548f"
+    },
+    {
+      "path": "packages/contracts/dist/prologue.d.ts",
+      "bytes": 2867,
+      "sha256": "58bc8549a02acfaee5fefd75ded8221d2c46f0d66c0f3f1ee64b9d0a0212ece4"
+    },
+    {
+      "path": "packages/contracts/dist/prologue.js",
+      "bytes": 3520,
+      "sha256": "e4edf14379108926e23c5ada451d59b57ac5140e5b247648a1203f8f66f6b448"
+    },
+    {
+      "path": "packages/contracts/dist/prologue.js.map",
+      "bytes": 4275,
+      "sha256": "f7ed2637df8731be18247998ca746d8e49c4c21a73c33685c1e674ee3d54f985"
+    },
+    {
+      "path": "packages/contracts/dist/save.d.ts",
+      "bytes": 7697,
+      "sha256": "f91c61f1cd031ce36142bbc6d5bec55fd9f1cf1ee4ae296052a23cd1daa22de5"
+    },
+    {
+      "path": "packages/contracts/dist/save.js",
+      "bytes": 4314,
+      "sha256": "639abaa1951073ed871a795ea45b288a1a654af15490fa31d99a642cbcb48937"
+    },
+    {
+      "path": "packages/contracts/dist/save.js.map",
+      "bytes": 4475,
+      "sha256": "c45cde6dadf47385701685c2620a2cd0c0029982d8d38e460fef744efa4e0fa4"
+    },
+    {
+      "path": "packages/contracts/dist/state-delta.d.ts",
+      "bytes": 1237,
+      "sha256": "b40c3851d7850732f3e73c7d7c094ba4c678a2da2ca3ae7000136687123e7ebe"
+    },
+    {
+      "path": "packages/contracts/dist/state-delta.js",
+      "bytes": 1095,
+      "sha256": "10cc76ce3b8199518721c3f30cbaa784741af09bda24485509a122b62e606cc0"
+    },
+    {
+      "path": "packages/contracts/dist/state-delta.js.map",
+      "bytes": 1500,
+      "sha256": "685b56580071a4c7e616241e0494d792801ddc927423ec268a5f509733892dc5"
+    },
+    {
+      "path": "packages/contracts/dist/turn.d.ts",
+      "bytes": 6129,
+      "sha256": "03dbdde15d2f1954d7c7e324d92b7a0f6026b04aeb9ed611423f0acf794154d1"
+    },
+    {
+      "path": "packages/contracts/dist/turn.js",
+      "bytes": 3600,
+      "sha256": "cdcd3d94871852f8b94dba72be986198c295de6c41c1a5cb0094be04648a4f3f"
+    },
+    {
+      "path": "packages/contracts/dist/turn.js.map",
+      "bytes": 3733,
+      "sha256": "b1bb0ec2842e627b73c35fc940c0599a7e79191d807fc82e128eec544380bd28"
+    },
+    {
+      "path": "packages/contracts/dist/world.d.ts",
+      "bytes": 294,
+      "sha256": "9d467af8dca8b58b4d34775291341df57e80a6c7e02c666c246fae85b05b0863"
+    },
+    {
+      "path": "packages/contracts/dist/world.js",
+      "bytes": 481,
+      "sha256": "3e504cbbf2ad556041a3bb41c412e21b60305d984420503d9594346357c7b273"
+    },
+    {
+      "path": "packages/contracts/dist/world.js.map",
+      "bytes": 697,
+      "sha256": "a04f8b60643a0a36b46944d4b25f1449855b2bb2089dd81ab3c488b4acc4f623"
+    },
+    {
+      "path": "packages/contracts/src/action.ts",
+      "bytes": 2651,
+      "sha256": "47c4d032048a3931981580127a84886fddd2d77f7a1f5cdb326f41c76d27af6a"
+    },
+    {
+      "path": "packages/contracts/src/character-profile.ts",
+      "bytes": 925,
+      "sha256": "be77262084e2b8282747133ffa8c478ea6fd354b0962625dfbe3e207d6e7c552"
+    },
+    {
+      "path": "packages/contracts/src/contract-snapshot.test.ts",
+      "bytes": 3642,
+      "sha256": "b4d7d2844c8eec1921424f7a30f1fe85acd2a2e298588539507ff3083c73fedd"
+    },
+    {
+      "path": "packages/contracts/src/contracts.test.ts",
+      "bytes": 10301,
+      "sha256": "1d1b25010e527d42933568270bcdf72f7298c922173b9f91a57ed694c876bd4d"
+    },
+    {
+      "path": "packages/contracts/src/decision.ts",
+      "bytes": 4044,
+      "sha256": "a7c61da21a856423791d9758ece67be467ceb099f41b34b14d4581a9b100876a"
+    },
+    {
+      "path": "packages/contracts/src/errors.ts",
+      "bytes": 413,
+      "sha256": "695eb0dbe55c92e97b23e96e7b948f898c1950c99c3951666d9bf12428dcba9d"
+    },
+    {
+      "path": "packages/contracts/src/event.ts",
+      "bytes": 1210,
+      "sha256": "8f536702ce7c3deb998916f08882391646e73b38a1962a6441290fee519750ba"
+    },
+    {
+      "path": "packages/contracts/src/experience.ts",
+      "bytes": 9292,
+      "sha256": "9cfebd554a6e02c319cb9c34b35112d1968cc9e298fc792b223894de504bc53d"
+    },
+    {
+      "path": "packages/contracts/src/index.ts",
+      "bytes": 331,
+      "sha256": "d5bbcc55faaf4bbbb219fab8f149345373bacc53608acd47532d9b1ac7d8b3cb"
+    },
+    {
+      "path": "packages/contracts/src/json-bounds.ts",
+      "bytes": 1106,
+      "sha256": "38bcd46b149da54edfd614349f7c2233c720bbe4b3af58d2eb3eb7851c24a9c7"
+    },
+    {
+      "path": "packages/contracts/src/legacy-save.ts",
+      "bytes": 1680,
+      "sha256": "7afb14648bfe628a97909634e7e328d4ac677dc10b92d1fc806ec3ef925745c3"
+    },
+    {
+      "path": "packages/contracts/src/prologue.test.ts",
+      "bytes": 3163,
+      "sha256": "a77bd1e5e0bffab7d7e11b7a6f47c7ace64d98ac85e2317345070f7053b9ecbb"
+    },
+    {
+      "path": "packages/contracts/src/prologue.ts",
+      "bytes": 3539,
+      "sha256": "901dd80e74c81ea68d942312816bcf84dc7fd69283fa65ee1aa1d2747ad07273"
+    },
+    {
+      "path": "packages/contracts/src/save.ts",
+      "bytes": 4546,
+      "sha256": "cd7a76f0d4e26e6d3dcb078498b035e0e1828b54365bebe18e565af70780e0ed"
+    },
+    {
+      "path": "packages/contracts/src/state-delta.ts",
+      "bytes": 1079,
+      "sha256": "f73404acf344cb5f2d009df1d19aa621dad09ef3bee5ff46ede9e7852258ae59"
+    },
+    {
+      "path": "packages/contracts/src/turn.ts",
+      "bytes": 3681,
+      "sha256": "8d20a49ca6c68ecb53c617c67c1760d68ffc7880cc1429a94ea24ac50d456204"
+    },
+    {
+      "path": "packages/contracts/src/world.ts",
+      "bytes": 503,
+      "sha256": "285db04f009dc0f27e24427350ed8ce75c70c69dd89da7adfff42febb9c1252a"
+    },
+    {
+      "path": "packages/db/dist/build-manifest.json",
+      "bytes": 304,
+      "sha256": "fbc090cb5a4e92e18b674c7ce8fe70a1f2b417435c41f2262009a8594a526a3c"
+    },
+    {
+      "path": "packages/db/dist/drizzle/0000_glamorous_robbie_robertson.sql",
+      "bytes": 1781,
+      "sha256": "731b447f3b3b0e19b3e1600f0a44d71dab9607f7db109977574e692adbae81e5"
+    },
+    {
+      "path": "packages/db/dist/drizzle/0001_s7_entitlement_ledger.sql",
+      "bytes": 3143,
+      "sha256": "8fbb82cfa3196510c6707e8f66b11eec8a2058c81f64ca3e2febb5371021f084"
+    },
+    {
+      "path": "packages/db/dist/drizzle/0002_s4_npc_memory_atomic.sql",
+      "bytes": 641,
+      "sha256": "de22e094b3cec254b155e468909d62c6a27b4d2e5f2911a4f68571ff88f0ca77"
+    },
+    {
+      "path": "packages/db/dist/drizzle/0003_s6_email_auth.sql",
+      "bytes": 1123,
+      "sha256": "581214973cadd1a37ac0157d5dbbd90d32125d47502dabcc9bb0b0173ae719cb"
+    },
+    {
+      "path": "packages/db/dist/drizzle/0004_s6_archive_trash.sql",
+      "bytes": 480,
+      "sha256": "e078859176232b4eb450c05dd12e04872702587980f9bea35e0fd499b0974c28"
+    },
+    {
+      "path": "packages/db/dist/drizzle/0005_fearless_shatterstar.sql",
+      "bytes": 725,
+      "sha256": "08ec61fa3e76e496602938bdbd79056278fba98bc177e254a1c649c9d27f63ab"
+    },
+    {
+      "path": "packages/db/dist/drizzle/0006_next_the_enforcers.sql",
+      "bytes": 300,
+      "sha256": "5f68293a854a6770d7d8b2adcdc5b43e1fc1b4af168e84be75a7e98c0f55312b"
+    },
+    {
+      "path": "packages/db/dist/drizzle/0007_account_erasure_ledger.sql",
+      "bytes": 629,
+      "sha256": "1b24e43cdc643b13d9b45931d2daba555ef087a0269092e09a799bd00302f417"
+    },
+    {
+      "path": "packages/db/dist/drizzle/0008_sec_integrity_auth_limits.sql",
+      "bytes": 2676,
+      "sha256": "8f55be10d57ee90387c442eb8f151867b95d6e02cd6ed339c83e26e38a171d0f"
+    },
+    {
+      "path": "packages/db/dist/drizzle/0009_overjoyed_crystal.sql",
+      "bytes": 2230,
+      "sha256": "b4f810987bc54b18763397ea4c4cb36f3692e1fe9946e0e76b9da1b58efa7af6"
+    },
+    {
+      "path": "packages/db/dist/drizzle/0010_retention_purge_receipt.sql",
+      "bytes": 1823,
+      "sha256": "2398f7c4c9766588d090fb26cc895450c704e52faa88f7799b7498e768388dc7"
+    },
+    {
+      "path": "packages/db/dist/drizzle/0011_test_cleanup_database_guard.sql",
+      "bytes": 1623,
+      "sha256": "822d18d761301ca77880d59a465d6e8cc36a1d0e3025665d197dea3ff1b3fee1"
+    },
+    {
+      "path": "packages/db/dist/drizzle/0012_closeout_runtime_controls.sql",
+      "bytes": 604,
+      "sha256": "28124b7cdf5596ab08894bede0add68b05b4990aa214c47a9889880ad25cc31c"
+    },
+    {
+      "path": "packages/db/dist/drizzle/0013_event_integrity_ownership.sql",
+      "bytes": 3236,
+      "sha256": "5cea34a3374c3e56619972d341a9a16e2ecce527378db44ae30866734f41498a"
+    },
+    {
+      "path": "packages/db/dist/drizzle/0014_npc_authorized_observation_outbox.sql",
+      "bytes": 3107,
+      "sha256": "5501f275773e55a7ab897cba4aecb0dba345d67fce58f1f32a47dff4b7e04f0a"
+    },
+    {
+      "path": "packages/db/dist/drizzle/0015_p1_gameplay_persistence.sql",
+      "bytes": 3991,
+      "sha256": "14711c747eb5a87106a3492bd28249d4cc33c0f95dec9acfece1fb3aeb985a66"
+    },
+    {
+      "path": "packages/db/dist/drizzle/0016_supabase_external_identity.sql",
+      "bytes": 3931,
+      "sha256": "3eaadd2f9c07e41dfe90398f80a21de6cfe4e74377bd806b106b24ed4315401d"
+    },
+    {
+      "path": "packages/db/dist/drizzle/0017_p2_authority_lineage.sql",
+      "bytes": 5665,
+      "sha256": "cfcf2348c6da5d3c7bf0e91e3f998a207aa060ee3135b436223e17bf1983095c"
+    },
+    {
+      "path": "packages/db/dist/drizzle/0018_p2_canon_artifact_identity.sql",
+      "bytes": 2424,
+      "sha256": "a4e878fbb3579cfa73eb82e157f25ec3704a195a18c95b1b7f8d0a47885b4d17"
+    },
+    {
+      "path": "packages/db/dist/drizzle/0019_p1_guest_accounts.sql",
+      "bytes": 795,
+      "sha256": "02926e4864b38556029adaff31e92214226b90dea8a0699ea7808e760036ddff"
+    },
+    {
+      "path": "packages/db/dist/drizzle/0020_npc_memory_recall_semantics.sql",
+      "bytes": 4644,
+      "sha256": "af1f6e79ac9993a28dddd418b2e38bf5927add04d78d173e99dca05477281084"
+    },
+    {
+      "path": "packages/db/dist/drizzle/0021_p4_recall_upgrade_catchup.sql",
+      "bytes": 5386,
+      "sha256": "fc0caec22e795d06f40b5577b31ce022420cca2ded98b8e9d7b04d14566e16e4"
+    },
+    {
+      "path": "packages/db/dist/drizzle/0021_recall_upgrade_compatibility.sql",
+      "bytes": 5800,
+      "sha256": "63698efc15825b0c9e638ced2d8fcb1ae515cc987fa5cf2a0add6aed79496367"
+    },
+    {
+      "path": "packages/db/dist/drizzle/0022_function_scope_hardening.sql",
+      "bytes": 1557,
+      "sha256": "64b731c2a843519271e716f7b8d0b3e26e66476af7280e01fd9767e0262eabeb"
+    },
+    {
+      "path": "packages/db/dist/drizzle/0023_legacy_0017_0019_catchup.sql",
+      "bytes": 10103,
+      "sha256": "94e2ba9c3ee3d607d764986271bfd0cdc1f387b5c7b3e82a721315c09fe2a410"
+    },
+    {
+      "path": "packages/db/dist/drizzle/0024_story_narratives.sql",
+      "bytes": 1091,
+      "sha256": "33589e90725a17a66cee9d0e21a5eba8630fa27dc66a1b31db13d4b964887eed"
+    },
+    {
+      "path": "packages/db/dist/drizzle/0025_card_install_upgrade.sql",
+      "bytes": 15004,
+      "sha256": "2bd4a0e809a248b9867a8fd3c35e783900082a83d3b3ea92510a8bd8aea6db42"
+    },
+    {
+      "path": "packages/db/dist/drizzle/0026_account_recovery_governance.sql",
+      "bytes": 4467,
+      "sha256": "e7f1302d1467fde8d73ccba3d0de7b3d971df8b10aac1a2112a952009ccbb814"
+    },
+    {
+      "path": "packages/db/dist/drizzle/0029_game_character_profile.sql",
+      "bytes": 64,
+      "sha256": "7e6f12ca205fa0ae8634d1a5110f3d5ab63c9561835d6dc8f692e5a9549cd66c"
+    },
+    {
+      "path": "packages/db/dist/drizzle/0030_turn_event_chain_checkpoint.sql",
+      "bytes": 5716,
+      "sha256": "63e7e8e5fa3c3b9180d46cc15669bd162c1deb901544f798040359e6861f4863"
+    },
+    {
+      "path": "packages/db/dist/drizzle/meta/0000_snapshot.json",
+      "bytes": 7221,
+      "sha256": "f601d91494c395a648005f50948fa5090695297820daa778b45faa335e3aad2e"
+    },
+    {
+      "path": "packages/db/dist/drizzle/meta/0001_snapshot.json",
+      "bytes": 13995,
+      "sha256": "1246ef4c65508709fadb4ec5a631a6bec24e7a72b8195ff72f002e8e64b79a1f"
+    },
+    {
+      "path": "packages/db/dist/drizzle/meta/0002_snapshot.json",
+      "bytes": 15896,
+      "sha256": "28d844eeb488586bb0cf096050156bd64afc5649cae9dd7129177260410ec062"
+    },
+    {
+      "path": "packages/db/dist/drizzle/meta/0003_snapshot.json",
+      "bytes": 20258,
+      "sha256": "582855119ec6600fa268e8d335824e673aee0584975b583ad383c7dd89828dbc"
+    },
+    {
+      "path": "packages/db/dist/drizzle/meta/0004_snapshot.json",
+      "bytes": 21923,
+      "sha256": "7f0ed5dc6d60eb243d123c9266f58c23f05cfce25dd1eeb204322370ef3a4c14"
+    },
+    {
+      "path": "packages/db/dist/drizzle/meta/0005_snapshot.json",
+      "bytes": 24527,
+      "sha256": "1f56f8b371f9c85f68bc902434c402026e7c93cf9bfa1d5770395e23333f3f7b"
+    },
+    {
+      "path": "packages/db/dist/drizzle/meta/0006_snapshot.json",
+      "bytes": 25091,
+      "sha256": "856c8d0676f33fbc2e83e070e8cdabf43df29594f24f51d35171ebee1f3ca870"
+    },
+    {
+      "path": "packages/db/dist/drizzle/meta/0007_snapshot.json",
+      "bytes": 25091,
+      "sha256": "22b904fbe4fa6e322a898cba18d6778c64a919ca80ef37baab5d5b0205c65ec4"
+    },
+    {
+      "path": "packages/db/dist/drizzle/meta/0008_snapshot.json",
+      "bytes": 25869,
+      "sha256": "4d4c7c5d19869ff5cdbe700abea1d9b0ced46ab77d3d9df11931d152841503e2"
+    },
+    {
+      "path": "packages/db/dist/drizzle/meta/0009_snapshot.json",
+      "bytes": 25867,
+      "sha256": "c4f5d11eeb3845cf1a3dc74f94f7a0dd2d1942702ca252c24ed5d601481a32e9"
+    },
+    {
+      "path": "packages/db/dist/drizzle/meta/0023_snapshot.json",
+      "bytes": 25867,
+      "sha256": "de56af4747b36c12fcd1b07ae2b0bcf9aad94e5faec60b0f1da2c2c863b15e24"
+    },
+    {
+      "path": "packages/db/dist/drizzle/meta/_journal.json",
+      "bytes": 4453,
+      "sha256": "e8797b8707179a4c9a4fe0984e1b198000b0e285a6963d7aabc1e41eba09de88"
+    },
+    {
+      "path": "packages/db/dist/schema.d.ts",
+      "bytes": 100419,
+      "sha256": "6a05aece83a6da5e16b139ad766373127932c19be8a838ed0b36362c131baf86"
+    },
+    {
+      "path": "packages/db/dist/schema.js",
+      "bytes": 22632,
+      "sha256": "d4c94665d2e4e1e3033343a4348fe5838a442c01ebd07fbe6ca4871f9b271c16"
+    },
+    {
+      "path": "packages/db/dist/schema.js.map",
+      "bytes": 19933,
+      "sha256": "0c4213891ae8f3f04552d7990b8bd2b62a91856282794baf6d7d2d45f0973bfb"
+    },
+    {
+      "path": "packages/db/drizzle/0000_glamorous_robbie_robertson.sql",
+      "bytes": 1781,
+      "sha256": "731b447f3b3b0e19b3e1600f0a44d71dab9607f7db109977574e692adbae81e5"
+    },
+    {
+      "path": "packages/db/drizzle/0001_s7_entitlement_ledger.sql",
+      "bytes": 3143,
+      "sha256": "8fbb82cfa3196510c6707e8f66b11eec8a2058c81f64ca3e2febb5371021f084"
+    },
+    {
+      "path": "packages/db/drizzle/0002_s4_npc_memory_atomic.sql",
+      "bytes": 641,
+      "sha256": "de22e094b3cec254b155e468909d62c6a27b4d2e5f2911a4f68571ff88f0ca77"
+    },
+    {
+      "path": "packages/db/drizzle/0003_s6_email_auth.sql",
+      "bytes": 1123,
+      "sha256": "581214973cadd1a37ac0157d5dbbd90d32125d47502dabcc9bb0b0173ae719cb"
+    },
+    {
+      "path": "packages/db/drizzle/0004_s6_archive_trash.sql",
+      "bytes": 480,
+      "sha256": "e078859176232b4eb450c05dd12e04872702587980f9bea35e0fd499b0974c28"
+    },
+    {
+      "path": "packages/db/drizzle/0005_fearless_shatterstar.sql",
+      "bytes": 725,
+      "sha256": "08ec61fa3e76e496602938bdbd79056278fba98bc177e254a1c649c9d27f63ab"
+    },
+    {
+      "path": "packages/db/drizzle/0006_next_the_enforcers.sql",
+      "bytes": 300,
+      "sha256": "5f68293a854a6770d7d8b2adcdc5b43e1fc1b4af168e84be75a7e98c0f55312b"
+    },
+    {
+      "path": "packages/db/drizzle/0007_account_erasure_ledger.sql",
+      "bytes": 629,
+      "sha256": "1b24e43cdc643b13d9b45931d2daba555ef087a0269092e09a799bd00302f417"
+    },
+    {
+      "path": "packages/db/drizzle/0008_sec_integrity_auth_limits.sql",
+      "bytes": 2676,
+      "sha256": "8f55be10d57ee90387c442eb8f151867b95d6e02cd6ed339c83e26e38a171d0f"
+    },
+    {
+      "path": "packages/db/drizzle/0009_overjoyed_crystal.sql",
+      "bytes": 2230,
+      "sha256": "b4f810987bc54b18763397ea4c4cb36f3692e1fe9946e0e76b9da1b58efa7af6"
+    },
+    {
+      "path": "packages/db/drizzle/0010_retention_purge_receipt.sql",
+      "bytes": 1823,
+      "sha256": "2398f7c4c9766588d090fb26cc895450c704e52faa88f7799b7498e768388dc7"
+    },
+    {
+      "path": "packages/db/drizzle/0011_test_cleanup_database_guard.sql",
+      "bytes": 1623,
+      "sha256": "822d18d761301ca77880d59a465d6e8cc36a1d0e3025665d197dea3ff1b3fee1"
+    },
+    {
+      "path": "packages/db/drizzle/0012_closeout_runtime_controls.sql",
+      "bytes": 604,
+      "sha256": "28124b7cdf5596ab08894bede0add68b05b4990aa214c47a9889880ad25cc31c"
+    },
+    {
+      "path": "packages/db/drizzle/0013_event_integrity_ownership.sql",
+      "bytes": 3236,
+      "sha256": "5cea34a3374c3e56619972d341a9a16e2ecce527378db44ae30866734f41498a"
+    },
+    {
+      "path": "packages/db/drizzle/0014_npc_authorized_observation_outbox.sql",
+      "bytes": 3107,
+      "sha256": "5501f275773e55a7ab897cba4aecb0dba345d67fce58f1f32a47dff4b7e04f0a"
+    },
+    {
+      "path": "packages/db/drizzle/0015_p1_gameplay_persistence.sql",
+      "bytes": 3991,
+      "sha256": "14711c747eb5a87106a3492bd28249d4cc33c0f95dec9acfece1fb3aeb985a66"
+    },
+    {
+      "path": "packages/db/drizzle/0016_supabase_external_identity.sql",
+      "bytes": 3931,
+      "sha256": "3eaadd2f9c07e41dfe90398f80a21de6cfe4e74377bd806b106b24ed4315401d"
+    },
+    {
+      "path": "packages/db/drizzle/0017_p2_authority_lineage.sql",
+      "bytes": 5665,
+      "sha256": "cfcf2348c6da5d3c7bf0e91e3f998a207aa060ee3135b436223e17bf1983095c"
+    },
+    {
+      "path": "packages/db/drizzle/0018_p2_canon_artifact_identity.sql",
+      "bytes": 2424,
+      "sha256": "a4e878fbb3579cfa73eb82e157f25ec3704a195a18c95b1b7f8d0a47885b4d17"
+    },
+    {
+      "path": "packages/db/drizzle/0019_p1_guest_accounts.sql",
+      "bytes": 795,
+      "sha256": "02926e4864b38556029adaff31e92214226b90dea8a0699ea7808e760036ddff"
+    },
+    {
+      "path": "packages/db/drizzle/0020_npc_memory_recall_semantics.sql",
+      "bytes": 4644,
+      "sha256": "af1f6e79ac9993a28dddd418b2e38bf5927add04d78d173e99dca05477281084"
+    },
+    {
+      "path": "packages/db/drizzle/0021_p4_recall_upgrade_catchup.sql",
+      "bytes": 5386,
+      "sha256": "fc0caec22e795d06f40b5577b31ce022420cca2ded98b8e9d7b04d14566e16e4"
+    },
+    {
+      "path": "packages/db/drizzle/0021_recall_upgrade_compatibility.sql",
+      "bytes": 5800,
+      "sha256": "63698efc15825b0c9e638ced2d8fcb1ae515cc987fa5cf2a0add6aed79496367"
+    },
+    {
+      "path": "packages/db/drizzle/0022_function_scope_hardening.sql",
+      "bytes": 1557,
+      "sha256": "64b731c2a843519271e716f7b8d0b3e26e66476af7280e01fd9767e0262eabeb"
+    },
+    {
+      "path": "packages/db/drizzle/0023_legacy_0017_0019_catchup.sql",
+      "bytes": 10103,
+      "sha256": "94e2ba9c3ee3d607d764986271bfd0cdc1f387b5c7b3e82a721315c09fe2a410"
+    },
+    {
+      "path": "packages/db/drizzle/0024_story_narratives.sql",
+      "bytes": 1091,
+      "sha256": "33589e90725a17a66cee9d0e21a5eba8630fa27dc66a1b31db13d4b964887eed"
+    },
+    {
+      "path": "packages/db/drizzle/0025_card_install_upgrade.sql",
+      "bytes": 15004,
+      "sha256": "2bd4a0e809a248b9867a8fd3c35e783900082a83d3b3ea92510a8bd8aea6db42"
+    },
+    {
+      "path": "packages/db/drizzle/0026_account_recovery_governance.sql",
+      "bytes": 4467,
+      "sha256": "e7f1302d1467fde8d73ccba3d0de7b3d971df8b10aac1a2112a952009ccbb814"
+    },
+    {
+      "path": "packages/db/drizzle/0029_game_character_profile.sql",
+      "bytes": 64,
+      "sha256": "7e6f12ca205fa0ae8634d1a5110f3d5ab63c9561835d6dc8f692e5a9549cd66c"
+    },
+    {
+      "path": "packages/db/drizzle/0030_turn_event_chain_checkpoint.sql",
+      "bytes": 5716,
+      "sha256": "63e7e8e5fa3c3b9180d46cc15669bd162c1deb901544f798040359e6861f4863"
+    },
+    {
+      "path": "packages/db/drizzle/meta/0000_snapshot.json",
+      "bytes": 7221,
+      "sha256": "f601d91494c395a648005f50948fa5090695297820daa778b45faa335e3aad2e"
+    },
+    {
+      "path": "packages/db/drizzle/meta/0001_snapshot.json",
+      "bytes": 13995,
+      "sha256": "1246ef4c65508709fadb4ec5a631a6bec24e7a72b8195ff72f002e8e64b79a1f"
+    },
+    {
+      "path": "packages/db/drizzle/meta/0002_snapshot.json",
+      "bytes": 15896,
+      "sha256": "28d844eeb488586bb0cf096050156bd64afc5649cae9dd7129177260410ec062"
+    },
+    {
+      "path": "packages/db/drizzle/meta/0003_snapshot.json",
+      "bytes": 20258,
+      "sha256": "582855119ec6600fa268e8d335824e673aee0584975b583ad383c7dd89828dbc"
+    },
+    {
+      "path": "packages/db/drizzle/meta/0004_snapshot.json",
+      "bytes": 21923,
+      "sha256": "7f0ed5dc6d60eb243d123c9266f58c23f05cfce25dd1eeb204322370ef3a4c14"
+    },
+    {
+      "path": "packages/db/drizzle/meta/0005_snapshot.json",
+      "bytes": 24527,
+      "sha256": "1f56f8b371f9c85f68bc902434c402026e7c93cf9bfa1d5770395e23333f3f7b"
+    },
+    {
+      "path": "packages/db/drizzle/meta/0006_snapshot.json",
+      "bytes": 25091,
+      "sha256": "856c8d0676f33fbc2e83e070e8cdabf43df29594f24f51d35171ebee1f3ca870"
+    },
+    {
+      "path": "packages/db/drizzle/meta/0007_snapshot.json",
+      "bytes": 25091,
+      "sha256": "22b904fbe4fa6e322a898cba18d6778c64a919ca80ef37baab5d5b0205c65ec4"
+    },
+    {
+      "path": "packages/db/drizzle/meta/0008_snapshot.json",
+      "bytes": 25869,
+      "sha256": "4d4c7c5d19869ff5cdbe700abea1d9b0ced46ab77d3d9df11931d152841503e2"
+    },
+    {
+      "path": "packages/db/drizzle/meta/0009_snapshot.json",
+      "bytes": 25867,
+      "sha256": "c4f5d11eeb3845cf1a3dc74f94f7a0dd2d1942702ca252c24ed5d601481a32e9"
+    },
+    {
+      "path": "packages/db/drizzle/meta/0023_snapshot.json",
+      "bytes": 25867,
+      "sha256": "de56af4747b36c12fcd1b07ae2b0bcf9aad94e5faec60b0f1da2c2c863b15e24"
+    },
+    {
+      "path": "packages/db/drizzle/meta/_journal.json",
+      "bytes": 4453,
+      "sha256": "e8797b8707179a4c9a4fe0984e1b198000b0e285a6963d7aabc1e41eba09de88"
+    },
+    {
+      "path": "packages/db/pending/0027_narrative_publication.sql",
+      "bytes": 10853,
+      "sha256": "e7790fb3c1fdd7084ce21f3510e6d3c785894afd46b4c4bee38818f459e92f12"
+    },
+    {
+      "path": "packages/db/pending/0028_narrative_ownership.sql",
+      "bytes": 25917,
+      "sha256": "d85007a0dc5922668261081bb6c3ae66f102cdd2bb004349f7d7dde46fbae015"
+    },
+    {
+      "path": "packages/db/permissions/card-access.sql",
+      "bytes": 7704,
+      "sha256": "7e8bb5fd137e37bc58545594ff7a73c34dbf6adaaaaed830c0b9722c62974ad8"
+    },
+    {
+      "path": "packages/db/permissions/card-local-auth.sql",
+      "bytes": 829,
+      "sha256": "e3451e004418fc83df1cff531756ed1baf2958b5e46d443e33bc5f510928698a"
+    },
+    {
+      "path": "packages/db/permissions/erasure-delivery.sql",
+      "bytes": 1404,
+      "sha256": "e1dd521334caefea4dcce0d1b4ba82e0a4ff80c4fdc84dd4ea6ef7dd36e2100e"
+    },
+    {
+      "path": "packages/db/src/schema.ts",
+      "bytes": 22133,
+      "sha256": "881cef88d9251ff3b8affc5e884366c4c03ccea25b1aa263a17218a4848b3fd3"
+    },
+    {
+      "path": "packages/domain/dist/event-log.d.ts",
+      "bytes": 1790,
+      "sha256": "5d47405f354d31eb4c32dcc9ee4639dcf46110af32c609d1807ddb836549daa7"
+    },
+    {
+      "path": "packages/domain/dist/event-log.js",
+      "bytes": 11765,
+      "sha256": "6b9215d50c80253be7d05551a14bbe4ce05fd8a44117a130bceecb41a076576c"
+    },
+    {
+      "path": "packages/domain/dist/event-log.js.map",
+      "bytes": 10639,
+      "sha256": "1d443548e16206aa8477655a3ac94a2694e28a2bab4deec98a4e37f67f4bd40d"
+    },
+    {
+      "path": "packages/domain/dist/index.d.ts",
+      "bytes": 437,
+      "sha256": "47a9ce089fb471c37bdc66f8680fb37ad4efb7f7d817a0b66f908e9694b138df"
+    },
+    {
+      "path": "packages/domain/dist/index.js",
+      "bytes": 470,
+      "sha256": "45c788ed45bf82e55c86918719df09ec55d95f7fb7cb014f0f93f295fde51c2e"
+    },
+    {
+      "path": "packages/domain/dist/index.js.map",
+      "bytes": 374,
+      "sha256": "81e29ebfb6563cd64fef33bb33e9fc5cc1aad11d71be3a945d683fc7f72980c2"
+    },
+    {
+      "path": "packages/domain/dist/memory/belief.d.ts",
+      "bytes": 451,
+      "sha256": "8555bed07cc0386158a97c67adeeae3217c8e2f13d70d945714432baa3350f26"
+    },
+    {
+      "path": "packages/domain/dist/memory/belief.js",
+      "bytes": 1861,
+      "sha256": "e74b71070b8bd2be35b2d932a9b3753b5784a9bc05c86e4fee7a932de6f6f9e3"
+    },
+    {
+      "path": "packages/domain/dist/memory/belief.js.map",
+      "bytes": 1722,
+      "sha256": "3744654eadf769bf1829c9c60bf761e817143423045cf5294f91b98d50d61e7e"
+    },
+    {
+      "path": "packages/domain/dist/memory/policy.d.ts",
+      "bytes": 2013,
+      "sha256": "18931059acb0a47ad6c9366ac141564542835797546dbccb067cc1d7b030fec3"
+    },
+    {
+      "path": "packages/domain/dist/memory/policy.js",
+      "bytes": 4003,
+      "sha256": "1b3e231c916e48a8874048e6412cac61ed1836ba16eeb4f7ea0ab203d528c1a3"
+    },
+    {
+      "path": "packages/domain/dist/memory/policy.js.map",
+      "bytes": 4027,
+      "sha256": "ef4bdff22271c515721eebd010f06a0c2ec902db6fcd3adc5af25944b5d39738"
+    },
+    {
+      "path": "packages/domain/dist/memory/recall-authorized.d.ts",
+      "bytes": 2552,
+      "sha256": "15ea6e6a99ddd66b6ad4337e3543ced75a79a93b87087734bdf0e443541ac567"
+    },
+    {
+      "path": "packages/domain/dist/memory/recall-authorized.js",
+      "bytes": 12597,
+      "sha256": "44589e0a7561bb6812def7c4022270af441f11da64d36bffb094f8a99971f4ae"
+    },
+    {
+      "path": "packages/domain/dist/memory/recall-authorized.js.map",
+      "bytes": 12165,
+      "sha256": "8c915e0dea1da20d67ee2449f3be5b97577f2aef7428a2bcd7293051d860da51"
+    },
+    {
+      "path": "packages/domain/dist/memory/retrieve.d.ts",
+      "bytes": 710,
+      "sha256": "387e70192c68b5ab04d98bf9ddc1eedf81d9f70cbb09ee6441c8ada3eaa5e850"
+    },
+    {
+      "path": "packages/domain/dist/memory/retrieve.js",
+      "bytes": 2805,
+      "sha256": "fab339706e82531a324fe77399e12899cb602c1b2aa9c8586bf676631715dc0b"
+    },
+    {
+      "path": "packages/domain/dist/memory/retrieve.js.map",
+      "bytes": 2564,
+      "sha256": "767a18a289c590ca8d7717450de1df8ab29867980196c36fdd6511fac933d042"
+    },
+    {
+      "path": "packages/domain/dist/memory/turn-journal.d.ts",
+      "bytes": 4580,
+      "sha256": "7aad3ce4b205570aef9f797ad7e4710e5c1d006bd4a1406ac6811b2451fe04d6"
+    },
+    {
+      "path": "packages/domain/dist/memory/turn-journal.js",
+      "bytes": 19401,
+      "sha256": "b0878e3fb057ff9ca5e40390419485c8bb9603e67553b0de09485f8208e23ee9"
+    },
+    {
+      "path": "packages/domain/dist/memory/turn-journal.js.map",
+      "bytes": 18247,
+      "sha256": "70bc4cb9053151410ba851d26ac4c2c0960c119c5ecfae6d307ae759ddab6035"
+    },
+    {
+      "path": "packages/domain/dist/narrative-scheduler.d.ts",
+      "bytes": 2184,
+      "sha256": "9240cc2600f2d6ad2fae73a7116d815f3013a16662775578afdaa979384fbb35"
+    },
+    {
+      "path": "packages/domain/dist/narrative-scheduler.js",
+      "bytes": 8822,
+      "sha256": "79a6570b495c7106a4e18183bea3b38a3f9f5f2ce3245ff233bb9dbe34a1fdc9"
+    },
+    {
+      "path": "packages/domain/dist/narrative-scheduler.js.map",
+      "bytes": 8553,
+      "sha256": "c2f6e716c278bb51713c9d8d6cd86b9c6a6ff1e86e4455cad2eb2c1103bec32b"
+    },
+    {
+      "path": "packages/domain/dist/nlu/action-parser.d.ts",
+      "bytes": 3605,
+      "sha256": "90a9cc923349d23fb97af4597e6775285a9ae78469083f8e3a0a4038fd9f4a22"
+    },
+    {
+      "path": "packages/domain/dist/nlu/action-parser.js",
+      "bytes": 13373,
+      "sha256": "7e35eb6f42e99ce6e7d61174e33a778f89cb4f2c194967c651187c8de49f3ec0"
+    },
+    {
+      "path": "packages/domain/dist/nlu/action-parser.js.map",
+      "bytes": 13792,
+      "sha256": "994a1815f1cd0d756a8ee1756ed61e43f1461f8645127599efca957458d3f727"
+    },
+    {
+      "path": "packages/domain/dist/nlu/index.d.ts",
+      "bytes": 36,
+      "sha256": "38391f5c8ae965779fff766fa95e4164cc745b7d5225a97f27041c4c14ba566e"
+    },
+    {
+      "path": "packages/domain/dist/nlu/index.js",
+      "bytes": 69,
+      "sha256": "ff9ac95d0b4b9a29a23865c00ecaa297d138ff9ec1cd2d101b3a03768d4b1657"
+    },
+    {
+      "path": "packages/domain/dist/nlu/index.js.map",
+      "bytes": 130,
+      "sha256": "1ac1385b7aae8be45caf7059e6a5bef7427fe33e2f69e25798ada5ab2b929bea"
+    },
+    {
+      "path": "packages/domain/dist/nlu/prologue-v1-nlu-fixtures.d.ts",
+      "bytes": 3693,
+      "sha256": "47537c784d1c93e2ff969ec486abc9d3dffb02f9bdd47f358168c36411e07c82"
+    },
+    {
+      "path": "packages/domain/dist/nlu/prologue-v1-nlu-fixtures.js",
+      "bytes": 3268,
+      "sha256": "569de99cb337f1aaaf3227f504c490e8650103203b0b90e9ec0ea05f484a9c1d"
+    },
+    {
+      "path": "packages/domain/dist/nlu/prologue-v1-nlu-fixtures.js.map",
+      "bytes": 3127,
+      "sha256": "5c20f0defa4379098e50bb114f93356bbcd88cd5ae53ca44a2fa1e1cd7e57396"
+    },
+    {
+      "path": "packages/domain/dist/projection.d.ts",
+      "bytes": 243,
+      "sha256": "3325820e05df49209bf25e746afd206331bbd9fd10f91563b5a06e43213388c8"
+    },
+    {
+      "path": "packages/domain/dist/projection.js",
+      "bytes": 389,
+      "sha256": "4b05668f4da2ba0497927ad8fcea1680d375bea3c7f81f25eb9aeeb11d01d7be"
+    },
+    {
+      "path": "packages/domain/dist/projection.js.map",
+      "bytes": 377,
+      "sha256": "d88ce3221357b37c92f638f417d4706582810acff72bbd3ddfd42bbdad1da218"
+    },
+    {
+      "path": "packages/domain/dist/prologue-v1-rules.d.ts",
+      "bytes": 6121,
+      "sha256": "d99eab980d4c071585435b8e838f1760cf3290f8be882944f56996f828ca89fe"
+    },
+    {
+      "path": "packages/domain/dist/prologue-v1-rules.js",
+      "bytes": 54123,
+      "sha256": "b5e6682b2a24a706a4459c6b1a30932a0c927169739da7841426f35ae5b09391"
+    },
+    {
+      "path": "packages/domain/dist/prologue-v1-rules.js.map",
+      "bytes": 55949,
+      "sha256": "9e36905634b4cd1d13dfcd69dca922e832779f2c965018b502bea7dcf08e1f7f"
+    },
+    {
+      "path": "packages/domain/dist/prologue-v1-time.d.ts",
+      "bytes": 1486,
+      "sha256": "25e3b6fbce76ed0339d3ed476e58f32fb2ec93919981eca59cf521575dadc174"
+    },
+    {
+      "path": "packages/domain/dist/prologue-v1-time.js",
+      "bytes": 3390,
+      "sha256": "61d2fb31b56560a3cb1fdfaa91e4e6587d3f87489f5ac5cd318762462a8efe78"
+    },
+    {
+      "path": "packages/domain/dist/prologue-v1-time.js.map",
+      "bytes": 3041,
+      "sha256": "1d9c456f954428b795039745de949d6192aafbca5500021aac81f6c21c4e4e0b"
+    },
+    {
+      "path": "packages/domain/dist/provider-http.d.ts",
+      "bytes": 251,
+      "sha256": "68878ce2badd595d1d0869192eeed6835b67588515b2a05c16a614683c8d324d"
+    },
+    {
+      "path": "packages/domain/dist/provider-http.js",
+      "bytes": 1211,
+      "sha256": "d322c3a98a40b6a8992e07f5d9f274f54b31fde427d800c393c7245bc2488f46"
+    },
+    {
+      "path": "packages/domain/dist/provider-http.js.map",
+      "bytes": 1341,
+      "sha256": "4a7f22e6b66aa5e274e06eb9d8b4ff7eadcd0446ed3cdb4d436a982a6972bd3b"
+    },
+    {
+      "path": "packages/domain/dist/provider-narrative.d.ts",
+      "bytes": 654,
+      "sha256": "0f177ad3efb48db597560007591f737d9f1b9d8b4133077a1c51b091f9f7b448"
+    },
+    {
+      "path": "packages/domain/dist/provider-narrative.js",
+      "bytes": 1404,
+      "sha256": "f8aa11d886eb0a17846fc065f56fd3e1011f9af2712cd6b104a21192cc1d346b"
+    },
+    {
+      "path": "packages/domain/dist/provider-narrative.js.map",
+      "bytes": 916,
+      "sha256": "411bf2981eabe6783a46e3d9051d9c7a447782ba2df0444f4165ce5c56f50a5e"
+    },
+    {
+      "path": "packages/domain/dist/provider-protocol.d.ts",
+      "bytes": 893,
+      "sha256": "24686374383c6c667454734f20dbf83251249faaf486493a5849e42c661391fc"
+    },
+    {
+      "path": "packages/domain/dist/provider-protocol.js",
+      "bytes": 7713,
+      "sha256": "f67b46e6170c53758d9a2e5bf3546815ed73613ec3ab204770eb1abc7cc953e1"
+    },
+    {
+      "path": "packages/domain/dist/provider-protocol.js.map",
+      "bytes": 8601,
+      "sha256": "326fc672fad2f5e0e32464dbbaeb15f1d579a5173c603534b3358454c7d7fce3"
+    },
+    {
+      "path": "packages/domain/dist/rules.d.ts",
+      "bytes": 1337,
+      "sha256": "966d75608751a4f909fe55c4ff758697ad72ed247e5573f70e3f4a9a844581f7"
+    },
+    {
+      "path": "packages/domain/dist/rules.js",
+      "bytes": 5664,
+      "sha256": "f4371c4819a633b7271e0c303cb252c313deb12f2b9eb9eb4cf00c2597c55230"
+    },
+    {
+      "path": "packages/domain/dist/rules.js.map",
+      "bytes": 5160,
+      "sha256": "1f8e7f60efa05dd066ede84b78659b49e2823f826f223d508604a266c111da84"
+    },
+    {
+      "path": "packages/domain/dist/state-delta.d.ts",
+      "bytes": 334,
+      "sha256": "23e2df6bf3f662bff1b1773f08858f8331fc6b313680bd9490fb71532a008de3"
+    },
+    {
+      "path": "packages/domain/dist/state-delta.js",
+      "bytes": 1929,
+      "sha256": "8c5d1bcb2c6cb8ebdf5b70d49d7b0cb40481ca544763a24ac6f3f9d46a04c879"
+    },
+    {
+      "path": "packages/domain/dist/state-delta.js.map",
+      "bytes": 2268,
+      "sha256": "7643e0acb2955249f5459b13b91def26400e228219b81ca06bc7b7bc38b0817f"
+    },
+    {
+      "path": "packages/domain/src/__golden__/prologue-v1-replay.json",
+      "bytes": 12328,
+      "sha256": "8041d8c08e1db70836f134d01449f2735896751aec6bf64436046e81c17e3fd7"
+    },
+    {
+      "path": "packages/domain/src/event-log.test.ts",
+      "bytes": 12764,
+      "sha256": "df3768dc10d7d0b0a00763f6b4a5b9d8cc47037a63c1ba355316a4439665fddd"
+    },
+    {
+      "path": "packages/domain/src/event-log.ts",
+      "bytes": 12067,
+      "sha256": "810547b4b1b43bb8952d722651c167363c6964d1ecc418c431a2e8805b2c7529"
+    },
+    {
+      "path": "packages/domain/src/index.ts",
+      "bytes": 437,
+      "sha256": "47a9ce089fb471c37bdc66f8680fb37ad4efb7f7d817a0b66f908e9694b138df"
+    },
+    {
+      "path": "packages/domain/src/memory/belief.ts",
+      "bytes": 1941,
+      "sha256": "b716efe88e001a7ef0b14f8929eac8156e47e45bf2000654ae485ab59c1a1a9c"
+    },
+    {
+      "path": "packages/domain/src/memory/memory.test.ts",
+      "bytes": 4491,
+      "sha256": "b2bc4bcd524860355a129aec76eab675a543cd27aff7697b2df79fb0a13eec47"
+    },
+    {
+      "path": "packages/domain/src/memory/p4-recall-cues-v1.json",
+      "bytes": 557,
+      "sha256": "d3dcd20c850741d5095b960488310007a163b03b53cb40aaa60b57dae9031e31"
+    },
+    {
+      "path": "packages/domain/src/memory/p4-recall-policy-v1.json",
+      "bytes": 1091,
+      "sha256": "a7e096c182da6e5e77f2f5d8ae6fafe84786e8c481ea2b033125aecb8529a70c"
+    },
+    {
+      "path": "packages/domain/src/memory/p4-recall-policy-v2.json",
+      "bytes": 1389,
+      "sha256": "5da8bd8e61e4859e5492b5393e3f458b12ded9cc36025858415fbe51c27261de"
+    },
+    {
+      "path": "packages/domain/src/memory/policy.ts",
+      "bytes": 5139,
+      "sha256": "859cd67c856a6a654eb3f4c6ced416869c56b6574a88eeeeda491c76e9cfde1c"
+    },
+    {
+      "path": "packages/domain/src/memory/recall-authorized.test.ts",
+      "bytes": 12115,
+      "sha256": "10a3fe0ad37775f56c90d96cd488208550f2e117ac9a63df51717678d1e8d0a5"
+    },
+    {
+      "path": "packages/domain/src/memory/recall-authorized.ts",
+      "bytes": 14029,
+      "sha256": "ad1703c120d1a3fe2ee6cf30dc2b506929bbc296204467ff28b50b1db566792e"
+    },
+    {
+      "path": "packages/domain/src/memory/retrieve-modes.test.ts",
+      "bytes": 2835,
+      "sha256": "014eb7b9b18ab3f2beb366aec9b452545701ab7983384b41759f9700d7bc99d9"
+    },
+    {
+      "path": "packages/domain/src/memory/retrieve.ts",
+      "bytes": 2908,
+      "sha256": "4b912ad7d175e380dbcb533a5bd42e9074a17532cf7235803ddf670ba4f26aa3"
+    },
+    {
+      "path": "packages/domain/src/memory/turn-journal.test.ts",
+      "bytes": 13182,
+      "sha256": "693889bf110b4a3ef1976a4745f9e3e1803a93e584cedfe431f38ba98b1f9fd2"
+    },
+    {
+      "path": "packages/domain/src/memory/turn-journal.ts",
+      "bytes": 22374,
+      "sha256": "b63d95b37d4e53878c54dd86e3b2c26b3464cedec3a315d18d7c49ec3c1701b1"
+    },
+    {
+      "path": "packages/domain/src/narrative-scheduler.ts",
+      "bytes": 9213,
+      "sha256": "3bb6bd4cbb6b8bbfdddc7530c8855c4aa0574e232f653587e35f2b18d08ea286"
+    },
+    {
+      "path": "packages/domain/src/nlu/action-parser.test.ts",
+      "bytes": 10841,
+      "sha256": "8b5c129d1901791387b5c2be70e0b30ab7402665c44418ede3fe709076b70b7f"
+    },
+    {
+      "path": "packages/domain/src/nlu/action-parser.ts",
+      "bytes": 16731,
+      "sha256": "fb7374c307998b2a384bfad385e6a5ce19bd9501bc1982b29aade0e2bdd72e70"
+    },
+    {
+      "path": "packages/domain/src/nlu/index.ts",
+      "bytes": 36,
+      "sha256": "38391f5c8ae965779fff766fa95e4164cc745b7d5225a97f27041c4c14ba566e"
+    },
+    {
+      "path": "packages/domain/src/nlu/prologue-v1-nlu-fixtures.test.ts",
+      "bytes": 3141,
+      "sha256": "084a049a40f609ddd5415b1f7213485789b8f69affebe7f3dd41f9eb1f53a8da"
+    },
+    {
+      "path": "packages/domain/src/nlu/prologue-v1-nlu-fixtures.ts",
+      "bytes": 3260,
+      "sha256": "53ed4f2b9204cd0ae2220537b32238a1d9bb644eb25285b13da6f90df41b62b5"
+    },
+    {
+      "path": "packages/domain/src/projection.ts",
+      "bytes": 495,
+      "sha256": "0fd33f1040113f34d40c76c321852673147b65d85e723e1f042bb783cce8af9a"
+    },
+    {
+      "path": "packages/domain/src/prologue-v1-candidate.test.ts",
+      "bytes": 15003,
+      "sha256": "cca17d0435e6b8332126b8b948c69e3554633f1adb82db5cb9e9733ce9fe23d7"
+    },
+    {
+      "path": "packages/domain/src/prologue-v1-frozen-replay.test.ts",
+      "bytes": 7709,
+      "sha256": "05d0ec8f65a4fbff31549840db1706c21f8d648df031903206eae112e516a088"
+    },
+    {
+      "path": "packages/domain/src/prologue-v1-rules.test.ts",
+      "bytes": 33555,
+      "sha256": "0f4de380601c9a212602e57730c3241f53ad37d720471bb9f835076abe67a555"
+    },
+    {
+      "path": "packages/domain/src/prologue-v1-rules.ts",
+      "bytes": 59079,
+      "sha256": "c8b68595c1c3f38da660c6781edbdde77eb1111a8be0a684440167a8c929319f"
+    },
+    {
+      "path": "packages/domain/src/prologue-v1-time.test.ts",
+      "bytes": 3460,
+      "sha256": "e1699ef00ae3f071f34282d187f9c148263fbacc2a6837debf43eafe12145baa"
+    },
+    {
+      "path": "packages/domain/src/prologue-v1-time.ts",
+      "bytes": 4324,
+      "sha256": "480171d4e2117024b593bacbd93521149c3e972ade693083f5c2813095d06ffe"
+    },
+    {
+      "path": "packages/domain/src/provider-http.ts",
+      "bytes": 1006,
+      "sha256": "16e75b142c0e6333281c7618ed47e2664b4992d30ab6fa75da63b96bed64a584"
+    },
+    {
+      "path": "packages/domain/src/provider-narrative.ts",
+      "bytes": 1699,
+      "sha256": "cba21065d2b4bdc35ffa3f9bcd162fcca3c3b2b488078d563a75addfba06c950"
+    },
+    {
+      "path": "packages/domain/src/provider-protocol.ts",
+      "bytes": 6717,
+      "sha256": "9f4552e842e39159d8e1e7c033695f88eb33745707723c5caba0b88bc7ccec3f"
+    },
+    {
+      "path": "packages/domain/src/rules.test.ts",
+      "bytes": 6981,
+      "sha256": "64ef350cf138184379eccb55acb93eb6dfd7f5afb7d6ec5766bd76c74e6c96e6"
+    },
+    {
+      "path": "packages/domain/src/rules.ts",
+      "bytes": 6671,
+      "sha256": "62d09f33ee9a14a7bdaf9f29c064319d723dd51422fbd19104f33da37bcbcc06"
+    },
+    {
+      "path": "packages/domain/src/state-delta.ts",
+      "bytes": 1743,
+      "sha256": "f7e8d143f125a06300d73154a17073697b91bccff0a2f8c2772b77f6a33ad142"
+    },
+    {
+      "path": "packages/scene/dist/index.d.ts",
+      "bytes": 2328,
+      "sha256": "c81adfd23445adf862cfc314331c62a5ed599205abafa6be5c728e818e19e5a4"
+    },
+    {
+      "path": "packages/scene/dist/index.js",
+      "bytes": 3730,
+      "sha256": "24e640d8c3bad8b9eb0b52e34531e0dce0bb6f2d9c33846a183e538d274394af"
+    },
+    {
+      "path": "packages/scene/dist/index.js.map",
+      "bytes": 4498,
+      "sha256": "d4216df0a0df8245e97db6e34170f0ca8ca66ee0da0585e9116c72ef12631780"
+    },
+    {
+      "path": "packages/scene/dist/index.test.d.ts",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "packages/scene/dist/index.test.js",
+      "bytes": 4279,
+      "sha256": "f4e2db30127bac14ee429278f0be83f387bde0f09f86b94f70831be7883bd507"
+    },
+    {
+      "path": "packages/scene/dist/index.test.js.map",
+      "bytes": 4894,
+      "sha256": "0b038987b0fc83c739008a56ab1d68c4570b57f3fc9e0f7fdb7e67572d774a2a"
+    },
+    {
+      "path": "packages/scene/src/index.test.ts",
+      "bytes": 4059,
+      "sha256": "15ef42099eee62cf6d34936006b877db18a2d7c2fc83114ef07ce2365847c2ec"
+    },
+    {
+      "path": "packages/scene/src/index.ts",
+      "bytes": 4402,
+      "sha256": "21384bdfe9ac59f957e7bc37628b2bc35f02bf1185bbfda5859eb187a615658d"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "bytes": 76879,
+      "sha256": "0fc65b3cdceb848c7cb28e1092eba8d64e934ffd9e247e038dcb83475ce74581"
+    },
+    {
+      "path": "scripts/assert-test-database.mjs",
+      "bytes": 2242,
+      "sha256": "84fec22b98dbe47b35b7ff8a6179cd1f68b9e6c2e586087312453d43f628fbbd"
+    },
+    {
+      "path": "scripts/dev/transcendence-r02.mjs",
+      "bytes": 8937,
+      "sha256": "f89e103c7b09397b4d213e1361ef406854e2cf8d12e18089128202660e9be4c0"
+    }
+  ]
+}

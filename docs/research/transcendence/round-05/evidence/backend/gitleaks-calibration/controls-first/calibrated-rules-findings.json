@@ -1,0 +1,3066 @@
+[
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/backend/legacy-visual-second/turn.json.r05-control.json",
+    "StartLine": 5,
+    "EndLine": 5,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/backend/legacy-visual-second/turn.json.r05-control.json:generic-api-key:5"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/fixture-r1-unobserved-experience.json.r05-control.json",
+    "StartLine": 5,
+    "EndLine": 5,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/fixture-r1-unobserved-experience.json.r05-control.json:generic-api-key:5"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r2-blocked-experience.json.r05-control.json",
+    "StartLine": 5,
+    "EndLine": 5,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r2-blocked-experience.json.r05-control.json:generic-api-key:5"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r2-blocked-experience.json.r05-control.json",
+    "StartLine": 9,
+    "EndLine": 9,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r2-blocked-experience.json.r05-control.json:generic-api-key:9"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/fixture-r2-blocked-experience.json.r05-control.json",
+    "StartLine": 5,
+    "EndLine": 5,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/fixture-r2-blocked-experience.json.r05-control.json:generic-api-key:5"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/fixture-r2-blocked-experience.json.r05-control.json",
+    "StartLine": 9,
+    "EndLine": 9,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/fixture-r2-blocked-experience.json.r05-control.json:generic-api-key:9"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r1-unobserved-experience.json.r05-control.json",
+    "StartLine": 5,
+    "EndLine": 5,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r1-unobserved-experience.json.r05-control.json:generic-api-key:5"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json.r05-control.json",
+    "StartLine": 5,
+    "EndLine": 5,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json.r05-control.json:generic-api-key:5"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json.r05-control.json",
+    "StartLine": 9,
+    "EndLine": 9,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json.r05-control.json:generic-api-key:9"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json.r05-control.json",
+    "StartLine": 13,
+    "EndLine": 13,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json.r05-control.json:generic-api-key:13"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json.r05-control.json",
+    "StartLine": 17,
+    "EndLine": 17,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json.r05-control.json:generic-api-key:17"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json.r05-control.json",
+    "StartLine": 5,
+    "EndLine": 5,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json.r05-control.json:generic-api-key:5"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json.r05-control.json",
+    "StartLine": 9,
+    "EndLine": 9,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json.r05-control.json:generic-api-key:9"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "apps/web/src/test-fixtures/experience-r05/fixture-r1-unobserved-experience.json.r05-control.json",
+    "StartLine": 5,
+    "EndLine": 5,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:apps/web/src/test-fixtures/experience-r05/fixture-r1-unobserved-experience.json.r05-control.json:generic-api-key:5"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json.r05-control.json",
+    "StartLine": 5,
+    "EndLine": 5,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json.r05-control.json:generic-api-key:5"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json.r05-control.json",
+    "StartLine": 9,
+    "EndLine": 9,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json.r05-control.json:generic-api-key:9"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json.r05-control.json",
+    "StartLine": 13,
+    "EndLine": 13,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json.r05-control.json:generic-api-key:13"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json.r05-control.json",
+    "StartLine": 17,
+    "EndLine": 17,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json.r05-control.json:generic-api-key:17"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json.r05-control.json",
+    "StartLine": 5,
+    "EndLine": 5,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json.r05-control.json:generic-api-key:5"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json.r05-control.json",
+    "StartLine": 9,
+    "EndLine": 9,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json.r05-control.json:generic-api-key:9"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json.r05-control.json",
+    "StartLine": 13,
+    "EndLine": 13,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json.r05-control.json:generic-api-key:13"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json.r05-control.json",
+    "StartLine": 17,
+    "EndLine": 17,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json.r05-control.json:generic-api-key:17"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "apps/web/src/test-fixtures/experience-r05/fixture-r1-unobserved-experience.json",
+    "StartLine": 9,
+    "EndLine": 9,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:apps/web/src/test-fixtures/experience-r05/fixture-r1-unobserved-experience.json:generic-api-key:9"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "apps/web/src/test-fixtures/experience-r05/fixture-r1-unobserved-experience.json",
+    "StartLine": 13,
+    "EndLine": 13,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:apps/web/src/test-fixtures/experience-r05/fixture-r1-unobserved-experience.json:generic-api-key:13"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "apps/web/src/test-fixtures/experience-r05/fixture-r1-unobserved-experience.json",
+    "StartLine": 17,
+    "EndLine": 17,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:apps/web/src/test-fixtures/experience-r05/fixture-r1-unobserved-experience.json:generic-api-key:17"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/fixture-r1-unobserved-experience.json",
+    "StartLine": 9,
+    "EndLine": 9,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/fixture-r1-unobserved-experience.json:generic-api-key:9"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/fixture-r1-unobserved-experience.json",
+    "StartLine": 13,
+    "EndLine": 13,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/fixture-r1-unobserved-experience.json:generic-api-key:13"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/fixture-r1-unobserved-experience.json",
+    "StartLine": 17,
+    "EndLine": 17,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/fixture-r1-unobserved-experience.json:generic-api-key:17"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/fixture-r2-blocked-experience.json",
+    "StartLine": 9,
+    "EndLine": 9,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/fixture-r2-blocked-experience.json:generic-api-key:9"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/fixture-r2-blocked-experience.json",
+    "StartLine": 13,
+    "EndLine": 13,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/fixture-r2-blocked-experience.json:generic-api-key:13"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/fixture-r2-blocked-experience.json",
+    "StartLine": 17,
+    "EndLine": 17,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/fixture-r2-blocked-experience.json:generic-api-key:17"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/fixture-r2-blocked-experience.json",
+    "StartLine": 25,
+    "EndLine": 25,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/fixture-r2-blocked-experience.json:generic-api-key:25"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/fixture-r2-blocked-experience.json",
+    "StartLine": 29,
+    "EndLine": 29,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/fixture-r2-blocked-experience.json:generic-api-key:29"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/fixture-r2-blocked-experience.json",
+    "StartLine": 33,
+    "EndLine": 33,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/fixture-r2-blocked-experience.json:generic-api-key:33"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/backend/legacy-visual-second/turn.json",
+    "StartLine": 9,
+    "EndLine": 9,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/backend/legacy-visual-second/turn.json:generic-api-key:9"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/backend/legacy-visual-second/turn.json",
+    "StartLine": 13,
+    "EndLine": 13,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/backend/legacy-visual-second/turn.json:generic-api-key:13"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/backend/legacy-visual-second/turn.json",
+    "StartLine": 17,
+    "EndLine": 17,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/backend/legacy-visual-second/turn.json:generic-api-key:17"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r1-unobserved-experience.json",
+    "StartLine": 9,
+    "EndLine": 9,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r1-unobserved-experience.json:generic-api-key:9"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r1-unobserved-experience.json",
+    "StartLine": 13,
+    "EndLine": 13,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r1-unobserved-experience.json:generic-api-key:13"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r1-unobserved-experience.json",
+    "StartLine": 17,
+    "EndLine": 17,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r1-unobserved-experience.json:generic-api-key:17"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r2-blocked-experience.json",
+    "StartLine": 9,
+    "EndLine": 9,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r2-blocked-experience.json:generic-api-key:9"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r2-blocked-experience.json",
+    "StartLine": 13,
+    "EndLine": 13,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r2-blocked-experience.json:generic-api-key:13"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r2-blocked-experience.json",
+    "StartLine": 17,
+    "EndLine": 17,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r2-blocked-experience.json:generic-api-key:17"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r2-blocked-experience.json",
+    "StartLine": 25,
+    "EndLine": 25,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r2-blocked-experience.json:generic-api-key:25"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r2-blocked-experience.json",
+    "StartLine": 29,
+    "EndLine": 29,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r2-blocked-experience.json:generic-api-key:29"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r2-blocked-experience.json",
+    "StartLine": 33,
+    "EndLine": 33,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r2-blocked-experience.json:generic-api-key:33"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json",
+    "StartLine": 9,
+    "EndLine": 9,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json:generic-api-key:9"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json",
+    "StartLine": 13,
+    "EndLine": 13,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json:generic-api-key:13"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json",
+    "StartLine": 17,
+    "EndLine": 17,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json:generic-api-key:17"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json",
+    "StartLine": 25,
+    "EndLine": 25,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json:generic-api-key:25"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json",
+    "StartLine": 29,
+    "EndLine": 29,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json:generic-api-key:29"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json",
+    "StartLine": 33,
+    "EndLine": 33,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json:generic-api-key:33"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json",
+    "StartLine": 9,
+    "EndLine": 9,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json:generic-api-key:9"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json",
+    "StartLine": 13,
+    "EndLine": 13,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json:generic-api-key:13"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json",
+    "StartLine": 17,
+    "EndLine": 17,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json:generic-api-key:17"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json",
+    "StartLine": 25,
+    "EndLine": 25,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json:generic-api-key:25"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json",
+    "StartLine": 29,
+    "EndLine": 29,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json:generic-api-key:29"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json",
+    "StartLine": 33,
+    "EndLine": 33,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json:generic-api-key:33"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json",
+    "StartLine": 41,
+    "EndLine": 41,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json:generic-api-key:41"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json",
+    "StartLine": 45,
+    "EndLine": 45,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json:generic-api-key:45"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json",
+    "StartLine": 49,
+    "EndLine": 49,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json:generic-api-key:49"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json",
+    "StartLine": 57,
+    "EndLine": 57,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json:generic-api-key:57"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json",
+    "StartLine": 61,
+    "EndLine": 61,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json:generic-api-key:61"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json",
+    "StartLine": 65,
+    "EndLine": 65,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json:generic-api-key:65"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json",
+    "StartLine": 9,
+    "EndLine": 9,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json:generic-api-key:9"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json",
+    "StartLine": 13,
+    "EndLine": 13,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json:generic-api-key:13"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json",
+    "StartLine": 17,
+    "EndLine": 17,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json:generic-api-key:17"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json",
+    "StartLine": 25,
+    "EndLine": 25,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json:generic-api-key:25"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json",
+    "StartLine": 29,
+    "EndLine": 29,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json:generic-api-key:29"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json",
+    "StartLine": 33,
+    "EndLine": 33,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json:generic-api-key:33"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json",
+    "StartLine": 41,
+    "EndLine": 41,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json:generic-api-key:41"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json",
+    "StartLine": 45,
+    "EndLine": 45,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json:generic-api-key:45"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json",
+    "StartLine": 49,
+    "EndLine": 49,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json:generic-api-key:49"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json",
+    "StartLine": 57,
+    "EndLine": 57,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json:generic-api-key:57"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json",
+    "StartLine": 61,
+    "EndLine": 61,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json:generic-api-key:61"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json",
+    "StartLine": 65,
+    "EndLine": 65,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json:generic-api-key:65"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json",
+    "StartLine": 9,
+    "EndLine": 9,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json:generic-api-key:9"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json",
+    "StartLine": 13,
+    "EndLine": 13,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json:generic-api-key:13"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json",
+    "StartLine": 17,
+    "EndLine": 17,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json:generic-api-key:17"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json",
+    "StartLine": 25,
+    "EndLine": 25,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json:generic-api-key:25"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json",
+    "StartLine": 29,
+    "EndLine": 29,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json:generic-api-key:29"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json",
+    "StartLine": 33,
+    "EndLine": 33,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json:generic-api-key:33"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json",
+    "StartLine": 41,
+    "EndLine": 41,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json:generic-api-key:41"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json",
+    "StartLine": 45,
+    "EndLine": 45,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json:generic-api-key:45"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json",
+    "StartLine": 49,
+    "EndLine": 49,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json:generic-api-key:49"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json",
+    "StartLine": 57,
+    "EndLine": 57,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json:generic-api-key:57"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json",
+    "StartLine": 61,
+    "EndLine": 61,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json:generic-api-key:61"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json",
+    "StartLine": 65,
+    "EndLine": 65,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json:generic-api-key:65"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 5,
+    "EndLine": 5,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:5"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 9,
+    "EndLine": 9,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:9"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 13,
+    "EndLine": 13,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:13"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 17,
+    "EndLine": 17,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:17"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 21,
+    "EndLine": 21,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:21"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 25,
+    "EndLine": 25,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:25"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 29,
+    "EndLine": 29,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:29"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 33,
+    "EndLine": 33,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:33"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 37,
+    "EndLine": 37,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:37"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 41,
+    "EndLine": 41,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:41"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 45,
+    "EndLine": 45,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:45"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 49,
+    "EndLine": 49,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:49"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 53,
+    "EndLine": 53,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:53"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 57,
+    "EndLine": 57,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:57"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 61,
+    "EndLine": 61,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:61"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 65,
+    "EndLine": 65,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:65"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 69,
+    "EndLine": 69,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:69"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 73,
+    "EndLine": 73,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:73"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 77,
+    "EndLine": 77,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:77"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 81,
+    "EndLine": 81,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:81"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 85,
+    "EndLine": 85,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:85"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 89,
+    "EndLine": 89,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:89"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 93,
+    "EndLine": 93,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:93"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 97,
+    "EndLine": 97,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:97"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 101,
+    "EndLine": 101,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:101"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 105,
+    "EndLine": 105,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:105"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 109,
+    "EndLine": 109,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:109"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 113,
+    "EndLine": 113,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:113"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 117,
+    "EndLine": 117,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:117"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 121,
+    "EndLine": 121,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:121"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 125,
+    "EndLine": 125,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:125"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 129,
+    "EndLine": 129,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:129"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 133,
+    "EndLine": 133,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:133"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 137,
+    "EndLine": 137,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:137"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 141,
+    "EndLine": 141,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:141"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 145,
+    "EndLine": 145,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:145"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json",
+    "StartLine": 149,
+    "EndLine": 149,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json.r05-control.json:generic-api-key:149"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 5,
+    "EndLine": 5,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:5"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 9,
+    "EndLine": 9,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:9"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 13,
+    "EndLine": 13,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:13"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 17,
+    "EndLine": 17,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:17"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 21,
+    "EndLine": 21,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:21"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 25,
+    "EndLine": 25,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:25"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 29,
+    "EndLine": 29,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:29"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 33,
+    "EndLine": 33,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:33"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 37,
+    "EndLine": 37,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:37"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 41,
+    "EndLine": 41,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:41"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 45,
+    "EndLine": 45,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:45"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 49,
+    "EndLine": 49,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:49"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 53,
+    "EndLine": 53,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:53"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 57,
+    "EndLine": 57,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:57"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 61,
+    "EndLine": 61,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:61"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 65,
+    "EndLine": 65,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:65"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 69,
+    "EndLine": 69,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:69"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 73,
+    "EndLine": 73,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:73"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 77,
+    "EndLine": 77,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:77"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 81,
+    "EndLine": 81,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:81"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 85,
+    "EndLine": 85,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:85"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 89,
+    "EndLine": 89,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:89"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 93,
+    "EndLine": 93,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:93"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 97,
+    "EndLine": 97,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:97"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 101,
+    "EndLine": 101,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:101"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 105,
+    "EndLine": 105,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:105"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 109,
+    "EndLine": 109,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:109"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 113,
+    "EndLine": 113,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:113"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 117,
+    "EndLine": 117,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:117"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 121,
+    "EndLine": 121,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:121"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 125,
+    "EndLine": 125,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:125"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 129,
+    "EndLine": 129,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:129"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 133,
+    "EndLine": 133,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:133"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 137,
+    "EndLine": 137,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:137"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 141,
+    "EndLine": 141,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:141"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 145,
+    "EndLine": 145,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:145"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json",
+    "StartLine": 149,
+    "EndLine": 149,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json.r05-control.json:generic-api-key:149"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 9,
+    "EndLine": 9,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:9"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 13,
+    "EndLine": 13,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:13"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 17,
+    "EndLine": 17,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:17"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 25,
+    "EndLine": 25,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:25"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 29,
+    "EndLine": 29,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:29"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 33,
+    "EndLine": 33,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:33"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 41,
+    "EndLine": 41,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:41"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 45,
+    "EndLine": 45,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:45"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 49,
+    "EndLine": 49,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:49"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 57,
+    "EndLine": 57,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:57"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 61,
+    "EndLine": 61,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:61"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 65,
+    "EndLine": 65,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:65"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 73,
+    "EndLine": 73,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:73"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 77,
+    "EndLine": 77,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:77"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 81,
+    "EndLine": 81,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:81"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 89,
+    "EndLine": 89,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:89"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 93,
+    "EndLine": 93,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:93"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 97,
+    "EndLine": 97,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:97"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 105,
+    "EndLine": 105,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:105"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 109,
+    "EndLine": 109,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:109"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 113,
+    "EndLine": 113,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:113"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 121,
+    "EndLine": 121,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:121"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 125,
+    "EndLine": 125,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:125"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 129,
+    "EndLine": 129,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:129"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 137,
+    "EndLine": 137,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:137"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 141,
+    "EndLine": 141,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:141"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 145,
+    "EndLine": 145,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:145"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 153,
+    "EndLine": 153,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:153"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 157,
+    "EndLine": 157,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:157"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 161,
+    "EndLine": 161,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:161"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 169,
+    "EndLine": 169,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:169"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 173,
+    "EndLine": 173,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:173"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 177,
+    "EndLine": 177,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:177"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 185,
+    "EndLine": 185,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:185"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 189,
+    "EndLine": 189,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:189"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 193,
+    "EndLine": 193,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:193"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 201,
+    "EndLine": 201,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:201"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 205,
+    "EndLine": 205,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:205"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 209,
+    "EndLine": 209,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:209"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 217,
+    "EndLine": 217,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:217"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 221,
+    "EndLine": 221,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:221"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 225,
+    "EndLine": 225,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:225"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 233,
+    "EndLine": 233,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:233"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 237,
+    "EndLine": 237,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:237"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 241,
+    "EndLine": 241,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:241"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 249,
+    "EndLine": 249,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:249"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 253,
+    "EndLine": 253,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:253"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 257,
+    "EndLine": 257,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:257"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 265,
+    "EndLine": 265,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:265"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 269,
+    "EndLine": 269,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:269"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 273,
+    "EndLine": 273,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:273"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 281,
+    "EndLine": 281,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:281"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 285,
+    "EndLine": 285,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:285"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 289,
+    "EndLine": 289,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:289"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 297,
+    "EndLine": 297,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:297"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 301,
+    "EndLine": 301,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:301"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 305,
+    "EndLine": 305,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:305"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 313,
+    "EndLine": 313,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:313"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 317,
+    "EndLine": 317,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:317"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 321,
+    "EndLine": 321,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:321"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 329,
+    "EndLine": 329,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:329"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 333,
+    "EndLine": 333,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:333"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 337,
+    "EndLine": 337,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:337"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 349,
+    "EndLine": 349,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:349"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 353,
+    "EndLine": 353,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:353"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 361,
+    "EndLine": 361,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:361"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 365,
+    "EndLine": 365,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:365"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 369,
+    "EndLine": 369,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:369"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 377,
+    "EndLine": 377,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:377"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 381,
+    "EndLine": 381,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:381"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 385,
+    "EndLine": 385,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:385"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 393,
+    "EndLine": 393,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:393"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 397,
+    "EndLine": 397,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:397"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 401,
+    "EndLine": 401,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:401"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 409,
+    "EndLine": 409,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:409"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 413,
+    "EndLine": 413,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:413"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 417,
+    "EndLine": 417,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:417"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 425,
+    "EndLine": 425,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:425"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 429,
+    "EndLine": 429,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:429"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 433,
+    "EndLine": 433,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:433"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 441,
+    "EndLine": 441,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:441"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 445,
+    "EndLine": 445,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:445"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 449,
+    "EndLine": 449,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:449"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 457,
+    "EndLine": 457,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:457"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 461,
+    "EndLine": 461,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:461"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 465,
+    "EndLine": 465,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:465"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 473,
+    "EndLine": 473,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:473"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 477,
+    "EndLine": 477,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:477"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 481,
+    "EndLine": 481,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:481"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 489,
+    "EndLine": 489,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:489"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 493,
+    "EndLine": 493,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:493"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 497,
+    "EndLine": 497,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:497"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 505,
+    "EndLine": 505,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:505"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 509,
+    "EndLine": 509,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:509"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 513,
+    "EndLine": 513,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:513"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 521,
+    "EndLine": 521,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:521"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 525,
+    "EndLine": 525,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:525"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 529,
+    "EndLine": 529,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:529"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 537,
+    "EndLine": 537,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:537"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 541,
+    "EndLine": 541,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:541"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 545,
+    "EndLine": 545,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:545"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 553,
+    "EndLine": 553,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:553"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 557,
+    "EndLine": 557,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:557"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 561,
+    "EndLine": 561,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:561"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 569,
+    "EndLine": 569,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:569"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 573,
+    "EndLine": 573,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:573"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 577,
+    "EndLine": 577,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:577"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 585,
+    "EndLine": 585,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:585"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 589,
+    "EndLine": 589,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:589"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "StartLine": 593,
+    "EndLine": 593,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json:generic-api-key:593"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 9,
+    "EndLine": 9,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:9"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 13,
+    "EndLine": 13,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:13"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 17,
+    "EndLine": 17,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:17"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 25,
+    "EndLine": 25,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:25"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 29,
+    "EndLine": 29,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:29"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 33,
+    "EndLine": 33,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:33"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 41,
+    "EndLine": 41,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:41"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 45,
+    "EndLine": 45,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:45"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 49,
+    "EndLine": 49,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:49"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 57,
+    "EndLine": 57,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:57"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 61,
+    "EndLine": 61,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:61"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 65,
+    "EndLine": 65,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:65"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 73,
+    "EndLine": 73,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:73"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 77,
+    "EndLine": 77,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:77"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 81,
+    "EndLine": 81,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:81"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 89,
+    "EndLine": 89,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:89"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 93,
+    "EndLine": 93,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:93"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 97,
+    "EndLine": 97,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:97"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 105,
+    "EndLine": 105,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:105"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 109,
+    "EndLine": 109,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:109"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 113,
+    "EndLine": 113,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:113"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 121,
+    "EndLine": 121,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:121"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 125,
+    "EndLine": 125,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:125"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 129,
+    "EndLine": 129,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:129"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 137,
+    "EndLine": 137,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:137"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 141,
+    "EndLine": 141,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:141"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 145,
+    "EndLine": 145,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:145"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 153,
+    "EndLine": 153,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:153"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 157,
+    "EndLine": 157,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:157"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 161,
+    "EndLine": 161,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:161"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 169,
+    "EndLine": 169,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:169"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 173,
+    "EndLine": 173,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:173"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 177,
+    "EndLine": 177,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:177"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 185,
+    "EndLine": 185,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:185"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 189,
+    "EndLine": 189,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:189"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 193,
+    "EndLine": 193,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:193"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 201,
+    "EndLine": 201,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:201"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 205,
+    "EndLine": 205,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:205"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 209,
+    "EndLine": 209,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:209"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 217,
+    "EndLine": 217,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:217"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 221,
+    "EndLine": 221,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:221"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 225,
+    "EndLine": 225,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:225"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 233,
+    "EndLine": 233,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:233"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 237,
+    "EndLine": 237,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:237"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 241,
+    "EndLine": 241,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:241"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 249,
+    "EndLine": 249,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:249"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 253,
+    "EndLine": 253,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:253"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 257,
+    "EndLine": 257,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:257"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 265,
+    "EndLine": 265,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:265"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 269,
+    "EndLine": 269,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:269"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 273,
+    "EndLine": 273,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:273"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 281,
+    "EndLine": 281,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:281"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 285,
+    "EndLine": 285,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:285"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 289,
+    "EndLine": 289,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:289"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 297,
+    "EndLine": 297,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:297"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 301,
+    "EndLine": 301,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:301"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 305,
+    "EndLine": 305,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:305"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 313,
+    "EndLine": 313,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:313"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 317,
+    "EndLine": 317,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:317"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 321,
+    "EndLine": 321,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:321"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 329,
+    "EndLine": 329,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:329"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 333,
+    "EndLine": 333,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:333"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 337,
+    "EndLine": 337,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:337"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 345,
+    "EndLine": 345,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:345"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 349,
+    "EndLine": 349,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:349"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 353,
+    "EndLine": 353,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:353"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 361,
+    "EndLine": 361,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:361"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 365,
+    "EndLine": 365,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:365"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 369,
+    "EndLine": 369,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:369"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 377,
+    "EndLine": 377,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:377"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 381,
+    "EndLine": 381,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:381"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 385,
+    "EndLine": 385,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:385"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 393,
+    "EndLine": 393,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:393"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 397,
+    "EndLine": 397,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:397"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 401,
+    "EndLine": 401,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:401"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 409,
+    "EndLine": 409,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:409"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 413,
+    "EndLine": 413,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:413"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 417,
+    "EndLine": 417,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:417"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 425,
+    "EndLine": 425,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:425"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 429,
+    "EndLine": 429,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:429"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 433,
+    "EndLine": 433,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:433"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 441,
+    "EndLine": 441,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:441"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 445,
+    "EndLine": 445,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:445"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 449,
+    "EndLine": 449,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:449"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 457,
+    "EndLine": 457,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:457"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 461,
+    "EndLine": 461,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:461"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 465,
+    "EndLine": 465,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:465"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 473,
+    "EndLine": 473,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:473"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 477,
+    "EndLine": 477,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:477"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 481,
+    "EndLine": 481,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:481"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 489,
+    "EndLine": 489,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:489"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 493,
+    "EndLine": 493,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:493"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 497,
+    "EndLine": 497,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:497"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 505,
+    "EndLine": 505,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:505"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 509,
+    "EndLine": 509,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:509"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 513,
+    "EndLine": 513,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:513"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 521,
+    "EndLine": 521,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:521"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 525,
+    "EndLine": 525,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:525"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 529,
+    "EndLine": 529,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:529"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 537,
+    "EndLine": 537,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:537"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 541,
+    "EndLine": 541,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:541"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 545,
+    "EndLine": 545,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:545"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 553,
+    "EndLine": 553,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:553"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 557,
+    "EndLine": 557,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:557"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 561,
+    "EndLine": 561,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:561"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 569,
+    "EndLine": 569,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:569"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 573,
+    "EndLine": 573,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:573"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 577,
+    "EndLine": 577,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:577"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 585,
+    "EndLine": 585,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:585"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 589,
+    "EndLine": 589,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:589"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "StartLine": 593,
+    "EndLine": 593,
+    "Commit": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241",
+    "Fingerprint": "30d9ce6e9fec5cc097c049b069cc25f3b15d5241:docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json:generic-api-key:593"
+  }
+]

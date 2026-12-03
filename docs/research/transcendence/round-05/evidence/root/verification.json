@@ -1,0 +1,74 @@
+{
+  "status": "PASS_WITH_RETAINED_FAILURES",
+  "runtimeSourceSha256": "sha256:96f66e4872492f205b164d2a28b4c17a0a9ad629fd8419eb26dcc025b2f165c1",
+  "semanticSha256": "sha256:db80f7e3aac487ff8bfae601689d4023f91f22a60894a6a92611799db26792c9",
+  "typecheck": "PASS",
+  "unit": {
+    "vitestPassed": 1126,
+    "vitestSkipped": 115,
+    "coreHarnessPassed": [
+      28,
+      54
+    ],
+    "nodeDatabaseGuardsPassed": 12,
+    "note": "No external model invocation. Separate official PG and T1 executions have their own records; do not count repeats or overlaps twice."
+  },
+  "build": "PASS",
+  "identity": {
+    "status": "PASS",
+    "checks": 10,
+    "rawBoundFiles": 63,
+    "legacyAstEntries": 35,
+    "frozenFiles": 14,
+    "historicalBundlePinMatches": false,
+    "historicalPluginPinMatches": false
+  },
+  "browser": {
+    "status": "PASS",
+    "checks": 14,
+    "pageErrors": 0,
+    "committedRevisions": 8,
+    "normalUiTurnRecords": 6,
+    "additionalCommittedTurns": [
+      "one real external authenticated action for stale selection",
+      "one typed UI action whose committed response was dropped"
+    ],
+    "cookie": "real HttpOnly guest session; actual logout and 401",
+    "latePrivateDelivery": "genuine earlier HTTP200 fulfilled after revocation; UI stays empty",
+    "media": "genuinely decoded old flock released after clearance, current GPU pixels unchanged",
+    "externalModel": "NOT_RUN",
+    "humanPlaytest": "NOT_RUN",
+    "generatedImage": "NOT_RUN",
+    "ownedHost": "PASS"
+  },
+  "failuresRetained": [
+    {
+      "path": "r05-gates-first/unit.log",
+      "type": "TEST_EXPECTATION_FAILURE",
+      "reason": "Historical byte bundle includes the newly extended contracts index. Kept historical pin unchanged; unit test now proves only the exact additive export delta and current mismatch, while new R05 identity binds actual source."
+    },
+    {
+      "path": "r05-browser-first/browser.log",
+      "type": "INCOMPLETE_HARNESS_ERROR",
+      "checksBeforeError": 7,
+      "reason": "Unroute raced unfinished route.fulfill. Added explicit delivery completion; no product change, full second journey PASS."
+    }
+  ],
+  "readableLogWhitespaceNormalized": [
+    "r05-gates-second/build.log"
+  ],
+  "terminalBlankLineNormalization": [
+    {
+      "path": "root/r05-browser-first/initdb.log",
+      "originalSha256": "e1ac9120be2f582ebed87692f5e319ca6cc098e0ae153f26afcdab7eafa3e263",
+      "readableSha256": "f23658b1d511e4626067b9fc858e82729d95d6d63b38c733d435954105315dfc",
+      "change": "remove terminal blank lines only; full original in sibling .raw.gz"
+    },
+    {
+      "path": "root/r05-browser-second/initdb.log",
+      "originalSha256": "255602aa6b3fdf03af5fb3a0ddbfeddadcfc1489f454b488ae10719ed3d335e6",
+      "readableSha256": "96cb1076c59f646adf21de4d113e2bf512504e761b885dd7c47ca8f971e99a69",
+      "change": "remove terminal blank lines only; full original in sibling .raw.gz"
+    }
+  ]
+}

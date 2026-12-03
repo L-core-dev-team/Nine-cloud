@@ -1,0 +1,88 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/workspace/scratch/914b19e157a8/Nine-cloud-r05/apps/api[39m
+
+ [31m❯[39m src/services/player-experience.integration.test.ts [2m([22m[2m5 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 288[2mms[22m[39m
+   [31m❯[39m R05 coherent player experience on owned PostgreSQL and real v1.2 rules [2m(5)[22m
+     [32m✓[39m returns one closed identity and public profile, rejects foreign/unauthenticated scopes and malformed cursors[32m 101[2mms[22m[39m
+     [32m✓[39m keeps a concurrent late narrative out of an old snapshot and admits it on refresh at the same game revision[32m 99[2mms[22m[39m
+[31m     [31m×[31m retries the original committed receipt after its opportunity disappears and rejects a fresh stale command[39m[32m 18[2mms[22m[39m
+[31m     [31m×[31m plays through clearance and a fresh observation without stale scene anchors or revision disagreement[39m[32m 46[2mms[22m[39m
+     [32m✓[39m runs integrations only on a detached public core and fails oversized integrations explicitly[32m 12[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Suites 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/services/player-experience.integration.test.ts[2m > [22mR05 coherent player experience on owned PostgreSQL and real v1.2 rules
+[31m[1merror[22m: turn_events rows can only be deleted during a verified account erasure or archive retention purge[39m
+[90m [2m❯[22m ../../node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:[2m694:17[22m[39m
+[36m [2m❯[22m src/services/player-experience.integration.test.ts:[2m38:7[22m[39m
+    [90m 36|[39m       await client.query('BEGIN');
+    [90m 37|[39m       await client.query("SELECT set_config('jiuxiao.account_erasure_o…
+    [90m 38|[39m       await client.query('DELETE FROM turn_events WHERE save_id=ANY($1…
+    [90m   |[39m       [31m^[39m
+    [90m 39|[39m       await client.query('DELETE FROM turn_requests WHERE save_id=ANY(…
+    [90m 40|[39m       await client.query('DELETE FROM game_saves WHERE id=ANY($1::text…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/services/player-experience.integration.test.ts[2m > [22mR05 coherent player experience on owned PostgreSQL and real v1.2 rules[2m > [22mretries the original committed receipt after its opportunity disappears and rejects a fresh stale command
+[31m[1mAssertionError[22m: expected 'decision' to be 'accepted' // Object.is equality[39m
+
+Expected: [32m"accepted"[39m
+Received: [31m"decision"[39m
+
+[36m [2m❯[22m Object.act src/services/player-experience.integration.test.ts:[2m68:63[22m[39m
+    [90m 66|[39m       const response = await app.request(url + '/turns', { method: 'PO…
+    [90m 67|[39m       expect(response.status, JSON.stringify(await response.clone().js…
+    [90m 68|[39m       const body = await response.json(); expect(body.status).toBe('ac…
+    [90m   |[39m                                                               [31m^[39m
+    [90m 69|[39m       return { body, input, action: action! };
+    [90m 70|[39m     };
+[90m [2m❯[22m src/services/player-experience.integration.test.ts:[2m129:18[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/services/player-experience.integration.test.ts[2m > [22mR05 coherent player experience on owned PostgreSQL and real v1.2 rules[2m > [22mplays through clearance and a fresh observation without stale scene anchors or revision disagreement
+[31m[1mAssertionError[22m: expected 'decision' to be 'accepted' // Object.is equality[39m
+
+Expected: [32m"accepted"[39m
+Received: [31m"decision"[39m
+
+[36m [2m❯[22m Object.act src/services/player-experience.integration.test.ts:[2m68:63[22m[39m
+    [90m 66|[39m       const response = await app.request(url + '/turns', { method: 'PO…
+    [90m 67|[39m       expect(response.status, JSON.stringify(await response.clone().js…
+    [90m 68|[39m       const body = await response.json(); expect(body.status).toBe('ac…
+    [90m   |[39m                                                               [31m^[39m
+    [90m 69|[39m       return { body, input, action: action! };
+    [90m 70|[39m     };
+[90m [2m❯[22m src/services/player-experience.integration.test.ts:[2m147:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 22:35:47
+[2m   Duration [22m 1.04s[2m (transform 48%, tests 31%, import 21%)[22m
+
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: R05 experience integration failed
+
+1 !== 0
+
+    at file:///workspace/scratch/914b19e157a8/Nine-cloud-r05/docs/research/transcendence/round-05/run-backend-integration.mjs:18:8
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

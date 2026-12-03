@@ -1,0 +1,37 @@
+2026-12-03T04:32:39.6321876Z ##[group]Run T1_ADMISSION_R03_BOUNDARY=true node scripts/build/t1-authority-ci.mjs
+2026-12-03T04:32:39.6322194Z T1_ADMISSION_R03_BOUNDARY=true node scripts/build/t1-authority-ci.mjs
+2026-12-03T04:32:39.6357862Z shell: /usr/bin/bash -e {0}
+2026-12-03T04:32:39.6358005Z env:
+2026-12-03T04:32:39.6358147Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-03T04:32:39.6358732Z   TEST_DATABASE_URL: ***127.0.0.1:5432/jiuxiao_test
+2026-12-03T04:32:39.6358899Z ##[endgroup]
+2026-12-03T04:32:41.3843827Z file:///home/runner/work/Nine-cloud/Nine-cloud/scripts/build/t1-authority-ci.mjs:159
+2026-12-03T04:32:41.3844809Z if(primary || cleanup.length) throw new AggregateError([...(primary?[primary]:[]),...cleanup],'T1 isolated verification or cleanup failed');
+2026-12-03T04:32:41.3845673Z                                     ^
+2026-12-03T04:32:41.3845981Z
+2026-12-03T04:32:41.3846517Z AggregateError: T1 isolated verification or cleanup failed
+2026-12-03T04:32:41.3847176Z     at file:///home/runner/work/Nine-cloud/Nine-cloud/scripts/build/t1-authority-ci.mjs:159:37
+2026-12-03T04:32:41.3847739Z     at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+2026-12-03T04:32:41.3848106Z   [errors]: [
+2026-12-03T04:32:41.3848567Z     AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+2026-12-03T04:32:41.3848903Z     + actual - expected
+2026-12-03T04:32:41.3849094Z
+2026-12-03T04:32:41.3849302Z     + 'transcendence-r05-unified-runtime'
+2026-12-03T04:32:41.3849945Z     - 'transcendence-r03-integrated-runtime'
+2026-12-03T04:32:41.3850201Z                        ^
+2026-12-03T04:32:41.3850382Z
+2026-12-03T04:32:41.3850794Z         at Object.beforeInstall (file:///home/runner/work/Nine-cloud/Nine-cloud/tests/e2e/t1-admission.mjs:137:70)
+2026-12-03T04:32:41.3851394Z         at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+2026-12-03T04:32:41.3851974Z         at async file:///home/runner/work/Nine-cloud/Nine-cloud/scripts/build/t1-authority-ci.mjs:85:5 {
+2026-12-03T04:32:41.3852379Z       generatedMessage: true,
+2026-12-03T04:32:41.3852601Z       code: 'ERR_ASSERTION',
+2026-12-03T04:32:41.3852871Z       actual: 'transcendence-r05-unified-runtime',
+2026-12-03T04:32:41.3853213Z       expected: 'transcendence-r03-integrated-runtime',
+2026-12-03T04:32:41.3853508Z       operator: 'strictEqual',
+2026-12-03T04:32:41.3853719Z       diff: 'simple'
+2026-12-03T04:32:41.3853897Z     }
+2026-12-03T04:32:41.3854052Z   ]
+2026-12-03T04:32:41.3854215Z }
+2026-12-03T04:32:41.3854305Z
+2026-12-03T04:32:41.3854383Z Node.js v24.22.3
+2026-12-03T04:32:41.3972989Z ##[error]Process completed with exit code 1.

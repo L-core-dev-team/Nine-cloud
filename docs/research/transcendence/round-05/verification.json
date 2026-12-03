@@ -1,0 +1,558 @@
+{
+  "format": "transcendence-round-05-verification-v1",
+  "recordedAt": "2026-12-03T04:42:29.867409+00:00",
+  "userDate": "2026-12-02",
+  "userTimezone": "America/Los_Angeles",
+  "round": 5,
+  "remainingRounds": 8,
+  "status": "VERIFIED_NON_PRODUCTION_CANDIDATE_WITH_RETAINED_FAILURES",
+  "authorizations": {
+    "ongoingFromRound": 5,
+    "maxUsefulActualParallelism": true,
+    "threeRepositoryBackendIntegration": true,
+    "coreEngineeringAndSubstantialPerRoundValue": true,
+    "reversibleCandidateWork": true,
+    "productionDeployment": false,
+    "paidExternalCalls": false,
+    "mergePerformed": false
+  },
+  "repositories": {
+    "main": {
+      "repo": "L-core-dev-team/Nine-cloud",
+      "branch": "transcendence/r05-unified-runtime",
+      "pullRequest": 155,
+      "base": "69b541b66ec24f2b4b36f251f24586e0cab10e47",
+      "baseBranch": "transcendence/r04-visual-evidence",
+      "testedLocalCodeCommit": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+      "equivalentRemoteCodeCommit": "c15efb5d453b16099bb77adfdf7f2d126bbeff42",
+      "codeTree": "db3068eb577a5d13dc088c94ab938725f1169857",
+      "sameTreeVerified": true,
+      "laterDeliveryCommits": "Evidence, reports, exact scanner configuration, and explicit R05 T1 test/CI mode; product runtime source pin unchanged. Fetch exact final PR head."
+    },
+    "genesis": {
+      "repo": "L-core-dev-team/Nine-cloud-Genesis-of-Destiny",
+      "branch": "transcendence/r05-public-opportunities",
+      "pullRequest": 3,
+      "base": "375e1b1e6ac4f71a3ee966f4060702bd29c69e6e",
+      "baseBranch": "transcendence/r01-observation-equivalence",
+      "testedLocalFinalHead": "8a3a9160e53a548a97e101109bbedb439c2834e0",
+      "remoteHead": "45d717be5d5be035d68f8518fd4f57bcc87aad3d",
+      "tree": "60a34e4abb4ef8d2fcf9604a7e18f4aa0a5e7b92",
+      "sameTreeVerified": true,
+      "entry": "packages/runtime-r05/index.mjs",
+      "entrySha256": "42b686532917aad6a96a22ed654984cf2e237cdde044ab09f883d021cd6fc3a9",
+      "providerVersion": "genesis-public-opportunities-r05-v1"
+    },
+    "yingjie": {
+      "repo": "L-core-dev-team/Nine-cloud-Yingjie",
+      "branch": "transcendence/r05-unified-consumer",
+      "pullRequest": 6,
+      "base": "83cdeb196ea500dff5463c00b5ff45f3d6309789",
+      "baseBranch": "transcendence/r04-authoritative-visual",
+      "testedLocalFinalHead": "20b9c56286e016322bfdad38c4ea42233495d7f9",
+      "remoteHead": "e22798b91d603a22badb00be9ea0d47c3e932d33",
+      "tree": "10a52355efd42c68aa50da8a485a091c5a84fe40",
+      "sameTreeVerified": true,
+      "entry": "packages/runtime-r05/index.mjs",
+      "entrySha256": "921c5d44f4fe51bd3ec5d1a6b741b7028d99361865aa29fec72fda9c9b29b204",
+      "providerVersion": "yingjie-public-visual-r05-v1"
+    }
+  },
+  "identity": {
+    "scope": "transcendence-r05-unified-runtime",
+    "authority": "project-transcendence-round-05-user-authorization",
+    "sourceSha256": "sha256:96f66e4872492f205b164d2a28b4c17a0a9ad629fd8419eb26dcc025b2f165c1",
+    "semanticSha256": "sha256:db80f7e3aac487ff8bfae601689d4023f91f22a60894a6a92611799db26792c9",
+    "checks": 10,
+    "rawFiles": 63,
+    "legacyAstEntries": 35,
+    "frozenFilesUnchanged": 14,
+    "historicalAuthorApprovalInherited": false,
+    "productionApproved": false,
+    "kind": "engineering-reviewed-nonproduction-candidate"
+  },
+  "execution": {
+    "node": "24.22.3",
+    "pnpmActual": "11.25.0",
+    "repositoryPackageManagerUnchanged": "pnpm@11.19.0",
+    "postgres": "17.12",
+    "playwright": "1.63.0",
+    "chromium": "158.0.8127.0",
+    "ownedDisposableDatabaseOnly": true,
+    "uiOptIn": "VITE_R05_EXPERIENCE=true",
+    "rootBranchOnly": true,
+    "externalModel": "NOT_RUN",
+    "newImageGeneration": "NOT_RUN",
+    "humanPlaytest": "NOT_RUN",
+    "productionDeploy": "NOT_RUN"
+  },
+  "validation": {
+    "typecheck": "PASS",
+    "build": {
+      "status": "PASS",
+      "manifestAtBuild": "69b541b66ec24f2b4b36f251f24586e0cab10e47 + dirty (103 paths)",
+      "cleanReleaseBuildAtLocalCodeCommit": false,
+      "attribution": "Source digest plus explicit source/build manifests; exact-head remote clean CI is separate evidence."
+    },
+    "vitest": {
+      "passed": 1126,
+      "skipped": 115,
+      "byPackage": {
+        "world": 37,
+        "contracts": 19,
+        "content": 27,
+        "scene": 5,
+        "domain": 142,
+        "web": 355,
+        "api": 541
+      }
+    },
+    "coreHarnessPassed": [
+      28,
+      54
+    ],
+    "nodeDatabaseGuardPassed": 12,
+    "officialPostgres": {
+      "files": 15,
+      "passed": 63,
+      "failed": 0,
+      "skipped": 0,
+      "newExperienceCasesIncluded": 5,
+      "sourceFilesStable": 595,
+      "intraFileConcurrencyRetained": true
+    },
+    "t1Postgres": {
+      "files": 1,
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0,
+      "newCaseIncluded": 1,
+      "pendingSchemaOnlyInFixture": true
+    },
+    "independent": {
+      "agent": "/root/r05_independent",
+      "role": "NONIMPLEMENTING_ADVERSARY",
+      "suites": 6,
+      "cases": 17,
+      "passed": 17,
+      "failed": 0,
+      "mainLocalHead": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+      "stableFiles": 540,
+      "beforeAfterManifestSha256": "9e291f28ca17eb4be43d791e5d6ff53cc5fd5540957e963817f37e7ed69503b1",
+      "levels": [
+        "real owned PostgreSQL",
+        "actual rules/services/HTTP",
+        "explicit synthetic owner resolver"
+      ],
+      "manifest": "evidence/independent/final-dff8d321/suite-manifest.json"
+    },
+    "browser": {
+      "status": "PASS",
+      "checks": 14,
+      "pageErrors": 0,
+      "committedRevisions": 8,
+      "normalUiTurnRecords": 6,
+      "additionalCommittedTurns": [
+        "one real external authenticated action for stale selection",
+        "one typed UI action whose committed response was dropped"
+      ],
+      "cookie": "real HttpOnly guest session; actual logout and 401",
+      "latePrivateDelivery": "genuine earlier HTTP200 fulfilled after revocation; UI stays empty",
+      "media": "genuinely decoded old flock released after clearance, current GPU pixels unchanged",
+      "externalModel": "NOT_RUN",
+      "humanPlaytest": "NOT_RUN",
+      "generatedImage": "NOT_RUN",
+      "ownedHost": "PASS"
+    },
+    "genesisComponentPassed": 16,
+    "yingjieComponentPassed": 8,
+    "clientPassed": 17,
+    "clientIncludedInWebVitest": true,
+    "guards": {
+      "passed": 22,
+      "overlapsDatabaseGuard": true
+    },
+    "licenses": {
+      "entries": 124,
+      "existingReviewed": 7,
+      "status": "PASS"
+    },
+    "artifacts": {
+      "files": 592,
+      "bytes": 40725776,
+      "findings": 0,
+      "status": "PASS",
+      "cleanReleaseAttribution": false
+    },
+    "contractCompatibility": {
+      "originalSchemasUnchanged": 26,
+      "newExports": 5
+    },
+    "countingPolicy": "Do not sum repeats, overlaps, nested comparisons or controls into one unique-test total.",
+    "r05T1Boundary": {
+      "status": "PASS_REAL_HOST_AND_INDEPENDENT_CONTROLS",
+      "ordinaryGuestTurnAndStory": "PASS",
+      "hostRefusals": 3,
+      "fiveTableCountsUnchanged": true,
+      "historicalPositiveBrowser": "NOT_RUN_ON_R05",
+      "productRuntimeChanged": false,
+      "evidenceDirectory": "evidence/backend/ci-boundary",
+      "implementationTestCommit": "117e200ec81fc8fa2519a9dfca890a10d630491d",
+      "evidence": "evidence/backend/ci-boundary/verification.json",
+      "independentGroups": 4,
+      "independentCliControls": 6,
+      "independentHelperControls": 3,
+      "independentObservedRealApiStarts": 4,
+      "independentObservedRejectedStarts": 3,
+      "oldR03ModeStillRejectsR05": true,
+      "independentSourceBytesStable": true,
+      "oldR03PositiveRerun": "NOT_RUN",
+      "historyNote": "Separate supplemental admission review; do not add to original 17 independent cases or 13 T1 component cases.",
+      "independentEvidence": "evidence/independent/ci-boundary-review/review.json",
+      "postrunCommitBinding": "evidence/independent/ci-boundary-review/commit-binding.json",
+      "independentRunBase": "49e6d42ebb46f99ca69b2d339f096b59ec47a299",
+      "independentRunHadUncommittedRepair": true,
+      "allFourInputsMatchCommitted117e200": true,
+      "independentArchiveCommit": "3263139b7fa84b5dbb4b39db0c054b6866d4e158"
+    }
+  },
+  "counterexamples": [
+    {
+      "name": "split-read atomicity",
+      "baselineCommit": "79dedeeac185d84abdf39c21a492ed048fbd87fd",
+      "baseline": "2 FAIL",
+      "candidate": "2 PASS",
+      "effect": "Ordinary GAME_CHANGED_DURING_READ; recovery HTTP200 envelope R0 with receipt R1."
+    },
+    {
+      "name": "factExcerpts original shape",
+      "baseline": "503 for legitimate paragraph arrays",
+      "candidate": "string or paragraph array preserved"
+    },
+    {
+      "name": "duplicate full narrative in memory",
+      "redBytes": 1188819,
+      "redHttp": 503,
+      "greenBytes": 601668,
+      "greenHttp": 200,
+      "fullTextsPreserved": 2,
+      "charactersPerText": 98000
+    },
+    {
+      "name": "hidden public boundary",
+      "conditionalPrivatePairs": 29,
+      "positiveControl": true,
+      "universalNoninterferenceProof": false
+    },
+    {
+      "name": "actual visual unknown baseline",
+      "baseline": "ordinary approach plate selected before observation",
+      "claimLimit": "Does not prove that a human inferred blockage or a universal information leak."
+    },
+    {
+      "name": "confirmed revision before delayed fresh snapshot",
+      "candidate": "old visual retired immediately"
+    },
+    {
+      "name": "real decoded old flock",
+      "candidate": "late completion rejected; current GPU pixels unchanged"
+    },
+    {
+      "name": "real logout and delayed prior private HTTP200",
+      "candidate": "response actually fulfilled; private content did not revive"
+    }
+  ],
+  "remoteCIAtWrite": {
+    "mainInitial": {
+      "head": "c15efb5d453b16099bb77adfdf7f2d126bbeff42",
+      "run": 47033591242,
+      "status": "completed",
+      "conclusion": "failure",
+      "failedStep": "Scan the reviewed commit range for credentials",
+      "laterSteps": "skipped"
+    },
+    "genesis": {
+      "head": "45d717be5d5be035d68f8518fd4f57bcc87aad3d",
+      "run": 47031515127,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "yingjie": {
+      "head": "e22798b91d603a22badb00be9ea0d47c3e932d33",
+      "run": 47031500453,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "finalMainHead": "New R05 boundary test repair follows 1de7660. Query actual PR155 exact head and run; previous successful steps are not inherited.",
+    "evidence": "evidence/delivery/remote-observations-initial.json",
+    "latestStatusLocation": "PR155 body and exact-head Actions runs are updated after publication. This committed file records observations available before its own commit; no self-referential final HEAD is asserted.",
+    "firstFullDelivery": {
+      "head": "1de7660f9a8aa27ababd9feecbc095cefd06e4dd",
+      "tree": "707396a1460156a4b6bd0603034ced5e194ccde0",
+      "run": 47035702181,
+      "status": "completed",
+      "conclusion": "failure",
+      "verifySteps": {
+        "success": 42,
+        "failure": 1,
+        "skipped": 10
+      },
+      "failedStep": "Check R03 T1 host refusal and historical preview refusal",
+      "reason": "R03 identity prerequisite on correct R05 runtime; refusal/browser checks not reached.",
+      "badge": "skipped: main-only",
+      "evidence": "evidence/delivery/ci-47035702181.json"
+    }
+  },
+  "scannerCalibration": {
+    "status": "PASS_COMPLETE_CI_REPAIR_RANGE_AND_EXACT_SCOPE_CONTROLS",
+    "version": "8.30.1",
+    "originalCodeRangeFindings": 11,
+    "originalArchiveRangeFindings": 105,
+    "classifiedPublicReceiptUuids": 31,
+    "classifiedFileSha256": 74,
+    "exactPaths": 13,
+    "exactFieldValuePairs": 96,
+    "candidateConfigSha256": "d9eecea79006d2d131b6f10fb4ae5cf97d2435896fee0ea9df4d4f4e73f4866a",
+    "originalFailuresRetained": true,
+    "genericUuidOrHashExemptions": false,
+    "fixedScannedBase": "69b541b66ec24f2b4b36f251f24586e0cab10e47",
+    "fixedScannedHeads": [
+      "dff8d3213b6e84c29554e650b4ee480e58194d46",
+      "bce276236d19e9f8c59d787494453f03d760d736"
+    ],
+    "fixedCalibratedFindings": 0,
+    "implementationControls": {
+      "status": "PASS",
+      "positiveCases": 96,
+      "negativeCases": 384,
+      "originalFindings": 480,
+      "calibratedFindings": 384
+    },
+    "independentReview": {
+      "status": "PASS",
+      "reclassifiedOriginalFindings": 105,
+      "recomputedSourceDigests": 74,
+      "positiveCases": 96,
+      "negativeCases": 672,
+      "originalControlFindings": 960,
+      "calibratedControlFindings": 864,
+      "sameLineSecondKeyStillDetected": true,
+      "evidence": "evidence/independent/gitleaks-review/review.json"
+    },
+    "firstControlFailureRetained": {
+      "originalScannerDetected": 479,
+      "expected": 480,
+      "calibratedDetected": 383,
+      "expectedNegatives": 384,
+      "cause": "One arbitrary synthetic different-value fixture was already not detected by the original rule; changed fixture to a distinct already-detected public value and retained all 384 negative cases."
+    },
+    "finalDeliveryRange": {
+      "base": "69b541b66ec24f2b4b36f251f24586e0cab10e47",
+      "head": "61e02cce745931f3067207559e2bb95542f6beae",
+      "status": "PASS",
+      "findings": 0,
+      "evidence": "evidence/delivery/final-complete-range-scan.json",
+      "subsequentEvidenceCommit": "Final evidence itself is scanned separately at publication; actual remote run is in PR155 body."
+    },
+    "evidence": "evidence/backend/gitleaks-calibration/REVIEW.md",
+    "initialJsonCalibrationSha256": "2bea626c1ac9bb445d75318c0f3a92a77891f05a3226507e57e9e422221c9717",
+    "additionalExactPolicyLiteralLines": 2,
+    "exactAllowedRows": 98,
+    "archiveDeltaFailure": {
+      "head": "c7425162c94da34f5c3f05b6512cc8b7ae9b2214",
+      "findings": 2,
+      "originalConfigAtScan": "2bea626c1ac9bb445d75318c0f3a92a77891f05a3226507e57e9e422221c9717",
+      "classification": "Previously reviewed public R03 policyVersion regex literals copied into archived original-config.toml",
+      "evidence": "evidence/independent/gitleaks-review/combined-range-before-archive-policy-fix.json"
+    },
+    "independentDeltaReview": {
+      "status": "PASS",
+      "positiveCases": 2,
+      "negativeCases": 8,
+      "originalDetectedMatches": 14,
+      "calibratedDetectedMatches": 12,
+      "original96JsonExceptionsUnchanged": true,
+      "scope": "Only the 2 added literal lines and their exact archive path; separate from prior 96/672 controls.",
+      "evidence": "evidence/independent/gitleaks-review/policy-delta-review.json"
+    },
+    "archiveDeltaFixedRange": {
+      "base": "69b541b66ec24f2b4b36f251f24586e0cab10e47",
+      "head": "c7425162c94da34f5c3f05b6512cc8b7ae9b2214",
+      "status": "PASS",
+      "findings": 0,
+      "evidence": "evidence/backend/gitleaks-calibration/policy-delta/gitleaks-combined.json"
+    },
+    "initialJsonConfigLocalCommit": "d71146083550863ffed7b3328a4b4223daf41fe5",
+    "finalDeltaLocalCommit": "58a504de65ae5f027f5f19cd26522e7a1d762ce5",
+    "implementationDeltaControls": {
+      "status": "PASS",
+      "positiveCases": 2,
+      "negativeCases": 10,
+      "beforeMatches": 16,
+      "afterMatches": 14,
+      "evidence": "evidence/backend/gitleaks-calibration/policy-delta/result.json"
+    },
+    "afterCiRepairRange": {
+      "head": "2fdfe47b8edc5b37fe11d49a087e482194a9a007",
+      "status": "PASS",
+      "findings": 0,
+      "evidence": "evidence/delivery/after-ci-repair-range-scan.json"
+    }
+  },
+  "retainedFailures": [
+    {
+      "type": "HISTORICAL_SEMANTIC_FAIL",
+      "name": "H3B2S",
+      "expectedFalseAdmission": 0,
+      "actual": 1,
+      "stillUnresolved": true
+    },
+    {
+      "type": "TEST_ISOLATION_FAILURE",
+      "originalPgPassed": 62,
+      "failed": 1,
+      "globalAccountCounts": [
+        28,
+        26
+      ],
+      "repair": "serialize files; preserve every assertion and intra-file concurrency",
+      "exactDeletedOwnersProved": false
+    },
+    {
+      "type": "TEST_EXPECTATION_FAILURE",
+      "name": "historical bundle equality",
+      "repair": "keep old pin; assert current mismatch and precise sole additive export diagnostic"
+    },
+    {
+      "type": "BROWSER_HARNESS_FAILURE",
+      "checksBeforeError": 7,
+      "repair": "await route delivery completion; full second journey 14 pass"
+    },
+    {
+      "type": "LOADER_SETUP_FAILURE_MISLABELLED_PASS",
+      "actualCases": 0,
+      "interpretation": "SETUP_FAILED, not counted; original kept with correction"
+    },
+    {
+      "type": "T1_SETUP_FAILURE",
+      "actualCases": 0,
+      "databaseStarted": false
+    },
+    {
+      "type": "SCANNER_FALSE_POSITIVE_FAIL",
+      "findings": [
+        11,
+        105
+      ],
+      "note": "Original outputs preserved; final calibrated scanner is a distinct configuration, not a relabelled original PASS."
+    },
+    {
+      "type": "ARCHIVE_SCANNER_FALSE_POSITIVE_FAIL",
+      "head": "c7425162c94da34f5c3f05b6512cc8b7ae9b2214",
+      "findings": 2,
+      "repair": "Exact two full public policy literal lines in one exact original-config archive path; no broad exclusion"
+    },
+    {
+      "type": "CI_IDENTITY_VERSION_HANDOFF_FAILURE",
+      "head": "1de7660f9a8aa27ababd9feecbc095cefd06e4dd",
+      "run": 47035702181,
+      "repair": "Explicit mutually exclusive R05 boundary test mode, strict per-field identity, same refusals; runtime and author approvals unchanged.",
+      "actualRuntimeScope": "transcendence-r05-unified-runtime",
+      "oldTestExpectedScope": "transcendence-r03-integrated-runtime"
+    },
+    {
+      "type": "INDEPENDENT_ADMISSION_WRAPPER_SETUP_FAILURE",
+      "executedCases": 0,
+      "productExecuted": false,
+      "countsAsPass": false,
+      "evidence": "evidence/independent/ci-boundary-review/ci-boundary-setup-failed.json"
+    }
+  ],
+  "capabilityStatus": {
+    "implemented": [
+      "atomic public experience and legacy read consistency",
+      "actual two-repository modules in main API",
+      "bounded public opportunities and receipt memories",
+      "original action routes and idempotent recovery",
+      "explicit main UI consumer",
+      "current witness based narrow visual admission",
+      "receipt/read/media/account lifecycle constraints"
+    ],
+    "verified": [
+      "listed real PostgreSQL and HTTP cases",
+      "listed actual cookie/browser scenarios",
+      "exact provider byte execution and loader attacks",
+      "source/build stability in documented ranges"
+    ],
+    "hypotheses": [
+      "shared runtime improves future iteration efficiency",
+      "vow, autonomous character intent and traceable consequences may improve play"
+    ],
+    "unfinished": [
+      "full Genesis standalone runtime",
+      "NPC autonomous long-term consequence loop",
+      "cleared bird positions",
+      "other locations and wide cameras",
+      "default UI rollout",
+      "non-root worlds, later reblock and late learning of earlier facts",
+      "logout late refresh can replace specific notice with generic uncertainty text while private contents remain cleared"
+    ],
+    "notRun": [
+      "external model",
+      "new image generation",
+      "human comparative playtest",
+      "production deployment",
+      "local Docker/Caddy/release-target gates were not run locally; they passed remotely at 1de7660 in otherwise failing CI47035702181"
+    ],
+    "notProved": [
+      "universal noninterference",
+      "complete supply chain proof",
+      "literary superiority",
+      "complete multi-account browser matrix"
+    ],
+    "productionBuildSha": "UNKNOWN"
+  },
+  "agents": {
+    "actualConcurrentSlotsUsed": 4,
+    "root": "/root",
+    "specialists": [
+      "/root/r05_backend",
+      "/root/r05_genesis",
+      "/root/r05_independent"
+    ],
+    "independentDidNotImplementProduct": true
+  },
+  "remainingAllocation": {
+    "rounds": 8,
+    "reservedIntegrationAndIndependentAcceptance": 2,
+    "flexibleIncludingRound6": 6,
+    "defaultRound6": "Shared writes/events/NPC memory/narrative publication-cancellation-erasure/reload consequences; select actual high-value defect or concrete playable loop."
+  },
+  "nextPrompt": "../NEXT-ROUND.md",
+  "treeEquivalenceEvidence": "evidence/delivery/code-tree-equivalence.json",
+  "deliveryValidation": {
+    "head": "61e02cce745931f3067207559e2bb95542f6beae",
+    "runtimeSourceUnchanged": true,
+    "sourceSha256": "sha256:96f66e4872492f205b164d2a28b4c17a0a9ad629fd8419eb26dcc025b2f165c1",
+    "afterCodeCheckpointOnly": [
+      "research evidence and continuity",
+      "exact scanner calibration",
+      "CI step display name"
+    ],
+    "relativeLinksChecked": 5,
+    "brokenRelativeLinks": 0,
+    "evidence": "evidence/delivery/final-complete-range-scan.json",
+    "note": "This fixed 61e02cc record precedes the later T1 test/CI adapter. The adapter does not change the runtime source; final repair-range proof is separate."
+  },
+  "runtimeAfterCiRepair": {
+    "head": "2fdfe47b8edc5b37fe11d49a087e482194a9a007",
+    "sourceSha256": "sha256:96f66e4872492f205b164d2a28b4c17a0a9ad629fd8419eb26dcc025b2f165c1",
+    "runtimeUnchanged": true,
+    "onlyAdditionalNonDocumentationFiles": [
+      "scripts/build/t1-authority-ci.mjs",
+      "tests/e2e/t1-admission.mjs",
+      ".github/workflows/ci.yml"
+    ],
+    "relativeDocumentationLinks": "PASS"
+  }
+}

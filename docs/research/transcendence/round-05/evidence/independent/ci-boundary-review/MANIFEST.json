@@ -1,0 +1,75 @@
+{
+  "format": "r05-independent-ci-boundary-archive-v1",
+  "previousManifestSha256": "06ac832c03831553532e3934eeaf15202bae4812181d78c9d7c64d831c8a564c",
+  "rawLogBytesPreserved": true,
+  "files": [
+    {
+      "path": "REVIEW.md",
+      "sha256": "9bc5925ee2d75d5fd77e1bee966df97bee166d4557e0419f5bea81aa3dd34a86"
+    },
+    {
+      "path": "ci-boundary-review-before-syntax-fix.mjs",
+      "sha256": "0c596338634de128ff7fdba749b1b05bc98fbf97147d0f67d57e0226436353f4"
+    },
+    {
+      "path": "ci-boundary-review.mjs",
+      "sha256": "760b43ee62c79adf815da0cd7987e6c61935de62c67e1ce2c92e2a733796984f"
+    },
+    {
+      "path": "ci-boundary-setup-failed.json",
+      "sha256": "c477cc5174a6167e8b4db8f8778e4f0e09e1a3f02f558ffcc521e8288efbe9a8"
+    },
+    {
+      "path": "commit-binding.json",
+      "sha256": "0e9c1fbd7fada35ac6b7defc8bb11ad5d7ae3225c2fd6ca1553cd575dc9c8e32"
+    },
+    {
+      "path": "observe-t1-host-processes.mjs",
+      "sha256": "24602d35ede81995adcfb49199309c601b1b6ec03c88b4ae9e21310c8ccde3c0"
+    },
+    {
+      "path": "owned-fixture-observed.mjs",
+      "sha256": "eee0d8defab85df0ed96a32577ac7a77fcda718e78b0051173704b6308bcc51b"
+    },
+    {
+      "path": "r03-boundary/host-observation.json",
+      "sha256": "588bb29f3de01851c84de077740230dea4abf3846e4bfc61730e54f8773bf5e1"
+    },
+    {
+      "path": "r03-boundary/result.json",
+      "sha256": "0a7c77e17352da00632a87c2bca3e763c2d1d8c762fb2cdc9cfcd84d9d68cd6b"
+    },
+    {
+      "path": "r03-boundary/run.log",
+      "sha256": "81817f9158f694d7ca3533b99f4994a2a8be2046461fee9c6c1c2b1dae6023b5"
+    },
+    {
+      "path": "r03-boundary/run.raw.json",
+      "sha256": "c521e670c9c976d2612518bd8690d0cdfcca324aac47a789fd8c850340ecfc62"
+    },
+    {
+      "path": "r05-boundary/host-observation.json",
+      "sha256": "984309a4680802a698359a2b063a4f34944548d82324d8e5d9936b959f74b935"
+    },
+    {
+      "path": "r05-boundary/r05-admission-boundary.json",
+      "sha256": "075a5bd5992f364c0d7eb73c4bc3a376e52ab946f6755f8c63e51c669a991f05"
+    },
+    {
+      "path": "r05-boundary/result.json",
+      "sha256": "7aca9d58a31707dbc32f7d38ada094d86087b97b5425c4c57a18813bf240e59e"
+    },
+    {
+      "path": "r05-boundary/run.log",
+      "sha256": "76dfc0774cdf8a93d18ea8c0a970f7042b23fd01d97af6cc9224d4a776b3ce7c"
+    },
+    {
+      "path": "r05-boundary/run.raw.json",
+      "sha256": "0c6f34e9f5a27ffa07166bdc94be0a0dd72e92452ac920bd442e83e10d46b53a"
+    },
+    {
+      "path": "review.json",
+      "sha256": "ad0f357c7c6b6dcc1023df9959eebd035ee98d23a7872e1640a1c5508ba05fd8"
+    }
+  ]
+}

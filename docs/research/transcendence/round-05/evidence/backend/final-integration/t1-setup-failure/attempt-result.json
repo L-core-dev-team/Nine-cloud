@@ -1,0 +1,8 @@
+{
+  "status": "SETUP_FAIL",
+  "productVerdict": "NOT_RUN",
+  "testsRun": 0,
+  "ownedDatabaseStarted": false,
+  "error": "EEXIST: the coordinating agent precreated the output directory, while the owned fixture intentionally requires atomic creation of a new directory.",
+  "correction": "The next run lets the unchanged fixture create a distinct fresh output directory."
+}

@@ -1,0 +1,70 @@
+{
+  "experiment": "r01-observation-equivalence",
+  "status": "PASS_RESEARCH_PROBE_ONLY",
+  "source_fixture": "examples/fate-fixture.json",
+  "source_fixture_sha256": "0d8556e782eacda185e7275b917358f9b98c56db13b38e3b67cb162d260af201",
+  "synthetic_disclosure_fact": "probe:old-sect-trace",
+  "observable": "one free opportunity definition ID",
+  "randomness_model": "exhaustive uniform finite seed atoms; no PRNG or CSPRNG calls",
+  "cases": {
+    "negative_control_secret_filter": {
+      "same_public_view": true,
+      "finite_seed_atoms": 6,
+      "left_distribution": {
+        "sandbox-river-sword": "1/3",
+        "sandbox-seal": "2/3"
+      },
+      "right_distribution": {
+        "sandbox-river-sword": "0",
+        "sandbox-seal": "1"
+      },
+      "total_variation_distance": "1/3",
+      "same_seed_mismatch_count": 2,
+      "first_witness": {
+        "seed_atom": 0,
+        "left": "sandbox-river-sword",
+        "right": "sandbox-seal"
+      }
+    },
+    "candidate_public_projection": {
+      "same_public_view": true,
+      "finite_seed_atoms": 3,
+      "left_distribution": {
+        "sandbox-river-sword": "1/3",
+        "sandbox-seal": "2/3"
+      },
+      "right_distribution": {
+        "sandbox-river-sword": "1/3",
+        "sandbox-seal": "2/3"
+      },
+      "total_variation_distance": "0",
+      "same_seed_mismatch_count": 0,
+      "first_witness": null
+    },
+    "authorized_disclosure": {
+      "same_public_view": false,
+      "finite_seed_atoms": 6,
+      "left_distribution": {
+        "sandbox-river-sword": "1/3",
+        "sandbox-seal": "2/3"
+      },
+      "right_distribution": {
+        "sandbox-river-sword": "0",
+        "sandbox-seal": "1"
+      },
+      "total_variation_distance": "1/3",
+      "same_seed_mismatch_count": 2,
+      "first_witness": {
+        "seed_atom": 0,
+        "left": "sandbox-river-sword",
+        "right": "sandbox-seal"
+      }
+    }
+  },
+  "not_proven": [
+    "any existing production or candidate runtime is vulnerable or fixed",
+    "CSPRNG quality, transaction durability, concurrent grants, or cross-save isolation",
+    "timing, rejection counts, error codes, logs, resonance lists, text, or image noninterference",
+    "multi-turn traces, adaptive requests, gameplay quality, or player understanding"
+  ]
+}

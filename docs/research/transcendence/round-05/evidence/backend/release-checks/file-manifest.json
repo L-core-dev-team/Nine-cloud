@@ -1,0 +1,89 @@
+{
+  "format": "r05-release-check-artifact-manifest-v1",
+  "recordedAt": "2026-12-03T04:04:01.822823+00:00",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 5259,
+      "sha256": "97acdf8bf7a8c7ed1b098bf52886f8e4a3a9fe136959e0d6eea956e904f675ac"
+    },
+    {
+      "path": "artifact-after.json",
+      "bytes": 265,
+      "sha256": "000abdf3fae43e9be7bd87246783d2101161969bdca7c90cef88e7552ba6a121"
+    },
+    {
+      "path": "artifacts.log",
+      "bytes": 265,
+      "sha256": "88ac2d5a14ed6bf217da9f61c256030a4536c5aa9368ebf5f0b78497ccc27dd2"
+    },
+    {
+      "path": "gitleaks-genesis.json",
+      "bytes": 1376,
+      "sha256": "5e6f35a161824445d7e1ac6e886fe2ec55eae393cffdbb2154c12ef29f4fe7a7"
+    },
+    {
+      "path": "gitleaks-genesis.log",
+      "bytes": 111,
+      "sha256": "48ec11c3b256792a56ca3f694670db842c7a4c79c56419a70fbb302b5f63edcd"
+    },
+    {
+      "path": "gitleaks-main.json",
+      "bytes": 6105,
+      "sha256": "067db17350d1e484a0b87edec0f46f4b91c224e0634c22743629ff6836ff45d0"
+    },
+    {
+      "path": "gitleaks-main.log",
+      "bytes": 113,
+      "sha256": "5750528fe60c3047f45ebb15a1209fead3dda4188dbe1ca0705241a4d027c55e"
+    },
+    {
+      "path": "gitleaks-yingjie.json",
+      "bytes": 1376,
+      "sha256": "1e1cf52c32123b907ee63db9fe3dfbbe1afb2d26f5f08791438afa5127b9cb57"
+    },
+    {
+      "path": "gitleaks-yingjie.log",
+      "bytes": 111,
+      "sha256": "f9faf60efc307bd543cffd5fcb63b4e16d21fd15fbf0ab710470056717cff8ec"
+    },
+    {
+      "path": "guards.log",
+      "bytes": 2299,
+      "sha256": "23816772b9f4953a6601369f32158d72846d0505e29c103906e9ac7aeee3d968"
+    },
+    {
+      "path": "licenses.log",
+      "bytes": 210,
+      "sha256": "128c07909d7624e367f989c5ba6877b86420891906a495bc353ee7c835470f5c"
+    },
+    {
+      "path": "main-findings-review.json",
+      "bytes": 9933,
+      "sha256": "9e7bb31f0931ee3bf2fcc240b6659bbf56e134b2c5d90f24cf83074ec8fb9eea"
+    },
+    {
+      "path": "main-gitleaks.toml",
+      "bytes": 2319,
+      "sha256": "111fadd4a81df19fd3ebfc0c640c068b09fd8a300a76afce73cd4f266d7bde94"
+    },
+    {
+      "path": "run-gitleaks-range.py",
+      "bytes": 3571,
+      "sha256": "e934f69b2e26ae73be3e41a8fdbfc930367bbad813caf6b07c1f9fd8f0c114db"
+    },
+    {
+      "path": "source-before.json",
+      "bytes": 118001,
+      "sha256": "40d94753d59d330f457246a7c62f66bd8ff82c0e74a2250042eff7588ee53966"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 3886,
+      "sha256": "09baaeb5d1828c80e8b19dac2e7f43ff85881bc24ec5449ccd7ee160f77e25d4"
+    }
+  ],
+  "nativeSecretReportsPublished": false,
+  "matchedValuesPublished": false,
+  "futureCommitsCovered": false
+}

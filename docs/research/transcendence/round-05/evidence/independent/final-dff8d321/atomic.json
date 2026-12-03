@@ -1,0 +1,84 @@
+{
+  "agent": "/root/r05_independent",
+  "role": "NONIMPLEMENTING_ADVERSARY",
+  "level": "REAL_POSTGRES_AND_HTTP_WITH_DECLARED_OWNER_FIXTURE",
+  "startedAt": "2026-12-03T03:59:11.677Z",
+  "head": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+  "tree": "db3068eb577a5d13dc088c94ab938725f1169857",
+  "sourceBefore": {
+    "apps/api/src/services/postgres-cloud-save-repository.ts": "631edfeb1515373b0ac57cac88921b7a82268db6832e586af0acc2bbd8b11730",
+    "apps/api/dist/services/postgres-cloud-save-repository.js": "8d5779670170ce978e190d084952620f355b8f942a69e0e07fccdc24e5a6fcfb",
+    "apps/api/src/services/authoritative-game.ts": "0cce33d33224639540fe63b0ba8b111ea48dd09d18f68306af99931443887567",
+    "apps/api/dist/services/authoritative-game.js": "43fdf7070c399b194850468b710cd7bd8ce253f1a28a598292f50f7716dd8576",
+    "apps/api/src/services/postgres-server-turn.ts": "bf3f3f7b08a733a5bec2d45667f48a02cf03327cadc1f3d2f0f494794a9b6d6e",
+    "apps/api/dist/services/postgres-server-turn.js": "ebf8e2dd45e5bf07dede1944c5e722ddac491ee63de0de5a57cc0ad96519dbc8",
+    "apps/api/src/services/server-turn.ts": "29a2de0396ffced3cffdb851a23395226522170f147731ff8944aa5d2662fffe",
+    "apps/api/dist/services/server-turn.js": "e9d541d4397377976b1ebc9b83b144f58de77fe9e46430a94a6a471aab4d7cf4",
+    "apps/api/src/routes/games.ts": "7f030792cdb9fa039b9e49b8821a56be7f2345ed4aa58b10e51149f7b6d9b204",
+    "apps/api/dist/routes/games.js": "5450a922eb07b83a18691c57c82fdcd727482209ddfcc7fb421f461e030127b1"
+  },
+  "testSha256": "249cd9bcd88a174a527cd0200f84a285c1452fbff4ecfd18f61992104790ee4d",
+  "cases": [
+    {
+      "name": "I1 concurrent legal turn must not turn an ordinary read into a mixed-snapshot 503",
+      "status": "PASS",
+      "firstReadSqlSha256": "2a952e6b2f05450bdc0f1cd85ee90b12d3d6397cae3be3f86ef2494d76b96870",
+      "firstReadRowRevision": 0,
+      "concurrentWrite": {
+        "status": "accepted",
+        "revision": 1
+      },
+      "observed": {
+        "status": "ready",
+        "revision": 0,
+        "receiptRevision": null
+      },
+      "crossOwner": "not_found"
+    },
+    {
+      "name": "I2 receipt recovery must return one committed snapshot across a concurrent original turn",
+      "status": "PASS",
+      "firstReceiptSqlSha256": "10211e7b74099f59bfd98401a6e339c281a7a77990c10cf012120729d6e6e5ec",
+      "firstReceiptRows": 0,
+      "concurrentWrite": {
+        "status": "accepted",
+        "revision": 1
+      },
+      "observed": {
+        "httpStatus": 200,
+        "status": "unknown",
+        "revision": 0,
+        "receiptRevision": null
+      },
+      "fresh": {
+        "httpStatus": 200,
+        "status": "confirmed",
+        "revision": 1,
+        "receiptRevision": 1
+      },
+      "crossOwnerHttpStatus": 404
+    }
+  ],
+  "limitations": [
+    "The HTTP owner resolver is an explicit synthetic fixture; no claim of browser/login-cookie authentication coverage.",
+    "No SQL result, reducer, rule decision, state envelope or receipt is mocked.",
+    "Scheduling barriers control order after real reads or before the real receipt read.",
+    "No production, external model or new gameplay rule was used."
+  ],
+  "postgres": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+  "sourceAfter": {
+    "apps/api/src/services/postgres-cloud-save-repository.ts": "631edfeb1515373b0ac57cac88921b7a82268db6832e586af0acc2bbd8b11730",
+    "apps/api/dist/services/postgres-cloud-save-repository.js": "8d5779670170ce978e190d084952620f355b8f942a69e0e07fccdc24e5a6fcfb",
+    "apps/api/src/services/authoritative-game.ts": "0cce33d33224639540fe63b0ba8b111ea48dd09d18f68306af99931443887567",
+    "apps/api/dist/services/authoritative-game.js": "43fdf7070c399b194850468b710cd7bd8ce253f1a28a598292f50f7716dd8576",
+    "apps/api/src/services/postgres-server-turn.ts": "bf3f3f7b08a733a5bec2d45667f48a02cf03327cadc1f3d2f0f494794a9b6d6e",
+    "apps/api/dist/services/postgres-server-turn.js": "ebf8e2dd45e5bf07dede1944c5e722ddac491ee63de0de5a57cc0ad96519dbc8",
+    "apps/api/src/services/server-turn.ts": "29a2de0396ffced3cffdb851a23395226522170f147731ff8944aa5d2662fffe",
+    "apps/api/dist/services/server-turn.js": "e9d541d4397377976b1ebc9b83b144f58de77fe9e46430a94a6a471aab4d7cf4",
+    "apps/api/src/routes/games.ts": "7f030792cdb9fa039b9e49b8821a56be7f2345ed4aa58b10e51149f7b6d9b204",
+    "apps/api/dist/routes/games.js": "5450a922eb07b83a18691c57c82fdcd727482209ddfcc7fb421f461e030127b1"
+  },
+  "sourceStable": true,
+  "status": "PASS",
+  "completedAt": "2026-12-03T03:59:11.794Z"
+}

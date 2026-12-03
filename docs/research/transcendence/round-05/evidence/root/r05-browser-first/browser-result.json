@@ -1,0 +1,91 @@
+{
+  "status": "RUNNING",
+  "startedAt": "2026-12-03T03:51:01.142Z",
+  "browser": "158.0.8127.0",
+  "checks": [
+    {
+      "name": "One real HttpOnly session serves the main world and both repository providers",
+      "status": "PASS",
+      "level": "real browser + authenticated HTTP + PostgreSQL"
+    },
+    {
+      "name": "The opted-in main UI reads one experience endpoint, without split game/view/story/action reads",
+      "status": "PASS",
+      "level": "real browser + authenticated HTTP + PostgreSQL",
+      "pageReadPaths": [
+        "/api/games/<save>/experience"
+      ]
+    },
+    {
+      "name": "A chosen opportunity retains its old revision after refresh and is not silently promoted",
+      "status": "PASS",
+      "level": "real browser + authenticated HTTP + PostgreSQL",
+      "selectedRevision": 0,
+      "currentRevision": 1
+    },
+    {
+      "name": "A real typed opportunity survives a lost committed response through the existing pending journal",
+      "status": "PASS",
+      "level": "real browser + authenticated HTTP + PostgreSQL",
+      "route": "/api/turns",
+      "kind": "acquire_item",
+      "settledRevision": 2
+    },
+    {
+      "name": "At the actual platform an unobserved obstruction stays text-only in the main UI",
+      "status": "PASS",
+      "level": "real browser + authenticated HTTP + PostgreSQL",
+      "revision": 3,
+      "reason": "NO_CURRENT_BLOCKED_WITNESS"
+    },
+    {
+      "name": "The first real observation joins the authoritative receipt, Genesis memory and actual GPU frame",
+      "status": "PASS",
+      "level": "real browser + authenticated HTTP + PostgreSQL",
+      "revision": 4,
+      "canvasSha256": "b83a3556a8ecab7e316232aa60e0c886ef3a3ad58d4236a871840d4f59207026",
+      "bytes": 444542
+    },
+    {
+      "name": "A newer accepted clearance receipt retires the old visual before a slow experience refresh returns",
+      "status": "PASS",
+      "level": "real committed receipt; genuine subsequent experience response temporarily held",
+      "confirmedRevision": 6
+    }
+  ],
+  "turns": [
+    {
+      "revision": 3,
+      "route": "/api/games/<save>/turns",
+      "eventTypes": [
+        "move.arrived"
+      ],
+      "receiptSha256": "8f28a5004ee6d1f3801caa8f481fb87a2df5286c8c043d676f12d37ab6440a4f",
+      "narrativeSource": "deterministic"
+    },
+    {
+      "revision": 4,
+      "route": "/api/games/<save>/turns",
+      "eventTypes": [
+        "observe.result"
+      ],
+      "receiptSha256": "1aee72c90ff94b13e45672b8aadbc1dbb359e203cc9b252ab7cfcea41aae3140",
+      "narrativeSource": "deterministic"
+    },
+    {
+      "revision": 5,
+      "route": "/api/games/<save>/turns",
+      "eventTypes": [
+        "observe.result"
+      ],
+      "receiptSha256": "46a5f4bf7d8b3c31be51afc9f9f8daba1212f3e4b7eeef2d9c1d07ea696ca790",
+      "narrativeSource": "deterministic"
+    }
+  ],
+  "errors": [],
+  "externalModel": "NOT_RUN",
+  "generatedImage": "NOT_RUN",
+  "humanPlaytest": "NOT_RUN",
+  "scope": "Actual main UI in explicit VITE_R05_EXPERIENCE candidate mode; no companion server or mocked backend",
+  "phase": "late-real-decoded-layer"
+}

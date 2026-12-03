@@ -1,0 +1,23 @@
+{
+  "place": "loc_wangqitai",
+  "revision": "1",
+  "tier": "T1",
+  "camera": "approach",
+  "quality": "webgl2",
+  "plates": [
+    {
+      "path": "/tianguang/loc_wangqitai/approach.webp",
+      "complete": true,
+      "width": 1280,
+      "height": 720,
+      "visibility": "visible"
+    }
+  ],
+  "factAnchors": [],
+  "canvases": [
+    {
+      "width": 1280,
+      "height": 720
+    }
+  ]
+}

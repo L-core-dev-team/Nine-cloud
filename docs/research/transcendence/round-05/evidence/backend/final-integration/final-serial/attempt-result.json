@@ -1,0 +1,32 @@
+{
+  "format": "r05-final-official-integration-attempt-v1",
+  "status": "PASS",
+  "strategy": "--no-file-parallelism; all 63 cases and their intra-file concurrency retained",
+  "testFiles": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0
+  },
+  "tests": {
+    "total": 63,
+    "passed": 63,
+    "failed": 0,
+    "skipped": 0
+  },
+  "experienceCases": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+  },
+  "testDurationSeconds": 9.53,
+  "hostDurationSeconds": 13.406,
+  "sourceFilesCompared": 595,
+  "sourceStable": true,
+  "changedPaths": [],
+  "cleanup": {
+    "ownedCluster": "/tmp/jx-transcendence-r02-9BauU2",
+    "directoryRemoved": true,
+    "shutdownCompleteLogged": true
+  }
+}

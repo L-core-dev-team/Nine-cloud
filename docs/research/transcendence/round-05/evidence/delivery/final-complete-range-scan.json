@@ -1,0 +1,21 @@
+{
+  "recordedAt": "2026-12-03T04:28:48.859781+00:00",
+  "status": "PASS",
+  "exitCode": 0,
+  "base": "69b541b66ec24f2b4b36f251f24586e0cab10e47",
+  "head": "61e02cce745931f3067207559e2bb95542f6beae",
+  "tree": "ac94179b1e42dddf57358980f4730de068605bba",
+  "configSha256": "d9eecea79006d2d131b6f10fb4ae5cf97d2435896fee0ea9df4d4f4e73f4866a",
+  "scannerVersion": "8.30.1",
+  "command": [
+    "node",
+    "scripts/audit/secret-scan.mjs",
+    "--base",
+    "69b541b66ec24f2b4b36f251f24586e0cab10e47",
+    "--head",
+    "61e02cce745931f3067207559e2bb95542f6beae"
+  ],
+  "binary": "/workspace/scratch/914b19e157a8/r02-tools/gitleaks",
+  "logSha256": "b67534db90932c8952fab50c82907196d0a89c580a1eb5e0df4fdc0b05675cbc",
+  "scope": "Complete committed R05 range including all root reports/continuity, backend and independent evidence and final config. This report is a later evidence artifact, not included in its own scanned head."
+}

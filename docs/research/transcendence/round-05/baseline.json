@@ -1,0 +1,41 @@
+{
+  "round": 5,
+  "remainingIncludingThis": 9,
+  "userDate": "2026-12-02",
+  "recoveredAt": "2026-12-03T03:27:51Z",
+  "heads": {
+    "Nine-cloud": {
+      "main": "684aced90726dc9366cb0f156629a992c5e756a4",
+      "pr127": "177d60f0584606e22e44ecfbef2099e322e373bf",
+      "base": "69b541b66ec24f2b4b36f251f24586e0cab10e47",
+      "tree": "922dda03c0f7dec0a714168e6d15568d68ccaddc",
+      "basePr": 154,
+      "branch": "transcendence/r05-unified-runtime"
+    },
+    "Nine-cloud-Yingjie": {
+      "main": "62f3260fc391ea10349bd792c1c77875e76665c7",
+      "base": "83cdeb196ea500dff5463c00b5ff45f3d6309789",
+      "tree": "23aa980d527769d5754849fe501a89eed3589527",
+      "basePr": 5,
+      "branch": "transcendence/r05-unified-consumer"
+    },
+    "Nine-cloud-Genesis-of-Destiny": {
+      "main": "05ee00f10f46a7bcb84b1da4f5f2617d645ea72e",
+      "base": "375e1b1e6ac4f71a3ee966f4060702bd29c69e6e",
+      "basePr": 2,
+      "branch": "transcendence/r05-public-opportunities"
+    }
+  },
+  "drift": "All fetched heads unchanged; all three base worktrees clean. Draft PRs still open and unmerged.",
+  "newEvidenceSinceR04": {
+    "mainCi": {
+      "run": 46927147579,
+      "head": "69b541b66ec24f2b4b36f251f24586e0cab10e47",
+      "name": "jiuxiao-workspace",
+      "conclusion": "success"
+    },
+    "yingjieCi": "No pull_request run observed for R04 final head; not PASS."
+  },
+  "productionBuildIdentity": "NOT_VERIFIED",
+  "previousRuntimePin": "79dedeeac185d84abdf39c21a492ed048fbd87fd"
+}

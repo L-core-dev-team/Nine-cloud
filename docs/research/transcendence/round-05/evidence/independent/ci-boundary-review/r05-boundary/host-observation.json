@@ -1,0 +1,73 @@
+{
+  "format": "r05-independent-real-host-observation-v1",
+  "observation": "Original spawn invoked unchanged; only noncredential flags and actual child close diagnostics recorded.",
+  "records": [
+    {
+      "entry": "/workspace/scratch/914b19e157a8/Nine-cloud-r05/apps/api/dist/index.js",
+      "flags": {
+        "NODE_ENV": "test",
+        "NARRATIVE_T1_V2_ENABLED": null,
+        "JIUXIAO_RELEASE_CHANNEL": null,
+        "JIUXIAO_PROLOGUE_V12_REVIEW": null,
+        "STORY_ARCHIVE_ENABLED": "true"
+      },
+      "actualPid": 132,
+      "exitCode": 0,
+      "signal": null,
+      "diagnostic": null,
+      "loadedCandidate": {
+        "event": "transcendence_engineering_candidate_loaded",
+        "scope": "transcendence-r05-unified-runtime",
+        "kind": "engineering-reviewed-nonproduction-candidate",
+        "authority": "project-transcendence-round-05-user-authorization",
+        "sourceSha256": "sha256:96f66e4872492f205b164d2a28b4c17a0a9ad629fd8419eb26dcc025b2f165c1",
+        "semanticSha256": "sha256:db80f7e3aac487ff8bfae601689d4023f91f22a60894a6a92611799db26792c9"
+      }
+    },
+    {
+      "entry": "/workspace/scratch/914b19e157a8/Nine-cloud-r05/apps/api/dist/index.js",
+      "flags": {
+        "NODE_ENV": "test",
+        "NARRATIVE_T1_V2_ENABLED": "true",
+        "JIUXIAO_RELEASE_CHANNEL": "",
+        "JIUXIAO_PROLOGUE_V12_REVIEW": null,
+        "STORY_ARCHIVE_ENABLED": null
+      },
+      "actualPid": 167,
+      "exitCode": 1,
+      "signal": null,
+      "diagnostic": "NARRATIVE_T1_ISOLATED_PAIRED_RUNTIME_REQUIRED",
+      "loadedCandidate": null
+    },
+    {
+      "entry": "/workspace/scratch/914b19e157a8/Nine-cloud-r05/apps/api/dist/index.js",
+      "flags": {
+        "NODE_ENV": "test",
+        "NARRATIVE_T1_V2_ENABLED": "true",
+        "JIUXIAO_RELEASE_CHANNEL": "preview-1",
+        "JIUXIAO_PROLOGUE_V12_REVIEW": "true",
+        "STORY_ARCHIVE_ENABLED": null
+      },
+      "actualPid": 175,
+      "exitCode": 1,
+      "signal": null,
+      "diagnostic": "NARRATIVE_T1_ISOLATED_PAIRED_RUNTIME_REQUIRED",
+      "loadedCandidate": null
+    },
+    {
+      "entry": "/workspace/scratch/914b19e157a8/Nine-cloud-r05/apps/api/dist/index.js",
+      "flags": {
+        "NODE_ENV": "test",
+        "NARRATIVE_T1_V2_ENABLED": "true",
+        "JIUXIAO_RELEASE_CHANNEL": "preview-1",
+        "JIUXIAO_PROLOGUE_V12_REVIEW": null,
+        "STORY_ARCHIVE_ENABLED": null
+      },
+      "actualPid": 183,
+      "exitCode": 1,
+      "signal": null,
+      "diagnostic": "PREVIEW_RULE_SEMANTIC_MISMATCH",
+      "loadedCandidate": null
+    }
+  ]
+}

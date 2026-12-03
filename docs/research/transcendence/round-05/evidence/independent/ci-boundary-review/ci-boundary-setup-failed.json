@@ -1,0 +1,11 @@
+{
+  "status": "SETUP_FAILED",
+  "agent": "/root/r05_independent",
+  "productFailure": false,
+  "exitCode": 1,
+  "executedCases": 0,
+  "error": "SyntaxError: Unexpected reserved word",
+  "cause": "Independent wrapper omitted closing brace before top-level await; no fixture or product process executed.",
+  "scriptSha256": "0c596338634de128ff7fdba749b1b05bc98fbf97147d0f67d57e0226436353f4",
+  "countsAsPass": false
+}

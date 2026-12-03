@@ -1,0 +1,93 @@
+{
+  "recordedAtUtc": "2026-12-03T03:49:27.733057+00:00",
+  "status": "LOCAL_COMPONENT_CANDIDATE_VERIFIED",
+  "remotePublication": "ROOT_COORDINATED_NOT_VERIFIED_BY_THIS_AGENT",
+  "node": "v24.22.3",
+  "providers": [
+    {
+      "repository": "Genesis",
+      "baseline": "375e1b1e6ac4f71a3ee966f4060702bd29c69e6e",
+      "head": "4c8fcca3963221abe5639258f77edb0275548976",
+      "tree": "dd8e2ad65c6543e995f1bf903959057f81246eb4",
+      "worktreeClean": true,
+      "entry": "packages/runtime-r05/index.mjs",
+      "entrySha256": "42b686532917aad6a96a22ed654984cf2e237cdde044ab09f883d021cd6fc3a9",
+      "tests": {
+        "command": "node --test packages/runtime-r05/test/*.test.mjs",
+        "passed": 16,
+        "failed": 0
+      }
+    },
+    {
+      "repository": "Yingjie",
+      "baseline": "83cdeb196ea500dff5463c00b5ff45f3d6309789",
+      "head": "dbae97f6aa9a4d88ced18a110216f8311b86985f",
+      "tree": "5f1bdead839b2d167bfe0ef3815848d5f797172f",
+      "worktreeClean": true,
+      "entry": "packages/runtime-r05/index.mjs",
+      "entrySha256": "921c5d44f4fe51bd3ec5d1a6b741b7028d99361865aa29fec72fda9c9b29b204",
+      "tests": {
+        "command": "node --test packages/runtime-r05/test/*.test.mjs",
+        "passed": 8,
+        "failed": 0
+      }
+    }
+  ],
+  "frontend": {
+    "sourceFiles": {
+      "apps/web/src/experience-client.ts": "6b5f7adf900b078e1c7827c59f325ab3c6f10f9df5664b0a2e78b3e456455d9a",
+      "apps/web/src/experience-client.test.ts": "fe3cdf7cee802f6b402751afd4f56b1d3b85571f1b1e976d6afbd3fa86792c40",
+      "apps/web/src/routes/CloudGame.tsx": "9550c8ef19573148bcdb431fefcaa63510497517c9bc4374ab1c862f249feff8",
+      "apps/web/src/tianguang/IntegratedVisual.tsx": "7ad2ea4fff715799e61e305cd5b2c22d8c024b0638cbdd3211c787d55a1056dc"
+    },
+    "componentTests": {
+      "command": "pnpm --filter @jiuxiao/web exec vitest run src/experience-client.test.ts",
+      "passed": 17,
+      "failed": 0
+    },
+    "typecheck": {
+      "command": "pnpm --filter @jiuxiao/web typecheck",
+      "exitCode": 0
+    },
+    "httpFixtureHashes": {
+      "fixture-r0-experience.json": "685eedb736ac4ede1884f129139e23bbabc019096580aa7767b59043616f007e",
+      "fixture-r1-unobserved-experience.json": "ed7de291ed5d04a989728ce321b593611ad4bc61823569062b1280bb329f1496",
+      "fixture-r2-blocked-experience.json": "36ee8559cdd72d637639076557ee8e5e2d591c4b0eae2ab3b1c0c925931566de",
+      "fixture-r4-cleared-experience.json": "5e680c32b0fb1efd8179302bf7c5be7cae189227e670007132243feb8c155778"
+    }
+  },
+  "evidenceHashes": {
+    "client-boundaries-probe.mjs": "8ccd8bfe43ae4a80b9f032f5ee07c77ea50478be28aa882dc2b29f3b42102bf0",
+    "client-boundary-green.json": "dfcca8157f0168fc4234b0724d69e0c63036bb7bdb8d0e16e20adc57b70ed3cc",
+    "client-boundary-red.json": "b3cd01bae2636c0c160f60463e7cd2d39b0c87c51e912919f7d8f181aba7a076",
+    "client-original-format-red.json": "a4a4e40d736300e52aac4ba4b38b8cd4dd99aec52857dc94be0b60dd7f31704e",
+    "client-visual-scope-green.json": "a6b263032c4f1c0912dce2e33bdf0e5a14c82c8e1a3c17542b4a5a7af1740e98",
+    "client-visual-scope-probe.mjs": "c25e88b28074c4c3562eef18566ede737143932a5d06da3bc054d419347d96d7",
+    "client-visual-scope-red.json": "263e3faa0f8cb81d667e0dd9bc697731df7b39ae03b75c5d7df351ee5eed1a40",
+    "frontend-baseline.json": "78a5b12c415813276ee994bcd356e8811606fe3a62fbc1a7ea2c931324311bd7",
+    "frontend-component-final.log": "d81a62654238e6190894c00210e4ff93dbc535e23cfbf2e906c0e1e654ceb0e9",
+    "frontend-typecheck.log": "38ac890c60e7f38d59ddfb410325cdfb5fca83c9411765c5481754e01c021630",
+    "genesis-component-final.log": "5a4275eb88f94a57c9e27a00fb202e4d32bbc3350ff9bb9256d3d459bb4a3295",
+    "genesis-design-check.log": "b70566fbb9dd4714cdb04edb2dfa64a03196eef282786ace295d439892ba7113",
+    "genesis-r01-probe.json": "f6956a61c68f7e9a713921a32a1d1378d92c64cebab56b080bcad802ce79b653",
+    "source/experience-client-before-defense.ts": "5e8b40f80adf68ace989da4bb75fbfb15144aac691aeb19c2855b2707604f3ec",
+    "source/experience-client-before-visual-scope.ts": "e2cd64932e17d1ca0f4ab0dac5f1222aed0ed74ddd9dcca8735739bc831144c7",
+    "source/experience-client-before.ts": "b1f92a179ca397d6268476563cbbf76c3a41f9f94a4221ef9128ffdaba81e098",
+    "yingjie-component-final.log": "ef62a6ca161006ee9e506fa6cd1943ab37f8ed6b3efb91f3c6b0cf2c4f5055cb"
+  },
+  "limitations": [
+    "Genesis and Yingjie unit tests use explicit public component fixtures.",
+    "Frontend parser/cursor tests replay actual owned-PostgreSQL HTTP captures, but no HTTP, DB or browser runs inside these frontend tests.",
+    "This agent implemented the two providers and independently reviewed the main frontend parser, not an external model review.",
+    "The separate nonimplementing agent owns actual PG/HTTP red-green records; the root owns cookie authentication, browser runtime and final source gates.",
+    "Portable parser probe green records predate confirmRevision; the later 17-test gate records its own exact source SHA."
+  ],
+  "logNormalization": [
+    {
+      "path": "client-review/frontend-component-final.log",
+      "originalSha256": "db9ae215e36036c9f56a7c00d73a5a2d05e9135b7d05bce7238b931150930f66",
+      "readableSha256": "d81a62654238e6190894c00210e4ff93dbc535e23cfbf2e906c0e1e654ceb0e9",
+      "change": "remove terminal blank lines only; full original in sibling .raw.gz"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "recordedAt": "2026-12-03T04:42:31.531844+00:00",
+  "status": "PASS",
+  "exitCode": 0,
+  "base": "69b541b66ec24f2b4b36f251f24586e0cab10e47",
+  "head": "2fdfe47b8edc5b37fe11d49a087e482194a9a007",
+  "tree": "5d21c906b43f86776bd3b2dbc39744b21b5fdbf0",
+  "configSha256": "d9eecea79006d2d131b6f10fb4ae5cf97d2435896fee0ea9df4d4f4e73f4866a",
+  "scannerVersion": "8.30.1",
+  "command": [
+    "node",
+    "scripts/audit/secret-scan.mjs",
+    "--base",
+    "69b541b66ec24f2b4b36f251f24586e0cab10e47",
+    "--head",
+    "2fdfe47b8edc5b37fe11d49a087e482194a9a007"
+  ],
+  "logSha256": "d05564e845fa3b7d1cafa685a1d11febae90cb3ebaf20ef376e21ea9072e9be1",
+  "scope": "Complete R05 range including explicit T1 admission repair, independent evidence and updated root reports. This later evidence file is scanned separately at publication."
+}

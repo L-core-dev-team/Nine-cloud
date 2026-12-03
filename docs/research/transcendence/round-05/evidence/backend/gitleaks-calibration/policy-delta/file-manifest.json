@@ -1,0 +1,58 @@
+{
+  "recordedAt": "2026-12-03T04:26:27.341423+00:00",
+  "files": [
+    {
+      "path": "after-delta-findings.json",
+      "bytes": 6651,
+      "sha256": "5583c648f57813dcaa0772d79d2949db716a32e6c288edf304032878199bf54c"
+    },
+    {
+      "path": "after-delta.log",
+      "bytes": 112,
+      "sha256": "c426b28b4263ae6251cbe5c527d5f093f1a77fd2066cc32d94720a522d1fe841"
+    },
+    {
+      "path": "before-delta-findings.json",
+      "bytes": 7594,
+      "sha256": "e8b23d2872b49b3c7ec2b8b5d7cc65d9cfae2a9b2be56abe521a9bd24d964687"
+    },
+    {
+      "path": "before-delta.log",
+      "bytes": 112,
+      "sha256": "1d0a94ddb11038e895d81af2da208b0ec55566cc146a3d912cc0da273c0fd37e"
+    },
+    {
+      "path": "combined-before-delta.json",
+      "bytes": 1963,
+      "sha256": "0519c6c6887a3dc815976b4271feadb8c6bd456ee348d39db43ee77881b29292"
+    },
+    {
+      "path": "combined-before-delta.log",
+      "bytes": 112,
+      "sha256": "c7ef0311293829592dbae1d18a47513df42fee0ef7eaa6b1059f3d8525d00327"
+    },
+    {
+      "path": "gitleaks-combined.json",
+      "bytes": 1582,
+      "sha256": "96e555623aaa82f11d43cea40dd0c5c6b6f3d3a003ca4ea10d14ca8a43a65acf"
+    },
+    {
+      "path": "gitleaks-combined.log",
+      "bytes": 112,
+      "sha256": "5a64c5521022f391790f4fb0e83e9bc8e0a88f5be692516fb345361c8c44ff6b"
+    },
+    {
+      "path": "gitleaks-policy-literal-delta.py",
+      "bytes": 7911,
+      "sha256": "f8595ae8d581b99d2b32c75502c64c3661de4a607676825b41f003a7fac7a9ba"
+    },
+    {
+      "path": "result.json",
+      "bytes": 4240,
+      "sha256": "afde2a4b46bac7c4112dafafedc4b8d71cc09abec131eb5378083b01c42a3ec8"
+    }
+  ],
+  "policyDeltaDocumentSha256": "79641fe3f3f0a7f7b18cddbb48ea0ce7891ab16862740cf1a7211abeaf037f86",
+  "configSha256": "d9eecea79006d2d131b6f10fb4ae5cf97d2435896fee0ea9df4d4f4e73f4866a",
+  "matchedValuesInReports": false
+}

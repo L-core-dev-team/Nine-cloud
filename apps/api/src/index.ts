@@ -9,6 +9,7 @@ import {PolicyCloudSaveRepository} from './services/policy-cloud-save-repository
 import { serve } from '@hono/node-server';
 import { Pool } from 'pg';
 import { createApp } from './app.js';
+import { loadExperienceProviders } from './services/experience-providers.js';
 import { createEmailAuthRuntime } from './services/auth-runtime.js';
 import { CloudSaveService } from './services/cloud-save-service.js';
 import { PostgresCloudSaveRepository } from './services/postgres-cloud-save-repository.js';
@@ -127,6 +128,7 @@ const v2 = workerPool && fallback ? await prepareNarrativeV2Runtime({
 const turnRepository = createPostgresServerTurnRepository(pool, true,
   process.env.NODE_ENV === 'production' ? () => dataPolicy : undefined, v2?.port);
 const storyArchive=process.env.STORY_ARCHIVE_ENABLED==='true'?new StoryArchive(pool):undefined;
+const decorateExperience=await loadExperienceProviders(process.env);
 if(storyArchive)await pool.query('SELECT narrative_text FROM story_narratives LIMIT 0');
 type Tail<Items extends readonly unknown[]> = Items extends readonly [unknown, ...infer Rest] ? Rest : never;
 const narrator = runtime && ((receipt: Parameters<typeof runtime.narrator>[0],
@@ -146,7 +148,8 @@ const app = createApp({ query: sql => pool.query(sql) }, emailAuth ? {
   service: new ServerTurnService(turnRepository,rulesForSave,retainedNarrator,120_000,retainedFallback,v2?.port),
   readReceipt: (owner,saveId,key)=>turnRepository.getReceiptForOwner(owner,saveId,key),
   games: new AuthoritativeGameService(cloudRepository,runtime,compatibility),
-  ...(v2 ? {publication:v2.publication,storyArchive:{read:v2.publication.story.bind(v2.publication)}} : storyArchive ? {storyArchive} : {}),
+  ...(v2 ? {publication:v2.publication,storyArchive:{read:v2.publication.story.bind(v2.publication),readInSnapshot:v2.publication.readStoryInSnapshot.bind(v2.publication)}} : storyArchive ? {storyArchive} : {}),
+  ...(decorateExperience ? {decorateExperience} : {}),
   auth: { resolveOwnerId: async request => (await emailAuth.service.resolve(sessionToken(request)))?.ownerId || null },
   memoryRecall: turnRepository.recallObservationPage ? { reader: turnRepository.recallObservationPage } : undefined,
 } : undefined, cards);

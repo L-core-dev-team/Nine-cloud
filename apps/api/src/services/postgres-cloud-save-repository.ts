@@ -7,6 +7,7 @@ import { CloudCapacityError, type CloudSaveRepository } from './cloud-save-servi
 import { requirePersistableSave, SaveSchemaNotReadyError } from './save-storage-contract.js';
 import { assertDataPolicy, checkQuota, type DataPolicy } from './data-policy.js';
 import { lockAccountSaveWrites } from './account-save-lock.js';
+import type { GameReadOptions, GameReadSnapshot } from './game-read-snapshot.js';
 
 interface SaveRow extends QueryResultRow {
   id: string;
@@ -181,6 +182,47 @@ export class PostgresCloudSaveRepository implements CloudSaveRepository {
       [ownerId, saveId],
     );
     return result.rows[0] ? rowToEnvelope(result.rows[0]) : null;
+  }
+
+  /** One MVCC snapshot for all player-facing components, with no write/lifecycle locks. */
+  async readSnapshotForOwner(ownerId: string, saveId: string, options: GameReadOptions = {}): Promise<GameReadSnapshot | null> {
+    const client = await this.pool.connect();
+    try {
+      await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
+      const rows = await client.query<SaveRow & { character_profile: unknown }>(
+        `SELECT ${SELECT_FIELDS}, character_profile FROM game_saves
+         WHERE owner_id=$1 AND id=$2
+         AND NOT EXISTS (SELECT 1 FROM cloud_archive_trash t WHERE t.save_id=game_saves.id)
+         AND ($3::boolean=false OR EXISTS (SELECT 1 FROM auth_accounts a WHERE a.id=game_saves.owner_id AND a.closed_at IS NULL))`,
+        [ownerId, saveId, this.requiresLiveAccount]);
+      const row = rows.rows[0];
+      if (!row) { await client.query('COMMIT'); return null; }
+      const save = rowToEnvelope(row);
+      const profile = row.character_profile;
+      if (profile != null && !isCharacterProfile(profile)) throw Error('INVALID_STORED_CHARACTER_PROFILE');
+      const latest = await client.query(
+        `SELECT r.result FROM turn_requests r JOIN game_saves s ON s.id=r.save_id
+         WHERE s.id=$1 AND s.owner_id=$2 AND r.result->'decision'->>'status'='accepted'
+         ORDER BY r.expected_revision DESC,r.idempotency_key DESC LIMIT 1`, [saveId, ownerId]);
+      const latestReceipt = latest.rows[0] ? TurnReceiptSchema.parse(latest.rows[0].result) : null;
+      if (latestReceipt && (latestReceipt.saveId !== saveId || latestReceipt.resultingRevision > save.revision)) throw Error('INVALID_GAME_RECEIPT');
+      const snapshot: GameReadSnapshot = { save, characterProfile: profile ?? null, latestReceipt };
+      if (options.receiptKey !== undefined) {
+        const rows = await client.query(
+          'SELECT r.result FROM turn_requests r JOIN game_saves s ON s.id=r.save_id WHERE s.id=$1 AND s.owner_id=$2 AND r.idempotency_key=$3',
+          [saveId, ownerId, options.receiptKey]);
+        const receipt = rows.rows[0] ? TurnReceiptSchema.parse(rows.rows[0].result) : null;
+        if (receipt && (receipt.saveId !== saveId || receipt.idempotencyKey !== options.receiptKey
+          || receipt.resultingRevision > save.revision)) throw Error('INVALID_GAME_RECEIPT');
+        snapshot.receipt = receipt;
+      }
+      if (options.storyReader) snapshot.story = await options.storyReader(client, ownerId, saveId, save.revision, options.before);
+      await client.query('COMMIT');
+      return snapshot;
+    } catch (error) {
+      await client.query('ROLLBACK');
+      throw error;
+    } finally { client.release(); }
   }
 
   async getProfileForOwner(ownerId: string, saveId: string): Promise<CharacterProfile | null> {

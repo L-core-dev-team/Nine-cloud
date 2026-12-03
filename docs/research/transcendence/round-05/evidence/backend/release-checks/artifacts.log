@@ -1,0 +1,2 @@
+$ node scripts/audit/artifact-scan.mjs apps/web/dist
+Artifact scan passed: 592 files, 40725776 bytes scanned in [apps/web/dist]; zero scene package or scene code hits; zero local path, private worldbook, env key or PII hits (2 reviewed allowlist value(s) present).

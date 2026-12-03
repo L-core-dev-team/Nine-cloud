@@ -1,0 +1,2 @@
+{"event":"transcendence_engineering_candidate_loaded","scope":"transcendence-r05-unified-runtime","kind":"engineering-reviewed-nonproduction-candidate","authority":"project-transcendence-round-05-user-authorization","sourceSha256":"sha256:96f66e4872492f205b164d2a28b4c17a0a9ad629fd8419eb26dcc025b2f165c1","semanticSha256":"sha256:db80f7e3aac487ff8bfae601689d4023f91f22a60894a6a92611799db26792c9","historicalRuleScope":"p1-review-candidate-v1","bundlePinMatches":false,"pluginSourcePinMatches":false}
+jiuxiao-api listening on 127.0.0.1:18745

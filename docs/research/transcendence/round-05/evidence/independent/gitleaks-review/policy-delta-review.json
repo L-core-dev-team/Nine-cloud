@@ -1,0 +1,166 @@
+{
+  "format": "r05-independent-archived-policy-delta-v1",
+  "agent": "/root/r05_independent",
+  "status": "PASS",
+  "startedAt": "2026-12-03T04:24:57.089810+00:00",
+  "priorConfigSha256": "2bea626c1ac9bb445d75318c0f3a92a77891f05a3226507e57e9e422221c9717",
+  "candidateConfigSha256": "d9eecea79006d2d131b6f10fb4ae5cf97d2435896fee0ea9df4d4f4e73f4866a",
+  "originalArchivedConfigSha256": "111fadd4a81df19fd3ebfc0c640c068b09fd8a300a76afce73cd4f266d7bde94",
+  "sourceCommit": "c7425162c94da34f5c3f05b6512cc8b7ae9b2214",
+  "sourceLines": [
+    31,
+    32
+  ],
+  "scannerSha256": "88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509",
+  "scope": "Only the new exact archive path / two literal policy rows; previous 12 paths / 96 JSON rows remain unchanged.",
+  "scannerVersion": "8.30.1",
+  "deltaExactlyMatchesTwoArchivedPublicRows": true,
+  "before": {
+    "exitCode": 1,
+    "findingsCount": 14,
+    "command": [
+      "/workspace/scratch/914b19e157a8/r02-tools/gitleaks",
+      "git",
+      "--no-banner",
+      "--no-color",
+      "--redact=100",
+      "--exit-code",
+      "1",
+      "--config",
+      "/tmp/r05-independent-policy-delta-ddlod4mz/before.toml",
+      "--log-opts=3d81908482bb50d6497724bf2f63b5c576df68bc..1f713d83ede1571d80f17d3d150cf605ef372a20",
+      "--report-format",
+      "json",
+      "--report-path",
+      "/tmp/r05-independent-policy-delta-ddlod4mz/before.json",
+      "/tmp/r05-independent-policy-delta-ddlod4mz/fixtures"
+    ]
+  },
+  "after": {
+    "exitCode": 1,
+    "findingsCount": 12,
+    "command": [
+      "/workspace/scratch/914b19e157a8/r02-tools/gitleaks",
+      "git",
+      "--no-banner",
+      "--no-color",
+      "--redact=100",
+      "--exit-code",
+      "1",
+      "--config",
+      "/tmp/r05-independent-policy-delta-ddlod4mz/after.toml",
+      "--log-opts=3d81908482bb50d6497724bf2f63b5c576df68bc..1f713d83ede1571d80f17d3d150cf605ef372a20",
+      "--report-format",
+      "json",
+      "--report-path",
+      "/tmp/r05-independent-policy-delta-ddlod4mz/after.json",
+      "/tmp/r05-independent-policy-delta-ddlod4mz/fixtures"
+    ]
+  },
+  "controls": [
+    {
+      "id": "0:exact-public-row",
+      "category": "exact-public-row",
+      "path": "docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml",
+      "line": 1,
+      "shouldDetect": false,
+      "beforeMatches": 1,
+      "afterMatches": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "0:different-path",
+      "category": "different-path",
+      "path": "unreviewed/docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml",
+      "line": 1,
+      "shouldDetect": true,
+      "beforeMatches": 1,
+      "afterMatches": 1,
+      "status": "PASS"
+    },
+    {
+      "id": "0:different-policy-value",
+      "category": "different-policy-value",
+      "path": "docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml",
+      "line": 2,
+      "shouldDetect": true,
+      "beforeMatches": 1,
+      "afterMatches": 1,
+      "status": "PASS"
+    },
+    {
+      "id": "0:another-match-before",
+      "category": "another-match-before",
+      "path": "docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml",
+      "line": 3,
+      "shouldDetect": true,
+      "beforeMatches": 2,
+      "afterMatches": 2,
+      "status": "PASS"
+    },
+    {
+      "id": "0:another-match-after",
+      "category": "another-match-after",
+      "path": "docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml",
+      "line": 4,
+      "shouldDetect": true,
+      "beforeMatches": 2,
+      "afterMatches": 2,
+      "status": "PASS"
+    },
+    {
+      "id": "1:exact-public-row",
+      "category": "exact-public-row",
+      "path": "docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml",
+      "line": 5,
+      "shouldDetect": false,
+      "beforeMatches": 1,
+      "afterMatches": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "1:different-path",
+      "category": "different-path",
+      "path": "unreviewed/docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml",
+      "line": 2,
+      "shouldDetect": true,
+      "beforeMatches": 1,
+      "afterMatches": 1,
+      "status": "PASS"
+    },
+    {
+      "id": "1:different-policy-value",
+      "category": "different-policy-value",
+      "path": "docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml",
+      "line": 6,
+      "shouldDetect": true,
+      "beforeMatches": 1,
+      "afterMatches": 1,
+      "status": "PASS"
+    },
+    {
+      "id": "1:another-match-before",
+      "category": "another-match-before",
+      "path": "docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml",
+      "line": 7,
+      "shouldDetect": true,
+      "beforeMatches": 2,
+      "afterMatches": 2,
+      "status": "PASS"
+    },
+    {
+      "id": "1:another-match-after",
+      "category": "another-match-after",
+      "path": "docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml",
+      "line": 8,
+      "shouldDetect": true,
+      "beforeMatches": 2,
+      "afterMatches": 2,
+      "status": "PASS"
+    }
+  ],
+  "positiveCases": 2,
+  "negativeCases": 8,
+  "temporaryRepositoryRemoved": true,
+  "completedAt": "2026-12-03T04:24:58.343949+00:00"
+}

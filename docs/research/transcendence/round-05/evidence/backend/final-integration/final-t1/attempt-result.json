@@ -1,0 +1,58 @@
+{
+  "format": "r05-final-t1-validation-v1",
+  "status": "PASS",
+  "testFiles": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+  },
+  "tests": {
+    "total": 13,
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0
+  },
+  "newCases": 1,
+  "testDurationSeconds": 1.63,
+  "sourceStable": true,
+  "files": [
+    {
+      "path": "apps/api/src/services/narrative-publication.integration.test.ts",
+      "sha256": "4184c9311b289c1af6e75c0499a152f6437e2bb53a863177754dad0c3a91c404"
+    },
+    {
+      "path": "apps/api/src/services/narrative-publication-repository.ts",
+      "sha256": "f6d159771599e5318c06626687553e27fa62c623f6163279b9bdd496ee7a487a"
+    },
+    {
+      "path": "apps/api/src/services/authoritative-game.ts",
+      "sha256": "0cce33d33224639540fe63b0ba8b111ea48dd09d18f68306af99931443887567"
+    },
+    {
+      "path": "apps/api/src/services/postgres-cloud-save-repository.ts",
+      "sha256": "631edfeb1515373b0ac57cac88921b7a82268db6832e586af0acc2bbd8b11730"
+    },
+    {
+      "path": "packages/db/pending/0027_narrative_publication.sql",
+      "sha256": "e7790fb3c1fdd7084ce21f3510e6d3c785894afd46b4c4bee38818f459e92f12"
+    },
+    {
+      "path": "packages/db/pending/0028_narrative_ownership.sql",
+      "sha256": "d85007a0dc5922668261081bb6c3ae66f102cdd2bb004349f7d7dde46fbae015"
+    },
+    {
+      "path": "scripts/build/t1-authority-ci.mjs",
+      "sha256": "6e1d845f69b7b2a5977b60c388d2e3b4a163c252b069c515f16af6dae1c02069"
+    },
+    {
+      "path": "docs/research/transcendence/round-03/t1-owned-fixture.mjs",
+      "sha256": "87be92aa366745aff77f9916ef3bdef8fdfdf28ac1ad984cc92eae73a92e6682"
+    }
+  ],
+  "cleanup": {
+    "ownedClusterRemoved": true,
+    "directoryAbsentVerified": true
+  },
+  "pendingSchema": "Explicitly installed only in the owned disposable T1 fixture; no production migration or lifecycle permission change."
+}

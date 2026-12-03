@@ -1,0 +1,149 @@
+{
+  "agent": "/root/r05_independent",
+  "role": "NONIMPLEMENTING_ADVERSARY",
+  "level": "REAL_POSTGRES_AND_HTTP_WITH_DECLARED_OWNER_FIXTURE",
+  "startedAt": "2026-12-03T03:59:13.201Z",
+  "head": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+  "tree": "db3068eb577a5d13dc088c94ab938725f1169857",
+  "sourceBefore": {
+    "apps/api/src/services/postgres-cloud-save-repository.ts": "631edfeb1515373b0ac57cac88921b7a82268db6832e586af0acc2bbd8b11730",
+    "apps/api/dist/services/postgres-cloud-save-repository.js": "8d5779670170ce978e190d084952620f355b8f942a69e0e07fccdc24e5a6fcfb",
+    "apps/api/src/services/authoritative-game.ts": "0cce33d33224639540fe63b0ba8b111ea48dd09d18f68306af99931443887567",
+    "apps/api/dist/services/authoritative-game.js": "43fdf7070c399b194850468b710cd7bd8ce253f1a28a598292f50f7716dd8576",
+    "apps/api/src/services/postgres-server-turn.ts": "bf3f3f7b08a733a5bec2d45667f48a02cf03327cadc1f3d2f0f494794a9b6d6e",
+    "apps/api/dist/services/postgres-server-turn.js": "ebf8e2dd45e5bf07dede1944c5e722ddac491ee63de0de5a57cc0ad96519dbc8",
+    "apps/api/src/services/server-turn.ts": "29a2de0396ffced3cffdb851a23395226522170f147731ff8944aa5d2662fffe",
+    "apps/api/dist/services/server-turn.js": "e9d541d4397377976b1ebc9b83b144f58de77fe9e46430a94a6a471aab4d7cf4",
+    "apps/api/src/routes/games.ts": "7f030792cdb9fa039b9e49b8821a56be7f2345ed4aa58b10e51149f7b6d9b204",
+    "apps/api/dist/routes/games.js": "5450a922eb07b83a18691c57c82fdcd727482209ddfcc7fb421f461e030127b1",
+    "apps/api/src/services/player-experience.ts": "a0474d7dd886ec87c4556fdeefae68b357342f9a3caeb001a67382ee2111cbd8",
+    "apps/api/dist/services/player-experience.js": "da089b7da6c5e53075e8a88ea8a759022fa39a7c5b95932d08b4033a5ef48e75",
+    "apps/api/src/services/story-archive.ts": "0b8b3ad0e6f797d7547c2c07dc5e8c5cd0c3a44cb8c6783f501306e05307c5be",
+    "apps/api/dist/services/story-archive.js": "92e12db066ec92734c51d0ea1fd1ae6f5e068bb1ebb64a238fb5aa1d90c432ad"
+  },
+  "testSha256": "9d7cdfee466d7f93eb08a68e03c0647fb2686da64f09e3b24f434aab0a210d96",
+  "cases": [
+    {
+      "name": "V1 actual three-repository HTTP projection distinguishes unobserved, blocked and cleared states across legal turns",
+      "status": "PASS",
+      "flow": [
+        {
+          "revision": 0,
+          "place": "loc_luhuadu",
+          "visualEligible": false,
+          "visualReason": "UNSUPPORTED_PLACE",
+          "visualRevision": 0,
+          "genesisRevision": 0,
+          "clearance": false
+        },
+        {
+          "revision": 1,
+          "place": "loc_wangqitai",
+          "visualEligible": false,
+          "visualReason": "NO_CURRENT_BLOCKED_WITNESS",
+          "visualRevision": 1,
+          "genesisRevision": 1,
+          "clearance": false
+        },
+        {
+          "revision": 2,
+          "place": "loc_wangqitai",
+          "visualEligible": true,
+          "visualReason": "CURRENT_BLOCKED_OBSERVATION",
+          "visualRevision": 2,
+          "genesisRevision": 2,
+          "clearance": false
+        },
+        {
+          "revision": 3,
+          "place": "loc_luhuadu",
+          "visualEligible": false,
+          "visualReason": "UNSUPPORTED_PLACE",
+          "visualRevision": 3,
+          "genesisRevision": 3,
+          "clearance": true
+        },
+        {
+          "revision": 4,
+          "place": "loc_wangqitai",
+          "visualEligible": true,
+          "visualReason": "PUBLIC_CLEARANCE",
+          "visualRevision": 4,
+          "genesisRevision": 4,
+          "clearance": true
+        }
+      ],
+      "wireRejects": [
+        {
+          "name": "unknown-clearance",
+          "reason": "PUBLIC_CLEARANCE_UNKNOWN"
+        },
+        {
+          "name": "historical-clue-is-not-current-proof",
+          "reason": "NO_CURRENT_BLOCKED_WITNESS"
+        },
+        {
+          "name": "forged-clearance-without-quest",
+          "reason": "PUBLIC_CLEARANCE_MISMATCH"
+        },
+        {
+          "name": "old-blocked-fact-after-clearance",
+          "reason": "PUBLIC_FACT_CONFLICT"
+        },
+        {
+          "name": "mixed-visual-revision",
+          "reason": "IDENTITY_MISMATCH"
+        },
+        {
+          "name": "unreviewed-rule",
+          "reason": "UNREVIEWED_RULE_IDENTITY"
+        }
+      ],
+      "database": {
+        "revision": 4,
+        "receipts": 4
+      }
+    }
+  ],
+  "limitations": [
+    "The HTTP owner resolver is an explicit synthetic fixture; no claim of browser/login-cookie authentication coverage.",
+    "No SQL result, reducer, rule decision, state envelope or receipt is mocked.",
+    "Scheduling barriers control order after real reads or before the real receipt read.",
+    "No production, external model or new gameplay rule was used.",
+    "Secret-extension and malformed-frame cases are explicit wire fixtures, not a universal information-flow proof.",
+    "Account closure is set directly on this probe-owned fixture account; the account lifecycle UI is not exercised.",
+    "Actual provider plans are tested here; browser image decode, visual appearance, signed-in cookies and UI late-response admission are NOT_RUN by this agent."
+  ],
+  "visualProvider": {
+    "path": "/workspace/scratch/914b19e157a8/Nine-cloud-Yingjie-r05/packages/runtime-r05/index.mjs",
+    "sha256": "921c5d44f4fe51bd3ec5d1a6b741b7028d99361865aa29fec72fda9c9b29b204",
+    "sha256After": "921c5d44f4fe51bd3ec5d1a6b741b7028d99361865aa29fec72fda9c9b29b204"
+  },
+  "provider": {
+    "path": "/workspace/scratch/914b19e157a8/Nine-cloud-Genesis-r05/packages/runtime-r05/index.mjs",
+    "sha256": "42b686532917aad6a96a22ed654984cf2e237cdde044ab09f883d021cd6fc3a9",
+    "sha256After": "42b686532917aad6a96a22ed654984cf2e237cdde044ab09f883d021cd6fc3a9"
+  },
+  "postgres": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+  "sourceAfter": {
+    "apps/api/src/services/postgres-cloud-save-repository.ts": "631edfeb1515373b0ac57cac88921b7a82268db6832e586af0acc2bbd8b11730",
+    "apps/api/dist/services/postgres-cloud-save-repository.js": "8d5779670170ce978e190d084952620f355b8f942a69e0e07fccdc24e5a6fcfb",
+    "apps/api/src/services/authoritative-game.ts": "0cce33d33224639540fe63b0ba8b111ea48dd09d18f68306af99931443887567",
+    "apps/api/dist/services/authoritative-game.js": "43fdf7070c399b194850468b710cd7bd8ce253f1a28a598292f50f7716dd8576",
+    "apps/api/src/services/postgres-server-turn.ts": "bf3f3f7b08a733a5bec2d45667f48a02cf03327cadc1f3d2f0f494794a9b6d6e",
+    "apps/api/dist/services/postgres-server-turn.js": "ebf8e2dd45e5bf07dede1944c5e722ddac491ee63de0de5a57cc0ad96519dbc8",
+    "apps/api/src/services/server-turn.ts": "29a2de0396ffced3cffdb851a23395226522170f147731ff8944aa5d2662fffe",
+    "apps/api/dist/services/server-turn.js": "e9d541d4397377976b1ebc9b83b144f58de77fe9e46430a94a6a471aab4d7cf4",
+    "apps/api/src/routes/games.ts": "7f030792cdb9fa039b9e49b8821a56be7f2345ed4aa58b10e51149f7b6d9b204",
+    "apps/api/dist/routes/games.js": "5450a922eb07b83a18691c57c82fdcd727482209ddfcc7fb421f461e030127b1",
+    "apps/api/src/services/player-experience.ts": "a0474d7dd886ec87c4556fdeefae68b357342f9a3caeb001a67382ee2111cbd8",
+    "apps/api/dist/services/player-experience.js": "da089b7da6c5e53075e8a88ea8a759022fa39a7c5b95932d08b4033a5ef48e75",
+    "apps/api/src/services/story-archive.ts": "0b8b3ad0e6f797d7547c2c07dc5e8c5cd0c3a44cb8c6783f501306e05307c5be",
+    "apps/api/dist/services/story-archive.js": "92e12db066ec92734c51d0ea1fd1ae6f5e068bb1ebb64a238fb5aa1d90c432ad"
+  },
+  "sourceStable": true,
+  "providerStable": true,
+  "visualProviderStable": true,
+  "status": "PASS",
+  "completedAt": "2026-12-03T03:59:13.446Z"
+}

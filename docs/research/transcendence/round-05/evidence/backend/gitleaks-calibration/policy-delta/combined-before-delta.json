@@ -1,0 +1,51 @@
+{
+  "format": "r05-independent-final-combined-gitleaks-v1",
+  "agent": "/root/r05_independent",
+  "startedAt": "2026-12-03T04:21:36.532246+00:00",
+  "completedAt": "2026-12-03T04:21:37.176793+00:00",
+  "base": "69b541b66ec24f2b4b36f251f24586e0cab10e47",
+  "head": "c7425162c94da34f5c3f05b6512cc8b7ae9b2214",
+  "headTree": "b3063378f6040958a853c43e68cf440415edc464",
+  "commitCount": 7,
+  "scannerVersion": "8.30.1",
+  "scannerSha256": "88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509",
+  "configSha256": "2bea626c1ac9bb445d75318c0f3a92a77891f05a3226507e57e9e422221c9717",
+  "configMatchesFixedHead": true,
+  "baselineIgnoreFile": null,
+  "pathExclusionsAdded": [],
+  "command": [
+    "/workspace/scratch/914b19e157a8/r02-tools/gitleaks",
+    "git",
+    "--no-banner",
+    "--no-color",
+    "--redact=100",
+    "--exit-code",
+    "1",
+    "--config",
+    "/workspace/scratch/914b19e157a8/Nine-cloud-r05/.gitleaks.toml",
+    "--log-opts=69b541b66ec24f2b4b36f251f24586e0cab10e47..c7425162c94da34f5c3f05b6512cc8b7ae9b2214",
+    "--report-format",
+    "json",
+    "--report-path",
+    "/workspace/scratch/914b19e157a8/r05-independent/gitleaks-final-combined-native.json",
+    "/workspace/scratch/914b19e157a8/Nine-cloud-r05"
+  ],
+  "exitCode": 1,
+  "findingsCount": 2,
+  "status": "FAIL",
+  "findings": [
+    {
+      "ruleId": "generic-api-key",
+      "file": "docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml",
+      "line": 31,
+      "commit": "d71146083550863ffed7b3328a4b4223daf41fe5"
+    },
+    {
+      "ruleId": "generic-api-key",
+      "file": "docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml",
+      "line": 32,
+      "commit": "d71146083550863ffed7b3328a4b4223daf41fe5"
+    }
+  ],
+  "scopeLimit": "Only this fixed Git text-diff range; includes actual config and both review evidence commits, excludes later uncommitted root delivery documents."
+}

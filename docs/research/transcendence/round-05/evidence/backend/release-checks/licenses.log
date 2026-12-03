@@ -1,0 +1,2 @@
+$ node scripts/audit/license-check.mjs
+124 package entries checked; 7 individually reviewed; licenses: MIT OR Apache-2.0, Apache-2.0, MIT, OFL-1.1, LGPL-3.0-or-later, CC0-1.0, BSD-3-Clause, MPL-2.0, MIT-0, ISC

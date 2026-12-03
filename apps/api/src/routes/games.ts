@@ -1,9 +1,8 @@
-import { sceneSpec } from '@jiuxiao/scene';
 import { TurnCommitOutcomeUnknown } from '../services/npc-memory-turn-transaction.js';
-import type { StoryArchive } from '../services/story-archive.js';
+import type { StoryReader } from '../services/game-read-snapshot.js';
+import { publicGameView, type DecorateExperience } from '../services/player-experience.js';
 import type { Hono } from 'hono';
 import { ActionIntentSchema, TurnReceiptSchema, type TurnReceipt } from '@jiuxiao/contracts';
-import { PROLOGUE_V1_CONTENT_PACK } from '@jiuxiao/content/p1-review-candidate';
 import { readGameMinute } from '@jiuxiao/domain';
 import { readJson, type CloudSaveRouteAuth } from './saves.js';
 import { isClarificationId, serverTurnHttpResponse } from './turn-http.js';
@@ -21,8 +20,9 @@ export function mountGames(
   auth: CloudSaveRouteAuth,
   turns?: ServerTurnService,
   memoryRecall?: { reader: AuthorizedRecallPageReader },
-  storyArchive?: Pick<StoryArchive,'read'>,
+  storyArchive?: StoryReader,
   readReceipt?: (owner: string, saveId: string, key: string) => Promise<TurnReceipt | null>,
+  decorateExperience?: DecorateExperience,
 ) {
   // Recovery is read-only. Absence is NOT proof that an in-flight turn was never sent.
   if (readReceipt) app.get('/api/games/:saveId/receipts/:key', async c => {
@@ -30,14 +30,41 @@ export function mountGames(
     if (!owner) return c.json({ code: 'UNAUTHENTICATED' }, 401);
     if (!/^[a-f\d]{8}(-[a-f\d]{4}){3}-[a-f\d]{12}$/i.test(c.req.param('key'))) return c.json({ code: 'INVALID_TURN' }, 400);
     try {
-      const game = await service.read(owner, c.req.param('saveId'));
+      const snapshot = await service.readReceiptSnapshot?.(owner, c.req.param('saveId'), c.req.param('key'));
+      const game = snapshot && snapshot.status !== 'snapshot_unavailable' ? snapshot : await service.read(owner, c.req.param('saveId'));
       if (game.status === 'not_found') return c.json({ code: 'NOT_FOUND' }, 404);
-      const raw = await readReceipt(owner, game.save.saveId, c.req.param('key'));
+      const raw = snapshot?.status === 'ready' ? snapshot.receipt : await readReceipt(owner, game.save.saveId, c.req.param('key'));
       const receipt = raw ? TurnReceiptSchema.parse(raw) : null;
-      if (receipt && (receipt.saveId !== game.save.saveId || receipt.idempotencyKey !== c.req.param('key'))) throw Error('INVALID_RECEIPT');
+      if (receipt && (receipt.saveId !== game.save.saveId || receipt.idempotencyKey !== c.req.param('key')
+        || receipt.resultingRevision > game.save.revision)) throw Error('INVALID_RECEIPT');
       c.header('Cache-Control', 'private, no-store');
       return c.json({ status: receipt ? 'confirmed' : 'unknown', receipt: receipt ? playerReceipt(receipt) : null, revision: game.save.revision });
     } catch { return c.json({ code: 'GAME_UNAVAILABLE' }, 503); }
+  });
+
+  app.get('/api/games/:saveId/experience', async c => {
+    const owner = await resolveOwner(c.req.raw, c.req.header('x-jiuxiao-account'), auth);
+    if (!owner) return c.json({ code: 'UNAUTHENTICATED' }, 401);
+    if (!storyArchive) return c.json({ code: 'EXPERIENCE_SNAPSHOT_UNAVAILABLE' }, 503);
+    const raw = c.req.query('before');
+    const before = raw === undefined ? undefined : Number(raw);
+    if (before !== undefined && (!Number.isSafeInteger(before) || before < 0)) return c.json({ code: 'INVALID_STORY_CURSOR' }, 400);
+    try {
+      const result = await service.readExperience(owner, c.req.param('saveId'), storyArchive, before);
+      if (result.status === 'snapshot_unavailable') return c.json({ code: 'EXPERIENCE_SNAPSHOT_UNAVAILABLE' }, 503);
+      if (result.status === 'rules_not_ready') return c.json({ code: 'RULES_NOT_READY' }, 503);
+      if (result.status === 'not_found') return c.json({ code: 'NOT_FOUND' }, 404);
+      // Plugins receive only a detached public core, after the transaction ended.
+      // Their results cannot overwrite the authoritative core or its identities.
+      const integrations = decorateExperience?.(structuredClone(result.experience));
+      const body = { ...result.experience, ...(integrations === undefined ? {} : { integrations }) };
+      if (Buffer.byteLength(JSON.stringify(body), 'utf8') > 950_000) throw Error('EXPERIENCE_RESPONSE_TOO_LARGE');
+      c.header('Cache-Control', 'private, no-store');
+      return c.json(body);
+    } catch (error) {
+      if (error instanceof SaveSchemaNotReadyError) return c.json({ code: 'SAVE_SCHEMA_NOT_READY' }, 503);
+      return c.json({ code: 'EXPERIENCE_UNAVAILABLE' }, 503);
+    }
   });
   app.get('/api/games/:saveId', async c => {
     const owner = await resolveOwner(c.req.raw, c.req.header('x-jiuxiao-account'), auth);
@@ -73,13 +100,7 @@ export function mountGames(
       const game = await service.read(owner, c.req.param('saveId'));
       if (game.status === 'not_found') return c.json({ code: 'NOT_FOUND' }, 404);
       c.header('Cache-Control', 'no-store');
-      const view = worldView(game.save, game.latestReceipt);
-      // This seed is for presentation only and is derived from an already public save ID.
-      const known = new Set(view.knownFacts.map(fact => fact.id));
-      const factExcerpts = Object.fromEntries(PROLOGUE_V1_CONTENT_PACK.entries.flatMap(entry =>
-        entry.kind === 'clue' && known.has(entry.id) ? [[entry.id, entry.content.text]] : []));
-      return c.json({ ...view, factExcerpts, sceneSpec: view.gameMinute === null ? null :
-        sceneSpec({ ...view, gameMinute: view.gameMinute }, game.save.saveId) });
+      return c.json(publicGameView(game.save, game.latestReceipt));
     } catch (error) {
       if (error instanceof SaveSchemaNotReadyError) return c.json({ code: 'SAVE_SCHEMA_NOT_READY' }, 503);
       return c.json({ code: 'GAME_UNAVAILABLE' }, 503);
@@ -93,6 +114,12 @@ export function mountGames(
     const raw=c.req.query('before');const before=raw===undefined?undefined:Number(raw);
     if(before!==undefined&&(!Number.isSafeInteger(before)||before<0))return c.json({code:'INVALID_STORY_CURSOR'},400);
     try {
+      const snapshot=await service.readStorySnapshot?.(owner,c.req.param('saveId'),storyArchive,before);
+      if(snapshot?.status==='not_found')return c.json({code:'NOT_FOUND'},404);
+      if(snapshot?.status==='ready') {
+        c.header('Cache-Control','no-store');
+        return c.json({...snapshot.story,items:snapshot.story.items.map(item=>({...item,receipt:playerReceipt(item.receipt)}))});
+      }
       const result=await service.read(owner,c.req.param('saveId'));
       if(result.status==='not_found')return c.json({code:'NOT_FOUND'},404);
       c.header('Cache-Control','no-store');
@@ -108,6 +135,7 @@ export function mountGames(
       const result = await service.actionSuggestions(owner, c.req.param('saveId'));
       if (result.status === 'rules_not_ready') return c.json({ code: 'RULES_NOT_READY' }, 503);
       if (result.status === 'not_found') return c.json({ code: 'NOT_FOUND' }, 404);
+      c.header('Cache-Control', 'private, no-store');
       return c.json(result);
     } catch {
       return c.json({ code: 'GAME_UNAVAILABLE' }, 503);

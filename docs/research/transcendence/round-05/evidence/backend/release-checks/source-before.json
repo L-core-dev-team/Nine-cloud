@@ -1,0 +1,3005 @@
+{
+  "format": "r05-release-check-start-v1",
+  "startedAt": "2026-12-03T04:01:13.831258+00:00",
+  "ranges": [
+    {
+      "repository": "main",
+      "root": "/workspace/scratch/914b19e157a8/Nine-cloud-r05",
+      "base": "69b541b66ec24f2b4b36f251f24586e0cab10e47",
+      "head": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+      "headTree": "db3068eb577a5d13dc088c94ab938725f1169857",
+      "commitCount": 3
+    },
+    {
+      "repository": "genesis",
+      "root": "/workspace/scratch/914b19e157a8/Nine-cloud-Genesis-r05",
+      "base": "375e1b1e6ac4f71a3ee966f4060702bd29c69e6e",
+      "head": "8a3a9160e53a548a97e101109bbedb439c2834e0",
+      "headTree": "60a34e4abb4ef8d2fcf9604a7e18f4aa0a5e7b92",
+      "commitCount": 2
+    },
+    {
+      "repository": "yingjie",
+      "root": "/workspace/scratch/914b19e157a8/Nine-cloud-Yingjie-r05",
+      "base": "83cdeb196ea500dff5463c00b5ff45f3d6309789",
+      "head": "20b9c56286e016322bfdad38c4ea42233495d7f9",
+      "headTree": "10a52355efd42c68aa50da8a485a091c5a84fe40",
+      "commitCount": 2
+    }
+  ],
+  "artifactFiles": [
+    {
+      "path": "apps/web/dist/_headers",
+      "bytes": 250,
+      "sha256": "c9deba1b5f4f49849878ac1a5c796090eed420cdc4a439684a96322f03e304de"
+    },
+    {
+      "path": "apps/web/dist/_redirects",
+      "bytes": 278,
+      "sha256": "a52633a88cc63f5e62b517e75ee01e356d47b1a9b9bb1ffc5b557244c50c5082"
+    },
+    {
+      "path": "apps/web/dist/_routes.json",
+      "bytes": 110,
+      "sha256": "9d7a5dad4711cd2fc83349bc790fa7d1a31cd52a72616685bdc465e16de94f0d"
+    },
+    {
+      "path": "apps/web/dist/assets/CardArea-613eFC33.js",
+      "bytes": 58029,
+      "sha256": "add9300b1906e535abf0f4a78e8eac2f519247ca1f29a03546a931b51ed82f33"
+    },
+    {
+      "path": "apps/web/dist/assets/CardArea-_9aO9fOv.css",
+      "bytes": 31797,
+      "sha256": "98016e2cd966f185f368d1b037badb2d9084902f2d26cd7dea1ff3f4f3aba161"
+    },
+    {
+      "path": "apps/web/dist/assets/CloudGame-BcnLF31S.js",
+      "bytes": 50385,
+      "sha256": "3175ceabcfb1ef10511f453f6f300e45c6816058d8d873118818f499a5ca844f"
+    },
+    {
+      "path": "apps/web/dist/assets/CloudGame-kVRZGDkG.css",
+      "bytes": 19334,
+      "sha256": "c2a003f3dcfaeaae06e511bc64683130abc24dd3dc0d103105a4cac282db829a"
+    },
+    {
+      "path": "apps/web/dist/assets/CloudSettings-ClCfQSkj.js",
+      "bytes": 28441,
+      "sha256": "73cdd2179314382133d3d590a803d525d846ff01c0477bc3ddc7a16ae3bdaf6f"
+    },
+    {
+      "path": "apps/web/dist/assets/GraphicsSettings-BZa_tuT2.js",
+      "bytes": 8606,
+      "sha256": "50e1d7a26307499a3dcfc1a67e578435e120e4f562a0475e309d9abbb491e8c5"
+    },
+    {
+      "path": "apps/web/dist/assets/TianguangScene-PUDPDSte.js",
+      "bytes": 11710,
+      "sha256": "fd121dc33f6ac5dfefba0043df290558a9ef403b20dd6d023403a02091a15d89"
+    },
+    {
+      "path": "apps/web/dist/assets/TurnWorkspace-B9OWXGkM.js",
+      "bytes": 13056,
+      "sha256": "8ed660d92fd5aab0c49784eb44766dfc5247b51f81224105317c57b196203e12"
+    },
+    {
+      "path": "apps/web/dist/assets/ai-settings-YWp23xSA.js",
+      "bytes": 107747,
+      "sha256": "d3f0d9e1367b2be5972d7650f03ab65018cc1d5a43ef0be22beca624a507468f"
+    },
+    {
+      "path": "apps/web/dist/assets/fonts-CLweTK4I.css",
+      "bytes": 204868,
+      "sha256": "5b58dd6dea13d2ca40e5c2fd1aafa63f540afad12cf2ac7df00a43d0a2a9b3a0"
+    },
+    {
+      "path": "apps/web/dist/assets/index-C0IBGPBn.css",
+      "bytes": 242604,
+      "sha256": "863eb188ff293a98fd7bb55452f7d1f93d112c954ee125ba42e9767b89b3f10e"
+    },
+    {
+      "path": "apps/web/dist/assets/index-DKZv-6RJ.js",
+      "bytes": 485584,
+      "sha256": "35aeb3602aaf7a96aba0ce6c2738b2228dd7c2b4cf8c9b329490e42e36fd80b4"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-100-400-normal-ReL1GkIj.woff2",
+      "bytes": 44800,
+      "sha256": "d3c38854e9bbe14c9e9e7007d47fbecf9bd51e7a67585c96538f1e40a1f8def2"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-100-600-normal-CDb7jLSQ.woff2",
+      "bytes": 45284,
+      "sha256": "e930c1b1c34b46cd0c09e35db00c59455576f3f0fb2ed3990637bab211fb6b23"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-101-400-normal-BDfk0zJO.woff2",
+      "bytes": 41212,
+      "sha256": "424c0e24e4d5ff3c27bc40b55a7826693259012525d82673eaae00e2def71aea"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-101-600-normal-sSY5cmak.woff2",
+      "bytes": 41700,
+      "sha256": "dd6d4256cefd246dcb9c684a21b9aa309fb46b3b04f39cc19ae888389b7cf8c4"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-102-400-normal-BbQbiaew.woff2",
+      "bytes": 42172,
+      "sha256": "fbb76004518f2c84e088db7f422bbbb6b322fef39f636f89aa0463a114de5373"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-102-600-normal-Btf3Yi3y.woff2",
+      "bytes": 42676,
+      "sha256": "1c9a0bcfb6b818e7a633a73a8acb991f2e6c07036c75517472111eebb144a730"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-103-400-normal-D8vZovO8.woff2",
+      "bytes": 44476,
+      "sha256": "45fb7120ec9d94c70bd107bffadfc17176c0e81cc531b115324fc872a6948aba"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-103-600-normal-mbgyha-0.woff2",
+      "bytes": 45100,
+      "sha256": "b9c4576ac9c32a8ef82ac52f47843c1db3691c5bc8935413bb351e14f8bda68a"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-104-400-normal-C7Um0QjD.woff2",
+      "bytes": 42612,
+      "sha256": "02acf1996e65a18f1740e9d6bc22ab75b0095aeedb014d43fc8653154af09f17"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-104-600-normal-DLLqwPPR.woff2",
+      "bytes": 43200,
+      "sha256": "f8abc959092a0a8dd9bcfc414f9060dd76d2583b6b3d279c97c02d02e112d1a2"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-105-400-normal-BHHNimkF.woff2",
+      "bytes": 42780,
+      "sha256": "b05da70aec9bf352fb77b3a07e5477c95587eb836a720943460a49d8fffc84d2"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-105-600-normal-CCTiQ5qX.woff2",
+      "bytes": 43452,
+      "sha256": "312ee5b0ed4f818e10f3f1bc665dd677983f42474bff7fb915d9fd175907779d"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-106-400-normal-By0PBMMN.woff2",
+      "bytes": 43148,
+      "sha256": "a69e4919aaf46031a1bfa206280a497669b2af64f0de0a973cfdb0601406a1cf"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-106-600-normal-4qYMwCDO.woff2",
+      "bytes": 43836,
+      "sha256": "b5b2f58e1ce983df551d39e4e001660122acec8a9ccb3710189feb1614487564"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-107-400-normal-ygG4MA5M.woff2",
+      "bytes": 41844,
+      "sha256": "3c9fded1c99c9b9ff49a2946e3f9d1fdfffe7d99f5afb83ed36bcdfa4cb863db"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-107-600-normal-BuP4Qox7.woff2",
+      "bytes": 42408,
+      "sha256": "f3e272a75351a0207f9a99f79b03440c2df010f7ba375b8a998c17efd401d1d2"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-108-400-normal-DCLtaPv5.woff2",
+      "bytes": 43852,
+      "sha256": "a9d450627989c9e65347e9ea95146034f15d168b74285e84e8a23d256c3ef28c"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-108-600-normal-CwDLTI0X.woff2",
+      "bytes": 44404,
+      "sha256": "e4b905149dab510012571decdc222428a977a53db118da993dc9b0c93bd9fef9"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-109-400-normal-DdTeJTKp.woff2",
+      "bytes": 41812,
+      "sha256": "f07bcd4a75335ccd17deaf012e51b732658b69d340363aec9ad8392b4ad1d7b8"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-109-600-normal-DMcxl-Xc.woff2",
+      "bytes": 42340,
+      "sha256": "87348dc769d4f4b6405490e9642fbe7bdc894d0c249d1ab779064523ed4a6dc3"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-110-400-normal-DYDJXw43.woff2",
+      "bytes": 41908,
+      "sha256": "5f828453da22a27898473a8a844d1d7d1a56cadaf76471a9c676ac9ff131e291"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-110-600-normal-D8IPITsR.woff2",
+      "bytes": 42452,
+      "sha256": "d57a8e4f0f0562b9f66de844072f03132aa62812ed37ce3650c95010b9285938"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-111-400-normal-B4UjboLF.woff2",
+      "bytes": 42724,
+      "sha256": "781006ca8d5463354fb6fde2b118875a6da699b1796ce22be3abc003777b6b71"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-111-600-normal-XLxRoWaL.woff2",
+      "bytes": 43224,
+      "sha256": "1d21817a759b192a761be78e33782a81abc648f4e75d2222099520d9f0780a46"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-112-400-normal-Bjzy25E6.woff2",
+      "bytes": 39948,
+      "sha256": "8b2392a29608a069b9636467ec19a0aed362671d8a4f3dd403b5dd13926cbc2a"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-112-600-normal-Duud2wIz.woff2",
+      "bytes": 40452,
+      "sha256": "fc220e62b67c3b495ed0c89958001abfc1c3bd50a149a187a89dfc4bf3b62cfd"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-113-400-normal-mBNpFg1t.woff2",
+      "bytes": 39828,
+      "sha256": "a39469f99e4d3b6e269ff700d8b2edc0bea839d0c46cf43d0c1a1c8a71ad8dc7"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-113-600-normal-YtVfFfTz.woff2",
+      "bytes": 40464,
+      "sha256": "a940bc1424abfcc6079c512d1dc3065d0695e9bcee740385e505dc455f1bc1e2"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-114-400-normal-BByM65_k.woff2",
+      "bytes": 39360,
+      "sha256": "70c38bdf292733a2167b8091110fc650442b9888cece984552ec6c90775b0e22"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-114-600-normal-C-hrBGSG.woff2",
+      "bytes": 39852,
+      "sha256": "48bb9e0f2872b868939f0dede6fa97ae154d7efc1abe2bb548dc2022ea9164dc"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-115-400-normal-Bah1xX7z.woff2",
+      "bytes": 38216,
+      "sha256": "e613ce4ca826a1e6a94565095e32385ae30644870f0e6e11465f1570a308fe9a"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-115-600-normal-BZu-6rb9.woff2",
+      "bytes": 38596,
+      "sha256": "7293995d0e795e698514ec7fb79174fcf0a36ff1cab44e9080fce7f5b602a4fe"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-116-400-normal-4K5BIzu1.woff2",
+      "bytes": 35464,
+      "sha256": "0e385bef95ce8fdfac8b3e1776f042b59e02c4d3160a967809fb6a8a22b0990e"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-116-600-normal-D2qgXL0Q.woff2",
+      "bytes": 35972,
+      "sha256": "95478dc4eb542a80ec207fd7245fc673b533590702218bfea469508e3ac0f773"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-117-400-normal-DOZHOKDT.woff2",
+      "bytes": 35120,
+      "sha256": "85a1ff3520d799b288f00df8ba06a99e9bbd3565897ad72c5e6733ccd3926a0c"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-117-600-normal-mh88gUWl.woff2",
+      "bytes": 35576,
+      "sha256": "e884e66067e05a3f88eea194f77e08f96cc8d9c25f95d2ee667c91dd806448cc"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-118-400-normal-ChWZxDuM.woff2",
+      "bytes": 30804,
+      "sha256": "2d8ada37568200a83ad829b355c863a705e875cde00571c89a8f903b138b3907"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-118-600-normal-BSmUe1b3.woff2",
+      "bytes": 31208,
+      "sha256": "de20b8b6896811aa1d8e2acf620bfe30cebf1258a2c3da391118f28a95ed23d6"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-119-400-normal-BrIWc_nj.woff2",
+      "bytes": 54348,
+      "sha256": "6ac1bd4876fb82d1c4c97536319937f610648b79cd852c941f89cbfe00c8bdb8"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-119-600-normal-Cz_fHJPM.woff2",
+      "bytes": 55312,
+      "sha256": "e89eeec7924b224c4cc39f09d74f35cafbdf6b32c812a1b380ba8a8620565eca"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-21-400-normal-JNqf8ldM.woff2",
+      "bytes": 13968,
+      "sha256": "198318a26fef917346dd6ed4c78da03f1c5760a04ca865b70f414183890ebba0"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-21-600-normal-_PQd8BN_.woff2",
+      "bytes": 14112,
+      "sha256": "7be70c755719e2f212d223a884aa476a8f9e2cffae756e641afe673254e8db91"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-22-400-normal-BA2TjkoN.woff2",
+      "bytes": 44632,
+      "sha256": "68cf19eb70c5a1cad04ba1eb7b89231843e12aab918963c898b7e744e87e726f"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-22-600-normal-D5jlEshw.woff2",
+      "bytes": 45156,
+      "sha256": "31afca110b27b8b40a8ff1d585bf7beeecdec94805f7588b5d086332d8e0b07f"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-23-400-normal-CAhTnGkw.woff2",
+      "bytes": 39092,
+      "sha256": "31deec0c69ec5cb783a3a7746bc03e4cb9fec134303cb5a02170ad1eb65cbd4c"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-23-600-normal-uiZnJP_P.woff2",
+      "bytes": 39640,
+      "sha256": "8fa2b42b74158f6b1c0eed8d998552a38ace2b0f4200c0a539fbf2431ca41236"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-24-400-normal-DWWywIBv.woff2",
+      "bytes": 43748,
+      "sha256": "74edac9ceae09ba64ec6c5029a45a768dcfa40a4b6cce51c8b0418150b18c384"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-24-600-normal-CwutompM.woff2",
+      "bytes": 44256,
+      "sha256": "1fbe1b12d7763054e27fd016e74dbae44c13325cacdec70ad2799ab93468617b"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-25-400-normal-aJ-D48u6.woff2",
+      "bytes": 41088,
+      "sha256": "20b2e93a5303c61e6b0e44dfa042f994d82c3ad07f516cf597ed9dcd7beec66e"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-25-600-normal-BrYZKcM-.woff2",
+      "bytes": 41504,
+      "sha256": "a28bcad99cefaa966eb5a9a01bb70c8fc5e7b601179e233b37b5b11483a6e518"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-26-400-normal-BSzuGlng.woff2",
+      "bytes": 37516,
+      "sha256": "ee1c7471882eaf5709ad479d849bcc70eef214803732bdfb8dd56fd502e132dd"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-26-600-normal-cWrhG_Uf.woff2",
+      "bytes": 38140,
+      "sha256": "07253b10134948ec7860a49eb27898cd83bb62da9ea12622fb7a91adf67cabd5"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-27-400-normal-Y6AvStvM.woff2",
+      "bytes": 34048,
+      "sha256": "04a269894c40bda831579d523c916d592937a71c81be01cc5334368c7b5d5bca"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-27-600-normal-DkUFPCZd.woff2",
+      "bytes": 34260,
+      "sha256": "71e92fb0b23f3fdcfb0d187e141afb63747f851a572ef90e707faa9395bf4541"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-28-400-normal-CKZqodJm.woff2",
+      "bytes": 35520,
+      "sha256": "6d6246c6fd7a03e5eee9ccbbae5a0bf67ff9624535575e2a34a7bb1d10b3d862"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-28-600-normal-XaL8GGeQ.woff2",
+      "bytes": 35968,
+      "sha256": "95cc6941e481e6f755137c6a97b2b775a0aef8d15e3ecc882024d06efedaa261"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-29-400-normal-lQml1r-l.woff2",
+      "bytes": 38108,
+      "sha256": "2b99bfe3ebbbee489e29e6e7261bd43911b4fef73f567c40fb046726d6e1fba5"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-29-600-normal-8lGnoht7.woff2",
+      "bytes": 38648,
+      "sha256": "36c08a8fb6b188b01c21667ade3f5714265ab4687e57f06429e21eca1290a7a0"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-30-400-normal-O7SnWSLf.woff2",
+      "bytes": 40412,
+      "sha256": "d64a121cdd32be0a6e82bec5a9c918893ea9537f07a8bb2f10e6a6654bb2f598"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-30-600-normal-C9Y_cE8D.woff2",
+      "bytes": 40704,
+      "sha256": "1efcbb8be423a652aff8d6f5ee36c3f8c992daf0b2d18c9ccaeed9145eb361d2"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-31-400-normal-BnWU33m3.woff2",
+      "bytes": 33856,
+      "sha256": "a888b15fb48d49247cfbaee526993f75b6c118573b4a1664560f34998940274c"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-31-600-normal-2BmGlKeS.woff2",
+      "bytes": 34200,
+      "sha256": "0f51bf0a36b751b9dd8b54739807751b48c2eb27665243d63aeb01b51a68ca17"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-32-400-normal-CO8YV2jx.woff2",
+      "bytes": 35632,
+      "sha256": "286168fa3f8c3ff0393f7be781beedb78d319703458e84233d490b91427cb064"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-32-600-normal-DP-j0Lfs.woff2",
+      "bytes": 35932,
+      "sha256": "72f8148186e4e687aff4c92b8e262bcab2e04a3b4830f26721d81462f16bf6e4"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-33-400-normal-D957xGZn.woff2",
+      "bytes": 34764,
+      "sha256": "668cb1a991576f49da8bb311efb227e888752b05d4a5983d39fab70b5e056d6f"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-33-600-normal-Cv7tiXLq.woff2",
+      "bytes": 35364,
+      "sha256": "2e8d21662c631e74f616ea829dd8ee1d64d21753a91f67194954e91dc16f54ad"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-34-400-normal-D9Gw4Yxs.woff2",
+      "bytes": 33960,
+      "sha256": "66c35dc76153487b017608264634ea093981271548c59aaa394772ed08c81e73"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-34-600-normal-DKigZWC6.woff2",
+      "bytes": 34364,
+      "sha256": "1929961d6031fa1176a005cbc573ef16ce9855afd761126fe2404506143b520b"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-35-400-normal-CzfTX1U2.woff2",
+      "bytes": 33388,
+      "sha256": "550c508b2da2f686ad407094fc61abb8ca4955579a2a651296e4687df991eebd"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-35-600-normal-DQYFY9nS.woff2",
+      "bytes": 33688,
+      "sha256": "359cb28bbb1665d5c678d437625a029d66d239ef0123b57d1d93dcf57d0da2da"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-36-400-normal-DEHcJKlW.woff2",
+      "bytes": 30716,
+      "sha256": "e3e327821de43568afbf311b9a52234c28e34a5eac2969d7bde522704dd11ce7"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-36-600-normal-Ducnbglz.woff2",
+      "bytes": 30844,
+      "sha256": "7c5180e852dc33dca4a90b556420dd0f4954688e82915058454b558b7d01d105"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-37-400-normal-4EafqbAq.woff2",
+      "bytes": 35708,
+      "sha256": "53b49f61dc76d9ec3e302fc4d2e64f1cdf81ec61902f7216e58d68f348972973"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-37-600-normal-McTCeQzZ.woff2",
+      "bytes": 36208,
+      "sha256": "5edef44a71459a1f39fe0aaf5e66b6be428ca4ce941c3139f8a50c364903b0f6"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-38-400-normal-LeDesBQa.woff2",
+      "bytes": 39684,
+      "sha256": "0ed19348b9acc0d78251a9358dfcd406f1e68d86ed3d3080dcf2352042e37131"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-38-600-normal-CJ3lCqLY.woff2",
+      "bytes": 39992,
+      "sha256": "13b1d45feb94c60beb0f3b7ebb2d4f4a89640e8d9b5260ed1953e7dada6f39a7"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-39-400-normal-DBlVs41-.woff2",
+      "bytes": 37824,
+      "sha256": "27e6d1a3e8135ddcd1bcac7dd2de96fb40a43efc38d84e414b802e2bafcb66a2"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-39-600-normal-D0Q8YpL5.woff2",
+      "bytes": 38124,
+      "sha256": "1c2d435458b8ea785358084d7acb75f0b0828a007d2d106d72ac091a0899321a"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-40-400-normal-BILW2C8W.woff2",
+      "bytes": 34364,
+      "sha256": "1b5b7e6eba0a7a95f142349a9a214f55c30b025183a5ddc64e364ac6e5472b1e"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-40-600-normal-fcME6L_n.woff2",
+      "bytes": 34588,
+      "sha256": "cc73d607db2d199244411952b78e8d5d05721aa41999dc3c26afc6790d3150e6"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-41-400-normal-2yGRlUJ3.woff2",
+      "bytes": 26576,
+      "sha256": "f97119290ab53f15ddcf931c20f89ac822787b59fcbde8439bca09ff9ba77405"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-41-600-normal-YeKaF0XT.woff2",
+      "bytes": 26888,
+      "sha256": "287033f108a23d6d5797f315e496bdf66d5479928f57428e0f6cc766e7eaa1e1"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-42-400-normal-CB0Lgo3r.woff2",
+      "bytes": 33116,
+      "sha256": "cb42250607c16ac6644ad2bfcb783c3355ede2fd3834cc2d5cd9c2e343d2ce6d"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-42-600-normal-DNL8lEL-.woff2",
+      "bytes": 33432,
+      "sha256": "1da0b895ca1cf4120080691963bd6ba5c01ce55313f8ba54ca795620d86bbfa8"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-43-400-normal-Dz2xm4_C.woff2",
+      "bytes": 30832,
+      "sha256": "b5b61d6a1157229150ff66d1d2997ff72d0e6722e92e05ba7b3ebe716b36a2da"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-43-600-normal-fdH3n3TW.woff2",
+      "bytes": 31244,
+      "sha256": "b19552cc2a7ad9d4c15c1c267c6eb21c535cb7a40f5a76aac52cf89e6eec6c1f"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-44-400-normal-KrwQkVb4.woff2",
+      "bytes": 37972,
+      "sha256": "c79ebadffcbc63731481f32fb59c3690e776cd0dea07bc3bc920c9f58573f6ea"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-44-600-normal-DAMFuI24.woff2",
+      "bytes": 38492,
+      "sha256": "10c50b2f8bbe631896efbf3cc5c2262bb4f545c1797e8d2dca336acbec28bcf7"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-45-400-normal-BBf5fyo-.woff2",
+      "bytes": 47976,
+      "sha256": "674be02327f6b5489cbe5d5cc9c8fddba0604b359523d25d3cc6c98d11742a28"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-45-600-normal-w-zsCBKj.woff2",
+      "bytes": 48420,
+      "sha256": "1b537b0c50413a12d9a5e61d7a37aab0933bd6ac1bf62075cc121eb08de24725"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-46-400-normal-Cbp-mPea.woff2",
+      "bytes": 40772,
+      "sha256": "0931bf8ea722d78f80595729507547f67e4b45344ef8b21381c20cdcd32be2bf"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-46-600-normal-BYbgSWBW.woff2",
+      "bytes": 40764,
+      "sha256": "4cfd117c48adfcf6e831e7f0bcb6d984bc387eee13f842d80fee79fda33b3afd"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-47-400-normal-BImRhQuH.woff2",
+      "bytes": 38900,
+      "sha256": "32e1b98d5994e97170930a6f8b833715ea3965dd2a1415fcd6046e96c7055433"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-47-600-normal-Dt6vpqbe.woff2",
+      "bytes": 39228,
+      "sha256": "1b1f7eab67cfd2a86c1e214ad43b4a2c2c641be9e93974687c52b694d8604aa3"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-48-400-normal-BL8ILOHO.woff2",
+      "bytes": 33700,
+      "sha256": "087d91daec02168b3fbfc2d4cbd9dcf9e7b6edf262c2e58abc12ceee4da9253a"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-48-600-normal-Cgzk7A-m.woff2",
+      "bytes": 34168,
+      "sha256": "c418d6728fccd0f89dd09df0bcb97e7510773e9a99a6f8eb8a76b3826bb1f402"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-49-400-normal-DzLACwr8.woff2",
+      "bytes": 37080,
+      "sha256": "85ac5231f9a586452eeb6b5b23198e547dcc18fc6903755d7ff87a2af5bdc7ef"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-49-600-normal-vldr0UIr.woff2",
+      "bytes": 37200,
+      "sha256": "febeebe4bb705714bb8c617a0bbd8328b001830044f923fdf3a70b5b8b9af3b9"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-5-400-normal-B0zLr2XL.woff2",
+      "bytes": 15264,
+      "sha256": "f78717bd58e04beb1a467cb2457ea8da14912e75608559e0f106f02db965ffcd"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-5-600-normal-spwXrOMa.woff2",
+      "bytes": 15384,
+      "sha256": "ad258273df972c232e7ef25cb047c71dde5fbd5cd201d0663fd4390f86a94ca2"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-50-400-normal-CL92OsA_.woff2",
+      "bytes": 33908,
+      "sha256": "a914664a32e633cb38770d83feb472e90e4ace016ccafb0634f3e4f9ded0d6ec"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-50-600-normal-DKHiFV3R.woff2",
+      "bytes": 34268,
+      "sha256": "44a0ff23a2fa16d43a508d972372ec03a118324d8017e1043cb8c632dc49ac56"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-51-400-normal-K2vB_amj.woff2",
+      "bytes": 30040,
+      "sha256": "dadb6d424a9bd9264082a0fcb522cd1b92b74126f6508d125a549c6a52a2f306"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-51-600-normal-nHUiYj73.woff2",
+      "bytes": 30488,
+      "sha256": "7d30a7b6acd143a27efd4cfe1e2b3366d86bf23a46366045e97c0f39a089d307"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-52-400-normal-wKOWPyMs.woff2",
+      "bytes": 35772,
+      "sha256": "8fbd3b1114a2d94c6166d85dc093f43487def661be2fdc369c4207d1ad681344"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-52-600-normal-9RNk20kp.woff2",
+      "bytes": 36108,
+      "sha256": "3685a1cf8d586c1109cd8170e0a848392fa4f97195df0c90f9510366d3fddc59"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-53-400-normal-DdrtXsQA.woff2",
+      "bytes": 28512,
+      "sha256": "d02835c0c38db449e5bdc5d02e3cdee9a98c5a83668db45ea4c3ceedeb26ad98"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-53-600-normal-gS-rjJhY.woff2",
+      "bytes": 28912,
+      "sha256": "00272115b8df7efe03640ce6b9595df8d8db85ec967fbf9d5d8499cef890869a"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-54-400-normal-fnBxYYH4.woff2",
+      "bytes": 36656,
+      "sha256": "60e16a0fc5c4b5b056334b1217802a9e06d2a56cd37a1b75ac9ed72c63246e8f"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-54-600-normal-B_o-8ntD.woff2",
+      "bytes": 36972,
+      "sha256": "c53e975a40fcdccce199fd859379a9a458f3643187de0d2260162e7e300b0796"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-55-400-normal-OR21fGsv.woff2",
+      "bytes": 32452,
+      "sha256": "9335e5aa92ad3ef8b200e7816cc4a09848be9ead6178319db16c22cd3d63da02"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-55-600-normal-BGp_sKT8.woff2",
+      "bytes": 32852,
+      "sha256": "f3faa09cc15ce2d4f7b8ce453f8b5a7d418fae6dcc932d69308effba280d35be"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-56-400-normal-VKrJZN4n.woff2",
+      "bytes": 37056,
+      "sha256": "32064b13723da0ce323148eabc3aead3cd3123d41cb6f020f08c0d818a0d6a5c"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-56-600-normal-DT8nGt-C.woff2",
+      "bytes": 37548,
+      "sha256": "f7f9c6f7ddea51d6d568ef9f2bd5ea12fc693bf1ad5252ebc4aa0d4c32783098"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-57-400-normal-C6PkFoaO.woff2",
+      "bytes": 39076,
+      "sha256": "c719a170320a936006435ef3b866396ccb3240f095e6192cd1a9676a45364913"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-57-600-normal-Cgb0wYNl.woff2",
+      "bytes": 39556,
+      "sha256": "0fd342c682a2b3a7fdcad1c9b659ad693d5ee9694c8f3750e3f8960c18e269e9"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-58-400-normal-DVaM_vK5.woff2",
+      "bytes": 43316,
+      "sha256": "7db027f41d886ba883186df4149118bf2bd67d209fa20e6b35cead28ec00b2ef"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-58-600-normal-BqYlXKg9.woff2",
+      "bytes": 43832,
+      "sha256": "873c7d18ffee45bea09660fb358fc6a2da115fc5cb55034dc4a3d15ce93d7562"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-59-400-normal-CeSjNpXe.woff2",
+      "bytes": 36416,
+      "sha256": "0a274c73d62090bcd19ce602b70333b65a2949ffff0fb58a9c0764c28b14eea6"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-59-600-normal-Cira1fIq.woff2",
+      "bytes": 36784,
+      "sha256": "0c5a20782e6c93a428f385bd328cb24c2e089c205ebc81a3a06844d26f8d7e4d"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-6-400-normal-DeDrdmIV.woff2",
+      "bytes": 8900,
+      "sha256": "7fab1516bb96d2bfd65f2d67eadb3ba14fe745232f613ea7e7afe7d713556dbf"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-6-600-normal-BD86pU7T.woff2",
+      "bytes": 8896,
+      "sha256": "1f67fc23825a0f0c669552db2a0dcb9c5e1893667ae2ed22cc472c633ca9975b"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-60-400-normal-DR2IcHGH.woff2",
+      "bytes": 31860,
+      "sha256": "c4d16a9a50ff199e3fb1f724e4de1554d988125d5b9f82e2141cd96d8a099009"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-60-600-normal-D7VLrwpW.woff2",
+      "bytes": 32288,
+      "sha256": "3a79efd176e36d51d0df9a11846a6ef433d76e9831cb7fe1ff1e7197fbda3ddd"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-61-400-normal-LGTmzE8I.woff2",
+      "bytes": 32148,
+      "sha256": "bc969adb767ff5c0da99b82efc653ea11200cfec96a7acd21202ad780c24ffdb"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-61-600-normal-BqnnDMe4.woff2",
+      "bytes": 32516,
+      "sha256": "67358a3a19e1aea34fdd1a51be01735e487ebcf2331c43a700a270d2ea096bf9"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-62-400-normal-gHAN3JT1.woff2",
+      "bytes": 41948,
+      "sha256": "1d36caa852ee220398f9a65ad101a67b24fcc7a113146a0d1db6aa0b1d5d7313"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-62-600-normal-jrKoNELA.woff2",
+      "bytes": 42260,
+      "sha256": "6d9b93962e7599488d1be7496b9c00913a6c0ce666030b3f9c35358f85aa460b"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-63-400-normal-Cwyt48md.woff2",
+      "bytes": 33804,
+      "sha256": "7dbf09a682a4e05cc0de4c5fe93a79d3bdc6053147f29a21f295da532e5e26e5"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-63-600-normal-DS1bP-c2.woff2",
+      "bytes": 34052,
+      "sha256": "d3042790639f22bd9b17175dc8380b0c0f01150c69b6b56cc028debc5ab39af3"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-64-400-normal-CD7LrdzK.woff2",
+      "bytes": 27052,
+      "sha256": "1bd4082ecf77eca7a90b0d8f2bed3757ea13268fb0fc693d6b46653aec202e72"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-64-600-normal-BQ4G_liA.woff2",
+      "bytes": 27280,
+      "sha256": "2e461a54e44cad2b4f02a22483abe1a768e34d5380cfc05e0cd78ad7690d3760"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-65-400-normal-Bk8SN5Oo.woff2",
+      "bytes": 30352,
+      "sha256": "8c63cc77c1d220108f47708b6806eddb56da5fddc877d2e8f8bed9f592e82719"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-65-600-normal-Bd9BN6aw.woff2",
+      "bytes": 30940,
+      "sha256": "a712b3e342d121346960025927dc39243d9bcaca67f8b8cf6cc091cb546fff1d"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-66-400-normal-ZUojjDZW.woff2",
+      "bytes": 36504,
+      "sha256": "c4afcce8095fbb98cdfee097ffaeacd4f5bf6692d4b655ff3fc82651a8199937"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-66-600-normal-DSrxtfqE.woff2",
+      "bytes": 36864,
+      "sha256": "a32149a455fc8661150219c4404093c134b256819fe9e6592867876428f42061"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-67-400-normal-C1Oz0pFt.woff2",
+      "bytes": 37656,
+      "sha256": "4984939cfbdf151cde1a5108c294d310e749def5d91af0f3b1b3495eb963a5fa"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-67-600-normal-DhJqqc0a.woff2",
+      "bytes": 38396,
+      "sha256": "f01d4a26879645748f1bb2a5f1d6a9861ca0872b0df3a8098fc4d064c314f360"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-68-400-normal-S26xQ_RE.woff2",
+      "bytes": 28556,
+      "sha256": "28302b1b4d060e430cf017b32df943740cdfb5a9bc34e4e7f9998db0f5aeb051"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-68-600-normal-Cu5PSJ9e.woff2",
+      "bytes": 29152,
+      "sha256": "edec42ac94ed36fbd7d80e513ed07eb38bb65a97aa0401011586d967e6d5ae95"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-69-400-normal-DrCsa2Sr.woff2",
+      "bytes": 38460,
+      "sha256": "d4be17011f92b819855d0fc092230c0eb13baad1be4bd17d9b6bd9b0ee8ebd6b"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-69-600-normal-rb2BrEVf.woff2",
+      "bytes": 38808,
+      "sha256": "8f00466823d3f69eb5e853e81ac17ee0ea1ddbd2bf0212b6c73a06516e9400e9"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-70-400-normal-DGgPTQo8.woff2",
+      "bytes": 27820,
+      "sha256": "c257f9abfc8b90cae12396c85fdb0bd69f3feb09ab1935faab7bbc67e4b89512"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-70-600-normal-B3KIj-92.woff2",
+      "bytes": 28120,
+      "sha256": "d6f71efbeb94437c080d736e663cba8b4c07aae26ceb264e04e84cd26b550a6f"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-71-400-normal-D7w4Y-ST.woff2",
+      "bytes": 33128,
+      "sha256": "99b09b56badaabbd842d58a0b48905b2b62eb8dc91514081264247c1eebaf102"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-71-600-normal-IpCSs6ls.woff2",
+      "bytes": 33548,
+      "sha256": "dfd000675bb0fc0c66cff51a2f0839c21b39c2de0158f43ab55fb91ee0fd90cf"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-72-400-normal-B61Z4Jd8.woff2",
+      "bytes": 34460,
+      "sha256": "ce64b49d6f171ff84ab32e47a8846dd08c2492fd51ee1f4a010f86e5cd07ef2e"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-72-600-normal-CFJRieib.woff2",
+      "bytes": 35012,
+      "sha256": "d90b05d9aee110263de410ba4ce7a85ba93157142a8c9ad22ea6219ba76e8ef6"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-73-400-normal-CzLG5u1x.woff2",
+      "bytes": 29204,
+      "sha256": "4f7bc6b6b51b96c5d7107a4b1476e4d6136ff0b019a0adf5c028eec37d3175b7"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-73-600-normal-CbYPXTWi.woff2",
+      "bytes": 29652,
+      "sha256": "285ace59bd082f3cd840ed1e10a1f6dc7aeb239f1766d284dca5cb92a95882d1"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-74-400-normal-BwgdtHTO.woff2",
+      "bytes": 39460,
+      "sha256": "7b8dd20a7927cc71bee8cfea0555909a93172423e62b18c84b3dcf9dd173d34b"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-74-600-normal-CB3LHEvz.woff2",
+      "bytes": 39920,
+      "sha256": "cfcc7baaaf6feafbe50249c3c8f584ffefd234597fe8a4b8c9d3b70c416b3b31"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-75-400-normal-C3rovZtN.woff2",
+      "bytes": 30712,
+      "sha256": "cd9fa7f2609359dd37475cf265ea8d0e2faa146aff777d0068290e9747ef3017"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-75-600-normal-DsXXCaJ8.woff2",
+      "bytes": 31148,
+      "sha256": "75402d8015550aca7b4d9f0986841e4cf73f51961159fbfbd8f634339dd79e2f"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-76-400-normal-DcB08CFh.woff2",
+      "bytes": 34612,
+      "sha256": "9513ffe226cad7bee226ef503eeb32733443530882cd9dbd628fcc54ab066533"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-76-600-normal-CtcmdgJ2.woff2",
+      "bytes": 34992,
+      "sha256": "940298ce0e8b1a8a6b352a866f5bab12ca13a528ba18189450c2ac71932a913e"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-77-400-normal-DXmeg5Qd.woff2",
+      "bytes": 27224,
+      "sha256": "9d298d19de6fa484d53e9fc566a784320d3a34b9dac7f96e60a8e7afd97f28dc"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-77-600-normal-DttXU36r.woff2",
+      "bytes": 27564,
+      "sha256": "8a8f0e6becae2e34c91a7d6ae1a5dc23ad1ace16badc0ed514f6b92d20f21b5e"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-78-400-normal-Ciy80LJH.woff2",
+      "bytes": 37096,
+      "sha256": "f1b0994f0406bf6f01cd31ea312cbf2f7e114e224053f6040a57a3720066bbce"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-78-600-normal-BusMfsVJ.woff2",
+      "bytes": 37572,
+      "sha256": "5ef4ae3b3354e9907630a23c2c0cc5d837a03295c23720e1f1fb1fdd847e5410"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-79-400-normal-CAkm9YG8.woff2",
+      "bytes": 30736,
+      "sha256": "f08743b215770a2dc231e056d0128b8a5b607985e2aabbeb76a19a8d0df455ad"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-79-600-normal-DVfmjx1b.woff2",
+      "bytes": 31080,
+      "sha256": "ee7f8bd592fc0219fbd6da404d1ec80686092a66f314b46822a8df1a22f1ad5a"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-80-400-normal-2KipuDMA.woff2",
+      "bytes": 23408,
+      "sha256": "032133d339d581d98340adf3ee80873501ce838abfc0ad9b8d2e87d90cf2f273"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-80-600-normal-CDfycluH.woff2",
+      "bytes": 23864,
+      "sha256": "e96a0926949178e1b0b62f6ea3da2e33812044a96dc184bbbe58f3a954ecb0f8"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-81-400-normal-CtmR2MQs.woff2",
+      "bytes": 31920,
+      "sha256": "72b8d3706a36345da7281d52b8e1402646541a2a873059443a825e6ac21fe0c9"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-81-600-normal-a7j_jqcg.woff2",
+      "bytes": 32404,
+      "sha256": "e8aa0c142a6d6cf6076a1d7ea4270f1149e1a82d686d6a71a2106f8589505787"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-82-400-normal-BYIYywsb.woff2",
+      "bytes": 32600,
+      "sha256": "f2fd134835797badf5edb26ff2513507cf67827b0503b53493c4a07a3543acb1"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-82-600-normal-qWSV0sqg.woff2",
+      "bytes": 32988,
+      "sha256": "eefc15eee1dea3025be72e824722377a02bf2b65271bbea2914b2ebd3c24c06e"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-83-400-normal-B4MQ4cnu.woff2",
+      "bytes": 30896,
+      "sha256": "4e65935907a097807dcbc71ab80d0ac87ece0c60e09437c85e79546cc0e3c966"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-83-600-normal-CxNt5b9H.woff2",
+      "bytes": 31272,
+      "sha256": "0d60f49b555a97180bceb542bc297d2e0b0c558b0e2378cc029ac0b147d809e6"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-84-400-normal-Cm-NqSUF.woff2",
+      "bytes": 22548,
+      "sha256": "1402df11d4b72efc3d38950afb081a291f789972c6b50a61ac5e58f880b71a44"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-84-600-normal-C9alyfXE.woff2",
+      "bytes": 22872,
+      "sha256": "cff80f1f9f6dea13662678a5edab0fbc497da624fe5823ac11f49c5fd17a3d16"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-85-400-normal-D6KUxyVS.woff2",
+      "bytes": 21816,
+      "sha256": "5f82871e558477f3b479dad534993f2bc5b41aa99cf8bb867a2bbe7ccc3b5569"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-85-600-normal-Cia0LasY.woff2",
+      "bytes": 21984,
+      "sha256": "3101728641955d8194336be836be4648ba0886a47e354b1a8093a52771b34bb9"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-86-400-normal-Bz2KOH-v.woff2",
+      "bytes": 25288,
+      "sha256": "6db58b686996d0b7294fdb6c0de070a5655e3c1a7ed95f58931e9a365092fa92"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-86-600-normal-Btqlh5aX.woff2",
+      "bytes": 25468,
+      "sha256": "802cee1c13c21973c53232d0239327fe96be4940b92dc5cf0d2f55cbd5c75cd0"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-87-400-normal-Bvr1WGbA.woff2",
+      "bytes": 5460,
+      "sha256": "038988b9ce055fe20e1fb309fa28e21dd1667460940f492349f3aa3ff4ae37a0"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-87-600-normal-DV5DGk8Y.woff2",
+      "bytes": 5432,
+      "sha256": "f6f444f6e74c4147808f3e908f222cf7c2468549b2f793a8c1e2536009cdc6ae"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-88-400-normal-w_viLXV3.woff2",
+      "bytes": 6152,
+      "sha256": "2b9a72a0157f70b1e4b257d0aa13d701597c6ea375063fd3d07f24e4c37673b8"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-88-600-normal-DkXoJX-V.woff2",
+      "bytes": 6120,
+      "sha256": "5faa638a6735ac9a4ba8e21266227ffc4a120e0868b96eecd5fa3e376677c16a"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-89-400-normal-lCxVBzmS.woff2",
+      "bytes": 6992,
+      "sha256": "5bd78eaa1e1a17f42075daf692695bb13f9f246b56283ac1933d79d1f4a5b80f"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-89-600-normal-BDhAhJVX.woff2",
+      "bytes": 6940,
+      "sha256": "d26ebdce63dd0a31cbde7c841351b5f3cdbb147985a45e57456ab442af3bbbf8"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-90-400-normal-B4B7KpSz.woff2",
+      "bytes": 5952,
+      "sha256": "092b908aedd7b6519bde9089c1ac420741875099f8289c0f82d546f8324592e9"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-90-600-normal-DEC_HMBk.woff2",
+      "bytes": 5928,
+      "sha256": "f56f3d2ae62a89b11c313029f264838aa3f26dce39aacf196af2d851c16adedf"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-91-400-normal-qXnKBASq.woff2",
+      "bytes": 5900,
+      "sha256": "dce4d29c20d5c9c4c4ad04045deac4eeea687eb12712bccc752793afe4b65c18"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-91-600-normal-BmWFjXaT.woff2",
+      "bytes": 5860,
+      "sha256": "dfd4ea318b55a4b188b1c7415c1a8e1f28613fd555394aa979e7f8319c556ade"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-99-400-normal-CcCfmhcb.woff2",
+      "bytes": 6920,
+      "sha256": "648e7d3f5a03ba9f9b49804e474220dd155d31e1b2b5b3ee7bd4772717cf3bcf"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-99-600-normal-BU9QyKIb.woff2",
+      "bytes": 6880,
+      "sha256": "cfe9db1a38b549a5d0aa8c4d12772456825cfd006b45fa73dfd6c517c0b9374f"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-cyrillic-400-normal-E6O3Ay2Z.woff2",
+      "bytes": 8040,
+      "sha256": "22c78938835f757b4b1d2a99cde0fc731c206d5681eb98dd5199bfd600cd9fff"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-cyrillic-600-normal-C3MRdUTw.woff2",
+      "bytes": 8124,
+      "sha256": "42cc1b8b036b2d925152f5a4ef9657426616d6373b9bbf282e1de12f0f2c630b"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-latin-400-normal-Dbyzi_OP.woff2",
+      "bytes": 18616,
+      "sha256": "bdcea43c45c24598e317c0ee5b003c95ab9047b0541efb5b803e3da7c27877a9"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-latin-600-normal-Dsry-7AE.woff2",
+      "bytes": 18676,
+      "sha256": "5ec5a1f9810450b5d62da83df506a27d22fb017a94a42016a0853cd9a8c23847"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-latin-ext-400-normal-gIH_qXVp.woff2",
+      "bytes": 5724,
+      "sha256": "ff6d9a53e368c9cb7ef501c7c71bcbc00349c7eb0d7fad0d1ca806f8faa26c7e"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-latin-ext-600-normal-CKIGwhVt.woff2",
+      "bytes": 5744,
+      "sha256": "7b5befa8d430414f703d167b4ccb9795225aa88eb1beda44ebbec1355476790a"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-vietnamese-400-normal-BDvw8C8Z.woff2",
+      "bytes": 5956,
+      "sha256": "992ce1137e064f4ba4384533d84f0a07af2b7ed72e447f632be14cea07c63436"
+    },
+    {
+      "path": "apps/web/dist/assets/noto-serif-sc-vietnamese-600-normal-IATmd2p1.woff2",
+      "bytes": 5868,
+      "sha256": "ec9c5d54912928d9c2af96a0e51e07c41586d6f2a9f42d24685f91cc123de7ff"
+    },
+    {
+      "path": "apps/web/dist/assets/page-narrative-DrUvwi6b.js",
+      "bytes": 11312,
+      "sha256": "074aeed197f8d7e6e4ada37fe328d541b65a9f23fd6033ae614e1e95dfe0ddff"
+    },
+    {
+      "path": "apps/web/dist/assets/receipt-event-view-BWexJ4W2.js",
+      "bytes": 2465,
+      "sha256": "b1a9d9484427f61cfe0b862a5e742f2f60b12f2fc8f0fbfd6fb8467c42304abe"
+    },
+    {
+      "path": "apps/web/dist/assets/renderer-gpu-CTEd7Ofi.js",
+      "bytes": 821599,
+      "sha256": "061eb1764bc3ca8e31bbb94bb8e066719a64b28e6585ff10f95edf7a7e793ad1"
+    },
+    {
+      "path": "apps/web/dist/assets/use-cloud-game-session-_eivhn4T.js",
+      "bytes": 5223,
+      "sha256": "d42f9c7c22aae88f96af3c404376c40a88deabefde0f4bf25b65c119ad7ba63b"
+    },
+    {
+      "path": "apps/web/dist/assets/worldbook-CNnMbzqd.js",
+      "bytes": 220270,
+      "sha256": "0ac72e2e66e28c72cdfc0b2f5c287205f31099e28cd1ae9dac8134d24a8da074"
+    },
+    {
+      "path": "apps/web/dist/build-manifest.json",
+      "bytes": 291,
+      "sha256": "305f5c64418e54780431f887826670fe577d135461557a3f5594f89cbb238457"
+    },
+    {
+      "path": "apps/web/dist/compliance/beian-police.png",
+      "bytes": 1403,
+      "sha256": "8dfecad0dfcb3dc584f2c2447943eefb1fd65a058856eb0611e2c56ddc4c1fe1"
+    },
+    {
+      "path": "apps/web/dist/favicon.svg",
+      "bytes": 407,
+      "sha256": "8b68e4d0c46ca5429e755acf1630c0875ae7b4f4f1dc666cfe10f3d50099ccc3"
+    },
+    {
+      "path": "apps/web/dist/feedback/index.html",
+      "bytes": 4439,
+      "sha256": "c0a9dfb7efddf8353b5f25315aa03b28e6c268a405123d4b822f5b481c642ad4"
+    },
+    {
+      "path": "apps/web/dist/fonts/OFL-MaShanZheng.txt",
+      "bytes": 4396,
+      "sha256": "54107539e415cc21d97752b7b1738c3d152451863f65e2c4e51556d3ceab1ab9"
+    },
+    {
+      "path": "apps/web/dist/fonts/OFL-NotoSerifSC.txt",
+      "bytes": 4314,
+      "sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3"
+    },
+    {
+      "path": "apps/web/dist/fonts/ma-shan-zheng-brand.woff2",
+      "bytes": 9460,
+      "sha256": "e3fd0372cd63d9a1f4aa97f67e40dd8527b899b136e8f797d2d6d2bb59cd1257"
+    },
+    {
+      "path": "apps/web/dist/index.html",
+      "bytes": 895,
+      "sha256": "46c233643f74410d431a27b79f4883025f677e2c54d708bbc008f4f7e2be5373"
+    },
+    {
+      "path": "apps/web/dist/licenses/three.txt",
+      "bytes": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+    },
+    {
+      "path": "apps/web/dist/privacy/index.html",
+      "bytes": 10715,
+      "sha256": "4fec1115a505f7f080bcf7b74875db07ac2563cf2f3b6522bbfef070da23ee32"
+    },
+    {
+      "path": "apps/web/dist/privacy-rights/index.html",
+      "bytes": 7962,
+      "sha256": "50e0daf9bb4ef3697ce41086051d035fedaca2a0f646ce3919805eb651dd87d2"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/asset-manifest.json",
+      "bytes": 212750,
+      "sha256": "9a22260e41098c06c7a65678e1ca77f8447014cb0c68a1a3e9e277de7f14c768"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/artifact_binding_rope.webp",
+      "bytes": 108722,
+      "sha256": "c145ea266adc6f826c3e36b0236a300fa3fb24ba7e4ae1ddcca36b4a65ae268f"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/artifact_five_poison_vessel.webp",
+      "bytes": 95220,
+      "sha256": "db79b256c5a3089a072d413209253efb604e5571b377f4e54447b1b475b9443e"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/artifact_haotian_sword_token.webp",
+      "bytes": 64724,
+      "sha256": "a0967ec9d4b06ceb6f0d5cb61bf90803426f80ac1cc06d812ad10c833b1f2b1b"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/artifact_ice_marrow_vial.webp",
+      "bytes": 95894,
+      "sha256": "69291188429b47dc69d6d380d061e710ef640566ce7d93aba78659a4df84f872"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/artifact_message_mirror.webp",
+      "bytes": 72420,
+      "sha256": "2c5adeed11931135bbe7977a9af42477ce4732ce68ef026417c064f52b19931c"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/artifact_mountain_river_fan.webp",
+      "bytes": 84954,
+      "sha256": "316e21e98a381c1f63830aa164f0f157dc1d0617af59afc50cba175022d899ca"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/artifact_protective_mirror.webp",
+      "bytes": 81614,
+      "sha256": "64b9067c07152e8f76bd2ccae43825e1285c341c7888c44c07b80491b88fd37b"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/artifact_purple_gold_gourd.webp",
+      "bytes": 98458,
+      "sha256": "c61a7c613c5711abc42486bf9b4104de420ceb8ea691a7f01f5a1394733f9257"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/artifact_sacred_fire_token.webp",
+      "bytes": 79784,
+      "sha256": "f69e31de5c242ae6c2438a813be8b4af2b11a12c45bff45c4c41cc1efdcee313"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/artifact_wind_boat.webp",
+      "bytes": 78216,
+      "sha256": "f4331ccbbb4f10066fe0b7462aad7179814caa604d45e732bd5079119bff04a1"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/atmosphere_autumn_red_leaf_road.webp",
+      "bytes": 293736,
+      "sha256": "722d0658f6dd929a1dcfff1dfc213e35dcaee1ca10be8bc991af541ffd6795fb"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/atmosphere_dawn_cloud_sea.webp",
+      "bytes": 111854,
+      "sha256": "e62939c4d1bd9194d5dac90bf83e6b5466711c70304aa444263a91283ad79c7c"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/atmosphere_misty_forest.webp",
+      "bytes": 132244,
+      "sha256": "0cb24e81d6c0565dc7f65d97e6db50ae68e8dd877cdadc1fc5266e804b1d9105"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/atmosphere_moonlit_snow_gate.webp",
+      "bytes": 120900,
+      "sha256": "de316da5f0b1e5380a27bad1cc7f13b036fd1011ede9bf30671dc079fcbb42f8"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/atmosphere_spring_rain_ferry.webp",
+      "bytes": 133734,
+      "sha256": "6bd9ee95c07ea56366b40f624ad090f7cfc89f93e60ee2b68d17675fff0d6700"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/atmosphere_stormy_night_temple.webp",
+      "bytes": 156526,
+      "sha256": "435663ab2e1149115676b931303a8dbbfecfc56ecd72eb1f9f3e3a9ea0195ae2"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/battle_beast_clash.webp",
+      "bytes": 306216,
+      "sha256": "5dbd668d37c37dd38629c6424a2531365b7850051f00b31985f7f9f77c6b0d18"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/battle_flying_sword_travel.webp",
+      "bytes": 156516,
+      "sha256": "c956d5cda9e1a425fddf53535c26718d8fd0196928a5176dc07cdde29711a68b"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/battle_spell_exchange.webp",
+      "bytes": 163624,
+      "sha256": "a92460a9d5f7d41904eab4d80f26eb396bd3999de647002f65bcd1ce29409926"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/battle_sword_duel.webp",
+      "bytes": 151304,
+      "sha256": "8bff31b84fce3651c9150548f9808c041f21ee09397985ac345d301b4a12c33a"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/brand_calligraphy.webp",
+      "bytes": 46972,
+      "sha256": "a5c65ab80697e06d641f273497f06a53d5aafcbdbcff3dd3b7f49c766e2e70ad"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/brand_plum.webp",
+      "bytes": 29070,
+      "sha256": "89a0f355b80e891e6d3e4b498f258b3765859b4542456752e0becc8d71f42186"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/brand_scroll.webp",
+      "bytes": 119636,
+      "sha256": "723b7cdf5573e5422d212511dc586125ad44eabdeb1478ddd584a1724e707882"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/brand_seal.webp",
+      "bytes": 58160,
+      "sha256": "889af11082fc294a10a41e507728d27101d06fbf2897d7ffbc3ff8a7eeb2d357"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/character_aged_wanderer.webp",
+      "bytes": 247526,
+      "sha256": "d9ca5223a8c13da17e8e584a1b4f5469dce8cdc28c4fd8022e5d72d4dbbeadfe"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/character_black_robed_heretic.webp",
+      "bytes": 192260,
+      "sha256": "5cd373c2212c0636d335042820c24857cbe1535f54d0f39bcb7bb940f0d40339"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/character_brocade_merchant.webp",
+      "bytes": 234660,
+      "sha256": "c8ae053343bf49b052bf3e60b2190626155f5307c815cc7c2ddc688500cca496"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/character_dan_room_cultivator.webp",
+      "bytes": 178476,
+      "sha256": "67180b68ea81c84ec6a99c5041bbec69a7c036fd468d9a52c2050451ffbe2f58"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/character_icefield_messenger.webp",
+      "bytes": 147490,
+      "sha256": "60045a354ae9336b15b2702276601d5ddcbac70422950eb009ad62d3cbd0a54e"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/character_miaojiang_gu_master.webp",
+      "bytes": 182994,
+      "sha256": "6f5cffff11de6945dde74cc6bdfdba11d3d5bd273c76e8adf3c42bf67e5d2d29"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/character_wandering_monk.webp",
+      "bytes": 91920,
+      "sha256": "d1788c9dfe8ddda06504e57780bd386e0cb23eb98ed123b5610fad147dfdc6d1"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/character_white_robed_sword_cultivator.webp",
+      "bytes": 71424,
+      "sha256": "03d27207626708801d2e33b37435e1ede0dd0b817548fbd9253f83f9d3b8b217"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/character_wilderness_hunter.webp",
+      "bytes": 206722,
+      "sha256": "5281f835c8755bbf7669eb8ad451dc839e91be2ee2c86a9f19e70c266277b7ea"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/character_yanshi_craftsman.webp",
+      "bytes": 245536,
+      "sha256": "b8da8ab7a02dad98ef88038e66798440f666cf1437772eda3285218c62390800"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/faction_beijing_lianmeng.webp",
+      "bytes": 171868,
+      "sha256": "611931dafe0077e310caff0a3f4261b11efc1c867e2b4459cf1b3ba1aa460b78"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/faction_bingshen_gong.webp",
+      "bytes": 160084,
+      "sha256": "48633850cd8ea558a90027e8d476d59d0295eb9ab2f00a6c688e7cef27794727"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/faction_daguangming_si.webp",
+      "bytes": 189380,
+      "sha256": "d0dfb5d511932413c4d06369269e1e04409065ee5f8853943bcd6053d9b86b66"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/faction_fuhai_zong.webp",
+      "bytes": 252828,
+      "sha256": "465d8a4339d51d4f16ce08907162758abb905024ba748d462d99aa62b7a40cc5"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/faction_haotian_jianzong.webp",
+      "bytes": 279026,
+      "sha256": "3b160fff011afe2c517385b815233f0d148495ecc9a200d464b17b35f041c07e"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/faction_jingang_buhai_gu.webp",
+      "bytes": 213542,
+      "sha256": "9c7a236c86b2b355650a37315d7da41bb545216c8a707a17a91243013fa76207"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/faction_jixia_xuegong.webp",
+      "bytes": 261968,
+      "sha256": "8b620bac4a79ffcdf18a44c57cc6610c14bd11504ab317bd7905ebe58a5e3e50"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/faction_shenghuo_jiao.webp",
+      "bytes": 226108,
+      "sha256": "abb77e08d4b11aa9a9af63507a1dae672a7235b39acd909ff7bfcba21c157e4c"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/faction_sihai_shanghui.webp",
+      "bytes": 285758,
+      "sha256": "400575f8a811e8474fe02e81630d726733d725ecd1e9d6e2de2153ae8cbf9cd4"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/faction_tiangong_ge.webp",
+      "bytes": 238586,
+      "sha256": "4793dc91097e6261f2ce0b99ce814655841490824c2004d66a946fc73d7ad5b4"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/faction_tingchao_ge.webp",
+      "bytes": 138544,
+      "sha256": "aa0c1a9bfdebd2a7b3e6d1d4b0c14555dc1df2e9a36152f48b13e9b6753224b9"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/faction_wanshou_shanzhuang.webp",
+      "bytes": 271942,
+      "sha256": "4ca7b3d479dcb4956e1499beaa992e3a54aa9ad64d46f4c40efa180f21d9d08f"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/faction_wudu_shenjiao.webp",
+      "bytes": 255838,
+      "sha256": "90afdb76374474de2fef31204a43b8c20123f5ce876a2a5f78bc0a02204ffc17"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/faction_yanshi_fu.webp",
+      "bytes": 286868,
+      "sha256": "7567182c58231d0738e59a9bdd464be9b47cb0316f1bea2fc9a84e32f9ce481b"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/faction_yantian_zong.webp",
+      "bytes": 224896,
+      "sha256": "d8233f1d59b23603e3feeefa253d32efe85e346d7183f08cdbee1d762b31fd42"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/faction_yuqing_ge.webp",
+      "bytes": 251242,
+      "sha256": "b3ce14f9e83f7c70eae400f7aa519438bf22c3905a3780041a4d85725d344363"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/region_beijing_shuanghan.webp",
+      "bytes": 171818,
+      "sha256": "d80f297c67636b73611f95f8af1ea9b592abebd51e9fd46a84055d1dc25704db"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/region_donghan_longyin.webp",
+      "bytes": 262610,
+      "sha256": "798338dfb58aaf83acc99e48e45373a9c289dc4545d265e1300f1814b2ecf2ae"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/region_honghuang_yaolin.webp",
+      "bytes": 234962,
+      "sha256": "330d9632e41e9fada911b9fe19333264daee7a52fea8cfc488dfa953eae74b42"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/region_nanjiang_wangu.webp",
+      "bytes": 243476,
+      "sha256": "986a9f4031ad3e752ead9ec0a4826ab2b8f6740130def20ce1fa79e99f085ec1"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/region_xihuang_fentian.webp",
+      "bytes": 175606,
+      "sha256": "39f90a9a4a79ee59f4d5881d6699afaef84141d5bbdd3ca1008294e7dad3df16"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/region_zhongzhou_tianshu.webp",
+      "bytes": 199112,
+      "sha256": "05054780d659deeba7fb4237e687dc58922e4d09fe7f49a0d3641dc1953ebad2"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/system_cultivation_realm_core.webp",
+      "bytes": 148348,
+      "sha256": "3a8e99f4c8ecaac25cecba15cf5a889dcd30a32592a74420b523f96c4efc6afc"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/system_cultivation_realm_nascent.webp",
+      "bytes": 154818,
+      "sha256": "40764eec881de8e15ddd056b08be646d312c51b8b0856d054b92788557d4b7ac"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/system_cultivation_realm_tribulation.webp",
+      "bytes": 104730,
+      "sha256": "60c4e1c1000f7b3c0126e11d8f70c036b40c799111ed3f923fa8a5c69bb12f2d"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/system_cultivation_schools.webp",
+      "bytes": 185374,
+      "sha256": "3b672e3d7ef4447ccda981b648eb578058d773108709196640654c0404bece03"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/system_economy.webp",
+      "bytes": 116810,
+      "sha256": "8f7d76b16fbe03e24122e2f4f3f02739655f378c94cd00b7b7c83919e7ae3f35"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/system_foundations.webp",
+      "bytes": 98932,
+      "sha256": "61eaad4a6412edc09204681e329c8106a3c3bc732bdddafbc86e347e0d84bcf0"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/system_heterodox_cultivation.webp",
+      "bytes": 138244,
+      "sha256": "34c1b11e69203b2eaf62aa3a1c1d34b94babcc57a289987ddb0c64d72cd10d0b"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/system_prices.webp",
+      "bytes": 150918,
+      "sha256": "f06651f89fc4e853458f6c96c95e09cbfce643977d84ddf377e193ae18b1b9b5"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/system_realm_faction_tiers.webp",
+      "bytes": 156962,
+      "sha256": "524e73afd939e13ecd5326d4235fef56f290cb74eaa471809fbcf71da9e624c0"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/system_resource_grade.webp",
+      "bytes": 132258,
+      "sha256": "ca3a396f2cd7395a2ab8e0bdbed76b79214b0ecdc45a0e0db7359a531ae0b4c1"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/system_spirit_beasts.webp",
+      "bytes": 174606,
+      "sha256": "76bb1b3e4fae9f47a7418d42582c5dbc58f66f3b2a3db5ca3a6b12f291d6de00"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/system_spirit_beasts_feral.webp",
+      "bytes": 189834,
+      "sha256": "a257a66be3701257a2e65e537f9922fee4687656aa23fd97308906612c9b97bd"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/system_spiritual_root.webp",
+      "bytes": 139592,
+      "sha256": "16acf62314f6dbbdcce79571f5890aa50a724ed84d53f7f600addae6a5801512"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/system_technique_grade.webp",
+      "bytes": 133300,
+      "sha256": "56ee1d7adfc40a2985ba336f0c6fe76b2e1ceea4e63b68110f354dab4f850f0a"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/texture_day-paper.webp",
+      "bytes": 71492,
+      "sha256": "3df403d0a7ef2280f6bd4f0bac4fdf4597b8962e4f92670847cea31990664270"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/texture_mist-mountains.webp",
+      "bytes": 77124,
+      "sha256": "357a0ddfa130270527050ee199dd5778fee3495b6ab6a44cc6df673da6754018"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/texture_night-ink.webp",
+      "bytes": 29934,
+      "sha256": "ab3e7e6e60ef2275650bf3801125461fa3b12a5589d17ed0e05a4ea068b5e9ac"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/atlas/world_jiuxiao.webp",
+      "bytes": 273654,
+      "sha256": "0f057c420a9bf676881dd3f872318c7274ab1de3b82c81dc0855f8e0e26bbdbf"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/battle-anomaly.desktop.webp",
+      "bytes": 336998,
+      "sha256": "c5e4637e289a19c08418a1ded5b6379a6a19004cb4fe385711bd7a97f76e5d42"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/battle-anomaly.mobile.webp",
+      "bytes": 460912,
+      "sha256": "42ed64262436ecc1e2e80190dca316c34a3b978dc23f6d28e2923f98468bfd62"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/mountain-gate.desktop.webp",
+      "bytes": 221160,
+      "sha256": "6c62315aea5f311dc3720dc851a759c4f0a7ca5e4bb4bca328975f59c90eaae3"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/mountain-gate.loop.mp4",
+      "bytes": 767045,
+      "sha256": "57ecbce06de0d7b18346a7f9a002a8ffb29d1b636937fcd07458e60120bc25df"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/mountain-gate.mobile.webp",
+      "bytes": 333912,
+      "sha256": "7f3c3aad3ed8e9bbbc40a4756e1f8316db030dec3bd3bcc1c95b2931945bb809"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/sect-town.desktop.webp",
+      "bytes": 227126,
+      "sha256": "0560253b7f37621d8dd73a8c70635277abe8fb9f7d485f5e2826869874354918"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/sect-town.mobile.webp",
+      "bytes": 355158,
+      "sha256": "8bd1a0654e4b2539ba6ae3b0555f861b5c4b7b40b8845e13834ad52cc1382e05"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/wilderness.desktop.webp",
+      "bytes": 179678,
+      "sha256": "280640c74798b99aff615a4c7d0bc1ba1034c3f8e8e98fa118dbacf261103086"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/wilderness.loop.mp4",
+      "bytes": 740063,
+      "sha256": "bbb32f59175531f84c66be76e8c25d3e203c9dc1d42a1b58924485848936f74f"
+    },
+    {
+      "path": "apps/web/dist/scenes/candidate/wilderness.mobile.webp",
+      "bytes": 330988,
+      "sha256": "6f63a8cece4c580d93d2dea883a61eca1380a96fb60aa1ad0e817e631792edca"
+    },
+    {
+      "path": "apps/web/dist/scenes/gate-moonlight-mobile.webp",
+      "bytes": 253256,
+      "sha256": "df13f22978a4c79d3d18217118e4b1e1c0d8eeead73e5f04340bba02a4d47366"
+    },
+    {
+      "path": "apps/web/dist/scenes/gate-moonlight.webp",
+      "bytes": 230156,
+      "sha256": "9004151d62af4c9ae4cc293c5708ee71ec4be772e1cbd93b5ad407293469265b"
+    },
+    {
+      "path": "apps/web/dist/terms/index.html",
+      "bytes": 7167,
+      "sha256": "749499475291982ebbda55349ca274f66faae23082f14cfff3925027f6ae364f"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/approach.albedo.webp",
+      "bytes": 72580,
+      "sha256": "c331296f06fe0fb8d7339c797431406d7ea32d26b70c7f3f3af64a0928e2fe48"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/approach.camera.json",
+      "bytes": 302,
+      "sha256": "33a79980fffd902145e0ed7a4d64a798a7c28b2dec7e8e829b4932d0c8f45a7f"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/approach.cenjiu.webp",
+      "bytes": 4774,
+      "sha256": "fc8f88911b511a082992901ec54e57151f7f7ebadd40c3ac97893b7a6fe441cd"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/approach.depth.png",
+      "bytes": 49198,
+      "sha256": "32899250d356413c9b78f79fb8755751924d7f211a77268f50355dce34ac0b65"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/approach.flock.webp",
+      "bytes": 5540,
+      "sha256": "d936eaa5763d935dda773aa95ae63312c849f107aa6555aa2c3f36981694a757"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/approach.light-0300.webp",
+      "bytes": 45862,
+      "sha256": "1702390a5357d889414e76aa0ee122142648e459fdeb2872658f9fffa74ebb71"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/approach.light-0350.webp",
+      "bytes": 45162,
+      "sha256": "912b7d5e6f664fb113276906d70c31540587fee4b9a1a81f798553cc82f67ec5"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/approach.light-0570.webp",
+      "bytes": 47200,
+      "sha256": "8ffd8907de7fd1bddc3beab12bb5550c0d13096dac2255d65bb66241e91175ac"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/approach.light-0840.webp",
+      "bytes": 50880,
+      "sha256": "a2cca12512a8d90e91501f25ae794f1f48d0d69241ed42c7ff7d5e838c5e2b83"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/approach.light-1010.webp",
+      "bytes": 51264,
+      "sha256": "54755b24de1774132a7efdb24969be841ad94bedddcceb200ddb899af47a84bf"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/approach.light-1055.webp",
+      "bytes": 21682,
+      "sha256": "872678caf1e1eb368e0ca5e71c6c8e1dc559be9db1b2cb4e2ad9355911836e39"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/approach.light-1170.webp",
+      "bytes": 19500,
+      "sha256": "5c63343e9c39ac4379bc7bd741351e17749ef2355579645bb7aceb2d1d56ee0e"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/approach.mask.png",
+      "bytes": 17359,
+      "sha256": "61fcd957f7d88556b1896fc0b22617eefba29f9b1645d8103e7018701595ac67"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/approach.normal.png",
+      "bytes": 362493,
+      "sha256": "52f47c6133f61f42627060e8f7c49809f76a8d02716e0398a3bd12718358ef7b"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/approach.webp",
+      "bytes": 141692,
+      "sha256": "9fd7e074d5dc634fc794c18c91d84e8195aa099cd2c204cb6efb11100a0d7334"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/cenjiu-portrait.webp",
+      "bytes": 51380,
+      "sha256": "88cf5a194430d3a1cef056098c76a97d522b4bf042d08ff7c5a5e3a1415a0a15"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/detail.albedo.webp",
+      "bytes": 27390,
+      "sha256": "ef0ad9bb31143ec60812a71768c74a9c4265bc83e74a185140eacbf81832efda"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/detail.camera.json",
+      "bytes": 248,
+      "sha256": "43e099601f56b85cf1702758274f1deb6c69a9906b3c4c1fb4ff289ad56bfe5e"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/detail.cenjiu.webp",
+      "bytes": 4822,
+      "sha256": "b7318b0a9252af4c3bd9f26e3d82d90318ad9f7f7f77b2070556a2ad7df407e2"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/detail.depth.png",
+      "bytes": 7409,
+      "sha256": "bcfc1142ee5df0372bac10081c4bf70981bf80be6d440051c530d4743f102bd7"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/detail.flock.webp",
+      "bytes": 1922,
+      "sha256": "4de023bdbbe1b4f15021dac5bc37436493490e35e3a3f6f5676da1fe8469ec6e"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/detail.light-0300.webp",
+      "bytes": 17464,
+      "sha256": "5978dedd2937663be007bfa21457644ef0b151fc8aadf9da0bfce7c73088524f"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/detail.light-0350.webp",
+      "bytes": 19338,
+      "sha256": "c9e94d5ef1c838d47bcb0ae7daad5322692737554aab53e13b3846d6646f4568"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/detail.light-0570.webp",
+      "bytes": 29308,
+      "sha256": "7677eabc6696b4954e1ffd880addd098a3eb8a0962f40d21ce1f68c2aa5eb190"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/detail.light-0840.webp",
+      "bytes": 30920,
+      "sha256": "09f524f3383d052b098c65b0e23b16e99599e7e190b61b1eed9f4fbeffe8e43e"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/detail.light-1010.webp",
+      "bytes": 18694,
+      "sha256": "d569862e7860e4819e2b865248b960a3f78f477cf7c9ce489f03b89323b43b69"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/detail.light-1055.webp",
+      "bytes": 3286,
+      "sha256": "aab0041ab77efd748ae8770494e73e0d67f6f8b3256a156f1a1c02cd8694e593"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/detail.light-1170.webp",
+      "bytes": 1866,
+      "sha256": "c5ddabc766211006d1252180bc17706b990f29bed0e123d310ce515db1694415"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/detail.mask.png",
+      "bytes": 1185,
+      "sha256": "bd11583f770ef0a2e4100b30f2a736a8f5c06e073230a6b7d89ee51da8e5d86b"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/detail.normal.png",
+      "bytes": 327444,
+      "sha256": "b211543b1fe7f8364713324410ff66ebe54c4f32c33193dfc746677768031fc3"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/detail.webp",
+      "bytes": 50430,
+      "sha256": "a1399a845556bf96d878ab0fc8223b9e4881722c95eafcf62ac568902ff4a84c"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/interaction.albedo.webp",
+      "bytes": 35354,
+      "sha256": "d62ed375af4e7523dc0960b649b501a248f93a688f8d8229b364d75b40f81c72"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/interaction.camera.json",
+      "bytes": 301,
+      "sha256": "dc6ca6745c567a8c18b6e51369818ab4b6626c768d0c0cc1bb47691052d15e8f"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/interaction.cenjiu.webp",
+      "bytes": 7892,
+      "sha256": "0f765bc3f6661fe4ab6c5afc27be7928f5dc81727a0649df24c0f2b15687f5f8"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/interaction.depth.png",
+      "bytes": 30239,
+      "sha256": "06a35fc5b93b12eec2357eebd8f7ca6e8dcafcd8de5c41d4520f30c89eef7359"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/interaction.flock.webp",
+      "bytes": 5468,
+      "sha256": "2ad542797c323569ec0466605eaf138f92f0f97318f17cc9922be681dbf38160"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/interaction.light-0300.webp",
+      "bytes": 35324,
+      "sha256": "5908f2e07d57a9012b9823fd2ed26db8bc1e072b4676ebe3a8ca460a3cb9f354"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/interaction.light-0350.webp",
+      "bytes": 32800,
+      "sha256": "35c4d4c5c7d93b575ff29449cd32d0d6df4d5ae6aa5e96f279a618d93d29706d"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/interaction.light-0570.webp",
+      "bytes": 29758,
+      "sha256": "791b5a7d637399529044218cb437a453fe1d24493c244be7920991d4b106dac8"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/interaction.light-0840.webp",
+      "bytes": 29746,
+      "sha256": "b9529f830d0bbb79b215377aa0370219174bae4139d86439d6fc63b8b80db11f"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/interaction.light-1010.webp",
+      "bytes": 28556,
+      "sha256": "47434123d862465279357f6cea2b5bf4b250a388a23725a5013564ceb47340b2"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/interaction.light-1055.webp",
+      "bytes": 11040,
+      "sha256": "9ca733b6fe5f6c77b8200759857720e2bfe36f421848c88d66f74dd424b7b523"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/interaction.light-1170.webp",
+      "bytes": 8900,
+      "sha256": "ed9c1731d93f164cf487d50d7b71522f728bb5c9b5e53a0518272c2659dddbfd"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/interaction.mask.png",
+      "bytes": 6815,
+      "sha256": "21e4c28a98f679217ac25d2f1638fda45e4bb4fe61bd6ad10301c9d74e439792"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/interaction.normal.png",
+      "bytes": 313679,
+      "sha256": "c77702450ae98bcc860b8d454f387b362983ba1f030803d5c4d6207d48954a5d"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/interaction.webp",
+      "bytes": 112272,
+      "sha256": "eb64f3c100c9b40203e55b582f1cbfdcfbc3aba3ce7ca76f528a427b13a1a86a"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/wide.albedo.webp",
+      "bytes": 37680,
+      "sha256": "dfacd8b4a181451671169e5be7d1a5b34d803542b972deaa1471dee00956e435"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/wide.camera.json",
+      "bytes": 356,
+      "sha256": "42894687391c786b1e114df1b8842df025f83206277b941fd376c96668226264"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/wide.cenjiu.webp",
+      "bytes": 3026,
+      "sha256": "7adbda89821697ca43a068a6bc7facba1fb25cf7802f8a10b09ee9d7b1413cf4"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/wide.depth.png",
+      "bytes": 17123,
+      "sha256": "624512365b02baa1b4eb96a2dff33e8ca3a319313ce55852c11b80bae69709f9"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/wide.flock.webp",
+      "bytes": 4528,
+      "sha256": "e75d3b02459e0bc370aa7f452ab7b75fbb331b1fb6ccc19cb7e7f26f27c6fd3f"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/wide.light-0300.webp",
+      "bytes": 27610,
+      "sha256": "ab842ea778d798a3c2d51454da1c4720cef2a3b7ad5b2a9e68e98735913d76d6"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/wide.light-0350.webp",
+      "bytes": 27352,
+      "sha256": "b375fbcf54f4df6c4900cc09b0f5d2de9b0b1fc5077384119430164dab36f0b8"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/wide.light-0570.webp",
+      "bytes": 28430,
+      "sha256": "67a02a885a79a4a90695454790bfa8594350d58b21ad5a9f2ef6db3af70ffc78"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/wide.light-0840.webp",
+      "bytes": 29418,
+      "sha256": "c3ad5ebf7268d38c30157793a8e83823aec807869ed212a739441b0c0af639e8"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/wide.light-1010.webp",
+      "bytes": 27778,
+      "sha256": "7045f0c0613816796dd3e37d32c7a4ec76bf06993e57bc9b2f1dd6962e97db03"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/wide.light-1055.webp",
+      "bytes": 6814,
+      "sha256": "46e96fe1e24fbd5a1f9a2605c06816f6869451399a618ee6fa710c29dc70a0f3"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/wide.light-1170.webp",
+      "bytes": 4788,
+      "sha256": "f3935f0bd97986999f74f376c98e85c5a1f9edd72ef6168bc013f970ab37ba78"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/wide.mask.png",
+      "bytes": 7280,
+      "sha256": "e877f838c8f5b070a97611f6632adc32f1e0f26ab62ca54a9b55ef3ced3b469d"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/wide.normal.png",
+      "bytes": 301858,
+      "sha256": "a5d6a2f303a7e2a50971075725735aaee541e646628765011cd46244034663f5"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu/wide.webp",
+      "bytes": 99900,
+      "sha256": "d21ccd0f794ad8dcb71fe7dc9bc2cb36c1c8c0bf546d2f7e3bbf901f916a3d93"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/approach.albedo.webp",
+      "bytes": 73110,
+      "sha256": "b5b0ef196fa88723adfbc6253a62163ce0a944e1d62973d86da4ff90361c1824"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/approach.camera.json",
+      "bytes": 302,
+      "sha256": "33a79980fffd902145e0ed7a4d64a798a7c28b2dec7e8e829b4932d0c8f45a7f"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/approach.depth.png",
+      "bytes": 49841,
+      "sha256": "8f00e48257ca23f4d5cc837f15977e6e01efcfecef485e8b3730ad06811c88ec"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/approach.light-0300.webp",
+      "bytes": 45920,
+      "sha256": "0b91d5705464b43e9f72ad0e0cad1ddc7b20241f918542bc672731979b7e2ad0"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/approach.light-0350.webp",
+      "bytes": 44958,
+      "sha256": "ff66cf7ace7a946b723824dc21b76bf76e86257018d37f2485c3e713dbd6228f"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/approach.light-0570.webp",
+      "bytes": 46416,
+      "sha256": "c21e8a481caed0b2fea9d3f91e5c74ba3d47c47290a52942e0128af98e299e29"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/approach.light-0840.webp",
+      "bytes": 50050,
+      "sha256": "07334ea5f00b53bcaffd03e89d1aa4f29f0739c9e7cc56093fd7b6e2c623c901"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/approach.light-1010.webp",
+      "bytes": 50752,
+      "sha256": "2d48c7de5cd965ccd8428bf62d70d3559efa28dcdd02463d097fda6e7bb1f7b4"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/approach.light-1055.webp",
+      "bytes": 24142,
+      "sha256": "0ed965541f9a56d7499c68917484c603fafe636b2278c1fa66f991ab3df27e2c"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/approach.light-1170.webp",
+      "bytes": 21926,
+      "sha256": "2c60d76f3a988cbbfe323ee8bbd0dcc609094499b7692b489425de3b34abb9d1"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/approach.mask.png",
+      "bytes": 16428,
+      "sha256": "14ce8c43c6efbe367211866775fda97d4cebf991083d47547ce3c355cca7e8f1"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/approach.normal.png",
+      "bytes": 362797,
+      "sha256": "94665392e37c402397741f8146cfe5d6f46e43d6352090112c3803a634bbb843"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/approach.webp",
+      "bytes": 140990,
+      "sha256": "bce1a59e7d4dccdfb4c53547dfa1c5a2a8be32972a4afd304439f12991a5ce8f"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/detail.albedo.webp",
+      "bytes": 27332,
+      "sha256": "19dfa7f40f6cd5e91da46b81336efc81019bd160a2d19cbe9b60478dcf7732f7"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/detail.camera.json",
+      "bytes": 248,
+      "sha256": "43e099601f56b85cf1702758274f1deb6c69a9906b3c4c1fb4ff289ad56bfe5e"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/detail.depth.png",
+      "bytes": 7409,
+      "sha256": "bcfc1142ee5df0372bac10081c4bf70981bf80be6d440051c530d4743f102bd7"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/detail.light-0300.webp",
+      "bytes": 17434,
+      "sha256": "9f9dd29764922655ba9913d68c027dc72ae447684e5a37348a5c37fb5e35927c"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/detail.light-0350.webp",
+      "bytes": 19474,
+      "sha256": "a691a002031195e06187bee50a53405378e5471a082f0a2039060e57153837ea"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/detail.light-0570.webp",
+      "bytes": 29158,
+      "sha256": "1294f3805e3ca1ee84000a55f01c06b70dead2f91d6abc634723aef08a254204"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/detail.light-0840.webp",
+      "bytes": 30950,
+      "sha256": "999e48a1bd1afee25fb30846c55218e9289b6905622e04ba6f84304f55bf5d38"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/detail.light-1010.webp",
+      "bytes": 18696,
+      "sha256": "7883dc7d5ec69a259f79eeabd03fdaf6406368af02fc1c0d4bcbbccc82c884d0"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/detail.light-1055.webp",
+      "bytes": 3290,
+      "sha256": "a06c8cf2643f4d40fc11c2fed12281bcfeec5fc4741a53914bfa68430c418e2e"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/detail.light-1170.webp",
+      "bytes": 1862,
+      "sha256": "2e74c615afa2bee9af2d25362c8d3a3bee8e2193e2e77616ac9d15ab63c1cf7a"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/detail.mask.png",
+      "bytes": 1185,
+      "sha256": "bd11583f770ef0a2e4100b30f2a736a8f5c06e073230a6b7d89ee51da8e5d86b"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/detail.normal.png",
+      "bytes": 328208,
+      "sha256": "08196555814a71588c15ea3ca9fa0897161ffba7462fdda9353d5882a53df689"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/detail.webp",
+      "bytes": 49922,
+      "sha256": "e24aad3766a578725d7927f77754481657d8e3187e1ed0bf300b51523d5214b9"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/interaction.albedo.webp",
+      "bytes": 38222,
+      "sha256": "95d20def62dd70b0864e2874b97d4b9adb97bd91c4402a715c06c9fe236fdab0"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/interaction.camera.json",
+      "bytes": 301,
+      "sha256": "dc6ca6745c567a8c18b6e51369818ab4b6626c768d0c0cc1bb47691052d15e8f"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/interaction.depth.png",
+      "bytes": 30353,
+      "sha256": "6fe5a68d50e26010dd3e34d824242345259b7d7008e6d65d625e93d9331eeb43"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/interaction.light-0300.webp",
+      "bytes": 37730,
+      "sha256": "53b57a3d4e3d010121c0879df9d5c6dd751be56ffd2064bf5679b98559c5d12c"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/interaction.light-0350.webp",
+      "bytes": 36420,
+      "sha256": "111f0b85dbd0c3666543055b98ec3940d3dc9ad00bd45804dfa526d58d12032c"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/interaction.light-0570.webp",
+      "bytes": 31614,
+      "sha256": "2b072b332bab19259f6a48711a0e19e2ed619ce849bde91438081518aef96b2e"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/interaction.light-0840.webp",
+      "bytes": 31054,
+      "sha256": "b71136522969509d0872a5b5c93e819d2d7aa21c91e60a3681c0fb72b5005fe8"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/interaction.light-1010.webp",
+      "bytes": 31872,
+      "sha256": "47f94e2f00866ec556630721f3b6db9c66ede0e3f545c15fc4511bac2edf807e"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/interaction.light-1055.webp",
+      "bytes": 11656,
+      "sha256": "4daa14b4909f3e05b42019038c205d6d2c172b8db6e1670ef246c53c37f11cbe"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/interaction.light-1170.webp",
+      "bytes": 9342,
+      "sha256": "92d237eef5a49278048bc418784a976d005104b5785ddbc6280dde2b5baf49f9"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/interaction.mask.png",
+      "bytes": 6754,
+      "sha256": "7a46b2704e621f680a2209b304cbf88618285870960263fe48f185a1089a2f93"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/interaction.normal.png",
+      "bytes": 315565,
+      "sha256": "a60e26a5036504d322bbcfa436207bec9fc77f56a7f4ceb717b732905c6742d0"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/interaction.webp",
+      "bytes": 116730,
+      "sha256": "1ec5a496145d5a033af10e94f3f75a5b86ef6106f8b15aa86a97b6b2d5933b17"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/wide.albedo.webp",
+      "bytes": 38096,
+      "sha256": "45f6a39df803634b1efdc5a6edecfd0e1a74a279fa71c074f502d0c4d8b6c057"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/wide.camera.json",
+      "bytes": 356,
+      "sha256": "42894687391c786b1e114df1b8842df025f83206277b941fd376c96668226264"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/wide.depth.png",
+      "bytes": 17114,
+      "sha256": "71c61ba6b9588c54691da4679a3ff6167fad44c447cb0b1336734540bd95c6b7"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/wide.light-0300.webp",
+      "bytes": 28226,
+      "sha256": "7a5c84e857b30804a2085da0b7313467f9d4b5bc8c6f952058bd73eb117407ad"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/wide.light-0350.webp",
+      "bytes": 26938,
+      "sha256": "fa7647a150eeaeae96082537e3e6fa2fe4dc2155bd02f65a00d9aa180054741e"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/wide.light-0570.webp",
+      "bytes": 28296,
+      "sha256": "6e66e6bca09a603f2d28b45318b72e38ffaac9a760bc08532cbe18581c05ad9e"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/wide.light-0840.webp",
+      "bytes": 29086,
+      "sha256": "57f41a5e7913b860a07e6efb9967d93da598ca3b0a7ec3dbae54fcfba7c6cada"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/wide.light-1010.webp",
+      "bytes": 27538,
+      "sha256": "092a66a83d1771200f2755dafe5f2b5b620cc55e2415d84dc754e3c12d9c8492"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/wide.light-1055.webp",
+      "bytes": 6782,
+      "sha256": "680509236f615007b181c951441cf242e2e3115541bd6139f6c4e0cc29292fae"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/wide.light-1170.webp",
+      "bytes": 4758,
+      "sha256": "596845af0c3cd429970e02316ad40d24a3b3504b2d5cd200ea7fa4f5723b3598"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/wide.mask.png",
+      "bytes": 7289,
+      "sha256": "1ad390d192829002660ff75fd5ef12a84234769841877226675b32de181e68ba"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/wide.normal.png",
+      "bytes": 305221,
+      "sha256": "4caf4bd31ff83e2ab2535d87933077ca7d4726b14d46046d4e7266b5aa55af54"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_luhuadu-cleared/wide.webp",
+      "bytes": 96664,
+      "sha256": "ff562569cd27689ff2c034750874c78abc7c3c01ac5bb573639f2e7db9a111ef"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/approach.albedo.webp",
+      "bytes": 59136,
+      "sha256": "e7427f052cd19f934ab66153a340598d891493a8e30460d46526fe8d1b59bcba"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/approach.camera.json",
+      "bytes": 241,
+      "sha256": "355f4c722536e108feb7f22b9f1b57e8828086e9135e1ad1f71f9bcf11b8e5d5"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/approach.depth.png",
+      "bytes": 26781,
+      "sha256": "f523b1553a7f788838710803cc771ee49047035449af40f88e6dbd98e202c22a"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/approach.flock.webp",
+      "bytes": 6720,
+      "sha256": "2098729bca07966c458c442ad2ac70ac0040be9e4cbfb2fd78995c97340c7782"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/approach.light-0300.webp",
+      "bytes": 37898,
+      "sha256": "29e56be595cc4e3c2a942bec0a98041babbd99b57b789c68c6a26980f908a1b1"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/approach.light-0350.webp",
+      "bytes": 42168,
+      "sha256": "e8143ee203a636d3f37964cd3e86b143757f5a15d963f61a93e02372e55228a7"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/approach.light-0570.webp",
+      "bytes": 41874,
+      "sha256": "79b43550966cb39e7ea0916d1708008c607572144a29d7b55b7ac75d5c12ab5f"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/approach.light-0840.webp",
+      "bytes": 42676,
+      "sha256": "0c6381f547e2026ef1c5e1c4b3650c23e850f5f7f25bb4944111025d0f8b07e5"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/approach.light-1010.webp",
+      "bytes": 38016,
+      "sha256": "8157c8d2088416445723c24881766b76e31f9accdd7c5325c7778b86ea6ce720"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/approach.light-1055.webp",
+      "bytes": 13272,
+      "sha256": "a4a246bc13c979065ca1a669a0b22260fab5fc5f3d0e4dbf1eec9eccb1facfcb"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/approach.light-1170.webp",
+      "bytes": 10140,
+      "sha256": "83448e548f5aeed1ae3b282f6dfb09b74fd7396ca1735c5741e4ad62cbc732e8"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/approach.mask.png",
+      "bytes": 15208,
+      "sha256": "ce230aca20466d9f5b913e47440318f03175fb082a764ae35701851eab99d767"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/approach.normal.png",
+      "bytes": 366873,
+      "sha256": "c5709f005e224d7927334ba7e2a2433a59956f15b771be879c89991684770e00"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/approach.webp",
+      "bytes": 125682,
+      "sha256": "bab784f4cf542d79f1245db0e8c12f39ddfe89a4e00fd102fdf615ccbe3dd492"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/detail.albedo.webp",
+      "bytes": 59490,
+      "sha256": "a7b3e89146a86021c851392236d2d0e9ce0ddb2ecf8b1d9afd074e6f1fbd3dea"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/detail.camera.json",
+      "bytes": 246,
+      "sha256": "581ea16bfcc67aa9ba1bd971e0cc5c9fef81fb350f323a242f90a86d6986153e"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/detail.depth.png",
+      "bytes": 19866,
+      "sha256": "7af452b81f0b3810dbe1b12bd12990d6d492f26b0668ca5df98b2794f7d0895a"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/detail.flock.webp",
+      "bytes": 17338,
+      "sha256": "25643b0f3df522e6a9f31379b366e355aa22ced0e256a875a2cc111d62ae83f1"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/detail.light-0300.webp",
+      "bytes": 48370,
+      "sha256": "42054b5325dad95857272457ad0cad16ac298bf30f8a0a42ee2d3d4d601ad8a7"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/detail.light-0350.webp",
+      "bytes": 47134,
+      "sha256": "8d78d8b04c730ef5eecf226b37685aae367faad80391d0b3e48aff99588a55e8"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/detail.light-0570.webp",
+      "bytes": 54580,
+      "sha256": "51fd2f0113481e900a5bd6d5eba7e0745c6ab26f4c7e0b1db4b4d27b8d58bcb6"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/detail.light-0840.webp",
+      "bytes": 53836,
+      "sha256": "d2c2326d8ec66e30dc834840b2ad60d1d9bcfa8f50a5bd3f6428966c562b2b25"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/detail.light-1010.webp",
+      "bytes": 47884,
+      "sha256": "8cb24711222badc15fc34b0af4df1a7f7c6de6e64a19b62edd5276060035e597"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/detail.light-1055.webp",
+      "bytes": 12112,
+      "sha256": "6a72f8fa7e83de1e42fa79143ac02d5e2edcd1a6e5a6024f96e33de40ccdc17d"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/detail.light-1170.webp",
+      "bytes": 6628,
+      "sha256": "824933c60d723186b6c4f358724902797550f191973fbc71d8b926c0689d4442"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/detail.mask.png",
+      "bytes": 5903,
+      "sha256": "aed8eeb41b6c262c35a1a0e1af454fefc7a53595dbd717142845e3fc6fa22253"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/detail.normal.png",
+      "bytes": 415678,
+      "sha256": "e87889ca019ed54e87398b9be0516ffb3d865f9b22998495aff7e3794fea2fc4"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/detail.webp",
+      "bytes": 146542,
+      "sha256": "a1f6ed622d6eb802603b5e06ca5e115caf3bce8bfc85504ff86aa18160441265"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/interaction.albedo.webp",
+      "bytes": 28568,
+      "sha256": "9f1a504309193f28cabd04a03435415f3c3c8c8e086cf19775d2b08fb0671b35"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/interaction.camera.json",
+      "bytes": 219,
+      "sha256": "e75f1e3632a9a6b5202b7e812c5feaaf19db927c82090debba7238372fe9fd24"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/interaction.depth.png",
+      "bytes": 9993,
+      "sha256": "3e2cb8bb3a3b2f7e5739f7f986dc5b4ab4ff8b44cecb93a2c34297d2b02f6341"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/interaction.flock.webp",
+      "bytes": 1922,
+      "sha256": "4de023bdbbe1b4f15021dac5bc37436493490e35e3a3f6f5676da1fe8469ec6e"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/interaction.light-0300.webp",
+      "bytes": 25546,
+      "sha256": "f68066e41d6ad6ba99849369efd13e4b4dfbbb87678597c0878e6d37860449f9"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/interaction.light-0350.webp",
+      "bytes": 31558,
+      "sha256": "da438dd41812e3d85332cdf21d993c291dd6fcaeeb0e45e531f2bbe38fa6423f"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/interaction.light-0570.webp",
+      "bytes": 25448,
+      "sha256": "760eca12c60cd0dc47b91f819fa94b0ebd14e028c26e4f742f8f97b4660b5b9a"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/interaction.light-0840.webp",
+      "bytes": 23558,
+      "sha256": "21d6d32f5c6c601a5a95151ec8034b48debdb1634d101357e9cb014b6bef280d"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/interaction.light-1010.webp",
+      "bytes": 21100,
+      "sha256": "82172de3dba80fd5be72254c7cfcaef95c7bfcac0d829263c2acfaddbc2db78e"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/interaction.light-1055.webp",
+      "bytes": 7178,
+      "sha256": "387667e42b8412373ad5fa9e75f471ee863e985c92b65b010f01b256965b45f1"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/interaction.light-1170.webp",
+      "bytes": 5332,
+      "sha256": "9b429e646671964feb6100e2f7690f40fb734ffa721de98106f6c63026f8eb84"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/interaction.mask.png",
+      "bytes": 3468,
+      "sha256": "bd1bf92645de315672eefcb90a06f52e417b77764f74bd6b13b8717eac68fc89"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/interaction.normal.png",
+      "bytes": 281484,
+      "sha256": "275dee43943f7010cc0d1ee08fbe16a84b19be1bd74a54ad050c8c3ee6cc52e0"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/interaction.webp",
+      "bytes": 78184,
+      "sha256": "0fdf8262d0e907a117a62a18ae3eace40560a6dce33c6d0d6ae4067ae317f49e"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/wide.albedo.webp",
+      "bytes": 29704,
+      "sha256": "7d1535f11ad962a25245e4c54115c0b878d192ad53222190a679d039ca796b6b"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/wide.camera.json",
+      "bytes": 266,
+      "sha256": "7e1f45d72152746a7a50823062e1c885f02899db6d08e2aec05210a75f070eff"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/wide.depth.png",
+      "bytes": 15862,
+      "sha256": "31a14fb5cd4d308dd4de7126f7ea7a9a036b5afaf1261c76df2877e34d21093e"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/wide.flock.webp",
+      "bytes": 1922,
+      "sha256": "4de023bdbbe1b4f15021dac5bc37436493490e35e3a3f6f5676da1fe8469ec6e"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/wide.light-0300.webp",
+      "bytes": 23580,
+      "sha256": "895014eea2f6012db0d2fbf721a88941611702c2030d0f9baf521c742a10017c"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/wide.light-0350.webp",
+      "bytes": 24188,
+      "sha256": "228aae8e3f7467564b1c36ffac0dbaaee7e0159a7f3cffa147de1835555f6148"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/wide.light-0570.webp",
+      "bytes": 26666,
+      "sha256": "fb9accc326ae99658da900569539d5d292e9ff5de84520dc3f41887dff8ebb56"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/wide.light-0840.webp",
+      "bytes": 23214,
+      "sha256": "312c298862f28580c9f430e2605f0719b2b7f9cfa3797a7bfe7bbbcba2de045c"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/wide.light-1010.webp",
+      "bytes": 21820,
+      "sha256": "b4138e86c326cab48ac3621ce5563705e83b2ca7f9f55a178834b6cc1c6a5f89"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/wide.light-1055.webp",
+      "bytes": 8220,
+      "sha256": "063a83391f1afc2cd708c4a284cf7ad0fb136e992942163e503821a41250ba85"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/wide.light-1170.webp",
+      "bytes": 6652,
+      "sha256": "dad3942fdceee260172f23dd5c4d31cf918138557797d86ac4b543d9a7ce3b79"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/wide.mask.png",
+      "bytes": 5059,
+      "sha256": "c0e314c6b9367bf5d39f729087f93685988189db9460a4d12b2ef2cc01f4e317"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/wide.normal.png",
+      "bytes": 282710,
+      "sha256": "4f6469c522f4e0893b4f45c54c501488d558c9e097b3916b5c03f50cfbce7fb1"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai/wide.webp",
+      "bytes": 71268,
+      "sha256": "92b8f095958489e4ab5262a5716b4442148b0f047bb3b99525ddd5dcceb28544"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/approach.albedo.webp",
+      "bytes": 60294,
+      "sha256": "caac72ffafdd492d94d2bbbe7d34bbe3e9feb5303ef407327d8fedc3c332453d"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/approach.camera.json",
+      "bytes": 241,
+      "sha256": "355f4c722536e108feb7f22b9f1b57e8828086e9135e1ad1f71f9bcf11b8e5d5"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/approach.depth.png",
+      "bytes": 26445,
+      "sha256": "920531f03e2e5ab5e661ccdca482a5b332129c07ae79036efc349cffcd2f80b8"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/approach.light-0300.webp",
+      "bytes": 38054,
+      "sha256": "f7d225f3cfb50ea976bd1fecca67430f79649f8cb7e3ef33fa8c67354324b25b"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/approach.light-0350.webp",
+      "bytes": 40812,
+      "sha256": "93fc1c16c376fc575f66d6da735fe8d888f5d1a6f7297500de8d0fcb75a4581d"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/approach.light-0570.webp",
+      "bytes": 41992,
+      "sha256": "707b76f44425e39b3dd8d2a02334d38342c53c62361f7beecbdd2c2f11c1fae8"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/approach.light-0840.webp",
+      "bytes": 42424,
+      "sha256": "7ca722c94fddabe9903f3d53d10db5000055994ba5ec94a08d3f38101699fd35"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/approach.light-1010.webp",
+      "bytes": 38112,
+      "sha256": "526c0b3d096dee1982c8b3d096641a06c0fc84bf6b99031dd66e61c6c3c290d1"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/approach.light-1055.webp",
+      "bytes": 13232,
+      "sha256": "44e949c28fc856da35012cbf4fdb51ab9de4c8cc0ff4af93043a2f72f1c0fc56"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/approach.light-1170.webp",
+      "bytes": 10200,
+      "sha256": "4c68e0e5497988ee0d81838091356ce27f997d87daa4353c567204f75e16e77c"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/approach.mask.png",
+      "bytes": 15008,
+      "sha256": "73db8209dd00088fa2cbcb7032fa8fde0fa4083a75b40496efce141fc544f469"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/approach.normal.png",
+      "bytes": 373000,
+      "sha256": "caa3b367809489ba1cf9a67051b119e86ffeb84c8658f8df2fdec9a012088176"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/approach.webp",
+      "bytes": 128054,
+      "sha256": "a78fdb3bb67d3528256b1082ac8a9b03db45c5956179ddd2d392f2a80681bad3"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/detail.albedo.webp",
+      "bytes": 72206,
+      "sha256": "4fc68fb4d896cda182ccd9979087837357bcc546543a9a4bfe34cfc61af66fc1"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/detail.camera.json",
+      "bytes": 246,
+      "sha256": "581ea16bfcc67aa9ba1bd971e0cc5c9fef81fb350f323a242f90a86d6986153e"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/detail.depth.png",
+      "bytes": 20928,
+      "sha256": "c7b33730d6543a49a34f76160b81b18eced7b3808a46c1fe301c1f1e175d67ea"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/detail.light-0300.webp",
+      "bytes": 55500,
+      "sha256": "8e9bd61ca03f72a31825c549eb4f701f4d38ecacc76c9d46befc75499d8f2ee5"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/detail.light-0350.webp",
+      "bytes": 55776,
+      "sha256": "84873b65d009b929fe8d285c5a24179262bc0f7968b51da5c556760630ce5d1c"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/detail.light-0570.webp",
+      "bytes": 61286,
+      "sha256": "9b037dd17c01dc493f5be72c4853c4838d1213ebe4fa601d83580d315e59a6ab"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/detail.light-0840.webp",
+      "bytes": 63594,
+      "sha256": "775e527fe9128561115cf27277ced5d12024ff0c6eb75f0dcdb7a3107ea25adb"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/detail.light-1010.webp",
+      "bytes": 56480,
+      "sha256": "33fc91ef02d12b1dac08cb74fe473eb81b2dc0c0bbcfa6c57853ca39f029e7da"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/detail.light-1055.webp",
+      "bytes": 15582,
+      "sha256": "a5909b8fd93b47245212b86220b3adf8cc3be8ed019e265f8846a3e723490fa5"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/detail.light-1170.webp",
+      "bytes": 8912,
+      "sha256": "849a3b889603396bdaa6dc4f59e338ff3db56f74ceabf6f7be5f18e8c4fb890b"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/detail.mask.png",
+      "bytes": 10099,
+      "sha256": "818c6c477719b3952ee9fa65b08b1cde7af4acac7d0d1b88217f97d05926d067"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/detail.normal.png",
+      "bytes": 422543,
+      "sha256": "f31cb7f837a28823b3e0875ce14a8f0b0a1da60a7e0a3fe0a49953b21a0af74b"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/detail.webp",
+      "bytes": 174588,
+      "sha256": "932694ecbc178bc6ab0e4ca565bce2acc1827ca22e97baff9ffca251349f1a24"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/interaction.albedo.webp",
+      "bytes": 29324,
+      "sha256": "c6010b39918f3ce8fabdb6126bad6ea64561fe7bacc87c1b84c09b953037ae92"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/interaction.camera.json",
+      "bytes": 219,
+      "sha256": "e75f1e3632a9a6b5202b7e812c5feaaf19db927c82090debba7238372fe9fd24"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/interaction.depth.png",
+      "bytes": 9993,
+      "sha256": "3e2cb8bb3a3b2f7e5739f7f986dc5b4ab4ff8b44cecb93a2c34297d2b02f6341"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/interaction.light-0300.webp",
+      "bytes": 25460,
+      "sha256": "04399a2d2ea60e36b399b4663dfed87bfa6ac10e4d556808087c9eb4c0c135b1"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/interaction.light-0350.webp",
+      "bytes": 31482,
+      "sha256": "74d9a413c769e03548ba399f1f163c444dd7819ebbc5d8646604b1e1c4b7177f"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/interaction.light-0570.webp",
+      "bytes": 25454,
+      "sha256": "bc034ceee93653dc7f15d80a71b828eff227a03f84bb8eb23d6c96f0906dcc62"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/interaction.light-0840.webp",
+      "bytes": 23524,
+      "sha256": "ea7930f34c70ea883545b1bca68e420aa068f4b36e04487023405cfecdc804e9"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/interaction.light-1010.webp",
+      "bytes": 21078,
+      "sha256": "15bcf358ff5dbf66c5603dd4c5cdfbb154b47be522371098b61a37c82d414d90"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/interaction.light-1055.webp",
+      "bytes": 7178,
+      "sha256": "0b9f4462030bbee96e8e87bffa82f0051d92b5f2f83fe19bc383f465c86a4789"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/interaction.light-1170.webp",
+      "bytes": 5322,
+      "sha256": "5c6e2fc8f3fd42c2501a7de4d89c4f433694271d6608255453d86a55e7f1e37b"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/interaction.mask.png",
+      "bytes": 3468,
+      "sha256": "bd1bf92645de315672eefcb90a06f52e417b77764f74bd6b13b8717eac68fc89"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/interaction.normal.png",
+      "bytes": 286293,
+      "sha256": "1296eec877a1cf1f161f07beb5098e68ffa7c19e90927fc1693042bc5ce7c470"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/interaction.webp",
+      "bytes": 77908,
+      "sha256": "44c635a074eec5a3dc4d43a5deef612306353d8b68bcb02b76bc9ccb96d08252"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/wide.albedo.webp",
+      "bytes": 30218,
+      "sha256": "15b1306170d91041b81ce68e4ca2f855ebc3dda7157afa8ed3fda396164cb2e1"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/wide.camera.json",
+      "bytes": 266,
+      "sha256": "7e1f45d72152746a7a50823062e1c885f02899db6d08e2aec05210a75f070eff"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/wide.depth.png",
+      "bytes": 15862,
+      "sha256": "31a14fb5cd4d308dd4de7126f7ea7a9a036b5afaf1261c76df2877e34d21093e"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/wide.light-0300.webp",
+      "bytes": 22988,
+      "sha256": "c88e4dabd10a6d29be8396b3ff3deace03357482538c8a5186c92699348dcc88"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/wide.light-0350.webp",
+      "bytes": 24224,
+      "sha256": "746053fa2dc41a86fd52335df24154df32f668156a488971ce7c26b3fb24a1ea"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/wide.light-0570.webp",
+      "bytes": 26618,
+      "sha256": "dedfb14e03416d30fd2133b1a1c8d0265fffaece4b5d04aad0929c95b4cf695f"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/wide.light-0840.webp",
+      "bytes": 23184,
+      "sha256": "bc74e74ebff7fe22d2093bedb6b0f359533d707a68aa17ae21a2a35ff48e1f0e"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/wide.light-1010.webp",
+      "bytes": 21800,
+      "sha256": "a70ef51134bc1f7b673ef77df3bc9389d18c57a1726c051d7ec167902f9e903f"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/wide.light-1055.webp",
+      "bytes": 8220,
+      "sha256": "063a83391f1afc2cd708c4a284cf7ad0fb136e992942163e503821a41250ba85"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/wide.light-1170.webp",
+      "bytes": 6646,
+      "sha256": "11338888e7842100336b26d8a9de34954f956e16a8d7d69d5da48be8a0f0fbd3"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/wide.mask.png",
+      "bytes": 5059,
+      "sha256": "c0e314c6b9367bf5d39f729087f93685988189db9460a4d12b2ef2cc01f4e317"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/wide.normal.png",
+      "bytes": 287320,
+      "sha256": "7b688225f682b5935ff4b761159fdd764d1540d98c273371fb7cd5416130afe7"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_wangqitai-cleared/wide.webp",
+      "bytes": 70026,
+      "sha256": "9bcd2d8b951d3a54b064a7d9c1d513601f33d9e60c24e5594c0d9bc57f687b01"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/approach.albedo.webp",
+      "bytes": 53208,
+      "sha256": "437a414fdd0978199087d227c88024f62bfb275af452b0f4b9df81b043976afe"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/approach.camera.json",
+      "bytes": 215,
+      "sha256": "a123657913b63f38da0c093549bd305650dcf5542f95e4e9f8eeabc01f3a82c9"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/approach.depth.png",
+      "bytes": 42624,
+      "sha256": "8d890461da7b4385711ef021d9b703b549f24c5b337d801756e49b23674a3815"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/approach.light-0300.webp",
+      "bytes": 40756,
+      "sha256": "8de6e0697941471a6a94ebf75cc667c3e5458ca01e1d4f2e4ece1540fde7079b"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/approach.light-0350.webp",
+      "bytes": 41360,
+      "sha256": "b075678cd31447517de6693da7593de926ed09da2766f132221228a2a8b72885"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/approach.light-0570.webp",
+      "bytes": 47872,
+      "sha256": "ebc50c9ffb56364dd0a198114b9e596009f6a164dbb4456027570d9eb0f068ec"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/approach.light-0840.webp",
+      "bytes": 48252,
+      "sha256": "b8cef7939017042271e476741523f8433ac5fa4766b1eae203f22d9328b4307d"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/approach.light-1010.webp",
+      "bytes": 41132,
+      "sha256": "a0db771504181806f683bdd5ab4aa8fe60b64a27b690788f867f89192e0cbdb2"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/approach.light-1055.webp",
+      "bytes": 17718,
+      "sha256": "3d7c8f192236b84b278693f4d9b443669234682e13bc8c6fc15ad08df156f9e7"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/approach.light-1170.webp",
+      "bytes": 16022,
+      "sha256": "0c68c57553794aabe9cd993f2acebf61caf54702fd72ec9246facbfca316ab3b"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/approach.mask.png",
+      "bytes": 6277,
+      "sha256": "2a7b4b4d0b5c08d010eab4e159c58eff3b216f37fc32d81e988f901fd5891f8a"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/approach.normal.png",
+      "bytes": 389318,
+      "sha256": "a94ee2677b4bc2f7b90b0c582a73574c673d0e2c8d921255a7ac8420a88d642a"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/approach.webp",
+      "bytes": 127158,
+      "sha256": "c2643a94a7eedb714d30ca3e5c94a29bb33ff997735eef2020130058449b3f4e"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/detail.albedo.webp",
+      "bytes": 42930,
+      "sha256": "6db8017d38e79bdc3c1656044db4869daf9ba159b23ecfdab8edf264f4b97534"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/detail.camera.json",
+      "bytes": 224,
+      "sha256": "a20e1ca06fb0149cb463f497070b192149853e6b9d1f4505db624655ad731cf2"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/detail.depth.png",
+      "bytes": 22341,
+      "sha256": "60e111cdcc2c707f6971189d51b0859e11c350a54c900e76b990daddcc5d9ec1"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/detail.light-0300.webp",
+      "bytes": 29584,
+      "sha256": "b4edb1ac7281eab00c0e2f0af8bf2db5074f5a25bc689dd3a8c8003a8e986f26"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/detail.light-0350.webp",
+      "bytes": 32666,
+      "sha256": "aeeaa0743b7b59188c2c85ea221788d7a3656afd825070a899f46a11755946ae"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/detail.light-0570.webp",
+      "bytes": 49092,
+      "sha256": "1ff07e7c1c3995a2794a230975427db60d908dfd50041473a7893838666564b3"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/detail.light-0840.webp",
+      "bytes": 51552,
+      "sha256": "e477527c7dec5c05c0b9bb2dc18fdc7a67e528c6eafbfeef6b5d0dc8e0143aec"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/detail.light-1010.webp",
+      "bytes": 33388,
+      "sha256": "f8d37e3f8aab2c977feec6a249584d5b687153e515cbd1041596d4e686789ffd"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/detail.light-1055.webp",
+      "bytes": 3496,
+      "sha256": "06cfa8917e761a4f2c523b49083102a3605914172c6a4af9995d62cb27ee0884"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/detail.light-1170.webp",
+      "bytes": 1714,
+      "sha256": "385bc41c0a1ce7d4b40260f36f513ea9d6d47e890226d8d770410dffaf18b733"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/detail.mask.png",
+      "bytes": 3277,
+      "sha256": "1b8137dde3d3ccb2057d7b34743a19168bd403732b52be688921a133215b8048"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/detail.normal.png",
+      "bytes": 460694,
+      "sha256": "36cd106a3c1b65b16f1ac0831f04ffaf5bd92f939d8fc9a612d398328f7250cf"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/detail.webp",
+      "bytes": 76594,
+      "sha256": "39ee8ab0caac877d838ed65d393a674426eeb94e85b9f76ff7009b443229a9a4"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/interaction.albedo.webp",
+      "bytes": 56308,
+      "sha256": "1cf3c90a9471f8c33c1020382b8cb0b82962f22752988b36bb1631601748c228"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/interaction.camera.json",
+      "bytes": 216,
+      "sha256": "715cf0c48d892dda98ce481cf4a717cbe8c2f33c225bb5c3c3bfd6594eec10eb"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/interaction.depth.png",
+      "bytes": 48167,
+      "sha256": "0ea2dd08417fe11736787b6aa98aff6498cec2068a0e5c7b9cd741fe75e27632"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/interaction.light-0300.webp",
+      "bytes": 44298,
+      "sha256": "a2b56152ccb17c7b1bbb42f364277b02369e9904afae536dcc43b482d8568d53"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/interaction.light-0350.webp",
+      "bytes": 49420,
+      "sha256": "31f024f8507ba9b525be2a0f9416b1a7548cfce49ad4744ec78cf0f81dd51200"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/interaction.light-0570.webp",
+      "bytes": 66304,
+      "sha256": "d31ffa424aaaecb0600b421301ed53104d3fc896a997808637fc0baf800000ac"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/interaction.light-0840.webp",
+      "bytes": 67770,
+      "sha256": "b2e017f91b60ae372046af3055ee7397331de66786c5456557cfd9c2320124b8"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/interaction.light-1010.webp",
+      "bytes": 48980,
+      "sha256": "9ed5f9df987031ce34ba18a3d735f9ffec8e4afe9ed2cc0353f1f7b2edb38cc8"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/interaction.light-1055.webp",
+      "bytes": 12284,
+      "sha256": "d8dea98907c55266cab70b3c8dde8c6552bd912554e24b82760c05a1d2667ad7"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/interaction.light-1170.webp",
+      "bytes": 10220,
+      "sha256": "3cee54a52847bded3b5758a2dc5808a51fa14dac2ed39a95bdbfd1b47f24ccd1"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/interaction.mask.png",
+      "bytes": 6168,
+      "sha256": "b21fa6afb614324c9482fabbaea1cf58701bf2a7ab294106f9d456b58499d7b0"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/interaction.normal.png",
+      "bytes": 518103,
+      "sha256": "3e40e78365fc361cb4a64207cd3d6caae314d678f1d84166dfd6a7471f75a92f"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/interaction.webp",
+      "bytes": 124466,
+      "sha256": "77cbaee6634dd380a94324212ba0dcadca47738dfd29cce3aa33c0d2fc278ce9"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/wide.albedo.webp",
+      "bytes": 49824,
+      "sha256": "c5d05eaf9bb2ef0119295a12cbad12b0b6d9f49b712abf512d31d225694e0f7c"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/wide.camera.json",
+      "bytes": 193,
+      "sha256": "4f3d7b5453cab6b9ded03133a943a492950b45ac8a724dc5de5fd444af313b2f"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/wide.depth.png",
+      "bytes": 48723,
+      "sha256": "60cc9300971ba059ed36bb4a93418dfd635596e9199bde5965b2b1590f0b2413"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/wide.light-0300.webp",
+      "bytes": 43414,
+      "sha256": "2cc7f5711cc75a672ecf842dd76ddf653a4eaf426dd1da13d34762a00b3c10b5"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/wide.light-0350.webp",
+      "bytes": 43474,
+      "sha256": "b55d50c86fdff2e5d48f86dc419b7213cf60d198576e59c294046cc46d9e2f10"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/wide.light-0570.webp",
+      "bytes": 49122,
+      "sha256": "34dbd10d8b4b3fd727211650566f3bc6ad83624d1aae9e8ae1f682e61cff1e24"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/wide.light-0840.webp",
+      "bytes": 47330,
+      "sha256": "74242fc7d7186dce56b3301cd6f99589a9b9ac41aeb1734c2992d0b735171542"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/wide.light-1010.webp",
+      "bytes": 39828,
+      "sha256": "57f7edfa29ca399994f02ed1baba98eaaa62bf6d3f45c6ca9f59d398bce034f8"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/wide.light-1055.webp",
+      "bytes": 21544,
+      "sha256": "1aae71f21a72515479fcd6133aec593606b4a4dd00d180b7f89d93263ec268c4"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/wide.light-1170.webp",
+      "bytes": 19992,
+      "sha256": "9d8a9902be031296bf1072acee6428a095cf4ef4ef2789c4a864c0a59a4830af"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/wide.mask.png",
+      "bytes": 5949,
+      "sha256": "cada9f6b235bfde7a8897a1c72aae7f9c9ea88536661c5e779c731844ca6eaca"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/wide.normal.png",
+      "bytes": 363520,
+      "sha256": "52c716e6255a5d04a032c666ce97f08f478cfcf8840b70e955657e6d6736a889"
+    },
+    {
+      "path": "apps/web/dist/tianguang/loc_zheguiping/wide.webp",
+      "bytes": 143042,
+      "sha256": "a754ae9bf2a608bc5088c362a7ebfe7eeedbb2d7ac9049101c15efaa85c1699d"
+    },
+    {
+      "path": "apps/web/dist/tianguang/sound/leaves.mp3",
+      "bytes": 8685,
+      "sha256": "7edb55bab1f4aaf11479e480a01e0fc1264a20b44d8c4738f92c77062ecd908f"
+    },
+    {
+      "path": "apps/web/dist/tianguang/sound/river.mp3",
+      "bytes": 136749,
+      "sha256": "16e612eb16412d11730573a5ef1828b08fe65817f435fa29ef1d46dc11b2d830"
+    },
+    {
+      "path": "apps/web/dist/tianguang/sound/sources.json",
+      "bytes": 1257,
+      "sha256": "40cdc4274bea5b951523775c2fd51afb692b6a34b9d79060933e480d72c7e435"
+    },
+    {
+      "path": "apps/web/dist/tianguang/sound/wind.mp3",
+      "bytes": 45933,
+      "sha256": "79d2bdecb76dcda8b534e4295a1c7c174cd5150fe053e3eebb114334f4adbabd"
+    }
+  ],
+  "webBuildManifest": {
+    "product": "jiuxiao",
+    "stage": "S6",
+    "kind": "web",
+    "commit": "69b541b66ec24f2b4b36f251f24586e0cab10e47",
+    "sourceTree": "dirty",
+    "dirtyPathCount": 103,
+    "saveSchemaVersion": 3,
+    "canonArtifactHash": "sha256:ee4237a75d64729cdfba08937dc40f81855e59c90bd5c88fc4eb24e29a2a4572"
+  },
+  "gitleaksBinarySha256": "88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509",
+  "gitleaksVersion": "8.30.1",
+  "mainConfigSha256": "111fadd4a81df19fd3ebfc0c640c068b09fd8a300a76afce73cd4f266d7bde94"
+}

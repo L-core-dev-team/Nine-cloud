@@ -1,0 +1,9 @@
+{
+  "mode": "--integration",
+  "startedAt": "2026-12-03T03:51:29.908Z",
+  "node": "v24.22.3",
+  "status": "FAIL",
+  "postgres": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+  "error": "AssertionError [ERR_ASSERTION]: integration failed; see /workspace/scratch/914b19e157a8/Nine-cloud-r05/test-results/r05-final-integration-20261203T035129Z/integration.log\n\n1 !== 0\n",
+  "completedAt": "2026-12-03T03:51:37.114Z"
+}

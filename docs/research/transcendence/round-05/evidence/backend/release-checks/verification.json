@@ -1,0 +1,114 @@
+{
+  "format": "r05-release-checks-v1",
+  "recordedAt": "2026-12-03T04:03:22.979510+00:00",
+  "fixedMainHead": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+  "overallGateStatus": "FAIL",
+  "checks": {
+    "guards": {
+      "status": "PASS",
+      "command": [
+        "pnpm",
+        "test:guards"
+      ],
+      "exitCode": 0,
+      "tests": 22,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0
+    },
+    "licenses": {
+      "status": "PASS",
+      "command": [
+        "pnpm",
+        "license:check"
+      ],
+      "exitCode": 0,
+      "packageEntries": 124,
+      "existingIndividuallyReviewedEntries": 7,
+      "policyModified": false
+    },
+    "artifacts": {
+      "status": "PASS",
+      "command": [
+        "pnpm",
+        "scan:artifacts"
+      ],
+      "exitCode": 0,
+      "files": 592,
+      "bytes": 40725776,
+      "findings": 0,
+      "existingAllowlistedValues": 2,
+      "artifactBytesStable": true,
+      "buildManifest": {
+        "product": "jiuxiao",
+        "stage": "S6",
+        "kind": "web",
+        "commit": "69b541b66ec24f2b4b36f251f24586e0cab10e47",
+        "sourceTree": "dirty",
+        "dirtyPathCount": 103,
+        "saveSchemaVersion": 3,
+        "canonArtifactHash": "sha256:ee4237a75d64729cdfba08937dc40f81855e59c90bd5c88fc4eb24e29a2a4572"
+      }
+    },
+    "gitleaks": {
+      "main": {
+        "base": "69b541b66ec24f2b4b36f251f24586e0cab10e47",
+        "head": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+        "range": "69b541b66ec24f2b4b36f251f24586e0cab10e47..dff8d3213b6e84c29554e650b4ee480e58194d46",
+        "commitCount": 3,
+        "scannerVersion": "8.30.1",
+        "config": "unchanged main config from selected head",
+        "configSha256": "111fadd4a81df19fd3ebfc0c640c068b09fd8a300a76afce73cd4f266d7bde94",
+        "exitCode": 1,
+        "status": "FINDINGS",
+        "findingsCount": 11
+      },
+      "genesis": {
+        "base": "375e1b1e6ac4f71a3ee966f4060702bd29c69e6e",
+        "head": "8a3a9160e53a548a97e101109bbedb439c2834e0",
+        "range": "375e1b1e6ac4f71a3ee966f4060702bd29c69e6e..8a3a9160e53a548a97e101109bbedb439c2834e0",
+        "commitCount": 2,
+        "scannerVersion": "8.30.1",
+        "config": "upstream-default",
+        "configSha256": null,
+        "exitCode": 0,
+        "status": "PASS",
+        "findingsCount": 0
+      },
+      "yingjie": {
+        "base": "83cdeb196ea500dff5463c00b5ff45f3d6309789",
+        "head": "20b9c56286e016322bfdad38c4ea42233495d7f9",
+        "range": "83cdeb196ea500dff5463c00b5ff45f3d6309789..20b9c56286e016322bfdad38c4ea42233495d7f9",
+        "commitCount": 2,
+        "scannerVersion": "8.30.1",
+        "config": "upstream-default",
+        "configSha256": null,
+        "exitCode": 0,
+        "status": "PASS",
+        "findingsCount": 0
+      }
+    }
+  },
+  "mainFindingReview": {
+    "scannerVerdict": "FAIL retained",
+    "findings": 11,
+    "allWholeLinePublicIdempotencyUuidV4": true,
+    "classification": "Synthetic public receipt/experience correlation IDs; authenticated ownership is still required for recovery.",
+    "matchedValuesPublished": false,
+    "rulesModified": false,
+    "newPathExclusions": []
+  },
+  "limitations": [
+    "This fixed Git-range scan does not cover this evidence commit or later documentation commits.",
+    "Existing web build manifest identifies 69b541b... with a dirty source tree; this gate binds scanned output bytes, not a clean release build at dff8d321.",
+    "Secret scanning uses Git text diffs and default archive handling; no claim of image-pixel or compressed-binary semantic review.",
+    "The unchanged main scanner gate failed even though all eleven concrete findings were reviewed as public correlation identifiers."
+  ],
+  "notRun": [
+    "Docker/Caddy/API-container gates",
+    "release-target rebuild",
+    "deployment",
+    "full Git history scan",
+    "future documentation commit scans"
+  ]
+}
