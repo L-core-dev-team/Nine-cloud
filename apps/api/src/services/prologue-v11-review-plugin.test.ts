@@ -1,9 +1,16 @@
+import { sceneSpec } from '@jiuxiao/scene';
+import { companionFrame, acceptCompanionStudy, createStudyWindow } from './r3-companion.js';
+import { ferrymanActivity, R3_RULE_VERSION } from './r3-world.js';
 import { createHash, randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { describe, expect, it, vi } from 'vitest';
 import { ActionIntentSchema, type ActionIntent, type SaveEnvelope } from '@jiuxiao/contracts';
 import { PROLOGUE_V11_CONTENT_PACK, PROLOGUE_V11_RULE_VERSION } from '@jiuxiao/content/prologue-v11';
-import { prepareTurn } from '@jiuxiao/domain';
+import { createNpcMemoryJournal, prepareNpcMemoryTurn, prepareTurn, type AuthorizedRecallObservation } from '@jiuxiao/domain';
+import { Hono } from 'hono';
+import { mountGames } from '../routes/games.js';
+import { approvedPlayerActions } from './approved-player-actions.js';
+import { ENVOY, WAIT_FOR_ENVOY, recordPatrol } from './r3-world-social.js';
 import { AuthoritativeGameService, selectGameRuntime, type GameRepository } from './authoritative-game.js';
 import { worldView } from './player-world-view.js';
 import frozen from './p1-prologue-plugin.js';
@@ -14,7 +21,7 @@ const oldRuntime = prepareTurnRuntime(frozen);
 const candidate = prepareTurnRuntime(createPrologueV11ReviewPlugin(frozen));
 const owner = 'prologue-v11-review-owner';
 
-function games() {
+function games(preferred = candidate) {
   const rows = new Map<string, SaveEnvelope>();
   const repo: GameRepository = {
     async getForOwner(requestedOwner, saveId) {
@@ -28,13 +35,13 @@ function games() {
   };
   return {
     before: new AuthoritativeGameService(repo, oldRuntime),
-    after: new AuthoritativeGameService(repo, candidate, [oldRuntime]),
+    after: new AuthoritativeGameService(repo, preferred, [oldRuntime]),
   };
 }
 
-async function act(runtime: typeof candidate, save: SaveEnvelope, kind: ActionIntent['kind'], payload: Record<string, unknown>) {
+async function act(runtime: typeof candidate, save: SaveEnvelope, kind: ActionIntent['kind'], payload: Record<string, unknown>, key = randomUUID()) {
   const intent = ActionIntentSchema.parse({ saveId: save.saveId, actorId: save.state.playerId, branchId: 'root',
-    expectedRevision: save.revision, idempotencyKey: randomUUID(), kind, payload });
+    expectedRevision: save.revision, idempotencyKey: key, kind, payload });
   const prepared = await prepareTurn({ intent, save, decide: runtime.rules.decide, reduce: runtime.rules.reduce });
   if (prepared.status !== 'prepared') throw new Error(JSON.stringify(prepared));
   return prepared;
@@ -147,5 +154,152 @@ describe('prologue-v1.1 isolated review candidate', () => {
     } finally {
       vi.unstubAllEnvs();
     }
+  });
+});
+
+describe('R3 isolated authority',()=>{
+  const runtime=prepareTurnRuntime(createPrologueV11ReviewPlugin(frozen,true));
+  it('applies the duty schedule to actions, scene and direct settlement without changing old saves',async()=>{
+    const initial=await createdSave(games(runtime).after,'r3-duty');
+    const absent={...initial,state:{...initial.state,facts:{...initial.state.facts,gameMinute:660}}};
+    expect(initial.ruleVersion).toBe(R3_RULE_VERSION);
+    expect(ferrymanActivity(659)).toBeTruthy();
+    expect(ferrymanActivity(660)).toBeNull();
+    expect(ferrymanActivity(780)).toBeTruthy();
+    expect(worldView(absent).presentNpcs.map(n=>n.id)).not.toContain('npc_cenjiu');
+    expect(runtime.actionSuggestions!(absent).some(a=>a.kind==='talk')).toBe(false);
+    const intent=ActionIntentSchema.parse({saveId:absent.saveId,actorId:absent.state.playerId,expectedRevision:0,
+      idempotencyKey:randomUUID(),kind:'talk',payload:{npcId:'npc_cenjiu',utterance:'这石头怎么办'}});
+    expect(runtime.rules.decide(intent,absent)).toMatchObject({status:'rejected',code:'ENV_NPC_ABSENT'});
+    expect(selectGameRuntime(initial,candidate)).toBeUndefined();
+    const old=await createdSave(games().after,'old');
+    expect(worldView({...old,state:{...old.state,facts:{...old.state.facts,gameMinute:660}}}).presentNpcs.map(n=>n.id)).toContain('npc_cenjiu');
+  });
+  it('restricts hearing and sight to public moments, rejects stale visual results',async()=>{
+    const initial=await createdSave(games(runtime).after,'r3-sight');
+    const talk=await act(runtime,initial,'talk',{npcId:'npc_cenjiu',utterance:'这石头怎么办'});
+    if(talk.receipt.decision.status!=='accepted')throw Error('talk failed');
+    const grant=runtime.rules.grantsForEvent(talk.receipt.decision.events[0]!);
+    expect(grant[0]).toMatchObject({channel:'witnessed',memoryClass:'historical-event',authorizedFields:['summary']});
+    expect(grant[0]?.authorizedFacts).toEqual({summary:'你问过落石挡道的事。'});
+    const hill=await act(runtime,talk.save,'move',{destinationId:'loc_wangqitai'});
+    if(hill.receipt.decision.status!=='accepted')throw Error('travel failed');
+    expect(runtime.rules.grantsForEvent(hill.receipt.decision.events[0]!)).toEqual([]);
+    const view=worldView(hill.save), spec=sceneSpec({...view,gameMinute:view.gameMinute!},hill.save.saveId,true);
+    const frame=companionFrame(hill.save.saveId,view,spec,hill.receipt)!;
+    expect(frame.visual.trigger).toBe('arrival');
+    expect(frame.literature.knownFacts).not.toContain('private-name');
+    expect(acceptCompanionStudy(frame,{verified:true,revisionKey:frame.revisionKey,subjects:frame.subjects})).toBe(true);
+    expect(acceptCompanionStudy(frame,{verified:true,revisionKey:'previous',subjects:frame.subjects})).toBe(false);
+    expect(acceptCompanionStudy(frame,{verified:true,revisionKey:frame.revisionKey,subjects:['npc_cenjiu']})).toBe(false);
+    expect(acceptCompanionStudy(frame,null)).toBe(false);
+    const result = {revisionKey:frame.revisionKey, subjects:frame.subjects, verified:true, assetId:'fixture:lookout'};
+    const later = {...frame,revisionKey:'new-stand'};
+    let release!: (value:typeof result) => void;
+    const delayed = new Promise<typeof result>(resolve => {release=resolve;});
+    const window = createStudyWindow(async request => request === frame ? delayed : {...result,revisionKey:request.revisionKey});
+    const first = window.update(frame);
+    await window.update(later);
+    release(result);
+    await first;
+    expect(window.assetFor(frame)).toBeNull();
+    expect(window.assetFor(later)).toBe(result.assetId);
+    window.close();
+    expect(window.assetFor(later)).toBeNull();
+    const stalled=createStudyWindow(()=>new Promise(()=>{}),5);
+    await stalled.update(frame);
+    expect(stalled.assetFor(frame)).toBeNull();
+    const failed=createStudyWindow(async()=>{throw new Error('offline');});
+    await failed.update(frame);
+    expect(failed.assetFor(frame)).toBeNull();
+    const native=createStudyWindow();
+    await native.update(frame);
+    expect(native.assetFor(frame)).toBeNull();
+  });
+});
+
+describe('playable R3 ferry patrol', () => {
+  const runtime = prepareTurnRuntime(createPrologueV11ReviewPlugin(frozen,true));
+  it('keeps an earlier R3 memory policy and its old saves independently playable', async () => {
+    const legacy = prepareTurnRuntime(createPrologueV11ReviewPlugin(frozen,true,true));
+    const old = await createdSave(games(legacy).after,'old-r3');
+    expect(selectGameRuntime(old,runtime,[legacy])).toBe(legacy);
+    expect(old.memoryPolicyVersion).toBe('r3-valley-memory-v1');
+    const heard = await act(legacy,old,'talk',{npcId:'npc_cenjiu',utterance:'这石头怎么办'});
+    expect(heard.save.state.facts.r3Patrol).toBeUndefined();
+    expect(approvedPlayerActions(heard.save).some(a=>a.id==='wait:envoy')).toBe(false);
+  });
+  it('commits a source conversation, carries it through three shifts, and recalls only the authorized report over HTTP',async () => {
+    let save = await createdSave(games(runtime).after,'three-place-patrol');
+    let journal = createNpcMemoryJournal(save.saveId,0);
+    const evidence: AuthorizedRecallObservation[] = [];
+    const repo: GameRepository = {
+      getForOwner: async (who,id) => who === owner && id === save.saveId ? structuredClone(save) : null,
+      createForOwner: async () => false,
+    };
+    const app = new Hono();
+    mountGames(app,new AuthoritativeGameService(repo,runtime),{resolveOwnerId:async () => owner},undefined,{
+      reader:async(who,id,npc,_cursor,_limit,revision) => ({items:evidence.filter(e =>
+        who===owner && id===e.saveId && e.npcId===npc && e.eventRevision<=revision!),nextCursor:null})
+    });
+    const recallPath = (npc:string,subject:string) => '/api/games/'+save.saveId+'/npcs/'+npc+
+      '/memory-recall?utterance='+encodeURIComponent('你还记得'+subject+'？')+'&revision='+save.revision;
+    const prior = async (npc:string,subject:string) => (await app.request(recallPath(npc,subject))).json();
+    const turn = async (kind:ActionIntent['kind'],payload:Record<string,unknown>) => {
+      const key = ('00000000-0000-4000-8000-'+String(save.revision+1).padStart(12,'0')) as ReturnType<typeof randomUUID>;
+      const settled = await act(runtime,save,kind,payload,key);
+      if (settled.receipt.decision.status !== 'accepted') throw Error(JSON.stringify(settled.receipt.decision));
+      const {events} = settled.receipt.decision;
+      const memory = prepareNpcMemoryTurn({journal,saveId:save.saveId,beforeRevision:save.revision,afterRevision:settled.save.revision,
+        observedAtMinute:Number(settled.save.state.facts.gameMinute),events,grantsForEvent:runtime.rules.grantsForEvent,
+        policyForNpc:npc => runtime.rules.policyForNpc(npc,save)});
+      journal=memory.journal;
+      evidence.push(...memory.authorizedObservations.map(row=>({...row,supersessions:[]})));
+      save=JSON.parse(JSON.stringify(settled.save));
+      return events;
+    };
+    const text = (value:string) => turn('free_text',{text:value});
+    expect(await prior(ENVOY,'落石')).toEqual({recall:null});
+    const [source] = await text('对岑九说：这石头怎么办');
+    expect(await prior('npc_cenjiu','落石')).toMatchObject({basis:'direct-exchange',sourceEventId:source!.id,confidence:1});
+    await turn('move',{destinationId:'subloc_ferry_berm'});
+    await turn('combat',{targetId:'npc_shuiyuya'});
+    await turn('quest',{questId:'quest_first_clearance',choiceId:'claim_reward'});
+    await turn('move',{destinationId:'loc_luhuadu'});
+    expect(approvedPlayerActions(save).some(a => a.text === WAIT_FOR_ENVOY)).toBe(true);
+    const beforeDawn=structuredClone(save);
+    // The seed is fixed by save and source event. Missed conversations retry the following dawn.
+    for(let attempt=0; attempt<12 && !evidence.some(e=>e.npcId===ENVOY);attempt++) await text(WAIT_FOR_ENVOY);
+    expect(worldView(save).talkableNpcs?.map(n=>n.id)).toContain(ENVOY);
+    const handoff = evidence.find(e=>e.npcId===ENVOY)!;
+    const event = {id:handoff.eventId,saveId:save.saveId,source:'RULES' as const,ruleVersion:save.ruleVersion,
+      type:'r3.patrol.waited',branchId:'root' as const,beforeRevision:beforeDawn.revision,afterRevision:beforeDawn.revision+1,
+      occurredAt:'2026-12-02T00:00:00.000Z',payload:{stateDelta:{timeChange:Number(save.state.facts.gameMinute)-Number(beforeDawn.state.facts.gameMinute),
+        locationChange:null,factChanges:[]}}};
+    expect(recordPatrol(event,beforeDawn).payload).toHaveProperty('r3Report');
+    const withoutFerryman = {...beforeDawn,state:{...beforeDawn.state,facts:{...beforeDawn.state.facts,npcPresence:[]}}};
+    expect(recordPatrol(event,withoutFerryman).payload).not.toHaveProperty('r3Report');
+    if(beforeDawn.schemaVersion!==3) throw Error('v3 expected');
+    const forgot = {...beforeDawn,memoryMode:'forgetting' as const,state:{...beforeDawn.state,facts:{...beforeDawn.state.facts,
+      r3Patrol:{...(beforeDawn.state.facts.r3Patrol as Record<string,unknown>),seen:100}}}};
+    expect(recordPatrol(event,forgot).payload).not.toHaveProperty('r3Report');
+    const expected={basis:'reported',sourceNpcId:'npc_cenjiu',sourceEventId:source!.id,confidence:.8};
+    expect(await prior(ENVOY,'落石')).toMatchObject(expected);
+    expect(await prior(ENVOY,'来历')).toMatchObject({basis:'uncertain'});
+    expect(await prior(ENVOY,'姓名')).toMatchObject({basis:'uncertain'});
+    await text('对分舵查渡人说：今日往哪里走');
+    for(const place of ['loc_wangqitai','loc_zheguiping']){
+      await turn('move',{destinationId:place});
+      expect(await prior(ENVOY,'落石')).toEqual({recall:null});
+      await text(WAIT_FOR_ENVOY);
+      expect(worldView(save)).toMatchObject({place:{id:place},talkableNpcs:[{id:ENVOY}]});
+      expect(await prior(ENVOY,'落石')).toMatchObject(expected);
+      expect(await prior('npc_cenjiu','落石')).toEqual({recall:null});
+    }
+    expect(evidence.filter(row=>row.npcId===ENVOY && row.authorizedFacts.sourceEventId===source!.id)).toHaveLength(1);
+    expect((await app.request(recallPath(ENVOY,'落石')+'&branchId=other')).status).toBe(409);
+    if(save.schemaVersion!==3)throw Error('v3 expected');
+    save={...save,branchId:'side',parentBranchId:'root',forkRevision:save.revision};
+    expect(await prior(ENVOY,'落石')).toEqual({recall:null});
   });
 });

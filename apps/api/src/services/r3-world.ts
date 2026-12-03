@@ -1,3 +1,4 @@
+import { R3_RULE_VERSION, SOCIAL_MEMORY_VERSION, socialHash, socialVisibility } from './r3-world-social.js';
 import { createHash } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 import { canonicalJson } from '@jiuxiao/domain';
@@ -5,7 +6,7 @@ import { createP1SaveMemoryPolicy, assertP1SaveMemoryPolicy } from './p1-memory-
 import type { DomainEvent, MemoryMode, SaveEnvelope, SaveEnvelopeV2, SaveEnvelopeV3 } from '@jiuxiao/contracts';
 import { PROLOGUE_V11_RULE_VERSION } from '@jiuxiao/content/prologue-v11';
 
-export const R3_RULE_VERSION = 'prologue-v1.1-r3-world';
+export { R3_RULE_VERSION };
 export const usesReviewCanon = (version: string) => version === R3_RULE_VERSION || version === PROLOGUE_V11_RULE_VERSION;
 
 // Committed game minutes alone advance the ferryman's working day. The
@@ -13,10 +14,10 @@ export const usesReviewCanon = (version: string) => version === R3_RULE_VERSION 
 export function ferrymanActivity(minute: unknown): string | null {
   if (typeof minute !== 'number' || !Number.isSafeInteger(minute) || minute < 0) return null;
   const clock = minute % 1440;
-  if (clock >= 300 && clock < 660) return '岑九正俯身收缆，把湿绳一圈圈盘在脚边。';
+  if (clock >= 300 && clock < 660) return '岑九把篙探入水中，试着今日的水势。';
   const day = Math.floor(minute / 1440);
   const lastLight = 1110 + 30 * Math.sin(2 * Math.PI * day / 365.2422);
-  if (clock >= 780 && clock < lastLight) return '岑九扶篙试水，眼睛循着水纹往下游去。';
+  if (clock >= 780 && clock < lastLight) return '岑九低头补缆，湿绳在膝上一圈圈盘起。';
   return null;
 }
 
@@ -47,12 +48,13 @@ const sightPolicy = {
   sight:[360,1050], presence:'working-before-and-after-event', disclosure:['summary'], names:false,
 } as const;
 const sightHash = ('sha256:'+createHash('sha256').update(canonicalJson(sightPolicy)).digest('hex')) as `sha256:${string}`;
-export function r3Policy(mode:MemoryMode) {
+export function r3Policy(mode:MemoryMode, legacy = false) {
+  if (!legacy) return {...createP1SaveMemoryPolicy(mode,0,SOCIAL_MEMORY_VERSION),visibilityPolicyVersion:socialVisibility.version,visibilityPolicyHash:socialHash};
   return {...createP1SaveMemoryPolicy(mode,0,R3_MEMORY_VERSION), visibilityPolicyVersion:sightPolicy.version,visibilityPolicyHash:sightHash};
 }
 export function assertWorldMemory(save:SaveEnvelopeV2|SaveEnvelopeV3) {
   if(save.ruleVersion!==R3_RULE_VERSION)return assertP1SaveMemoryPolicy(save);
-  if(save.schemaVersion!==3 || save.memoryPolicyVersion!==R3_MEMORY_VERSION || !isDeepStrictEqual(save.memoryPolicy,r3Policy(save.memoryMode)))
+  if(save.schemaVersion!==3 || ![R3_MEMORY_VERSION,SOCIAL_MEMORY_VERSION].includes(save.memoryPolicyVersion) || !isDeepStrictEqual(save.memoryPolicy,r3Policy(save.memoryMode,save.memoryPolicyVersion===R3_MEMORY_VERSION)))
     throw Error('R3_MEMORY_POLICY_MISMATCH');
   return save.memoryMode;
 }

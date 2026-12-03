@@ -103,7 +103,8 @@ const reviewRuntime = v11Review && plugin ? prepareTurnRuntime(createPrologueV11
 const r3 = process.env.JIUXIAO_R3_WORLD === 'true';
 if (r3 && (!v11Review || !plugin)) throw new Error('R3_REQUIRES_LOCAL_REVIEW');
 const runtime = r3 && plugin ? prepareTurnRuntime(createPrologueV11ReviewPlugin(plugin, true), slots, budget) : reviewRuntime;
-const compatibility = [...(r3 && reviewRuntime ? [reviewRuntime] : []), ...(v11Review && originalRuntime ? [originalRuntime] : [])];
+const legacyR3 = r3 && plugin ? prepareTurnRuntime(createPrologueV11ReviewPlugin(plugin,true,true),slots,budget) : undefined;
+const compatibility = [...(legacyR3 ? [legacyR3] : []), ...(r3 && reviewRuntime ? [reviewRuntime] : []), ...(v11Review && originalRuntime ? [originalRuntime] : [])];
 const rulesForSave = runtime ? (save: Parameters<typeof selectGameRuntime>[0]) =>
   selectGameRuntime(save, runtime, compatibility)?.rules : undefined;
 const dataPolicy=process.env.NODE_ENV==='production'?loadDataPolicy(process.env.ACCOUNT_DATA_POLICY_PATH):undefined;
@@ -117,7 +118,7 @@ const v2 = workerPool && runtime?.narrativeFallback ? await prepareNarrativeV2Ru
 }) : undefined;
 const turnRepository = createPostgresServerTurnRepository(pool, true,
   process.env.NODE_ENV === 'production' ? () => dataPolicy : undefined, v2?.port);
-const storyArchive=process.env.STORY_ARCHIVE_ENABLED==='true'?new StoryArchive(pool):undefined;
+const storyArchive=process.env.STORY_ARCHIVE_ENABLED==='true'?new StoryArchive(pool,r3):undefined;
 if(storyArchive)await pool.query('SELECT narrative_text FROM story_narratives LIMIT 0');
 type Tail<Items extends readonly unknown[]> = Items extends readonly [unknown, ...infer Rest] ? Rest : never;
 const narrator = runtime && ((receipt: Parameters<typeof runtime.narrator>[0],

@@ -2,7 +2,9 @@ name: jiuxiao-workspace
 on:
   pull_request:
   push:
-    branches: [main]
+    # The isolated world-system candidate can run verify without opening a
+    # pull request that may provision an external Supabase preview.
+    branches: [main, codex/r3-world]
 
 permissions:
   contents: read

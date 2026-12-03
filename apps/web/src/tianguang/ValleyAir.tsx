@@ -76,3 +76,29 @@ export function BodyStudy({ stamina }: { stamina: number | null }) {
     <figcaption><span>吐纳身架</span><strong>{tired?'收势':'沉肩'}</strong>
       {tired?'息短，肩背尚重。先收住前探的手。':'掌向外送，肩向下沉。呼气时，慢慢卸去臂上的力。'}</figcaption></figure>;
 }
+
+/** Ink figure in the middle distance. Each stop changes the angle of the
+ * walking staff and the hand carrying the ferry register. */
+export function PatrolFigure({place}:{place:string}) {
+  const ref=useRef<HTMLCanvasElement>(null);
+  useEffect(()=>{
+    const ctx=ref.current?.getContext('2d');
+    if (!ctx) return;
+    ctx.clearRect(0,0,96,144);
+    const ink=(color:string,path:string)=>{ctx.fillStyle=color;ctx.fill(new Path2D(path));};
+    ink('#27332f88','M9 133 Q43 124 77 131 Q48 140 9 133');
+    ink('#28312e','M38 88 L53 88 46 122 39 133 27 133 35 126Z M47 87 L59 84 62 121 70 128 68 131 56 129Z');
+    ink('#626858','M31 41 Q37 34 48 37 Q58 37 60 53 L56 78 65 105 Q47 111 25 103 L33 69 23 79 20 72Z');
+    ink('#39443d','M29 48 L39 44 36 76 27 100 24 102 30 73 19 82 17 75Z M47 65 L55 56 51 85 56 104 43 107Z');
+    ink('#b8a079','M38 20 Q46 15 52 24 L51 29 55 31 51 34 47 35 47 40 39 38Z');
+    ink('#46463a','M20 25 Q33 16 42 12 Q48 14 63 24 L63 26 Q43 25 22 29Z');
+    ink('#9c885d','M22 24 L42 12 55 21 42 17Z');
+    ink('#776347','M31 41 L35 38 52 66 50 72Z');
+    const writing=place==='loc_zheguiping';
+    ink('#3b352e',writing?'M51 60 L70 56 73 68 54 73Z':'M44 66 L60 64 62 79 45 82Z');
+    ink('#c1ac82',writing?'M53 60 L69 58 70 61 54 65Z':'M45 66 L59 65 59 68 46 70Z');
+    ink('#a08a69','M48 44 Q53 42 56 51 L62 58 69 55 71 58 60 64 49 56Z');
+    if(!writing) ink('#544d3d',place==='loc_wangqitai'?'M71 44 L73 43 62 130 60 131Z':'M70 44 L72 44 73 130 71 131Z');
+  },[place]);
+  return <canvas ref={ref} width="96" height="144" className="r3-patrol" role="img" aria-label="分舵查渡人携着渡册" />;
+}

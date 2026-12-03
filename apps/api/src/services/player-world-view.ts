@@ -1,3 +1,4 @@
+import { ENVOY, ENVOY_LABEL, envoyActivity } from './r3-world-social.js';
 import { usesReviewCanon, R3_RULE_VERSION, onDuty, ferrymanActivity } from './r3-world.js';
 
 import { PrologueV1FactsSchema, StateDeltaSchema, type SaveEnvelope, type StateDelta, type TurnReceipt } from '@jiuxiao/contracts';
@@ -113,6 +114,10 @@ export function worldView(save: SaveEnvelope) {
     const label = approvedLabel(id);
     return label ? [{ id, label }] : [];
   });
+  const envoy = envoyActivity(save);
+  const presentNpcs = labels(present.map(npc => npc.npcId));
+  if (envoy) presentNpcs.push({id:ENVOY,label:ENVOY_LABEL});
+  const activities = [present.some(npc => npc.npcId === 'npc_cenjiu') ? ferrymanActivity(minute.data) : null,envoy].filter(Boolean);
   return {
     schemaVersion: 1 as const,
     revision: save.revision,
@@ -127,8 +132,9 @@ export function worldView(save: SaveEnvelope) {
         : legacyClueLabels.get(id);
       return label ? [{ id, label }] : [];
     }),
-    ...(save.ruleVersion === R3_RULE_VERSION ? { r3World: true, activity: present.some(npc => npc.npcId === 'npc_cenjiu') ? ferrymanActivity(minute.data) : null } : {}),
-    presentNpcs: labels(present.map(npc => npc.npcId)),
+    ...(save.ruleVersion === R3_RULE_VERSION ? { r3World: true, activity: activities.join(' ') || null,
+      talkableNpcs:presentNpcs.filter(npc => npc.id === 'npc_cenjiu' || npc.id === ENVOY) } : {}),
+    presentNpcs,
     visibleObjects: labels(book.observations.filter(target =>
       !(cleared && target.targetId === 'obstacle_rockslide') && target.locationId === locationId && (!('sublocationIds' in target) ||
         (target.sublocationIds as readonly string[]).includes(activeSublocation ?? '')))
@@ -166,6 +172,9 @@ const eventFields: Readonly<Record<string, Readonly<Record<string, ProjectValue>
     } },
   'talk.topic_learned': { npcId: choice(book.npcPresenceIds), clueId: choice(book.clueIds) },
   'observe.result': { kecCount: count },
+  'r3.patrol.waited': { kecCount: count },
+  'r3.patrol.asked': { npcId: choice([ENVOY]), kecCount: count,
+    reply: choice(['清早在渡口对渡次，往望气台看水道，午后到折桂坪记路。','你要问旧事，说说是哪一桩。']) },
   'combat.resolved': { targetId: choice(book.combatTargets.map(row => row.targetId)),
     outcome: choice(['retreat', 'clear', 'clear_wounded']), ruleVersion: (value, event) => value === event.ruleVersion ? value : undefined, kecCount: count },
   'quest.completed': { questId: choice([book.quest.questId]) },

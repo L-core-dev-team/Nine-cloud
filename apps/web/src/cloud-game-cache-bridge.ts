@@ -71,6 +71,12 @@ export class CloudGameCacheBridge {
     this.value=await this.store.change(this.scope,this.value.epoch,current=>finishGameAction(current,this.scope,key,receipt,text));
     return this.value;
   }
+  async forgetProse(through:number) {
+    await this.ready();
+    this.value=await this.store.change(this.scope,this.value.epoch,current=>({
+      ...current,history:current.history.map(row=>row.revision<=through?{...row,text:''}:row),
+    }));
+  }
   async remember(position:ReadingPosition) {
     await this.ready();
     this.value=await this.store.change(this.scope,this.value.epoch,current=>({...current,position}));

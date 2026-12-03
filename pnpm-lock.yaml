@@ -46,6 +46,9 @@ importers:
       '@jiuxiao/scene':
         specifier: workspace:*
         version: link:../../packages/scene
+      '@jiuxiao/world':
+        specifier: workspace:*
+        version: link:../../packages/world
       hono:
         specifier: 4.13.12
         version: 4.13.12

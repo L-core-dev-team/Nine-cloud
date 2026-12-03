@@ -4,7 +4,7 @@ import type { TurnReceipt } from '@jiuxiao/contracts';
 export type Camera = SceneSpec['cameraFamilies'][number]['id'];
 export type Mode = 'you' | 'du' | 'tan' | 'dou' | 'guan';
 export type KnownFact = { id: string; label: string; excerpts: string[] };
-export type View = { spec: SceneSpec; place: string; npcs: {id:string;label:string}[]; facts: KnownFact[]; r3?: boolean; activity?: string | null };
+export type View = { spec: SceneSpec; place: string; npcs: {id:string;label:string}[]; facts: KnownFact[]; speakers?: {id:string;label:string}[]; r3?: boolean; activity?: string | null };
 export type Citation = {factId:string;quoteSpan?:{narrationId:string;start:number;end:number}|undefined};
 
 export function sceneEnabled() {
@@ -41,7 +41,11 @@ export function readView(body: Record<string,unknown>, revision: number, branch:
     return {...f, excerpts: Array.isArray(parts) ? parts.filter((s):s is string=>typeof s==='string' && s.length>1) : []};
   });
   const r3 = import.meta.env.VITE_JX_R3_WORLD === '1' && body.r3World === true;
-  return {r3, activity:r3 && typeof body.activity === 'string' ? body.activity : null, spec:s as unknown as SceneSpec, place:body.place.label, npcs:body.presentNpcs.filter(named), facts};
+  const npcs = body.presentNpcs.filter(named);
+  const speakers = r3 && Array.isArray(body.talkableNpcs)
+    ? npcs.filter(npc => (body.talkableNpcs as unknown[]).some(value => value === npc.id || (named(value) && value.id === npc.id)))
+    : npcs.filter(npc => npc.id === 'npc_cenjiu');
+  return {r3, speakers, activity:r3 && typeof body.activity === 'string' ? body.activity : null, spec:s as unknown as SceneSpec, place:body.place.label, npcs, facts};
 }
 
 export function direct(receipt: TurnReceipt | null, hasCompany:boolean): {mode:Mode;camera:Camera;duration:number} {

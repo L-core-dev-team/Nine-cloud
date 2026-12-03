@@ -1,4 +1,4 @@
-import { r3Policy, R3_RULE_VERSION, usesReviewCanon } from './r3-world.js';
+import { r3Policy, R3_MEMORY_VERSION, R3_RULE_VERSION, usesReviewCanon } from './r3-world.js';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
@@ -102,7 +102,7 @@ export class AuthoritativeGameService {
   const canonArtifactHash=await computeCanonRuntimeArtifactHash(this.runtime.rules.canonVersion);
   const state=this.runtime.initialState({ownerId,saveId,choices:ruleChoices});
   if(state.facts.archiveKind==='local-untrusted-v1')throw new Error('INVALID_AUTHORITATIVE_INITIAL_STATE');
-  const memoryPolicy=this.runtime.rules.ruleVersion===R3_RULE_VERSION?r3Policy(memoryMode.data):createP1SaveMemoryPolicy(memoryMode.data,0,this.runtime.rules.memoryPolicyVersion);
+  const memoryPolicy=this.runtime.rules.ruleVersion===R3_RULE_VERSION?r3Policy(memoryMode.data,this.runtime.rules.memoryPolicyVersion===R3_MEMORY_VERSION):createP1SaveMemoryPolicy(memoryMode.data,0,this.runtime.rules.memoryPolicyVersion);
   const save=SaveEnvelopeSchema.parse({schemaVersion:3,saveId,revision:0,ruleVersion:this.runtime.rules.ruleVersion,canonVersion:this.runtime.rules.canonVersion,canonArtifactHash,memoryPolicyVersion:this.runtime.rules.memoryPolicyVersion,memoryMode:memoryMode.data,memoryPolicy,branchId:'root',parentBranchId:null,forkRevision:0,createdPolicyVersion:memoryPolicy.policyVersion,sourceMigrationId:null,state:{...state,facts:{...state.facts,creationRequestHash:hash}}});
   if(await this.repository.createForOwner(ownerId,save,characterProfile))return {status:'created',save,...(characterProfile ? {characterProfile} : {}),duplicate:false} as const;
   const winner=await this.repository.getForOwner(ownerId,saveId);

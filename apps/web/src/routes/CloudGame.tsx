@@ -67,16 +67,21 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
   const [cue,setCue]=useState<InkCue|null>(null);
   const [motionSkipped,setMotionSkipped]=useState(false);
   const returnFocus=useRef(false);
-  const [recollection,setRecollection]=useState<{revision:number;saveId:string;line:string}|null>(null);
+  const [speakerId, setSpeakerId] = useState('npc_cenjiu');
+  const [recollection,setRecollection]=useState<{revision:number;branch:string;saveId:string;npc:string;line:string;basis:string}|null>(null);
+  const recallRequest = useRef(0);
   async function recallExchange(subject:string) {
-    if (!save || !view?.r3 || !hasSpeaker) return;
-    const revision=save.revision;
-    const path='/api/games/'+encodeURIComponent(saveId)+'/npcs/npc_cenjiu/memory-recall?revision='+revision+'&utterance='+encodeURIComponent('你还记得'+subject+'？');
+    if (!save || !view?.r3 || !speaker) return;
+    const request = ++recallRequest.current;
+    const revision=save.revision, branch=view.spec.stand.branchId, npc=speaker.id;
+    const path='/api/games/'+encodeURIComponent(saveId)+'/npcs/'+encodeURIComponent(npc)+'/memory-recall?revision='+revision+'&utterance='+encodeURIComponent('你还记得'+subject+'？');
     try {
       const answer=await gameRequest(path);
-      if(answer.revision===revision && answer.branchId===view.spec.stand.branchId && typeof answer.reply==='string')
-        setRecollection({revision,saveId,line:answer.reply});
-    } catch {setRecollection({revision,saveId,line:'这一刻未能问明。'});}
+      if(request===recallRequest.current && answer.revision===revision && answer.branchId===branch && typeof answer.reply==='string') {
+        const basis = answer.basis==='reported'?'转述':answer.basis==='witnessed'?'亲见':answer.basis==='direct-exchange'?'亲历':'存疑';
+        setRecollection({revision,branch,saveId,npc,line:answer.reply,basis});
+      }
+    } catch {if(request===recallRequest.current)setRecollection({revision,branch,saveId,npc,line:'这一刻未能问明。',basis:''});}
   }
   const [folio,setFolio]=useState(false);
   const [showActions,setShowActions] = useState(false);
@@ -109,6 +114,7 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
   },[]);
 
   const narrationReads = useRef(new Set<string>());
+  const erasedThrough = useRef(-1);
   const sending = useRef(false);
   const resultRegion = useRef<HTMLElement>(null);
   const presentingReceipt = useRef<string | null>(null);
@@ -120,7 +126,7 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
     const signal = abort.current.signal;
     void readPublishedNarrative(gameRequest, saveId, turnId, signal)
       .then(published => {
-        if (signal.aborted) return;
+        if (signal.aborted || confirmed.resultingRevision <= erasedThrough.current) return;
         if (published) setHistory(previous => mergeHistory(previous, [{ receipt: confirmed, ...published }]));
         else if (presentingReceipt.current === turnId) setNarrative('行动已结算，正文可稍后刷新读取。');
       }).catch(() => {
@@ -164,8 +170,8 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
         const legacyPending=readPendingTurn(saveId);
         if(cached.pending)setPendingTurn(cached.pending);
         else if(!legacyPending||cached.history.some(row=>row.id===legacyPending.idempotencyKey))setPendingTurn(null);
-        const last=cached.history.at(-1);if(last&&last.revision<=next.revision){setReceipt(last.receipt);setNarrative(last.text);}
-        setHistory(previous=>mergeHistory(previous,cached.history.filter(row=>row.receipt.decision.status==='accepted').map(row=>({receipt:row.receipt,text:row.text,source:'local-cache'}))));
+        const last=next.ruleVersion==='prologue-v1.1-r3-world'?undefined:cached.history.at(-1);if(last&&last.revision<=next.revision){setReceipt(last.receipt);setNarrative(last.text);}
+        if(next.ruleVersion!=='prologue-v1.1-r3-world')setHistory(previous=>mergeHistory(previous,cached.history.filter(row=>row.receipt.decision.status==='accepted').map(row=>({receipt:row.receipt,text:row.text,source:'local-cache'}))));
       }
     }
     if(abort.current.signal.aborted)throw new Error('GAME_SESSION_CHANGED');
@@ -182,10 +188,15 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
     const sceneValue=response.scene as {location?:unknown;inventory?:unknown}|undefined;
     setInventory(Array.isArray(sceneValue?.inventory)?sceneValue.inventory.filter((item):item is {name:string;quantity:number}=>!!item&&typeof item.name==='string'&&Number.isSafeInteger(item.quantity)&&item.quantity>0):[]);
     if(typeof sceneValue?.location==='string')setScene(sceneValue.location);
+    let archiveRead = false;
     try {
       const archive=await gameRequest(`/api/games/${encodeURIComponent(saveId)}/story`);
       const rows=parseHistory(archive.items,saveId,next.revision);
-      setHistory(previous=>mergeHistory(previous,rows));setNextBefore(typeof archive.nextBefore==='number'?archive.nextBefore:null);setHistoryUnavailable(false);
+      const erased=typeof archive.erasedThrough==='number'?archive.erasedThrough:-1;
+      archiveRead = true;
+      if(erased>=0) erasedThrough.current=Math.max(erasedThrough.current,erased);
+      setHistory(previous=>redactHistory(mergeHistory(previous,rows),erasedThrough.current));setNextBefore(typeof archive.nextBefore==='number'?archive.nextBefore:null);setHistoryUnavailable(false);
+      if(erased>=0)await bridge.current?.forgetProse(erased).catch(()=>setNotice('本机正文缓存清理尚未确认，请重新进入存档核对。'));
     } catch { setHistoryUnavailable(true); }
 
     setOpening(Array.isArray(response.opening) ? response.opening.filter((line): line is string => typeof line === 'string').slice(0, 20) : []);
@@ -193,8 +204,12 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
       const prior = TurnReceiptSchema.parse(response.latestReceipt);
       if (prior.saveId !== saveId || prior.resultingRevision > next.revision) throw new Error('INVALID_GAME_RESPONSE');
       setReceipt(prior);
-      setNarrative('这次行动已经确认，原剧情文字暂未读取。可重试读取存档，不会再次执行行动。');
-      refreshNarration(prior);
+      if (prior.resultingRevision <= erasedThrough.current) {
+        setNarrative('这一程的存文已删除。');
+      } else {
+        setNarrative('这次行动已经确认，原剧情文字暂未读取。可重试读取存档，不会再次执行行动。');
+        if (next.ruleVersion !== 'prologue-v1.1-r3-world' || archiveRead) refreshNarration(prior);
+      }
     }
     let nextRulesUnavailable = false;
     let nextSuggestionsUnavailable = false;
@@ -424,7 +439,7 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
   async function loadEarlier() {
     if(nextBefore===null||!save)return;
     try{const result=await gameRequest(`/api/games/${encodeURIComponent(saveId)}/story?before=${nextBefore}`);
-      setHistory(previous=>mergeHistory(previous,parseHistory(result.items,saveId,save.revision)));
+      setHistory(previous=>redactHistory(mergeHistory(previous,parseHistory(result.items,saveId,save.revision)),erasedThrough.current));
       setNextBefore(typeof result.nextBefore==='number'?result.nextBefore:null);
     }catch{setNotice('较早的经历暂时无法读取，请稍后重试。');}
   }
@@ -447,7 +462,9 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
     }
   },[receipt,currentInHistory,busy,pendingTurn,rememberPosition]);
   const view=enabled && save && projected?.spec.stand.revision===save.revision && projected.spec.stand.placeId===save.state.locationId ? projected:null;
-  const hasSpeaker = view?.npcs.some(n=>n.id==='npc_cenjiu') === true;
+  const speakers = view?.speakers ?? [];
+  const speaker = speakers.find(npc => npc.id === speakerId) ?? speakers[0];
+  const hasSpeaker = !!speaker;
   const plan=direct(receipt,hasSpeaker);
   const cultivate=view?.r3 && receipt?.decision.status==='accepted' && receipt.decision.events.some(event=>event.type==='cultivate.attempted');
   const mode=preference==='tan'&&!hasSpeaker?'you':preference??(cultivate?'guan':plan.mode);
@@ -480,7 +497,7 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
   return <GameShell saveId={saveId} readingReady={!!save&&cacheReady&&!refreshBusy} immersive readingScope={cacheKey} readingPosition={readingPosition} onReadingPositionChange={rememberPosition}>
     {TianguangScene && view && <Suspense fallback={null}><TianguangScene view={view} camera={camera} mode={mode} duration={motionSkipped?0:plan.duration}
       locked={!!manualCamera||!!preference} unlock={()=>{setManualCamera(null);setPreference(null);}} skip={()=>setMotionSkipped(true)}
-      stamina={typeof save?.state.facts.stamina==='number'?save.state.facts.stamina:null} openJournal={()=>setFolio(true)} preparePractice={suggestions.some(a=>a.id==='cultivate:breath')?()=>{const action=suggestions.find(a=>a.id==='cultivate:breath');if(action)chooseSuggestion(action);document.getElementById('p2-action-input')?.focus();}:undefined} setCamera={setManualCamera} setMode={switchMode} add={addCitation} cue={cue} openJourney={()=>setShowState(true)} exit={onBack}/></Suspense>}
+      stamina={typeof save?.state.facts.stamina==='number'?save.state.facts.stamina:null} speakerId={speaker?.id} openJournal={()=>setFolio(true)} preparePractice={suggestions.some(a=>a.id==='cultivate:breath')?()=>{const action=suggestions.find(a=>a.id==='cultivate:breath');if(action)chooseSuggestion(action);document.getElementById('p2-action-input')?.focus();}:undefined} setCamera={setManualCamera} setMode={switchMode} add={addCitation} cue={cue} openJourney={()=>setShowState(true)} exit={onBack}/></Suspense>}
     <header className="story-header"><div><span className="eyebrow">{ISOLATED_PLAYTEST?'九霄 · 隔离试玩':'九霄 · 行旅'}</span><h1>{scene}</h1></div>
       {realm&&<RealmPlaque status={realm} onOpen={()=>setShowRealm(true)}/>}
       <div className="story-utilities"><span aria-live="polite">{busy?'正在记录…':pendingTurn?'结果待确认':save?(historyUnavailable?'进度已保存':'经历已保存'):'正在读取…'}</span>
@@ -536,10 +553,21 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
         </details>
       </section>}
     </div>
-    {view?.r3 && mode==='tan' && hasSpeaker && <aside className="r3-recall" aria-label="问旧"><span>问岑九旧事</span>
-      <button onClick={()=>void recallExchange('落石')}>渡口落石</button><button onClick={()=>void recallExchange('望气台')}>上回的劝告</button><button onClick={()=>void recallExchange('走到渡边')}>可曾见过我</button>
-      {recollection?.saveId===saveId && recollection.revision===save?.revision && <p role="status">{recollection.line}</p>}</aside>}
-    {folio && view?.r3 && save && <GameInfoDialog label="行旅卷宗" onClose={()=>setFolio(false)}><TravelFolio key={saveId+':'+view.spec.stand.branchId} saveId={saveId} branch={view.spec.stand.branchId} revision={save.revision} request={gameRequest}/></GameInfoDialog>}
+    {view?.r3 && mode==='tan' && speaker && <aside className="r3-recall" aria-label="问旧">
+      {speakers.length>1 && <select aria-label="问谁的旧事" value={speaker.id} onChange={e=>{++recallRequest.current;setRecollection(null);setSpeakerId(e.target.value);}}>
+        {speakers.map(npc=><option key={npc.id} value={npc.id}>{npc.label}</option>)}</select>}
+      <span>问{speaker.label}旧事</span>
+      <button onClick={()=>void recallExchange('落石')}>渡口落石</button>
+      {speaker.id==='npc_cenjiu' ? <><button onClick={()=>void recallExchange('望气台')}>上回的劝告</button><button onClick={()=>void recallExchange('走到渡边')}>可曾见过我</button></> :
+        <button onClick={()=>void recallExchange('鸦群')}>石上的鸦群</button>}
+      {recollection?.saveId===saveId && recollection.branch===view.spec.stand.branchId && recollection.npc===speaker.id && recollection.revision===save?.revision &&
+        <div role="status"><small>{recollection.basis}</small><p>{recollection.line}</p></div>}</aside>}
+    {folio && view?.r3 && save && bridge.current && <GameInfoDialog label="行旅卷宗" onClose={()=>setFolio(false)}><TravelFolio key={saveId+':'+view.spec.stand.branchId} ownerId={bridge.current.scope.ownerId} saveId={saveId} branch={view.spec.stand.branchId} revision={save.revision} request={gameRequest} afterErase={async through=>{
+      erasedThrough.current=Math.max(erasedThrough.current,through);
+      setNarrative('');
+      setHistory(rows=>redactHistory(rows,through));
+      await bridge.current?.forgetProse(through);
+    }}/></GameInfoDialog>}
     {showActions&&<GameInfoDialog label="当前可以尝试" onClose={()=>setShowActions(false)}><p>选择一项填入行动框，确认后才会执行。</p><div className="story-all-actions">{suggestions.map(suggestionButton)}</div></GameInfoDialog>}
     {showRealm&&realm&&<GameInfoDialog label="境界" className="jx-realm-dialog" onClose={()=>setShowRealm(false)}><RealmChart status={realm}/></GameInfoDialog>}
     {showState&&save&&<GameInfoDialog label="人物与行囊" onClose={()=>setShowState(false)}>
@@ -549,6 +577,9 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
 }
 
 type HistoryEntry={receipt:TurnReceipt;text:string|null;source:string|null};
+function redactHistory(rows:HistoryEntry[], through:number):HistoryEntry[] {
+  return through < 0 ? rows : rows.map(row => row.receipt.resultingRevision <= through ? {...row,text:null,source:null} : row);
+}
 function parseHistory(value:unknown,saveId:string,revision:number):HistoryEntry[] {
  if(!Array.isArray(value)||value.length>100)throw new Error('INVALID_STORY_HISTORY');
  return value.map(raw=>{if(!raw||typeof raw!=='object')throw new Error('INVALID_STORY_HISTORY');const row=raw as Record<string,unknown>;

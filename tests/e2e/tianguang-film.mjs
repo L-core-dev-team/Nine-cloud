@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -140,16 +141,67 @@ export async function captureFilm(context, origin, out, request, route='observat
       await film.getByText('你问过落石挡道的事。',{exact:true}).waitFor();
       await take('remembered-exchange');
       await scene.getByRole('button',{name:'观',exact:true}).click();
-      await scene.getByRole('button',{name:'调息一刻',exact:true}).click();
+      const practice=scene.getByRole('button',{name:'调息一刻',exact:true});
+      const hits=await practice.evaluate(el=>{
+        const {left,top,width,height}=el.getBoundingClientRect();
+        return el.contains(document.elementFromPoint(left+width/2,top+height/2));
+      });
+      assert.ok(hits,'Practice control must own its click target');
+      await practice.click();
+      assert.ok(await film.getByTestId('p2-action-input').evaluate(el=>el===document.activeElement));
       const before=Number(await scene.getAttribute('data-revision'));
       await film.getByTestId('p2-submit-action').click();
       await scene.locator('xpath=self::*[@data-revision="'+(before+1)+'"]').waitFor();
+      const practiceView=await request(game+'/view');
+      assert.ok(practiceView.gameMinute>arrival.gameMinute);
+      const practiced=await request(game+'/story');
+      assert.ok(practiced.items.some(row=>row.receipt.resultingRevision===before+1 &&
+        row.receipt.decision.events.some(event=>event.type==='cultivate.attempted')));
+      // Reopen and refresh in a second tab so the live recording keeps its original audio context.
+      const resumed=await context.newPage();
+      try {
+        await resumed.goto(film.url());
+        await resumed.reload();
+        await resumed.locator('[data-testid="tianguang-scene"][data-revision="'+practiceView.revision+'"]').waitFor();
+        assert.deepEqual(await request(game+'/view'),practiceView);
+      } finally {await resumed.close();}
+      await film.bringToFront();
       await take('breathing');await film.screenshot({path:join(out,'body.png')});
       await scene.getByRole('button',{name:'游',exact:true}).click();
       await turn('去望气台');await take('lookout');await film.screenshot({path:join(out,'lookout.png')});
       await turn('观察落石堵渡');await turn('细察落石堵渡');
       await turn('去芦花渡');await suggestion('quest');
-      await turn('去望气台');await turn('去折桂坪');
+      async function askPatrol() {
+        await scene.getByRole('button',{name:'谈',exact:true}).click();
+        const speaker=film.getByRole('combobox',{name:'问谁的旧事'});
+        if(await speaker.count()) await speaker.selectOption('npc_ferry_envoy');
+        const response=film.waitForResponse(r=>r.url().includes('/npcs/npc_ferry_envoy/memory-recall?'));
+        await film.getByRole('button',{name:'渡口落石',exact:true}).click();
+        const answer=await (await response).json();
+        await film.getByRole('status').getByText(answer.reply,{exact:true}).waitFor();
+        return answer;
+      }
+      let delivered;
+      for (let dawn=0;dawn<18;dawn++) {
+        await turn('等候查渡人');
+        delivered=await askPatrol();
+        if(delivered.basis==='reported') break;
+        await scene.getByRole('button',{name:'游',exact:true}).click();
+      }
+      assert.equal(delivered?.basis,'reported','The ferry meeting produced a sourced report');
+      assert.equal(delivered.sourceNpcId,'npc_cenjiu');
+      await take('ferry-report');
+      for(const [destination,tag] of [['去望气台','lookout-register'],['去折桂坪','ridge-register']]) {
+        await scene.getByRole('button',{name:'游',exact:true}).click();
+        await turn(destination);await turn('等候查渡人');
+        const answer=await askPatrol();
+        assert.equal(answer.reply,delivered.reply);
+        assert.equal(answer.sourceEventId,delivered.sourceEventId);
+        assert.ok(await scene.getByRole('img',{name:'分舵查渡人携着渡册'}).isVisible());
+        await take(tag);
+        await film.screenshot({path:join(out,tag+'.png')});
+      }
+      await scene.getByRole('button',{name:'游',exact:true}).click();
       const beforeArt=await request(game+'/view');
       await chooseArt(film,'afterlight');await take('ridge-afterlight');
       await chooseArt(film,'fidelity');await take('ridge');
@@ -162,6 +214,40 @@ export async function captureFilm(context, origin, out, request, route='observat
       await (await download).saveAs(join(out,'folio.json'));
       assert.equal(await dialog.locator('article').count(),beforeArt.revision);
       await film.screenshot({path:join(out,'folio.png')});
+      const exported=JSON.parse(await readFile(join(out,'folio.json'),'utf8'));
+      await dialog.getByText('本机副本',{exact:true}).click();
+      const imported=dialog.getByRole('region',{name:'导入的行旅副本'});
+      async function rejectCopy(name, copy, message) {
+        await dialog.locator('input[type=file]').setInputFiles({
+          name: name + '.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(copy))
+        });
+        await dialog.getByRole('status').filter({hasText: name + '.json'}).filter({hasText: message}).waitFor();
+        assert.equal(await imported.count(),0);
+        assert.equal(await dialog.getByRole('button',{name:'删除本机副本'}).count(),0);
+      }
+      await rejectCopy('legacy',{format:'jiuxiao-folio-v1',throughRevision:exported.throughRevision,entries:exported.entries},'旧版文件');
+      for (const field of ['ownerId','saveId','branchId','visibility']) {
+        await rejectCopy(field,{...exported,[field]:'foreign'},'未能导入');
+      }
+      const tampered=structuredClone(exported);
+      tampered.entries[0].text='未经此局公开记录确认的正文';
+      await rejectCopy('altered-text',tampered,'未能导入');
+      await dialog.locator('input[type=file]').setInputFiles(join(out,'folio.json'));
+      await imported.waitFor();
+      assert.deepEqual(await imported.locator('p').allTextContents(),exported.entries.map(e=>e.text??'未留存正文'));
+      await dialog.getByRole('button',{name:'删除本机副本'}).click();
+      await imported.waitFor({state:'detached'});
+      await dialog.getByText('卷宗与个人资料',{exact:true}).click();
+      await dialog.getByRole('button',{name:'删除本局存文'}).click();
+      await dialog.getByRole('button',{name:'确认删除这些正文'}).click();
+      await dialog.getByText('已删除此局截至这一刻的存文。',{exact:true}).waitFor();
+      const redacted=await request(game+'/story');
+      assert.equal(redacted.erasedThrough,beforeArt.revision);
+      assert.equal(redacted.items.length,exported.entries.length);
+      assert.ok(redacted.items.every(e=>e.text===null));
+      await dialog.getByText('本机副本',{exact:true}).click();
+      await rejectCopy('before-erasure',exported,'未能导入');
+      assert.deepEqual(await request(game+'/view'),beforeArt);
       await film.keyboard.press('Escape');
     } else if(route==='combat'){
       await take('alternate-save-arrival');
@@ -218,4 +304,5 @@ export async function captureFilm(context, origin, out, request, route='observat
   await video.saveAs(join(out,'walk-video.webm'));
   const recording=muxReview(out,markerAfterAudioMs,holdMs);
   await writeFile(join(out,'walk.json'),JSON.stringify({route,refreshVerified:true,viewport:[1600,900],source:'browser game audio master',takes,recording},null,2));
+  return saveId;
 }

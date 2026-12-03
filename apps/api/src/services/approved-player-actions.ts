@@ -1,3 +1,4 @@
+import { socialActions, withoutPatrol, hasPatrol } from './r3-world-social.js';
 import { usesReviewCanon, onDuty, R3_RULE_VERSION } from './r3-world.js';
 import { PrologueV1FactsSchema, type SaveEnvelope } from '@jiuxiao/contracts';
 import { PROLOGUE_V1_CONTENT_PACK, PROLOGUE_V1_RULEBOOK_CANDIDATE as book } from '@jiuxiao/content/p1-review-candidate';
@@ -12,7 +13,7 @@ export function approvedPlayerActions(save:SaveEnvelope) {
  const knownVersion=(save.ruleVersion===approval.ruleVersion&&save.canonVersion===approval.canonVersion)
    || (usesReviewCanon(save.ruleVersion)&&save.canonVersion===PROLOGUE_V11_CANON_VERSION);
  if(!knownVersion)return [];
- const {creationRequestHash:_hash,...raw}=save.state.facts;
+ const {creationRequestHash:_hash,...raw}=(hasPatrol(save) ? withoutPatrol(save.state) : save.state).facts;
  const parsed=PrologueV1FactsSchema.safeParse(raw);if(!parsed.success)return [];
  const facts=parsed.data;
  const actions:{id:string;kind:string;label:string;text:string;intent?:{kind:'acquire_item'|'quest'|'move'|'cultivate';payload:Record<string,unknown>}}[]=[];
@@ -36,5 +37,5 @@ export function approvedPlayerActions(save:SaveEnvelope) {
  if(save.ruleVersion===R3_RULE_VERSION && facts.knownTechniques.includes('tech_breath_basic') && facts.stamina>0){
    actions.push({id:'cultivate:breath',kind:'cultivate',label:'调息一刻',text:'调息一刻',intent:{kind:'cultivate',payload:{techniqueId:'tech_breath_basic',minutes:1}}});
  }
- return actions;
+ return [...socialActions(save),...actions];
 }

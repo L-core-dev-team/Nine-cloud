@@ -12,4 +12,16 @@
 @media(max-width:600px){.r3-body figcaption{left:5%;top:40%;max-width:10ch}.r3-study-leaf{left:26%}.r3-study-mark{display:none}}
 .r3-folio{color:inherit;max-width:44em}.r3-folio article{border-inline-start:1px solid #ad9466;margin:1.3em .6em;padding:0 1.1em}.r3-folio h3{font:1.25em serif;letter-spacing:.18em;margin:.25em 0}.r3-folio p{line-height:1.85;white-space:pre-line}.r3-folio small{opacity:.78}.r3-folio details{margin-top:1em}
 .r3-recall{position:fixed;right:1rem;top:23%;z-index:12;max-width:22em;padding:.6em 1em;background:#17201fed;color:#f4ecd6;border-inline-start:2px solid #ac9064}.r3-recall button{margin:.3em}.r3-recall p{margin:.3em 0}
-.r3-practice{position:absolute;z-index:4;bottom:13%;left:12%;background:#222a28;color:#f9ecd0;border:1px solid #c1a16e;padding:.45em 1.1em}
+/* Keep the scene action with the navigation, clear of the editable story. */
+.tg-chrome nav:has(.r3-practice){position:relative}
+.tg-chrome nav button.r3-practice{white-space:nowrap;color:#ffe5ad;border-inline-start:1px solid #ad9466}
+@media(max-width:760px){
+ .tg-chrome nav button.r3-practice{position:absolute;inset:calc(100% + 4px) 0 auto auto;background:#1c2829;border:1px solid #ad9466}
+}
+
+.r3-patrol{position:absolute;pointer-events:none;width:clamp(22px,3.6vw,65px);height:auto;left:59%;bottom:28%;transform-origin:50% 95%;filter:drop-shadow(1px 2px 2px #18232144)}
+[data-place=loc_wangqitai] .r3-patrol{left:62%;bottom:31%}
+[data-place=loc_zheguiping] .r3-patrol{left:67%;bottom:28%}
+[data-mode=tan] .r3-patrol{width:clamp(55px,8vw,136px)}
+@media(prefers-reduced-motion:no-preference){.r3-patrol{animation:r3-shift 8s ease-in-out infinite alternate}}
+@keyframes r3-shift{to{transform:rotate(-1.1deg)}}

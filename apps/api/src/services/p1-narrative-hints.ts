@@ -1,3 +1,4 @@
+import { hasPatrol, withoutPatrol } from './r3-world-social.js';
 import { PrologueV1FactsSchema, type SaveEnvelope, type TurnReceipt } from '@jiuxiao/contracts';
 import type { NarrativeContext } from './narrative-scheduler.js';
 
@@ -26,7 +27,7 @@ export function buildP1NarrativeHints(receipt: TurnReceipt, save?: SaveEnvelope)
   // make a past interaction appear to have contained a later injury or fatigue.
   let playerConditionLines: string[] = [];
   if (save && (save.schemaVersion === 2 || save.schemaVersion === 3) && save.revision === receipt.resultingRevision) {
-    const { creationRequestHash: _creationRequestHash, ...gameplayFacts } = save.state.facts;
+    const { creationRequestHash: _creationRequestHash, ...gameplayFacts } = (hasPatrol(save) ? withoutPatrol(save.state) : save.state).facts;
     const parsed = PrologueV1FactsSchema.safeParse(gameplayFacts);
     if (parsed.success) {
       playerConditionLines = parsed.data.stamina < 20 ? [P1_NARRATIVE_HINT_TEXT.lowStamina] : [];

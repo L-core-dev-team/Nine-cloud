@@ -1,4 +1,5 @@
-import { R3_RULE_VERSION, assertWorldMemory } from '../services/r3-world.js';
+import { companionFrame } from '../services/r3-companion.js';
+import { R3_RULE_VERSION, assertWorldMemory, testimony } from '../services/r3-world.js';
 import { sceneSpec } from '@jiuxiao/scene';
 import { TurnCommitOutcomeUnknown } from '../services/npc-memory-turn-transaction.js';
 import type { StoryArchive } from '../services/story-archive.js';
@@ -22,7 +23,7 @@ export function mountGames(
   auth: CloudSaveRouteAuth,
   turns?: ServerTurnService,
   memoryRecall?: { reader: AuthorizedRecallPageReader },
-  storyArchive?: Pick<StoryArchive,'read'>,
+  storyArchive?: Pick<StoryArchive,'read'> & Partial<Pick<StoryArchive,'erase'>>,
   readReceipt?: (owner: string, saveId: string, key: string) => Promise<TurnReceipt | null>,
 ) {
   // Recovery is read-only. Absence is NOT proof that an in-flight turn was never sent.
@@ -79,15 +80,33 @@ export function mountGames(
       const known = new Set(view.knownFacts.map(fact => fact.id));
       const factExcerpts = Object.fromEntries(PROLOGUE_V1_CONTENT_PACK.entries.flatMap(entry =>
         entry.kind === 'clue' && known.has(entry.id) ? [[entry.id, entry.content.text]] : []));
-      return c.json({ ...view, factExcerpts, sceneSpec: view.gameMinute === null ? null :
+      const frame = view.gameMinute === null ? null :
         sceneSpec({ ...view, visibleFlock: Array.isArray(game.save.state.facts.npcPresence) &&
           game.save.state.facts.npcPresence.includes('npc_shuiyuya') &&
           (view.place.id === 'loc_luhuadu' || (view.place.id === 'loc_wangqitai' && known.has('clue_rockslide'))),
-          obstacleCleared: view.quest.length > 0 && game.save.state.facts.obstacleState === 'cleared', gameMinute: view.gameMinute }, game.save.saveId, view.r3World === true) });
+          obstacleCleared: view.quest.length > 0 && game.save.state.facts.obstacleState === 'cleared', gameMinute: view.gameMinute }, game.save.saveId, view.r3World === true);
+      return c.json({...view,factExcerpts,sceneSpec:frame,...(frame && view.r3World ? {
+        companion:companionFrame(game.save.saveId,view,frame,game.latestReceipt)
+      }:{})});
     } catch (error) {
       if (error instanceof SaveSchemaNotReadyError) return c.json({ code: 'SAVE_SCHEMA_NOT_READY' }, 503);
       return c.json({ code: 'GAME_UNAVAILABLE' }, 503);
     }
+  });
+
+  if(storyArchive?.erase) app.delete('/api/games/:saveId/story',async c=>{
+    const owner=await resolveOwner(c.req.raw,c.req.header('x-jiuxiao-account'),auth);
+    if(!owner)return c.json({code:'UNAUTHENTICATED'},401);
+    const body=await readJson(c.req.raw);
+    if(!body.ok || !body.value || typeof body.value!=='object' || !('confirm' in body.value) || body.value.confirm!=='erase-prose' ||
+      !('revision' in body.value) || typeof body.value.revision!=='number' || !Number.isSafeInteger(body.value.revision) || body.value.revision<0)
+      return c.json({code:'INVALID_ERASURE'},400);
+    const revision=body.value.revision;
+    const status=await storyArchive.erase!(owner,c.req.param('saveId'),revision);
+    c.header('Cache-Control','private, no-store');
+    if(status==='erased')return c.json({erasedThrough:revision});
+    if(status==='conflict')return c.json({code:'REVISION_CONFLICT'},409);
+    return c.json({code:'NOT_FOUND'},404);
   });
 
   app.get('/api/games/:saveId/story', async c => {
@@ -141,6 +160,9 @@ export function mountGames(
       const save = game.save;
       // The current committed revision is the recall boundary. The read is a partial
       // TurnReceipt projection; resolveNpcMemoryRecall only consumes these fields.
+      if (save.schemaVersion === 3 && save.branchId !== 'root') return c.json({recall:null});
+      const requestedBranch = c.req.query('branchId');
+      if (requestedBranch !== undefined && requestedBranch !== 'root') return c.json({code:'GAME_CHANGED'},409);
       const receipt = {
         saveId: save.saveId, branchId: 'root' as const, resultingRevision: save.revision,
         ...(save.schemaVersion === 1 ? {} : { clockMinute: readGameMinute(save.state) }),
@@ -152,9 +174,16 @@ export function mountGames(
       const recall = await resolveNpcMemoryRecall({ reader: memoryRecall.reader, ownerId: owner, save, receipt, npcId, utterance, ...(r3 ? {boundary:'after-commit' as const} : {}) });
       if (r3) {
         c.header('Cache-Control','private, no-store');
-        const line = recall?.kind === 'evidence' && recall.recall.status === 'complete' ? recall.recall.authorizedFacts.summary : null;
-        return c.json({ revision:save.revision, branchId:save.schemaVersion===3?save.branchId:'root', reply: typeof line === 'string' ? line :
-          recall?.kind === 'deterministic' ? recall.text : '一时记不真切。', basis: typeof line === 'string' ? 'direct-exchange' : 'uncertain' });
+        const evidence = recall?.kind === 'evidence' && recall.recall.status === 'complete' ? recall.recall : null;
+        const facts = evidence?.authorizedFacts;
+        const line = facts?.summary;
+        const identity = {revision:save.revision, branchId:save.schemaVersion===3?save.branchId:'root'};
+        if (typeof line !== 'string' || !evidence) return c.json({...identity,basis:'uncertain',
+          reply:recall?.kind === 'deterministic' ? recall.text : '一时记不真切。'});
+        if (recall?.kind === 'evidence' && recall.provenance) return c.json({...identity,reply:line,...recall.provenance});
+        const direct = line === testimony('obstacle_rockslide') || line === testimony('player_warning');
+        return c.json({...identity,reply:line,basis:direct ? 'direct-exchange' : 'witnessed',confidence:1,sourceEventId:evidence.eventId});
+
       }
       return c.json({ recall });
     } catch (error) {

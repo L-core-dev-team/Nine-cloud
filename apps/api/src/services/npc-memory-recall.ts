@@ -25,7 +25,7 @@ export type AuthorizedRecallPageReader = (ownerId: string, saveId: string, npcId
 }>;
 
 export type NpcMemoryRecallResolution =
-  | { kind: 'evidence'; recall: Extract<AuthorizedRecallResult, { status: 'complete' | 'partial' }> }
+  | { kind: 'evidence'; provenance?: {basis:'reported';sourceEventId:string;sourceNpcId:string;confidence:number;learnedAt:number}; recall: Extract<AuthorizedRecallResult, { status: 'complete' | 'partial' }> }
   | { kind: 'deterministic'; text: string; reason: 'no-evidence' | 'time-qualified-state' | 'unclassified' | 'incomplete' | 'policy-unavailable' | 'forgotten' };
 
 /**
@@ -97,6 +97,15 @@ export async function resolveNpcMemoryRecall(input: {
           ? `我最后记下的是：${collectAuthorizedText(recalled.authorizedFacts)}。那只是当时的情形，不能据此断言眼下未变。`
           : '我记得一些当时的情况，但不能据旧记忆断言现在如何。',
         reason: 'time-qualified-state' };
+    }
+    if (input.boundary === 'after-commit' && recalled.status === 'complete') {
+      const record = rows.find(row => row.grantId === recalled.grantId);
+      const facts = record?.authorizedFacts;
+      if (record?.channel === 'reported' && facts?.basis === 'reported' && typeof facts.sourceEventId === 'string'
+          && typeof facts.sourceNpcId === 'string' && typeof facts.confidence === 'number' && typeof facts.learnedAt === 'number') {
+        return {kind:'evidence',recall:recalled,provenance:{basis:'reported',sourceEventId:facts.sourceEventId,
+          sourceNpcId:facts.sourceNpcId,confidence:facts.confidence,learnedAt:facts.learnedAt}};
+      }
     }
     return { kind: 'evidence', recall: recalled };
   }

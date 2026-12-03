@@ -8,7 +8,7 @@ import './tianguang.css';
 import './revival.css';
 import { FidelityWorld,composeShot,type Edition } from './FidelityWorld';
 import './fidelity.css';
-import { ValleyAir, BodyStudy, skyWords } from './ValleyAir';
+import { ValleyAir, BodyStudy, PatrolFigure, skyWords } from './ValleyAir';
 import './r3.css';
 
 type Art = 'atlas'|'scroll'|'classic'|Edition;
@@ -60,8 +60,8 @@ function ArtSurface({spec,camera,photo,onTier,quality,painted}:{painted:boolean;
   return <><img className="tg-plate" src={photo+(painted?'.paint.webp':'.webp')} alt="" draggable={false} onError={e=>{e.currentTarget.style.visibility='hidden';}} onLoad={e=>{e.currentTarget.style.visibility='visible';}}/><canvas ref={canvas} className="tg-canvas" aria-hidden="true"/></>;
 }
 
-export function TianguangScene({view,camera,mode,setCamera,setMode,add,openJourney,exit,cue,duration,skip,locked,unlock,stamina=null,openJournal,preparePractice}:{
-  view:View;camera:Camera;mode:Mode;setCamera:(v:Camera)=>void;setMode:(v:Mode)=>void;
+export function TianguangScene({view,camera,mode,setCamera,setMode,add,openJourney,exit,cue,duration,skip,locked,unlock,stamina=null,openJournal,preparePractice,speakerId}:{
+  speakerId?:string|undefined;view:View;camera:Camera;mode:Mode;setCamera:(v:Camera)=>void;setMode:(v:Mode)=>void;
   add:(value:Citation)=>void;openJourney:()=>void;exit:()=>void;cue:InkCue|null;duration:number;
   skip:()=>void;locked:boolean;unlock:()=>void;stamina?:number|null;openJournal?:()=>void;preparePractice?:(()=>void)|undefined;
 }) {
@@ -99,7 +99,7 @@ export function TianguangScene({view,camera,mode,setCamera,setMode,add,openJourn
   const [lookoutPoint,setLookoutPoint]=useState<Point>();
   const [lostLookout,setLostLookout]=useState(false);
   const handleLookoutFailure=useCallback(()=>setLostLookout(true),[]);
-  const shot=edition && !(lostLookout && spec.stand.placeId==='loc_wangqitai') && quality!=='text' && mode!=='du' ? composeShot(edition,view,camera,mode==='tan',size[0]/size[1]<.8):null;
+  const shot=edition && !(lostLookout && spec.stand.placeId==='loc_wangqitai') && quality!=='text' && mode!=='du' ? composeShot(edition,view,camera,mode==='tan' && (!speakerId || speakerId==='npc_cenjiu'),size[0]/size[1]<.8):null;
   const points=shot?.kind==='lookout' && lookoutPoint ? {...shot.points,obstacle_rockslide:lookoutPoint} : shot ? shot.points : platePoints;
   const objects=spec.visibleObjects.filter(o=>points[o.id]);
   const anchors=spec.anchors.filter(a=>a.kind==='fact');
@@ -136,7 +136,9 @@ export function TianguangScene({view,camera,mode,setCamera,setMode,add,openJourn
     <div className="tg-stage" ref={scene} aria-label={spec.fallback.altText}>
       {quality!=='text'&&<div className="tg-frame" style={{width:pw,height:ph,left,top}}>{shot ? <FidelityWorld view={view} shot={shot} flock={flockVisible} onRock={setLookoutPoint} onFailure={handleLookoutFailure}/> : art==='scroll'? <ScrollWorld view={view} camera={camera} points={points} flockVisible={flockVisible}/> : <><ArtSurface key={quality+art} painted={art==='atlas'||!!edition} quality={quality} spec={spec} camera={camera} photo={photo} onTier={setTier}/>{flockVisible&&<img className="tg-character" data-state-layer="flock" src={photo+'.flock.webp'} alt="石上停着灰羽鸦"/>}{photo.startsWith("/tianguang/loc_luhuadu") && view.npcs.some(n=>n.id==="npc_cenjiu") && (art==='classic'||!!edition||mode!=='tan') && <img className="tg-character" alt="" src={"/tianguang/loc_luhuadu/"+camera+".cenjiu.webp"} style={{filter:"brightness("+Math.max(.35,1+(spec.light.sun?.altitudeDeg??0)/100)+")"}}/>}</>}</div>}
       {view.r3 && quality!=='text' && spec.light.weather && <ValleyAir spec={spec}/>}
-      {view.r3 && mode==='guan' && <><BodyStudy stamina={stamina}/>{preparePractice && <button className="r3-practice" onClick={preparePractice}>调息一刻</button>}</>}
+      {view.r3 && quality!=='text' && (mode==='you' || (mode==='tan' && speakerId==='npc_ferry_envoy')) &&
+        view.npcs.some(npc=>npc.id==='npc_ferry_envoy') && <PatrolFigure place={spec.stand.placeId}/>}
+      {view.r3 && mode==='guan' && <BodyStudy stamina={stamina}/>}
       <div key={photo} className="tg-cut" aria-hidden="true"/>
       <div className="tg-vignette" aria-hidden="true"/>
       {objects.map(o=>{
@@ -156,8 +158,8 @@ export function TianguangScene({view,camera,mode,setCamera,setMode,add,openJourn
       {picking && <div className="tg-facts" aria-label="已知证物">{anchors.filter(a=>a.objectId===picking).map(a=><button key={a.id} data-fact-id={a.factId} onClick={()=>{add({factId:a.factId});setPicking(null);}}>摘取 · {a.label}</button>)}<button onClick={()=>setPicking(null)}>收起</button></div>}
     </div>
     <div className="tg-chrome"><div className="tg-head"><button className="tg-brand" onClick={exit} aria-label="离开此局">九霄</button><span>序 章</span></div>
-    <nav aria-label="行旅形态">{(['you','du',...(view.r3?['guan']:[]),...(view.npcs.some(n=>n.id==='npc_cenjiu')?['tan']:[])] as Mode[]).map(value=><button key={value} aria-pressed={mode===value} onClick={()=>setMode(value)}>{{you:'游',du:'读',tan:'谈',dou:'斗',guan:'观'}[value]}</button>)}{mode==='dou'&&<span>斗</span>}{view.r3 && <button onClick={openJournal} aria-label="打开行旅卷宗">卷</button>}<button aria-label="人物与行囊" onClick={openJourney}>囊</button></nav></div>
-    {!edition && art!=='scroll' && mode==='tan' && quality!=='text' && spec.stand.placeId==='loc_luhuadu' && view.npcs.some(n=>n.id==='npc_cenjiu') &&
+    <nav aria-label="行旅形态">{(['you','du',...(view.r3?['guan']:[]),...((view.speakers?.length ?? view.npcs.some(n=>n.id==='npc_cenjiu'))?['tan']:[])] as Mode[]).map(value=><button key={value} aria-pressed={mode===value} onClick={()=>setMode(value)}>{{you:'游',du:'读',tan:'谈',dou:'斗',guan:'观'}[value]}</button>)}{mode==='dou'&&<span>斗</span>}{view.r3 && <button onClick={openJournal} aria-label="打开行旅卷宗">卷</button>}{view.r3 && mode==='guan' && preparePractice && <button type="button" className="r3-practice" onClick={preparePractice}>调息一刻</button>}<button aria-label="人物与行囊" onClick={openJourney}>囊</button></nav></div>
+    {!edition && art!=='scroll' && mode==='tan' && (!speakerId || speakerId==='npc_cenjiu') && quality!=='text' && spec.stand.placeId==='loc_luhuadu' && view.npcs.some(n=>n.id==='npc_cenjiu') &&
       <figure className="tg-speaker"><img src={art==='classic'?'/tianguang/loc_luhuadu/cenjiu-portrait.webp':'/tianguang/revival/cenjiu.webp'} alt="岑九，浅竹笠下露着晒深的脸，手扶竹篙"/><figcaption>岑九</figcaption></figure>}
     {shot && (shot.kind === 'dialogue' || shot.kind === 'portrait') &&
       <button className="jx-portrait-cut" onClick={()=>setCamera(shot.kind === 'portrait' ? 'interaction' : 'detail')}>
