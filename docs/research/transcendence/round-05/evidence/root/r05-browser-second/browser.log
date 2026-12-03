@@ -1,0 +1,15 @@
+PASS One real HttpOnly session serves the main world and both repository providers
+PASS The opted-in main UI reads one experience endpoint, without split game/view/story/action reads
+PASS A chosen opportunity retains its old revision after refresh and is not silently promoted
+PASS A real typed opportunity survives a lost committed response through the existing pending journal
+PASS At the actual platform an unobserved obstruction stays text-only in the main UI
+PASS The first real observation joins the authoritative receipt, Genesis memory and actual GPU frame
+PASS A newer accepted clearance receipt retires the old visual before a slow experience refresh returns
+PASS A genuinely decoded old bird layer cannot overlay the later cleared current frame
+PASS New clear observation and old blocked history coexist without rewriting the original receipt or prose
+PASS Reload restores the same integrated world and a vanished opportunity replays only its old receipt
+PASS Reading an old memory does not select an old current scene or execute another turn
+PASS A real revoked cookie session retires the UI epoch before an earlier private HTTP 200 can return
+PASS The integrated endpoint denies the revoked session and exposes neither provider payload
+PASS The actual browser journey has no uncaught page errors
+{"status":"PASS","checks":14,"phase":"real-session-revocation-before-late-200"}

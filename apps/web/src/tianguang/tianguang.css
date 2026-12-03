@@ -123,3 +123,13 @@
 .tg-speaker figcaption {position:absolute;bottom:0;left:0;margin:0;padding:4px 9px;background:#192c26eb;color:#fff3d8;font:500 .9rem/1.4 serif;letter-spacing:.13em;}
 @media(max-width:600px) {.tg-speaker {width:clamp(119px,32vw,155px);right:12px;top:66px;}}
 @media(max-height:520px) {.tg-speaker {display:none;}}
+
+/* R05 integrated scene: only the admitted frame and its decoded layers. */
+.r05-visual { margin: 0 0 1.5rem; }
+.r05-visual-stage { position: relative; width: 100%; height: clamp(180px, 33vh, 380px); overflow: hidden; background: #171c20; border-radius: .5rem; }
+.r05-visual-canvas, .r05-visual-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.r05-visual-layer { pointer-events: none; }
+.r05-visual[data-status="text"] .r05-visual-stage { display: none; }
+.r05-memories { margin: 0 0 1.25rem; padding: .75rem 1rem; border: 1px solid var(--line, #76654b55); border-radius: .5rem; }
+.r05-memories article { padding: .75rem 0; }
+.r05-memories p { margin: .4rem 0; }

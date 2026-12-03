@@ -5,6 +5,7 @@ import { buildP1NarrativeHints } from './p1-narrative-hints.js';
 import type { NarrativeContext } from './narrative-scheduler.js';
 import { buildNarrativeMemoryContext } from './narrative-memory-context.js';
 import { PostgresNpcMemoryTurnRepository } from './npc-memory-turn-transaction.js';
+import type { StoryPage } from './game-read-snapshot.js';
 
 export type NarrativeSeed = {
   format: 'authority-context-v1'; policySurface: 'p5-narrative';
@@ -326,6 +327,10 @@ export class NarrativePublicationRepository {
   }
   private async historyPage(c:PoolClient,owner:string,save:string,beforeRevision?:number) {
       if (!await this.lockOwner(c, owner, save)) return null;
+      return this.readHistoryPage(c,owner,save,beforeRevision);
+  }
+  /** Caller has verified ownership either under the lifecycle lock or in its MVCC snapshot. */
+  private async readHistoryPage(c:PoolClient,owner:string,save:string,beforeRevision?:number) {
       const rows = (await c.query(`SELECT r.result FROM public.turn_requests r
         WHERE r.save_id=$1 AND r.result->'decision'->>'status'='accepted'
         AND ($2::integer IS NULL OR (r.result->>'resultingRevision')::integer<$2)
@@ -345,9 +350,27 @@ export class NarrativePublicationRepository {
    * source and never acquire a T1 publication/ownership record on read. */
   async story(owner:string,save:string,throughRevision:number,before?:number) {
     return this.transaction(async c => {
+      if (!await this.lockOwner(c, owner, save)) throw Error('NARRATIVE_NOT_FOUND');
+      return this.readStoryPage(c,owner,save,throughRevision,before);
+    });
+  }
+  /**
+   * Bounded projection inside the game's REPEATABLE READ READ ONLY transaction.
+   * It retains every ownership/body integrity check, but does not take lifecycle
+   * row locks or invoke a writer-fence function. Existing lock-based APIs are unchanged.
+   */
+  async readStoryInSnapshot(c:PoolClient,owner:string,save:string,throughRevision:number,before?:number):Promise<StoryPage> {
+    const access=await c.query(`SELECT s.id FROM public.game_saves s JOIN public.auth_accounts a ON a.id=s.owner_id
+      WHERE s.id=$1 AND s.owner_id=$2 AND a.closed_at IS NULL
+      AND NOT EXISTS(SELECT 1 FROM public.cloud_archive_trash t WHERE t.save_id=s.id)`,[save,owner]);
+    if(!access.rowCount)throw Error('NARRATIVE_NOT_FOUND');
+    return this.readStoryPage(c,owner,save,throughRevision,before);
+  }
+  private async readStoryPage(c:PoolClient,owner:string,save:string,throughRevision:number,before?:number):Promise<StoryPage> {
+      if (!Number.isSafeInteger(throughRevision) || throughRevision < 0 || throughRevision > 2147483647
+        || (before !== undefined && (!Number.isSafeInteger(before) || before < 0))) throw Error('INVALID_CURSOR');
       const upper=Math.min(throughRevision,before??throughRevision);
-      const page=await this.historyPage(c,owner,save,upper===2147483647?undefined:upper+1);
-      if (!page) throw Error('NARRATIVE_NOT_FOUND');
+      const page=await this.readHistoryPage(c,owner,save,upper===2147483647?undefined:upper+1);
       const legacy=await c.query(`SELECT idempotency_key,revision,narrative_text,source
         FROM public.story_narratives WHERE save_id=$1 AND idempotency_key=ANY($2::text[])`,
         [save,page.items.map(row=>row.receipt.idempotencyKey)]);
@@ -371,7 +394,6 @@ export class NarrativePublicationRepository {
       const more=descending.length<page.items.length||page.nextBeforeRevision!==null;
       const items=descending.reverse();
       return {items,nextBefore:more?items[0]!.receipt.resultingRevision-1:null};
-    });
   }
   /** Internal dispatch hint only; claim() is the actual lease authority. Failed tasks require internal review. */
   async queued(limit=20):Promise<{ownerId:string;saveId:string;requestKey:string}[]> {

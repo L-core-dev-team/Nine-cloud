@@ -1,0 +1,160 @@
+{
+  "status": "accepted",
+  "duplicate": false,
+  "receipt": {
+    "idempotencyKey": "c9ab041e-ffb1-4537-9801-45608316d7e4",
+    "saveId": "game-5c7fd7de0b0ec435d6dae231abf6408c7fe8eb27afeea4515bb0503615ad8256",
+    "requestFingerprint": "sha256:v1:b06090f630961d9525965b442efa95a48420f64950436610619967c162845ec9",
+    "branchId": "root",
+    "rulesVersion": "prologue-v1.2-transcendence-r02-candidate",
+    "clockMinute": 315,
+    "rng": {
+      "seed": null,
+      "draws": 0
+    },
+    "decision": {
+      "status": "accepted",
+      "outcome": "success",
+      "events": [
+        {
+          "id": "010bc92b-8af1-81df-bb8d-05363db4dfc9",
+          "saveId": "game-5c7fd7de0b0ec435d6dae231abf6408c7fe8eb27afeea4515bb0503615ad8256",
+          "type": "move.arrived",
+          "beforeRevision": 0,
+          "afterRevision": 1,
+          "occurredAt": "2026-12-03T03:43:21.826Z",
+          "source": "RULES",
+          "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+          "payload": {
+            "from": "loc_luhuadu",
+            "to": "loc_wangqitai",
+            "kecCount": 1,
+            "stateDelta": {
+              "timeChange": 15,
+              "locationChange": {
+                "before": "loc_luhuadu",
+                "after": "loc_wangqitai"
+              },
+              "factChanges": [
+                {
+                  "key": "gameMinute",
+                  "before": {
+                    "present": true,
+                    "value": 300
+                  },
+                  "after": {
+                    "present": true,
+                    "value": 315
+                  }
+                },
+                {
+                  "key": "stamina",
+                  "before": {
+                    "present": true,
+                    "value": 100
+                  },
+                  "after": {
+                    "present": true,
+                    "value": 95
+                  }
+                }
+              ]
+            }
+          },
+          "branchId": "root"
+        }
+      ],
+      "nextRevision": 1
+    },
+    "resultingRevision": 1
+  },
+  "narrative": {
+    "status": "received",
+    "text": "你到了望气台。\n从望气台往南看。\n压在山脊上的那片白，不是云。",
+    "source": "deterministic"
+  },
+  "branchId": "root",
+  "visibleEvents": [
+    {
+      "id": "010bc92b-8af1-81df-bb8d-05363db4dfc9",
+      "saveId": "game-5c7fd7de0b0ec435d6dae231abf6408c7fe8eb27afeea4515bb0503615ad8256",
+      "type": "move.arrived",
+      "beforeRevision": 0,
+      "afterRevision": 1,
+      "occurredAt": "2026-12-03T03:43:21.826Z",
+      "source": "RULES",
+      "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+      "payload": {
+        "from": "loc_luhuadu",
+        "to": "loc_wangqitai",
+        "kecCount": 1,
+        "stateDelta": {
+          "timeChange": 15,
+          "locationChange": {
+            "before": "loc_luhuadu",
+            "after": "loc_wangqitai"
+          },
+          "factChanges": [
+            {
+              "key": "gameMinute",
+              "before": {
+                "present": true,
+                "value": 300
+              },
+              "after": {
+                "present": true,
+                "value": 315
+              }
+            },
+            {
+              "key": "stamina",
+              "before": {
+                "present": true,
+                "value": 100
+              },
+              "after": {
+                "present": true,
+                "value": 95
+              }
+            }
+          ]
+        }
+      },
+      "branchId": "root"
+    }
+  ],
+  "visibleDelta": [
+    {
+      "eventId": "010bc92b-8af1-81df-bb8d-05363db4dfc9",
+      "timeChange": 15,
+      "locationChange": {
+        "before": "loc_luhuadu",
+        "after": "loc_wangqitai"
+      },
+      "factChanges": [
+        {
+          "key": "gameMinute",
+          "before": {
+            "present": true,
+            "value": 300
+          },
+          "after": {
+            "present": true,
+            "value": 315
+          }
+        },
+        {
+          "key": "stamina",
+          "before": {
+            "present": true,
+            "value": 100
+          },
+          "after": {
+            "present": true,
+            "value": 95
+          }
+        }
+      ]
+    }
+  ]
+}

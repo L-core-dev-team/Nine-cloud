@@ -1,0 +1,16 @@
+Isolated R05 candidate: http://127.0.0.1:15175/new?scene.tianguang=1
+AssertionError [ERR_ASSERTION]: browser failed; see /workspace/scratch/914b19e157a8/Nine-cloud-r05/test-results/r05-browser-first/browser.log
+
+1 !== 0
+
+    at run (file:///workspace/scratch/914b19e157a8/Nine-cloud-r05/scripts/dev/transcendence-r05.mjs:53:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///workspace/scratch/914b19e157a8/Nine-cloud-r05/scripts/dev/transcendence-r05.mjs:136:7 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+{"mode":"--verify","startedAt":"2026-12-03T03:50:55.038Z","node":"v24.22.3","status":"FAIL","postgres":"PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit","origin":"http://127.0.0.1:15175","error":"AssertionError [ERR_ASSERTION]: browser failed; see /workspace/scratch/914b19e157a8/Nine-cloud-r05/test-results/r05-browser-first/browser.log\n\n1 !== 0\n","completedAt":"2026-12-03T03:51:21.484Z"}

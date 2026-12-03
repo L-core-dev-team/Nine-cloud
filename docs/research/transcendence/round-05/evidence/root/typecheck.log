@@ -1,0 +1,24 @@
+$ pnpm --filter @jiuxiao/contracts build && pnpm --filter @jiuxiao/content build && pnpm --filter @jiuxiao/domain build && pnpm --filter @jiuxiao/scene... build && pnpm -r --filter=!@jiuxiao/scene-studio --filter=!@jiuxiao/scene-gate typecheck
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+Scope: 2 of 11 workspace projects
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+Scope: 8 of 11 workspace projects
+packages/content typecheck$ tsc -p tsconfig.json --noEmit
+packages/contracts typecheck$ tsc -p tsconfig.json --noEmit
+packages/db typecheck$ tsc -p tsconfig.json --noEmit
+packages/world typecheck$ tsc -p tsconfig.json --noEmit
+packages/content typecheck: Done
+packages/world typecheck: Done
+packages/scene typecheck$ tsc -p tsconfig.json --noEmit
+packages/contracts typecheck: Done
+packages/domain typecheck$ tsc -p tsconfig.json --noEmit
+packages/scene typecheck: Done
+packages/db typecheck: Done
+packages/domain typecheck: Done
+apps/web typecheck$ tsc -p tsconfig.json --noEmit
+apps/api typecheck$ tsc -p tsconfig.json --noEmit
+apps/api typecheck: Done
+apps/web typecheck: Done

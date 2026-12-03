@@ -1,0 +1,18 @@
+PASS One real HttpOnly session serves the main world and both repository providers
+PASS The opted-in main UI reads one experience endpoint, without split game/view/story/action reads
+PASS A chosen opportunity retains its old revision after refresh and is not silently promoted
+PASS A real typed opportunity survives a lost committed response through the existing pending journal
+PASS At the actual platform an unobserved obstruction stays text-only in the main UI
+PASS The first real observation joins the authoritative receipt, Genesis memory and actual GPU frame
+PASS A newer accepted clearance receipt retires the old visual before a slow experience refresh returns
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+route.fulfill: Route is already handled!
+    at slowRefresh (/workspace/scratch/914b19e157a8/Nine-cloud-r05/tests/e2e/transcendence-r05.mjs:148:46) {
+  log: [],
+  name: 'Error'
+}
+
+Node.js v24.22.3

@@ -1,0 +1,42 @@
+{
+  "status": "FAIL",
+  "startedAt": "2026-12-03T03:41:34.310Z",
+  "source": {
+    "commit": "79dedeeac185d84abdf39c21a492ed048fbd87fd",
+    "tree": "b02395d4c4136814121cbe17f38a99df57afd04c",
+    "clean": true,
+    "cleanAfter": true
+  },
+  "browser": "158.0.8127.0",
+  "externalModel": "NOT_RUN",
+  "generatedImage": "NOT_RUN",
+  "http": [
+    {
+      "method": "GET",
+      "path": "/api/auth/session",
+      "status": 401
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/guest",
+      "status": 403
+    }
+  ],
+  "errors": [],
+  "error": "TimeoutError: page.waitForResponse: Timeout 20000ms exceeded while waiting for event \"response\"",
+  "stack": "page.waitForResponse: Timeout 20000ms exceeded while waiting for event \"response\"\n    at /workspace/scratch/914b19e157a8/r05-backend/legacy-visual-baseline.mjs:57:25",
+  "hostExit": {
+    "code": 0,
+    "signal": null
+  },
+  "completedAt": "2026-12-03T03:42:35.262Z",
+  "ownedHostResult": {
+    "mode": "--serve",
+    "startedAt": "2026-12-03T03:41:34.379Z",
+    "node": "v24.22.3",
+    "status": "PASS",
+    "postgres": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+    "origin": "http://127.0.0.1:15175",
+    "completedAt": "2026-12-03T03:42:30.247Z"
+  }
+}

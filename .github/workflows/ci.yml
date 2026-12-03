@@ -114,7 +114,7 @@ jobs:
         run: node --test tests/integration/playtest-worker.test.mjs
       - run: pnpm build
       - name: Verify R03 source identity and real loader mutation rejection
-        run: node scripts/transcendence-r03-identity-check.mjs
+        run: node scripts/transcendence-r05-identity-check.mjs
       - name: Scan the workspace web build for prohibited artifacts
         # Check actual build output for scene pilot code and private data.
         run: pnpm scan:artifacts

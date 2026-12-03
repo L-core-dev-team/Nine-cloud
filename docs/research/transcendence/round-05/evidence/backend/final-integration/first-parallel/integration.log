@@ -1,0 +1,81 @@
+$ node ../../scripts/assert-test-database.mjs && vitest run src/app.integration.test.ts src/services/player-experience.integration.test.ts src/services/account-quota-concurrency.integration.test.ts src/services/story-archive.integration.test.ts src/services/cloud-save-repository.integration.test.ts src/services/entitlement-ledger.integration.test.ts src/services/npc-memory-turn-transaction.integration.test.ts src/services/server-turn.integration.test.ts src/services/email-auth.integration.test.ts src/services/supabase-auth.integration.test.ts src/services/p3-guest-supabase.integration.test.ts src/services/cloud-archive-lifecycle.integration.test.ts src/services/account-lifecycle.integration.test.ts src/services/data-policy.integration.test.ts src/services/runtime-controls.integration.test.ts
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/workspace/scratch/914b19e157a8/Nine-cloud-r05/apps/api[39m
+
+ [32m✓[39m src/services/entitlement-ledger.integration.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 103[2mms[22m[39m
+ [32m✓[39m src/services/data-policy.integration.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 70[2mms[22m[39m
+ [32m✓[39m src/services/cloud-archive-lifecycle.integration.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 89[2mms[22m[39m
+ [32m✓[39m src/services/cloud-save-repository.integration.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 234[2mms[22m[39m
+ [32m✓[39m src/services/account-quota-concurrency.integration.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 156[2mms[22m[39m
+[90mstdout[2m | src/services/account-lifecycle.integration.test.ts[2m > [22m[2maccount lifecycle, isolated PostgreSQL only[2m > [22m[2mrequires old and new proof, binds the original session, revokes all sessions after changing email
+[22m[39m{"event":"account_lifecycle_completed","operation":"email_change","operationId":"36c425b1-17d4-4701-b7b6-de140e7d2a1f","policyVersion":"synthetic-test-policy","liveDatabaseOnly":true}
+
+ [32m✓[39m src/app.integration.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 65[2mms[22m[39m
+ [32m✓[39m src/services/runtime-controls.integration.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 74[2mms[22m[39m
+[90mstdout[2m | src/services/account-lifecycle.integration.test.ts[2m > [22m[2maccount lifecycle, isolated PostgreSQL only[2m > [22m[2mclose revokes tokens, blocks future login and prevents stale authenticated cloud writes
+[22m[39m{"event":"account_lifecycle_completed","operation":"close","operationId":"9d301cf6-10da-4c67-a1ee-51ac0d8fce51","policyVersion":"synthetic-test-policy","liveDatabaseOnly":true}
+
+ [32m✓[39m src/services/npc-memory-turn-transaction.integration.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 285[2mms[22m[39m
+[90mstdout[2m | src/services/account-lifecycle.integration.test.ts[2m > [22m[2maccount lifecycle, isolated PostgreSQL only[2m > [22m[2mpermanent deletion removes live account data rather than soft deleting; unrelated account survives
+[22m[39m{"event":"account_lifecycle_completed","operation":"delete","operationId":"49ea7922-c979-438a-bf3d-a8418105b4c7","policyVersion":"synthetic-test-policy","liveDatabaseOnly":true}
+
+ [31m❯[39m src/services/supabase-auth.integration.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 85[2mms[22m[39m
+   [31m❯[39m Supabase external identities, isolated PostgreSQL only [2m(3)[22m
+     [32m✓[39m preserves the internal owner through phone linking and subsequent phone login[32m 48[2mms[22m[39m
+     [32m✓[39m rejects a verified phone already linked to a different internal owner[32m 9[2mms[22m[39m
+[31m     [31m×[31m does not create an internal account for a verified but unlinked phone login[39m[32m 8[2mms[22m[39m
+[90mstdout[2m | src/services/account-lifecycle.integration.test.ts[2m > [22m[2maccount lifecycle, isolated PostgreSQL only[2m > [22m[2mrecovers only during the 30-day grace period, erases expired accounts and minimizes audit emails
+[22m[39m{"event":"account_lifecycle_completed","operation":"close","operationId":"a9b60a9a-7ad5-4348-98f4-dcb972788030","policyVersion":"synthetic-test-policy","liveDatabaseOnly":true}
+
+ [32m✓[39m src/services/p3-guest-supabase.integration.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 190[2mms[22m[39m
+[90mstdout[2m | src/services/account-lifecycle.integration.test.ts[2m > [22m[2maccount lifecycle, isolated PostgreSQL only[2m > [22m[2mrecovers only during the 30-day grace period, erases expired accounts and minimizes audit emails
+[22m[39m{"event":"account_lifecycle_completed","operation":"close","operationId":"86dd41bc-acf5-46ed-8335-1fc6b5b19067","policyVersion":"synthetic-test-policy","liveDatabaseOnly":true}
+
+ [32m✓[39m src/services/account-lifecycle.integration.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 496[2mms[22m[39m
+ [32m✓[39m src/services/email-auth.integration.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 563[2mms[22m[39m
+ [32m✓[39m src/services/player-experience.integration.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 384[2mms[22m[39m
+ [32m✓[39m src/services/story-archive.integration.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1324[2mms[22m[39m
+   [32m✓[39m presentation archive on isolated PostgreSQL (synthetic pagination fixture, not author gameplay) [2m(5)[22m
+     [33m[2m✓[22m[39m paginates long Chinese prose under the client byte limit without dropping any revision or text[33m 471[2mms[22m[39m
+[90mstdout[2m | src/services/server-turn.integration.test.ts[2m > [22m[2mServerTurnService on isolated PostgreSQL (synthetic rules only)[2m > [22m[2mper-turn integrity check hashes only the new tail; full audits and head mismatches still catch tampering
+[22m[39m{"eventChainHashing":{"turns":150,"hashedIncremental":485,"hashedIfFullEveryTurn":11175,"fullAudits":3}}
+
+ [32m✓[39m src/services/server-turn.integration.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 2781[2mms[22m[39m
+   [32m✓[39m ServerTurnService on isolated PostgreSQL (synthetic rules only) [2m(9)[22m
+     [33m[2m✓[22m[39m replays a 120-turn persisted game across lost commit replies and service restarts[33m 1369[2mms[22m[39m
+     [33m[2m✓[22m[39m per-turn integrity check hashes only the new tail; full audits and head mismatches still catch tampering[33m 1040[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/services/supabase-auth.integration.test.ts[2m > [22mSupabase external identities, isolated PostgreSQL only[2m > [22mdoes not create an internal account for a verified but unlinked phone login
+[31m[1mAssertionError[22m: expected 26 to be 28 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 28[39m
+[31m+ 26[39m
+
+[36m [2m❯[22m src/services/supabase-auth.integration.test.ts:[2m100:106[22m[39m
+    [90m 98|[39m     const auth = new SupabaseAuthService(pool, {} as never, authConfig…
+    [90m 99|[39m     expect(await auth.verifyPhone(phone2, '123456')).toBeNull();
+    [90m100|[39m     expect(Number((await pool.query('SELECT count(*)::int AS count FRO…
+    [90m   |[39m                                                                                                          [31m^[39m
+    [90m101|[39m   });
+    [90m102|[39m });
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m14 passed[39m[22m[90m (15)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m62 passed[39m[22m[90m (63)[39m
+[2m   Start at [22m 22:51:32
+[2m   Duration [22m 4.15s[2m (tests 48%, transform 31%, import 20%, worker 1%)[22m
+
+[2m  Transform [22m [33mtransforming modules took 4.38s[39m[2m · 31% of tracked time, re-done on every run[22m
+[2m            [22m [2mpersist transforms across runs with [22m[33mfsModuleCache: true[39m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#caching-between-reruns[22m
+
+/workspace/scratch/914b19e157a8/Nine-cloud-r05/apps/api:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @jiuxiao/api@1.0.0-alpha.0 test:integration: `node ../../scripts/assert-test-database.mjs && vitest run src/app.integration.test.ts src/services/player-experience.integration.test.ts src/services/account-quota-concurrency.integration.test.ts src/services/story-archive.integration.test.ts src/services/cloud-save-repository.integration.test.ts src/services/entitlement-ledger.integration.test.ts src/services/npc-memory-turn-transaction.integration.test.ts src/services/server-turn.integration.test.ts src/services/email-auth.integration.test.ts src/services/supabase-auth.integration.test.ts src/services/p3-guest-supabase.integration.test.ts src/services/cloud-archive-lifecycle.integration.test.ts src/services/account-lifecycle.integration.test.ts src/services/data-policy.integration.test.ts src/services/runtime-controls.integration.test.ts`
+Exit status 1

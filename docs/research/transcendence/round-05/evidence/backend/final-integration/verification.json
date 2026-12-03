@@ -1,0 +1,154 @@
+{
+  "format": "r05-final-postgres-gates-v1",
+  "recordedAt": "2026-12-03T03:56:02.737064+00:00",
+  "runtimeIdentity": {
+    "scope": "transcendence-r05-unified-runtime",
+    "sourceSha256": "sha256:96f66e4872492f205b164d2a28b4c17a0a9ad629fd8419eb26dcc025b2f165c1",
+    "semanticSha256": "sha256:db80f7e3aac487ff8bfae601689d4023f91f22a60894a6a92611799db26792c9"
+  },
+  "officialIntegration": {
+    "format": "r05-final-official-integration-attempt-v1",
+    "status": "PASS",
+    "strategy": "--no-file-parallelism; all 63 cases and their intra-file concurrency retained",
+    "testFiles": {
+      "total": 15,
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0
+    },
+    "tests": {
+      "total": 63,
+      "passed": 63,
+      "failed": 0,
+      "skipped": 0
+    },
+    "experienceCases": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "testDurationSeconds": 9.53,
+    "hostDurationSeconds": 13.406,
+    "sourceFilesCompared": 595,
+    "sourceStable": true,
+    "changedPaths": [],
+    "cleanup": {
+      "ownedCluster": "/tmp/jx-transcendence-r02-9BauU2",
+      "directoryRemoved": true,
+      "shutdownCompleteLogged": true
+    }
+  },
+  "t1Integration": {
+    "format": "r05-final-t1-validation-v1",
+    "status": "PASS",
+    "testFiles": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "tests": {
+      "total": 13,
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0
+    },
+    "newCases": 1,
+    "testDurationSeconds": 1.63,
+    "sourceStable": true,
+    "files": [
+      {
+        "path": "apps/api/src/services/narrative-publication.integration.test.ts",
+        "sha256": "4184c9311b289c1af6e75c0499a152f6437e2bb53a863177754dad0c3a91c404"
+      },
+      {
+        "path": "apps/api/src/services/narrative-publication-repository.ts",
+        "sha256": "f6d159771599e5318c06626687553e27fa62c623f6163279b9bdd496ee7a487a"
+      },
+      {
+        "path": "apps/api/src/services/authoritative-game.ts",
+        "sha256": "0cce33d33224639540fe63b0ba8b111ea48dd09d18f68306af99931443887567"
+      },
+      {
+        "path": "apps/api/src/services/postgres-cloud-save-repository.ts",
+        "sha256": "631edfeb1515373b0ac57cac88921b7a82268db6832e586af0acc2bbd8b11730"
+      },
+      {
+        "path": "packages/db/pending/0027_narrative_publication.sql",
+        "sha256": "e7790fb3c1fdd7084ce21f3510e6d3c785894afd46b4c4bee38818f459e92f12"
+      },
+      {
+        "path": "packages/db/pending/0028_narrative_ownership.sql",
+        "sha256": "d85007a0dc5922668261081bb6c3ae66f102cdd2bb004349f7d7dde46fbae015"
+      },
+      {
+        "path": "scripts/build/t1-authority-ci.mjs",
+        "sha256": "6e1d845f69b7b2a5977b60c388d2e3b4a163c252b069c515f16af6dae1c02069"
+      },
+      {
+        "path": "docs/research/transcendence/round-03/t1-owned-fixture.mjs",
+        "sha256": "87be92aa366745aff77f9916ef3bdef8fdfdf28ac1ad984cc92eae73a92e6682"
+      }
+    ],
+    "cleanup": {
+      "ownedClusterRemoved": true,
+      "directoryAbsentVerified": true
+    },
+    "pendingSchema": "Explicitly installed only in the owned disposable T1 fixture; no production migration or lifecycle permission change."
+  },
+  "preservedInitialOfficialFailure": {
+    "format": "r05-final-official-integration-attempt-v1",
+    "status": "FAIL",
+    "strategy": "parallel files sharing one PostgreSQL database",
+    "testFiles": {
+      "total": 15,
+      "passed": 14,
+      "failed": 1,
+      "skipped": 0
+    },
+    "tests": {
+      "total": 63,
+      "passed": 62,
+      "failed": 1,
+      "skipped": 0
+    },
+    "experienceCases": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "testDurationSeconds": 4.15,
+    "hostDurationSeconds": 7.206,
+    "sourceFilesCompared": 548,
+    "sourceStable": true,
+    "changedPaths": [],
+    "cleanup": {
+      "ownedCluster": "/tmp/jx-transcendence-r02-lqDOPq",
+      "directoryRemoved": true,
+      "shutdownCompleteLogged": true
+    },
+    "failure": {
+      "file": "apps/api/src/services/supabase-auth.integration.test.ts",
+      "line": 100,
+      "globalCountBefore": 28,
+      "globalCountAfter": 26,
+      "meaning": "Unscoped global count races with legitimate other-suite account writes/cleanup; this run did not record successful DELETE statement timestamps, so the precise deleting fixture is unassigned."
+    }
+  },
+  "testStrategyChange": "test:integration adds --no-file-parallelism; no other test command change",
+  "allFinalPostgresCases": 76,
+  "finalNewCasesIncluded": 6,
+  "newCasesAlreadyCountedInEarlierBackendEvidence": true,
+  "testDurationDeltaSeconds": 5.38,
+  "hostDurationDeltaSeconds": 6.2,
+  "limitations": [
+    "Timing is one observed run per strategy, not a benchmark distribution.",
+    "The original test race did not record each successful DELETE, so exact deleted owners are unassigned.",
+    "Actual cross-repository browser journey is reported by the parent, not established by this PostgreSQL fixture gate."
+  ],
+  "t1SetupFailure": {
+    "status": "SETUP_FAIL",
+    "testsRun": 0,
+    "databaseStarted": false
+  }
+}

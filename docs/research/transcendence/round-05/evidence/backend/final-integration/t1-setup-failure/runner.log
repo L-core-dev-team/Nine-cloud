@@ -1,0 +1,14 @@
+node:internal/fs/promises:1571
+  return await PromisePrototypeThen(
+         ^
+
+Error: EEXIST: file already exists, mkdir '/workspace/scratch/914b19e157a8/Nine-cloud-r05/test-results/r05-final-t1-20261203T035423Z'
+    at async mkdir (node:internal/fs/promises:1571:10)
+    at async file:///workspace/scratch/914b19e157a8/Nine-cloud-r05/docs/research/transcendence/round-03/t1-owned-fixture.mjs:28:1 {
+  errno: -17,
+  code: 'EEXIST',
+  syscall: 'mkdir',
+  path: '/workspace/scratch/914b19e157a8/Nine-cloud-r05/test-results/r05-final-t1-20261203T035423Z'
+}
+
+Node.js v24.22.3

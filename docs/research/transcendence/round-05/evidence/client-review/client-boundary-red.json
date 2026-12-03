@@ -1,0 +1,87 @@
+{
+  "scope": "Frontend parser component replay of actual captured public packets; no HTTP/DB/browser in this probe",
+  "sourceSha256": "5e8b40f80adf68ace989da4bb75fbfb15144aac691aeb19c2855b2707604f3ec",
+  "probeSha256": "8ccd8bfe43ae4a80b9f032f5ee07c77ea50478be28aa882dc2b29f3b42102bf0",
+  "count": 11,
+  "passed": 5,
+  "failed": 6,
+  "rows": [
+    {
+      "name": "captured-valid-0",
+      "expected": "accept",
+      "actual": "accept",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "captured-valid-1",
+      "expected": "accept",
+      "actual": "accept",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "captured-valid-2",
+      "expected": "accept",
+      "actual": "accept",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "captured-valid-4",
+      "expected": "accept",
+      "actual": "accept",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "typed-payload-replaced",
+      "expected": "reject",
+      "actual": "accept",
+      "passed": false,
+      "error": null
+    },
+    {
+      "name": "preview-invented",
+      "expected": "reject",
+      "actual": "accept",
+      "passed": false,
+      "error": null
+    },
+    {
+      "name": "memory-source-save-replaced",
+      "expected": "reject",
+      "actual": "accept",
+      "passed": false,
+      "error": null
+    },
+    {
+      "name": "memory-source-event-replaced",
+      "expected": "reject",
+      "actual": "accept",
+      "passed": false,
+      "error": null
+    },
+    {
+      "name": "blocked-picture-with-no-current-witness",
+      "expected": "reject",
+      "actual": "accept",
+      "passed": false,
+      "error": null
+    },
+    {
+      "name": "blocked-flock-missing",
+      "expected": "reject",
+      "actual": "accept",
+      "passed": false,
+      "error": null
+    },
+    {
+      "name": "cleared-old-flock",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "error": "INVALID_EXPERIENCE_RESPONSE"
+    }
+  ]
+}

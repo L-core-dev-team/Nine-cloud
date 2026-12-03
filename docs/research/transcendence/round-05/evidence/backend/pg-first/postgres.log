@@ -1,0 +1,14 @@
+2026-12-02 22:35:45.293 EST [29] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+2026-12-02 22:35:45.293 EST [29] LOG:  listening on IPv4 address "127.0.0.1", port 41233
+2026-12-02 22:35:45.294 EST [32] LOG:  database system was shut down at 2026-12-02 22:35:45 EST
+2026-12-02 22:35:45.295 EST [29] LOG:  database system is ready to accept connections
+2026-12-02 22:35:48.093 EST [116] ERROR:  turn_events rows can only be deleted during a verified account erasure or archive retention purge
+2026-12-02 22:35:48.093 EST [116] CONTEXT:  PL/pgSQL function reject_protected_archive_delete() line 34 at RAISE
+2026-12-02 22:35:48.093 EST [116] STATEMENT:  DELETE FROM turn_events WHERE save_id=ANY($1::text[])
+2026-12-02 22:35:48.143 EST [29] LOG:  received fast shutdown request
+2026-12-02 22:35:48.143 EST [29] LOG:  aborting any active transactions
+2026-12-02 22:35:48.143 EST [29] LOG:  background worker "logical replication launcher" (PID 35) exited with exit code 1
+2026-12-02 22:35:48.144 EST [30] LOG:  shutting down
+2026-12-02 22:35:48.144 EST [30] LOG:  checkpoint starting: shutdown immediate
+2026-12-02 22:35:48.149 EST [30] LOG:  checkpoint complete: wrote 1073 buffers (6.5%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.005 s, sync=0.001 s, total=0.006 s; sync files=497, longest=0.001 s, average=0.000 s; distance=5564 kB, estimate=5564 kB; lsn=0/1A77658, redo lsn=0/1A77658
+2026-12-02 22:35:48.152 EST [29] LOG:  database system is shut down

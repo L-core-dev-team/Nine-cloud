@@ -1,0 +1,32 @@
+{
+  "checks": [
+    {
+      "name": "unit",
+      "command": [
+        "pnpm",
+        "test"
+      ],
+      "exit": 0,
+      "log": "test-results/r05-gates-second/unit.log"
+    },
+    {
+      "name": "build",
+      "command": [
+        "pnpm",
+        "build"
+      ],
+      "exit": 0,
+      "log": "test-results/r05-gates-second/build.log"
+    },
+    {
+      "name": "identity",
+      "command": [
+        "node",
+        "scripts/transcendence-r05-identity-check.mjs",
+        "test-results/r05-gates-second/identity"
+      ],
+      "exit": 0,
+      "log": "test-results/r05-gates-second/identity.log"
+    }
+  ]
+}

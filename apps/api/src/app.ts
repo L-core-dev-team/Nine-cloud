@@ -1,7 +1,8 @@
 import { mountNarrativePublications } from './routes/narrative-publications.js';
 import type { NarrativePublicationRepository } from './services/narrative-publication-repository.js';
 import { cardImportHost, type CardImportHostOptions } from './card-import/host.js';
-import type { StoryArchive } from './services/story-archive.js';
+import type { StoryReader } from './services/game-read-snapshot.js';
+import type { DecorateExperience } from './services/player-experience.js';
 import { Hono } from 'hono';
 import { mountServerTurnRoutes, type ServerTurnRouteDependencies } from './routes/turns.js';
 import { SAVE_SCHEMA_VERSION } from '@jiuxiao/contracts';
@@ -28,7 +29,7 @@ export function createApp(database?: ReadinessDatabase, cloudSaves?: {
   service: CloudSaveService;
   auth: CloudSaveRouteAuth;
   archive?: CloudArchiveLifecycle;
-}, emailAuth?: { service: AuthSessionService; routesService?: AuthSessionService; supabaseAuth?: SupabaseAuthService | undefined; origin: string; cookieSameSite?: 'Strict' | 'None'; trustedProxyAddresses?: readonly string[]; privacyPolicyUrl?: string | null; privacyPolicyVersion?: string | null; lifecycle?: AccountLifecycle; exporter?: AccountExport; accountQuota?: AccountQuotaLimiter; emailCaptcha?: ((token: unknown, remoteIp?: string) => Promise<void>) | undefined }, turns?: ServerTurnRouteDependencies & {storyArchive?:Pick<StoryArchive,'read'>;publication?:NarrativePublicationRepository;readReceipt?:(owner:string,saveId:string,key:string)=>Promise<import('@jiuxiao/contracts').TurnReceipt|null>;games?:AuthoritativeGameService;memoryRecall?:{reader:AuthorizedRecallPageReader}|undefined}, cards?: CardImportHostOptions) {
+}, emailAuth?: { service: AuthSessionService; routesService?: AuthSessionService; supabaseAuth?: SupabaseAuthService | undefined; origin: string; cookieSameSite?: 'Strict' | 'None'; trustedProxyAddresses?: readonly string[]; privacyPolicyUrl?: string | null; privacyPolicyVersion?: string | null; lifecycle?: AccountLifecycle; exporter?: AccountExport; accountQuota?: AccountQuotaLimiter; emailCaptcha?: ((token: unknown, remoteIp?: string) => Promise<void>) | undefined }, turns?: ServerTurnRouteDependencies & {storyArchive?:StoryReader;decorateExperience?:DecorateExperience;publication?:NarrativePublicationRepository;readReceipt?:(owner:string,saveId:string,key:string)=>Promise<import('@jiuxiao/contracts').TurnReceipt|null>;games?:AuthoritativeGameService;memoryRecall?:{reader:AuthorizedRecallPageReader}|undefined}, cards?: CardImportHostOptions) {
   if (cards && !emailAuth) throw new Error('CARD_AUTH_REQUIRED');
   const app = new Hono();
   if (emailAuth) mountAuth(app, emailAuth.routesService ?? emailAuth.service, emailAuth.origin, emailAuth.cookieSameSite, emailAuth.trustedProxyAddresses,
@@ -61,7 +62,7 @@ export function createApp(database?: ReadinessDatabase, cloudSaves?: {
   if (cloudSaves) mountCloudSaveRoutes(app, cloudSaves);
   if (turns) mountServerTurnRoutes(app, turns);
   if (turns?.publication) mountNarrativePublications(app,turns.auth,turns.publication);
-  if (turns?.games) mountGames(app,turns.games,turns.auth,turns.service,turns.memoryRecall,turns.storyArchive,turns.readReceipt);
+  if (turns?.games) mountGames(app,turns.games,turns.auth,turns.service,turns.memoryRecall,turns.storyArchive,turns.readReceipt,turns.decorateExperience);
 
   app.notFound(c => c.json({ code: 'NOT_FOUND', message: '接口不存在。' }, 404));
   return app;

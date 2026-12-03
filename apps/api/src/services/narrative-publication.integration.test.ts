@@ -19,6 +19,8 @@ import { AccountLifecycle } from './account-lifecycle.js';
 import { sessionToken } from '../routes/auth.js';
 import { EmailAuthService, hashToken } from './email-auth.js';
 import { PostgresEmailAuthRepository } from './postgres-email-auth.js';
+import { PostgresCloudSaveRepository } from './postgres-cloud-save-repository.js';
+import { AuthoritativeGameService } from './authoritative-game.js';
 
 const adminUrl=process.env.T1_ADMIN_URL;
 if(adminUrl && !/^\/jiuxiao_test_t1[a-f0-9]{16}$/.test(new URL(adminUrl).pathname)) throw Error('T1_ISOLATED_DB_REQUIRED');
@@ -135,6 +137,41 @@ describe.skipIf(!adminUrl)('T1 pending protected patch on an isolated synthetic 
         has_any_column_privilege(current_user,'public.turn_event_chain_checkpoints','UPDATE') AS write`);
       expect(access.rows[0]).toEqual({verify:false,write:false});
     }
+  });
+
+  it('R05 reads T1 bodies in the game snapshot without locking out publication, then refreshes at the same revision',async()=>{
+    const f=await fixture('continue'), intent=await heldTurn(f);
+    const games=new AuthoritativeGameService(new PostgresCloudSaveRepository(runtime,true));
+    const reader={read:reads.story.bind(reads),readInSnapshot:reads.readStoryInSnapshot.bind(reads)};
+    let reached!:()=>void,proceed!:()=>void;
+    const atStory=new Promise<void>(resolve=>{reached=resolve;});
+    const resumed=new Promise<void>(resolve=>{proceed=resolve;});
+    const oldRead=games.readStorySnapshot(f.owner,f.saveId,{...reader,
+      async readInSnapshot(client,...args){
+        const mode=(await client.query("SELECT current_setting('transaction_isolation') AS isolation,current_setting('transaction_read_only') AS ro")).rows[0];
+        expect(mode).toEqual({isolation:'repeatable read',ro:'on'});
+        reached();await resumed;
+        return reads.readStoryInSnapshot(client,...args);
+      },
+    });
+    try {
+      await Promise.race([atStory, oldRead.then(() => { throw Error('SNAPSHOT_FINISHED_BEFORE_STORY_BARRIER'); })]);
+      const lease=await writes.claim(f.owner,f.saveId,intent.idempotencyKey);
+      if(!lease)throw Error('EXPECTED_PUBLICATION_LEASE');
+      await writes.publish(lease,'A later body for the same committed turn.');
+    } finally {proceed();}
+    const old=await oldRead;
+    expect(old).toMatchObject({status:'ready',save:{revision:1},story:{items:[{text:null,source:null}]}});
+    const counts=async()=> (await admin.query(`SELECT
+      (SELECT count(*)::int FROM narrative_receipt_ownership WHERE save_id=$1) AS ownership,
+      (SELECT count(*)::int FROM narrative_generation_requests WHERE save_id=$1) AS requests,
+      (SELECT count(*)::int FROM narrative_context_snapshots WHERE save_id=$1) AS contexts`,[f.saveId])).rows[0];
+    const before=await counts();
+    expect(await games.readStorySnapshot(f.owner,f.saveId,reader)).toMatchObject({status:'ready',save:{revision:1},
+      story:{items:[{text:'A later body for the same committed turn.',source:'deterministic'}]}});
+    expect(await counts()).toEqual(before);
+    expect(await reads.story(f.owner,f.saveId,1)).toMatchObject({items:[{text:'A later body for the same committed turn.'}]});
+    expect(await games.readStorySnapshot('foreign-owner',f.saveId,reader)).toEqual({status:'not_found'});
   });
 
   it('rolls back authority events, grant journal, receipt, save revision and outbox on registration failure',async()=>{

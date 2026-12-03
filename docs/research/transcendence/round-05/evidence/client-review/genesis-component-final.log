@@ -1,0 +1,24 @@
+✔ public action identity/text are preserved, sorted deterministically, without mutating input (4.945919ms)
+✔ unused private-shaped extras cannot affect this public-input projection; authorized actions are a positive control (1.483702ms)
+✔ unknown, known-negative and remembered facts do not become a second private eligibility engine (0.955603ms)
+✔ every identity/revision disagreement fails before producing offers or memories (5.520827ms)
+✔ duplicate action IDs and malformed actionable text fail; labels are only bounded presentation (0.646512ms)
+✔ a pending request stays exact after refreshed eligibility removes its original opportunity (1.214269ms)
+✔ receipt recovery checks request key, committed revision, save, rule and current branch (1.38617ms)
+✔ rejected and clarification receipts confirm decisions without inventing a committed memory (1.059244ms)
+✔ same-revision late text updates preserve memory identity and provenance, without rewriting historical meaning (0.873322ms)
+✔ accepted legal failure is an attempt; legacy outcome remains explicitly unspecified (1.131038ms)
+✔ future, duplicate, mixed-rule or broken-transition story provenance fails closed (1.222391ms)
+✔ a 900 KB-class public core has a <=24 KB projection; previews are Unicode-safe and full prose remains solely in story (12.730054ms)
+✔ bounded offer windows never truncate executable text or conceal how many page entries were omitted (1.275709ms)
+✔ integer overflow and altered persisted activation metadata are rejected (0.565154ms)
+✔ typed pickup, quest and return keep the exact public payload and use the existing typed turn endpoint (0.9606ms)
+✔ mixed playerSave identities and unexpected typed payload keys cannot silently become free-text proposals (0.317223ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 179.3466

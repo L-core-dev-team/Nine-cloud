@@ -1,0 +1,39 @@
+{
+  "format": "r05-final-official-integration-attempt-v1",
+  "status": "FAIL",
+  "strategy": "parallel files sharing one PostgreSQL database",
+  "testFiles": {
+    "total": 15,
+    "passed": 14,
+    "failed": 1,
+    "skipped": 0
+  },
+  "tests": {
+    "total": 63,
+    "passed": 62,
+    "failed": 1,
+    "skipped": 0
+  },
+  "experienceCases": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+  },
+  "testDurationSeconds": 4.15,
+  "hostDurationSeconds": 7.206,
+  "sourceFilesCompared": 548,
+  "sourceStable": true,
+  "changedPaths": [],
+  "cleanup": {
+    "ownedCluster": "/tmp/jx-transcendence-r02-lqDOPq",
+    "directoryRemoved": true,
+    "shutdownCompleteLogged": true
+  },
+  "failure": {
+    "file": "apps/api/src/services/supabase-auth.integration.test.ts",
+    "line": 100,
+    "globalCountBefore": 28,
+    "globalCountAfter": 26,
+    "meaning": "Unscoped global count races with legitimate other-suite account writes/cleanup; this run did not record successful DELETE statement timestamps, so the precise deleting fixture is unassigned."
+  }
+}

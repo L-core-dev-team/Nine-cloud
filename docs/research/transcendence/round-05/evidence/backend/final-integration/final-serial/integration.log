@@ -1,0 +1,50 @@
+$ node ../../scripts/assert-test-database.mjs && vitest run --no-file-parallelism src/app.integration.test.ts src/services/player-experience.integration.test.ts src/services/account-quota-concurrency.integration.test.ts src/services/story-archive.integration.test.ts src/services/cloud-save-repository.integration.test.ts src/services/entitlement-ledger.integration.test.ts src/services/npc-memory-turn-transaction.integration.test.ts src/services/server-turn.integration.test.ts src/services/email-auth.integration.test.ts src/services/supabase-auth.integration.test.ts src/services/p3-guest-supabase.integration.test.ts src/services/cloud-archive-lifecycle.integration.test.ts src/services/account-lifecycle.integration.test.ts src/services/data-policy.integration.test.ts src/services/runtime-controls.integration.test.ts
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/workspace/scratch/914b19e157a8/Nine-cloud-r05/apps/api[39m
+
+ [32m✓[39m src/services/supabase-auth.integration.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 55[2mms[22m[39m
+[90mstdout[2m | src/services/server-turn.integration.test.ts[2m > [22m[2mServerTurnService on isolated PostgreSQL (synthetic rules only)[2m > [22m[2mper-turn integrity check hashes only the new tail; full audits and head mismatches still catch tampering
+[22m[39m{"eventChainHashing":{"turns":150,"hashedIncremental":485,"hashedIfFullEveryTurn":11175,"fullAudits":3}}
+
+ [32m✓[39m src/services/server-turn.integration.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 2811[2mms[22m[39m
+   [32m✓[39m ServerTurnService on isolated PostgreSQL (synthetic rules only) [2m(9)[22m
+     [33m[2m✓[22m[39m replays a 120-turn persisted game across lost commit replies and service restarts[33m 1491[2mms[22m[39m
+     [33m[2m✓[22m[39m per-turn integrity check hashes only the new tail; full audits and head mismatches still catch tampering[33m 1082[2mms[22m[39m
+ [32m✓[39m src/services/story-archive.integration.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1119[2mms[22m[39m
+   [32m✓[39m presentation archive on isolated PostgreSQL (synthetic pagination fixture, not author gameplay) [2m(5)[22m
+     [33m[2m✓[22m[39m paginates long Chinese prose under the client byte limit without dropping any revision or text[33m 449[2mms[22m[39m
+ [32m✓[39m src/services/email-auth.integration.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 344[2mms[22m[39m
+[90mstdout[2m | src/services/account-lifecycle.integration.test.ts[2m > [22m[2maccount lifecycle, isolated PostgreSQL only[2m > [22m[2mrequires old and new proof, binds the original session, revokes all sessions after changing email
+[22m[39m{"event":"account_lifecycle_completed","operation":"email_change","operationId":"39ae181c-854e-4455-bfc6-c7ddf64887cf","policyVersion":"synthetic-test-policy","liveDatabaseOnly":true}
+
+[90mstdout[2m | src/services/account-lifecycle.integration.test.ts[2m > [22m[2maccount lifecycle, isolated PostgreSQL only[2m > [22m[2mclose revokes tokens, blocks future login and prevents stale authenticated cloud writes
+[22m[39m{"event":"account_lifecycle_completed","operation":"close","operationId":"998eb854-d002-4896-8641-cebe7f6fa09b","policyVersion":"synthetic-test-policy","liveDatabaseOnly":true}
+
+[90mstdout[2m | src/services/account-lifecycle.integration.test.ts[2m > [22m[2maccount lifecycle, isolated PostgreSQL only[2m > [22m[2mpermanent deletion removes live account data rather than soft deleting; unrelated account survives
+[22m[39m{"event":"account_lifecycle_completed","operation":"delete","operationId":"da513f56-18fb-4176-8aa2-f7e1673dea68","policyVersion":"synthetic-test-policy","liveDatabaseOnly":true}
+
+[90mstdout[2m | src/services/account-lifecycle.integration.test.ts[2m > [22m[2maccount lifecycle, isolated PostgreSQL only[2m > [22m[2mrecovers only during the 30-day grace period, erases expired accounts and minimizes audit emails
+[22m[39m{"event":"account_lifecycle_completed","operation":"close","operationId":"0cab223c-7919-45cf-88c6-f7340f0d6480","policyVersion":"synthetic-test-policy","liveDatabaseOnly":true}
+
+[90mstdout[2m | src/services/account-lifecycle.integration.test.ts[2m > [22m[2maccount lifecycle, isolated PostgreSQL only[2m > [22m[2mrecovers only during the 30-day grace period, erases expired accounts and minimizes audit emails
+[22m[39m{"event":"account_lifecycle_completed","operation":"close","operationId":"8616d04d-07c9-4871-ba01-cb933c97dde7","policyVersion":"synthetic-test-policy","liveDatabaseOnly":true}
+
+ [32m✓[39m src/services/account-lifecycle.integration.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 222[2mms[22m[39m
+ [32m✓[39m src/services/player-experience.integration.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 283[2mms[22m[39m
+ [32m✓[39m src/services/npc-memory-turn-transaction.integration.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 135[2mms[22m[39m
+ [32m✓[39m src/services/cloud-save-repository.integration.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 153[2mms[22m[39m
+ [32m✓[39m src/services/p3-guest-supabase.integration.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 88[2mms[22m[39m
+ [32m✓[39m src/services/account-quota-concurrency.integration.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 106[2mms[22m[39m
+ [32m✓[39m src/services/entitlement-ledger.integration.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 48[2mms[22m[39m
+ [32m✓[39m src/services/cloud-archive-lifecycle.integration.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 66[2mms[22m[39m
+ [32m✓[39m src/services/runtime-controls.integration.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 41[2mms[22m[39m
+ [32m✓[39m src/services/data-policy.integration.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 39[2mms[22m[39m
+ [32m✓[39m src/app.integration.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m15 passed[39m[22m[90m (15)[39m
+[2m      Tests [22m [1m[32m63 passed[39m[22m[90m (63)[39m
+[2m   Start at [22m 22:53:24
+[2m   Duration [22m 9.53s[2m (tests 69%, import 21%, transform 9%, worker 1%)[22m
+
+[2m    Isolate [22m [33m15 workers spawned[39m[2m · ~93ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~1.30s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m

@@ -1,0 +1,66 @@
+{
+  "format": "transcendence-r03-owned-t1-fixture-v1",
+  "mode": "components",
+  "repo": "/workspace/scratch/914b19e157a8/Nine-cloud-r05",
+  "out": "/workspace/scratch/914b19e157a8/Nine-cloud-r05/test-results/r05-t1-snapshot",
+  "startedAt": "2026-12-03T03:37:20.967Z",
+  "commands": [
+    {
+      "command": [
+        "/workspace/scratch/914b19e157a8/r01-tools/node_modules/@embedded-postgres/linux-x64/native/bin/initdb",
+        "-D",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-r05/test-results/r05-t1-snapshot/pg-hkdUms/data",
+        "-A",
+        "trust",
+        "-U",
+        "postgres",
+        "--no-locale",
+        "-E",
+        "UTF8"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "scripts/assert-test-database.mjs"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "command": [
+        "pnpm",
+        "--filter",
+        "@jiuxiao/db",
+        "db:migrate"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "scripts/build/t1-authority-ci.mjs"
+      ],
+      "code": 0,
+      "signal": null
+    }
+  ],
+  "status": "PASS",
+  "head": "69b541b66ec24f2b4b36f251f24586e0cab10e47",
+  "tree": "922dda03c0f7dec0a714168e6d15568d68ccaddc",
+  "worktreeStatus": "M .github/workflows/ci.yml\n M apps/api/package.json\n M apps/api/src/app.ts\n M apps/api/src/index.ts\n M apps/api/src/routes/games.ts\n M apps/api/src/services/authoritative-game.ts\n M apps/api/src/services/narrative-publication-repository.ts\n M apps/api/src/services/narrative-publication.integration.test.ts\n M apps/api/src/services/postgres-cloud-save-repository.ts\n M apps/api/src/services/prologue-v11-review-plugin.ts\n M apps/api/src/services/story-archive.ts\n M apps/api/src/services/turn-runtime.ts\n M packages/contracts/src/index.ts\n?? apps/api/src/services/experience-provider-pins.ts\n?? apps/api/src/services/experience-providers.ts\n?? apps/api/src/services/game-read-snapshot.ts\n?? apps/api/src/services/player-experience.integration.test.ts\n?? apps/api/src/services/player-experience.ts\n?? apps/api/src/services/transcendence-r05-identity.ts\n?? apps/web/src/experience-client.ts\n?? apps/web/src/tianguang/IntegratedVisual.tsx\n?? docs/research/transcendence/round-05/DECISIONS.md\n?? docs/research/transcendence/round-05/baseline.json\n?? docs/research/transcendence/round-05/run-backend-integration.mjs\n?? packages/contracts/src/experience.ts\n?? scripts/transcendence-r05-identity-check.mjs\n?? scripts/transcendence-r05-source-digest.mjs",
+  "database": {
+    "version": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+    "directory": "/workspace/scratch/914b19e157a8/Nine-cloud-r05/test-results/r05-t1-snapshot/pg-hkdUms/data",
+    "isolation": "read committed",
+    "owner": "postgres"
+  },
+  "cleanup": {
+    "ownedClusterRemoved": true,
+    "directory": "/workspace/scratch/914b19e157a8/Nine-cloud-r05/test-results/r05-t1-snapshot/pg-hkdUms"
+  },
+  "completedAt": "2026-12-03T03:37:26.831Z"
+}

@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "saveId": "game-5c7fd7de0b0ec435d6dae231abf6408c7fe8eb27afeea4515bb0503615ad8256",
+  "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+  "canonVersion": "prologue-canon-v1.1-candidate",
+  "canonArtifactHash": "sha256:04ace8867f5c52e70529a6c0f9a6eaaf647e8ab33dbcc095bd7c83e1f0b88395",
+  "revision": 1,
+  "branchId": "root",
+  "gameMinute": 315,
+  "place": {
+    "id": "loc_wangqitai",
+    "label": "望气台"
+  },
+  "sublocationId": null,
+  "knownPlaces": [
+    {
+      "id": "loc_wangqitai",
+      "label": "望气台"
+    },
+    {
+      "id": "loc_luhuadu",
+      "label": "芦花渡"
+    }
+  ],
+  "knownFacts": [],
+  "currentFacts": [],
+  "obstacleCleared": false,
+  "currentObservation": null,
+  "presentNpcs": [],
+  "visibleObjects": [
+    {
+      "id": "obstacle_rockslide",
+      "label": "渡槽落石"
+    }
+  ],
+  "quest": [],
+  "factExcerpts": {},
+  "sceneSpec": {
+    "schemaVersion": 0,
+    "clearance": false,
+    "visibleObjects": [
+      {
+        "id": "obstacle_rockslide",
+        "label": "渡槽落石"
+      }
+    ],
+    "stand": {
+      "saveId": "game-5c7fd7de0b0ec435d6dae231abf6408c7fe8eb27afeea4515bb0503615ad8256",
+      "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+      "canonVersion": "prologue-canon-v1.1-candidate",
+      "canonArtifactHash": "sha256:04ace8867f5c52e70529a6c0f9a6eaaf647e8ab33dbcc095bd7c83e1f0b88395",
+      "placeId": "loc_wangqitai",
+      "sublocationId": null,
+      "branchId": "root",
+      "revision": 1,
+      "gameMinute": 315
+    },
+    "time": {
+      "day": 0,
+      "clock": "05:15",
+      "solarTerm": "秋分"
+    },
+    "seed": "57918826b72a87e2",
+    "light": {
+      "sun": {
+        "altitudeDeg": 3.1204582055658414,
+        "azimuthDeg": 92.0740878797478,
+        "declinationDeg": -0.2343226475759206,
+        "hourAngleDeg": -86.261014
+      },
+      "moon": {
+        "altitudeDeg": 0.4714567933073598,
+        "azimuthDeg": 91.76695444268123,
+        "phase": 0.0005414686022121584,
+        "label": "朔"
+      },
+      "weather": null
+    },
+    "anchors": [
+      {
+        "id": "ambient:sky",
+        "kind": "ambient",
+        "label": "天空"
+      }
+    ],
+    "cameraFamilies": [
+      {
+        "id": "wide",
+        "safeAreas": {
+          "wide": [
+            0.08,
+            0.1,
+            0.84,
+            0.62
+          ],
+          "tablet": [
+            0.1,
+            0.1,
+            0.8,
+            0.52
+          ],
+          "phone": [
+            0.12,
+            0.08,
+            0.76,
+            0.4
+          ]
+        }
+      },
+      {
+        "id": "approach",
+        "safeAreas": {
+          "wide": [
+            0.14,
+            0.12,
+            0.72,
+            0.62
+          ],
+          "tablet": [
+            0.12,
+            0.1,
+            0.76,
+            0.6
+          ],
+          "phone": [
+            0.1,
+            0.08,
+            0.8,
+            0.5
+          ]
+        }
+      },
+      {
+        "id": "interaction",
+        "safeAreas": {
+          "wide": [
+            0.2,
+            0.16,
+            0.6,
+            0.57
+          ],
+          "tablet": [
+            0.16,
+            0.12,
+            0.68,
+            0.57
+          ],
+          "phone": [
+            0.12,
+            0.1,
+            0.76,
+            0.51
+          ]
+        }
+      },
+      {
+        "id": "detail",
+        "safeAreas": {
+          "wide": [
+            0.24,
+            0.18,
+            0.52,
+            0.57
+          ],
+          "tablet": [
+            0.2,
+            0.16,
+            0.6,
+            0.55
+          ],
+          "phone": [
+            0.14,
+            0.1,
+            0.72,
+            0.5
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "kind": "text",
+      "altText": "望气台 · 05:15"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
-import { MemoryModeSchema, SaveEnvelopeSchema, type SaveEnvelope, type TurnReceipt } from '@jiuxiao/contracts';
+import { MemoryModeSchema, PlayerActionSuggestionSchema, SaveEnvelopeSchema, type PlayerActionSuggestion, type SaveEnvelope, type TurnReceipt } from '@jiuxiao/contracts';
 import { canonicalJson } from '@jiuxiao/domain';
 import type { prepareTurnRuntime } from './turn-runtime.js';
 import {approvedPlayerActions} from './approved-player-actions.js';
@@ -13,7 +13,15 @@ import { PROLOGUE_V11_CANON_VERSION, PROLOGUE_V11_RULE_VERSION } from '@jiuxiao/
 import { PROLOGUE_V12_RULE_VERSION } from '@jiuxiao/content/prologue-v12';
 import { P1_REVIEW_RULE_APPROVAL } from './p1-review-rule-approval.js';
 import { isCharacterProfile, type CharacterProfile } from '../../../../packages/contracts/dist/character-profile.js';
-export type GameRepository={latestReceiptForOwner?(owner:string,id:string):Promise<TurnReceipt|null>;getForOwner(owner:string,id:string):Promise<SaveEnvelope|null>;getProfileForOwner?(owner:string,id:string):Promise<CharacterProfile|null>;createForOwner(owner:string,save:SaveEnvelope,profile?:CharacterProfile):Promise<boolean>};
+import type { GameReadOptions, GameReadSnapshot, StoryReader } from './game-read-snapshot.js';
+import { playerExperience } from './player-experience.js';
+export type GameRepository={
+ readSnapshotForOwner?(owner:string,id:string,options?:GameReadOptions):Promise<GameReadSnapshot|null>;
+ latestReceiptForOwner?(owner:string,id:string):Promise<TurnReceipt|null>;
+ getForOwner(owner:string,id:string):Promise<SaveEnvelope|null>;
+ getProfileForOwner?(owner:string,id:string):Promise<CharacterProfile|null>;
+ createForOwner(owner:string,save:SaveEnvelope,profile?:CharacterProfile):Promise<boolean>;
+};
 
 /** Hashes the exact source artifact bytes used to identify this save's Canon input. */
 type GameRuntime = ReturnType<typeof prepareTurnRuntime>;
@@ -57,18 +65,57 @@ function usesReviewCanon(ruleVersion:string):boolean {
 export class AuthoritativeGameService {
  constructor(private readonly repository:GameRepository,private readonly runtime?:GameRuntime,private readonly compatibility:readonly GameRuntime[]=[]){}
 
- async read(ownerId:string,saveId:string){
+ private async readSnapshot(ownerId:string,saveId:string):Promise<GameReadSnapshot|null> {
+  if(this.repository.readSnapshotForOwner)return this.repository.readSnapshotForOwner(ownerId,saveId);
+  // In-memory/legacy ports stay compatible. The public experience endpoint never
+  // advertises atomic reads through this weaker, multi-call fallback.
   const stored=await this.repository.getForOwner(ownerId,saveId);
-  if(!stored||stored.state.facts.archiveKind==='local-untrusted-v1')return {status:'not_found'} as const;
-  const save=SaveEnvelopeSchema.parse(stored);
+  if(!stored)return null;
   const latestReceipt=await this.repository.latestReceiptForOwner?.(ownerId,saveId)??null;
+  const characterProfile=await this.repository.getProfileForOwner?.(ownerId,saveId)??null;
+  return {save:stored,latestReceipt,characterProfile};
+ }
+ private readResult(snapshot:GameReadSnapshot|null) {
+  if(!snapshot||snapshot.save.state.facts.archiveKind==='local-untrusted-v1')return {status:'not_found'} as const;
+  const {save:stored,latestReceipt,characterProfile}=snapshot;
+  const save=SaveEnvelopeSchema.parse(stored);
   if(latestReceipt && latestReceipt.resultingRevision>save.revision)throw new Error('GAME_CHANGED_DURING_READ');
   const useOpening = (save.ruleVersion===P1_REVIEW_RULE_APPROVAL.ruleVersion && save.canonVersion===P1_REVIEW_RULE_APPROVAL.canonVersion) ||
    (usesReviewCanon(save.ruleVersion) && !!selectGameRuntime(save,this.runtime,this.compatibility));
   const opening = useOpening
    ? (PROLOGUE_V1_CONTENT_PACK.entries.find(entry=>entry.id==='text_prologue_opening')?.content as Readonly<Record<string,unknown>>|undefined)?.paragraphs : undefined;
-  const characterProfile = await this.repository.getProfileForOwner?.(ownerId,saveId);
   return {status:'ready',save,...(characterProfile ? {characterProfile} : {}),latestReceipt,scene:playerScene(save.state),opening:Array.isArray(opening)?opening.filter((line):line is string=>typeof line==='string'):[]} as const;
+ }
+ async read(ownerId:string,saveId:string){
+  return this.readResult(await this.readSnapshot(ownerId,saveId));
+ }
+ async readExperience(ownerId:string,saveId:string,story:StoryReader,before?:number) {
+  if(!this.repository.readSnapshotForOwner||!story.readInSnapshot)return {status:'snapshot_unavailable'} as const;
+  const snapshot=await this.repository.readSnapshotForOwner(ownerId,saveId,{
+   storyReader:story.readInSnapshot.bind(story),...(before===undefined?{}:{before}),
+  });
+  const result=this.readResult(snapshot);
+  if(result.status==='not_found'||!snapshot)return {status:'not_found'} as const;
+  const actions=this.actionsForSave(result.save);
+  if(actions.status==='rules_not_ready')return actions;
+  return {status:'ready',experience:playerExperience(snapshot,actions.actions,result.opening)} as const;
+ }
+ async readStorySnapshot(ownerId:string,saveId:string,story:StoryReader,before?:number) {
+  if(!this.repository.readSnapshotForOwner||!story.readInSnapshot)return {status:'snapshot_unavailable'} as const;
+  const snapshot=await this.repository.readSnapshotForOwner(ownerId,saveId,{
+   storyReader:story.readInSnapshot.bind(story),...(before===undefined?{}:{before}),
+  });
+  const result=this.readResult(snapshot);
+  if(result.status==='not_found'||!snapshot)return {status:'not_found'} as const;
+  if(!snapshot.story)throw Error('STORY_SNAPSHOT_REQUIRED');
+  return {status:'ready',save:result.save,story:snapshot.story} as const;
+ }
+ async readReceiptSnapshot(ownerId:string,saveId:string,key:string) {
+  if(!this.repository.readSnapshotForOwner)return {status:'snapshot_unavailable'} as const;
+  const snapshot=await this.repository.readSnapshotForOwner(ownerId,saveId,{receiptKey:key});
+  const result=this.readResult(snapshot);
+  if(result.status==='not_found'||!snapshot)return {status:'not_found'} as const;
+  return {status:'ready',save:result.save,receipt:snapshot.receipt??null} as const;
  }
  async readCandidateCanon(ownerId: string, saveId: string) {
   if (process.env.NODE_ENV === 'production') return null;
@@ -83,17 +130,27 @@ export class AuthoritativeGameService {
   return { ...validateCanonRuntime(JSON.parse(bytes.toString('utf8'))), artifactHash: actual };
  }
 
+ private actionsForSave(save:SaveEnvelope) {
+  const selected=selectGameRuntime(save,this.runtime,this.compatibility);
+  if(!selected?.actionSuggestions)return {status:'rules_not_ready'} as const;
+  const additions=approvedPlayerActions(save);
+  const supplied=selected.actionSuggestions(save);
+  const actions=new Map<string,PlayerActionSuggestion>();
+  for(const source of [...additions,...supplied.filter(action=>action.kind!=='talk'||!additions.some(item=>item.kind==='talk'))]) {
+   const action=PlayerActionSuggestionSchema.parse(source);
+   const prior=actions.get(action.id);
+   if(prior&&canonicalJson(prior)!==canonicalJson(action))throw Error('CONFLICTING_ACTION_SUGGESTION');
+   actions.set(action.id,action);
+  }
+  return {status:'ready',revision:save.revision,actions:[...actions.values()]} as const;
+ }
  async actionSuggestions(ownerId:string,saveId:string){
   if(!this.runtime&&!this.compatibility.length)return {status:'rules_not_ready'} as const;
   const stored=await this.repository.getForOwner(ownerId,saveId);
   if(!stored)return {status:'not_found'} as const;
   const save=SaveEnvelopeSchema.parse(stored);
   if(save.state.facts.archiveKind==='local-untrusted-v1')return {status:'not_found'} as const;
-  const selected=selectGameRuntime(save,this.runtime,this.compatibility);
-  if(!selected?.actionSuggestions)return {status:'rules_not_ready'} as const;
-  const additions=approvedPlayerActions(save);
-  const supplied=selected.actionSuggestions(save);
-  return {status:'ready',revision:save.revision,actions:[...additions,...supplied.filter(action=>action.kind!=='talk'||!additions.some(item=>item.kind==='talk'))]} as const;
+  return this.actionsForSave(save);
  }
  async create(ownerId:string,key:string,choices:Record<string,unknown>){
   if(!this.runtime)return {status:'rules_not_ready'} as const;

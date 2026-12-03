@@ -1,0 +1,170 @@
+{
+  "status": "PASS",
+  "startedAt": "2026-12-03T03:51:56.953Z",
+  "browser": "158.0.8127.0",
+  "checks": [
+    {
+      "name": "One real HttpOnly session serves the main world and both repository providers",
+      "status": "PASS",
+      "level": "real browser + authenticated HTTP + PostgreSQL"
+    },
+    {
+      "name": "The opted-in main UI reads one experience endpoint, without split game/view/story/action reads",
+      "status": "PASS",
+      "level": "real browser + authenticated HTTP + PostgreSQL",
+      "pageReadPaths": [
+        "/api/games/<save>/experience"
+      ]
+    },
+    {
+      "name": "A chosen opportunity retains its old revision after refresh and is not silently promoted",
+      "status": "PASS",
+      "level": "real browser + authenticated HTTP + PostgreSQL",
+      "selectedRevision": 0,
+      "currentRevision": 1
+    },
+    {
+      "name": "A real typed opportunity survives a lost committed response through the existing pending journal",
+      "status": "PASS",
+      "level": "real browser + authenticated HTTP + PostgreSQL",
+      "route": "/api/turns",
+      "kind": "acquire_item",
+      "settledRevision": 2
+    },
+    {
+      "name": "At the actual platform an unobserved obstruction stays text-only in the main UI",
+      "status": "PASS",
+      "level": "real browser + authenticated HTTP + PostgreSQL",
+      "revision": 3,
+      "reason": "NO_CURRENT_BLOCKED_WITNESS"
+    },
+    {
+      "name": "The first real observation joins the authoritative receipt, Genesis memory and actual GPU frame",
+      "status": "PASS",
+      "level": "real browser + authenticated HTTP + PostgreSQL",
+      "revision": 4,
+      "canvasSha256": "b83a3556a8ecab7e316232aa60e0c886ef3a3ad58d4236a871840d4f59207026",
+      "bytes": 444542
+    },
+    {
+      "name": "A newer accepted clearance receipt retires the old visual before a slow experience refresh returns",
+      "status": "PASS",
+      "level": "real committed receipt; genuine subsequent experience response temporarily held",
+      "confirmedRevision": 6
+    },
+    {
+      "name": "A genuinely decoded old bird layer cannot overlay the later cleared current frame",
+      "status": "PASS",
+      "level": "real media decode completion delayed by browser test harness; actual GPU frame and real game turns",
+      "decodeEvents": [
+        {
+          "path": "/tianguang/loc_wangqitai/detail.flock.webp",
+          "status": "released",
+          "width": 1280
+        }
+      ],
+      "currentRevision": 7,
+      "clearCanvasSha256": "7d1d7cd03dec2e5c7a9ecd6dcbd7f770ec53f37371a4f86b773f177f944ace51"
+    },
+    {
+      "name": "New clear observation and old blocked history coexist without rewriting the original receipt or prose",
+      "status": "PASS",
+      "level": "real browser + authenticated HTTP + PostgreSQL",
+      "historicalRevision": 4,
+      "currentRevision": 8
+    },
+    {
+      "name": "Reload restores the same integrated world and a vanished opportunity replays only its old receipt",
+      "status": "PASS",
+      "level": "real browser + authenticated HTTP + PostgreSQL",
+      "currentRevision": 8,
+      "replayedRevision": 2
+    },
+    {
+      "name": "Reading an old memory does not select an old current scene or execute another turn",
+      "status": "PASS",
+      "level": "real browser + authenticated HTTP + PostgreSQL"
+    },
+    {
+      "name": "A real revoked cookie session retires the UI epoch before an earlier private HTTP 200 can return",
+      "status": "PASS",
+      "level": "real browser + authenticated HTTP + PostgreSQL"
+    },
+    {
+      "name": "The integrated endpoint denies the revoked session and exposes neither provider payload",
+      "status": "PASS",
+      "level": "real browser + authenticated HTTP + PostgreSQL"
+    },
+    {
+      "name": "The actual browser journey has no uncaught page errors",
+      "status": "PASS",
+      "level": "real browser + authenticated HTTP + PostgreSQL",
+      "errors": []
+    }
+  ],
+  "turns": [
+    {
+      "revision": 3,
+      "route": "/api/games/<save>/turns",
+      "eventTypes": [
+        "move.arrived"
+      ],
+      "receiptSha256": "256b20bb3fef23578e887110be54f20a86d4e18bfb143b23d14ae6a607d115fe",
+      "narrativeSource": "deterministic"
+    },
+    {
+      "revision": 4,
+      "route": "/api/games/<save>/turns",
+      "eventTypes": [
+        "observe.result"
+      ],
+      "receiptSha256": "1433741f32e7ade07bba7a6f9d4de415f4c14e2ac5cbbe1fd8473c9376da0fcf",
+      "narrativeSource": "deterministic"
+    },
+    {
+      "revision": 5,
+      "route": "/api/games/<save>/turns",
+      "eventTypes": [
+        "observe.result"
+      ],
+      "receiptSha256": "9317c9c9cf66c864482f74e35845e22c4b63c6fc01bf519e55c75acc0680b008",
+      "narrativeSource": "deterministic"
+    },
+    {
+      "revision": 6,
+      "route": "/api/games/<save>/turns",
+      "eventTypes": [
+        "move.bypassed",
+        "quest.completed"
+      ],
+      "receiptSha256": "6e810fcefdcace0cd13af91ebf8e20031d0f332f7e9e0c9870d4ad96fa525e59",
+      "narrativeSource": "deterministic"
+    },
+    {
+      "revision": 7,
+      "route": "/api/games/<save>/turns",
+      "eventTypes": [
+        "move.arrived"
+      ],
+      "receiptSha256": "dea17da6f23b779091ae27e42fc709e9ca352605598940c4c2bb564f20dba709",
+      "narrativeSource": "deterministic"
+    },
+    {
+      "revision": 8,
+      "route": "/api/games/<save>/turns",
+      "eventTypes": [
+        "observe.result"
+      ],
+      "receiptSha256": "5ea3e74c5b7402d1c4d0e17e779cc8831acb137ad9bfc16a33d3e3815d26fcf9",
+      "narrativeSource": "deterministic"
+    }
+  ],
+  "errors": [],
+  "externalModel": "NOT_RUN",
+  "generatedImage": "NOT_RUN",
+  "humanPlaytest": "NOT_RUN",
+  "scope": "Actual main UI in explicit VITE_R05_EXPERIENCE candidate mode; no companion server or mocked backend",
+  "latePrivateDelivery": "fulfilled",
+  "completedAt": "2026-12-03T03:52:36.742Z",
+  "phase": "real-session-revocation-before-late-200"
+}

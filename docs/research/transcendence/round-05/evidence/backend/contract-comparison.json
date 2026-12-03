@@ -1,0 +1,22 @@
+{
+  "format": "r05-contract-compatibility-v1",
+  "baseline": "69b541b66ec24f2b4b36f251f24586e0cab10e47",
+  "path": "packages/contracts/contract-schema.snapshot.json",
+  "checkedAt": "2026-12-03T03:47:35.920Z",
+  "baselineSnapshotHash": "sha256:aa4e56cabd35a5cfb004f59efe21501c9007c8fb44aacf8ef0e6ed22f80464d4",
+  "candidateSnapshotHash": "sha256:c7e2e0974b55e127c32206be5ac3c0458692ccfd3bdd20e24d43d1238f8b80ea",
+  "originalCount": 26,
+  "candidateCount": 31,
+  "removedOriginalSchemas": [],
+  "changedOriginalSchemas": [],
+  "addedSchemas": [
+    "ExperienceIdentitySchema",
+    "ExperienceStorySchema",
+    "ExperienceViewSchema",
+    "PlayerActionSuggestionSchema",
+    "PlayerExperienceSchema"
+  ],
+  "formatUnchanged": true,
+  "zodUnchanged": true,
+  "status": "PASS"
+}

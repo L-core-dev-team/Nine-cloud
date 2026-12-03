@@ -1,0 +1,21 @@
+{
+  "baselineFrontendTestResult": {
+    "tests": 12,
+    "passed": 8,
+    "failed": 4,
+    "command": "pnpm --filter @jiuxiao/web exec vitest run src/experience-client.test.ts"
+  },
+  "files": {
+    "r05-genesis-review/experience-client-before.ts": "b1f92a179ca397d6268476563cbbf76c3a41f9f94a4221ef9128ffdaba81e098",
+    "r05-genesis-review/experience-client-before-defense.ts": "5e8b40f80adf68ace989da4bb75fbfb15144aac691aeb19c2855b2707604f3ec",
+    "Nine-cloud-r05/apps/web/src/experience-client.test.ts": "19c6ff373a9e1b9a9cbd385aae4e4631c93cda2ebd67a7a4b7ab8a43a6eb95ca",
+    "Nine-cloud-r05/apps/web/src/test-fixtures/experience-r05/fixture-r0-experience.json": "685eedb736ac4ede1884f129139e23bbabc019096580aa7767b59043616f007e",
+    "Nine-cloud-r05/apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json": "5e680c32b0fb1efd8179302bf7c5be7cae189227e670007132243feb8c155778",
+    "Nine-cloud-r05/apps/web/src/test-fixtures/experience-r05/fixture-r1-unobserved-experience.json": "ed7de291ed5d04a989728ce321b593611ad4bc61823569062b1280bb329f1496",
+    "Nine-cloud-r05/apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json": "36ee8559cdd72d637639076557ee8e5e2d591c4b0eae2ab3b1c0c925931566de"
+  },
+  "limitations": [
+    "These unit/component adversaries replay actual captured public packets; no browser, HTTP request or PostgreSQL runs in this frontend test itself.",
+    "The child authored Genesis/Yingjie providers but did not implement the frontend reader; this is not a third-party or different-model review."
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "format": "r05-backend-file-manifest-v1",
+  "archivedAt": "2026-12-03T03:49:12.560253+00:00",
+  "artifactFiles": [
+    {
+      "path": "README.md",
+      "bytes": 7661,
+      "sha256": "21ce8550635e2c2229c88f8209d2cbf4dbb0699615be74c497ea482781d5c9a8"
+    },
+    {
+      "path": "browser-config.json",
+      "bytes": 740,
+      "sha256": "df1356155c7d1f8dc78080adc9205919b2c2dc2d44108a34741b36eaf7dc31d6"
+    },
+    {
+      "path": "compare-contract-schemas.mjs",
+      "bytes": 2395,
+      "sha256": "3cfcfa6cea30d65b62c59af2a87444fb7d6a3b5f360bf6ab2dd111481ba20b91"
+    },
+    {
+      "path": "compatibility.log",
+      "bytes": 471,
+      "sha256": "17e600e2d29f354ca8f19cb6686cecda1db08ba522ac860f0a47aed44ac46cad"
+    },
+    {
+      "path": "compatibility.log.raw.gz",
+      "bytes": 328,
+      "sha256": "5d656257dd8d67fa192f0a87c245df6a1dfe7471e04b9ba9750c98aa427d94cd"
+    },
+    {
+      "path": "contract-comparison.json",
+      "bytes": 775,
+      "sha256": "4fc3edca5a9edbeee9033919ea27637af33f648d16a1c58d16d78f09420dd0b0"
+    },
+    {
+      "path": "contracts.log",
+      "bytes": 239,
+      "sha256": "d24d2bce70f6662d682fc812ab867b8799a8f26db9f4801cf6c3d59a9b42f85a"
+    },
+    {
+      "path": "contracts.log.raw.gz",
+      "bytes": 201,
+      "sha256": "18bcab72c1fd1354ae5089fa49366e645873747a25eaee67f010b608d9da3cff"
+    },
+    {
+      "path": "legacy-r03-identity.log",
+      "bytes": 753,
+      "sha256": "288caec93675bf0e2585ae8c8774b09186c38662a9b8374d35e50d3e63b88a75"
+    },
+    {
+      "path": "legacy-visual-baseline.mjs",
+      "bytes": 9046,
+      "sha256": "c6f70812105b2ddbc6ecf2781d6842566eed4e0aa2378262c5a53ff04d5d4532"
+    },
+    {
+      "path": "legacy-visual-first/host/api.log",
+      "bytes": 543,
+      "sha256": "4adad51b5422d48025a40503f9a106d6306e2000feca512341fe699c1e87d335"
+    },
+    {
+      "path": "legacy-visual-first/host/host-result.json",
+      "bytes": 310,
+      "sha256": "5111aaf822c3606f46e0e8649ffc04d185108033bdeb5e6dd6ed41b88bd9106f"
+    },
+    {
+      "path": "legacy-visual-first/host/migrate.log",
+      "bytes": 337,
+      "sha256": "e3b2203f4be1b9487bbd6b2321565503a059edec48ff762620a938c2a4fe82b7"
+    },
+    {
+      "path": "legacy-visual-first/host/vite.log",
+      "bytes": 73,
+      "sha256": "25f533f584ef9a12b7044ec7946dfceccafb3cb360fee7fada737db51ec85d87"
+    },
+    {
+      "path": "legacy-visual-first/owned-host.log",
+      "bytes": 350,
+      "sha256": "9310bfbf6069400ad4745a8a3729196270ce55ab43d13f9703aa6d99672529ca"
+    },
+    {
+      "path": "legacy-visual-first/result.json",
+      "bytes": 1287,
+      "sha256": "41ae8a62011d57f3dc82a7a3df4a8337980f124defaf1bcdb4ceaa5863a9e2af"
+    },
+    {
+      "path": "legacy-visual-second/dom.json",
+      "bytes": 391,
+      "sha256": "7b39ad382b34465595d5965fb49460bf31a6b6638b6836d424025e976f6a2120"
+    },
+    {
+      "path": "legacy-visual-second/host/api.log",
+      "bytes": 543,
+      "sha256": "4adad51b5422d48025a40503f9a106d6306e2000feca512341fe699c1e87d335"
+    },
+    {
+      "path": "legacy-visual-second/host/host-result.json",
+      "bytes": 310,
+      "sha256": "abdf330d6127188d04fcfbced1e8c26913a00f4bf787d68ba545aac619086211"
+    },
+    {
+      "path": "legacy-visual-second/host/migrate.log",
+      "bytes": 337,
+      "sha256": "e3b2203f4be1b9487bbd6b2321565503a059edec48ff762620a938c2a4fe82b7"
+    },
+    {
+      "path": "legacy-visual-second/host/vite.log",
+      "bytes": 73,
+      "sha256": "37159fd8d22be181663caf942a767a938bc01b15b3c2ab74daa92750b4c7d8eb"
+    },
+    {
+      "path": "legacy-visual-second/owned-host.log",
+      "bytes": 350,
+      "sha256": "e3794f722b3c415451caf2fb186794d6a90a804f0fee4b2b5fad043e7b9be9d3"
+    },
+    {
+      "path": "legacy-visual-second/result.json",
+      "bytes": 4528,
+      "sha256": "b075accec02673821d90694f7d214e7db73e25d0abc225bf9bc7f6b560ed41d7"
+    },
+    {
+      "path": "legacy-visual-second/scene.html",
+      "bytes": 1360,
+      "sha256": "761fd93709f77da572bc8ba16a02a4e6a67241441d5ad1c8a632e50218471b1b"
+    },
+    {
+      "path": "legacy-visual-second/turn.json",
+      "bytes": 4313,
+      "sha256": "0d72e40969b4ceaabbafe90fa8c849a047949dfd52e00cced316be8c11c18cd8"
+    },
+    {
+      "path": "legacy-visual-second/unobserved-wangqitai-page.png",
+      "bytes": 876156,
+      "sha256": "7aa105785eaa7c6b2bf2eced64a9d47284d3fa3b87242c57b836e28c49678e3c"
+    },
+    {
+      "path": "legacy-visual-second/unobserved-wangqitai-scene.png",
+      "bytes": 798219,
+      "sha256": "da05617aefbf14ab4d9a3e89ac52e6db9fc33dd333c1599ec650b5d744e40786"
+    },
+    {
+      "path": "legacy-visual-second/view.json",
+      "bytes": 3851,
+      "sha256": "604c5319b8fffe807ded958c975859bae7f49e78c4b8a0db99889131799516fd"
+    },
+    {
+      "path": "pg-first/database-guard.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "pg-first/host-result.json",
+      "bytes": 437,
+      "sha256": "bab2920280c208ea6148247b1afc06bc02f00ed43638c191e03622757a517789"
+    },
+    {
+      "path": "pg-first/migrate.log",
+      "bytes": 330,
+      "sha256": "d4eb5f65f7e9cb24315985cbbfce779ebd641537cd6232126a3ef6c444f2caf2"
+    },
+    {
+      "path": "pg-first/postgres.log",
+      "bytes": 1531,
+      "sha256": "de40449884b3d615916ded4208d5a8d4e1ece4ba4bfe11342a090390ce07e329"
+    },
+    {
+      "path": "pg-first/probe.log",
+      "bytes": 5532,
+      "sha256": "4f94ca8b9c9d80f5a4c21a7e5d3ed0a2a5246f61dd418baf562c470ba4eeb8f2"
+    },
+    {
+      "path": "pg-fixed/database-guard.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "pg-fixed/host-result.json",
+      "bytes": 272,
+      "sha256": "a6b6d751829d1760f3e1f5913421ff917baddd2d3e37d489d283b9f188ccc987"
+    },
+    {
+      "path": "pg-fixed/migrate.log",
+      "bytes": 330,
+      "sha256": "d4eb5f65f7e9cb24315985cbbfce779ebd641537cd6232126a3ef6c444f2caf2"
+    },
+    {
+      "path": "pg-fixed/postgres.log",
+      "bytes": 1178,
+      "sha256": "e35892031efbc4f8547077b274aeba41aff2652fdf3d62dabc293be3dc8bbd2a"
+    },
+    {
+      "path": "pg-fixed/probe.log",
+      "bytes": 484,
+      "sha256": "31ce8625e16f97cb43e2dcdbeb032057a6a6ae8232dbabd06283ca2eaac7b1f8"
+    },
+    {
+      "path": "pg-fixed/probe.log.raw.gz",
+      "bytes": 301,
+      "sha256": "dc4e66f48b158e5a794d7a280b915594daab5765e1a021ed6bea1ba959ddb8ef"
+    },
+    {
+      "path": "source/legacy-TianguangScene.tsx",
+      "bytes": 11771,
+      "sha256": "b35be5e00303955a7a14a831f495e4bcb3de984c0e73d1354750003b9b845829"
+    },
+    {
+      "path": "source/legacy-renderer.ts",
+      "bytes": 1858,
+      "sha256": "061ebfa251c7ff1cfe0997dfb5bc74a3f6826733db1784917ec2b00a035a679f"
+    },
+    {
+      "path": "t1-snapshot/result.json",
+      "bytes": 3216,
+      "sha256": "1783f154ac6098b6d5dd92ef3e6e4ba07165f765ee811af0d045ef12d1107b3e"
+    },
+    {
+      "path": "t1-snapshot/run.log",
+      "bytes": 60571,
+      "sha256": "2ce40f864a3eb0a2633e8dc405f4264d7b8a7fa16163b280dd945a6924a5b256"
+    },
+    {
+      "path": "t1-snapshot/run.log.raw.gz",
+      "bytes": 9023,
+      "sha256": "ef5ffd1dcfe2097ecd69b9fae9577b5b75ab71eee1468a59c4f266811c2909ac"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 3870,
+      "sha256": "26eb5d006e25fc23b361831607557186b33de4afe1d33836c5987eced27cd4ec"
+    }
+  ],
+  "candidateSourceFiles": [
+    {
+      "path": "apps/api/package.json",
+      "bytes": 2349,
+      "sha256": "a2cacd187f6de6400115628a71ee6e14e7ebc60e2fd7b05b0d8468c7b1855283"
+    },
+    {
+      "path": "apps/api/src/routes/games.ts",
+      "bytes": 16081,
+      "sha256": "7f030792cdb9fa039b9e49b8821a56be7f2345ed4aa58b10e51149f7b6d9b204"
+    },
+    {
+      "path": "apps/api/src/services/authoritative-game.ts",
+      "bytes": 12297,
+      "sha256": "0cce33d33224639540fe63b0ba8b111ea48dd09d18f68306af99931443887567"
+    },
+    {
+      "path": "apps/api/src/services/narrative-publication-repository.ts",
+      "bytes": 32807,
+      "sha256": "f6d159771599e5318c06626687553e27fa62c623f6163279b9bdd496ee7a487a"
+    },
+    {
+      "path": "apps/api/src/services/narrative-publication.integration.test.ts",
+      "bytes": 33913,
+      "sha256": "4184c9311b289c1af6e75c0499a152f6437e2bb53a863177754dad0c3a91c404"
+    },
+    {
+      "path": "apps/api/src/services/postgres-cloud-save-repository.ts",
+      "bytes": 20096,
+      "sha256": "631edfeb1515373b0ac57cac88921b7a82268db6832e586af0acc2bbd8b11730"
+    },
+    {
+      "path": "apps/api/src/services/story-archive.ts",
+      "bytes": 3891,
+      "sha256": "0b8b3ad0e6f797d7547c2c07dc5e8c5cd0c3a44cb8c6783f501306e05307c5be"
+    },
+    {
+      "path": "apps/api/src/services/game-read-snapshot.ts",
+      "bytes": 1073,
+      "sha256": "163cfe8d91baac2343ac7f6755581cb0e84c7284e41a260416f21799678c15f3"
+    },
+    {
+      "path": "apps/api/src/services/player-experience.ts",
+      "bytes": 3262,
+      "sha256": "a0474d7dd886ec87c4556fdeefae68b357342f9a3caeb001a67382ee2111cbd8"
+    },
+    {
+      "path": "apps/api/src/services/player-experience.integration.test.ts",
+      "bytes": 12716,
+      "sha256": "c7f18e7192b262def77a4691c63dc1bf44e2f616c7ba06b6a6cf3803957a36f6"
+    },
+    {
+      "path": "packages/contracts/contract-schema.snapshot.json",
+      "bytes": 294186,
+      "sha256": "c7e2e0974b55e127c32206be5ac3c0458692ccfd3bdd20e24d43d1238f8b80ea"
+    },
+    {
+      "path": "packages/contracts/src/index.ts",
+      "bytes": 331,
+      "sha256": "d5bbcc55faaf4bbbb219fab8f149345373bacc53608acd47532d9b1ac7d8b3cb"
+    },
+    {
+      "path": "packages/contracts/src/experience.ts",
+      "bytes": 9292,
+      "sha256": "9cfebd554a6e02c319cb9c34b35112d1968cc9e298fc792b223894de504bc53d"
+    },
+    {
+      "path": "docs/adr/0013-coherent-player-experience.md",
+      "bytes": 3974,
+      "sha256": "d538b92173744b0018cf26d0254b041fb6d42598ece7aaa01400c694ab4631cc"
+    },
+    {
+      "path": "docs/research/transcendence/round-05/run-backend-integration.mjs",
+      "bytes": 911,
+      "sha256": "32c5f7a56561c866334fb1eb14877252cc52229aff53326d1ff1438bbad4332f"
+    }
+  ],
+  "legacyCopiedSource": [
+    {
+      "archive": "source/legacy-renderer.ts",
+      "source": "apps/web/src/tianguang/renderer.ts",
+      "commit": "79dedeeac185d84abdf39c21a492ed048fbd87fd"
+    },
+    {
+      "archive": "source/legacy-TianguangScene.tsx",
+      "source": "apps/web/src/tianguang/TianguangScene.tsx",
+      "commit": "79dedeeac185d84abdf39c21a492ed048fbd87fd"
+    }
+  ],
+  "credentialPatternScan": {
+    "status": "NO_MATCH",
+    "filesWithMatches": [],
+    "scope": "Explicitly archived text files only; this is a limited pattern scan, not a general secret-freedom proof."
+  }
+}

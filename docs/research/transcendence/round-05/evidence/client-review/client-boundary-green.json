@@ -1,0 +1,87 @@
+{
+  "scope": "Frontend parser component replay of actual captured public packets; no HTTP/DB/browser in this probe",
+  "sourceSha256": "811d52e300cb686a9dbfb5b4c16629fe13706bddea4838e76d29db0747e6a166",
+  "probeSha256": "8ccd8bfe43ae4a80b9f032f5ee07c77ea50478be28aa882dc2b29f3b42102bf0",
+  "count": 11,
+  "passed": 11,
+  "failed": 0,
+  "rows": [
+    {
+      "name": "captured-valid-0",
+      "expected": "accept",
+      "actual": "accept",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "captured-valid-1",
+      "expected": "accept",
+      "actual": "accept",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "captured-valid-2",
+      "expected": "accept",
+      "actual": "accept",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "captured-valid-4",
+      "expected": "accept",
+      "actual": "accept",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "typed-payload-replaced",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "error": "INVALID_EXPERIENCE_RESPONSE"
+    },
+    {
+      "name": "preview-invented",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "error": "INVALID_EXPERIENCE_RESPONSE"
+    },
+    {
+      "name": "memory-source-save-replaced",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "error": "INVALID_EXPERIENCE_RESPONSE"
+    },
+    {
+      "name": "memory-source-event-replaced",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "error": "INVALID_EXPERIENCE_RESPONSE"
+    },
+    {
+      "name": "blocked-picture-with-no-current-witness",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "error": "INVALID_EXPERIENCE_RESPONSE"
+    },
+    {
+      "name": "blocked-flock-missing",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "error": "INVALID_EXPERIENCE_RESPONSE"
+    },
+    {
+      "name": "cleared-old-flock",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "error": "INVALID_EXPERIENCE_RESPONSE"
+    }
+  ]
+}

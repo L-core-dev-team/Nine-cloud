@@ -1,0 +1,16 @@
+✔ current blocked observation includes reviewed flock; public clearance retires old coordinates and describes incomplete bird rendering (3.152164ms)
+✔ unknown and remembered-only states do not acquire current blocked pictures; authorized negative knowledge still works (0.664178ms)
+✔ save/rule/Canon/artifact/root/revision/place/time must bind across outer view and SceneSpec (1.170786ms)
+✔ all three public clearance witnesses must agree; duplicated/contradictory current facts fail closed (0.711447ms)
+✔ scope remains one reviewed place/detail and unchanged rule semantics; invalid solar positions never render (0.652411ms)
+✔ same-revision late prose and unused private-shaped fields do not churn a picture or leak through token (0.674733ms)
+✔ projection is immutable and input stays untouched; a former capture carries its own revision without becoming a new view (2.053623ms)
+✔ invalid top-level values return an ineligible plan without inventing scope (0.254851ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 163.96292
