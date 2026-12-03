@@ -25,3 +25,12 @@
 [data-mode=tan] .r3-patrol{width:clamp(55px,8vw,136px)}
 @media(prefers-reduced-motion:no-preference){.r3-patrol{animation:r3-shift 8s ease-in-out infinite alternate}}
 @keyframes r3-shift{to{transform:rotate(-1.1deg)}}
+
+@media(max-width:600px){
+ .game-frame .tg-scene[data-world=r3] .tg-chrome{left:2%;right:2%;display:block}
+ .tg-scene[data-world=r3] .tg-head{width:max-content}
+ .game-frame .tg-scene[data-world=r3] .tg-chrome nav{position:absolute;right:0;top:46px;width:max-content;max-width:100%}
+ .game-frame .tg-scene[data-world=r3] .tg-chrome nav button{min-width:36px;padding-inline:6px;min-height:44px}
+ .game-frame .tg-scene[data-world=r3] .tg-place{top:max(100px,18%);pointer-events:none}
+ .game-frame .tg-scene[data-world=r3] .tg-tools{top:4px;right:2%;bottom:auto}
+}

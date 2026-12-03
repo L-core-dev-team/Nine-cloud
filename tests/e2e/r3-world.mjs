@@ -58,6 +58,12 @@ try {
     const r=el.getBoundingClientRect();
     return r.left>=0 && r.right<=innerWidth && el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
   }));
+  for(const button of await scene.locator('.tg-chrome nav button, .tg-tools > button').all()) {
+    assert.ok(await button.evaluate(el=>{
+      const b=el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2));
+    }),await button.textContent());
+  }
   await practice.focus();await page.keyboard.press('Enter');
   assert.ok(await page.getByTestId('p2-action-input').evaluate(el=>el===document.activeElement));
   await page.screenshot({path:resolve(dir,'mobile-layout.png')});
