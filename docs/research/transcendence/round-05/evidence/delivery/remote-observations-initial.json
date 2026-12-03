@@ -1,0 +1,547 @@
+{
+  "recordedAt": "2026-12-03 04:20:25 UTC",
+  "note": "Tool observations captured during R05 delivery. Historical failures retained. Later heads require separate queries.",
+  "runs": [
+    {
+      "key": "main",
+      "repo": "L-core-dev-team/Nine-cloud",
+      "sha": "c15efb5d453b16099bb77adfdf7f2d126bbeff42",
+      "response": {
+        "workflow_runs": [
+          {
+            "id": 47033591242,
+            "name": "jiuxiao-workspace",
+            "status": "completed",
+            "conclusion": "failure",
+            "run_number": 682,
+            "jobs_url": "https://api.github.com/repos/L-core-dev-team/Nine-cloud/actions/runs/47033591242/jobs",
+            "logs_url": "https://api.github.com/repos/L-core-dev-team/Nine-cloud/actions/runs/47033591242/logs",
+            "workflow_id": 365134334
+          }
+        ]
+      }
+    },
+    {
+      "key": "genesis",
+      "repo": "L-core-dev-team/Nine-cloud-Genesis-of-Destiny",
+      "sha": "45d717be5d5be035d68f8518fd4f57bcc87aad3d",
+      "response": {
+        "workflow_runs": [
+          {
+            "id": 47031515127,
+            "name": "Genesis R05 runtime",
+            "status": "completed",
+            "conclusion": "success",
+            "run_number": 1,
+            "jobs_url": "https://api.github.com/repos/L-core-dev-team/Nine-cloud-Genesis-of-Destiny/actions/runs/47031515127/jobs",
+            "logs_url": "https://api.github.com/repos/L-core-dev-team/Nine-cloud-Genesis-of-Destiny/actions/runs/47031515127/logs",
+            "workflow_id": 439136892
+          }
+        ]
+      }
+    },
+    {
+      "key": "yingjie",
+      "repo": "L-core-dev-team/Nine-cloud-Yingjie",
+      "sha": "e22798b91d603a22badb00be9ea0d47c3e932d33",
+      "response": {
+        "workflow_runs": [
+          {
+            "id": 47031500453,
+            "name": "Yingjie R05 runtime",
+            "status": "completed",
+            "conclusion": "success",
+            "run_number": 1,
+            "jobs_url": "https://api.github.com/repos/L-core-dev-team/Nine-cloud-Yingjie/actions/runs/47031500453/jobs",
+            "logs_url": "https://api.github.com/repos/L-core-dev-team/Nine-cloud-Yingjie/actions/runs/47031500453/logs",
+            "workflow_id": 439136828
+          }
+        ]
+      }
+    }
+  ],
+  "initialMainJobs": {
+    "total_count": 2,
+    "jobs": [
+      {
+        "id": 144004171076,
+        "run_id": 47033591242,
+        "workflow_name": "jiuxiao-workspace",
+        "head_branch": "transcendence/r05-unified-runtime",
+        "run_url": "https://api.github.com/repos/L-core-dev-team/Nine-cloud/actions/runs/47033591242",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUikriM8AAAAhh1FFRA",
+        "head_sha": "c15efb5d453b16099bb77adfdf7f2d126bbeff42",
+        "url": "https://api.github.com/repos/L-core-dev-team/Nine-cloud/actions/jobs/144004171076",
+        "html_url": "https://github.com/L-core-dev-team/Nine-cloud/actions/runs/47033591242/job/144004171076",
+        "status": "completed",
+        "conclusion": "failure",
+        "created_at": "2026-12-03T04:13:15Z",
+        "started_at": "2026-12-03T04:13:18Z",
+        "completed_at": "2026-12-03T04:14:23Z",
+        "name": "verify",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-03T04:13:19Z",
+            "completed_at": "2026-12-03T04:13:22Z"
+          },
+          {
+            "name": "Initialize containers",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-03T04:13:22Z",
+            "completed_at": "2026-12-03T04:13:36Z"
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-03T04:13:36Z",
+            "completed_at": "2026-12-03T04:13:58Z"
+          },
+          {
+            "name": "Run pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-03T04:13:58Z",
+            "completed_at": "2026-12-03T04:14:06Z"
+          },
+          {
+            "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-03T04:14:06Z",
+            "completed_at": "2026-12-03T04:14:09Z"
+          },
+          {
+            "name": "Run pnpm install --frozen-lockfile --registry https://registry.npmjs.org",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-03T04:14:09Z",
+            "completed_at": "2026-12-03T04:14:13Z"
+          },
+          {
+            "name": "Install the pinned secret scanner",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-03T04:14:13Z",
+            "completed_at": "2026-12-03T04:14:13Z"
+          },
+          {
+            "name": "Scan the reviewed commit range for credentials",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 8,
+            "started_at": "2026-12-03T04:14:13Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Exercise the secret scanner on synthetic commits",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 9,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Audit production dependencies",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 10,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Test engineering guard failure cases",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 11,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Check contract compatibility evidence and response headers",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 12,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Migrate ephemeral test database",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 13,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Run pnpm license:check",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 14,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Verify fresh and existing database migration paths",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 15,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Test the dependency licence policy",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 16,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Test GitHub evidence synchronization gate",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 17,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Test fail-closed media publication gate",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 18,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Validate the production Caddyfile",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 19,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Run pnpm typecheck",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 20,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Run pnpm test",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 21,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Test the Pages API relay and Route A boundary",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 22,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Verify isolated playtest invitation and proxy boundaries",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 23,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Verify the independent invited playtest entry",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 24,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Run pnpm build",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 25,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Verify R03 source identity and real loader mutation rejection",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 26,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Scan the workspace web build for prohibited artifacts",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 27,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Prove the release-target build passes with verified media licenses",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 28,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Scan the release-target web build for prohibited artifacts",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 29,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Build and smoke the production API container",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 30,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Run PostgreSQL integration tests",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 31,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Test card sessions and restricted erasure in separate ephemeral databases",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 32,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Rehearse card catalog upgrade and restoration in two new clusters",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 33,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Verify M3 evidence integrity and retention policy (offline)",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 34,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Install Chromium with bounded official-source recovery",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 35,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Check T1 protocol components on separate ephemeral PostgreSQL",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 36,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Check R03 T1 host refusal and historical preview refusal",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 37,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Exercise local model protocol through browser, session and disposable PostgreSQL",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 38,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Verify card entry mounting capability (mock API browser display)",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 39,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Run pnpm test:e2e",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 40,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Verify both stored rule versions through the HTTP host",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 41,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Test durable turn UI recovery with synthetic receipts",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 42,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Test isolated SMTP and cloud browser path",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 43,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Verify isolated database backup restoration",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 44,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Bind review artifacts to the tested commit",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 45,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Generate exact-build G1 and Canon review packets",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 46,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Upload engineering review artifacts and evidence",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 47,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Preserve CI installation and test diagnostics",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 48,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 93,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Post Run pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 94,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 95,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:15Z"
+          },
+          {
+            "name": "Stop containers",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 96,
+            "started_at": "2026-12-03T04:14:15Z",
+            "completed_at": "2026-12-03T04:14:21Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 97,
+            "started_at": "2026-12-03T04:14:21Z",
+            "completed_at": "2026-12-03T04:14:21Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/L-core-dev-team/Nine-cloud/check-runs/144004171076",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000000979,
+        "runner_name": "GitHub Actions 1000000979",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 144004647355,
+        "run_id": 47033591242,
+        "workflow_name": "jiuxiao-workspace",
+        "head_branch": "transcendence/r05-unified-runtime",
+        "run_url": "https://api.github.com/repos/L-core-dev-team/Nine-cloud/actions/runs/47033591242",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUikriM8AAAAhh1iJuw",
+        "head_sha": "c15efb5d453b16099bb77adfdf7f2d126bbeff42",
+        "url": "https://api.github.com/repos/L-core-dev-team/Nine-cloud/actions/jobs/144004647355",
+        "html_url": "https://github.com/L-core-dev-team/Nine-cloud/actions/runs/47033591242/job/144004647355",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-03T04:14:23Z",
+        "started_at": "2026-12-03T04:14:23Z",
+        "completed_at": "2026-12-03T04:14:23Z",
+        "name": "badge",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/L-core-dev-team/Nine-cloud/check-runs/144004647355",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": null,
+        "runner_name": null,
+        "runner_group_id": null,
+        "runner_group_name": null
+      }
+    ]
+  }
+}

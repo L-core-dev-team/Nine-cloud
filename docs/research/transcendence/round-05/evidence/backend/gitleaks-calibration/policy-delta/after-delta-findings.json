@@ -1,0 +1,142 @@
+[
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml.other.toml",
+    "StartLine": 2,
+    "EndLine": 2,
+    "StartColumn": 84,
+    "EndColumn": 118,
+    "Commit": "d6f2138d4e56fb0b57d52afb563ac48e27e54317",
+    "Fingerprint": "d6f2138d4e56fb0b57d52afb563ac48e27e54317:docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml.other.toml:generic-api-key:2"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml.other.toml",
+    "StartLine": 4,
+    "EndLine": 4,
+    "StartColumn": 88,
+    "EndColumn": 122,
+    "Commit": "d6f2138d4e56fb0b57d52afb563ac48e27e54317",
+    "Fingerprint": "d6f2138d4e56fb0b57d52afb563ac48e27e54317:docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml.other.toml:generic-api-key:4"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml",
+    "StartLine": 4,
+    "EndLine": 4,
+    "StartColumn": 84,
+    "EndColumn": 118,
+    "Commit": "d6f2138d4e56fb0b57d52afb563ac48e27e54317",
+    "Fingerprint": "d6f2138d4e56fb0b57d52afb563ac48e27e54317:docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml:generic-api-key:4"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml",
+    "StartLine": 6,
+    "EndLine": 6,
+    "StartColumn": 82,
+    "EndColumn": 116,
+    "Commit": "d6f2138d4e56fb0b57d52afb563ac48e27e54317",
+    "Fingerprint": "d6f2138d4e56fb0b57d52afb563ac48e27e54317:docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml:generic-api-key:6"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml",
+    "StartLine": 8,
+    "EndLine": 8,
+    "StartColumn": 2,
+    "EndColumn": 76,
+    "Commit": "d6f2138d4e56fb0b57d52afb563ac48e27e54317",
+    "Fingerprint": "d6f2138d4e56fb0b57d52afb563ac48e27e54317:docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml:generic-api-key:8"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml",
+    "StartLine": 8,
+    "EndLine": 8,
+    "StartColumn": 161,
+    "EndColumn": 195,
+    "Commit": "d6f2138d4e56fb0b57d52afb563ac48e27e54317",
+    "Fingerprint": "d6f2138d4e56fb0b57d52afb563ac48e27e54317:docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml:generic-api-key:8"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml",
+    "StartLine": 10,
+    "EndLine": 10,
+    "StartColumn": 84,
+    "EndColumn": 118,
+    "Commit": "d6f2138d4e56fb0b57d52afb563ac48e27e54317",
+    "Fingerprint": "d6f2138d4e56fb0b57d52afb563ac48e27e54317:docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml:generic-api-key:10"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml",
+    "StartLine": 10,
+    "EndLine": 10,
+    "StartColumn": 137,
+    "EndColumn": 211,
+    "Commit": "d6f2138d4e56fb0b57d52afb563ac48e27e54317",
+    "Fingerprint": "d6f2138d4e56fb0b57d52afb563ac48e27e54317:docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml:generic-api-key:10"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml",
+    "StartLine": 14,
+    "EndLine": 14,
+    "StartColumn": 88,
+    "EndColumn": 122,
+    "Commit": "d6f2138d4e56fb0b57d52afb563ac48e27e54317",
+    "Fingerprint": "d6f2138d4e56fb0b57d52afb563ac48e27e54317:docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml:generic-api-key:14"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml",
+    "StartLine": 16,
+    "EndLine": 16,
+    "StartColumn": 86,
+    "EndColumn": 120,
+    "Commit": "d6f2138d4e56fb0b57d52afb563ac48e27e54317",
+    "Fingerprint": "d6f2138d4e56fb0b57d52afb563ac48e27e54317:docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml:generic-api-key:16"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml",
+    "StartLine": 18,
+    "EndLine": 18,
+    "StartColumn": 2,
+    "EndColumn": 76,
+    "Commit": "d6f2138d4e56fb0b57d52afb563ac48e27e54317",
+    "Fingerprint": "d6f2138d4e56fb0b57d52afb563ac48e27e54317:docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml:generic-api-key:18"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml",
+    "StartLine": 18,
+    "EndLine": 18,
+    "StartColumn": 165,
+    "EndColumn": 199,
+    "Commit": "d6f2138d4e56fb0b57d52afb563ac48e27e54317",
+    "Fingerprint": "d6f2138d4e56fb0b57d52afb563ac48e27e54317:docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml:generic-api-key:18"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml",
+    "StartLine": 20,
+    "EndLine": 20,
+    "StartColumn": 88,
+    "EndColumn": 122,
+    "Commit": "d6f2138d4e56fb0b57d52afb563ac48e27e54317",
+    "Fingerprint": "d6f2138d4e56fb0b57d52afb563ac48e27e54317:docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml:generic-api-key:20"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml",
+    "StartLine": 20,
+    "EndLine": 20,
+    "StartColumn": 141,
+    "EndColumn": 215,
+    "Commit": "d6f2138d4e56fb0b57d52afb563ac48e27e54317",
+    "Fingerprint": "d6f2138d4e56fb0b57d52afb563ac48e27e54317:docs/research/transcendence/round-05/evidence/backend/gitleaks-calibration/original-config.toml:generic-api-key:20"
+  }
+]

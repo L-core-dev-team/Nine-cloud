@@ -1,0 +1,737 @@
+[
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/fixture-r1-unobserved-experience.json",
+    "line": 69,
+    "classification": "public-receipt-uuid",
+    "publicValueSha256": "1dcd019dafa4cda9f21f8e07ee045b4ea08008fe5ce8ff5a7702bf95eadf5833"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/fixture-r1-unobserved-experience.json",
+    "line": 335,
+    "classification": "public-receipt-uuid",
+    "publicValueSha256": "1dcd019dafa4cda9f21f8e07ee045b4ea08008fe5ce8ff5a7702bf95eadf5833"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r1-unobserved-experience.json",
+    "line": 69,
+    "classification": "public-receipt-uuid",
+    "publicValueSha256": "e4919566234e90ca643211d938ff8e45ea94f190c10bc446eb243c4fa7543456"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r1-unobserved-experience.json",
+    "line": 335,
+    "classification": "public-receipt-uuid",
+    "publicValueSha256": "e4919566234e90ca643211d938ff8e45ea94f190c10bc446eb243c4fa7543456"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r2-blocked-experience.json",
+    "line": 79,
+    "classification": "public-receipt-uuid",
+    "publicValueSha256": "a49457254c3c1880412e62affdc1451f9cccde959c6c479fb62354514db040d7"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r2-blocked-experience.json",
+    "line": 413,
+    "classification": "public-receipt-uuid",
+    "publicValueSha256": "e4919566234e90ca643211d938ff8e45ea94f190c10bc446eb243c4fa7543456"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r2-blocked-experience.json",
+    "line": 484,
+    "classification": "public-receipt-uuid",
+    "publicValueSha256": "a49457254c3c1880412e62affdc1451f9cccde959c6c479fb62354514db040d7"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/fixture-r2-blocked-experience.json",
+    "line": 79,
+    "classification": "public-receipt-uuid",
+    "publicValueSha256": "2f79838ac213b9528760f8733cbc31d996091dc22a5e4192c7b2b54131429194"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/fixture-r2-blocked-experience.json",
+    "line": 413,
+    "classification": "public-receipt-uuid",
+    "publicValueSha256": "1dcd019dafa4cda9f21f8e07ee045b4ea08008fe5ce8ff5a7702bf95eadf5833"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/fixture-r2-blocked-experience.json",
+    "line": 484,
+    "classification": "public-receipt-uuid",
+    "publicValueSha256": "2f79838ac213b9528760f8733cbc31d996091dc22a5e4192c7b2b54131429194"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json",
+    "line": 81,
+    "classification": "public-receipt-uuid",
+    "publicValueSha256": "1143f0a8d3072277b47bfb748ffa0675962a525523fd6f314ce44475e856ade4"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json",
+    "line": 364,
+    "classification": "public-receipt-uuid",
+    "publicValueSha256": "1dcd019dafa4cda9f21f8e07ee045b4ea08008fe5ce8ff5a7702bf95eadf5833"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json",
+    "line": 435,
+    "classification": "public-receipt-uuid",
+    "publicValueSha256": "2f79838ac213b9528760f8733cbc31d996091dc22a5e4192c7b2b54131429194"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json",
+    "line": 543,
+    "classification": "public-receipt-uuid",
+    "publicValueSha256": "ca64ad6a8ef19e3b46c9516221fa192ed2926c9bf6dd3e5b8f9da2e759e831a0"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json",
+    "line": 667,
+    "classification": "public-receipt-uuid",
+    "publicValueSha256": "1143f0a8d3072277b47bfb748ffa0675962a525523fd6f314ce44475e856ade4"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json",
+    "line": 81,
+    "classification": "public-receipt-uuid",
+    "publicValueSha256": "6718dc7b5cf1c971d10753517db8baba73752b2d424552a9cef200725a3e3133"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json",
+    "line": 364,
+    "classification": "public-receipt-uuid",
+    "publicValueSha256": "e4919566234e90ca643211d938ff8e45ea94f190c10bc446eb243c4fa7543456"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json",
+    "line": 435,
+    "classification": "public-receipt-uuid",
+    "publicValueSha256": "a49457254c3c1880412e62affdc1451f9cccde959c6c479fb62354514db040d7"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json",
+    "line": 543,
+    "classification": "public-receipt-uuid",
+    "publicValueSha256": "6616da72f15b7a66ef98f65f390090045939a2796e7de40447dbe713a8bf9986"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json",
+    "line": 667,
+    "classification": "public-receipt-uuid",
+    "publicValueSha256": "6718dc7b5cf1c971d10753517db8baba73752b2d424552a9cef200725a3e3133"
+  },
+  {
+    "commit": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+    "file": "apps/web/src/test-fixtures/experience-r05/fixture-r1-unobserved-experience.json",
+    "line": 69,
+    "classification": "public-receipt-uuid",
+    "publicValueSha256": "1dcd019dafa4cda9f21f8e07ee045b4ea08008fe5ce8ff5a7702bf95eadf5833"
+  },
+  {
+    "commit": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+    "file": "apps/web/src/test-fixtures/experience-r05/fixture-r1-unobserved-experience.json",
+    "line": 335,
+    "classification": "public-receipt-uuid",
+    "publicValueSha256": "1dcd019dafa4cda9f21f8e07ee045b4ea08008fe5ce8ff5a7702bf95eadf5833"
+  },
+  {
+    "commit": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+    "file": "apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json",
+    "line": 79,
+    "classification": "public-receipt-uuid",
+    "publicValueSha256": "2f79838ac213b9528760f8733cbc31d996091dc22a5e4192c7b2b54131429194"
+  },
+  {
+    "commit": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+    "file": "apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json",
+    "line": 413,
+    "classification": "public-receipt-uuid",
+    "publicValueSha256": "1dcd019dafa4cda9f21f8e07ee045b4ea08008fe5ce8ff5a7702bf95eadf5833"
+  },
+  {
+    "commit": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+    "file": "apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json",
+    "line": 484,
+    "classification": "public-receipt-uuid",
+    "publicValueSha256": "2f79838ac213b9528760f8733cbc31d996091dc22a5e4192c7b2b54131429194"
+  },
+  {
+    "commit": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+    "file": "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json",
+    "line": 81,
+    "classification": "public-receipt-uuid",
+    "publicValueSha256": "1143f0a8d3072277b47bfb748ffa0675962a525523fd6f314ce44475e856ade4"
+  },
+  {
+    "commit": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+    "file": "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json",
+    "line": 364,
+    "classification": "public-receipt-uuid",
+    "publicValueSha256": "1dcd019dafa4cda9f21f8e07ee045b4ea08008fe5ce8ff5a7702bf95eadf5833"
+  },
+  {
+    "commit": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+    "file": "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json",
+    "line": 435,
+    "classification": "public-receipt-uuid",
+    "publicValueSha256": "2f79838ac213b9528760f8733cbc31d996091dc22a5e4192c7b2b54131429194"
+  },
+  {
+    "commit": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+    "file": "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json",
+    "line": 543,
+    "classification": "public-receipt-uuid",
+    "publicValueSha256": "ca64ad6a8ef19e3b46c9516221fa192ed2926c9bf6dd3e5b8f9da2e759e831a0"
+  },
+  {
+    "commit": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+    "file": "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json",
+    "line": 667,
+    "classification": "public-receipt-uuid",
+    "publicValueSha256": "1143f0a8d3072277b47bfb748ffa0675962a525523fd6f314ce44475e856ade4"
+  },
+  {
+    "commit": "67c6e2951d54ee1227ba8fc3db41b92c28a28710",
+    "file": "docs/research/transcendence/round-05/evidence/backend/legacy-visual-second/turn.json",
+    "line": 5,
+    "classification": "public-receipt-uuid",
+    "publicValueSha256": "444321363e1175b9d91562528fe167212f4a538c3df74b058ac5ec11b8e4e930"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 23,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "1d99fa6f8b5194dc712ad0c6488857f6968acefe7031b62bcef86c47e2a7c8c4"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 24,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "dec9596f7c88f2fb79993aa12be481faf73e49dff7c80e65c18748dea6cc4722"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 45,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "36e20d6240f536a2194ff2d5eb14633080e46e314f7932c7f0961d44bb8fab8e"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 46,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "155021cd2ad18874012a9b2070602368ab9f0f7d19fe0cc1d22a57bea75b8f4e"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 53,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "a3c6bca8ad88252af7346ced37fd723420dcbe07346982f17a2fd06d57f11172"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 54,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "e2e9d7769d40da521faa45caf1c8f1b335a4441076262a6d12c78eb3d3b082eb"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 69,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "653374960236ed1c998c1274f4c643bdfc94c77f71db29febe3a4b3ef6339dac"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 70,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "200959fcc5ae51ef1e82d29d3bf6efc1318d099f44f427ab712f43987d8b67da"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 71,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "bd3b2528a81315a91a116f927b56a5e0d671db3b03f2b9087ec66b04f457372e"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 72,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "398b14fbcf082ffac1cae34b270b0641b05c406da6d6692d8a0b4abb1c7a22a3"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 87,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "21b43b2daf1dc7f985be070600013f3ea873f8508304229d122bc5d3aef5bf1c"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 88,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "ebe2148a56980719934d4157e01dc1b53d2492be0b0aaee0331043272f44a832"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 139,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "18c50cf06f425dba06c1a85d5d24cbe4c316dc8f457170859db56ff2b6f3f5df"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 140,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "ed63d7edd23d948ac5d391de053a8e4e84294816bb834f75922d7cda8995e531"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 167,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "24720f3c5a40fc5f8bd7ebad1502ac6959254aa96c2ac87a3600d853f8263af5"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 168,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "0b2a87d8c2b6c464f94ac04dfe3a38f8a58bb954de3782e06ebeca7fbab657dd"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 169,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "2e7c8dfe399fd564cbfef6cf1deff34ddbf56d96387f205fe5404fb2077d45f4"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 170,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "19c2c4c7d59e81cb330f0908caf728e78d149fec777e52e7d42ae593e18656b8"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 204,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "14c7b93500f578c04bfa8fca56728513b8723f9fe6d2107df016e5d8098c72d5"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 223,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "80e62d287a6d12d77a4defd64e254c0b192cfd31b6422ad1420160e0dbd00536"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 224,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "8e89da2788665c4c65a574064c80073a162a17ec428e4fa42c6121abdd82f8d4"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 233,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "174b7588b3cd73784ad75d496cd65a0fa1a308f69a7ffc15e6b2d5a7dda19dd9"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 234,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "3342385572921df0e58b5d6397d1c278836d8165486380efb9e32d092448bf1c"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 245,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "ecf82937a7d05dbc12e960aaa75be4f10e19162d940f100f72f786c835f659fc"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 246,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "597c42a5e414381864528f4b98a544b4ae86084f84330bd3cfd0069fc4053340"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 247,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "d67341d223fe54cb226e632290d2780dd672666c89b63ee95d93fab826aefff8"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 248,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "1a4430a3ffcbdb7ea7c8f2c78275b31ab1bd902c280c8b010392a8085ce60dce"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 249,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "407cf4d84f43178bdee30350b62ac2cd7efb9adadd8a32cff68e4672f069bc54"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 263,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "3615a89aa8cff28fb9fc251a32936748d415de698a55270aeff8bf3e142f96cf"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 264,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "cc97438f492450e798939ca492b1e3028a96e03e7a70bed158e784ca7b4be033"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 265,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "74c2f5c7e642908f54c9055aaf0dafbefc80d296c1a256740d3ddb00e32e049a"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 308,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "5ffaf2ed62b947840518552e717b11d0f98f172e67717ca344a6739df4f9d924"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 335,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "a17149ed0d09f5ec47c636d0f23466d7d5ecb139383fd231f843de836c57173d"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 336,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "90f14a22b5ddb84785fd9e009d1500a30032d867f5635de59ade8776cd856290"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 337,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "36ec2ba94cccd34e702ea650f4571eda2572059cc96fc7412a3122bd4e04b99a"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 338,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "af9017791873bf48fc6aa38dfa87054ac0c6c1de5902763dcfae5538ecbe5f2d"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+    "line": 339,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "848ab047eb6afe25dbe360975fdc4f1535a2f6c34091d0232172965e66d512b0"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 23,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "1d99fa6f8b5194dc712ad0c6488857f6968acefe7031b62bcef86c47e2a7c8c4"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 24,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "dec9596f7c88f2fb79993aa12be481faf73e49dff7c80e65c18748dea6cc4722"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 45,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "36e20d6240f536a2194ff2d5eb14633080e46e314f7932c7f0961d44bb8fab8e"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 46,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "155021cd2ad18874012a9b2070602368ab9f0f7d19fe0cc1d22a57bea75b8f4e"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 53,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "a3c6bca8ad88252af7346ced37fd723420dcbe07346982f17a2fd06d57f11172"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 54,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "e2e9d7769d40da521faa45caf1c8f1b335a4441076262a6d12c78eb3d3b082eb"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 69,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "653374960236ed1c998c1274f4c643bdfc94c77f71db29febe3a4b3ef6339dac"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 70,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "200959fcc5ae51ef1e82d29d3bf6efc1318d099f44f427ab712f43987d8b67da"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 71,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "bd3b2528a81315a91a116f927b56a5e0d671db3b03f2b9087ec66b04f457372e"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 72,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "398b14fbcf082ffac1cae34b270b0641b05c406da6d6692d8a0b4abb1c7a22a3"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 87,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "21b43b2daf1dc7f985be070600013f3ea873f8508304229d122bc5d3aef5bf1c"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 88,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "ebe2148a56980719934d4157e01dc1b53d2492be0b0aaee0331043272f44a832"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 139,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "18c50cf06f425dba06c1a85d5d24cbe4c316dc8f457170859db56ff2b6f3f5df"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 140,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "ed63d7edd23d948ac5d391de053a8e4e84294816bb834f75922d7cda8995e531"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 167,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "24720f3c5a40fc5f8bd7ebad1502ac6959254aa96c2ac87a3600d853f8263af5"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 168,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "0b2a87d8c2b6c464f94ac04dfe3a38f8a58bb954de3782e06ebeca7fbab657dd"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 169,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "2e7c8dfe399fd564cbfef6cf1deff34ddbf56d96387f205fe5404fb2077d45f4"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 170,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "19c2c4c7d59e81cb330f0908caf728e78d149fec777e52e7d42ae593e18656b8"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 204,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "14c7b93500f578c04bfa8fca56728513b8723f9fe6d2107df016e5d8098c72d5"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 223,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "80e62d287a6d12d77a4defd64e254c0b192cfd31b6422ad1420160e0dbd00536"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 224,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "8e89da2788665c4c65a574064c80073a162a17ec428e4fa42c6121abdd82f8d4"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 233,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "174b7588b3cd73784ad75d496cd65a0fa1a308f69a7ffc15e6b2d5a7dda19dd9"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 234,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "3342385572921df0e58b5d6397d1c278836d8165486380efb9e32d092448bf1c"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 245,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "ecf82937a7d05dbc12e960aaa75be4f10e19162d940f100f72f786c835f659fc"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 246,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "597c42a5e414381864528f4b98a544b4ae86084f84330bd3cfd0069fc4053340"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 247,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "d67341d223fe54cb226e632290d2780dd672666c89b63ee95d93fab826aefff8"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 248,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "1a4430a3ffcbdb7ea7c8f2c78275b31ab1bd902c280c8b010392a8085ce60dce"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 249,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "407cf4d84f43178bdee30350b62ac2cd7efb9adadd8a32cff68e4672f069bc54"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 263,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "3615a89aa8cff28fb9fc251a32936748d415de698a55270aeff8bf3e142f96cf"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 264,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "cc97438f492450e798939ca492b1e3028a96e03e7a70bed158e784ca7b4be033"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 265,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "74c2f5c7e642908f54c9055aaf0dafbefc80d296c1a256740d3ddb00e32e049a"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 308,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "5ffaf2ed62b947840518552e717b11d0f98f172e67717ca344a6739df4f9d924"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 335,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "a17149ed0d09f5ec47c636d0f23466d7d5ecb139383fd231f843de836c57173d"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 336,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "90f14a22b5ddb84785fd9e009d1500a30032d867f5635de59ade8776cd856290"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 337,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "36ec2ba94cccd34e702ea650f4571eda2572059cc96fc7412a3122bd4e04b99a"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 338,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "af9017791873bf48fc6aa38dfa87054ac0c6c1de5902763dcfae5538ecbe5f2d"
+  },
+  {
+    "commit": "88f08bc7405683284cbb0c557fd67a6780378c04",
+    "file": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+    "line": 339,
+    "classification": "recomputed-file-sha256",
+    "publicValueSha256": "848ab047eb6afe25dbe360975fdc4f1535a2f6c34091d0232172965e66d512b0"
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "agent": "/root/r05_independent",
+  "role": "NONIMPLEMENTING_ADVERSARY",
+  "level": "ACTUAL_COMPILED_LOADER_WITH_REAL_FILES_AND_DECLARED_FILESYSTEM_SCHEDULE_BARRIER",
+  "startedAt": "2026-12-03T03:41:19.679Z",
+  "head": "69b541b66ec24f2b4b36f251f24586e0cab10e47",
+  "testSha256": "7c2a41114e493b084136917d015664b1481a04fe11b4ca865e898adebacc2cc6",
+  "providerHashes": {
+    "genesis": "42b686532917aad6a96a22ed654984cf2e237cdde044ab09f883d021cd6fc3a9",
+    "visual": "921c5d44f4fe51bd3ec5d1a6b741b7028d99361865aa29fec72fda9c9b29b204"
+  },
+  "sourceBefore": {
+    "apps/api/src/services/experience-providers.ts": "42a4d24117a279970c6500bcfea9a6b647f354bbcb20796c7dc3cdf538d9aff6",
+    "apps/api/dist/services/experience-providers.js": "d7c67ae7fd53e2414464a3092e52846c196f6c41ef7d295f585d39c0d3b8a0e0",
+    "apps/api/src/services/experience-provider-pins.ts": "08a355048b316d62673c02c004a2b0b635d216cb9cdc9f02cb689e5261c2b071",
+    "apps/api/dist/services/experience-provider-pins.js": "7bf066ef833ab447bacae75a7ab775456947c9b98b172f1dad2e85d9009b44f2"
+  },
+  "cases": [],
+  "limitations": [
+    "Uses a previously independently captured synthetic-account public frame; no browser/cookie authentication or production startup claim.",
+    "The race changes an owned temporary module file after actual readFile completes but before its verified bytes are imported.",
+    "Tests a trusted pinned-module loader, not sandboxing of arbitrary third-party JavaScript."
+  ],
+  "sourceAfter": {
+    "apps/api/src/services/experience-providers.ts": "42a4d24117a279970c6500bcfea9a6b647f354bbcb20796c7dc3cdf538d9aff6",
+    "apps/api/dist/services/experience-providers.js": "d7c67ae7fd53e2414464a3092e52846c196f6c41ef7d295f585d39c0d3b8a0e0",
+    "apps/api/src/services/experience-provider-pins.ts": "08a355048b316d62673c02c004a2b0b635d216cb9cdc9f02cb689e5261c2b071",
+    "apps/api/dist/services/experience-provider-pins.js": "7bf066ef833ab447bacae75a7ab775456947c9b98b172f1dad2e85d9009b44f2"
+  },
+  "sourceStable": true,
+  "status": "PASS",
+  "completedAt": "2026-12-03T03:41:19.687Z"
+}

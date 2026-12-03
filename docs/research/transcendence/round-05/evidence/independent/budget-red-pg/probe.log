@@ -1,0 +1,2 @@
+{"name":"B1 legal stored narrative history remains readable after actual Genesis decoration","status":"FAIL","failure":{"name":"ZodError","message":"[\n  {\n    \"expected\": \"string\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"view\",\n      \"factExcerpts\",\n      \"clue_rockslide\"\n    ],\n    \"message\": \"Invalid input: expected string, received array\"\n  }\n]"}}
+{"status":"FAIL","pass":0,"fail":1,"sourceStable":true}

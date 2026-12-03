@@ -1,0 +1,35 @@
+{
+  "format": "r05-independent-scanner-policy-delta-archive-v1",
+  "originalReviewPreserved": true,
+  "readOnlyProductAndConfiguration": true,
+  "files": [
+    {
+      "path": "POLICY-DELTA-REVIEW.md",
+      "sha256": "3c0f112dd341d9ad90d4116092964fad5bb6b5fcb480abbaaa4679a7c12d10e1"
+    },
+    {
+      "path": "combined-range-before-archive-policy-fix.json",
+      "sha256": "0519c6c6887a3dc815976b4271feadb8c6bd456ee348d39db43ee77881b29292"
+    },
+    {
+      "path": "combined-range-before-archive-policy-fix.log",
+      "sha256": "c7ef0311293829592dbae1d18a47513df42fee0ef7eaa6b1059f3d8525d00327"
+    },
+    {
+      "path": "policy-delta-review.json",
+      "sha256": "009f21cae2720225cbe4bee2a9ac919b9011bf2b4531109e68413943a1f8e1fb"
+    },
+    {
+      "path": "policy-delta-before.log",
+      "sha256": "be20a723a5167da538b5de130929c643f6e57a50e10ec2370e2a58091d425b9c"
+    },
+    {
+      "path": "policy-delta-after.log",
+      "sha256": "0fde7d5a60f94412cf94a74d5ec9b0322f7d803132d06bea62d4aa3bcc79e884"
+    },
+    {
+      "path": "review-gitleaks-policy-delta.py",
+      "sha256": "b00ceff4c6414799d585c1e8f723b8b59914a784343e5ccdc887a7155b9d0359"
+    }
+  ]
+}

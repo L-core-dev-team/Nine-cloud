@@ -1,0 +1,467 @@
+{
+  "total": 105,
+  "kinds": {
+    "public_uuid": 31,
+    "file_sha256_match": 74
+  },
+  "files": {
+    "docs/research/transcendence/round-05/evidence/independent/fixture-r1-unobserved-experience.json": 2,
+    "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r1-unobserved-experience.json": 2,
+    "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r2-blocked-experience.json": 3,
+    "docs/research/transcendence/round-05/evidence/independent/fixture-r2-blocked-experience.json": 3,
+    "docs/research/transcendence/round-05/evidence/independent/fixture-r4-cleared-experience.json": 5,
+    "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/fixture-r4-cleared-experience.json": 5,
+    "apps/web/src/test-fixtures/experience-r05/fixture-r1-unobserved-experience.json": 2,
+    "apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json": 3,
+    "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json": 5,
+    "docs/research/transcendence/round-05/evidence/backend/legacy-visual-second/turn.json": 1,
+    "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json": 37,
+    "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json": 37
+  },
+  "hashChecks": [
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 23,
+      "referent": "apps/api/dist/card-import/model-access.d.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 24,
+      "referent": "apps/api/dist/card-import/model-access.js",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 45,
+      "referent": "apps/api/dist/routes/auth.d.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 46,
+      "referent": "apps/api/dist/routes/auth.js",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 53,
+      "referent": "apps/api/dist/routes/supabase-auth.d.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 54,
+      "referent": "apps/api/dist/routes/supabase-auth.js",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 69,
+      "referent": "apps/api/dist/services/auth-failure.d.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 70,
+      "referent": "apps/api/dist/services/auth-failure.js",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 71,
+      "referent": "apps/api/dist/services/auth-runtime.d.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 72,
+      "referent": "apps/api/dist/services/auth-runtime.js",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 87,
+      "referent": "apps/api/dist/services/email-auth.d.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 88,
+      "referent": "apps/api/dist/services/email-auth.js",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 139,
+      "referent": "apps/api/dist/services/postgres-email-auth.d.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 140,
+      "referent": "apps/api/dist/services/postgres-email-auth.js",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 167,
+      "referent": "apps/api/dist/services/supabase-auth.d.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 168,
+      "referent": "apps/api/dist/services/supabase-auth.js",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 169,
+      "referent": "apps/api/dist/services/tencent-ses-api.d.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 170,
+      "referent": "apps/api/dist/services/tencent-ses-api.js",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 204,
+      "referent": "apps/api/src/card-import/model-access.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 223,
+      "referent": "apps/api/src/routes/auth.test.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 224,
+      "referent": "apps/api/src/routes/auth.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 233,
+      "referent": "apps/api/src/routes/supabase-auth.test.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 234,
+      "referent": "apps/api/src/routes/supabase-auth.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 245,
+      "referent": "apps/api/src/services/auth-failure.test.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 246,
+      "referent": "apps/api/src/services/auth-failure.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 247,
+      "referent": "apps/api/src/services/auth-mail.test.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 248,
+      "referent": "apps/api/src/services/auth-runtime.test.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 249,
+      "referent": "apps/api/src/services/auth-runtime.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 263,
+      "referent": "apps/api/src/services/email-auth.integration.test.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 264,
+      "referent": "apps/api/src/services/email-auth.test.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 265,
+      "referent": "apps/api/src/services/email-auth.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 308,
+      "referent": "apps/api/src/services/postgres-email-auth.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 335,
+      "referent": "apps/api/src/services/supabase-auth.integration.test.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 336,
+      "referent": "apps/api/src/services/supabase-auth.test.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 337,
+      "referent": "apps/api/src/services/supabase-auth.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 338,
+      "referent": "apps/api/src/services/tencent-ses-api.test.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-before.json",
+      "line": 339,
+      "referent": "apps/api/src/services/tencent-ses-api.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 23,
+      "referent": "apps/api/dist/card-import/model-access.d.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 24,
+      "referent": "apps/api/dist/card-import/model-access.js",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 45,
+      "referent": "apps/api/dist/routes/auth.d.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 46,
+      "referent": "apps/api/dist/routes/auth.js",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 53,
+      "referent": "apps/api/dist/routes/supabase-auth.d.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 54,
+      "referent": "apps/api/dist/routes/supabase-auth.js",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 69,
+      "referent": "apps/api/dist/services/auth-failure.d.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 70,
+      "referent": "apps/api/dist/services/auth-failure.js",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 71,
+      "referent": "apps/api/dist/services/auth-runtime.d.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 72,
+      "referent": "apps/api/dist/services/auth-runtime.js",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 87,
+      "referent": "apps/api/dist/services/email-auth.d.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 88,
+      "referent": "apps/api/dist/services/email-auth.js",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 139,
+      "referent": "apps/api/dist/services/postgres-email-auth.d.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 140,
+      "referent": "apps/api/dist/services/postgres-email-auth.js",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 167,
+      "referent": "apps/api/dist/services/supabase-auth.d.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 168,
+      "referent": "apps/api/dist/services/supabase-auth.js",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 169,
+      "referent": "apps/api/dist/services/tencent-ses-api.d.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 170,
+      "referent": "apps/api/dist/services/tencent-ses-api.js",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 204,
+      "referent": "apps/api/src/card-import/model-access.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 223,
+      "referent": "apps/api/src/routes/auth.test.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 224,
+      "referent": "apps/api/src/routes/auth.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 233,
+      "referent": "apps/api/src/routes/supabase-auth.test.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 234,
+      "referent": "apps/api/src/routes/supabase-auth.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 245,
+      "referent": "apps/api/src/services/auth-failure.test.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 246,
+      "referent": "apps/api/src/services/auth-failure.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 247,
+      "referent": "apps/api/src/services/auth-mail.test.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 248,
+      "referent": "apps/api/src/services/auth-runtime.test.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 249,
+      "referent": "apps/api/src/services/auth-runtime.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 263,
+      "referent": "apps/api/src/services/email-auth.integration.test.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 264,
+      "referent": "apps/api/src/services/email-auth.test.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 265,
+      "referent": "apps/api/src/services/email-auth.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 308,
+      "referent": "apps/api/src/services/postgres-email-auth.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 335,
+      "referent": "apps/api/src/services/supabase-auth.integration.test.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 336,
+      "referent": "apps/api/src/services/supabase-auth.test.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 337,
+      "referent": "apps/api/src/services/supabase-auth.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 338,
+      "referent": "apps/api/src/services/tencent-ses-api.test.ts",
+      "matchesCurrentFileBytes": true
+    },
+    {
+      "archive": "docs/research/transcendence/round-05/evidence/independent/final-dff8d321/runtime-files-after.json",
+      "line": 339,
+      "referent": "apps/api/src/services/tencent-ses-api.ts",
+      "matchesCurrentFileBytes": true
+    }
+  ]
+}

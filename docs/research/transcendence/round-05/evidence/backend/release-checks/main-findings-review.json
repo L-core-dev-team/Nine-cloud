@@ -1,0 +1,196 @@
+{
+  "format": "r05-secret-findings-review-v1",
+  "scannerVerdict": "FAIL: 11 findings with unchanged rules",
+  "reviewedFindings": 11,
+  "classification": "All 11 whole-line findings are JSON idempotencyKey UUIDv4 fields in synthetic public receipts/experience fixtures.",
+  "credentialEvidence": "The recovery route resolves authenticated owner before looking up save/key; idempotency keys correlate writes and do not resolve owners or authenticate sessions.",
+  "routeSource": "apps/api/src/routes/games.ts",
+  "routeSourceCommit": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+  "scopeLimit": "This review classifies these eleven findings only and does not convert the unchanged scanner failure into PASS or cover future commits.",
+  "rulesModified": false,
+  "pathExclusionsAdded": [],
+  "findings": [
+    {
+      "ruleId": "generic-api-key",
+      "file": "apps/web/src/test-fixtures/experience-r05/fixture-r1-unobserved-experience.json",
+      "startLine": 69,
+      "endLine": 69,
+      "commit": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+      "fingerprint": "dff8d3213b6e84c29554e650b4ee480e58194d46:apps/web/src/test-fixtures/experience-r05/fixture-r1-unobserved-experience.json:generic-api-key:69",
+      "field": "idempotencyKey",
+      "format": "UUIDv4",
+      "jsonOccurrencesOfThisPublicCorrelationId": [
+        "$.game.latestReceipt.idempotencyKey",
+        "$.story.items[0].receipt.idempotencyKey"
+      ],
+      "fileSha256": "ed7de291ed5d04a989728ce321b593611ad4bc61823569062b1280bb329f1496",
+      "matchedValue": "WITHHELD",
+      "classification": "synthetic public turn correlation identifier, not authentication credential"
+    },
+    {
+      "ruleId": "generic-api-key",
+      "file": "apps/web/src/test-fixtures/experience-r05/fixture-r1-unobserved-experience.json",
+      "startLine": 335,
+      "endLine": 335,
+      "commit": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+      "fingerprint": "dff8d3213b6e84c29554e650b4ee480e58194d46:apps/web/src/test-fixtures/experience-r05/fixture-r1-unobserved-experience.json:generic-api-key:335",
+      "field": "idempotencyKey",
+      "format": "UUIDv4",
+      "jsonOccurrencesOfThisPublicCorrelationId": [
+        "$.game.latestReceipt.idempotencyKey",
+        "$.story.items[0].receipt.idempotencyKey"
+      ],
+      "fileSha256": "ed7de291ed5d04a989728ce321b593611ad4bc61823569062b1280bb329f1496",
+      "matchedValue": "WITHHELD",
+      "classification": "synthetic public turn correlation identifier, not authentication credential"
+    },
+    {
+      "ruleId": "generic-api-key",
+      "file": "apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json",
+      "startLine": 79,
+      "endLine": 79,
+      "commit": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+      "fingerprint": "dff8d3213b6e84c29554e650b4ee480e58194d46:apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json:generic-api-key:79",
+      "field": "idempotencyKey",
+      "format": "UUIDv4",
+      "jsonOccurrencesOfThisPublicCorrelationId": [
+        "$.game.latestReceipt.idempotencyKey",
+        "$.story.items[1].receipt.idempotencyKey"
+      ],
+      "fileSha256": "36ee8559cdd72d637639076557ee8e5e2d591c4b0eae2ab3b1c0c925931566de",
+      "matchedValue": "WITHHELD",
+      "classification": "synthetic public turn correlation identifier, not authentication credential"
+    },
+    {
+      "ruleId": "generic-api-key",
+      "file": "apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json",
+      "startLine": 413,
+      "endLine": 413,
+      "commit": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+      "fingerprint": "dff8d3213b6e84c29554e650b4ee480e58194d46:apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json:generic-api-key:413",
+      "field": "idempotencyKey",
+      "format": "UUIDv4",
+      "jsonOccurrencesOfThisPublicCorrelationId": [
+        "$.story.items[0].receipt.idempotencyKey"
+      ],
+      "fileSha256": "36ee8559cdd72d637639076557ee8e5e2d591c4b0eae2ab3b1c0c925931566de",
+      "matchedValue": "WITHHELD",
+      "classification": "synthetic public turn correlation identifier, not authentication credential"
+    },
+    {
+      "ruleId": "generic-api-key",
+      "file": "apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json",
+      "startLine": 484,
+      "endLine": 484,
+      "commit": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+      "fingerprint": "dff8d3213b6e84c29554e650b4ee480e58194d46:apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json:generic-api-key:484",
+      "field": "idempotencyKey",
+      "format": "UUIDv4",
+      "jsonOccurrencesOfThisPublicCorrelationId": [
+        "$.game.latestReceipt.idempotencyKey",
+        "$.story.items[1].receipt.idempotencyKey"
+      ],
+      "fileSha256": "36ee8559cdd72d637639076557ee8e5e2d591c4b0eae2ab3b1c0c925931566de",
+      "matchedValue": "WITHHELD",
+      "classification": "synthetic public turn correlation identifier, not authentication credential"
+    },
+    {
+      "ruleId": "generic-api-key",
+      "file": "docs/research/transcendence/round-05/evidence/backend/legacy-visual-second/turn.json",
+      "startLine": 5,
+      "endLine": 5,
+      "commit": "67c6e2951d54ee1227ba8fc3db41b92c28a28710",
+      "fingerprint": "67c6e2951d54ee1227ba8fc3db41b92c28a28710:docs/research/transcendence/round-05/evidence/backend/legacy-visual-second/turn.json:generic-api-key:5",
+      "field": "idempotencyKey",
+      "format": "UUIDv4",
+      "jsonOccurrencesOfThisPublicCorrelationId": [
+        "$.receipt.idempotencyKey"
+      ],
+      "fileSha256": "0d72e40969b4ceaabbafe90fa8c849a047949dfd52e00cced316be8c11c18cd8",
+      "matchedValue": "WITHHELD",
+      "classification": "synthetic public turn correlation identifier, not authentication credential"
+    },
+    {
+      "ruleId": "generic-api-key",
+      "file": "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json",
+      "startLine": 81,
+      "endLine": 81,
+      "commit": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+      "fingerprint": "dff8d3213b6e84c29554e650b4ee480e58194d46:apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json:generic-api-key:81",
+      "field": "idempotencyKey",
+      "format": "UUIDv4",
+      "jsonOccurrencesOfThisPublicCorrelationId": [
+        "$.game.latestReceipt.idempotencyKey",
+        "$.story.items[3].receipt.idempotencyKey"
+      ],
+      "fileSha256": "5e680c32b0fb1efd8179302bf7c5be7cae189227e670007132243feb8c155778",
+      "matchedValue": "WITHHELD",
+      "classification": "synthetic public turn correlation identifier, not authentication credential"
+    },
+    {
+      "ruleId": "generic-api-key",
+      "file": "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json",
+      "startLine": 364,
+      "endLine": 364,
+      "commit": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+      "fingerprint": "dff8d3213b6e84c29554e650b4ee480e58194d46:apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json:generic-api-key:364",
+      "field": "idempotencyKey",
+      "format": "UUIDv4",
+      "jsonOccurrencesOfThisPublicCorrelationId": [
+        "$.story.items[0].receipt.idempotencyKey"
+      ],
+      "fileSha256": "5e680c32b0fb1efd8179302bf7c5be7cae189227e670007132243feb8c155778",
+      "matchedValue": "WITHHELD",
+      "classification": "synthetic public turn correlation identifier, not authentication credential"
+    },
+    {
+      "ruleId": "generic-api-key",
+      "file": "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json",
+      "startLine": 435,
+      "endLine": 435,
+      "commit": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+      "fingerprint": "dff8d3213b6e84c29554e650b4ee480e58194d46:apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json:generic-api-key:435",
+      "field": "idempotencyKey",
+      "format": "UUIDv4",
+      "jsonOccurrencesOfThisPublicCorrelationId": [
+        "$.story.items[1].receipt.idempotencyKey"
+      ],
+      "fileSha256": "5e680c32b0fb1efd8179302bf7c5be7cae189227e670007132243feb8c155778",
+      "matchedValue": "WITHHELD",
+      "classification": "synthetic public turn correlation identifier, not authentication credential"
+    },
+    {
+      "ruleId": "generic-api-key",
+      "file": "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json",
+      "startLine": 543,
+      "endLine": 543,
+      "commit": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+      "fingerprint": "dff8d3213b6e84c29554e650b4ee480e58194d46:apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json:generic-api-key:543",
+      "field": "idempotencyKey",
+      "format": "UUIDv4",
+      "jsonOccurrencesOfThisPublicCorrelationId": [
+        "$.story.items[2].receipt.idempotencyKey"
+      ],
+      "fileSha256": "5e680c32b0fb1efd8179302bf7c5be7cae189227e670007132243feb8c155778",
+      "matchedValue": "WITHHELD",
+      "classification": "synthetic public turn correlation identifier, not authentication credential"
+    },
+    {
+      "ruleId": "generic-api-key",
+      "file": "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json",
+      "startLine": 667,
+      "endLine": 667,
+      "commit": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+      "fingerprint": "dff8d3213b6e84c29554e650b4ee480e58194d46:apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json:generic-api-key:667",
+      "field": "idempotencyKey",
+      "format": "UUIDv4",
+      "jsonOccurrencesOfThisPublicCorrelationId": [
+        "$.game.latestReceipt.idempotencyKey",
+        "$.story.items[3].receipt.idempotencyKey"
+      ],
+      "fileSha256": "5e680c32b0fb1efd8179302bf7c5be7cae189227e670007132243feb8c155778",
+      "matchedValue": "WITHHELD",
+      "classification": "synthetic public turn correlation identifier, not authentication credential"
+    }
+  ]
+}

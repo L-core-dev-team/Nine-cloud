@@ -1,0 +1,2 @@
+{"name":"B1 legal stored narrative history remains readable after actual Genesis decoration","status":"FAIL","textSizes":[{"characters":98000,"utf8Bytes":294000},{"characters":98000,"utf8Bytes":294000}],"coreBytes":597953,"unpaginatedDecoratedBytes":1188819,"pages":[{"httpStatus":503,"bytes":33,"code":"EXPERIENCE_UNAVAILABLE","revisions":[],"nextBefore":null}],"failure":{"name":"AssertionError","message":"Valid bounded story history makes integrated experience unavailable\n\n503 !== 200\n"}}
+{"status":"FAIL","pass":0,"fail":1,"sourceStable":true}

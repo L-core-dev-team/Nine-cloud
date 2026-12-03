@@ -1,0 +1,33 @@
+$ node --test scripts/assert-test-database.test.mjs scripts/audit/artifact-scan.test.mjs scripts/audit/contract-snapshot-gate.test.mjs scripts/audit/response-headers-check.test.mjs
+▶ requires a PostgreSQL integration database and rejects other protocols
+  ✔ missing URL fails with a non-secret diagnostic (112.459845ms)
+  ✔ non-PostgreSQL URL is rejected (67.352657ms)
+  ✔ PostgreSQL URL without a database is rejected (81.801383ms)
+  ✔ database without the project test prefix is rejected (64.782769ms)
+  ✔ encoded path separators cannot smuggle a different database name (64.101731ms)
+  ✔ production hostnames are refused by name (358.69565ms)
+  ✔ non-loopback hosts are refused (508.546496ms)
+  ✔ connection options cannot override the guarded database target (222.969104ms)
+  ✔ libpq environment address and malformed input cannot be used (107.873829ms)
+  ✔ loopback hosts used by CI and local containers pass (213.804957ms)
+  ✔ valid PostgreSQL URL passes without printing credentials (54.198125ms)
+✔ requires a PostgreSQL integration database and rejects other protocols (1860.914932ms)
+Artifact scan gate: registered three.js allowed, mismatched registry and pilot package references refused; mountain-gate media whitelisted by filename only; local paths, private worldbook names, env key names and PII refused with masked output; reviewed allowlist honoured; clean artifacts passed with exact statistics.
+✔ scripts/audit/artifact-scan.test.mjs (187.7825ms)
+✔ an unchanged snapshot passes (1.174694ms)
+✔ a changed snapshot needs an ADR or migration note in the same range (0.433017ms)
+✔ the gate reads real Git paths and refuses unpaired changes and deleted snapshots (525.193881ms)
+✔ the committed Caddyfile and Pages _headers satisfy the header policy (4.590786ms)
+✔ Caddyfile parsing keeps quoted values and nested blocks (1.62697ms)
+✔ removing a required header from either Caddy block fails (5.663869ms)
+✔ weakened Caddy values and a lifted Route A block fail (5.124073ms)
+✔ conditional headers and removed route descendants fail (0.825013ms)
+✔ Pages _headers must cover /* and may not detach required headers (0.418385ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2004.715255

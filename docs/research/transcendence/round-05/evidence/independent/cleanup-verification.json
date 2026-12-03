@@ -1,0 +1,84 @@
+{
+  "agent": "/root/r05_independent",
+  "ownedPostgresClusters": [
+    {
+      "evidenceDirectory": "baseline-pg",
+      "cluster": "/tmp/jx-transcendence-r02-I1hyb3",
+      "removed": true,
+      "shutdownLogged": true
+    },
+    {
+      "evidenceDirectory": "baseline-v2-pg",
+      "cluster": "/tmp/jx-transcendence-r02-lUkxKi",
+      "removed": true,
+      "shutdownLogged": true
+    },
+    {
+      "evidenceDirectory": "budget-green-pg",
+      "cluster": "/tmp/jx-transcendence-r02-K157Ou",
+      "removed": true,
+      "shutdownLogged": true
+    },
+    {
+      "evidenceDirectory": "budget-red-after-schema-pg",
+      "cluster": "/tmp/jx-transcendence-r02-tin1Pe",
+      "removed": true,
+      "shutdownLogged": true
+    },
+    {
+      "evidenceDirectory": "budget-red-pg",
+      "cluster": "/tmp/jx-transcendence-r02-zeKDBx",
+      "removed": true,
+      "shutdownLogged": true
+    },
+    {
+      "evidenceDirectory": "candidate-v2-pg",
+      "cluster": "/tmp/jx-transcendence-r02-jB3J5G",
+      "removed": true,
+      "shutdownLogged": true
+    },
+    {
+      "evidenceDirectory": "cross-runtime-pg",
+      "cluster": "/tmp/jx-transcendence-r02-CzTwMA",
+      "removed": true,
+      "shutdownLogged": true
+    },
+    {
+      "evidenceDirectory": "cross-runtime-v2-pg",
+      "cluster": "/tmp/jx-transcendence-r02-ppePeM",
+      "removed": true,
+      "shutdownLogged": true
+    },
+    {
+      "evidenceDirectory": "final-dff8d321-pg",
+      "cluster": "/tmp/jx-transcendence-r02-9zJOG2",
+      "removed": true,
+      "shutdownLogged": true
+    },
+    {
+      "evidenceDirectory": "host-public-boundary-pg",
+      "cluster": "/tmp/jx-transcendence-r02-P8AVi4",
+      "removed": true,
+      "shutdownLogged": true
+    },
+    {
+      "evidenceDirectory": "three-repo-visual-pg",
+      "cluster": "/tmp/jx-transcendence-r02-TDtFUB",
+      "removed": true,
+      "shutdownLogged": true
+    }
+  ],
+  "matchingOwnedPostgresCommandPids": [],
+  "loaderTemporaryDirectoriesRemoved": [
+    "loader-race-mH9uaF",
+    "loader-symlink-nFHFG4",
+    "loader-tamper-MebljF",
+    "final-dff8d321/loader-race-FIVnr3",
+    "final-dff8d321/loader-symlink-jIXQHX",
+    "final-dff8d321/loader-tamper-31oi8v"
+  ],
+  "allOwnedPostgresDirectoriesRemoved": true,
+  "allOwnedPostgresShutdownLogged": true,
+  "cleanupVerified": true,
+  "scope": "Only this agent's disposable PostgreSQL clusters and generated loader attack fixtures; no production or other agents' resources touched."
+}

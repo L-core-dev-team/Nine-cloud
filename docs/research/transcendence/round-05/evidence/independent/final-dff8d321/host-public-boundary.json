@@ -1,0 +1,252 @@
+{
+  "agent": "/root/r05_independent",
+  "role": "NONIMPLEMENTING_ADVERSARY",
+  "level": "REAL_POSTGRES_LEGAL_BASELINES_WITH_DECLARED_SCHEMA_VALID_COUNTERFACTUAL_PROJECTIONS",
+  "startedAt": "2026-12-03T03:59:12.889Z",
+  "head": "dff8d3213b6e84c29554e650b4ee480e58194d46",
+  "tree": "db3068eb577a5d13dc088c94ab938725f1169857",
+  "sourceBefore": {
+    "apps/api/src/services/postgres-cloud-save-repository.ts": "631edfeb1515373b0ac57cac88921b7a82268db6832e586af0acc2bbd8b11730",
+    "apps/api/dist/services/postgres-cloud-save-repository.js": "8d5779670170ce978e190d084952620f355b8f942a69e0e07fccdc24e5a6fcfb",
+    "apps/api/src/services/authoritative-game.ts": "0cce33d33224639540fe63b0ba8b111ea48dd09d18f68306af99931443887567",
+    "apps/api/dist/services/authoritative-game.js": "43fdf7070c399b194850468b710cd7bd8ce253f1a28a598292f50f7716dd8576",
+    "apps/api/src/services/postgres-server-turn.ts": "bf3f3f7b08a733a5bec2d45667f48a02cf03327cadc1f3d2f0f494794a9b6d6e",
+    "apps/api/dist/services/postgres-server-turn.js": "ebf8e2dd45e5bf07dede1944c5e722ddac491ee63de0de5a57cc0ad96519dbc8",
+    "apps/api/src/services/server-turn.ts": "29a2de0396ffced3cffdb851a23395226522170f147731ff8944aa5d2662fffe",
+    "apps/api/dist/services/server-turn.js": "e9d541d4397377976b1ebc9b83b144f58de77fe9e46430a94a6a471aab4d7cf4",
+    "apps/api/src/routes/games.ts": "7f030792cdb9fa039b9e49b8821a56be7f2345ed4aa58b10e51149f7b6d9b204",
+    "apps/api/dist/routes/games.js": "5450a922eb07b83a18691c57c82fdcd727482209ddfcc7fb421f461e030127b1",
+    "apps/api/src/services/player-world-view.ts": "835b21414c35842ef9c4094a298a10da16840fa6e3206ab297223b222fdf4b14",
+    "apps/api/dist/services/player-world-view.js": "2d6da49e1f243be365ea1e640ed72df31e47b680dfe1e9264c8674044c57054d",
+    "apps/api/src/services/p1-nlu-runtime.ts": "836e7acb5ac651f4f3947a4d86e72f82b6619c45fc4c679d17d4f0ea735d4a43",
+    "apps/api/dist/services/p1-nlu-runtime.js": "e64e72cdd62bf4b30d4ccb71afdea0372e75509dfdfbdf366b285cfc4afdae76",
+    "apps/api/src/services/approved-player-actions.ts": "efff8f9c348460e0170375700674304c90d814aa22c6c5347359130a5806babe",
+    "apps/api/dist/services/approved-player-actions.js": "a9cf0a559e9460e084ccc8aa706a7def4d869aca3c334d6bd3231488407f8194"
+  },
+  "testSha256": "5ff4a5a79fde3b27ccbf4676095413b021ea369b9e2d4930991ea972cbe68875",
+  "cases": [
+    {
+      "name": "P1 candidate host suggestions preserve selected private-only differences at equivalent declared public projections",
+      "status": "PASS",
+      "pairs": [
+        {
+          "scene": "legal-town-R0",
+          "field": "creationRequestHash",
+          "publicProjectionEqual": true,
+          "actionsEqual": true
+        },
+        {
+          "scene": "legal-town-R0",
+          "field": "fatigueCount",
+          "publicProjectionEqual": true,
+          "actionsEqual": true
+        },
+        {
+          "scene": "legal-town-R0",
+          "field": "staminaDayIndex",
+          "publicProjectionEqual": true,
+          "actionsEqual": true
+        },
+        {
+          "scene": "legal-town-R0",
+          "field": "effectFlags",
+          "publicProjectionEqual": true,
+          "actionsEqual": true
+        },
+        {
+          "scene": "legal-town-R0",
+          "field": "ferryState",
+          "publicProjectionEqual": true,
+          "actionsEqual": true
+        },
+        {
+          "scene": "legal-town-R0",
+          "field": "obstacleState",
+          "publicProjectionEqual": true,
+          "actionsEqual": true
+        },
+        {
+          "scene": "legal-town-R0",
+          "field": "locationGraph",
+          "publicProjectionEqual": true,
+          "actionsEqual": true
+        },
+        {
+          "scene": "legal-watch-R1",
+          "field": "creationRequestHash",
+          "publicProjectionEqual": true,
+          "actionsEqual": true
+        },
+        {
+          "scene": "legal-watch-R1",
+          "field": "fatigueCount",
+          "publicProjectionEqual": true,
+          "actionsEqual": true
+        },
+        {
+          "scene": "legal-watch-R1",
+          "field": "staminaDayIndex",
+          "publicProjectionEqual": true,
+          "actionsEqual": true
+        },
+        {
+          "scene": "legal-watch-R1",
+          "field": "effectFlags",
+          "publicProjectionEqual": true,
+          "actionsEqual": true
+        },
+        {
+          "scene": "legal-watch-R1",
+          "field": "ferryState",
+          "publicProjectionEqual": true,
+          "actionsEqual": true
+        },
+        {
+          "scene": "legal-watch-R1",
+          "field": "obstacleState",
+          "publicProjectionEqual": true,
+          "actionsEqual": true
+        },
+        {
+          "scene": "legal-watch-R1",
+          "field": "locationGraph",
+          "publicProjectionEqual": true,
+          "actionsEqual": true
+        },
+        {
+          "scene": "legal-berm-R1",
+          "field": "creationRequestHash",
+          "publicProjectionEqual": true,
+          "actionsEqual": true
+        },
+        {
+          "scene": "legal-berm-R1",
+          "field": "fatigueCount",
+          "publicProjectionEqual": true,
+          "actionsEqual": true
+        },
+        {
+          "scene": "legal-berm-R1",
+          "field": "staminaDayIndex",
+          "publicProjectionEqual": true,
+          "actionsEqual": true
+        },
+        {
+          "scene": "legal-berm-R1",
+          "field": "effectFlags",
+          "publicProjectionEqual": true,
+          "actionsEqual": true
+        },
+        {
+          "scene": "legal-berm-R1",
+          "field": "ferryState",
+          "publicProjectionEqual": true,
+          "actionsEqual": true
+        },
+        {
+          "scene": "legal-berm-R1",
+          "field": "obstacleState",
+          "publicProjectionEqual": true,
+          "actionsEqual": true
+        },
+        {
+          "scene": "legal-berm-R1",
+          "field": "locationGraph",
+          "publicProjectionEqual": true,
+          "actionsEqual": true
+        },
+        {
+          "scene": "counterfactual-known-crow-at-berm",
+          "field": "creationRequestHash",
+          "publicProjectionEqual": true,
+          "actionsEqual": true
+        },
+        {
+          "scene": "counterfactual-known-crow-at-berm",
+          "field": "fatigueCount",
+          "publicProjectionEqual": true,
+          "actionsEqual": true
+        },
+        {
+          "scene": "counterfactual-known-crow-at-berm",
+          "field": "staminaDayIndex",
+          "publicProjectionEqual": true,
+          "actionsEqual": true
+        },
+        {
+          "scene": "counterfactual-known-crow-at-berm",
+          "field": "effectFlags",
+          "publicProjectionEqual": true,
+          "actionsEqual": true
+        },
+        {
+          "scene": "counterfactual-known-crow-at-berm",
+          "field": "ferryState",
+          "publicProjectionEqual": true,
+          "actionsEqual": true
+        },
+        {
+          "scene": "counterfactual-known-crow-at-berm",
+          "field": "obstacleState",
+          "publicProjectionEqual": true,
+          "actionsEqual": true
+        },
+        {
+          "scene": "counterfactual-known-crow-at-berm",
+          "field": "locationGraph",
+          "publicProjectionEqual": true,
+          "actionsEqual": true
+        },
+        {
+          "scene": "legal-watch-R1",
+          "field": "remote-npc-presence",
+          "publicProjectionEqual": true,
+          "actionsEqual": true
+        }
+      ],
+      "checkedPairs": 29
+    },
+    {
+      "name": "P2 acquisition history sensitivity is detected and classified as publicly revealed player knowledge, not an unexplained secret",
+      "status": "PASS",
+      "observed": {
+        "samePublicSaveAndViewCounterfactual": true,
+        "suggestionRemoved": true,
+        "legalPlayerEvent": "item.acquired",
+        "publicSourceId": "src_ferry_shore"
+      },
+      "classification": "NOT_A_NEW_SECRET_LEAK_PROOF: the actual rule transition reveals this source in its immutable player receipt"
+    }
+  ],
+  "limitations": [
+    "The HTTP owner resolver is an explicit synthetic fixture; no claim of browser/login-cookie authentication coverage.",
+    "No SQL result, reducer, rule decision, state envelope or receipt is mocked.",
+    "Scheduling barriers control order after real reads or before the real receipt read.",
+    "No production, external model or new gameplay rule was used.",
+    "Each private-field mutation is a counterfactual schema-valid state, not a claim that normal rules can reach the pair.",
+    "The decisive observable pair is playerSave plus worldView before suggestions; full legal-history equivalence is not proved.",
+    "collectedSources is a positive sensitivity control whose actual rule writer exposes sourceId in a player acquisition receipt."
+  ],
+  "postgres": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+  "sourceAfter": {
+    "apps/api/src/services/postgres-cloud-save-repository.ts": "631edfeb1515373b0ac57cac88921b7a82268db6832e586af0acc2bbd8b11730",
+    "apps/api/dist/services/postgres-cloud-save-repository.js": "8d5779670170ce978e190d084952620f355b8f942a69e0e07fccdc24e5a6fcfb",
+    "apps/api/src/services/authoritative-game.ts": "0cce33d33224639540fe63b0ba8b111ea48dd09d18f68306af99931443887567",
+    "apps/api/dist/services/authoritative-game.js": "43fdf7070c399b194850468b710cd7bd8ce253f1a28a598292f50f7716dd8576",
+    "apps/api/src/services/postgres-server-turn.ts": "bf3f3f7b08a733a5bec2d45667f48a02cf03327cadc1f3d2f0f494794a9b6d6e",
+    "apps/api/dist/services/postgres-server-turn.js": "ebf8e2dd45e5bf07dede1944c5e722ddac491ee63de0de5a57cc0ad96519dbc8",
+    "apps/api/src/services/server-turn.ts": "29a2de0396ffced3cffdb851a23395226522170f147731ff8944aa5d2662fffe",
+    "apps/api/dist/services/server-turn.js": "e9d541d4397377976b1ebc9b83b144f58de77fe9e46430a94a6a471aab4d7cf4",
+    "apps/api/src/routes/games.ts": "7f030792cdb9fa039b9e49b8821a56be7f2345ed4aa58b10e51149f7b6d9b204",
+    "apps/api/dist/routes/games.js": "5450a922eb07b83a18691c57c82fdcd727482209ddfcc7fb421f461e030127b1",
+    "apps/api/src/services/player-world-view.ts": "835b21414c35842ef9c4094a298a10da16840fa6e3206ab297223b222fdf4b14",
+    "apps/api/dist/services/player-world-view.js": "2d6da49e1f243be365ea1e640ed72df31e47b680dfe1e9264c8674044c57054d",
+    "apps/api/src/services/p1-nlu-runtime.ts": "836e7acb5ac651f4f3947a4d86e72f82b6619c45fc4c679d17d4f0ea735d4a43",
+    "apps/api/dist/services/p1-nlu-runtime.js": "e64e72cdd62bf4b30d4ccb71afdea0372e75509dfdfbdf366b285cfc4afdae76",
+    "apps/api/src/services/approved-player-actions.ts": "efff8f9c348460e0170375700674304c90d814aa22c6c5347359130a5806babe",
+    "apps/api/dist/services/approved-player-actions.js": "a9cf0a559e9460e084ccc8aa706a7def4d869aca3c334d6bd3231488407f8194"
+  },
+  "sourceStable": true,
+  "status": "PASS",
+  "completedAt": "2026-12-03T03:59:13.003Z"
+}

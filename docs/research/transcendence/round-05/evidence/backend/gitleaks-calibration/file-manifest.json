@@ -1,0 +1,139 @@
+{
+  "format": "r05-gitleaks-calibration-artifact-manifest-v1",
+  "recordedAt": "2026-12-03T04:21:03.714754+00:00",
+  "rootConfigSha256": "2bea626c1ac9bb445d75318c0f3a92a77891f05a3226507e57e9e422221c9717",
+  "files": [
+    {
+      "path": "REVIEW.md",
+      "bytes": 7265,
+      "sha256": "d92e6ac28307caa4a7d7b967ea636a2f6c20385061fd19c566e721b4238237cf"
+    },
+    {
+      "path": "build-gitleaks-calibration.py",
+      "bytes": 6431,
+      "sha256": "ee5ca3aac9de46e9d6ba7a26fbed6f088eea36cb983f11d6472e54cb89861bda"
+    },
+    {
+      "path": "controls-final/calibrated-rules-findings.json",
+      "bytes": 169063,
+      "sha256": "fba70a8874fadedfd23a610f701ae735e2cff4cf343f006b3ee87ba1d64930a4"
+    },
+    {
+      "path": "controls-final/calibrated-rules.log",
+      "bytes": 113,
+      "sha256": "385a29ddcfae804d5672fe3033a64ba7ff105ccf3d736221536a119545fc976b"
+    },
+    {
+      "path": "controls-final/original-rules-findings.json",
+      "bytes": 210527,
+      "sha256": "3acc855dcb8f06b6e85cb2e52499768e16e7d7f135a20df76d18eb71c14c0f68"
+    },
+    {
+      "path": "controls-final/original-rules.log",
+      "bytes": 113,
+      "sha256": "71d76a547e09e9aa67ca268ba9173dfa78dadb1aa011a36ff77ce4e2dcec42b8"
+    },
+    {
+      "path": "controls-final/result.json",
+      "bytes": 28592,
+      "sha256": "b79770e1dbe3d8449be4daab0e17e215e6893a1a959fbd7286da529d1bf37a79"
+    },
+    {
+      "path": "controls-first/calibrated-rules-findings.json",
+      "bytes": 168628,
+      "sha256": "7a09ded6e133670d2edf4c93aad06941c65a246f0a8afec35f9135662206013e"
+    },
+    {
+      "path": "controls-first/calibrated-rules.log",
+      "bytes": 113,
+      "sha256": "34aa06b7d1dda399ca5b9b173eb0c27db14ac6b4620d07b60bddb9a9ecb86d65"
+    },
+    {
+      "path": "controls-first/original-rules-findings.json",
+      "bytes": 210092,
+      "sha256": "3d1b05b5f8f2864ed97fef7194a7fa06dd6b6bda3f8ce594e44b4c725a5964cc"
+    },
+    {
+      "path": "controls-first/original-rules.log",
+      "bytes": 113,
+      "sha256": "5d387f54c2017e53f6456bb5feaa2223956f8a9d3f64b11a5bb1a2d06c4e14eb"
+    },
+    {
+      "path": "controls-first/result.json",
+      "bytes": 28436,
+      "sha256": "2a901a4570a70e482c2787ade658c9b539e54bcbda4dc22ac48a2a63d31a3629"
+    },
+    {
+      "path": "full-classification-summary.json",
+      "bytes": 19865,
+      "sha256": "d39d77617727af510c2436dc4a49089dbbe361ff06af16835c071ac0836bd18e"
+    },
+    {
+      "path": "gitleaks-calibration-controls-first.py",
+      "bytes": 7676,
+      "sha256": "01c625d34fbd1570681bf03bd2bb7b13af562e423ab551c69212a6ed5feed174"
+    },
+    {
+      "path": "gitleaks-calibration-controls.py",
+      "bytes": 7658,
+      "sha256": "c53664b9815085e35a7b94815a8824cd5bd6c1039aec1d6e0326b32f84422540"
+    },
+    {
+      "path": "gitleaks-fullrange.json",
+      "bytes": 1644,
+      "sha256": "efbfcd62794cc7bbd7f97e01ca5ddedd3b114ce7da8b9135eb3015f05469b89a"
+    },
+    {
+      "path": "gitleaks-fullrange.log",
+      "bytes": 112,
+      "sha256": "cc7259ceb96f51c836fb31f605a27f12ade3a976e507ab717851467c09fc4fd8"
+    },
+    {
+      "path": "gitleaks-mainfull.json",
+      "bytes": 48630,
+      "sha256": "97e13fef5d78a383bef004a0a3a34a99b82582310bdf194e13396b245c1918f8"
+    },
+    {
+      "path": "gitleaks-mainfull.log",
+      "bytes": 114,
+      "sha256": "5a367894e2a11ffb31e5ad8f484689cba783c131ec3f47c45144696403cf1a07"
+    },
+    {
+      "path": "gitleaks-oldrange.json",
+      "bytes": 1642,
+      "sha256": "dfb9718cc1b670936ba1c7e406d8def03087ee5a31ba22fe16b0e39442734b38"
+    },
+    {
+      "path": "gitleaks-oldrange.log",
+      "bytes": 112,
+      "sha256": "bd7c20fc670a4d1d505d5fc60dc12208a6c79c01ff9c9b8d44482dd33b289636"
+    },
+    {
+      "path": "original-config.toml",
+      "bytes": 2319,
+      "sha256": "111fadd4a81df19fd3ebfc0c640c068b09fd8a300a76afce73cd4f266d7bde94"
+    },
+    {
+      "path": "review.json",
+      "bytes": 83573,
+      "sha256": "9698b89ad3ba776ecb96ac270b5d1471b7baee60560f98fcb98e0e3e29380541"
+    },
+    {
+      "path": "run-gitleaks-calibrated-range.py",
+      "bytes": 3593,
+      "sha256": "66f630fbf0914f3a471eab96a92637a583ca5be7b61fbaa62d0ee3d0d0baf728"
+    },
+    {
+      "path": "start.json",
+      "bytes": 371,
+      "sha256": "6ee211f54867d4d939b397b162eed3105c01c43e5fb2511c5e9f04fdc10abd0b"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 2250,
+      "sha256": "e72a8a2d10d1f1ef956b1dfe559e3bd793051ef5080c7201d7e60b46fcf4126f"
+    }
+  ],
+  "matchedValuesInReports": false,
+  "temporaryRawValuesArchived": false
+}
