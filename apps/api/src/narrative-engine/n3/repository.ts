@@ -1,0 +1,274 @@
+import { randomUUID } from 'node:crypto';
+import type { Pool, PoolClient } from 'pg';
+import type { NarrativeArtifact, NarrativeDeliveryState, NarrativePresentationPort, NarrativeTurnBinding } from './types.js';
+import type { AcceptedTurnCommitInput } from '../../services/npc-memory-turn-transaction.js';
+import { bindTurn, compileScene, emptyHistory, episodesFrom, type SceneHistory, type TurnInput } from './brief.js';
+import { DraftError, finalizeArtifact, makeAuthorRequest, parseDraft, renderDraft, type AuthorRequest, type DraftProtocol, type ProviderEvidence } from './draft.js';
+import { hashData } from './settlement.js';
+import { policyVersion, visibilityVersion, type Episode, type KnowledgeMode, type NarrativePolicy, type SceneBrief } from './types.js';
+
+const space = 'narrative_n3_private';
+function observedMode(memoryClass: string, channel: string): KnowledgeMode {
+  if (memoryClass === 'subjective-belief') return 'believes';
+  if (memoryClass === 'unclassified') return 'unknown';
+  return channel === 'witnessed' ? 'knows' : 'unknown';
+}
+type Job = {
+  save_id: string; request_key: string; branch_id: string; revision: number; epoch: number; policy: string;
+  state: NarrativeDeliveryState; brief: SceneBrief | null; binding: NarrativeTurnBinding; feedback: string[];
+  visual: SceneBrief['visual'] | null; artifact: NarrativeArtifact | null; attempt: string | null;
+  request: AuthorRequest | null; request_sha: string | null; brief_sha: string | null; evidence: ProviderEvidence | null; response_sha: string | null;
+};
+type Work = Job & { attempt: string; brief: SceneBrief };
+const key = (job: Job) => [job.save_id, job.request_key, job.attempt] as const;
+
+export class NarrativeN3Repository {
+  private readonly version: string;
+  constructor(private readonly pool: Pool, private readonly policy: NarrativePolicy, private readonly protocol: DraftProtocol,
+    private readonly leaseMs = 30_000) {
+    this.version = policyVersion(policy, protocol);
+  }
+
+  private async transaction<T>(run: (client: PoolClient) => Promise<T>): Promise<T> {
+    const client = await this.pool.connect();
+    try {
+      await client.query('BEGIN');
+      const result = await run(client);
+      await client.query('COMMIT');
+      return result;
+    } catch (error) {
+      await client.query('ROLLBACK');
+      throw error;
+    } finally { client.release(); }
+  }
+
+  async seed(client: PoolClient, commit: AcceptedTurnCommitInput, input: TurnInput): Promise<void> {
+    const { save } = commit;
+    await client.query(`INSERT INTO ${space}.epochs(save_id) VALUES($1) ON CONFLICT DO NOTHING`, [save.saveId]);
+    const epoch: number = (await client.query(`SELECT epoch FROM ${space}.epochs WHERE save_id=$1`, [save.saveId])).rows[0].epoch;
+    const binding = bindTurn(input, epoch, this.policy, this.protocol);
+    let brief: SceneBrief | null = null;
+    let failure = '';
+    const history = await this.history(client, binding, save.state.locationId,
+      save.state.locationId === 'loc_luhuadu' ? ['npc_cenjiu'] : []);
+    try {
+      const liveGrants = commit.authorizedObservations.map(row => ({
+        factId: row.grantId, holderId: row.npcId, sourceRef: row.eventId, knownAtRevision: row.eventRevision,
+        validFrom: row.observedAtMinute, validUntil: null, mode: observedMode(row.memoryClass, row.channel),
+        visibility: 'holder' as const, summary: '',
+      }));
+      brief = compileScene(input, { ...history, knowledge: [...history.knowledge, ...liveGrants] }, this.policy, epoch, this.protocol);
+    }
+    catch { failure = 'AUTHORITY_PROJECTION_UNAVAILABLE'; }
+
+    const state = !brief || brief.disposition === 'withhold' ? 'WITHHELD'
+      : brief.disposition === 'none' ? 'NO_NARRATIVE_REQUIRED' : 'QUEUED';
+    const artifact = brief && state !== 'QUEUED' ? finalizeArtifact(brief, { deliveryKind: state === 'WITHHELD' ? 'WITHHELD' : 'NO_NARRATIVE_REQUIRED' }) : null;
+    await client.query(`INSERT INTO ${space}.jobs(save_id,request_key,branch_id,revision,epoch,policy,state,brief,binding,feedback,visual,artifact,brief_sha)
+      VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)`, [binding.saveId, binding.turnId, binding.branchId, binding.afterRevision,
+      epoch, this.version, state, brief, binding, JSON.stringify(brief?.feedback ?? ['行动已结算，请查看可信回执。']),
+      brief?.visual ?? null, artifact ?? (failure ? {
+        binding, draftHash: null, renderedHash: null, receiptTraceRef: binding.receiptId, renderEvidence: [],
+        essentialOutcomeCoverage: [], deliveryKind: 'WITHHELD', diagnostics: [{ code: failure, severity: 'hard' }], source: 'offline-fixture',
+      } satisfies NarrativeArtifact : null), brief ? hashData(brief) : null]);
+    if (!brief || brief.disposition === 'withhold') return;
+    for (const item of episodesFrom(brief)) await this.insertEpisode(client, binding, item);
+    for (const row of brief.obligations) {
+      await client.query(`INSERT INTO ${space}.obligations(save_id,branch_id,epoch,id,data) VALUES($1,$2,$3,$4,$5)
+        ON CONFLICT(save_id,branch_id,epoch,id) DO UPDATE SET data=excluded.data`, [binding.saveId, binding.branchId, epoch, row.id, row]);
+    }
+  }
+
+  private async history(client: PoolClient, binding: NarrativeTurnBinding, place: string, actors: string[]): Promise<SceneHistory> {
+    const base = [binding.saveId, binding.branchId, binding.deletionEpoch, binding.afterRevision];
+    const filter = 'save_id=$1 AND branch_id=$2 AND epoch=$3 AND revision<$4';
+    const episodes = (await client.query<{ data: Episode }>(`
+      (SELECT data FROM ${space}.episodes WHERE ${filter} AND kind='K1' ORDER BY revision DESC,source_ref LIMIT 24)
+      UNION
+      (SELECT data FROM ${space}.episodes WHERE ${filter} AND kind='K3' ORDER BY revision DESC,source_ref LIMIT 12)
+      UNION
+      (SELECT data FROM ${space}.episodes WHERE ${filter} AND (place_id=$5 OR actors && $6::text[]) ORDER BY revision DESC,source_ref LIMIT 24)
+      `, [...base, place, actors])).rows.map(row => row.data);
+    const obligations = (await client.query(`
+      SELECT data FROM ${space}.obligations WHERE save_id=$1 AND branch_id=$2 AND epoch=$3 ORDER BY id`, base.slice(0, 3))).rows.map(row => row.data);
+    const knowledge = actors.length ? (await client.query(`SELECT o.grant_id,o.npc_id,o.event_id,o.event_revision,o.observed_at_minute,o.channel,o.memory_class
+      FROM public.npc_authorized_observation_outbox o WHERE o.save_id=$1 AND o.branch_id=$2
+      AND o.npc_id=ANY($4::text[]) AND o.event_revision <= $3
+      AND NOT EXISTS (SELECT 1 FROM public.npc_memory_observation_supersessions x WHERE x.save_id=o.save_id
+        AND x.branch_id=o.branch_id AND x.npc_id=o.npc_id AND x.observation_grant_id=o.grant_id AND x.superseded_at_revision <= $3)
+      ORDER BY o.event_revision DESC,o.grant_id LIMIT 24`,
+    [binding.saveId, binding.branchId, binding.afterRevision, actors])).rows.map(row => ({
+      factId: row.grant_id, holderId: row.npc_id, sourceRef: row.event_id, knownAtRevision: row.event_revision,
+      validFrom: row.observed_at_minute, validUntil: null, mode: observedMode(row.memory_class, row.channel), visibility: 'holder' as const, summary: '',
+    })) : emptyHistory.knowledge;
+    return { episodes, obligations, knowledge };
+  }
+
+  private async insertEpisode(client: PoolClient, binding: NarrativeTurnBinding, row: Episode): Promise<void> {
+    await client.query(`INSERT INTO ${space}.episodes(save_id,request_key,branch_id,epoch,revision,kind,source_ref,place_id,actors,data)
+      VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) ON CONFLICT DO NOTHING`,
+    [binding.saveId,binding.turnId,binding.branchId,binding.deletionEpoch,row.revision,row.kind,row.sourceRef,row.placeId,row.actorIds,row]);
+    await client.query(`DELETE FROM ${space}.episodes e WHERE (e.save_id,e.branch_id,e.epoch,e.kind,e.source_ref) IN (
+      SELECT save_id,branch_id,epoch,kind,source_ref FROM ${space}.episodes
+      WHERE save_id=$1 AND branch_id=$2 AND epoch=$3 AND kind=$4 ORDER BY revision DESC,source_ref OFFSET $5
+    )`, [binding.saveId,binding.branchId,binding.deletionEpoch,row.kind,row.kind === 'K1' ? 256 : 64]);
+  }
+
+  async read(owner: string, save: string, turn: string): Promise<NarrativePresentationPort | null> {
+    return this.transaction(async client => {
+      if (!await this.lockOwner(client, owner)) return null;
+      const selected = await this.selectVisible(client, owner, save, 'AND j.request_key=$3', [turn], 1);
+      const row = selected[0];
+      if (!row) return null;
+      if (row.state === 'PUBLISHED' && row.brief && row.artifact) {
+        for (const item of episodesFrom(row.brief, row.artifact)) await this.insertEpisode(client, row.binding, item);
+      }
+      return this.presentation(row);
+    });
+  }
+
+  async archive(owner: string, save: string, before: number): Promise<NarrativePresentationPort[] | null> {
+    return this.transaction(async client => {
+      if (!await this.lockOwner(client, owner)) return null;
+      const exists = (await client.query('SELECT id FROM public.game_saves WHERE id=$1 AND owner_id=$2 FOR SHARE', [save,owner])).rowCount;
+      if (!exists) return null;
+      const rows = await this.selectVisible(client, owner, save, 'AND j.revision<$3::bigint', [before], 20);
+      for (const row of rows) {
+        if (row.state === 'PUBLISHED' && row.brief && row.artifact)
+          for (const item of episodesFrom(row.brief, row.artifact)) await this.insertEpisode(client, row.binding, item);
+      }
+      return rows.map(row => this.presentation(row));
+    });
+  }
+
+  private async lockOwner(client: PoolClient, owner: string) {
+    return (await client.query('SELECT id FROM public.auth_accounts WHERE id=$1 AND closed_at IS NULL FOR SHARE', [owner])).rowCount === 1;
+  }
+
+  private async selectVisible(client: PoolClient, owner: string, save: string, filter: string, params: unknown[], limit: number) {
+    const { rows } = await client.query<Job & { current_revision: number }>(`SELECT j.*,s.revision AS current_revision FROM ${space}.jobs j
+      JOIN public.game_saves s ON s.id=j.save_id
+      JOIN ${space}.epochs p ON p.save_id=s.id AND p.epoch=j.epoch
+      WHERE s.owner_id=$1 AND s.id=$2 AND j.branch_id=coalesce(s.branch_id,'root') AND s.revision>=j.revision
+        AND s.rule_version=j.binding->>'rulesVersion'
+        AND coalesce(s.canon_artifact_hash,s.canon_version)=j.binding->>'canonVersion'
+        AND j.binding->>'visibilityVersion'=$4 ${filter}
+      ORDER BY j.revision DESC LIMIT $5 FOR SHARE OF s,p`, [owner, save, ...params, visibilityVersion, limit]);
+    return rows;
+  }
+
+  private presentation(job: Job & { current_revision: number }): NarrativePresentationPort {
+    const isCurrent = job.current_revision === job.revision;
+    return { schemaVersion: 1, binding: job.binding, isCurrent, state: job.state,
+      factualFeedback: job.feedback, artifact: job.artifact, visual: isCurrent ? job.visual : null };
+  }
+
+  /** Revokes all prior private N3 data and invalidates already leased work. Rules and receipts remain authoritative. */
+  async invalidate(owner: string, save: string) {
+    return this.transaction(async client => {
+      if (!await this.lockOwner(client, owner)) return false;
+      if (!(await client.query('SELECT 1 FROM public.game_saves WHERE id=$1 AND owner_id=$2 FOR UPDATE', [save, owner])).rowCount) return false;
+      await client.query(`INSERT INTO ${space}.epochs(save_id,epoch) VALUES($1,1)
+        ON CONFLICT(save_id) DO UPDATE SET epoch=${space}.epochs.epoch+1`, [save]);
+      await client.query(`DELETE FROM ${space}.jobs WHERE save_id=$1`, [save]);
+      await client.query(`DELETE FROM ${space}.obligations WHERE save_id=$1`, [save]);
+      return true;
+    });
+  }
+
+  async reserve(): Promise<Work | null> {
+    const attempt = randomUUID();
+    return this.transaction(async client => {
+      // A reservation is recoverable only before the durable send boundary. An ambiguous send is terminal.
+      await client.query(`UPDATE ${space}.jobs SET state='OUTCOME_UNKNOWN',lease_until=NULL
+        WHERE policy=$1 AND state='IN_FLIGHT' AND lease_until<=now()`, [this.version]);
+      const row = (await client.query<Work>(`WITH candidate AS (
+        SELECT j.save_id,j.request_key FROM ${space}.jobs j
+        JOIN public.game_saves s ON s.id=j.save_id
+        JOIN public.auth_accounts a ON a.id=s.owner_id AND a.closed_at IS NULL
+        JOIN ${space}.epochs p ON p.save_id=j.save_id AND p.epoch=j.epoch
+        WHERE j.policy=$1 AND j.attempts=0 AND j.brief IS NOT NULL
+        AND (j.state='QUEUED' OR (j.state='DISPATCH_RESERVED' AND j.lease_until<=now()))
+        AND s.rule_version=j.binding->>'rulesVersion' AND s.revision>=j.revision
+        AND coalesce(s.canon_artifact_hash,s.canon_version)=j.binding->>'canonVersion'
+        AND coalesce(s.branch_id,'root')=j.branch_id
+        ORDER BY j.created_at,j.save_id,j.request_key LIMIT 1 FOR UPDATE OF j SKIP LOCKED
+      ) UPDATE ${space}.jobs j SET state='DISPATCH_RESERVED',attempt=$2,lease_until=now()+($3*interval '1 millisecond')
+       FROM candidate c WHERE j.save_id=c.save_id AND j.request_key=c.request_key RETURNING j.*`, [this.version, attempt, this.leaseMs])).rows[0];
+      return row ?? null;
+    });
+  }
+
+  async start(job: Work, request: AuthorRequest): Promise<boolean> {
+    const result = await this.pool.query(`UPDATE ${space}.jobs j SET state='IN_FLIGHT',attempts=1,request=$4,request_sha=$5,
+      dispatched_at=now(),lease_until=now()+($6*interval '1 millisecond')
+      FROM public.game_saves s JOIN public.auth_accounts a ON a.id=s.owner_id AND a.closed_at IS NULL
+      JOIN ${space}.epochs p ON p.save_id=s.id
+      WHERE j.save_id=$1 AND j.request_key=$2 AND j.attempt=$3 AND j.lease_until>now()
+      AND j.state='DISPATCH_RESERVED' AND j.attempts=0 AND j.save_id=s.id AND j.epoch=p.epoch
+      AND j.branch_id=coalesce(s.branch_id,'root') AND s.revision>=j.revision
+      AND s.rule_version=j.binding->>'rulesVersion' AND coalesce(s.canon_artifact_hash,s.canon_version)=j.binding->>'canonVersion'`,
+    [...key(job),request,hashData(request),this.leaseMs]);
+    return result.rowCount === 1;
+  }
+
+  async receive(job: Work, response: ProviderEvidence): Promise<void> {
+    await this.pool.query(`UPDATE ${space}.jobs SET state='RAW_RECEIVED',evidence=$4,response_sha=$5,lease_until=NULL
+      WHERE save_id=$1 AND request_key=$2 AND attempt=$3 AND state='IN_FLIGHT' AND lease_until>now()`,
+    [...key(job),response,hashData(response)]);
+  }
+
+  async fail(job: Work, state: 'OUTCOME_UNKNOWN' | 'WITHHELD', reason: string) {
+    const artifact = finalizeArtifact(job.brief, { deliveryKind: 'WITHHELD', diagnostic: reason });
+    await this.pool.query(`UPDATE ${space}.jobs SET state=$4,artifact=$5,lease_until=NULL
+      WHERE save_id=$1 AND request_key=$2 AND attempt=$3 AND state=$6`,
+    [...key(job),state,artifact,state === 'OUTCOME_UNKNOWN' ? 'IN_FLIGHT' : 'DISPATCH_RESERVED']);
+  }
+
+  async finishOne(): Promise<boolean> {
+    const candidate = (await this.pool.query<Work & { owner_id: string }>(`SELECT j.*,s.owner_id FROM ${space}.jobs j
+      JOIN public.game_saves s ON s.id=j.save_id JOIN public.auth_accounts a ON a.id=s.owner_id AND a.closed_at IS NULL
+      WHERE j.state='RAW_RECEIVED' AND j.policy=$1 ORDER BY j.created_at,j.save_id,j.request_key LIMIT 1`, [this.version])).rows[0];
+    if (!candidate) return false;
+    return this.transaction(async client => {
+      if (!await this.lockOwner(client, candidate.owner_id)) return false;
+      const row = (await this.selectVisible(client, candidate.owner_id, candidate.save_id, 'AND j.request_key=$3', [candidate.request_key], 1))[0];
+      if (!row) {
+        await client.query(`UPDATE ${space}.jobs SET state='STALE',brief=NULL,request=NULL,evidence=NULL
+          WHERE save_id=$1 AND request_key=$2 AND attempt=$3 AND state='RAW_RECEIVED'`, [...key(candidate)]);
+        return true;
+      }
+      if (row.state !== 'RAW_RECEIVED' || !row.brief || row.attempt !== candidate.attempt || !row.evidence || !row.request) return false;
+      const brief = row.brief;
+      let artifact: NarrativeArtifact;
+      let draft: ReturnType<typeof parseDraft> | undefined;
+      try {
+        if (row.response_sha !== hashData(row.evidence) || row.request_sha !== hashData(row.request) ||
+            row.brief_sha !== hashData(brief) || row.request.protocol !== this.protocol ||
+            hashData(brief.binding) !== hashData(row.binding) || row.policy !== brief.binding.narrativePolicyVersion) throw new DraftError('EVIDENCE_OR_BINDING_DRIFT');
+        draft = parseDraft(row.evidence, row.request.protocol);
+        artifact = finalizeArtifact(brief, { deliveryKind: 'LITERARY', draft, rendered: renderDraft(draft, brief.anchors),
+          evidence: row.response_sha });
+      } catch (error) {
+        artifact = finalizeArtifact(brief, { deliveryKind: 'FACTUAL_FALLBACK',
+          diagnostic: error instanceof DraftError ? error.code : 'RENDER_UNAVAILABLE',
+          ...(draft ? { draft } : {}), ...(row.response_sha ? { evidence: row.response_sha } : {}) });
+      }
+      if (artifact.deliveryKind === 'LITERARY') {
+        const validated = await client.query(`UPDATE ${space}.jobs SET state='RENDER_VALIDATED',artifact=$4
+          WHERE save_id=$1 AND request_key=$2 AND attempt=$3 AND state='RAW_RECEIVED'`, [...key(row), artifact]);
+        if (!validated.rowCount) return false;
+        await client.query(`UPDATE ${space}.jobs SET state='PUBLISHED'
+          WHERE save_id=$1 AND request_key=$2 AND attempt=$3 AND state='RENDER_VALIDATED'`, [...key(row)]);
+      } else {
+        const saved = await client.query(`UPDATE ${space}.jobs SET state=$5,artifact=$4
+          WHERE save_id=$1 AND request_key=$2 AND attempt=$3 AND state='RAW_RECEIVED'`, [...key(row), artifact,
+        artifact.diagnostics.some(entry => entry.code === 'TRANSPORT_UNKNOWN') ? 'OUTCOME_UNKNOWN' : 'FACTUAL_FALLBACK']);
+        if (!saved.rowCount) return false;
+      }
+      return true;
+    });
+  }
+
+  prepare(job: Work) { return makeAuthorRequest(job.brief, this.protocol); }
+}

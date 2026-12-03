@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>九霄 · N3 隔离试玩</title>
+<style>
+  body { background: #f6f3e9; color: #23231f; font: 16px/1.65 system-ui, sans-serif; margin: 0; }
+  main { max-width: 42rem; margin: 2rem auto; padding: 0 1rem 2rem; }
+  h1 { font: 2rem/1.2 Georgia, serif; }
+  button, input { font: inherit; }
+  button { padding: .45rem .65rem; margin: .25rem .4rem .25rem 0; cursor: pointer; }
+  #action { width: min(23rem,90%); padding: .45rem .6rem; }
+  #prose { white-space: pre-wrap; background: #fffcf2; border-inline-start: 3px solid #77745a; padding: .8rem; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+<main>
+  <h1>九霄 · N3 隔离试玩</h1>
+  <p>真实规则与存档。叙事正文使用离线夹具。</p>
+  <button id="new" type="button">开始新存档</button>
+  <button id="export" type="button" disabled>导出卷宗</button>
+  <button id="erase" type="button" disabled>清空叙事卷宗</button>
+  <p id="location"></p>
+  <form id="turn">
+    <label for="action">行动</label><br>
+    <input id="action" autocomplete="off" maxlength="400" required>
+    <button id="send" type="submit" disabled>提交</button>
+  </form>
+  <div id="suggestions" aria-label="可选行动"></div>
+  <p id="status" role="status"></p>
+  <h2>可信结算</h2>
+  <ul id="feedback"></ul>
+  <h2>卷宗</h2>
+  <pre id="prose"></pre>
+</main>
+<script type="module" src="/play.js"></script>
+</html>

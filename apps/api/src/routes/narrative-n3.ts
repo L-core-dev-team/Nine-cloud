@@ -1,0 +1,45 @@
+import type { Hono } from 'hono';
+import type { CloudSaveRouteAuth } from './saves.js';
+import type { NarrativeN3Repository } from '../narrative-engine/n3/repository.js';
+
+export function mountNarrativeN3(app: Hono, auth: CloudSaveRouteAuth,
+  repository: Pick<NarrativeN3Repository, 'read' | 'archive' | 'invalidate'>) {
+  const path = '/api/games/:saveId/narrative/n3' as const;
+
+  app.get(`${path}/archive`, async c => {
+    const owner = await auth.resolveOwnerId(c.req.raw).catch(() => null);
+    if (!owner) return c.json({ code: 'UNAUTHENTICATED' }, 401);
+    const cursor = c.req.query('before');
+    const before = cursor === undefined ? 2147483648 : Number(cursor);
+    if (!Number.isSafeInteger(before) || before < 0 || before > 2147483648) return c.json({ code: 'INVALID_CURSOR' }, 400);
+    try {
+      const items = await repository.archive(owner, c.req.param('saveId'), before);
+      if (!items) return c.json({ code: 'NOT_FOUND' }, 404);
+      c.header('Cache-Control', 'no-store');
+      return c.json({ schemaVersion: 1, items, before: items.length === 20 ? items.at(-1)?.binding.afterRevision : null });
+    } catch { return c.json({ code: 'NARRATIVE_UNAVAILABLE' }, 503); }
+  });
+
+  app.get(`${path}/:key`, async c => {
+    const owner = await auth.resolveOwnerId(c.req.raw).catch(() => null);
+    if (!owner) return c.json({ code: 'UNAUTHENTICATED' }, 401);
+    const key = c.req.param('key');
+    if (!/^[a-f\d]{8}(-[a-f\d]{4}){3}-[a-f\d]{12}$/iu.test(key)) return c.json({ code: 'INVALID_TURN' }, 400);
+    try {
+      const result = await repository.read(owner, c.req.param('saveId'), key);
+      if (!result) return c.json({ code: 'NOT_FOUND' }, 404);
+      c.header('Cache-Control', 'no-store');
+      return c.json(result);
+    } catch { return c.json({ code: 'NARRATIVE_UNAVAILABLE' }, 503); }
+  });
+
+  app.delete(`${path}/archive`, async c => {
+    const owner = await auth.resolveOwnerId(c.req.raw).catch(() => null);
+    if (!owner) return c.json({ code: 'UNAUTHENTICATED' }, 401);
+    try {
+      if (!await repository.invalidate(owner, c.req.param('saveId'))) return c.json({ code: 'NOT_FOUND' }, 404);
+      c.header('Cache-Control', 'no-store');
+      return c.body(null, 204);
+    } catch { return c.json({ code: 'NARRATIVE_UNAVAILABLE' }, 503); }
+  });
+}

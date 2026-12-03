@@ -1,3 +1,6 @@
+import { fixtureProvider, installOfflineSchema, NarrativeN3Worker, offlinePolicy, offlineProtocol } from './narrative-engine/n3/runtime.js';
+import { NarrativeN3Repository } from './narrative-engine/n3/repository.js';
+import { createN3TurnHost } from './narrative-engine/n3/host.js';
 import { localCardOptions, verifyLocalCardSchema } from './card-import/local-runtime.js';
 import { eraseCardImports } from './card-import/host.js';
 import { ensureP1NarrativeHints } from './services/p1-narrative-hints.js';
@@ -28,6 +31,7 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
 }
 const databaseUrl = process.env.DATABASE_URL;
 if (!databaseUrl) throw new Error('DATABASE_URL is required');
+const n3Policy = offlinePolicy(process.env, hostname, databaseUrl);
 
 if(process.env.NODE_ENV==='production'&&process.env.STORY_ARCHIVE_ENABLED==='true')throw new Error('STORY_ARCHIVE_REQUIRES_SEPARATE_PRODUCTION_APPROVAL');
 const pool = new Pool({ connectionString: databaseUrl, max: 5, connectionTimeoutMillis: 3_000 });
@@ -60,7 +64,12 @@ const preparedRuntime=plugin?prepareTurnRuntime(plugin,await loadNarrativeSlots(
 const runtime=preparedRuntime&&plugin?await connectActionTextRuntime(preparedRuntime,plugin):undefined;
 const dataPolicy=process.env.NODE_ENV==='production'?loadDataPolicy(process.env.ACCOUNT_DATA_POLICY_PATH):undefined;
 const cloudRepository=process.env.NODE_ENV==='production'?new PolicyCloudSaveRepository(pool,dataPolicy):new PostgresCloudSaveRepository(pool,true);
-const turnRepository=createPostgresServerTurnRepository(pool, true,process.env.NODE_ENV==='production'?()=>dataPolicy:undefined);
+const n3Protocol = n3Policy ? offlineProtocol(process.env) : undefined;
+if (n3Policy && (!runtime || !emailAuth)) throw Error('N3_RULES_AND_AUTH_REQUIRED');
+if (n3Policy) await installOfflineSchema(pool);
+const narrativeN3 = n3Policy && n3Protocol ? new NarrativeN3Repository(pool, n3Policy, n3Protocol) : undefined;
+const n3Host = narrativeN3 && runtime ? createN3TurnHost(pool, runtime.rules, narrativeN3) : undefined;
+const turnRepository=n3Host?.repository ?? createPostgresServerTurnRepository(pool, true,process.env.NODE_ENV==='production'?()=>dataPolicy:undefined);
 const storyArchive=process.env.STORY_ARCHIVE_ENABLED==='true'?new StoryArchive(pool):undefined;
 if(storyArchive)await pool.query('SELECT narrative_text FROM story_narratives LIMIT 0');
 const narrator=runtime?.narrator;
@@ -73,7 +82,8 @@ const app = createApp({ query: sql => pool.query(sql) }, emailAuth ? {
   auth: { resolveOwnerId: async request => (await emailAuth.service.resolve(sessionToken(request)))?.ownerId || null },
 } : undefined, emailAuth, emailAuth ? {
   // No author rules are bundled: absent host plugin remains fail closed.
-  service: new ServerTurnService(turnRepository,runtime?.rules,retainedNarrator,120_000,retainedFallback),
+  service: n3Host?.service ?? new ServerTurnService(turnRepository,runtime?.rules,retainedNarrator,120_000,retainedFallback),
+  ...(narrativeN3 ? { narrativeN3 } : {}),
   readReceipt: (owner,saveId,key)=>turnRepository.getReceiptForOwner(owner,saveId,key),
   games: new AuthoritativeGameService(cloudRepository,runtime),
   ...(storyArchive?{storyArchive}:{}),
@@ -81,16 +91,26 @@ const app = createApp({ query: sql => pool.query(sql) }, emailAuth ? {
   memoryRecall: turnRepository.recallObservationPage ? { reader: turnRepository.recallObservationPage } : undefined,
 } : undefined, cards);
 
+const n3Worker = narrativeN3 ? new NarrativeN3Worker(narrativeN3, fixtureProvider) : undefined;
+let drain: Promise<number | void> | undefined;
+const n3Timer = n3Worker ? setInterval(() => {
+  if (!drain) drain = n3Worker.drain().catch(() => { console.error('N3 worker operation failed.'); })
+    .finally(() => { drain = undefined; });
+}, 100) : undefined;
+n3Timer?.unref();
 const server = serve({ fetch: app.fetch, port, hostname });
 console.log(`jiuxiao-api listening on ${hostname}:${port}`);
 for (const signal of ['SIGINT', 'SIGTERM'] as const) {
-  process.on(signal, () => server.close(() => {
-    void Promise.all([pool.end(), erasurePool?.end()]).then(
-      () => process.exit(0),
-      () => {
-        console.error('Failed to close the database pool cleanly.');
-        process.exit(1);
-      },
-    );
-  }));
+  process.on(signal, () => {
+    if (n3Timer) clearInterval(n3Timer);
+    server.close(() => {
+      void Promise.resolve(drain).then(() => Promise.all([pool.end(), erasurePool?.end()])).then(
+        () => process.exit(0),
+        () => {
+          console.error('Failed to close the database pool cleanly.');
+          process.exit(1);
+        },
+      );
+    });
+  });
 }

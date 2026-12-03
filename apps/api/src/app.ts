@@ -1,3 +1,5 @@
+import { mountNarrativeN3 } from './routes/narrative-n3.js';
+import type { NarrativeN3Repository } from './narrative-engine/n3/repository.js';
 import { mountNarrativePublications } from './routes/narrative-publications.js';
 import type { NarrativePublicationRepository } from './services/narrative-publication-repository.js';
 import { cardImportHost, type CardImportHostOptions } from './card-import/host.js';
@@ -28,7 +30,7 @@ export function createApp(database?: ReadinessDatabase, cloudSaves?: {
   service: CloudSaveService;
   auth: CloudSaveRouteAuth;
   archive?: CloudArchiveLifecycle;
-}, emailAuth?: { service: AuthSessionService; routesService?: AuthSessionService; supabaseAuth?: SupabaseAuthService | undefined; origin: string; cookieSameSite?: 'Strict' | 'None'; trustedProxyAddresses?: readonly string[]; privacyPolicyUrl?: string | null; privacyPolicyVersion?: string | null; lifecycle?: AccountLifecycle; exporter?: AccountExport; accountQuota?: AccountQuotaLimiter; emailCaptcha?: ((token: unknown, remoteIp?: string) => Promise<void>) | undefined }, turns?: ServerTurnRouteDependencies & {storyArchive?:Pick<StoryArchive,'read'>;publication?:NarrativePublicationRepository;readReceipt?:(owner:string,saveId:string,key:string)=>Promise<import('@jiuxiao/contracts').TurnReceipt|null>;games?:AuthoritativeGameService;memoryRecall?:{reader:AuthorizedRecallPageReader}|undefined}, cards?: CardImportHostOptions) {
+}, emailAuth?: { service: AuthSessionService; routesService?: AuthSessionService; supabaseAuth?: SupabaseAuthService | undefined; origin: string; cookieSameSite?: 'Strict' | 'None'; trustedProxyAddresses?: readonly string[]; privacyPolicyUrl?: string | null; privacyPolicyVersion?: string | null; lifecycle?: AccountLifecycle; exporter?: AccountExport; accountQuota?: AccountQuotaLimiter; emailCaptcha?: ((token: unknown, remoteIp?: string) => Promise<void>) | undefined }, turns?: ServerTurnRouteDependencies & {storyArchive?:Pick<StoryArchive,'read'>;publication?:NarrativePublicationRepository;narrativeN3?:Pick<NarrativeN3Repository,'read'|'archive'|'invalidate'>;readReceipt?:(owner:string,saveId:string,key:string)=>Promise<import('@jiuxiao/contracts').TurnReceipt|null>;games?:AuthoritativeGameService;memoryRecall?:{reader:AuthorizedRecallPageReader}|undefined}, cards?: CardImportHostOptions) {
   if (cards && !emailAuth) throw new Error('CARD_AUTH_REQUIRED');
   const app = new Hono();
   if (emailAuth) mountAuth(app, emailAuth.routesService ?? emailAuth.service, emailAuth.origin, emailAuth.cookieSameSite, emailAuth.trustedProxyAddresses,
@@ -60,6 +62,7 @@ export function createApp(database?: ReadinessDatabase, cloudSaves?: {
   // resolver. The production entry point supplies it only when auth is enabled.
   if (cloudSaves) mountCloudSaveRoutes(app, cloudSaves);
   if (turns) mountServerTurnRoutes(app, turns);
+  if (turns?.narrativeN3) mountNarrativeN3(app, turns.auth, turns.narrativeN3);
   if (turns?.publication) mountNarrativePublications(app,turns.auth,turns.publication);
   if (turns?.games) mountGames(app,turns.games,turns.auth,turns.service,turns.memoryRecall,turns.storyArchive,turns.readReceipt);
 

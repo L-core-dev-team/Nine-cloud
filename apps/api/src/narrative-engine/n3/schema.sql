@@ -1,0 +1,65 @@
+-- Explicitly installed only by the isolated N3 host. This is outside the production migration chain.
+CREATE SCHEMA IF NOT EXISTS narrative_n3_private;
+REVOKE ALL ON SCHEMA narrative_n3_private FROM PUBLIC;
+
+CREATE TABLE IF NOT EXISTS narrative_n3_private.epochs (
+  save_id text PRIMARY KEY REFERENCES public.game_saves(id) ON DELETE CASCADE,
+  epoch integer NOT NULL DEFAULT 0 CHECK (epoch >= 0)
+);
+CREATE TABLE IF NOT EXISTS narrative_n3_private.jobs (
+  save_id text NOT NULL,
+  request_key text NOT NULL,
+  branch_id text NOT NULL,
+  revision integer NOT NULL,
+  epoch integer NOT NULL,
+  policy text NOT NULL,
+  state text NOT NULL CHECK (state IN ('QUEUED','DISPATCH_RESERVED','IN_FLIGHT','RAW_RECEIVED',
+    'RENDER_VALIDATED','PUBLISHED','NO_NARRATIVE_REQUIRED','FACTUAL_FALLBACK','WITHHELD','STALE','CANCELLED','OUTCOME_UNKNOWN')),
+  brief jsonb,
+  binding jsonb NOT NULL,
+  feedback jsonb NOT NULL,
+  visual jsonb,
+  artifact jsonb,
+  request jsonb,
+  evidence jsonb,
+  request_sha text,
+  response_sha text,
+  attempt uuid,
+  lease_until timestamptz,
+  attempts integer NOT NULL DEFAULT 0 CHECK (attempts BETWEEN 0 AND 1),
+  dispatched_at timestamptz,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (save_id,request_key),
+  FOREIGN KEY (save_id,request_key) REFERENCES public.turn_requests(save_id,idempotency_key) ON DELETE CASCADE DEFERRABLE INITIALLY DEFERRED
+);
+ALTER TABLE narrative_n3_private.jobs ADD COLUMN IF NOT EXISTS brief_sha text;
+CREATE INDEX IF NOT EXISTS n3_jobs_work ON narrative_n3_private.jobs(policy,state,created_at)
+  WHERE state IN ('QUEUED','DISPATCH_RESERVED','IN_FLIGHT','RAW_RECEIVED');
+CREATE INDEX IF NOT EXISTS n3_jobs_history ON narrative_n3_private.jobs(save_id,branch_id,epoch,revision DESC);
+
+CREATE TABLE IF NOT EXISTS narrative_n3_private.episodes (
+  save_id text NOT NULL,
+  request_key text NOT NULL,
+  branch_id text NOT NULL,
+  epoch integer NOT NULL,
+  revision integer NOT NULL,
+  kind text NOT NULL CHECK (kind IN ('K1','K3')),
+  source_ref text NOT NULL,
+  place_id text NOT NULL,
+  actors text[] NOT NULL,
+  data jsonb NOT NULL,
+  PRIMARY KEY(save_id,branch_id,epoch,kind,source_ref),
+  FOREIGN KEY (save_id,request_key) REFERENCES narrative_n3_private.jobs(save_id,request_key) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS n3_episodes_recency ON narrative_n3_private.episodes(save_id,branch_id,epoch,kind,revision DESC);
+CREATE INDEX IF NOT EXISTS n3_episodes_place ON narrative_n3_private.episodes(save_id,branch_id,epoch,place_id,revision DESC);
+CREATE INDEX IF NOT EXISTS n3_episodes_actors ON narrative_n3_private.episodes USING gin(actors);
+
+CREATE TABLE IF NOT EXISTS narrative_n3_private.obligations (
+  save_id text NOT NULL REFERENCES narrative_n3_private.epochs(save_id) ON DELETE CASCADE,
+  branch_id text NOT NULL,
+  epoch integer NOT NULL,
+  id text NOT NULL,
+  data jsonb NOT NULL,
+  PRIMARY KEY(save_id,branch_id,epoch,id)
+);

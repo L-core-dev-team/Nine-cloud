@@ -1,0 +1,39 @@
+import { AsyncLocalStorage } from 'node:async_hooks';
+import { SaveEnvelopeSchema } from '@jiuxiao/contracts';
+import type { NarrativePresentationPort } from './types.js';
+import type { Pool } from 'pg';
+import { createPostgresServerTurnRepository } from '../../services/postgres-server-turn.js';
+import { ServerTurnService, type ServerTurnRepository, type ServerTurnResult, type ServerTurnRules } from '../../services/server-turn.js';
+import type { NarrativeN3Repository } from './repository.js';
+
+type N3Result = ServerTurnResult & { presentation?: NarrativePresentationPort | null };
+
+/** The signed rule service and transaction stay intact. The existing transaction guard
+ * installs an outbox record before the receipt INSERT, using a deferred foreign key. */
+export function createN3TurnHost(pool: Pool, rules: ServerTurnRules, narrative: NarrativeN3Repository): { repository: ServerTurnRepository; service: ServerTurnService } {
+  const scope = new AsyncLocalStorage<{ requested: boolean }>();
+  const repository = createPostgresServerTurnRepository(pool, true, undefined, async (client, commit) => {
+    const settings = scope.getStore();
+    if (!settings) throw Error('N3_TURN_SCOPE_REQUIRED');
+    const row = (await client.query('SELECT revision,snapshot FROM public.game_saves WHERE id=$1 AND owner_id=$2',
+      [commit.save.saveId, commit.ownerId])).rows[0];
+    if (row?.revision !== commit.expectedRevision) throw Error('N3_SNAPSHOT_MISMATCH');
+    const before = SaveEnvelopeSchema.parse({ ...commit.save, revision: row.revision, state: row.snapshot });
+    await narrative.seed(client, commit, { before, after: commit.save, receipt: commit.receipt, requested: settings.requested });
+  });
+
+  class N3TurnService extends ServerTurnService {
+    override async execute(owner: string, raw: unknown, requestNarrative = false, cancellation?: AbortSignal): Promise<N3Result> {
+      const result = await scope.run({ requested: requestNarrative }, () => super.execute(owner, raw, false, cancellation));
+      if (result.status !== 'accepted') return result;
+      try {
+        const view = await narrative.read(owner, result.receipt.saveId, result.receipt.idempotencyKey);
+        return { ...result, presentation: view };
+      } catch {
+        // A transient presentation read must never hide an already committed receipt.
+        return { ...result, presentation: null };
+      }
+    }
+  }
+  return { repository, service: new N3TurnService(repository, rules) };
+}

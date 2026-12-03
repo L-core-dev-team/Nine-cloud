@@ -1,0 +1,220 @@
+import { randomUUID } from 'node:crypto';
+import { writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { Pool } from 'pg';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import type { ActionIntent, TurnReceipt } from '@jiuxiao/contracts';
+import { providerAdapter } from '@jiuxiao/domain/provider-narrative';
+import { AuthoritativeGameService } from '../../services/authoritative-game.js';
+import { PostgresCloudSaveRepository } from '../../services/postgres-cloud-save-repository.js';
+import { createPostgresServerTurnRepository } from '../../services/postgres-server-turn.js';
+import { ServerTurnService } from '../../services/server-turn.js';
+import { prepareTurnRuntime } from '../../services/turn-runtime.js';
+import { createN3TurnHost } from './host.js';
+import { NarrativeN3Repository } from './repository.js';
+import { fixtureProvider, installOfflineSchema, NarrativeN3Worker } from './runtime.js';
+import { compileScene, emptyHistory } from './brief.js';
+import { makeAuthorRequest } from './draft.js';
+import { n1rPolicy, n3Policy } from './types.js';
+
+const db = process.env.N3_TEST_DATABASE_URL;
+const spec = db ? describe : describe.skip;
+
+spec('N3 actual P1 rules, PostgreSQL and asynchronous presentation', () => {
+  const pool = new Pool({ connectionString: db });
+  const owner = 'n3-test-' + randomUUID();
+  const other = 'n3-test-' + randomUUID();
+  const narrative = new NarrativeN3Repository(pool, n3Policy, 'json-prose-v1', 500);
+  let runtime: ReturnType<typeof prepareTurnRuntime>;
+  let host: ReturnType<typeof createN3TurnHost>;
+  let games: AuthoritativeGameService;
+  beforeAll(async () => {
+    const target = new URL(db!);
+    if (!['127.0.0.1', '[::1]'].includes(target.hostname) || target.pathname !== '/jiuxiao_n3_test')
+      throw Error('N3_TEST_DATABASE_REQUIRED');
+    await installOfflineSchema(pool);
+    const { loadTurnPlugin } = await import('../../../dist/services/turn-runtime.js');
+    const plugin = await loadTurnPlugin(fileURLToPath(new URL('../../../dist/services/p1-prologue-plugin.js', import.meta.url)));
+    if (!plugin) throw Error('P1_RULES_UNAVAILABLE');
+    runtime = prepareTurnRuntime(plugin);
+    host = createN3TurnHost(pool, runtime.rules, narrative);
+    games = new AuthoritativeGameService(new PostgresCloudSaveRepository(pool), runtime);
+    await pool.query('INSERT INTO auth_accounts(id,email) VALUES($1,$3),($2,$4)', [owner, other, owner + '@example.invalid', other + '@example.invalid']);
+  });
+  afterAll(() => pool.end());
+
+  async function create() {
+    const game = await games.create(owner, randomUUID(), { memoryMode: 'continue' });
+    if (game.status !== 'created') throw Error(game.status);
+    return game.save;
+  }
+  function action(saveId: string, revision: number, data: { kind: string; payload: object }) {
+    return { ...data, saveId, actorId: 'player', expectedRevision: revision, branchId: 'root', idempotencyKey: randomUUID() } as ActionIntent;
+  }
+  const text = (text: string) => ({ kind: 'free_text', payload: { text } });
+  async function execute(service: ServerTurnService, intent: ActionIntent, requested = true): Promise<TurnReceipt> {
+    const result = await service.execute(owner, intent, requested);
+    if (result.status !== 'accepted') throw Error(JSON.stringify({ status: result.status, ...(result.status === 'decision' ? { decision: result.receipt.decision } : {}) }));
+    return result.receipt;
+  }
+  async function current(id: string) {
+    const data = await games.read(owner, id);
+    if (data.status !== 'ready') throw Error('GAME_MISSING');
+    return data.save;
+  }
+
+  it('T01–T05/T09–T11/T15/T17/T18 captures real product story requests and compares N1-R with N3 on identical inputs', async () => {
+    const start = await create();
+    const native = createPostgresServerTurnRepository(pool, true);
+    const captured: object[] = [];
+    const routed = prepareTurnRuntime({
+      rules: runtime.rules, grantsForEvent: runtime.rules.grantsForEvent, policyForNpc: runtime.rules.policyForNpc,
+      initialState: runtime.initialState,
+    }, { story: { enabled: true, timeoutMs: 1000, maxOutputTokens: 2048, retries: 0, primary: providerAdapter({
+      protocol: 'openai-chat', model: 'offline-wire-capture', baseUrl: 'https://capture.invalid/v1', keyEnv: 'NARRATIVE_KEY_FIXTURE',
+    }, { NARRATIVE_KEY_FIXTURE: 'fixture-placeholder' }, async (url, init) => {
+      if (String(url) !== 'https://capture.invalid/v1/chat/completions' || typeof init?.body !== 'string') throw Error('NOT_OFFLINE');
+      const wire = JSON.parse(init.body);
+      captured.push(JSON.parse(wire.messages[0].content));
+      return Response.json({ choices: [{ finish_reason: 'stop', message: { content: '离线保真捕获。' } }],
+        usage: { completion_tokens: 8 } });
+    }) } });
+    const legacy = new ServerTurnService(native, runtime.rules, routed.narrator);
+    const turns = [
+      text('观察渡船'), text('对岑九说：这石头怎么办'),
+      { kind: 'acquire_item', payload: { itemId: 'item_bishuifu', quantity: 1 } },
+      text('去渡口作业位'), text('使用避水符在渡口作业位'), text('赶走灰羽鸦'),
+      { kind: 'move', payload: { destinationId: 'loc_luhuadu' } }, text('去望气台'),
+      { kind: 'observe', payload: { targetId: 'obstacle_rockslide', method: 'scan' } }, text('去芦花渡'),
+      { kind: 'cultivate', payload: { techniqueId: 'tech_breath_basic', minutes: 1 } },
+      { kind: 'quest', payload: { questId: 'quest_first_clearance', choiceId: 'claim_reward' } },
+    ];
+    const records: object[] = [];
+    let before = start;
+    for (const command of turns) {
+      const intent = { ...action(start.saveId, before.revision, command), actorId: start.state.playerId };
+      const receipt = await execute(legacy, intent);
+      const after = await current(start.saveId);
+      const input = { before, after, receipt, requested: true };
+      const left = compileScene(input, emptyHistory, n1rPolicy, 0);
+      const right = compileScene(input, emptyHistory, n3Policy, 0);
+      expect(right.facts).toEqual(left.facts);
+      expect(right.anchors).toEqual(left.anchors);
+      expect(right.promptBudget).toEqual(left.promptBudget);
+      expect(left.direction).toBeNull();
+      expect(captured.at(-1)).toMatchObject({ role: 'story', receipt, candidates: {} });
+      const extra = structuredClone(after);
+      extra.state.facts.n3PrivateCanary = 'ä-隐秘未来-priv';
+      expect(makeAuthorRequest(compileScene({ ...input, after: extra }, emptyHistory, n3Policy, 0), 'json-prose-v1'))
+        .toEqual(makeAuthorRequest(right, 'json-prose-v1'));
+      records.push({ before, after, receipt, actualStoryRequest: captured.at(-1), n3Facts: right.facts, n3Feedback: right.feedback });
+      if (right.facts.settlementTrace.some(item => item.kind === 'combat.resolved')) {
+        expect(right.direction?.primaryFunctions[0]).toBe('crisis');
+        expect(new Set(right.facts.settlementTrace.map(item => item.settlementId)).size).toBe(right.facts.settlementTrace.length);
+      }
+      if (right.facts.settlementTrace.some(item => item.kind === 'item.consumed')) {
+        expect(right.facts.resources).toContainEqual(expect.objectContaining({ resourceId: 'item_bishuifu', before: 1, delta: -1, after: 0 }));
+        expect(right.anchors.some(anchor => anchor.form === 'resourceBalancePhrase')).toBe(true);
+      }
+      if (command.kind === 'quest') expect(right.obligations.at(-1)?.state).toBe('RESOLVED');
+      before = after;
+    }
+    expect(captured).toHaveLength(turns.length);
+    if (process.env.N3_CAPTURE_FILE) await writeFile(process.env.N3_CAPTURE_FILE,
+      JSON.stringify({ control: 'N0-story-fidelity', upstream: 'NO_LIVE_UPSTREAM', records }, null, 2), { flag: 'wx' });
+  }, 35_000);
+
+  it('T08/T13/T14/T16 dispatches once; late older publication stays historical; validates withdrawal and crash restart', async () => {
+    const save = await create();
+    const submit = async (revision: number, word: string) => {
+      const intent = { ...action(save.saveId, revision, text(word)), actorId: save.state.playerId };
+      return { intent, receipt: await execute(host.service, intent) };
+    };
+    const initial = { ...action(save.saveId, 0, text('观察渡船')), actorId: save.state.playerId };
+    const [winner, concurrent] = await Promise.all([
+      host.service.execute(owner, initial, true), host.service.execute(owner, initial, true),
+    ]);
+    if (winner.status !== 'accepted' || concurrent.status !== 'accepted') throw Error('TURN_RACE_FAILED');
+    expect([winner.duplicate, concurrent.duplicate].sort()).toEqual([false, true]);
+    const first = { intent: initial, receipt: winner.receipt };
+    const dup = await host.service.execute(owner, first.intent, true);
+    expect(dup).toMatchObject({ status: 'accepted', duplicate: true, receipt: first.receipt });
+    const abandoned = await narrative.reserve();
+    if (!abandoned) throw Error('FIRST_RESERVATION_MISSING');
+    await pool.query("UPDATE narrative_n3_private.jobs SET lease_until=now()-interval '1 second' WHERE save_id=$1 AND request_key=$2",
+      [save.saveId, first.receipt.idempotencyKey]);
+    const lease1 = await narrative.reserve();
+    if (!lease1) throw Error('FIRST_JOB_MISSING');
+    const req1 = narrative.prepare(lease1);
+    expect(await narrative.start(abandoned, req1)).toBe(false);
+    expect(await narrative.start(lease1, req1)).toBe(true);
+    expect(await narrative.start(lease1, req1)).toBe(false);
+    const second = await submit(1, '对岑九说：这石头怎么办');
+    const lease2 = await narrative.reserve();
+    if (!lease2) throw Error('SECOND_JOB_MISSING');
+    const req2 = narrative.prepare(lease2);
+    expect(await narrative.start(lease2, req2)).toBe(true);
+    expect(await narrative.read(owner, save.saveId, second.receipt.idempotencyKey)).toMatchObject({ state: 'IN_FLIGHT', artifact: null });
+    await narrative.receive(lease2, await fixtureProvider(req2, new AbortController().signal));
+    const restarted = new NarrativeN3Repository(pool, n3Policy, 'json-prose-v1', 500);
+    expect(await restarted.finishOne()).toBe(true);
+    expect(await restarted.read(owner, save.saveId, second.receipt.idempotencyKey)).toMatchObject({
+      state: 'PUBLISHED', isCurrent: true, artifact: { source: 'offline-fixture' }, visual: { integration: 'NOT_INTEGRATED', validThroughRevision: 2 },
+    });
+    await narrative.receive(lease1, await fixtureProvider(req1, new AbortController().signal));
+    expect(await restarted.finishOne()).toBe(true);
+    expect(await restarted.read(owner, save.saveId, first.receipt.idempotencyKey)).toMatchObject({ state: 'PUBLISHED', isCurrent: false, visual: null });
+    expect(await restarted.read(other, save.saveId, first.receipt.idempotencyKey)).toBeNull();
+    const third = await submit(2, '细察渡船');
+    const leased = await restarted.reserve();
+    if (!leased) throw Error('THIRD_JOB_MISSING');
+    const req = restarted.prepare(leased);
+    expect(await restarted.start(leased, req)).toBe(true);
+    expect(await restarted.invalidate(owner, save.saveId)).toBe(true);
+    await restarted.receive(leased, await fixtureProvider(req, new AbortController().signal));
+    expect(await restarted.finishOne()).toBe(false);
+    expect(await restarted.read(owner, save.saveId, third.receipt.idempotencyKey)).toBeNull();
+    expect(await restarted.archive(owner, save.saveId, 100)).toEqual([]);
+    expect((await current(save.saveId)).revision).toBe(3);
+    const fourth = await submit(3, '对岑九说：你在等谁');
+    let callCount = 0;
+    const worker = new NarrativeN3Worker(restarted, async () => { callCount++; return new Promise(() => {}); }, 25);
+    await worker.drain();
+    await worker.drain();
+    expect(callCount).toBe(1);
+    expect(await restarted.read(owner, save.saveId, fourth.receipt.idempotencyKey)).toMatchObject({
+      state: 'OUTCOME_UNKNOWN', binding: { deletionEpoch: 1 }, artifact: { deliveryKind: 'WITHHELD' },
+    });
+  }, 15_000);
+
+  it('T12 runs 100 actual turns and bounds the working index without changing committed history', async () => {
+    const save = await create();
+    const setup = [{ kind: 'acquire_item', payload: { itemId: 'item_bishuifu', quantity: 1 } },
+      text('去渡口作业位'), text('赶走灰羽鸦')];
+    for (const [revision, step] of setup.entries()) {
+      await execute(host.service, { ...action(save.saveId, revision, step), actorId: save.state.playerId }, false);
+    }
+    for (let revision = 3; revision < 100; revision++) {
+      const command = revision % 2 === 0 ? '对岑九说：你好' : '观察渡船';
+      await execute(host.service, { ...action(save.saveId, revision, text(command)), actorId: save.state.playerId }, false);
+    }
+    const state = await current(save.saveId);
+    expect(state.revision).toBe(100);
+    const rows = (await pool.query(`SELECT count(*)::int AS rows FROM narrative_n3_private.episodes WHERE save_id=$1`, [save.saveId])).rows;
+    expect(rows[0].rows).toBeLessThan(100);
+    const latest = await narrative.archive(owner, save.saveId, 101);
+    expect(latest).toHaveLength(20);
+    expect(latest?.[0]?.binding.afterRevision).toBe(100);
+    expect(latest?.every(item => item.state === 'NO_NARRATIVE_REQUIRED')).toBe(true);
+    const obligation = (await pool.query('SELECT data FROM narrative_n3_private.obligations WHERE save_id=$1', [save.saveId])).rows[0].data;
+    expect(obligation).toMatchObject({ state: 'OPEN', id: 'quest_first_clearance' });
+    await execute(host.service, { ...action(save.saveId, 100, { kind: 'quest', payload: {
+      questId: 'quest_first_clearance', choiceId: 'claim_reward',
+    } }), actorId: save.state.playerId }, false);
+    const resolved = (await pool.query('SELECT data FROM narrative_n3_private.obligations WHERE save_id=$1', [save.saveId])).rows[0].data;
+    expect(resolved).toMatchObject({ state: 'RESOLVED', sourceRef: obligation.sourceRef });
+    const older = await narrative.archive(owner, save.saveId, latest!.at(-1)!.binding.afterRevision);
+    expect(older?.[0]?.binding.afterRevision).toBe(80);
+    expect((await pool.query('SELECT verify_turn_event_chain($1) AS ok', [save.saveId])).rows[0].ok).toBe(true);
+  }, 45_000);
+});

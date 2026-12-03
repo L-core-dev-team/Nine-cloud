@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "experiment": "JX-NARRATIVE-N3",
+  "status": "UNSIGNED_TEMPLATE_NO_CALLS",
+  "stage": null,
+  "candidateCommit": null,
+  "candidateTree": null,
+  "candidateManifestSha256": null,
+  "newTaskPacketCommitment": null,
+  "pairAndBlindRosterSha256": null,
+  "reviewRubricSha256": null,
+  "perCellBoundsSha256": null,
+  "providerEvidenceAndTariffsSha256": null,
+  "sharedLedgerOpeningSha256": null,
+  "randomizationCommitment": null,
+  "authorization": null,
+  "expiresAt": null,
+  "ownerPublicKeyPin": "1e64b860850707b7c455efa199bf23f638ccf5ee173dae76fc83dda9b376232a",
+  "approvedMaxCalls": 0,
+  "approvedMaxSpendCny": 0,
+  "signature": null
+}
