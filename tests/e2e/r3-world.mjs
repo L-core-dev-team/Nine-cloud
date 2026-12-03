@@ -4,7 +4,8 @@ import { resolve } from 'node:path';
 import { chromium } from 'playwright';
 import { captureFilm, installAudioRecorder } from './tianguang-film.mjs';
 
-const origin='http://127.0.0.1:15181';
+const origin=process.argv[3]??'http://127.0.0.1:15181';
+assert.ok(['http://127.0.0.1:15181','http://127.0.0.1:15189'].includes(origin),'R3验收只连接本机试玩或隔离验收宿主');
 const dir=resolve(process.argv[2]??'test-results/r3-world');
 await mkdir(dir,{recursive:true});
 const browser=await chromium.launch({channel:process.platform==='win32'?'msedge':undefined});
@@ -54,6 +55,10 @@ try {
   const read=scene.getByRole('button',{name:'观',exact:true});
   await read.focus();await page.keyboard.press('Enter');
   const practice=scene.getByRole('button',{name:'调息一刻'});
+  const place=await scene.locator('.tg-place').boundingBox();
+  const caption=await scene.locator('.r3-body figcaption').boundingBox();
+  assert.ok(place && caption && place.y+place.height+4<=caption.y,
+    'The place and weather inscription needs its own space above the breathing instruction');
   assert.ok(await practice.evaluate(el=>{
     const r=el.getBoundingClientRect();
     return r.left>=0 && r.right<=innerWidth && el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));

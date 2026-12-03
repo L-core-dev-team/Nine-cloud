@@ -22,10 +22,11 @@ function run(file, args, extra = {}) {
 const r3 = process.argv.includes('--r3');
 const verify = process.argv[2] === '--verify';
 const qa = verify || process.argv[2] === '--qa-host';
-const webPort = r3 ? '15181' : qa ? '15179' : '15180';
-const apiPort = r3 ? '18751' : qa ? '18749' : '18750';
-const name = r3 ? 'jx-r3-world-dev-pg' : qa ? 'jx-fidelity-qa-' + randomBytes(6).toString('hex') : 'jx-closeout-dev-pg';
-const stage = r3 ? 'r3-world-dev' : qa ? 'r2-fidelity-qa' : 'r2-closeout-dev';
+const webPort = r3 ? (qa ? '15189' : '15181') : (qa ? '15179' : '15180');
+const apiPort = r3 ? (qa ? '18759' : '18751') : (qa ? '18749' : '18750');
+const stage = r3 ? (qa ? 'r3-world-qa' : 'r3-world-dev') : (qa ? 'r2-fidelity-qa' : 'r2-closeout-dev');
+const name = qa ? 'jx-' + stage + '-' + randomBytes(6).toString('hex') :
+  (r3 ? 'jx-r3-world-dev-pg' : 'jx-closeout-dev-pg');
 const label = 'org.jiuxiao.stage';
 const exists = run('docker', ['ps', '-aq', '--filter', 'name=^/' + name + '$']);
 if (!exists) {
@@ -76,7 +77,7 @@ try {
   console.log((r3?'R3':'R2')+' local playtest: ' + origin + '/new?scene.tianguang=1');
   const exits=[once(api,'exit'),once(web,'exit')];
   if (verify) {
-    const entry = process.argv[4] === '--media' ? 'tianguang-media.mjs' : 'tianguang-journey.mjs';
+    const entry = r3 ? 'r3-world.mjs' : process.argv[4] === '--media' ? 'tianguang-media.mjs' : 'tianguang-journey.mjs';
     journey=spawn(process.execPath,['tests/e2e/'+entry,process.argv[3] || 'test-results/tianguang',origin],
       {...options,stdio:'inherit',env:{...env,PLAYWRIGHT_BROWSER_EXECUTABLE:process.env.PLAYWRIGHT_BROWSER_EXECUTABLE,
         JX_REVIEW_BASELINE:process.env.JX_REVIEW_BASELINE==='1'?'1':'0'}});

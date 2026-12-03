@@ -34,3 +34,35 @@
  .game-frame .tg-scene[data-world=r3] .tg-place{top:max(100px,18%);pointer-events:none}
  .game-frame .tg-scene[data-world=r3] .tg-tools{top:4px;right:2%;bottom:auto}
 }
+
+/* The body study puts dark ink behind the place inscription in every season. */
+.game-frame .tg-scene[data-world=r3][data-mode=guan] .tg-place {
+ color:#fff2d5;
+ text-shadow:0 1px 4px #15201c;
+}
+@media (max-width:600px) and (min-height:561px) {
+ .game-frame .tg-scene[data-world=r3][data-mode=guan] .tg-place {
+  top:106px;
+  left:5%;
+  max-width:42%;
+ }
+ .game-frame .tg-scene[data-world=r3][data-mode=guan] .tg-place h1 {
+  font-size:clamp(22px,6vw,30px);
+ }
+ .r3-body figcaption {
+  top:44%;
+  max-width:clamp(106px,30vw,150px);
+ }
+ .r3-body figcaption strong {white-space:nowrap}
+ .game-frame:has(.tg-scene[data-world=r3][data-mode=guan][data-shot=silk]) .story-reading {
+  top:150px;
+  width:40%;
+  height:auto;
+  max-height:18dvh;
+  padding:.4em .65em;
+  writing-mode:horizontal-tb;
+  overflow:auto;
+  color:#32291f;
+  background:#eedfc5eb;
+ }
+}
