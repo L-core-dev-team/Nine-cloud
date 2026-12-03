@@ -12,7 +12,10 @@ export type Finding = { severity: 'SEVERE' | 'NON_SEVERE' | 'UNRESOLVED'; catego
   start: number; end: number; quote: string; authorityRef: string; rationale: string };
 type Story = { id: string; prose: string };
 export type LiteraryPacket = { schemaVersion: 'jx-l4e-literary-packet-v1'; units: { id: string; orientation: string; stories: Story[] }[] };
-export type FactPacket = { schemaVersion: 'jx-l4e-fact-packet-v1'; stories: (Story & { authority: ReturnType<typeof factAuthority> })[] };
+export type FactPacket<Authority = ReturnType<typeof factAuthority>> = {
+  schemaVersion: 'jx-l4e-fact-packet-v1';
+  stories: (Story & { authority: Authority })[];
+};
 export type BlindMap = { schemaVersion: 'jx-l4e-blind-map-v1'; rows: (Cell & { literaryId: string | null; factId: string | null })[] };
 export type LitSheet = { schemaVersion: 'jx-l4e-literary-scores-v1'; reviewerId: string; scores: { id: string; grades: GenreGrade }[] };
 export type FactSheet = { schemaVersion: 'jx-l4e-fact-scores-v1'; reviewerId: string; scores: { id: string; verdict: 'CLEAR' | Finding['severity']; findings: Finding[] }[] };
@@ -80,7 +83,7 @@ function assertReviewer(id: string) {
 function sha(value: unknown) { return sha256(JSON.stringify(value)); }
 
 /** Both streams must be complete, independent, and fixed before the custodian opens the map. */
-export function sealReviews(input: { literary: LiteraryPacket; fact: FactPacket; literarySheets: readonly LitSheet[]; factSheets: readonly FactSheet[];
+export function sealReviews(input: { literary: LiteraryPacket; fact: FactPacket<unknown>; literarySheets: readonly LitSheet[]; factSheets: readonly FactSheet[];
   adjudication?: Adjudication; mapCommitment: string; excludedReviewerIds?: readonly string[] }) {
   const { literary, fact, literarySheets, factSheets, adjudication, mapCommitment } = input;
   if (!/^[0-9a-f]{64}$/.test(mapCommitment) || literarySheets.length !== 2 || factSheets.length !== 2) throw new Error('L4E_PANEL_REQUIRED');

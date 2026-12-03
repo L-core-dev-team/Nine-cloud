@@ -200,7 +200,8 @@ export function compileScene(input: TurnInput, history: SceneHistory, policy: Na
   const facts = { settlementTrace: projected.settlements, resources: projected.resources, gameMinute: setting.gameMinute,
     location: { before: before.state.locationId, after: after.state.locationId } };
   const continuity = selectContinuity(history, binding, setting, actors, functions, policy.enhancedRecall);
-  const visual = { schemaVersion: 1 as const, integration: 'NOT_INTEGRATED' as const, binding,
+  const scope = { worldId: 'world_jiuxiao', sceneId: setting.placeId, narrativeTaskId: binding.turnId };
+  const visual = { schemaVersion: 1 as const, integration: 'NOT_INTEGRATED' as const, binding, scope,
     placeId: setting.placeId, visibleActorIds: [...actors, ...activeTargets.map(target => target.targetId)],
     visibleAnchors: setting.visibleAnchors, actionResults: projected.settlements.filter(row => row.kind !== "UNMAPPED" && row.materiality !== "silent").map(row => row.kind + ":" + row.outcome),
     gameMinute: setting.gameMinute, validThroughRevision: binding.afterRevision };

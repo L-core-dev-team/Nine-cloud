@@ -57,9 +57,23 @@ export function GameShell({ saveId, children, archive, readingReady = true, imme
     try { const saved = Number(sessionStorage.getItem(key)); top = Number.isFinite(saved) ? Math.max(0, saved) : 0; } catch { /* Reading position is optional. */ }
     let userMoved = false;
     const interacted = () => { userMoved = true; };
-    const restore = () => { reading.scrollTop = top; };
-    const remember = () => { try { sessionStorage.setItem(key, String(reading.scrollTop)); } catch { /* Never affect the save or action draft. */ } };
-    restore();
+    reading.scrollTop = top;
+    let restoredTop = reading.scrollTop;
+    const restore = () => {
+      // Fonts can arrive before the scroll event for a real move (e.g. keyboard focus).
+      // Inspect the position itself before applying the mount-time offset again.
+      if (userMoved || Math.abs(reading.scrollTop - restoredTop) > 1) {
+        userMoved = true;
+        return;
+      }
+      reading.scrollTop = top;
+      restoredTop = reading.scrollTop;
+    };
+    const remember = () => {
+      const currentTop = reading.scrollTop;
+      if (!userMoved && currentTop === restoredTop && Math.abs(currentTop - top) > 1) return;
+      try { sessionStorage.setItem(key, String(currentTop)); } catch { /* Never affect the save or action draft. */ }
+    };
     const animation = requestAnimationFrame(restore);
     for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown']) reading.addEventListener(event, interacted, { passive: true });
     const stopSettling = settleAfterFonts(() => { if (!userMoved) restore(); });
@@ -174,4 +188,3 @@ function useNewReplyNotice(frame: RefObject<HTMLElement | null>, ready: boolean)
   }, [target]);
   return { visible: !!target, style, reveal };
 }
-

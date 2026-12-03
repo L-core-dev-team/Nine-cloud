@@ -63,6 +63,8 @@ try {
     const result = await latest();
     assert.equal(result.receipt.resultingRevision, revision);
     assert.equal(result.view.binding.afterRevision, revision);
+    assert.deepEqual(result.view.scope, { worldId: 'world_jiuxiao', sceneId: result.view.visual.placeId,
+      narrativeTaskId: result.view.binding.turnId });
     assert.equal(result.view.visual.integration, 'NOT_INTEGRATED');
     assert.equal(result.view.artifact.source, 'offline-fixture');
     assert.ok((await page.locator('#prose').textContent()).includes('离线叙事夹具'));
@@ -116,7 +118,7 @@ try {
   await page.reload();
   await page.waitForFunction(() => document.getElementById('location').textContent.endsWith('修订 8'));
   const control = await acted('对岑九说：不要去望气台', 9);
-  assert.equal(control.view.binding.narrativePolicyVersion, 'n3-policy-v1/N1-R/0000/plain-text-v1');
+  assert.equal(control.view.binding.narrativePolicyVersion, 'n3-policy-v2/N1-R/0000/plain-text-v1');
   assert.ok(control.view.factualFeedback.some(line => line.includes('拒绝')));
   assert.deepEqual(errors, []);
   if (process.env.N3_E2E_EVIDENCE_FILE) await writeFile(process.env.N3_E2E_EVIDENCE_FILE,

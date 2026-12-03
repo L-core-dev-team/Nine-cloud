@@ -29,6 +29,12 @@ describe('N3 contract boundaries', () => {
     expect(() => renderDraft({ prose: '[[F:f1]]\n[[F:f1]]' }, [frame])).toThrow('ANCHOR_DUPLICATE');
     expect(() => renderDraft({ prose: '[[F:f2]]' }, [frame])).toThrow('ANCHOR_UNKNOWN');
     expect(() => renderDraft({ prose: '假说' }, [frame])).toThrow('ANCHOR_MISSING');
+    expect(() => renderDraft({ prose: '[[X:f1]]' }, [frame])).toThrow('ANCHOR_WRONG_SCOPE');
+    const contradiction = renderDraft({ prose: '旁白断言：避水符仍有两件。\n[[F:f1]]\n纸上画着 [[旧案]]。' }, [frame]);
+    expect(contradiction.prose).toContain('旁白断言：避水符仍有两件。');
+    expect(contradiction.prose).toContain(frame.renderedText);
+    expect(contradiction.prose).toContain('[[旧案]]');
+    expect(contradiction.renderEvidence).toHaveLength(1);
   });
 
   it('T07–T08 classifies envelopes, refusals, length, unknown and blank output', () => {

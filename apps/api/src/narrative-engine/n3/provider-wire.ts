@@ -14,23 +14,26 @@ const proseSchema = {
   type: 'object', properties: { prose: { type: 'string' } }, required: ['prose'], additionalProperties: false,
 };
 
+export function makeWireRequest(profile: WireProfile, request: Parameters<DraftProvider>[0]): Envelope {
+  const protocol: DraftProtocol = profile.format === 'plain-text' ? 'plain-text-v1' : 'json-prose-v1';
+  if (request.protocol !== protocol) throw new DraftError('DRAFT_PROTOCOL_DRIFT');
+  const messages = [{ role: 'system', content: request.system }, { role: 'user', content: request.data }];
+  const structured = profile.format !== 'plain-text';
+  return profile.kind === 'responses' ? {
+    model: profile.requestedModel, input: messages, reasoning: { effort: 'none' },
+    max_output_tokens: request.maxOutputTokens, store: false, stream: false,
+    ...(structured ? { text: { format: { type: 'json_schema', name: 'n3_draft_v1', strict: true, schema: proseSchema } } } : {}),
+  } : {
+    model: profile.requestedModel, messages, thinking: { type: 'disabled' }, stream: false,
+    max_tokens: request.maxOutputTokens, temperature: profile.temperature,
+    ...(structured ? { response_format: { type: 'json_object' } } : {}),
+  };
+}
+
 /** The exchange is injected. The isolated host only uses fixtureProvider and has no vendor credentials or network client. */
 export function wireDraftProvider(profile: WireProfile, exchange: Exchange): DraftProvider {
-  const protocol: DraftProtocol = profile.format === 'plain-text' ? 'plain-text-v1' : 'json-prose-v1';
   return async (request, signal): Promise<ProviderEvidence> => {
-    if (request.protocol !== protocol) throw new DraftError('DRAFT_PROTOCOL_DRIFT');
-    const messages = [{ role: 'system', content: request.system }, { role: 'user', content: request.data }];
-    const structured = profile.format !== 'plain-text';
-    const wire = profile.kind === 'responses' ? {
-      model: profile.requestedModel, input: messages, reasoning: { effort: 'none' },
-      max_output_tokens: request.maxOutputTokens, store: false, stream: false,
-      ...(structured ? { text: { format: { type: 'json_schema', name: 'n3_draft_v1', strict: true, schema: proseSchema } } } : {}),
-    } : {
-      model: profile.requestedModel, messages, thinking: { type: 'disabled' }, stream: false,
-      max_tokens: request.maxOutputTokens, temperature: profile.temperature,
-      ...(structured ? { response_format: { type: 'json_object' } } : {}),
-    };
-    const raw = await exchange(wire, signal);
+    const raw = await exchange(makeWireRequest(profile, request), signal);
     const data = object(raw);
     if (!profile.servedModels.includes(text(data.model))) return { raw, finish: 'unknown', content: '' };
     const usage = object(data.usage);

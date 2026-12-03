@@ -108,7 +108,10 @@ function projectEvent(event: DomainEvent): SettlementDetail {
     case 'talk.occurred': {
       const outcome = enums(p.outcome, ['on_topic', 'idle', 'refuse']);
       const npc = named(p.npcId, '对方');
-      return { text: outcome === 'refuse' ? npc + '拒绝了这件事。' : '与' + npc + (outcome === 'idle' ? '闲谈。' : '交谈过。'),
+      const approached = p.topicTag === 'obstacle_rockslide' ? '向' + npc + '求助处理落石。'
+        : p.topicTag === 'player_warning' ? '提醒' + npc + '别去望气台。' : '';
+      return { text: outcome === 'refuse' ? approached + npc + '拒绝了这件事。'
+        : '与' + npc + (outcome === 'idle' ? '闲谈。' : '交谈过。'),
         function: 'relation', ...(outcome === 'refuse' ? { outcome: 'refused' } : {}), target: p.npcId };
     }
     case 'talk.topic_learned': {

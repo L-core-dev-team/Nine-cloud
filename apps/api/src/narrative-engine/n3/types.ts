@@ -130,5 +130,5 @@ export const n1rPolicy: NarrativePolicy = Object.freeze({
 export const visibilityVersion = 'p1-n3-author-view-v1';
 export const promptBudget = Object.freeze({ inputTokenUpper: 8192, outputTokenLimit: 2048 });
 export function policyVersion(policy: NarrativePolicy, protocol: DraftProtocol): string {
-  return `n3-policy-v1/${policy.id}/${[policy.characters, policy.opportunities, policy.director, policy.enhancedRecall].map(Number).join('')}/${protocol}`;
+  return `n3-policy-v2/${policy.id}/${[policy.characters, policy.opportunities, policy.director, policy.enhancedRecall].map(Number).join('')}/${protocol}`;
 }

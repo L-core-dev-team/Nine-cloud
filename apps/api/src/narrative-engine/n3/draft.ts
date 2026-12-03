@@ -47,7 +47,11 @@ export function makeAuthorRequest(brief: SceneBrief, protocol: DraftProtocol): A
       (row.placeId === null || row.placeId === brief.setting.placeId)).map(row => row.label),
     引用: brief.anchors.map(row => ({ 标记: anchorToken(row), 内容: row.renderedText, 必需: row.required })),
   };
-  const optional: object[] = [];
+  // Common recall gets the same fitting order and headroom in both arms.
+  // Only the policy determines which already-authorized memories fill these slots.
+  const optional: object[] = brief.continuity.map(row => ({
+    [row.kind === 'K1' ? '经历' : '已送达的表达片段']: row.text, 游戏时刻: row.gameMinute,
+  }));
   if (brief.direction) optional.push({
     导演: { 任务: brief.direction.primaryFunctions, 艺术侧重: brief.direction.aestheticAxes, 节奏: brief.direction.pacing },
   });
@@ -56,7 +60,6 @@ export function makeAuthorRequest(brief: SceneBrief, protocol: DraftProtocol): A
     关系: row.relationshipRefs, 语气: row.voiceCue,
   } });
   for (const row of brief.opportunities.slice(0, 3)) optional.push({ 可选机会: row.label });
-  for (const row of brief.continuity) optional.push({ [row.kind === 'K1' ? '经历' : '已送达的表达片段']: row.text, 游戏时刻: row.gameMinute });
   const selected: object[] = [];
   const encode = () => JSON.stringify({ ...mandatory, ...(selected.length ? { 补充: selected } : {}) });
   const bound = (data: string) => Buffer.byteLength(system) + Buffer.byteLength(data) + 512;
@@ -122,7 +125,7 @@ export function renderDraft(draft: DraftEnvelopeV1, anchors: readonly RenderAnch
   const renderEvidence: NarrativeArtifact['renderEvidence'][number][] = [];
   let prose = '';
   for (const line of draft.prose.split(/\r\n|\n|\r/u)) {
-    if (line.includes('[[') || line.includes(']]')) {
+    if (/\[\[\s*[A-Z]+\s*[:：]|\b[FQ]:[a-z]\d+\s*\]\]/u.test(line)) {
       const match = /^\[\[([FQ]):([a-z]\d+)\]\]$/u.exec(line.trim());
       if (!match) throw new DraftError('ANCHOR_WRONG_SCOPE');
       const anchor = permitted.get(match[2]!);

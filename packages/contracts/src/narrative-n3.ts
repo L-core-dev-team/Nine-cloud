@@ -68,9 +68,17 @@ export type NarrativeDeliveryState =
   | 'QUEUED' | 'DISPATCH_RESERVED' | 'IN_FLIGHT' | 'RAW_RECEIVED' | 'RENDER_VALIDATED' | 'PUBLISHED'
   | 'NO_NARRATIVE_REQUIRED' | 'FACTUAL_FALLBACK' | 'WITHHELD' | 'STALE' | 'CANCELLED' | 'OUTCOME_UNKNOWN';
 
+export interface NarrativeSceneScopeV1 {
+  worldId: string;
+  sceneId: string;
+  narrativeTaskId: string;
+}
+
 export interface VisualSceneIntent {
   schemaVersion: 1;
   integration: 'NOT_INTEGRATED';
+  // Prior v1 records may omit scope. Current adapters require it for callbacks.
+  scope?: NarrativeSceneScopeV1;
   binding: NarrativeTurnBinding;
   placeId: string;
   visibleActorIds: readonly string[];
@@ -82,6 +90,7 @@ export interface VisualSceneIntent {
 
 export interface NarrativePresentationPort {
   schemaVersion: 1;
+  scope?: NarrativeSceneScopeV1;
   binding: NarrativeTurnBinding;
   state: NarrativeDeliveryState;
   isCurrent: boolean;

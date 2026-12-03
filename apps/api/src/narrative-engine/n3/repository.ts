@@ -57,7 +57,9 @@ export class NarrativeN3Repository {
         validFrom: row.observedAtMinute, validUntil: null, mode: observedMode(row.memoryClass, row.channel),
         visibility: 'holder' as const, summary: '',
       }));
-      brief = compileScene(input, { ...history, knowledge: [...history.knowledge, ...liveGrants] }, this.policy, epoch, this.protocol);
+      const superseded = new Set(commit.authorizedSupersessions?.map(row => row.observationGrantId));
+      const knowledge = [...history.knowledge, ...liveGrants].filter(view => !superseded.has(view.factId));
+      brief = compileScene(input, { ...history, knowledge }, this.policy, epoch, this.protocol);
     }
     catch { failure = 'AUTHORITY_PROJECTION_UNAVAILABLE'; }
 
@@ -159,7 +161,8 @@ export class NarrativeN3Repository {
 
   private presentation(job: Job & { current_revision: number }): NarrativePresentationPort {
     const isCurrent = job.current_revision === job.revision;
-    return { schemaVersion: 1, binding: job.binding, isCurrent, state: job.state,
+    const scope = job.visual?.scope;
+    return { schemaVersion: 1, ...(scope ? { scope } : {}), binding: job.binding, isCurrent, state: job.state,
       factualFeedback: job.feedback, artifact: job.artifact, visual: isCurrent ? job.visual : null };
   }
 
@@ -187,14 +190,14 @@ export class NarrativeN3Repository {
         JOIN public.game_saves s ON s.id=j.save_id
         JOIN public.auth_accounts a ON a.id=s.owner_id AND a.closed_at IS NULL
         JOIN ${space}.epochs p ON p.save_id=j.save_id AND p.epoch=j.epoch
-        WHERE j.policy=$1 AND j.attempts=0 AND j.brief IS NOT NULL
+        WHERE j.policy=$1 AND j.attempts=0 AND j.brief IS NOT NULL AND j.binding->>'visibilityVersion'=$4
         AND (j.state='QUEUED' OR (j.state='DISPATCH_RESERVED' AND j.lease_until<=now()))
         AND s.rule_version=j.binding->>'rulesVersion' AND s.revision>=j.revision
         AND coalesce(s.canon_artifact_hash,s.canon_version)=j.binding->>'canonVersion'
         AND coalesce(s.branch_id,'root')=j.branch_id
         ORDER BY j.created_at,j.save_id,j.request_key LIMIT 1 FOR UPDATE OF j SKIP LOCKED
       ) UPDATE ${space}.jobs j SET state='DISPATCH_RESERVED',attempt=$2,lease_until=now()+($3*interval '1 millisecond')
-       FROM candidate c WHERE j.save_id=c.save_id AND j.request_key=c.request_key RETURNING j.*`, [this.version, attempt, this.leaseMs])).rows[0];
+       FROM candidate c WHERE j.save_id=c.save_id AND j.request_key=c.request_key RETURNING j.*`, [this.version, attempt, this.leaseMs, visibilityVersion])).rows[0];
       return row ?? null;
     });
   }
@@ -206,9 +209,10 @@ export class NarrativeN3Repository {
       JOIN ${space}.epochs p ON p.save_id=s.id
       WHERE j.save_id=$1 AND j.request_key=$2 AND j.attempt=$3 AND j.lease_until>now()
       AND j.state='DISPATCH_RESERVED' AND j.attempts=0 AND j.save_id=s.id AND j.epoch=p.epoch
+      AND j.policy=$7 AND j.brief_sha=$8 AND j.binding->>'visibilityVersion'=$9
       AND j.branch_id=coalesce(s.branch_id,'root') AND s.revision>=j.revision
       AND s.rule_version=j.binding->>'rulesVersion' AND coalesce(s.canon_artifact_hash,s.canon_version)=j.binding->>'canonVersion'`,
-    [...key(job),request,hashData(request),this.leaseMs]);
+    [...key(job),request,hashData(request),this.leaseMs,this.version,job.brief_sha,visibilityVersion]);
     return result.rowCount === 1;
   }
 
@@ -270,5 +274,14 @@ export class NarrativeN3Repository {
     });
   }
 
-  prepare(job: Work) { return makeAuthorRequest(job.brief, this.protocol); }
+  prepare(job: Work) {
+    if (job.brief_sha !== hashData(job.brief) || hashData(job.brief.binding) !== hashData(job.binding) ||
+        job.policy !== this.version || job.binding.narrativePolicyVersion !== this.version ||
+        job.binding.visibilityVersion !== visibilityVersion || job.binding.saveId !== job.save_id ||
+        job.binding.turnId !== job.request_key || job.binding.branchId !== job.branch_id ||
+        job.binding.afterRevision !== job.revision || job.binding.deletionEpoch !== job.epoch) {
+      throw new DraftError('EVIDENCE_OR_BINDING_DRIFT');
+    }
+    return makeAuthorRequest(job.brief, this.protocol);
+  }
 }
