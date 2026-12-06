@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-06",
+  "researchStatus": "DESIGN_ONLY_NO_OMEGA_PRODUCT_IMPLEMENTATION",
+  "implementationBase": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+  "deliveryBase": "84e9ade85748113081987a1c2fe2ac962eb15421",
+  "deliveryBranch": "docs/jx-narrative-omega-pro-final-20261206",
+  "sources": [
+    {
+      "repo": "Nine-cloud",
+      "stage": "main",
+      "sha": "684aced90726dc9366cb0f156629a992c5e756a4",
+      "objectType": "commit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/commit/684aced90726dc9366cb0f156629a992c5e756a4"
+    },
+    {
+      "repo": "Nine-cloud",
+      "stage": "research",
+      "sha": "84e9ade85748113081987a1c2fe2ac962eb15421",
+      "objectType": "commit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/commit/84e9ade85748113081987a1c2fe2ac962eb15421"
+    },
+    {
+      "repo": "Nine-cloud",
+      "stage": "research_original",
+      "sha": "c8a2e7e43701b7c1195d7ac7e9fffdd6b11c4ad3",
+      "objectType": "commit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/commit/c8a2e7e43701b7c1195d7ac7e9fffdd6b11c4ad3"
+    },
+    {
+      "repo": "Nine-cloud",
+      "stage": "L1",
+      "sha": "6241ca995e62221a256cc3601bd481178bb04b24",
+      "objectType": "commit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/commit/6241ca995e62221a256cc3601bd481178bb04b24"
+    },
+    {
+      "repo": "Nine-cloud",
+      "stage": "L3",
+      "sha": "b0694be7b86cc83622f6b0f0a189d3f03b50ecea",
+      "objectType": "commit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/commit/b0694be7b86cc83622f6b0f0a189d3f03b50ecea"
+    },
+    {
+      "repo": "Nine-cloud",
+      "stage": "L4ab1",
+      "sha": "e4e8c398d06d06ca45f2b7d05732308260a08af1",
+      "objectType": "commit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/commit/e4e8c398d06d06ca45f2b7d05732308260a08af1"
+    },
+    {
+      "repo": "Nine-cloud",
+      "stage": "L4c",
+      "sha": "7e44e3f782609a356a1ebb53759a1131be21d17a",
+      "objectType": "commit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/commit/7e44e3f782609a356a1ebb53759a1131be21d17a"
+    },
+    {
+      "repo": "Nine-cloud",
+      "stage": "L4c2",
+      "sha": "53a6e3100d8f45743bae6c0aaf2bb83b8a742877",
+      "objectType": "commit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/commit/53a6e3100d8f45743bae6c0aaf2bb83b8a742877"
+    },
+    {
+      "repo": "Nine-cloud",
+      "stage": "L4c3",
+      "sha": "164b64800a6d97fbec44dd0bfc8dc0f1b4c500c2",
+      "objectType": "commit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/commit/164b64800a6d97fbec44dd0bfc8dc0f1b4c500c2"
+    },
+    {
+      "repo": "Nine-cloud",
+      "stage": "reserve",
+      "sha": "04d6956069c35089514be6ece0f7521af655eb7f",
+      "objectType": "commit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/commit/04d6956069c35089514be6ece0f7521af655eb7f"
+    },
+    {
+      "repo": "Nine-cloud",
+      "stage": "L4d",
+      "sha": "e2fa168ccdd39bae79c7e6b23200bdef18b24e29",
+      "objectType": "commit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/commit/e2fa168ccdd39bae79c7e6b23200bdef18b24e29"
+    },
+    {
+      "repo": "Nine-cloud",
+      "stage": "L4e",
+      "sha": "920d6d1d50d563fa4327cc8192690432841259b6",
+      "objectType": "commit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/commit/920d6d1d50d563fa4327cc8192690432841259b6"
+    },
+    {
+      "repo": "Nine-cloud",
+      "stage": "N3",
+      "sha": "6ca42ab46f62ef9acac20fef79aebf63bd0b256e",
+      "objectType": "commit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/commit/6ca42ab46f62ef9acac20fef79aebf63bd0b256e"
+    },
+    {
+      "repo": "Nine-cloud",
+      "stage": "N3H_engineering",
+      "sha": "3563a9d28d19c8ec45baf85839bdbe9cf9262ea8",
+      "objectType": "commit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/commit/3563a9d28d19c8ec45baf85839bdbe9cf9262ea8"
+    },
+    {
+      "repo": "Nine-cloud",
+      "stage": "N3H",
+      "sha": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "objectType": "commit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/commit/76994714fedaaea683fc3ee64c0cb87ad6293983"
+    },
+    {
+      "repo": "Nine-cloud",
+      "stage": "R06",
+      "sha": "a90425b8307d24268b758faaa0afde974026ad2e",
+      "objectType": "commit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/commit/a90425b8307d24268b758faaa0afde974026ad2e"
+    },
+    {
+      "repo": "Nine-cloud-Yingjie",
+      "stage": "main",
+      "sha": "62f3260fc391ea10349bd792c1c77875e76665c7",
+      "objectType": "commit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud-Yingjie/commit/62f3260fc391ea10349bd792c1c77875e76665c7"
+    },
+    {
+      "repo": "Nine-cloud-Yingjie",
+      "stage": "R06",
+      "sha": "573b36eff475e481f5ca0651cde6023ae1c6bb47",
+      "objectType": "commit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud-Yingjie/commit/573b36eff475e481f5ca0651cde6023ae1c6bb47"
+    },
+    {
+      "repo": "Nine-cloud-Genesis-of-Destiny",
+      "stage": "main",
+      "sha": "05ee00f10f46a7bcb84b1da4f5f2617d645ea72e",
+      "objectType": "commit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud-Genesis-of-Destiny/commit/05ee00f10f46a7bcb84b1da4f5f2617d645ea72e"
+    },
+    {
+      "repo": "Nine-cloud-Genesis-of-Destiny",
+      "stage": "R06",
+      "sha": "2d61ba8b90693f45e4def8da0992bd78de5dd56e",
+      "objectType": "commit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud-Genesis-of-Destiny/commit/2d61ba8b90693f45e4def8da0992bd78de5dd56e"
+    }
+  ],
+  "n3hR06MergeBase": "684aced90726dc9366cb0f156629a992c5e756a4",
+  "originalResearchIsAncestor": true,
+  "prsRead": [
+    {
+      "number": 129,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "b0694be7b86cc83622f6b0f0a189d3f03b50ecea"
+    },
+    {
+      "number": 135,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "04d6956069c35089514be6ece0f7521af655eb7f"
+    },
+    {
+      "number": 137,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "e4e8c398d06d06ca45f2b7d05732308260a08af1"
+    },
+    {
+      "number": 142,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "e2fa168ccdd39bae79c7e6b23200bdef18b24e29"
+    }
+  ],
+  "authorization": {
+    "researchBranchPush": true,
+    "createPR": false,
+    "mergeMain": false,
+    "deploy": false,
+    "newPaidGeneration": false,
+    "implementationMaxAiSubagents": 0
+  }
+}

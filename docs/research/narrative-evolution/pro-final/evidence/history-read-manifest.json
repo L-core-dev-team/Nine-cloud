@@ -1,0 +1,761 @@
+{
+  "researcher": "history_review",
+  "status": "read-only research auxiliary",
+  "not_claimed": [
+    "all repository files read",
+    "private experiment rows recomputed",
+    "historical test suite rerun",
+    "old source reachable in N3-H product",
+    "all original literary reserve works independently read"
+  ],
+  "copied_files": 33,
+  "entries": [
+    {
+      "stage": "L3",
+      "commit": "b0694be7b86cc83622f6b0f0a189d3f03b50ecea",
+      "path": "apps/api/src/narrative-literary/adapter.ts",
+      "original_sha256": "5403ffdf0e9ed47ad041b2d509058207b7c8ae4e839765e70b99bf2a73965d9d",
+      "normalized_equal": true,
+      "lines": 33,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          33
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "none; historical source probes only where explicitly named"
+    },
+    {
+      "stage": "L3",
+      "commit": "b0694be7b86cc83622f6b0f0a189d3f03b50ecea",
+      "path": "apps/api/src/narrative-literary/continuity.ts",
+      "original_sha256": "db5b1df5de053ae93b0ad5e91c5cf16c8c21d50abcbdb9f105c8e67facd1bebc",
+      "normalized_equal": true,
+      "lines": 35,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          35
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "none; historical source probes only where explicitly named"
+    },
+    {
+      "stage": "L3",
+      "commit": "b0694be7b86cc83622f6b0f0a189d3f03b50ecea",
+      "path": "apps/api/src/narrative-literary/guide.ts",
+      "original_sha256": "768cb566c545397cff2f6b3c0ae1639c9bb3bb51b2fd06f7f3f8b7b9fcf1052b",
+      "normalized_equal": true,
+      "lines": 53,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          53
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "zero-network original-function probe: mixed talk+consume scene selection"
+    },
+    {
+      "stage": "L3",
+      "commit": "b0694be7b86cc83622f6b0f0a189d3f03b50ecea",
+      "path": "docs/research/jx-narrative-literary-v2/L3D-EXTENDED-SYNTHESIS.md",
+      "original_sha256": "72a447f64ee1041b78a957a16c31fdd6c01b9a3a536e382c36a20efe8e4ed470",
+      "normalized_equal": true,
+      "lines": 119,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          119
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "none; historical source probes only where explicitly named"
+    },
+    {
+      "stage": "L3",
+      "commit": "b0694be7b86cc83622f6b0f0a189d3f03b50ecea",
+      "path": "docs/research/jx-narrative-literary-v2/L3D-FACT-REVIEW.md",
+      "original_sha256": "55c945ac9fca1a089b6e8bac7a2251ae19dfc81fa37943b2b74a993b5b99a446",
+      "normalized_equal": true,
+      "lines": 83,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          83
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "none; historical source probes only where explicitly named"
+    },
+    {
+      "stage": "L3",
+      "commit": "b0694be7b86cc83622f6b0f0a189d3f03b50ecea",
+      "path": "docs/research/jx-narrative-literary-v2/L3D-L4-HANDOFF.md",
+      "original_sha256": "5025cf1ce1eef1fa56248247f44581b04ddd7c3767b89d460deb8fdefe3ace8a",
+      "normalized_equal": true,
+      "lines": 546,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          546
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "none; historical source probes only where explicitly named"
+    },
+    {
+      "stage": "L4",
+      "commit": "e4e8c398d06d06ca45f2b7d05732308260a08af1",
+      "path": "apps/api/src/narrative-engine/engine.ts",
+      "original_sha256": "7f528810fe73b5331f5a74f5511c4784534730a8d754e661fb7e572ce5a2979e",
+      "normalized_equal": true,
+      "lines": 239,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          239
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "none; historical source probes only where explicitly named"
+    },
+    {
+      "stage": "L4",
+      "commit": "e4e8c398d06d06ca45f2b7d05732308260a08af1",
+      "path": "apps/api/src/narrative-engine/memory.ts",
+      "original_sha256": "12265003facda7954d77e64f0eb8828330eb0fd34064cfade28defd214beefba",
+      "normalized_equal": true,
+      "lines": 226,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          226
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "zero-network original-function probe: duplicate payload, rollback, rejected partial commit"
+    },
+    {
+      "stage": "L4",
+      "commit": "e4e8c398d06d06ca45f2b7d05732308260a08af1",
+      "path": "apps/api/src/narrative-engine/project.ts",
+      "original_sha256": "2ca021171cfe6efe5f7ffd762616ed9a1e98d887380b25b7b6b79a33818e4424",
+      "normalized_equal": true,
+      "lines": 184,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          184
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "none; historical source probes only where explicitly named"
+    },
+    {
+      "stage": "L4",
+      "commit": "e4e8c398d06d06ca45f2b7d05732308260a08af1",
+      "path": "apps/api/src/narrative-engine/store.ts",
+      "original_sha256": "61aa36f9791110cd4ee594470fef2a0f3adbb505a85e5ec757c4f47e22ce4e43",
+      "normalized_equal": true,
+      "lines": 73,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          73
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "none; historical source probes only where explicitly named"
+    },
+    {
+      "stage": "L4",
+      "commit": "e4e8c398d06d06ca45f2b7d05732308260a08af1",
+      "path": "apps/api/src/narrative-engine/validate.ts",
+      "original_sha256": "99306b1098edb6b96f8399e6b51469ea56b22300885add932dca612e7a1619d7",
+      "normalized_equal": true,
+      "lines": 363,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          363
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "none; historical source probes only where explicitly named"
+    },
+    {
+      "stage": "L4",
+      "commit": "e4e8c398d06d06ca45f2b7d05732308260a08af1",
+      "path": "apps/api/src/narrative-engine/visibility.ts",
+      "original_sha256": "ca284fac0083f56ebadf6182c7bfbec650e358b0b246e162b9ce05929a518201",
+      "normalized_equal": true,
+      "lines": 82,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          82
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "none; historical source probes only where explicitly named"
+    },
+    {
+      "stage": "L4c",
+      "commit": "7e44e3f782609a356a1ebb53759a1131be21d17a",
+      "path": "apps/api/src/narrative-engine/literary-director.ts",
+      "original_sha256": "8d4ca0b2c394020e07b0f025fa0e751585b62b03c14a99ff67eb9196b0c53a05",
+      "normalized_equal": true,
+      "lines": 265,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          265
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "zero-network original-function probe: event-cap loss after agenda status advance"
+    },
+    {
+      "stage": "L4c",
+      "commit": "7e44e3f782609a356a1ebb53759a1131be21d17a",
+      "path": "docs/research/jx-narrative-l4c/L4C-CHARACTERS.md",
+      "original_sha256": "a6a78ac0ae9a7e5580ceba871aea05dd87289ddcab66fbe840e4e3742cc1ac0f",
+      "normalized_equal": true,
+      "lines": 95,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          95
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "none; historical source probes only where explicitly named"
+    },
+    {
+      "stage": "L4c",
+      "commit": "7e44e3f782609a356a1ebb53759a1131be21d17a",
+      "path": "docs/research/jx-narrative-l4c/L4C-REPORT.md",
+      "original_sha256": "ae502a967d021cf079ec3b0128f266f51c29a93664f9d3a1beba786f80146a3f",
+      "normalized_equal": true,
+      "lines": 83,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          83
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "none; historical source probes only where explicitly named"
+    },
+    {
+      "stage": "L4c",
+      "commit": "7e44e3f782609a356a1ebb53759a1131be21d17a",
+      "path": "docs/research/jx-narrative-l4c/works/04-鞋样子.md",
+      "original_sha256": "361cfe32d76086b341186475c96740cc7d23b1abb25053c52872318519cfe9db",
+      "normalized_equal": true,
+      "lines": 193,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          193
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "none; historical source probes only where explicitly named"
+    },
+    {
+      "stage": "L4c3",
+      "commit": "164b64800a6d97fbec44dd0bfc8dc0f1b4c500c2",
+      "path": "apps/api/src/narrative-engine/engine.ts",
+      "original_sha256": "4ee3bba4e250a425050314c105602977e87d9415a2e53ac166edcb2eea5c780b",
+      "normalized_equal": true,
+      "lines": 310,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          310
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "none; historical source probes only where explicitly named"
+    },
+    {
+      "stage": "L4c3",
+      "commit": "164b64800a6d97fbec44dd0bfc8dc0f1b4c500c2",
+      "path": "apps/api/src/narrative-engine/l4c3-audit.ts",
+      "original_sha256": "b587f06debb28be67009d6f57e05b15456ef8d4fed607a421fa9adfedcce73f6",
+      "normalized_equal": true,
+      "lines": 216,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          216
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "none; historical source probes only where explicitly named"
+    },
+    {
+      "stage": "L4c3",
+      "commit": "164b64800a6d97fbec44dd0bfc8dc0f1b4c500c2",
+      "path": "apps/api/src/narrative-engine/l4c3-literary-system.ts",
+      "original_sha256": "33b9410ed54b9e13e726f11431a1de7395e9ca34e85a9423614d3b4862c065e6",
+      "normalized_equal": true,
+      "lines": 485,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          485
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "none; historical source probes only where explicitly named"
+    },
+    {
+      "stage": "L4c3",
+      "commit": "164b64800a6d97fbec44dd0bfc8dc0f1b4c500c2",
+      "path": "apps/api/src/narrative-engine/memory.ts",
+      "original_sha256": "21392b4ac38490320c6844e2b639b398e911f6432c24e2ea49682d5487445a9f",
+      "normalized_equal": true,
+      "lines": 350,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          350
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "none; historical source probes only where explicitly named"
+    },
+    {
+      "stage": "L4c3",
+      "commit": "164b64800a6d97fbec44dd0bfc8dc0f1b4c500c2",
+      "path": "docs/research/jx-narrative-l4c-integration/L4C3-INHERITANCE-LEDGER.md",
+      "original_sha256": "27b60acf69da7477992be08613a227967f9dd4364aa5b2b7aa390891d3bf296f",
+      "normalized_equal": true,
+      "lines": 217,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          217
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "none; historical source probes only where explicitly named"
+    },
+    {
+      "stage": "L4c3",
+      "commit": "164b64800a6d97fbec44dd0bfc8dc0f1b4c500c2",
+      "path": "docs/research/jx-narrative-l4c-integration/L4C3-VALIDATION.md",
+      "original_sha256": "fc2dc95d25d1f157cdece53be89b018a708980318b0467b4cb7de1357078edb8",
+      "normalized_equal": true,
+      "lines": 106,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          106
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "none; historical source probes only where explicitly named"
+    },
+    {
+      "stage": "L4d",
+      "commit": "e2fa168ccdd39bae79c7e6b23200bdef18b24e29",
+      "path": "apps/api/src/narrative-engine/r2-semantic.ts",
+      "original_sha256": "0c0154603dae01b15431e0ba880455a1806671db2d1f2e77f8bcc288bd830192",
+      "normalized_equal": true,
+      "lines": 868,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          868
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "zero-network original-function probe: resource consumption incorrectly compiled as payment"
+    },
+    {
+      "stage": "L4d",
+      "commit": "e2fa168ccdd39bae79c7e6b23200bdef18b24e29",
+      "path": "apps/api/src/narrative-engine/semantic.ts",
+      "original_sha256": "2deb9d78336b5a3ae9e135024c915aac3200047dc12c1c0a748ee2bac886523d",
+      "normalized_equal": true,
+      "lines": 468,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          468
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "none; historical source probes only where explicitly named"
+    },
+    {
+      "stage": "L4d",
+      "commit": "e2fa168ccdd39bae79c7e6b23200bdef18b24e29",
+      "path": "docs/research/jx-narrative-l4d/L4D7-R2-ROOT-CAUSE.md",
+      "original_sha256": "d9fd04e41fe59a3c8801295d66d8e811ca923b22262b767bb8bbd2c9364fa20f",
+      "normalized_equal": true,
+      "lines": 112,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          112
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "none; historical source probes only where explicitly named"
+    },
+    {
+      "stage": "L4d",
+      "commit": "e2fa168ccdd39bae79c7e6b23200bdef18b24e29",
+      "path": "docs/research/jx-narrative-l4d/L4D7-R2-TECHNICAL-ROUTES.md",
+      "original_sha256": "05479557959eb62f8c1346563c8265b42a6f51fe139d84343d9d30360c0c589b",
+      "normalized_equal": true,
+      "lines": 144,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          144
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "none; historical source probes only where explicitly named"
+    },
+    {
+      "stage": "L4e",
+      "commit": "920d6d1d50d563fa4327cc8192690432841259b6",
+      "path": "apps/api/src/narrative-engine/engine.ts",
+      "original_sha256": "288198a1a21bc5c70744919ba97c526e065c165d7e47c07e8b8e0ae612c25a01",
+      "normalized_equal": true,
+      "lines": 370,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          370
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "none; historical source probes only where explicitly named"
+    },
+    {
+      "stage": "L4e",
+      "commit": "920d6d1d50d563fa4327cc8192690432841259b6",
+      "path": "apps/api/src/narrative-engine/experiment/l4e-pilot.ts",
+      "original_sha256": "c830032cb95ab78a7e0b30cd1329e877a9bdbd327fc2c985b392da50aa9765e6",
+      "normalized_equal": true,
+      "lines": 223,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          223
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "none; historical source probes only where explicitly named"
+    },
+    {
+      "stage": "L4e",
+      "commit": "920d6d1d50d563fa4327cc8192690432841259b6",
+      "path": "apps/api/src/narrative-engine/experiment/l4e.ts",
+      "original_sha256": "bee9e57c756d92e6d15f78ae28e649f51da7d343302a9307fd8b3301a2a244df",
+      "normalized_equal": true,
+      "lines": 208,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          208
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "none; historical source probes only where explicitly named"
+    },
+    {
+      "stage": "L4e",
+      "commit": "920d6d1d50d563fa4327cc8192690432841259b6",
+      "path": "apps/api/src/narrative-engine/prompt.ts",
+      "original_sha256": "66a4a5d7057651a98351eaaf9a2c143d0bc29a8f71f74f7e442c7f990355a911",
+      "normalized_equal": true,
+      "lines": 164,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          164
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "none; historical source probes only where explicitly named"
+    },
+    {
+      "stage": "L4e",
+      "commit": "920d6d1d50d563fa4327cc8192690432841259b6",
+      "path": "docs/research/jx-narrative-l4e/L4E-PREREG-v0.1.md",
+      "original_sha256": "782868cbfd71ac384f34dcb9f72e0e8d8eb6c9e0aa43b7d640fee56927cfa58f",
+      "normalized_equal": true,
+      "lines": 69,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          69
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "none; historical source probes only where explicitly named"
+    },
+    {
+      "stage": "L4e",
+      "commit": "920d6d1d50d563fa4327cc8192690432841259b6",
+      "path": "docs/research/jx-narrative-l4e/L4E1-PHASE-AMENDMENT.md",
+      "original_sha256": "fa831f504e43b7ade0129c8e3e421151ac034c4b001cb7d11a89e87caa0f7fa1",
+      "normalized_equal": true,
+      "lines": 30,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          30
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "none; historical source probes only where explicitly named"
+    },
+    {
+      "stage": "L4e",
+      "commit": "920d6d1d50d563fa4327cc8192690432841259b6",
+      "path": "docs/research/jx-narrative-l4e/README.md",
+      "original_sha256": "9b59edfc8b49f48a6578c0c318c2b70f30965c6039d8c4d183ec64440c7d8866",
+      "normalized_equal": true,
+      "lines": 62,
+      "access": "git object / materialized snapshot",
+      "read_coverage": "full_text_viewed",
+      "read_ranges": [
+        [
+          1,
+          62
+        ]
+      ],
+      "analysis_depth": "targeted mechanism analysis; not a complete repository audit",
+      "tests_this_turn": "none; historical source probes only where explicitly named"
+    },
+    {
+      "commit": "6241ca995e62221a256cc3601bd481178bb04b24",
+      "path": "docs/research/jx-narrative-literary-v1/README.md",
+      "access": "git show or fixed-SHA connector copy",
+      "read_coverage": "full_text_viewed",
+      "analysis_depth": "targeted history/mechanism analysis; not complete repository audit",
+      "tests_this_turn": "none"
+    },
+    {
+      "commit": "6241ca995e62221a256cc3601bd481178bb04b24",
+      "path": "docs/research/jx-narrative-literary-v1/literary-guide-v1.md",
+      "access": "git show or fixed-SHA connector copy",
+      "read_coverage": "full_text_viewed",
+      "analysis_depth": "targeted history/mechanism analysis; not complete repository audit",
+      "tests_this_turn": "none"
+    },
+    {
+      "commit": "6241ca995e62221a256cc3601bd481178bb04b24",
+      "path": "docs/research/jx-narrative-literary-v1/evaluation-protocol.md",
+      "access": "git show or fixed-SHA connector copy",
+      "read_coverage": "full_text_viewed",
+      "analysis_depth": "targeted history/mechanism analysis; not complete repository audit",
+      "tests_this_turn": "none"
+    },
+    {
+      "commit": "b0694be7b86cc83622f6b0f0a189d3f03b50ecea",
+      "path": "docs/research/jx-narrative-literary-v2/generation-audit.md",
+      "access": "git show or fixed-SHA connector copy",
+      "read_coverage": "full_text_viewed",
+      "analysis_depth": "targeted history/mechanism analysis; not complete repository audit",
+      "tests_this_turn": "none"
+    },
+    {
+      "commit": "b0694be7b86cc83622f6b0f0a189d3f03b50ecea",
+      "path": "docs/research/jx-narrative-literary-v2/L2-L3A-REPORT.md",
+      "access": "git show or fixed-SHA connector copy",
+      "read_coverage": "targeted_sections_viewed:1-125",
+      "analysis_depth": "targeted history/mechanism analysis; not complete repository audit",
+      "tests_this_turn": "none"
+    },
+    {
+      "commit": "b0694be7b86cc83622f6b0f0a189d3f03b50ecea",
+      "path": "docs/research/jx-narrative-literary-v2/CONCLUSION.md",
+      "access": "git show or fixed-SHA connector copy",
+      "read_coverage": "full_text_viewed",
+      "analysis_depth": "targeted history/mechanism analysis; not complete repository audit",
+      "tests_this_turn": "none"
+    },
+    {
+      "commit": "b0694be7b86cc83622f6b0f0a189d3f03b50ecea",
+      "path": "docs/research/jx-narrative-literary-v2/runtime-guidance.md",
+      "access": "git show or fixed-SHA connector copy",
+      "read_coverage": "targeted_scene_mapping_review",
+      "analysis_depth": "targeted history/mechanism analysis; not complete repository audit",
+      "tests_this_turn": "none"
+    },
+    {
+      "commit": "53a6e3100d8f45743bae6c0aaf2bb83b8a742877",
+      "path": "apps/api/src/narrative-engine/l4c2-director-enhancements.ts",
+      "access": "git show or fixed-SHA connector copy",
+      "read_coverage": "full_text_viewed",
+      "analysis_depth": "targeted history/mechanism analysis; not complete repository audit",
+      "tests_this_turn": "none"
+    },
+    {
+      "commit": "164b64800a6d97fbec44dd0bfc8dc0f1b4c500c2",
+      "path": "apps/api/src/narrative-engine/literary-director.ts",
+      "access": "git show or fixed-SHA connector copy",
+      "read_coverage": "full_text_viewed",
+      "analysis_depth": "targeted history/mechanism analysis; not complete repository audit",
+      "tests_this_turn": "none"
+    },
+    {
+      "commit": "04d6956069c35089514be6ece0f7521af655eb7f",
+      "path": "docs/research/jx-narrative-original-reserve/METHODS.md",
+      "access": "git show or fixed-SHA connector copy",
+      "read_coverage": "full_text_viewed",
+      "analysis_depth": "targeted history/mechanism analysis; not complete repository audit",
+      "tests_this_turn": "none"
+    },
+    {
+      "commit": "04d6956069c35089514be6ece0f7521af655eb7f",
+      "path": "docs/research/jx-narrative-original-reserve/VERIFICATION.md",
+      "access": "git show or fixed-SHA connector copy",
+      "read_coverage": "full_text_viewed",
+      "analysis_depth": "targeted history/mechanism analysis; not complete repository audit",
+      "tests_this_turn": "none"
+    },
+    {
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "apps/api/src/narrative-engine/memory.ts",
+      "access": "git show or fixed-SHA connector copy",
+      "read_coverage": "targeted_sections_viewed:90-140",
+      "analysis_depth": "targeted history/mechanism analysis; not complete repository audit",
+      "tests_this_turn": "none"
+    },
+    {
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "apps/api/src/narrative-engine/literary-director.ts",
+      "access": "git show or fixed-SHA connector copy",
+      "read_coverage": "targeted_sections_viewed:300-325",
+      "analysis_depth": "targeted history/mechanism analysis; not complete repository audit",
+      "tests_this_turn": "none"
+    },
+    {
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "apps/api/src/narrative-engine/adapter.ts",
+      "access": "git show or fixed-SHA connector copy",
+      "read_coverage": "targeted_sections_viewed:1-150",
+      "analysis_depth": "targeted history/mechanism analysis; not complete repository audit",
+      "tests_this_turn": "none"
+    },
+    {
+      "commit": "84e9ade85748113081987a1c2fe2ac962eb15421",
+      "path": "docs/research/narrative-evolution/HISTORICAL-CODE-INDEX.md",
+      "access": "git show or fixed-SHA connector copy",
+      "read_coverage": "full_text_viewed",
+      "analysis_depth": "targeted history/mechanism analysis; not complete repository audit",
+      "tests_this_turn": "none"
+    },
+    {
+      "commit": "84e9ade85748113081987a1c2fe2ac962eb15421",
+      "path": "docs/research/narrative-evolution/STAGE-ARCHITECTURE-INDEX.md",
+      "access": "git show or fixed-SHA connector copy",
+      "read_coverage": "full_text_viewed",
+      "analysis_depth": "targeted history/mechanism analysis; not complete repository audit",
+      "tests_this_turn": "none"
+    },
+    {
+      "commit": "84e9ade85748113081987a1c2fe2ac962eb15421",
+      "path": "docs/research/narrative-evolution/L4E1-PILOT-SUMMARY.md",
+      "access": "git show or fixed-SHA connector copy",
+      "read_coverage": "full_text_viewed",
+      "analysis_depth": "targeted history/mechanism analysis; not complete repository audit",
+      "tests_this_turn": "none"
+    },
+    {
+      "commit": "84e9ade85748113081987a1c2fe2ac962eb15421",
+      "path": "docs/research/narrative-evolution/CROSS-GENERATION-ANALYSIS.md",
+      "access": "git show or fixed-SHA connector copy",
+      "read_coverage": "full_text_viewed",
+      "analysis_depth": "targeted history/mechanism analysis; not complete repository audit",
+      "tests_this_turn": "none"
+    },
+    {
+      "commit": "84e9ade85748113081987a1c2fe2ac962eb15421",
+      "path": "docs/research/narrative-evolution/MODULE-INHERITANCE-MATRIX.md",
+      "access": "git show or fixed-SHA connector copy",
+      "read_coverage": "full_text_viewed",
+      "analysis_depth": "targeted history/mechanism analysis; not complete repository audit",
+      "tests_this_turn": "none"
+    }
+  ],
+  "scope_note": "Research auxiliary read log preserved; no claim that all repository files or private experiment originals were read."
+}

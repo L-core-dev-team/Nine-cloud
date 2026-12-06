@@ -1,0 +1,844 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-06",
+  "purpose": "Integrity and location of inspected core sources and pinned citations, not test pass evidence. Historical granular coverage is separate.",
+  "entries": [
+    {
+      "repo": "Nine-cloud",
+      "commit": "6241ca995e62221a256cc3601bd481178bb04b24",
+      "path": "docs/research/jx-narrative-literary-v1/evaluation-protocol.md",
+      "sha256": "3790c8c3a77ce60b76b82d4362baf951ee1cda6f851b57da2a182494036c03b5",
+      "bytes": 5757,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/6241ca995e62221a256cc3601bd481178bb04b24/docs/research/jx-narrative-literary-v1/evaluation-protocol.md"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "6241ca995e62221a256cc3601bd481178bb04b24",
+      "path": "docs/research/jx-narrative-literary-v1/literary-guide-v1.md",
+      "sha256": "d65b248bcbe9392e1e79c255fbb93d212a56acc06b2c704298c9c092d13b30ba",
+      "bytes": 4073,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/6241ca995e62221a256cc3601bd481178bb04b24/docs/research/jx-narrative-literary-v1/literary-guide-v1.md"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "6ca42ab46f62ef9acac20fef79aebf63bd0b256e",
+      "path": "apps/api/src/narrative-engine/n3/brief.ts",
+      "sha256": "59cbeae6b4078b1824f343fa94357bff6859eeeeef4beb919ca15caede620f23",
+      "bytes": 15725,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/6ca42ab46f62ef9acac20fef79aebf63bd0b256e/apps/api/src/narrative-engine/n3/brief.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "6ca42ab46f62ef9acac20fef79aebf63bd0b256e",
+      "path": "apps/api/src/narrative-engine/n3/draft.ts",
+      "sha256": "dc29be5069f7461638859cde5ce4ed929e906766c0c5ae3a00aaf267b11550ff",
+      "bytes": 8832,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/6ca42ab46f62ef9acac20fef79aebf63bd0b256e/apps/api/src/narrative-engine/n3/draft.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "6ca42ab46f62ef9acac20fef79aebf63bd0b256e",
+      "path": "apps/api/src/narrative-engine/n3/host.ts",
+      "sha256": "fb276420d84788bbaa3e887596eba7e56b316e4059aa5d575840d71eb0c0fef1",
+      "bytes": 2481,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/6ca42ab46f62ef9acac20fef79aebf63bd0b256e/apps/api/src/narrative-engine/n3/host.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "6ca42ab46f62ef9acac20fef79aebf63bd0b256e",
+      "path": "apps/api/src/narrative-engine/n3/repository.ts",
+      "sha256": "e2c54c0cc6f6fad9cd5b69a3d7c80707115677b143090e71fbf641a6ddb7d506",
+      "bytes": 19062,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/6ca42ab46f62ef9acac20fef79aebf63bd0b256e/apps/api/src/narrative-engine/n3/repository.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "6ca42ab46f62ef9acac20fef79aebf63bd0b256e",
+      "path": "apps/api/src/narrative-engine/n3/runtime.ts",
+      "sha256": "ac31725b2fbe19dbe289bd3097fd5dfa6faa85a6dafc56fb4b0f24e61b48b37e",
+      "bytes": 4265,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/6ca42ab46f62ef9acac20fef79aebf63bd0b256e/apps/api/src/narrative-engine/n3/runtime.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "6ca42ab46f62ef9acac20fef79aebf63bd0b256e",
+      "path": "apps/api/src/narrative-engine/n3/schema.sql",
+      "sha256": "4a88552a59e7b153965cd34c6473bbccc12119e2ccfe7d1479519f621fb0e1ee",
+      "bytes": 2920,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/6ca42ab46f62ef9acac20fef79aebf63bd0b256e/apps/api/src/narrative-engine/n3/schema.sql"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "6ca42ab46f62ef9acac20fef79aebf63bd0b256e",
+      "path": "apps/api/src/narrative-engine/n3/settlement.ts",
+      "sha256": "8f2fc643d9190f66c9d5628b6f5d060d0f0349ed104d82c7f631439b92220adf",
+      "bytes": 11688,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/6ca42ab46f62ef9acac20fef79aebf63bd0b256e/apps/api/src/narrative-engine/n3/settlement.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "6ca42ab46f62ef9acac20fef79aebf63bd0b256e",
+      "path": "apps/api/src/narrative-engine/n3/types.ts",
+      "sha256": "1e077db1263cbe595158ad1ae5915f8a02944b4b69a416da5cc44a50ba94fc43",
+      "bytes": 4505,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/6ca42ab46f62ef9acac20fef79aebf63bd0b256e/apps/api/src/narrative-engine/n3/types.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "apps/api/scripts/narrative-engine/n3h-run.mjs",
+      "sha256": "958ee996290fb4b2447e090dd59c77bfb478c351df3508bb670de4127970b481",
+      "bytes": 16106,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/apps/api/scripts/narrative-engine/n3h-run.mjs"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "apps/api/src/narrative-engine/n3/brief.ts",
+      "sha256": "76b30545c5140d61054c2b9b9fb5221033969acdff39c09c58ffef6d0f997892",
+      "bytes": 20066,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/apps/api/src/narrative-engine/n3/brief.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "apps/api/src/narrative-engine/n3/draft.ts",
+      "sha256": "0cbab3825dfd304bf0a681f42f724dbaafd46e70ef4a0459846deb291fdc7993",
+      "bytes": 11241,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/apps/api/src/narrative-engine/n3/draft.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "apps/api/src/narrative-engine/n3/extension-contract.ts",
+      "sha256": "0a25d84a02bac0999283e0fe63e950a90afa8b9cb789b6fc60c4aefff227c3ff",
+      "bytes": 3348,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/apps/api/src/narrative-engine/n3/extension-contract.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "apps/api/src/narrative-engine/n3/host.ts",
+      "sha256": "a5a65614e1a7a2cdf1b97514f512aeb1489ab3e02a47269b1d6be1c08921dd3e",
+      "bytes": 3144,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/apps/api/src/narrative-engine/n3/host.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "apps/api/src/narrative-engine/n3/provider-wire.ts",
+      "sha256": "1fce92cb354f0e0a831292a78f2afbd6bf0e0eba9009b5af269fa3409f7dd786",
+      "bytes": 5087,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/apps/api/src/narrative-engine/n3/provider-wire.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "apps/api/src/narrative-engine/n3/repository.ts",
+      "sha256": "92ed8e097ac097ae3947966ff6590ba722c615e9e1e9303f26389d3a6d45b021",
+      "bytes": 24649,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/apps/api/src/narrative-engine/n3/repository.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "apps/api/src/narrative-engine/n3/runtime.ts",
+      "sha256": "416014d45d9abcf3dfc25e132cbd30821e1ed72d085d2eba7f21915e671916b1",
+      "bytes": 6939,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/apps/api/src/narrative-engine/n3/runtime.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "apps/api/src/narrative-engine/n3/schema.sql",
+      "sha256": "ac22812b0c0efa4aed0a843e1ca47fef8cedf9fcb167df1a6076cc1e3fedfd10",
+      "bytes": 4607,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/apps/api/src/narrative-engine/n3/schema.sql"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "apps/api/src/narrative-engine/n3/settlement.ts",
+      "sha256": "8f2fc643d9190f66c9d5628b6f5d060d0f0349ed104d82c7f631439b92220adf",
+      "bytes": 11688,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/apps/api/src/narrative-engine/n3/settlement.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "apps/api/src/narrative-engine/n3/transport.ts",
+      "sha256": "031b7e3c33e6cb1c64579514faa907c1038fd1b3cd9d7198c2e5775f3d68166f",
+      "bytes": 4503,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/apps/api/src/narrative-engine/n3/transport.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "apps/api/src/narrative-engine/n3/types.ts",
+      "sha256": "85291b4a01992e58a465bacf31336998f0837268e9ced81f17c1fed2c0da8c27",
+      "bytes": 4783,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/apps/api/src/narrative-engine/n3/types.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "apps/api/src/narrative-engine/n3/watch-rule.ts",
+      "sha256": "1e9e8a68b675a0c570925125e4340d42e757b6069996fb643c3fbdfbd35f88ba",
+      "bytes": 1895,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/apps/api/src/narrative-engine/n3/watch-rule.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "apps/api/src/routes/saves.ts",
+      "sha256": "067b6bd14afdb79eb0be034cc7b8e637ed35b4592677d09e7aa233c5eae33450",
+      "bytes": 9009,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/apps/api/src/routes/saves.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "apps/api/src/services/approved-player-actions.ts",
+      "sha256": "b8d70e3f37a02a0343edc5c27581d4c30ed85f07aaa435c8b19fd0992bba38e5",
+      "bytes": 2872,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/apps/api/src/services/approved-player-actions.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "apps/api/src/services/cloud-archive-lifecycle.ts",
+      "sha256": "8eacee6bc00f1db90eb0e2f71cbe2d89bbb23e74630c19a1b157402dc87ae2ed",
+      "bytes": 5212,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/apps/api/src/services/cloud-archive-lifecycle.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "apps/api/src/services/npc-memory-turn-transaction.ts",
+      "sha256": "2e054ef9962f2de4381c2605f6e48b6bb6aa04cc5cbf140cf5a3cd0d62bcc63a",
+      "bytes": 30969,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/apps/api/src/services/npc-memory-turn-transaction.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "apps/api/src/services/p1-narrative-hints.ts",
+      "sha256": "60a774390f82b50c85bb4e1305c668e2f8586160c192de83f0d72335c53430e2",
+      "bytes": 4048,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/apps/api/src/services/p1-narrative-hints.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "apps/api/src/services/p1-nlu-runtime.ts",
+      "sha256": "836e7acb5ac651f4f3947a4d86e72f82b6619c45fc4c679d17d4f0ea735d4a43",
+      "bytes": 13060,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/apps/api/src/services/p1-nlu-runtime.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "apps/api/src/services/p1-prologue-plugin.ts",
+      "sha256": "e3d1fc56643e644841c3aa929a8ef95f24239242da77db1b3e2ad09aa25b2637",
+      "bytes": 10904,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/apps/api/src/services/p1-prologue-plugin.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "apps/api/src/services/postgres-server-turn.ts",
+      "sha256": "30e819a752d1b48f0aca77f70f762217cdec6ebfc8314482c552dd35c7c73730",
+      "bytes": 3791,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/apps/api/src/services/postgres-server-turn.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "apps/api/src/services/server-turn.ts",
+      "sha256": "a8633c442069dab8bca96e97088b500dc12d9f0dd1f56bd3311d027061f9f150",
+      "bytes": 14431,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/apps/api/src/services/server-turn.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "apps/api/src/services/turn-runtime.ts",
+      "sha256": "7784b171b3441b344435c3e16252bfe621b2bf056c92294f4d6260e786371447",
+      "bytes": 8887,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/apps/api/src/services/turn-runtime.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "docs/research/jx-narrative-n3/acceptance.md",
+      "sha256": "09f8b7b6acc1044ee3633f1a03042bb48e161ffa4ac83068de3b61c280239d89",
+      "bytes": 6271,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/docs/research/jx-narrative-n3/acceptance.md"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "docs/research/jx-narrative-n3/admission.md",
+      "sha256": "ece0732ebb1e5b7c008a197c89680d9ca168e4ec90d6c5cf53114350484b2eb7",
+      "bytes": 3877,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/docs/research/jx-narrative-n3/admission.md"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "docs/research/jx-narrative-n3/closeout.md",
+      "sha256": "4086ca1bb04f032938a4f2d2d3dd1eb42640e5b5803444d806cb1659cd27005f",
+      "bytes": 8393,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/docs/research/jx-narrative-n3/closeout.md"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "docs/research/jx-narrative-n3/hardened.md",
+      "sha256": "187968af0a50a8369ca25c1e53916faaa18d8ca26a7460c92c13e2d2c52334cf",
+      "bytes": 6547,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/docs/research/jx-narrative-n3/hardened.md"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "packages/contracts/src/event.ts",
+      "sha256": "8f536702ce7c3deb998916f08882391646e73b38a1962a6441290fee519750ba",
+      "bytes": 1210,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/packages/contracts/src/event.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "packages/contracts/src/narrative-n3.ts",
+      "sha256": "9dc2dae69d5146ce4d4bf5bd9cb8c6c1a62f5b72d0cda2356f846fffd1ad3d2a",
+      "bytes": 3308,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/packages/contracts/src/narrative-n3.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "packages/contracts/src/prologue.ts",
+      "sha256": "901dd80e74c81ea68d942312816bcf84dc7fd69283fa65ee1aa1d2747ad07273",
+      "bytes": 3539,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/packages/contracts/src/prologue.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "packages/contracts/src/world.ts",
+      "sha256": "285db04f009dc0f27e24427350ed8ce75c70c69dd89da7adfff42febb9c1252a",
+      "bytes": 503,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/packages/contracts/src/world.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "packages/domain/src/event-log.ts",
+      "sha256": "b96484753d0459c469d3691be8d37620b76ed2dc9ed35ede7e2fb60f6283da9c",
+      "bytes": 11522,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/packages/domain/src/event-log.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "packages/domain/src/memory/turn-journal.ts",
+      "sha256": "b63d95b37d4e53878c54dd86e3b2c26b3464cedec3a315d18d7c49ec3c1701b1",
+      "bytes": 22374,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/packages/domain/src/memory/turn-journal.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "packages/domain/src/prologue-v1-rules.ts",
+      "sha256": "c8b68595c1c3f38da660c6781edbdde77eb1111a8be0a684440167a8c929319f",
+      "bytes": 59079,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/packages/domain/src/prologue-v1-rules.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "scripts/narrative-n3/hardened-control.mjs",
+      "sha256": "8634eeb53dbc4ea6c0025a9fe8804ca561fd85fcab981d24642a1441e470adf5",
+      "bytes": 12401,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/76994714fedaaea683fc3ee64c0cb87ad6293983/scripts/narrative-n3/hardened-control.mjs"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "7e44e3f782609a356a1ebb53759a1131be21d17a",
+      "path": "apps/api/src/narrative-engine/literary-director.ts",
+      "sha256": "8d4ca0b2c394020e07b0f025fa0e751585b62b03c14a99ff67eb9196b0c53a05",
+      "bytes": 7981,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/7e44e3f782609a356a1ebb53759a1131be21d17a/apps/api/src/narrative-engine/literary-director.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "7e44e3f782609a356a1ebb53759a1131be21d17a",
+      "path": "docs/research/jx-narrative-l4c/L4C-CHARACTERS.md",
+      "sha256": "a6a78ac0ae9a7e5580ceba871aea05dd87289ddcab66fbe840e4e3742cc1ac0f",
+      "bytes": 7086,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/7e44e3f782609a356a1ebb53759a1131be21d17a/docs/research/jx-narrative-l4c/L4C-CHARACTERS.md"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "84e9ade85748113081987a1c2fe2ac962eb15421",
+      "path": ".github/workflows/ci.yml",
+      "sha256": "948f15eb80fd53d563139d6062aba8dc9efe62c3e05fa8c48428b5ff3e1c6048",
+      "bytes": 11270,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/84e9ade85748113081987a1c2fe2ac962eb15421/.github/workflows/ci.yml"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "84e9ade85748113081987a1c2fe2ac962eb15421",
+      "path": "docs/research/narrative-evolution/CROSS-GENERATION-ANALYSIS.md",
+      "sha256": "892aa44ccdf979bc7be64331d5691488feb125a109145a62a6fd396d01ae2d90",
+      "bytes": 6926,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/84e9ade85748113081987a1c2fe2ac962eb15421/docs/research/narrative-evolution/CROSS-GENERATION-ANALYSIS.md"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "84e9ade85748113081987a1c2fe2ac962eb15421",
+      "path": "docs/research/narrative-evolution/CROSS-REPOSITORY-INTERFACES.md",
+      "sha256": "8f13dc22ab4623be45ebcc6ac74d4619dfaa718fb6dbfe109bc4ddbfd2d69bd4",
+      "bytes": 3945,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/84e9ade85748113081987a1c2fe2ac962eb15421/docs/research/narrative-evolution/CROSS-REPOSITORY-INTERFACES.md"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "84e9ade85748113081987a1c2fe2ac962eb15421",
+      "path": "docs/research/narrative-evolution/EVIDENCE-INDEX.md",
+      "sha256": "afcb4598c883c463c42428cd76aeadb4f804e5f49397affce55c2251ad62ede3",
+      "bytes": 6282,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/84e9ade85748113081987a1c2fe2ac962eb15421/docs/research/narrative-evolution/EVIDENCE-INDEX.md"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "84e9ade85748113081987a1c2fe2ac962eb15421",
+      "path": "docs/research/narrative-evolution/FOUR-MODEL-HARDENING-INDEX.md",
+      "sha256": "035ff1a53db00fb3a8cfa060ce5c2e094474de819be1d29b08fe662e19086b94",
+      "bytes": 2918,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/84e9ade85748113081987a1c2fe2ac962eb15421/docs/research/narrative-evolution/FOUR-MODEL-HARDENING-INDEX.md"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "84e9ade85748113081987a1c2fe2ac962eb15421",
+      "path": "docs/research/narrative-evolution/HISTORICAL-CODE-INDEX.md",
+      "sha256": "212a144ecec54b2338f99b6c4dc0af5169cd37c7e99078a3980438ce8745f251",
+      "bytes": 5996,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/84e9ade85748113081987a1c2fe2ac962eb15421/docs/research/narrative-evolution/HISTORICAL-CODE-INDEX.md"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "84e9ade85748113081987a1c2fe2ac962eb15421",
+      "path": "docs/research/narrative-evolution/L4E1-PILOT-SUMMARY.md",
+      "sha256": "c38a7c730ca95d127677cfabbe15ea93c956b12221d1a57fc95a0b79a291a68d",
+      "bytes": 3417,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/84e9ade85748113081987a1c2fe2ac962eb15421/docs/research/narrative-evolution/L4E1-PILOT-SUMMARY.md"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "84e9ade85748113081987a1c2fe2ac962eb15421",
+      "path": "docs/research/narrative-evolution/LOCAL-ASSET-SYNC-REPORT.md",
+      "sha256": "7e7eedd8d6ea582db51de10f133925d8ac96ab127a6b1164af020132512c85a8",
+      "bytes": 5422,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/84e9ade85748113081987a1c2fe2ac962eb15421/docs/research/narrative-evolution/LOCAL-ASSET-SYNC-REPORT.md"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "84e9ade85748113081987a1c2fe2ac962eb15421",
+      "path": "docs/research/narrative-evolution/MODULE-INHERITANCE-MATRIX.md",
+      "sha256": "59792025a38f6f4bcdca8c66af8b08d5eb775ed1646849752b61cb8e9fd189c9",
+      "bytes": 4492,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/84e9ade85748113081987a1c2fe2ac962eb15421/docs/research/narrative-evolution/MODULE-INHERITANCE-MATRIX.md"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "84e9ade85748113081987a1c2fe2ac962eb15421",
+      "path": "docs/research/narrative-evolution/N3-N3H-SOURCE-MAPPING.md",
+      "sha256": "10a40ed078f953dd888c4e94ed9b9afea2fff4a6bb5128daee960c7195b30c6d",
+      "bytes": 5790,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/84e9ade85748113081987a1c2fe2ac962eb15421/docs/research/narrative-evolution/N3-N3H-SOURCE-MAPPING.md"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "84e9ade85748113081987a1c2fe2ac962eb15421",
+      "path": "docs/research/narrative-evolution/N3H-G0-DEV-SUMMARY.md",
+      "sha256": "599df4150b5893b1d7f7e77ec2e63df1a84a4b8e270a902b4bcec1bd853cf135",
+      "bytes": 2899,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/84e9ade85748113081987a1c2fe2ac962eb15421/docs/research/narrative-evolution/N3H-G0-DEV-SUMMARY.md"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "84e9ade85748113081987a1c2fe2ac962eb15421",
+      "path": "docs/research/narrative-evolution/OMEGA-CHATGPT-REFERENCE.md",
+      "sha256": "8f5cd927cdcbfea8eaa6c163b9c6378c6cc5a808f80ce5873bf2f7321360b894",
+      "bytes": 31571,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/84e9ade85748113081987a1c2fe2ac962eb15421/docs/research/narrative-evolution/OMEGA-CHATGPT-REFERENCE.md"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "84e9ade85748113081987a1c2fe2ac962eb15421",
+      "path": "docs/research/narrative-evolution/PRO-INDEPENDENT-REVIEW.md",
+      "sha256": "cd287bd36a0c3547959ec1003bfcb6ceec33a2ba33e1e4259bd2d0dfe3705784",
+      "bytes": 15088,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/84e9ade85748113081987a1c2fe2ac962eb15421/docs/research/narrative-evolution/PRO-INDEPENDENT-REVIEW.md"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "84e9ade85748113081987a1c2fe2ac962eb15421",
+      "path": "docs/research/narrative-evolution/PRO-READINESS.md",
+      "sha256": "f553334767432567e17e21c93b89983698eda25f7b9ccc3081f1faa99cd38469",
+      "bytes": 2553,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/84e9ade85748113081987a1c2fe2ac962eb15421/docs/research/narrative-evolution/PRO-READINESS.md"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "84e9ade85748113081987a1c2fe2ac962eb15421",
+      "path": "docs/research/narrative-evolution/README.md",
+      "sha256": "0956afd2c27d7fae6244a15758997e12eb78916093fc5ac9dded1b2adb09a77b",
+      "bytes": 2869,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/84e9ade85748113081987a1c2fe2ac962eb15421/docs/research/narrative-evolution/README.md"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "84e9ade85748113081987a1c2fe2ac962eb15421",
+      "path": "docs/research/narrative-evolution/STAGE-ARCHITECTURE-INDEX.md",
+      "sha256": "1b2f0c4cf0b4b2050c03f40314605436dd70f6ab9d348bb8ff258f3947adc193",
+      "bytes": 13984,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/84e9ade85748113081987a1c2fe2ac962eb15421/docs/research/narrative-evolution/STAGE-ARCHITECTURE-INDEX.md"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "84e9ade85748113081987a1c2fe2ac962eb15421",
+      "path": "docs/research/narrative-evolution/archive/g0/N3H-G0-DEV-FINAL-COMPARATIVE-VERDICT.md",
+      "sha256": "f93f42bda6f0f4e870b98045a876ed06b4f8350098284cd816d5ca67dd173d04",
+      "bytes": 23957,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/84e9ade85748113081987a1c2fe2ac962eb15421/docs/research/narrative-evolution/archive/g0/N3H-G0-DEV-FINAL-COMPARATIVE-VERDICT.md"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "920d6d1d50d563fa4327cc8192690432841259b6",
+      "path": "apps/api/src/narrative-engine/experiment/l4e-pilot.ts",
+      "sha256": "c830032cb95ab78a7e0b30cd1329e877a9bdbd327fc2c985b392da50aa9765e6",
+      "bytes": 16319,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/920d6d1d50d563fa4327cc8192690432841259b6/apps/api/src/narrative-engine/experiment/l4e-pilot.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "920d6d1d50d563fa4327cc8192690432841259b6",
+      "path": "apps/api/src/narrative-engine/experiment/l4e.ts",
+      "sha256": "bee9e57c756d92e6d15f78ae28e649f51da7d343302a9307fd8b3301a2a244df",
+      "bytes": 12494,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/920d6d1d50d563fa4327cc8192690432841259b6/apps/api/src/narrative-engine/experiment/l4e.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "920d6d1d50d563fa4327cc8192690432841259b6",
+      "path": "docs/research/jx-narrative-l4e/README.md",
+      "sha256": "9b59edfc8b49f48a6578c0c318c2b70f30965c6039d8c4d183ec64440c7d8866",
+      "bytes": 9077,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/920d6d1d50d563fa4327cc8192690432841259b6/docs/research/jx-narrative-l4e/README.md"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "a90425b8307d24268b758faaa0afde974026ad2e",
+      "path": "apps/api/src/index.ts",
+      "sha256": "6a5cf3e67da86e50531122cfcf123b1c9e2cee2c8d53b552498fa482baee5d06",
+      "bytes": 13440,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/a90425b8307d24268b758faaa0afde974026ad2e/apps/api/src/index.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "a90425b8307d24268b758faaa0afde974026ad2e",
+      "path": "apps/api/src/services/experience-providers.ts",
+      "sha256": "25c75fccfe3bd9ff3fa561f4f44bfdb91871aee9e0fe5e3555c225eac1b24d9b",
+      "bytes": 4419,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/a90425b8307d24268b758faaa0afde974026ad2e/apps/api/src/services/experience-providers.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "a90425b8307d24268b758faaa0afde974026ad2e",
+      "path": "apps/api/src/services/narrative-memory-context.ts",
+      "sha256": "b45c2608f08ebdfb53991f22715d416bc66f44d71b5238a391090b225e30e874",
+      "bytes": 7442,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/a90425b8307d24268b758faaa0afde974026ad2e/apps/api/src/services/narrative-memory-context.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "a90425b8307d24268b758faaa0afde974026ad2e",
+      "path": "apps/api/src/services/narrative-outbox-worker.ts",
+      "sha256": "c82e2d191388873d2808d52a475da7f0d078d55d76b614a24f72b287151e91ae",
+      "bytes": 3277,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/a90425b8307d24268b758faaa0afde974026ad2e/apps/api/src/services/narrative-outbox-worker.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "a90425b8307d24268b758faaa0afde974026ad2e",
+      "path": "apps/api/src/services/narrative-ownership-v2.ts",
+      "sha256": "2f9ece160e71eb80f3aef24ece8c5ee937bcdbb4a9b47a1173ee1a2f02865857",
+      "bytes": 3501,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/a90425b8307d24268b758faaa0afde974026ad2e/apps/api/src/services/narrative-ownership-v2.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "a90425b8307d24268b758faaa0afde974026ad2e",
+      "path": "apps/api/src/services/narrative-publication-repository.ts",
+      "sha256": "2d03a13f907eefb6d6d75131bc4bac693b82f46b85da1c5d8e11b4ea7009a912",
+      "bytes": 33303,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/a90425b8307d24268b758faaa0afde974026ad2e/apps/api/src/services/narrative-publication-repository.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "a90425b8307d24268b758faaa0afde974026ad2e",
+      "path": "apps/api/src/services/p1-narrative-hints.ts",
+      "sha256": "60a774390f82b50c85bb4e1305c668e2f8586160c192de83f0d72335c53430e2",
+      "bytes": 4048,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/a90425b8307d24268b758faaa0afde974026ad2e/apps/api/src/services/p1-narrative-hints.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "a90425b8307d24268b758faaa0afde974026ad2e",
+      "path": "apps/api/src/services/player-experience.ts",
+      "sha256": "a0474d7dd886ec87c4556fdeefae68b357342f9a3caeb001a67382ee2111cbd8",
+      "bytes": 3262,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/a90425b8307d24268b758faaa0afde974026ad2e/apps/api/src/services/player-experience.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "a90425b8307d24268b758faaa0afde974026ad2e",
+      "path": "apps/api/src/services/prologue-v13-review-plugin.ts",
+      "sha256": "987493fe391eb5c775d0dbae635f39f9d651fcbe89c7d581da4ca198c0aa0475",
+      "bytes": 17858,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/a90425b8307d24268b758faaa0afde974026ad2e/apps/api/src/services/prologue-v13-review-plugin.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "a90425b8307d24268b758faaa0afde974026ad2e",
+      "path": "apps/api/src/services/r06-ferry-witness.ts",
+      "sha256": "2612c81bf150f0229c4faaab645c29af06501ef9c3ebc3448c56596dfc5455a7",
+      "bytes": 4723,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/a90425b8307d24268b758faaa0afde974026ad2e/apps/api/src/services/r06-ferry-witness.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "a90425b8307d24268b758faaa0afde974026ad2e",
+      "path": "apps/api/src/services/server-turn.ts",
+      "sha256": "dd12097aaebcd21dfde6048b7bea2901751a0632631a14db3ab2458d36c31f7f",
+      "bytes": 18758,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/a90425b8307d24268b758faaa0afde974026ad2e/apps/api/src/services/server-turn.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "a90425b8307d24268b758faaa0afde974026ad2e",
+      "path": "packages/contracts/src/experience.ts",
+      "sha256": "9cfebd554a6e02c319cb9c34b35112d1968cc9e298fc792b223894de504bc53d",
+      "bytes": 9292,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/a90425b8307d24268b758faaa0afde974026ad2e/packages/contracts/src/experience.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "a90425b8307d24268b758faaa0afde974026ad2e",
+      "path": "packages/db/pending/0027_narrative_publication.sql",
+      "sha256": "e7790fb3c1fdd7084ce21f3510e6d3c785894afd46b4c4bee38818f459e92f12",
+      "bytes": 10853,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/a90425b8307d24268b758faaa0afde974026ad2e/packages/db/pending/0027_narrative_publication.sql"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "a90425b8307d24268b758faaa0afde974026ad2e",
+      "path": "packages/db/pending/0028_narrative_ownership.sql",
+      "sha256": "d85007a0dc5922668261081bb6c3ae66f102cdd2bb004349f7d7dde46fbae015",
+      "bytes": 25917,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/a90425b8307d24268b758faaa0afde974026ad2e/packages/db/pending/0028_narrative_ownership.sql"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "a90425b8307d24268b758faaa0afde974026ad2e",
+      "path": "packages/domain/src/memory/narrative-evidence.ts",
+      "sha256": "1a7e1f78692e791391869f45df20957ebba9c5c8b09fee238dd8e231ab220f43",
+      "bytes": 8003,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/a90425b8307d24268b758faaa0afde974026ad2e/packages/domain/src/memory/narrative-evidence.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "b0694be7b86cc83622f6b0f0a189d3f03b50ecea",
+      "path": "apps/api/src/narrative-literary/adapter.ts",
+      "sha256": "5403ffdf0e9ed47ad041b2d509058207b7c8ae4e839765e70b99bf2a73965d9d",
+      "bytes": 2060,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/b0694be7b86cc83622f6b0f0a189d3f03b50ecea/apps/api/src/narrative-literary/adapter.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "b0694be7b86cc83622f6b0f0a189d3f03b50ecea",
+      "path": "apps/api/src/narrative-literary/continuity.ts",
+      "sha256": "db5b1df5de053ae93b0ad5e91c5cf16c8c21d50abcbdb9f105c8e67facd1bebc",
+      "bytes": 1819,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/b0694be7b86cc83622f6b0f0a189d3f03b50ecea/apps/api/src/narrative-literary/continuity.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "b0694be7b86cc83622f6b0f0a189d3f03b50ecea",
+      "path": "apps/api/src/narrative-literary/guide.ts",
+      "sha256": "768cb566c545397cff2f6b3c0ae1639c9bb3bb51b2fd06f7f3f8b7b9fcf1052b",
+      "bytes": 4112,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/b0694be7b86cc83622f6b0f0a189d3f03b50ecea/apps/api/src/narrative-literary/guide.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "b0694be7b86cc83622f6b0f0a189d3f03b50ecea",
+      "path": "docs/research/jx-narrative-literary-v2/L3D-L4-HANDOFF.md",
+      "sha256": "5025cf1ce1eef1fa56248247f44581b04ddd7c3767b89d460deb8fdefe3ace8a",
+      "bytes": 31122,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/b0694be7b86cc83622f6b0f0a189d3f03b50ecea/docs/research/jx-narrative-literary-v2/L3D-L4-HANDOFF.md"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "b0694be7b86cc83622f6b0f0a189d3f03b50ecea",
+      "path": "docs/research/jx-narrative-literary-v2/generation-audit.md",
+      "sha256": "b9ba72cd9de8431edf0f08eaaef445adfed35825ff4513a595c77826921ccfce",
+      "bytes": 7122,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/b0694be7b86cc83622f6b0f0a189d3f03b50ecea/docs/research/jx-narrative-literary-v2/generation-audit.md"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "e2fa168ccdd39bae79c7e6b23200bdef18b24e29",
+      "path": "apps/api/src/narrative-engine/r2-semantic.ts",
+      "sha256": "0c0154603dae01b15431e0ba880455a1806671db2d1f2e77f8bcc288bd830192",
+      "bytes": 38800,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/e2fa168ccdd39bae79c7e6b23200bdef18b24e29/apps/api/src/narrative-engine/r2-semantic.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "e2fa168ccdd39bae79c7e6b23200bdef18b24e29",
+      "path": "docs/research/jx-narrative-l4d/L4D7-R2-ROOT-CAUSE.md",
+      "sha256": "d9fd04e41fe59a3c8801295d66d8e811ca923b22262b767bb8bbd2c9364fa20f",
+      "bytes": 7430,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/e2fa168ccdd39bae79c7e6b23200bdef18b24e29/docs/research/jx-narrative-l4d/L4D7-R2-ROOT-CAUSE.md"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "e4e8c398d06d06ca45f2b7d05732308260a08af1",
+      "path": "apps/api/src/narrative-engine/memory.ts",
+      "sha256": "12265003facda7954d77e64f0eb8828330eb0fd34064cfade28defd214beefba",
+      "bytes": 8554,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/e4e8c398d06d06ca45f2b7d05732308260a08af1/apps/api/src/narrative-engine/memory.ts"
+    },
+    {
+      "repo": "Nine-cloud",
+      "commit": "e4e8c398d06d06ca45f2b7d05732308260a08af1",
+      "path": "apps/api/src/narrative-engine/project.ts",
+      "sha256": "2ca021171cfe6efe5f7ffd762616ed9a1e98d887380b25b7b6b79a33818e4424",
+      "bytes": 7055,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/blob/e4e8c398d06d06ca45f2b7d05732308260a08af1/apps/api/src/narrative-engine/project.ts"
+    },
+    {
+      "repo": "Nine-cloud-Genesis-of-Destiny",
+      "commit": "2d61ba8b90693f45e4def8da0992bd78de5dd56e",
+      "path": "packages/runtime-r06/index.mjs",
+      "sha256": "49778ca520d38da3082d38ca80d827340e18dfbc3ced4d809033241c9acbbd6d",
+      "bytes": 18986,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud-Genesis-of-Destiny/blob/2d61ba8b90693f45e4def8da0992bd78de5dd56e/packages/runtime-r06/index.mjs"
+    },
+    {
+      "repo": "Nine-cloud-Yingjie",
+      "commit": "573b36eff475e481f5ca0651cde6023ae1c6bb47",
+      "path": "packages/runtime-r06/index.mjs",
+      "sha256": "bbbcbd185c5ae358812633fc134d038aa549d727deac933e6314f33759cb50a6",
+      "bytes": 7201,
+      "readCoverage": "targeted source/contract or report review; see synthesis and historical read log for depth; not a whole-repository audit",
+      "url": "https://github.com/L-core-dev-team/Nine-cloud-Yingjie/blob/573b36eff475e481f5ca0651cde6023ae1c6bb47/packages/runtime-r06/index.mjs"
+    }
+  ]
+}

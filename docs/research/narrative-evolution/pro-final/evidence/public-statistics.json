@@ -1,0 +1,335 @@
+{
+  "source": {
+    "commit": "84e9ade85748113081987a1c2fe2ac962eb15421",
+    "path": "docs/research/narrative-evolution/archive/g0/N3H-G0-DEV-FINAL-COMPARATIVE-VERDICT.md",
+    "sha256": "f93f42bda6f0f4e870b98045a876ed06b4f8350098284cd816d5ca67dd173d04"
+  },
+  "scope": "Public frozen table arithmetic only; no private raw originals and no new evaluation.",
+  "dimensions": [
+    "overall",
+    "character",
+    "language",
+    "narrative",
+    "emotion",
+    "rhythm",
+    "originality",
+    "read_on",
+    "agency",
+    "world"
+  ],
+  "rows": [
+    {
+      "id": "1A",
+      "model": "deepseek-flash",
+      "arm": "N1-R",
+      "draft": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        2,
+        3,
+        4,
+        3
+      ],
+      "delivered": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        2,
+        3,
+        4,
+        3
+      ]
+    },
+    {
+      "id": "1B",
+      "model": "deepseek-flash",
+      "arm": "N3-H",
+      "draft": [
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        3,
+        4,
+        5,
+        4
+      ],
+      "delivered": [
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        3,
+        4,
+        5,
+        4
+      ]
+    },
+    {
+      "id": "2A",
+      "model": "deepseek-flash",
+      "arm": "N3-H",
+      "draft": [
+        3,
+        4,
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        4,
+        3
+      ],
+      "delivered": [
+        3,
+        4,
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        4,
+        3
+      ]
+    },
+    {
+      "id": "2B",
+      "model": "deepseek-flash",
+      "arm": "N1-R",
+      "draft": [
+        3,
+        4,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        5,
+        3
+      ],
+      "delivered": [
+        3,
+        4,
+        2,
+        3,
+        3,
+        2,
+        3,
+        3,
+        5,
+        3
+      ]
+    },
+    {
+      "id": "3A",
+      "model": "gpt-6-luna",
+      "arm": "N1-R",
+      "draft": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        4,
+        2
+      ],
+      "delivered": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "id": "3B",
+      "model": "gpt-6-luna",
+      "arm": "N3-H",
+      "draft": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        4,
+        3
+      ],
+      "delivered": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        4,
+        3
+      ]
+    },
+    {
+      "id": "4A",
+      "model": "gpt-6-luna",
+      "arm": "N1-R",
+      "draft": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        4,
+        2
+      ],
+      "delivered": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "id": "4B",
+      "model": "gpt-6-luna",
+      "arm": "N3-H",
+      "draft": [
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        4,
+        3
+      ],
+      "delivered": [
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        4,
+        3
+      ]
+    }
+  ],
+  "means": {
+    "n1rDraft": [
+      2.5,
+      2.75,
+      2.5,
+      2.5,
+      2,
+      2.75,
+      2.25,
+      2.5,
+      4.25,
+      2.5
+    ],
+    "n1rDelivered": [
+      2.5,
+      2.75,
+      2.25,
+      2.5,
+      2,
+      2.5,
+      2.25,
+      2.5,
+      4.25,
+      2.5
+    ],
+    "n3hDraft": [
+      3,
+      3.5,
+      3,
+      3,
+      2.5,
+      3,
+      2.5,
+      3,
+      4.25,
+      3.25
+    ],
+    "n3hDelivered": [
+      3,
+      3.5,
+      3,
+      3,
+      2.5,
+      3,
+      2.5,
+      3,
+      4.25,
+      3.25
+    ]
+  },
+  "overallDeltas": [
+    1,
+    0,
+    1,
+    0
+  ],
+  "overallMeanDelta": 0.5,
+  "renderingContributionToArmDifference": [
+    0,
+    0,
+    0.25,
+    0,
+    0,
+    0.25,
+    0,
+    0,
+    0,
+    0
+  ],
+  "factualLabelsAsReported": {
+    "CLEAR": 0,
+    "NON_SEVERE": 1,
+    "SEVERE": 0,
+    "UNRESOLVED": 7
+  },
+  "restrictions": [
+    "Two scenes, two model identities, one externally forwarded review; not an independent human panel.",
+    "Unresolved cases are neither confirmed errors nor verified passes.",
+    "Historical N1/N2 and N3-H are not interchangeable randomized controls.",
+    "No inferential p-value, power estimate, universal superiority, or zero-risk claim is made."
+  ]
+}

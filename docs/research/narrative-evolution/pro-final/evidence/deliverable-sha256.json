@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-06",
+  "selfExcluded": true,
+  "files": [
+    {
+      "path": "OMEGA-PRO-FINAL-IMPLEMENTATION.md",
+      "bytes": 109993,
+      "sha256": "7759ed1975f856320eabea997e420c66a3be7e30491b8d31ff29e2a7fb8922f1"
+    },
+    {
+      "path": "PRO-MODULE-DECISIONS.md",
+      "bytes": 31717,
+      "sha256": "1d5e05b9af63f4bf7510ccc6380f5f84d33ef227fc664800f061a3d639d7d235"
+    },
+    {
+      "path": "PRO-RESEARCH-SYNTHESIS.md",
+      "bytes": 24426,
+      "sha256": "a7cd4698e03913a492fe1f391a634ea729b3449b1be7edbf784525633101a8d7"
+    },
+    {
+      "path": "PRO-SOURCES.md",
+      "bytes": 13612,
+      "sha256": "ce00bd5f8b6cc522e604c5ab19f6833708589b1d1e8a6c9f2f92aa76f622556d"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5580,
+      "sha256": "8e91443bd8f642ccb16b5688d4175a4d95307218965b7d4cbe81515e1b4d7b18"
+    },
+    {
+      "path": "VALIDATION.md",
+      "bytes": 3522,
+      "sha256": "ddd5a648e93bcb15fbdc5a3167e266baf8d9574eba5326e1f823ebffdb593835"
+    },
+    {
+      "path": "evidence/core-source-manifest.json",
+      "bytes": 53284,
+      "sha256": "4fac55fc19b597b53545c2bf00cb939b07a01ed17bceae51c88c6adec872b798"
+    },
+    {
+      "path": "evidence/history-read-manifest.json",
+      "bytes": 29307,
+      "sha256": "d0a81570e590392b5cdf7a827bd4d0ef4248bd33518fc2340b1f03effff0bc75"
+    },
+    {
+      "path": "evidence/public-statistics.json",
+      "bytes": 4644,
+      "sha256": "3fd125bd29372da8d3ad40b9f8528cd4bb5978e2664dada4825ccf7df8a6831b"
+    },
+    {
+      "path": "evidence/reproduce-source-findings.mjs",
+      "bytes": 9541,
+      "sha256": "c84e67389b420144fed0230f3a0fcdcb2c671b59a9cb140efc678b2af41664e7"
+    },
+    {
+      "path": "evidence/research-baselines.json",
+      "bytes": 6608,
+      "sha256": "14e78035117d579da9b2842b01ecde790af6325b7fad0dd4613e936274b61c5e"
+    },
+    {
+      "path": "evidence/source-findings.json",
+      "bytes": 2448,
+      "sha256": "d86376df987ad8151d50b2e273785260de5ab52551f39693ccea07dd7ab58b47"
+    },
+    {
+      "path": "evidence/verify-delivery.py",
+      "bytes": 4374,
+      "sha256": "1649504b17d0c438692bd7ed46408e0b276d42450bb2b5cf450140c1acc3c5dd"
+    },
+    {
+      "path": "evidence/verify-public-statistics.mjs",
+      "bytes": 2831,
+      "sha256": "b5c339cd63940749fa91644384b12474f3ecc6440687725d6699739820257d6d"
+    }
+  ]
+}

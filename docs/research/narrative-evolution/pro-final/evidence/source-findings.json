@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "node": "v24.22.3",
+  "baseline": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+  "sources": [
+    {
+      "commit": "e4e8c398d06d06ca45f2b7d05732308260a08af1",
+      "path": "apps/api/src/narrative-engine/memory.ts",
+      "sha256": "12265003facda7954d77e64f0eb8828330eb0fd34064cfade28defd214beefba"
+    },
+    {
+      "commit": "7e44e3f782609a356a1ebb53759a1131be21d17a",
+      "path": "apps/api/src/narrative-engine/literary-director.ts",
+      "sha256": "8d4ca0b2c394020e07b0f025fa0e751585b62b03c14a99ff67eb9196b0c53a05"
+    },
+    {
+      "commit": "e2fa168ccdd39bae79c7e6b23200bdef18b24e29",
+      "path": "apps/api/src/narrative-engine/r2-semantic.ts",
+      "sha256": "0c0154603dae01b15431e0ba880455a1806671db2d1f2e77f8bcc288bd830192"
+    },
+    {
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "apps/api/src/narrative-engine/n3/draft.ts",
+      "sha256": "0cbab3825dfd304bf0a681f42f724dbaafd46e70ef4a0459846deb291fdc7993"
+    },
+    {
+      "commit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "path": "apps/api/src/narrative-engine/n3/runtime.ts",
+      "sha256": "416014d45d9abcf3dfc25e132cbd30821e1ed72d085d2eba7f21915e671916b1"
+    }
+  ],
+  "limitations": [
+    "Synthetic inputs; no private literary originals, paid providers, production, or PostgreSQL.",
+    "Historical prototype defects are not claims that N3-H invokes those prototypes.",
+    "Worker probe uses actual class plus repository double; experiment runner has a separate recovery branch.",
+    "Quote probe demonstrates a structural mechanism, not a replay of private G0 draft 2B.",
+    "Prompt probe tests actual optional order, not actual G0 context exhaustion."
+  ],
+  "historical": {
+    "overwrittenSignalRestoredAfterRollback": false,
+    "changedFactSameCommitResult": "duplicate",
+    "partialEntriesAfterRejectedCommit": 1,
+    "partialSignalsAfterRejectedCommit": 1,
+    "offstageDoneCount": 4,
+    "offstageEmittedCount": 3,
+    "offstageNextEventCount": 0,
+    "paymentInferredFromConsumption": {
+      "expected": "give",
+      "severity": "hard"
+    }
+  },
+  "n3h": {
+    "quoteOccurrencesAfterRender": 2,
+    "quoteStructuralValidationPassed": true,
+    "promptRetainsDirectorButDropsCharacter": true,
+    "promptClockIsRawMinute": 345,
+    "capturedSettlementRecovery": {
+      "state": "RAW_RECEIVED",
+      "providerCalls": 1,
+      "settleCalls": 1,
+      "restartedProcessed": 0
+    }
+  }
+}
