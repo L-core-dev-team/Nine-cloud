@@ -18,8 +18,8 @@ if (([uri]$env:N3_TEST_DATABASE_URL).Port -eq 15574 -and ([uri]$env:N3_TEST_DATA
     if ($LASTEXITCODE -ne 0) { throw 'Docker Desktop must be running to open the isolated save database.' }
   }
   $db = (docker inspect jx-n3h-isolated-pg | ConvertFrom-Json)[0]
-  $port = $db.HostConfig.PortBindings.'5432/tcp'
-  if ($db.Config.Image -ne 'postgres:17-alpine' -or $port.Count -ne 1 -or $port[0].HostIp -ne '127.0.0.1' -or $port[0].HostPort -ne '15574') {
+  $databaseBindings = @($db.HostConfig.PortBindings.'5432/tcp')
+  if ($db.Config.Image -ne 'postgres:17-alpine' -or $databaseBindings.Count -ne 1 -or $databaseBindings[0].HostIp -ne '127.0.0.1' -or $databaseBindings[0].HostPort -ne '15574') {
     throw 'Unexpected isolated database container binding.'
   }
   if (!$db.State.Running) {
