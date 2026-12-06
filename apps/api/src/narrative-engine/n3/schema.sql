@@ -94,3 +94,25 @@ CREATE TABLE IF NOT EXISTS n3h_dev_rules.revoked_saves (
   save_id text PRIMARY KEY REFERENCES public.game_saves(id) ON DELETE CASCADE,
   epoch integer NOT NULL
 );
+
+-- Revisioned obligation projection is rebuilt only from accepted rules, never author prose.
+CREATE TABLE IF NOT EXISTS narrative_n3_private.obligation_versions (
+  save_id text NOT NULL, branch_id text NOT NULL, epoch integer NOT NULL,
+  id text NOT NULL, revision integer NOT NULL, request_key text NOT NULL, data jsonb NOT NULL,
+  PRIMARY KEY(save_id,branch_id,epoch,id,revision),
+  FOREIGN KEY(save_id,request_key) REFERENCES narrative_n3_private.jobs(save_id,request_key) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS n3_obligation_asof ON narrative_n3_private.obligation_versions
+  (save_id,branch_id,epoch,id,revision DESC);
+
+CREATE TABLE IF NOT EXISTS narrative_n3_private.expression_quarantine (
+  save_id text NOT NULL, request_key text NOT NULL, publication_hash text NOT NULL,
+  PRIMARY KEY(save_id,request_key,publication_hash),
+  FOREIGN KEY(save_id,request_key) REFERENCES narrative_n3_private.jobs(save_id,request_key) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS narrative_n3_private.read_positions (
+  save_id text NOT NULL, request_key text NOT NULL, publication_hash text NOT NULL,
+  codepoints integer NOT NULL CHECK(codepoints>=0),
+  PRIMARY KEY(save_id,request_key,publication_hash),
+  FOREIGN KEY(save_id,request_key) REFERENCES narrative_n3_private.jobs(save_id,request_key) ON DELETE CASCADE
+);

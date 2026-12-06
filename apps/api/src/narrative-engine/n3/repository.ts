@@ -4,7 +4,7 @@ import type { NarrativeArtifact, NarrativeDeliveryState, NarrativePresentationPo
 import type { AcceptedTurnCommitInput } from '../../services/npc-memory-turn-transaction.js';
 import { bindTurn, compileScene, emptyHistory, episodesFrom, type SceneHistory, type TurnInput } from './brief.js';
 import { DraftError, finalizeArtifact, makeAuthorRequest, parseDraft, renderDraft, type AuthorRequest, type DraftProtocol, type ProviderEvidence } from './draft.js';
-import { hashData } from './settlement.js';
+import { hashData, hashText } from './settlement.js';
 import { policyVersion, visibilityVersion, type Episode, type KnowledgeMode, type NarrativePolicy, type SceneBrief } from './types.js';
 
 export function narrativeSpace(name: string) {
@@ -69,6 +69,10 @@ export class NarrativeN3Repository {
       const superseded = new Set(commit.authorizedSupersessions?.map(row => row.observationGrantId));
       const knowledge = [...history.knowledge, ...liveGrants].filter(view => !superseded.has(view.factId));
       brief = compileScene(input, { ...history, knowledge }, this.policy, epoch, this.protocol);
+      if (this.protocol === 'plain-text-v2' && brief.disposition === 'generate') {
+        const expression = await this.adjacentExpression(client,brief);
+        if (expression) brief.expression = expression;
+      }
     }
     catch { failure = 'AUTHORITY_PROJECTION_UNAVAILABLE'; }
 
@@ -85,6 +89,10 @@ export class NarrativeN3Repository {
     if (!brief || brief.disposition === 'withhold') return;
     for (const item of episodesFrom(brief)) await this.insertEpisode(client, binding, item);
     for (const row of brief.obligations) {
+      if (this.protocol === 'plain-text-v2' && !history.obligations.some(prior=>prior.id===row.id && hashData(prior)===hashData(row))) {
+        await client.query(`INSERT INTO ${this.space}.obligation_versions(save_id,branch_id,epoch,id,revision,request_key,data)
+          VALUES($1,$2,$3,$4,$5,$6,$7)`,[binding.saveId,binding.branchId,epoch,row.id,binding.afterRevision,binding.turnId,row]);
+      }
       await client.query(`INSERT INTO ${this.space}.obligations(save_id,branch_id,epoch,id,data) VALUES($1,$2,$3,$4,$5)
         ON CONFLICT(save_id,branch_id,epoch,id) DO UPDATE SET data=excluded.data`, [binding.saveId, binding.branchId, epoch, row.id, row]);
     }
@@ -100,7 +108,10 @@ export class NarrativeN3Repository {
       UNION
       (SELECT data FROM ${this.space}.episodes WHERE ${filter} AND (place_id=$5 OR actors && $6::text[]) ORDER BY revision DESC,source_ref LIMIT 24)
       `, [...base, place, actors])).rows.map(row => row.data);
-    const obligations = (await client.query(`
+    const obligations = this.protocol === 'plain-text-v2' ? (await client.query(
+      `SELECT DISTINCT ON(id) data FROM ${this.space}.obligation_versions
+       WHERE save_id=$1 AND branch_id=$2 AND epoch=$3 AND revision<$4 ORDER BY id,revision DESC`,base)).rows.map(row=>row.data)
+      : (await client.query(`
       SELECT data FROM ${this.space}.obligations WHERE save_id=$1 AND branch_id=$2 AND epoch=$3 ORDER BY id`, base.slice(0, 3))).rows.map(row => row.data);
     const knowledge = actors.length ? (await client.query(`SELECT o.grant_id,o.npc_id,o.event_id,o.event_revision,o.observed_at_minute,o.channel,o.memory_class
       FROM public.npc_authorized_observation_outbox o WHERE o.save_id=$1 AND o.branch_id=$2
@@ -115,10 +126,58 @@ export class NarrativeN3Repository {
     return { episodes, obligations, knowledge };
   }
 
+  private async adjacentExpression(client:PoolClient, current:SceneBrief): Promise<SceneBrief['expression']> {
+    const b = current.binding;
+    if (b.branchId !== 'root' || !current.factBundles) return;
+    const previous = (await client.query<Job>(`SELECT j.* FROM ${this.space}.jobs j
+      WHERE j.save_id=$1 AND j.branch_id=$2 AND j.epoch=$3 AND j.revision=$4 AND j.policy=$5 AND j.state='PUBLISHED'
+      AND NOT EXISTS(SELECT 1 FROM ${this.space}.expression_quarantine q WHERE q.save_id=j.save_id AND q.request_key=j.request_key
+        AND q.publication_hash=j.artifact->>'renderedHash')`,[b.saveId,b.branchId,b.deletionEpoch,b.beforeRevision,this.version])).rows[0];
+    const prior = previous?.brief;
+    const artifact = previous?.artifact;
+    if (!previous || !prior?.factBundles || !artifact?.renderedProse || !artifact.renderedHash ||
+        hashData(prior)!==previous.brief_sha || hashText(artifact.renderedProse)!==artifact.renderedHash ||
+        prior.binding.rulesVersion!==b.rulesVersion || prior.binding.canonVersion!==b.canonVersion ||
+        prior.binding.visibilityVersion!==b.visibilityVersion || prior.setting.placeId!==current.setting.placeId ||
+        hashData([...prior.visibleActorIds].sort())!==hashData([...current.visibleActorIds].sort())) return;
+    // A passage involving a former personal grant or obligation needs re-authorization outside this narrow profile.
+    if (prior.knowledge.length || prior.obligations.length || prior.expression ||
+        prior.factBundles.some(row=>row.source.some(ref=>ref.kind!=='event' && ref.kind!=='content'))) return;
+    const text = artifact.renderedProse.split(/(?:\r?\n){2,}/u).find(p=>p.trim() && Array.from(p).length<=160);
+    if (text) return {text,publicationHash:artifact.renderedHash,turnId:prior.binding.turnId,revision:prior.binding.afterRevision,sourceChecked:true};
+  }
+
+  async quarantineExpression(owner:string, save:string, turn:string, hash:string) {
+    return this.transaction(async client=>{
+      if (!await this.lockOwner(client,owner)) return false;
+      if (!(await client.query('SELECT 1 FROM public.game_saves WHERE id=$1 AND owner_id=$2 FOR UPDATE',[save,owner])).rowCount) return false;
+      const source=(await this.selectVisible(client,owner,save,'AND j.request_key=$3',[turn],1))[0];
+      if (!source || source.state!=='PUBLISHED' || source.artifact?.renderedHash!==hash) return false;
+      await client.query(`INSERT INTO ${this.space}.expression_quarantine VALUES($1,$2,$3) ON CONFLICT DO NOTHING`,[save,turn,hash]);
+      await client.query(`UPDATE ${this.space}.jobs SET state='WITHHELD' WHERE save_id=$1
+        AND state IN ('QUEUED','DISPATCH_RESERVED') AND brief->'expression'->>'publicationHash'=$2`,[save,hash]);
+      return true;
+    });
+  }
+
+  async markRead(owner:string,save:string,turn:string,hash:string,codepoints:number) {
+    if (!Number.isSafeInteger(codepoints) || codepoints<0) return false;
+    return this.transaction(async client=>{
+      if (!await this.lockOwner(client,owner)) return false;
+      const row=(await this.selectVisible(client,owner,save,'AND j.request_key=$3',[turn],1))[0];
+      const body=row?.artifact?.renderedProse;
+      if (!body || row.artifact?.renderedHash!==hash || codepoints>Array.from(body).length) return false;
+      await client.query(`INSERT INTO ${this.space}.read_positions AS pos VALUES($1,$2,$3,$4)
+        ON CONFLICT(save_id,request_key,publication_hash) DO UPDATE SET codepoints=greatest(pos.codepoints,excluded.codepoints)`,[save,turn,hash,codepoints]);
+      return true;
+    });
+  }
+
   private async insertEpisode(client: PoolClient, binding: NarrativeTurnBinding, row: Episode): Promise<void> {
     await client.query(`INSERT INTO ${this.space}.episodes(save_id,request_key,branch_id,epoch,revision,kind,source_ref,place_id,actors,data)
       VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) ON CONFLICT DO NOTHING`,
     [binding.saveId,binding.turnId,binding.branchId,binding.deletionEpoch,row.revision,row.kind,row.sourceRef,row.placeId,row.actorIds,row]);
+    if (this.protocol === 'plain-text-v2' && row.kind === 'K1') return;
     await client.query(`DELETE FROM ${this.space}.episodes e WHERE (e.save_id,e.branch_id,e.epoch,e.kind,e.source_ref) IN (
       SELECT save_id,branch_id,epoch,kind,source_ref FROM ${this.space}.episodes
       WHERE save_id=$1 AND branch_id=$2 AND epoch=$3 AND kind=$4 ORDER BY revision DESC,source_ref OFFSET $5

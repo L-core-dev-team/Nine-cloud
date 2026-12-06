@@ -85,6 +85,15 @@ spec('N3 actual P1 rules, PostgreSQL and asynchronous presentation', () => {
     expect(view?.artifact?.renderedProse).toBe(original);
     expect(view?.artifact?.normalization?.method).toBe('identity');
     expect((await repo.archive(owner,target.save,100))?.[0]?.artifact?.renderedProse).toBe(original);
+    const hash = view!.artifact!.renderedHash!;
+    expect(await repo.markRead(other,target.save,target.turn,hash,1)).toBe(false);
+    expect(await repo.markRead(owner,target.save,target.turn,hash,3)).toBe(true);
+    expect(await repo.markRead(owner,target.save,target.turn,hash,1)).toBe(true);
+    expect((await pool.query('SELECT codepoints FROM narrative_n3_private.read_positions WHERE save_id=$1',[target.save])).rows[0].codepoints).toBe(3);
+    expect(await repo.quarantineExpression(owner,target.save,target.turn,hash)).toBe(true);
+    expect((await repo.read(owner,target.save,target.turn))?.artifact?.renderedProse).toBe(original);
+    expect(await repo.invalidate(owner,target.save)).toBe(true);
+    expect((await pool.query('SELECT * FROM narrative_n3_private.read_positions WHERE save_id=$1',[target.save])).rowCount).toBe(0);
   });
 
   it('T01–T05/T09–T11/T15/T17/T18 captures real product story requests and compares N1-R with N3 on identical inputs', async () => {

@@ -98,6 +98,7 @@ export interface SceneBrief {
   binding: NarrativeTurnBinding;
   viewpoint: 'player';
   playerExpression?: string;
+  expression?: {text:string; publicationHash:string; turnId:string; revision:number; sourceChecked:true};
   factBundles?: readonly import("../../../../../packages/contracts/dist/narrative-omega.js").FactBundle[];
   baseHistory?: readonly Episode[];
   visibleRuleEvent?: { text: string; sourceRef: string };

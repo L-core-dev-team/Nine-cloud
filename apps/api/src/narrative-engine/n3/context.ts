@@ -76,6 +76,7 @@ export function compileAuthorView(brief:SceneBrief) {
     if (ep.kind==='K1') optional.push({玩家先前经历:ep.text,当时:gameClock(ep.gameMinute).localTime,游戏分钟:ep.gameMinute});
     else if (ep.authorizedEcho) optional.push({往日表达:ep.authorizedEcho.quote,说话人:ep.authorizedEcho.actor});
   }
+  if (brief.expression) optional.push({上回合发表的表达:brief.expression.text,用途:'仅延续笔调或意象'});
   if (brief.direction?.craftCue) optional.push({可取写法:brief.direction.craftCue});
   return {mandatory,optional};
 }
