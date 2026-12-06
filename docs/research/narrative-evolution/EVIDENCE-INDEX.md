@@ -34,3 +34,22 @@ L4c 研究目录：L4C-LITERARY-METHODS.md、L4C-DIRECTOR.md、L4C-CHARACTERS.md
 | 本机 N3/N3-H 所有代码及历史差异 | 仅从精确 SHA 建立独立远端研究分支，先进行全可达历史泄密及副作用检查；不能直接推送未知敏感历史 |
 
 Pro 如不能取得必要原件，不得用摘要替代源码核验；可以先给条件性研究结论、待核验清单和最终任务书中的接任步骤。不要要求上传整个私人实验目录。
+
+
+## 2026-12-06 同步更正
+
+上一节“缺失/需要本机同步的材料”是 `c8a2e7e` 编制时的状态。当时对下列 SHA 的 GitHub commit 查询返回 422，那个记录仍然有效。2026-12-06 推送之后，同一 SHA 已能在远端读到。不要把编制时的 422 继续当成当前阻塞。
+
+| 材料 | 2026-12-06 实查 |
+|---|---|
+| L4e / N0 / N1 / N2 源码 | [`narrative/jx-narrative-l4e`](https://github.com/L-core-dev-team/Nine-cloud/tree/narrative/jx-narrative-l4e) @ `920d6d1d50d563fa4327cc8192690432841259b6` |
+| N3 | [`narrative/jx-narrative-n3`](https://github.com/L-core-dev-team/Nine-cloud/tree/narrative/jx-narrative-n3) @ `6ca42ab46f62ef9acac20fef79aebf63bd0b256e` |
+| N3-H 工程提交 | `3563a9d28d19c8ec45baf85839bdbe9cf9262ea8`，是 N3-H 头的父提交 |
+| N3-H 最终头 | [`narrative/jx-narrative-n3-hardened`](https://github.com/L-core-dev-team/Nine-cloud/tree/narrative/jx-narrative-n3-hardened) @ `76994714fedaaea683fc3ee64c0cb87ad6293983` |
+| 四模型设计与原型 | [FOUR-MODEL-HARDENING-INDEX.md](FOUR-MODEL-HARDENING-INDEX.md) |
+| G0-DEV 冻结裁决 | [N3H-G0-DEV-SUMMARY.md](N3H-G0-DEV-SUMMARY.md)，原文 SHA-256 `f93f42bda6f0f4e870b98045a876ed06b4f8350098284cd816d5ca67dd173d04` |
+| G0 外审 ZIP | 仍只在保管处。SHA-256 `b218d4861c7cbe0f0c074dda4ed208405217b8dad6c830e6198737b7c0f2435d` |
+| L4e.1 揭盲统计 | [L4E1-PILOT-SUMMARY.md](L4E1-PILOT-SUMMARY.md)。完整正文和私有包未上传 |
+| 操作与扫描记录 | [LOCAL-ASSET-SYNC-REPORT.md](LOCAL-ASSET-SYNC-REPORT.md) |
+
+L3 至 L4d 的原表没有变化。跨代分析里的 L4e.1 与 G0 数字已用本地白名单复算，见两份摘要，没有发现需要改写旧结论的冲突。

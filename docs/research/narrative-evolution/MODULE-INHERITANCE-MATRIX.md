@@ -29,3 +29,23 @@
 | 长轨迹验证 | L3/L4/N3 | 继承方法 | 实际人物、长记忆、规则事件、无污染 |
 
 不得将所有行当成必须增加的新模块；允许证明冗余后合并、替代或删除。稳定底座与创作策略分开。未读 N3-H 本机源码之前，不填写虚构目标 path 或标为已实施。
+
+
+## 2026-12-06 源码入口补充
+
+下表只补已经核到的历史路径。它不改变上面的取舍，也不把任何一行标成已经在 Omega 中实现。N3-H 列是 `76994714` 上的当前文件。
+
+| 能力 | 可打开的历史入口 | N3-H 树上的对应文件 |
+|---|---|---|
+| 叙述体任务框架 | `b0694be7` `narrative-literary/guide.ts`、`adapter.ts` | `n3/brief.ts`、`n3/draft.ts` |
+| 在场、知情、可见性 | `e4e8c398` `visibility.ts`、`project.ts` | 仍在 `narrative-engine/visibility.ts`、`project.ts`；结算白名单在 `n3/settlement.ts` |
+| 暂存、回档、删除世代 | `e4e8c398` `store.ts` | `n3/repository.ts`、`n3/schema.sql` |
+| 人物与导演设计 | `7e44e3f7` `L4C-CHARACTERS.md`、`L4C-DIRECTOR.md`；`164b6480` `literary-director.ts` | `n3/types.ts` 的 `CharacterSituation`、`SceneDirection`；前代 `literary-director.ts` 仍在树上 |
+| N0 / N1 / N2 | `920d6d1d` `experiment/l4e.ts` 的 `ARMS` | 不在 N3 策略枚举里。N1-R 是新的对照策略 |
+| N1-R 与 N3-H | 无更早的独立分支 | `n3/types.ts` 的 `n1rPolicy` 与 `n3Policy` |
+| 直接正文协议 | DeepSeek 草案 `archive/deepseek/proposed-contract.ts` | `n3/draft.ts`、`n3/provider-wire.ts` |
+| worker、lease、finishOne | GLM 方案 `archive/glm/` | `n3/runtime.ts`、`n3/repository.ts` |
+| 未知费用 | Qwen `archive/qwen/04-修复架构.md` | `experiment/l4d-spend-ledger.ts`、`scripts/narrative-n3/hardened-control.mjs` |
+| 呈现与映界契约 | 映界仓库另行阅读 | `packages/contracts/src/narrative-n3.ts`；文档状态 `NOT_INTEGRATED` |
+
+精确行号会随阅读提交变化。Pro 应在 `76994714` 上自行定位函数，不要沿用本表以外的想象路径。
