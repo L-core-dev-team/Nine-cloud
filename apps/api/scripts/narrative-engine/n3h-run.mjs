@@ -37,11 +37,26 @@ export async function executeDev(dir,mode,simulationProvider = simulatedProvider
   const bytes = await readFile(join(dir,'approval.json'));
   const t = JSON.parse(bytes);
   const ticketSha = digest(bytes);
+  const fxMode = ['inspect-fx','verify-fx','run-fx'].includes(mode);
+  let fx;
+  if (fxMode) {
+    const supplement = await readFile(join(dir,'fx-policy-v2.json'));
+    fx = JSON.parse(supplement);
+    const pem = await readFile(ownerPublic);
+    const originalSig = await readFile(join(dir,'approval.sig'));
+    verifySignature(bytes,originalSig,pem);
+    if (mode !== 'inspect-fx') verifySignature(supplement,await readFile(join(dir,'fx-policy-v2.sig')),pem);
+    const previousDecision = digest(Buffer.from(JSON.stringify({ticket:bytes.toString('base64'),sig:originalSig.toString('base64')})));
+    check(t.purpose==='G0_DEV_ONLY' && fx.scope==='N3H-G0-DEV-INTERNAL-FX-v2' && fx.approvalSha===ticketSha &&
+      fx.planSha===t.planSha && fx.previousDecision===previousDecision && (await decisionTip()).hash===previousDecision &&
+      fx.expiresAt===t.expiresAt && fx.internalCnyPerUsd===7.50 && fx.internalCnyPerUsd===t.fxCnyPerUsdUpper &&
+      fx.actualPaymentCny==='UNVERIFIED' && fx.ownerAcceptsPaymentDifference===true,'FX_SUPPLEMENT_DRIFT');
+  }
   const plan = JSON.parse(await readFile(join(dir,'plan.json')));
   check(t.scope===generationScope && plan.scope===generationScope && t.maxCalls===8 && t.retries===0 &&
     t.budgetCny===0.30 && t.providerIsolation===true && t.maxNewUnknownCalls===1 && t.acceptsResidualCharge===true &&
     windowsValid(t) && await fileSha(join(dir,'plan.json'))===t.planSha && await runtimeDigest()===t.runtimeSha &&
-    git('rev-parse','HEAD')===t.commit && git('rev-parse','HEAD^{tree}')===t.tree,'FROZEN_BINDING_DRIFT');
+    git('rev-parse','HEAD')===(fx ? fx.commit : t.commit) && git('rev-parse','HEAD^{tree}')===(fx ? fx.tree : t.tree),'FROZEN_BINDING_DRIFT');
   check(hashData(plan.cells)===hashData(pairOrder(plan.cells,plan.salt)) && hashData(plan.rates)===hashData(rates) &&
     hashData(plan.profiles)===hashData(profiles),'PLAN_DRIFT');
   for (const cell of plan.cells) {
@@ -49,7 +64,7 @@ export async function executeDev(dir,mode,simulationProvider = simulatedProvider
       hashData(cell.wire)===cell.wireSha && ['N3-H','N1-R'].includes(cell.route),'CELL_DRIFT');
   }
   check(hashData(t.adjudication.binding)===hashData(await historicalBinding()),'OLD_CALL_DRIFT');
-  if (mode==='inspect') {
+  if (mode==='inspect' || mode==='inspect-fx' || mode==='verify-fx') {
     const ledger = await readSpendLedgerState(ledgerPath);
     const tip = await decisionTip();
     const openingLedgerMatches = await fileSha(ledgerPath)===t.openingLedgerSha;
@@ -63,9 +78,10 @@ export async function executeDev(dir,mode,simulationProvider = simulatedProvider
     const pool = poolForDev();
     try { await verifyHostCells(pool,plan.cells); } finally { await pool.end(); }
     return {frozenBindingsValid:true,purpose:t.purpose,approvalSha:ticketSha,planSha:t.planSha,cells:plan.cells.length,
-      commit:t.commit,runtimeSha:t.runtimeSha,openingLedgerMatches,economicView:economicView(ledger,tip.last)};
+      commit:fx?.commit ?? t.commit,...(fx ? {internalCnyPerUsd:fx.internalCnyPerUsd,actualPaymentCny:fx.actualPaymentCny,
+        supplementSignature:mode==='verify-fx'?'VERIFIED':'NOT_CHECKED',previousDecision:fx.previousDecision} : {}),runtimeSha:t.runtimeSha,openingLedgerMatches,economicView:economicView(ledger,tip.last)};
   }
-  check(simulation || mode==='run' || mode==='recognize','UNKNOWN_MODE');
+  check(simulation || mode==='run' || mode==='run-fx' || mode==='recognize','UNKNOWN_MODE');
   let signature;
   let acceptedDecision;
   if (!simulation) {
@@ -73,8 +89,10 @@ export async function executeDev(dir,mode,simulationProvider = simulatedProvider
     signature = await readFile(join(dir,'approval.sig'));
     verifySignature(bytes,signature,await readFile(ownerPublic));
     if (mode==='recognize') return {decision:await applyDecision(bytes,signature)};
-    const fx = Number(process.env.N3H_VERIFIED_EFFECTIVE_FX);
-    check(Number.isFinite(fx) && fx>0 && fx<=t.fxCnyPerUsdUpper,'VERIFY_EFFECTIVE_FX');
+    if (!fx) {
+      const effective = Number(process.env.N3H_VERIFIED_EFFECTIVE_FX);
+      check(Number.isFinite(effective) && effective>0 && effective<=t.fxCnyPerUsdUpper,'VERIFY_EFFECTIVE_FX');
+    }
     check(process.env.N3H_NEW_OPENAI_KEY && process.env.N3H_NEW_DEEPSEEK_KEY,'NEW_PRIVATE_CREDENTIALS_REQUIRED');
     const disks = await Promise.all(['C:/','D:/'].map(path=>statfs(path,{bigint:true})));
     check(disks.every(d=>d.bavail*d.bsize>=10n*1024n**3n),'DISK_LAUNCH_CONDITION');
@@ -84,7 +102,7 @@ export async function executeDev(dir,mode,simulationProvider = simulatedProvider
         check(hashData(await otherConfirmedCharges(opening))===hashData(t.priorConfirmed),'UNRELATED_HISTORICAL_EXPOSURE');
       }
     });
-    acceptedDecision = await applyDecision(bytes,signature);
+    acceptedDecision = fx ? fx.previousDecision : await applyDecision(bytes,signature);
   } else check(t.purpose==='SIMULATION_ONLY','SIMULATION_TICKET_REQUIRED');
 
   const ledgerFile = simulation ? join(dir,'zero-simulation-ledger.json') : ledgerPath;
@@ -193,7 +211,7 @@ export async function executeDev(dir,mode,simulationProvider = simulatedProvider
 if (resolve(process.argv[1]??'')===fileURLToPath(import.meta.url)) {
   const mode=process.argv[2], dir=resolve(process.argv[3]);
   const report=await executeDev(dir,mode);
-  if (mode==='run' || mode==='simulate') {
+  if (mode==='run' || mode==='run-fx' || mode==='simulate') {
     const path=join(dir,mode+'-result-'+Date.now()+'.json');
     await writeFile(path,JSON.stringify(report,null,2)+'\n',{flag:'wx'});
     console.log(JSON.stringify({path,sha256:await fileSha(path),planned:report.planned,completePairs:report.completePairs,globalStop:report.globalStop}));
