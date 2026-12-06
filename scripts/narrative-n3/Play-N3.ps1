@@ -1,5 +1,5 @@
 param(
-  [ValidateSet('fixture-n3','fixture-n1r','off')][string]$Mode = 'fixture-n3',
+  [ValidateSet('fixture-n3','fixture-n1r','simulated-n3h','simulated-n1r','off')][string]$Mode = 'simulated-n3h',
   [int]$Port = 19284,
   [int]$ApiPort = 19283
 )
@@ -9,7 +9,30 @@ $env:JIUXIAO_NARRATIVE_N3 = $Mode
 $env:N3_PLAY_PORT = [string]$Port
 $env:N3_API_PORT = [string]$ApiPort
 if (!$env:N3_TEST_DATABASE_URL) {
-  $env:N3_TEST_DATABASE_URL = 'postgresql://postgres:n3local@127.0.0.1:15474/jiuxiao_n3_test'
+  $env:N3_TEST_DATABASE_URL = 'postgresql://postgres:n3local@127.0.0.1:15574/jiuxiao_n3_test'
+}
+if (([uri]$env:N3_TEST_DATABASE_URL).Port -eq 15574 -and ([uri]$env:N3_TEST_DATABASE_URL).Host -eq '127.0.0.1') {
+  docker info --format '{{.ServerVersion}}' *> $null
+  if ($LASTEXITCODE -ne 0) {
+    docker desktop start
+    if ($LASTEXITCODE -ne 0) { throw 'Docker Desktop must be running to open the isolated save database.' }
+  }
+  $db = (docker inspect jx-n3h-isolated-pg | ConvertFrom-Json)[0]
+  $port = $db.HostConfig.PortBindings.'5432/tcp'
+  if ($db.Config.Image -ne 'postgres:17-alpine' -or $port.Count -ne 1 -or $port[0].HostIp -ne '127.0.0.1' -or $port[0].HostPort -ne '15574') {
+    throw 'Unexpected isolated database container binding.'
+  }
+  if (!$db.State.Running) {
+    docker start jx-n3h-isolated-pg | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw 'Could not start jx-n3h-isolated-pg.' }
+  }
+  $ready = $false
+  for ($attempt = 0; $attempt -lt 40; $attempt++) {
+    docker exec jx-n3h-isolated-pg pg_isready -q -U postgres -d jiuxiao_n3_test
+    if ($LASTEXITCODE -eq 0) { $ready = $true; break }
+    Start-Sleep -Milliseconds 250
+  }
+  if (!$ready) { throw 'Isolated PostgreSQL did not become ready.' }
 }
 $root = Resolve-Path (Join-Path $PSScriptRoot '../..')
 if (!(Test-Path (Join-Path $root 'apps/api/dist/index.js'))) {

@@ -29,7 +29,7 @@ async function refreshStory() {
   }
   el('feedback').replaceChildren(...view.factualFeedback.map(line => Object.assign(document.createElement('li'), { textContent: line })));
   el('prose').textContent = view.artifact?.renderedProse ?? '';
-  el('status').textContent = view.state;
+  el('status').textContent = [view.state, view.artifact?.source].filter(Boolean).join(' · ');
   if (pending.has(view.state)) refreshTimer = setTimeout(() => { void refreshStory(); }, 130);
 }
 
@@ -66,11 +66,13 @@ async function run(operation) {
   if (requestedSave) return;
   requestedSave = true;
   clearTimeout(refreshTimer);
+  el('new').disabled = true;
   el('send').disabled = true;
   el('status').textContent = '读取游戏…';
   try { await operation(); } catch (error) { el('status').textContent = String(error.message); }
   finally {
     requestedSave = false;
+    el('new').disabled = false;
     for (const id of ['send', 'export', 'erase']) el(id).disabled = !saveId;
   }
 }

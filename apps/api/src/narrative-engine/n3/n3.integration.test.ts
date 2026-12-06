@@ -183,7 +183,7 @@ spec('N3 actual P1 rules, PostgreSQL and asynchronous presentation', () => {
     await worker.drain();
     expect(callCount).toBe(1);
     expect(await restarted.read(owner, save.saveId, fourth.receipt.idempotencyKey)).toMatchObject({
-      state: 'OUTCOME_UNKNOWN', binding: { deletionEpoch: 1 }, artifact: { deliveryKind: 'WITHHELD' },
+      state: 'OUTCOME_UNKNOWN', binding: { deletionEpoch: 1 }, artifact: { deliveryKind: 'FACTUAL_FALLBACK', source: 'authoritative-feedback' },
     });
   }, 15_000);
 

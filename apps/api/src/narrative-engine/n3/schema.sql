@@ -63,3 +63,34 @@ CREATE TABLE IF NOT EXISTS narrative_n3_private.obligations (
   data jsonb NOT NULL,
   PRIMARY KEY(save_id,branch_id,epoch,id)
 );
+
+-- Independent of deletable narrative content. Only accounting and opaque request identities survive erasure.
+CREATE TABLE IF NOT EXISTS narrative_n3_private.attempt_cost (
+  attempt uuid PRIMARY KEY,
+  request_sha text NOT NULL,
+  state text NOT NULL CHECK (state IN ('SENDING','SIMULATED_ZERO','USAGE_RECORDED','UNKNOWN')),
+  input_tokens bigint, output_tokens bigint,
+  served_model text, http_status int, reason text,
+  started_at timestamptz NOT NULL DEFAULT now(), received_at timestamptz
+);
+
+CREATE SCHEMA IF NOT EXISTS n3h_dev_rules;
+REVOKE ALL ON SCHEMA n3h_dev_rules FROM PUBLIC;
+CREATE TABLE IF NOT EXISTS n3h_dev_rules.watch_events (
+  save_id text NOT NULL REFERENCES public.game_saves(id) ON DELETE CASCADE,
+  branch_id text NOT NULL, rule_version text NOT NULL, kind text NOT NULL CHECK(kind IN ('WATCH_BEGAN','BELL_SOUNDED')),
+  turn_id text NOT NULL, revision integer NOT NULL, minute integer NOT NULL, due integer NOT NULL, receipt_sha text NOT NULL,
+  PRIMARY KEY(save_id,branch_id,rule_version,kind),
+  FOREIGN KEY(save_id,turn_id) REFERENCES public.turn_requests(save_id,idempotency_key) ON DELETE CASCADE DEFERRABLE INITIALLY DEFERRED
+);
+ALTER TABLE narrative_n3_private.attempt_cost ADD COLUMN IF NOT EXISTS settlement_ref text;
+
+-- Scope registry is shared by product and experiment views of the same save.
+CREATE TABLE IF NOT EXISTS n3h_dev_rules.save_lanes (
+  save_id text NOT NULL REFERENCES public.game_saves(id) ON DELETE CASCADE,
+  namespace text NOT NULL, PRIMARY KEY(save_id,namespace)
+);
+CREATE TABLE IF NOT EXISTS n3h_dev_rules.revoked_saves (
+  save_id text PRIMARY KEY REFERENCES public.game_saves(id) ON DELETE CASCADE,
+  epoch integer NOT NULL
+);

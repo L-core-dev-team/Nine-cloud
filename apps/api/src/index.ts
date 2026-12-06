@@ -1,4 +1,4 @@
-import { fixtureProvider, installOfflineSchema, NarrativeN3Worker, offlinePolicy, offlineProtocol } from './narrative-engine/n3/runtime.js';
+import { simulatedProvider, fixtureProvider, installOfflineSchema, NarrativeN3Worker, offlinePolicy, offlineProtocol } from './narrative-engine/n3/runtime.js';
 import { NarrativeN3Repository } from './narrative-engine/n3/repository.js';
 import { createN3TurnHost } from './narrative-engine/n3/host.js';
 import { localCardOptions, verifyLocalCardSchema } from './card-import/local-runtime.js';
@@ -91,7 +91,9 @@ const app = createApp({ query: sql => pool.query(sql) }, emailAuth ? {
   memoryRecall: turnRepository.recallObservationPage ? { reader: turnRepository.recallObservationPage } : undefined,
 } : undefined, cards);
 
-const n3Worker = narrativeN3 ? new NarrativeN3Worker(narrativeN3, fixtureProvider) : undefined;
+const n3Worker = narrativeN3 ? new NarrativeN3Worker(narrativeN3, n3Policy?.hardened
+  ? simulatedProvider({ kind: 'responses', requestedModel: 'simulated', servedModels: ['simulated'],
+    format: n3Protocol === 'plain-text-v1' ? 'plain-text' : 'schema' }) : fixtureProvider) : undefined;
 let drain: Promise<number | void> | undefined;
 const n3Timer = n3Worker ? setInterval(() => {
   if (!drain) drain = n3Worker.drain().catch(() => { console.error('N3 worker operation failed.'); })

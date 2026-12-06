@@ -12,7 +12,7 @@ import {
 
 const pack = new Map<string, Readonly<Record<string, unknown>>>(PROLOGUE_V1_CONTENT_PACK.entries.map(entry => [entry.id, entry.content]));
 
-export type TurnInput = { before: SaveEnvelope; after: SaveEnvelope; receipt: TurnReceipt; requested: boolean };
+export type TurnInput = { before: SaveEnvelope; after: SaveEnvelope; receipt: TurnReceipt; requested: boolean; playerExpression?: string; watch?: import('./watch-rule.js').WatchObservation };
 export type SceneHistory = { episodes: readonly Episode[]; knowledge: readonly KnowledgeView[]; obligations: readonly Obligation[] };
 export const emptyHistory: SceneHistory = Object.freeze({ episodes: [], knowledge: [], obligations: [] });
 
@@ -34,15 +34,26 @@ const axes: Record<FunctionKind, readonly string[]> = {
   reward: ['结果的余波'], recollection: ['过往的回声'], still: [],
 };
 
-export function directScene(input: Pick<SceneBrief, 'setting' | 'facts' | 'characters' | 'continuity' | 'turnFunctions'>): SceneDirection {
+export function directScene(input: Pick<SceneBrief, 'setting' | 'facts' | 'characters' | 'continuity' | 'turnFunctions'>, hardened = false): SceneDirection {
   // Typed scene context never outranks an actual crisis or replaces a settlement.
   const values = new Set(input.turnFunctions);
   if (input.setting.kind === 'battle') values.add('crisis');
   const primaryFunctions = priorities.filter(kind => values.has(kind) && (kind !== 'still' || values.size === 1));
   const main = primaryFunctions[0] ?? 'still';
   const aestheticAxes = [...axes[main]];
-  if (aestheticAxes.length < 2 && input.continuity.some(ep => ep.kind === 'K3') && main !== 'recollection') aestheticAxes.push('过往的回声');
+  const secondary = primaryFunctions.find(kind => kind !== main && axes[kind].length);
+  if (hardened && secondary && aestheticAxes.length < 2) aestheticAxes.push(axes[secondary][0]!);
+  if (aestheticAxes.length < 2 && input.continuity.some(ep => ep.kind === 'K3' && !ep.authorizedEcho) && main !== 'recollection') aestheticAxes.push('过往的回声');
+  const declined = input.facts.settlementTrace.some(row => row.outcome === 'refused');
+  const completed = input.facts.settlementTrace.some(row => row.outcome === 'completed' && row.materiality === 'essential');
+  const craft = declined ? '留意拒绝之后两人还各自在做什么。'
+    : main === 'crisis' ? '让危险和可行的动作在空间里站得住。'
+    : main === 'reward' && completed ? '看所得之物怎样改变眼下的处境。'
+    : main === 'discovery' ? '从看得到的细处靠近尚未明白的事情。'
+    : main === 'relation' && input.characters.some(row => row.tensionRefs.length) ? '让两个人眼下各有牵挂。'
+    : main === 'cultivation' ? '给身体感受到的变化留下时间。' : undefined;
   return {
+    ...(hardened && craft ? { craftCue: craft } : {}),
     primaryFunctions, focusSettlementIds: input.facts.settlementTrace.filter(row => row.materiality === 'essential').map(row => row.settlementId),
     characterTensions: [...new Set(input.characters.flatMap(row => row.tensionRefs))],
     aestheticAxes: aestheticAxes.slice(0, 2), pacing: main === 'still' ? 'brief' : main === 'crisis' ? 'scene' : 'adaptive',
@@ -52,7 +63,7 @@ export function directScene(input: Pick<SceneBrief, 'setting' | 'facts' | 'chara
 }
 
 function selectContinuity(history: SceneHistory, binding: NarrativeTurnBinding, setting: SceneBrief['setting'],
-  actors: readonly string[], functions: readonly FunctionKind[], enhanced: boolean): Episode[] {
+  actors: readonly string[], functions: readonly FunctionKind[], enhanced: boolean, factLimit = 6): Episode[] {
   const eligible = history.episodes.filter(ep => ep.revision < binding.afterRevision && ep.gameMinute <= setting.gameMinute);
   const count = (ep: Episode) => 4 * Number(ep.placeId === setting.placeId)
     + 5 * Number(ep.actorIds.some(id => actors.includes(id)))
@@ -60,7 +71,7 @@ function selectContinuity(history: SceneHistory, binding: NarrativeTurnBinding, 
   const sorted = eligible.sort((a, b) =>
     (enhanced ? count(b) - count(a) : 0) || b.revision - a.revision || a.sourceRef.localeCompare(b.sourceRef));
   const seen = new Set<string>();
-  const limits = { K1: 6, K3: 3 };
+  const limits = { K1: factLimit, K3: 3 };
   return sorted.filter(ep => {
     const key = ep.kind + ':' + ep.text.trim();
     if (seen.has(key) || limits[ep.kind] <= 0) return false;
@@ -121,7 +132,7 @@ export function compileScene(input: TurnInput, history: SceneHistory, policy: Na
     const label = resourceLabel(resource);
     const text = label + '由' + resource.before + resource.unit + '变为' + resource.after + resource.unit;
     accountFeedback.push(text + '。');
-    if (resource.dimension !== 'item_stack') continue;
+    if (policy.hardened || resource.dimension !== 'item_stack') continue;
     anchors.push({ ref: 'f' + (anchors.length + 1), settlementId: resource.settlementId,
       factRef: resource.settlementId + ':' + resource.resourceId,
       form: 'resourceBalancePhrase', renderedText: text, required: true, allowedFrame: 'narration' });
@@ -132,8 +143,8 @@ export function compileScene(input: TurnInput, history: SceneHistory, policy: Na
     const speakerId = event.payload.npcId;
     for (const line of talkLines(event, hints)) {
       anchors.push({ ref: 'q' + (anchors.length + 1), settlementId: event.id + ':0', factRef: event.id + ':dialogue',
-        form: 'quotedUtterance', renderedText: (approvedLabel(speakerId) ?? '对方') + '说：“' + line + '”',
-        required: true, allowedFrame: 'authorized_utterance', speakerId });
+        form: 'quotedUtterance', renderedText: policy.hardened ? '“' + line + '”' : (approvedLabel(speakerId) ?? '对方') + '说：“' + line + '”',
+        required: !policy.hardened, allowedFrame: 'authorized_utterance', speakerId });
     }
   }
 
@@ -163,7 +174,14 @@ export function compileScene(input: TurnInput, history: SceneHistory, policy: Na
   }
   const actions = approvedPlayerActions({ ...after, state: { ...after.state, facts: newFacts } });
   const opportunities: StoryOpportunity[] = [];
-  if (policy.opportunities) {
+  if (policy.hardened && policy.opportunities) {
+    for (const debt of obligations.filter(row => row.state === 'OPEN' && row.id === quest)) {
+      const claim = actions.find(action => action.kind === 'quest');
+      if (claim) opportunities.push({ id: debt.id, sourceRefs: [debt.sourceRef], preconditionsRef: 'p1-quest-reward',
+        eligibleActorIds: debt.actorIds, earliestGameMinute: setting.gameMinute, expiryGameMinute: null,
+        consequenceCommandRef: claim.id, dramaticFunction: 'reward', revealPolicyRef: visibilityVersion, label: debt.label });
+    }
+  } else if (policy.opportunities) {
     for (const action of actions) {
       const isTalk = action.kind === 'talk';
       const isReward = action.kind === 'quest';
@@ -183,13 +201,14 @@ export function compileScene(input: TurnInput, history: SceneHistory, policy: Na
       actorId: 'npc_cenjiu', name: '岑九', stableCharacterRefs: ['芦花渡摆渡人，工钱按趟算。'],
       currentGoalRefs: uncleared ? ['过渡的生计受阻'] : ['维持渡口的日常生计'],
       tensionRefs: uncleared ? ['渡口堵着，摆渡工钱随趟数停了下来。'] : [],
-      relationshipRefs: recent ? ['曾有过交谈。'] : [],
+      relationshipRefs: recent ? [policy.hardened && recent.outcome === 'refuse' ? '此前的交谈以拒绝告终。' : '曾有过交谈。'] : [],
       knowledgeRefs: knowledge.filter(view => view.holderId === 'npc_cenjiu').map(view => view.factId),
       availableActionRefs: [], commitments: [], voiceCue: '短句，不用敬语，不主动催。',
     });
   }
 
-  const feedback = [...projected.settlements.map(row => row.authorizedDescription), ...accountFeedback,
+  const bell = input.watch && policy.hardened ? '渡口的值渡记时人按时鸣铃。' : undefined;
+  const feedback = [...(bell ? [bell] : []), ...projected.settlements.map(row => row.authorizedDescription), ...accountFeedback,
     ...(hints.playerConditionLines ?? []), ...anchors.filter(anchor => anchor.allowedFrame === 'authorized_utterance').map(anchor => anchor.renderedText)];
   const absent = projected.settlements.some(row => row.kind === 'UNMAPPED');
   const repeated = functions.every(kind => kind === 'still') && !anchors.length &&
@@ -199,17 +218,37 @@ export function compileScene(input: TurnInput, history: SceneHistory, policy: Na
   const disposition = absent ? 'withhold' : !input.requested || repeated ? 'none' : 'generate';
   const facts = { settlementTrace: projected.settlements, resources: projected.resources, gameMinute: setting.gameMinute,
     location: { before: before.state.locationId, after: after.state.locationId } };
-  const continuity = selectContinuity(history, binding, setting, actors, functions, policy.enhancedRecall);
+  const visibleActors = policy.hardened ? [...new Set([...actors, ...activeTargets.map(target => target.targetId)])] : actors;
+  const relevant = policy.hardened ? history.episodes.filter(ep => {
+    if (ep.kind === 'K3') return false; // Older excerpts have no authority or verified speaker binding.
+    return ep.placeId === setting.placeId || ep.actorIds.some(actor => visibleActors.includes(actor)) ||
+      obligations.some(debt => debt.state === 'OPEN' && debt.sourceRef === ep.sourceRef);
+  }) : history.episodes;
+  const baseHistory = policy.hardened ? selectContinuity({ ...history, episodes: relevant }, binding, setting,
+    visibleActors, functions, false, 2) : [];
+  const continuity = selectContinuity({ ...history, episodes: relevant }, binding, setting, visibleActors, functions,
+    policy.enhancedRecall, policy.hardened ? 3 : 6);
+  if (policy.hardened && policy.enhancedRecall) {
+    const echo = history.episodes.filter(ep => ep.kind === 'K3' && ep.authorizedEcho &&
+      ep.revision + 1 < binding.afterRevision && ep.gameMinute <= setting.gameMinute &&
+      actors.includes(ep.authorizedEcho.actor) && projected.settlements.some(change =>
+        change.targetIds.includes(ep.authorizedEcho!.actor) && change.materiality === 'essential' && change.outcome !== 'unknown'))
+      .sort((a,b) => b.revision - a.revision)[0];
+    if (echo) continuity.push({ ...echo, text: echo.authorizedEcho!.quote });
+  }
   const scope = { worldId: 'world_jiuxiao', sceneId: setting.placeId, narrativeTaskId: binding.turnId };
   const visual = { schemaVersion: 1 as const, integration: 'NOT_INTEGRATED' as const, binding, scope,
     placeId: setting.placeId, visibleActorIds: [...actors, ...activeTargets.map(target => target.targetId)],
-    visibleAnchors: setting.visibleAnchors, actionResults: projected.settlements.filter(row => row.kind !== "UNMAPPED" && row.materiality !== "silent").map(row => row.kind + ":" + row.outcome),
+    visibleAnchors: bell ? [...setting.visibleAnchors,bell] : setting.visibleAnchors, actionResults: projected.settlements.filter(row => row.kind !== "UNMAPPED" && row.materiality !== "silent").map(row => row.kind + ":" + row.outcome),
     gameMinute: setting.gameMinute, validThroughRevision: binding.afterRevision };
   return {
-    binding, viewpoint: 'player', setting, facts, characters, visibleActorIds: actors, knowledge,
+    binding, viewpoint: 'player', setting, facts, characters, visibleActorIds: visibleActors, knowledge,
+    ...(policy.hardened ? { baseHistory } : {}),
+    ...(bell && input.watch ? { visibleRuleEvent: { text: bell, sourceRef: input.watch.sourceRef } } : {}),
+    ...(policy.hardened && input.playerExpression ? { playerExpression: input.playerExpression } : {}),
     obligations, opportunities, continuity, anchors, direction: policy.director ? directScene({
       setting, facts, characters, continuity, turnFunctions: functions,
-    }) : null,
+    }, policy.hardened) : null,
     promptBudget, feedback, disposition, visual, turnFunctions: functions,
     diagnostics: absent ? [{ code: 'UNMAPPED_EVENT', severity: 'hard' }] : [],
   };
@@ -218,6 +257,15 @@ export function compileScene(input: TurnInput, history: SceneHistory, policy: Na
 export function episodesFrom(brief: SceneBrief, artifact?: NarrativeArtifact): Episode[] {
   const shared = { placeId: brief.setting.placeId, revision: brief.binding.afterRevision,
     gameMinute: brief.setting.gameMinute, actorIds: brief.visibleActorIds };
+  if (artifact && brief.binding.narrativePolicyVersion.startsWith('n3-h-')) {
+    // Record that an expression was delivered. Never feed the writer's invention into later factual memory.
+    if (artifact.deliveryKind !== 'LITERARY' || !artifact.renderedHash) return [];
+    const quote = brief.anchors.find(row => row.allowedFrame === 'authorized_utterance' && row.speakerId &&
+      artifact.renderEvidence.some(render => render.anchorRef === row.ref));
+    return [{ ...shared, ...(quote?.speakerId ? { authorizedEcho: { actor: quote.speakerId, quote: quote.renderedText } } : {}),
+      kind: 'K3', sourceRef: artifact.renderedHash,
+      subject: brief.turnFunctions[0] ?? 'still', text: '' }];
+  }
   if (artifact?.deliveryKind === 'LITERARY' && artifact.renderedProse) return [{
     ...shared, kind: 'K3', sourceRef: artifact.receiptTraceRef,
     subject: brief.direction?.primaryFunctions[0] ?? brief.turnFunctions[0] ?? 'still',

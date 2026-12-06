@@ -1,5 +1,6 @@
+import { advanceWatch } from './watch-rule.js';
 import { AsyncLocalStorage } from 'node:async_hooks';
-import { SaveEnvelopeSchema } from '@jiuxiao/contracts';
+import { ActionIntentSchema, SaveEnvelopeSchema } from '@jiuxiao/contracts';
 import type { NarrativePresentationPort } from './types.js';
 import type { Pool } from 'pg';
 import { createPostgresServerTurnRepository } from '../../services/postgres-server-turn.js';
@@ -10,8 +11,8 @@ type N3Result = ServerTurnResult & { presentation?: NarrativePresentationPort | 
 
 /** The signed rule service and transaction stay intact. The existing transaction guard
  * installs an outbox record before the receipt INSERT, using a deferred foreign key. */
-export function createN3TurnHost(pool: Pool, rules: ServerTurnRules, narrative: NarrativeN3Repository): { repository: ServerTurnRepository; service: ServerTurnService } {
-  const scope = new AsyncLocalStorage<{ requested: boolean }>();
+export function createN3TurnHost(pool: Pool, rules: ServerTurnRules, narrative: NarrativeN3Repository, companions: readonly NarrativeN3Repository[] = []): { repository: ServerTurnRepository; service: ServerTurnService } {
+  const scope = new AsyncLocalStorage<{ requested: boolean; playerExpression?: string }>();
   const repository = createPostgresServerTurnRepository(pool, true, undefined, async (client, commit) => {
     const settings = scope.getStore();
     if (!settings) throw Error('N3_TURN_SCOPE_REQUIRED');
@@ -19,12 +20,17 @@ export function createN3TurnHost(pool: Pool, rules: ServerTurnRules, narrative: 
       [commit.save.saveId, commit.ownerId])).rows[0];
     if (row?.revision !== commit.expectedRevision) throw Error('N3_SNAPSHOT_MISMATCH');
     const before = SaveEnvelopeSchema.parse({ ...commit.save, revision: row.revision, state: row.snapshot });
-    await narrative.seed(client, commit, { before, after: commit.save, receipt: commit.receipt, requested: settings.requested });
+    const input = { before, after: commit.save, receipt: commit.receipt, ...settings };
+    const observation = narrative.hardened ? await advanceWatch(client, input) : null;
+    for (const lane of [narrative, ...companions]) await lane.seed(client, commit, { ...input, ...(observation ? { watch: observation } : {}) });
   });
 
   class N3TurnService extends ServerTurnService {
     override async execute(owner: string, raw: unknown, requestNarrative = false, cancellation?: AbortSignal): Promise<N3Result> {
-      const result = await scope.run({ requested: requestNarrative }, () => super.execute(owner, raw, false, cancellation));
+      const intent = ActionIntentSchema.safeParse(raw);
+      const action = intent.success ? intent.data : undefined;
+      const words = action?.kind === 'free_text' ? action.payload.text : action?.kind === 'talk' ? action.payload.utterance : undefined;
+      const result = await scope.run({ requested: requestNarrative, ...(words && words.length <= 400 ? { playerExpression: words } : {}) }, () => super.execute(owner, raw, false, cancellation));
       if (result.status !== 'accepted') return result;
       try {
         const view = await narrative.read(owner, result.receipt.saveId, result.receipt.idempotencyKey);

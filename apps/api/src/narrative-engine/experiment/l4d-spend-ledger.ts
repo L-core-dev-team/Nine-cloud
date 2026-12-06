@@ -38,6 +38,7 @@ export type L4dSpendReservationState = {
   estimateCny: number;
   phase: string;
   at: string;
+  cellRef?: string;
 };
 
 export type L4dSpendBreach = {
@@ -59,12 +60,13 @@ export type L4dSpendLedgerState = {
   total: L4dSpendProviderState;
   reservations: Record<string, L4dSpendReservationState>;
   breaches: L4dSpendBreach[];
+  settledAttempts?: Record<string, { provider: string; estimateCny: number; costCny: number | null; phase: string; cellRef?: string }>;
 };
 
 export type L4dSpendLedger = {
   readonly path: string;
   readonly caps: L4dSpendCaps;
-  reserve(input: { provider: string; estimateCny: number; phase: string }): Promise<{ id: string }>;
+  reserve(input: { provider: string; estimateCny: number; phase: string; attemptId?: string; cellRef?: string; guard?: (state: L4dSpendLedgerState) => void }): Promise<{ id: string }>;
   settle(input: { id: string; costCny: number | null }): Promise<void>;
   recordExternal(input: { provider: string; costCny: number; calls?: number; note?: string }): Promise<void>;
   snapshot(): Promise<L4dSpendLedgerState>;
@@ -153,6 +155,15 @@ export async function openSpendLedger(path: string, caps?: L4dSpendCaps): Promis
   return ledgerFor(path, state.caps);
 }
 
+export async function openForBoundSettlement(path: string) {
+  const { caps } = await readState(path);
+  return { settle: ledgerFor(path, caps).settle };
+}
+
+export async function withSpendSnapshot<T>(path: string, apply: (state: L4dSpendLedgerState) => Promise<T>): Promise<T> {
+  return withLock(path, async () => apply(await readState(path)));
+}
+
 export async function readSpendLedgerState(path: string): Promise<L4dSpendLedgerState> {
   return readState(path);
 }
@@ -161,6 +172,7 @@ export async function reconcileSpendLedgerFile(path: string): Promise<number> {
   return withLock(path, async () => {
     const state = await readState(path);
     const entries = Object.values(state.reservations);
+    if (entries.some(entry => entry.cellRef)) throw Error('N3H_BOUND_SETTLEMENT_REQUIRED');
     for (const reservation of entries) {
       const provider = state.providers[reservation.provider]!;
       delete state.reservations[reservation.id];
@@ -202,8 +214,14 @@ function ledgerFor(path: string, caps: L4dSpendCaps): L4dSpendLedger {
         && state.total.spentCny + state.total.reservedCny + input.estimateCny > state.caps.totalCny) {
         throw new Error('L4D_SPEND_LEDGER_TOTAL_BUDGET_STOP');
       }
-      const id = randomUUID();
+      input.guard?.(state);
+      const id = input.attemptId ?? randomUUID();
+      if (input.attemptId && (!/^[0-9a-f-]{36}$/.test(id) || state.settledAttempts?.[id] || state.reservations[id]))
+        throw Error('ATTEMPT_ALREADY_USED_OR_INVALID');
+      if (input.cellRef && [...Object.values(state.reservations), ...Object.values(state.settledAttempts ?? {})]
+        .some(entry => entry.phase === input.phase && entry.cellRef === input.cellRef)) throw Error('CELL_ALREADY_RESERVED');
       state.reservations[id] = {
+        ...(input.cellRef ? { cellRef: input.cellRef } : {}),
         id,
         provider: input.provider,
         estimateCny: input.estimateCny,
@@ -221,7 +239,15 @@ function ledgerFor(path: string, caps: L4dSpendCaps): L4dSpendLedger {
     settle: input => withLock(path, async () => {
       const state = await readState(path);
       const reservation = state.reservations[input.id];
-      if (!reservation) throw new Error(`L4D_SPEND_LEDGER_RESERVATION_MISSING:${input.id}`);
+      if (!reservation) {
+        if (state.settledAttempts?.[input.id]?.costCny === input.costCny) return;
+        throw new Error(`L4D_SPEND_LEDGER_RESERVATION_MISSING:${input.id}`);
+      }
+      if (reservation.phase.startsWith('N3H-')) {
+        state.settledAttempts ??= {};
+        state.settledAttempts[input.id] = { provider: reservation.provider, estimateCny: reservation.estimateCny,
+          costCny: input.costCny, phase: reservation.phase, ...(reservation.cellRef ? { cellRef: reservation.cellRef } : {}) };
+      }
       const provider = state.providers[reservation.provider]!;
       delete state.reservations[input.id];
       state.total.reservedCny = Math.max(0, state.total.reservedCny - reservation.estimateCny);
@@ -264,6 +290,7 @@ function ledgerFor(path: string, caps: L4dSpendCaps): L4dSpendLedger {
     reconcileOpenReservations: () => withLock(path, async () => {
       const state = await readState(path);
       const entries = Object.values(state.reservations);
+      if (entries.some(entry => entry.cellRef)) throw Error('N3H_BOUND_SETTLEMENT_REQUIRED');
       for (const reservation of entries) {
         const provider = state.providers[reservation.provider]!;
         delete state.reservations[reservation.id];

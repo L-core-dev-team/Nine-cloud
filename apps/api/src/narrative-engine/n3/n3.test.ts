@@ -61,6 +61,7 @@ describe('N3 contract boundaries', () => {
 
   it('T05/T11 filters out holder-only data, keeps mandatory material under pressure and separates instructions from data', () => {
     const minimal = {
+      binding: { narrativePolicyVersion: 'n3-policy-v2/test' },
       setting: { placeLabel: '渡口', gameMinute: 4, visibleAnchors: [] }, facts: { settlementTrace: [
         { materiality: 'essential', authorizedDescription: '关键事实', outcome: 'failed', volition: 'rule_forced' },
       ] }, visibleActorIds: [], feedback: [], knowledge: [], obligations: [], anchors: [],

@@ -7,7 +7,12 @@ import { DraftError, finalizeArtifact, makeAuthorRequest, parseDraft, renderDraf
 import { hashData } from './settlement.js';
 import { policyVersion, visibilityVersion, type Episode, type KnowledgeMode, type NarrativePolicy, type SceneBrief } from './types.js';
 
-const space = 'narrative_n3_private';
+export function narrativeSpace(name: string) {
+  if (name !== 'narrative_n3_private' && !/^n3h_dev_[a-f0-9]{20}$/.test(name)) throw Error('INVALID_NARRATIVE_NAMESPACE');
+  return name;
+}
+export type JobTarget = { save: string; turn: string };
+
 function observedMode(memoryClass: string, channel: string): KnowledgeMode {
   if (memoryClass === 'subjective-belief') return 'believes';
   if (memoryClass === 'unclassified') return 'unknown';
@@ -24,8 +29,10 @@ const key = (job: Job) => [job.save_id, job.request_key, job.attempt] as const;
 
 export class NarrativeN3Repository {
   private readonly version: string;
+  private readonly space: string;
   constructor(private readonly pool: Pool, private readonly policy: NarrativePolicy, private readonly protocol: DraftProtocol,
-    private readonly leaseMs = 30_000) {
+    private readonly leaseMs = 30_000, namespace = 'narrative_n3_private') {
+    this.space = narrativeSpace(namespace);
     this.version = policyVersion(policy, protocol);
   }
 
@@ -44,8 +51,10 @@ export class NarrativeN3Repository {
 
   async seed(client: PoolClient, commit: AcceptedTurnCommitInput, input: TurnInput): Promise<void> {
     const { save } = commit;
-    await client.query(`INSERT INTO ${space}.epochs(save_id) VALUES($1) ON CONFLICT DO NOTHING`, [save.saveId]);
-    const epoch: number = (await client.query(`SELECT epoch FROM ${space}.epochs WHERE save_id=$1`, [save.saveId])).rows[0].epoch;
+    await client.query('INSERT INTO n3h_dev_rules.save_lanes(save_id,namespace) VALUES($1,$2) ON CONFLICT DO NOTHING', [save.saveId,this.space]);
+    await client.query(`INSERT INTO ${this.space}.epochs(save_id,epoch)
+      VALUES($1,coalesce((SELECT epoch FROM n3h_dev_rules.revoked_saves WHERE save_id=$1),0)) ON CONFLICT DO NOTHING`,[save.saveId]);
+    const epoch: number = (await client.query(`SELECT epoch FROM ${this.space}.epochs WHERE save_id=$1`, [save.saveId])).rows[0].epoch;
     const binding = bindTurn(input, epoch, this.policy, this.protocol);
     let brief: SceneBrief | null = null;
     let failure = '';
@@ -66,17 +75,17 @@ export class NarrativeN3Repository {
     const state = !brief || brief.disposition === 'withhold' ? 'WITHHELD'
       : brief.disposition === 'none' ? 'NO_NARRATIVE_REQUIRED' : 'QUEUED';
     const artifact = brief && state !== 'QUEUED' ? finalizeArtifact(brief, { deliveryKind: state === 'WITHHELD' ? 'WITHHELD' : 'NO_NARRATIVE_REQUIRED' }) : null;
-    await client.query(`INSERT INTO ${space}.jobs(save_id,request_key,branch_id,revision,epoch,policy,state,brief,binding,feedback,visual,artifact,brief_sha)
+    await client.query(`INSERT INTO ${this.space}.jobs(save_id,request_key,branch_id,revision,epoch,policy,state,brief,binding,feedback,visual,artifact,brief_sha)
       VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)`, [binding.saveId, binding.turnId, binding.branchId, binding.afterRevision,
       epoch, this.version, state, brief, binding, JSON.stringify(brief?.feedback ?? ['行动已结算，请查看可信回执。']),
       brief?.visual ?? null, artifact ?? (failure ? {
         binding, draftHash: null, renderedHash: null, receiptTraceRef: binding.receiptId, renderEvidence: [],
-        essentialOutcomeCoverage: [], deliveryKind: 'WITHHELD', diagnostics: [{ code: failure, severity: 'hard' }], source: 'offline-fixture',
+        essentialOutcomeCoverage: [], deliveryKind: 'WITHHELD', diagnostics: [{ code: failure, severity: 'hard' }], source: 'authoritative-feedback',
       } satisfies NarrativeArtifact : null), brief ? hashData(brief) : null]);
     if (!brief || brief.disposition === 'withhold') return;
     for (const item of episodesFrom(brief)) await this.insertEpisode(client, binding, item);
     for (const row of brief.obligations) {
-      await client.query(`INSERT INTO ${space}.obligations(save_id,branch_id,epoch,id,data) VALUES($1,$2,$3,$4,$5)
+      await client.query(`INSERT INTO ${this.space}.obligations(save_id,branch_id,epoch,id,data) VALUES($1,$2,$3,$4,$5)
         ON CONFLICT(save_id,branch_id,epoch,id) DO UPDATE SET data=excluded.data`, [binding.saveId, binding.branchId, epoch, row.id, row]);
     }
   }
@@ -85,14 +94,14 @@ export class NarrativeN3Repository {
     const base = [binding.saveId, binding.branchId, binding.deletionEpoch, binding.afterRevision];
     const filter = 'save_id=$1 AND branch_id=$2 AND epoch=$3 AND revision<$4';
     const episodes = (await client.query<{ data: Episode }>(`
-      (SELECT data FROM ${space}.episodes WHERE ${filter} AND kind='K1' ORDER BY revision DESC,source_ref LIMIT 24)
+      (SELECT data FROM ${this.space}.episodes WHERE ${filter} AND kind='K1' ORDER BY revision DESC,source_ref LIMIT 24)
       UNION
-      (SELECT data FROM ${space}.episodes WHERE ${filter} AND kind='K3' ORDER BY revision DESC,source_ref LIMIT 12)
+      (SELECT data FROM ${this.space}.episodes WHERE ${filter} AND kind='K3' ORDER BY revision DESC,source_ref LIMIT 12)
       UNION
-      (SELECT data FROM ${space}.episodes WHERE ${filter} AND (place_id=$5 OR actors && $6::text[]) ORDER BY revision DESC,source_ref LIMIT 24)
+      (SELECT data FROM ${this.space}.episodes WHERE ${filter} AND (place_id=$5 OR actors && $6::text[]) ORDER BY revision DESC,source_ref LIMIT 24)
       `, [...base, place, actors])).rows.map(row => row.data);
     const obligations = (await client.query(`
-      SELECT data FROM ${space}.obligations WHERE save_id=$1 AND branch_id=$2 AND epoch=$3 ORDER BY id`, base.slice(0, 3))).rows.map(row => row.data);
+      SELECT data FROM ${this.space}.obligations WHERE save_id=$1 AND branch_id=$2 AND epoch=$3 ORDER BY id`, base.slice(0, 3))).rows.map(row => row.data);
     const knowledge = actors.length ? (await client.query(`SELECT o.grant_id,o.npc_id,o.event_id,o.event_revision,o.observed_at_minute,o.channel,o.memory_class
       FROM public.npc_authorized_observation_outbox o WHERE o.save_id=$1 AND o.branch_id=$2
       AND o.npc_id=ANY($4::text[]) AND o.event_revision <= $3
@@ -107,11 +116,11 @@ export class NarrativeN3Repository {
   }
 
   private async insertEpisode(client: PoolClient, binding: NarrativeTurnBinding, row: Episode): Promise<void> {
-    await client.query(`INSERT INTO ${space}.episodes(save_id,request_key,branch_id,epoch,revision,kind,source_ref,place_id,actors,data)
+    await client.query(`INSERT INTO ${this.space}.episodes(save_id,request_key,branch_id,epoch,revision,kind,source_ref,place_id,actors,data)
       VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) ON CONFLICT DO NOTHING`,
     [binding.saveId,binding.turnId,binding.branchId,binding.deletionEpoch,row.revision,row.kind,row.sourceRef,row.placeId,row.actorIds,row]);
-    await client.query(`DELETE FROM ${space}.episodes e WHERE (e.save_id,e.branch_id,e.epoch,e.kind,e.source_ref) IN (
-      SELECT save_id,branch_id,epoch,kind,source_ref FROM ${space}.episodes
+    await client.query(`DELETE FROM ${this.space}.episodes e WHERE (e.save_id,e.branch_id,e.epoch,e.kind,e.source_ref) IN (
+      SELECT save_id,branch_id,epoch,kind,source_ref FROM ${this.space}.episodes
       WHERE save_id=$1 AND branch_id=$2 AND epoch=$3 AND kind=$4 ORDER BY revision DESC,source_ref OFFSET $5
     )`, [binding.saveId,binding.branchId,binding.deletionEpoch,row.kind,row.kind === 'K1' ? 256 : 64]);
   }
@@ -122,9 +131,6 @@ export class NarrativeN3Repository {
       const selected = await this.selectVisible(client, owner, save, 'AND j.request_key=$3', [turn], 1);
       const row = selected[0];
       if (!row) return null;
-      if (row.state === 'PUBLISHED' && row.brief && row.artifact) {
-        for (const item of episodesFrom(row.brief, row.artifact)) await this.insertEpisode(client, row.binding, item);
-      }
       return this.presentation(row);
     });
   }
@@ -135,10 +141,6 @@ export class NarrativeN3Repository {
       const exists = (await client.query('SELECT id FROM public.game_saves WHERE id=$1 AND owner_id=$2 FOR SHARE', [save,owner])).rowCount;
       if (!exists) return null;
       const rows = await this.selectVisible(client, owner, save, 'AND j.revision<$3::bigint', [before], 20);
-      for (const row of rows) {
-        if (row.state === 'PUBLISHED' && row.brief && row.artifact)
-          for (const item of episodesFrom(row.brief, row.artifact)) await this.insertEpisode(client, row.binding, item);
-      }
       return rows.map(row => this.presentation(row));
     });
   }
@@ -148,9 +150,9 @@ export class NarrativeN3Repository {
   }
 
   private async selectVisible(client: PoolClient, owner: string, save: string, filter: string, params: unknown[], limit: number) {
-    const { rows } = await client.query<Job & { current_revision: number }>(`SELECT j.*,s.revision AS current_revision FROM ${space}.jobs j
+    const { rows } = await client.query<Job & { current_revision: number }>(`SELECT j.*,s.revision AS current_revision FROM ${this.space}.jobs j
       JOIN public.game_saves s ON s.id=j.save_id
-      JOIN ${space}.epochs p ON p.save_id=s.id AND p.epoch=j.epoch
+      JOIN ${this.space}.epochs p ON p.save_id=s.id AND p.epoch=j.epoch
       WHERE s.owner_id=$1 AND s.id=$2 AND j.branch_id=coalesce(s.branch_id,'root') AND s.revision>=j.revision
         AND s.rule_version=j.binding->>'rulesVersion'
         AND coalesce(s.canon_artifact_hash,s.canon_version)=j.binding->>'canonVersion'
@@ -171,77 +173,143 @@ export class NarrativeN3Repository {
     return this.transaction(async client => {
       if (!await this.lockOwner(client, owner)) return false;
       if (!(await client.query('SELECT 1 FROM public.game_saves WHERE id=$1 AND owner_id=$2 FOR UPDATE', [save, owner])).rowCount) return false;
-      await client.query(`INSERT INTO ${space}.epochs(save_id,epoch) VALUES($1,1)
-        ON CONFLICT(save_id) DO UPDATE SET epoch=${space}.epochs.epoch+1`, [save]);
-      await client.query(`DELETE FROM ${space}.jobs WHERE save_id=$1`, [save]);
-      await client.query(`DELETE FROM ${space}.obligations WHERE save_id=$1`, [save]);
+      const epoch = (await client.query(`INSERT INTO n3h_dev_rules.revoked_saves(save_id,epoch)
+        VALUES($1,coalesce((SELECT epoch FROM ${this.space}.epochs WHERE save_id=$1),0)+1)
+        ON CONFLICT(save_id) DO UPDATE SET epoch=n3h_dev_rules.revoked_saves.epoch+1 RETURNING epoch`,[save])).rows[0].epoch;
+      const lanes = await client.query('SELECT namespace FROM n3h_dev_rules.save_lanes WHERE save_id=$1 ORDER BY namespace',[save]);
+      for (const scope of new Set([this.space,...lanes.rows.map(row=>narrativeSpace(row.namespace))])) {
+        await client.query(`INSERT INTO ${scope}.epochs(save_id,epoch) VALUES($1,$2)
+          ON CONFLICT(save_id) DO UPDATE SET epoch=excluded.epoch`, [save,epoch]);
+        await client.query(`UPDATE ${scope}.attempt_cost c SET state='UNKNOWN',reason='ARCHIVE_DELETED_AFTER_SEND'
+          FROM ${scope}.jobs j WHERE j.save_id=$1 AND c.attempt=j.attempt AND c.state='SENDING'`, [save]);
+        await client.query(`DELETE FROM ${scope}.jobs WHERE save_id=$1`, [save]);
+        await client.query(`DELETE FROM ${scope}.obligations WHERE save_id=$1`, [save]);
+      }
       return true;
     });
   }
 
-  async reserve(): Promise<Work | null> {
+  async reserve(target?: JobTarget): Promise<Work | null> {
     const attempt = randomUUID();
     return this.transaction(async client => {
       // A reservation is recoverable only before the durable send boundary. An ambiguous send is terminal.
-      await client.query(`UPDATE ${space}.jobs SET state='OUTCOME_UNKNOWN',lease_until=NULL
-        WHERE policy=$1 AND state='IN_FLIGHT' AND lease_until<=now()`, [this.version]);
+      const expired = await client.query<Work>(`SELECT * FROM ${this.space}.jobs WHERE policy=$1
+        AND state='IN_FLIGHT' AND lease_until<=clock_timestamp() FOR UPDATE SKIP LOCKED`, [this.version]);
+      for (const row of expired.rows) {
+        const fallback = finalizeArtifact(row.brief, { deliveryKind: 'FACTUAL_FALLBACK', diagnostic: 'LEASE_EXPIRED_AFTER_SEND' });
+        await client.query(`UPDATE ${this.space}.jobs SET state='OUTCOME_UNKNOWN',lease_until=NULL,artifact=$4
+          WHERE save_id=$1 AND request_key=$2 AND attempt=$3`, [...key(row), fallback]);
+        await client.query(`UPDATE ${this.space}.attempt_cost SET state='UNKNOWN',reason='LEASE_EXPIRED_AFTER_SEND'
+          WHERE attempt=$1 AND state='SENDING'`, [row.attempt]);
+      }
       const row = (await client.query<Work>(`WITH candidate AS (
-        SELECT j.save_id,j.request_key FROM ${space}.jobs j
+        SELECT j.save_id,j.request_key FROM ${this.space}.jobs j
         JOIN public.game_saves s ON s.id=j.save_id
         JOIN public.auth_accounts a ON a.id=s.owner_id AND a.closed_at IS NULL
-        JOIN ${space}.epochs p ON p.save_id=j.save_id AND p.epoch=j.epoch
-        WHERE j.policy=$1 AND j.attempts=0 AND j.brief IS NOT NULL AND j.binding->>'visibilityVersion'=$4
+        JOIN ${this.space}.epochs p ON p.save_id=j.save_id AND p.epoch=j.epoch
+        WHERE ($5::text IS NULL OR (j.save_id=$5 AND j.request_key=$6)) AND j.policy=$1 AND j.attempts=0 AND j.brief IS NOT NULL AND j.binding->>'visibilityVersion'=$4
         AND (j.state='QUEUED' OR (j.state='DISPATCH_RESERVED' AND j.lease_until<=now()))
         AND s.rule_version=j.binding->>'rulesVersion' AND s.revision>=j.revision
         AND coalesce(s.canon_artifact_hash,s.canon_version)=j.binding->>'canonVersion'
         AND coalesce(s.branch_id,'root')=j.branch_id
         ORDER BY j.created_at,j.save_id,j.request_key LIMIT 1 FOR UPDATE OF j SKIP LOCKED
-      ) UPDATE ${space}.jobs j SET state='DISPATCH_RESERVED',attempt=$2,lease_until=now()+($3*interval '1 millisecond')
-       FROM candidate c WHERE j.save_id=c.save_id AND j.request_key=c.request_key RETURNING j.*`, [this.version, attempt, this.leaseMs, visibilityVersion])).rows[0];
+      ) UPDATE ${this.space}.jobs j SET state='DISPATCH_RESERVED',attempt=$2,lease_until=now()+($3*interval '1 millisecond')
+       FROM candidate c WHERE j.save_id=c.save_id AND j.request_key=c.request_key RETURNING j.*`, [this.version, attempt, this.leaseMs, visibilityVersion,target?.save,target?.turn])).rows[0];
       return row ?? null;
     });
   }
 
   async start(job: Work, request: AuthorRequest): Promise<boolean> {
-    const result = await this.pool.query(`UPDATE ${space}.jobs j SET state='IN_FLIGHT',attempts=1,request=$4,request_sha=$5,
-      dispatched_at=now(),lease_until=now()+($6*interval '1 millisecond')
-      FROM public.game_saves s JOIN public.auth_accounts a ON a.id=s.owner_id AND a.closed_at IS NULL
-      JOIN ${space}.epochs p ON p.save_id=s.id
-      WHERE j.save_id=$1 AND j.request_key=$2 AND j.attempt=$3 AND j.lease_until>now()
-      AND j.state='DISPATCH_RESERVED' AND j.attempts=0 AND j.save_id=s.id AND j.epoch=p.epoch
-      AND j.policy=$7 AND j.brief_sha=$8 AND j.binding->>'visibilityVersion'=$9
-      AND j.branch_id=coalesce(s.branch_id,'root') AND s.revision>=j.revision
-      AND s.rule_version=j.binding->>'rulesVersion' AND coalesce(s.canon_artifact_hash,s.canon_version)=j.binding->>'canonVersion'`,
-    [...key(job),request,hashData(request),this.leaseMs,this.version,job.brief_sha,visibilityVersion]);
+    return this.transaction(async client => {
+      const result = await client.query(`UPDATE ${this.space}.jobs j SET state='IN_FLIGHT',attempts=1,request=$4,request_sha=$5,
+        dispatched_at=now(),lease_until=now()+($6*interval '1 millisecond')
+        FROM public.game_saves s JOIN public.auth_accounts a ON a.id=s.owner_id AND a.closed_at IS NULL
+        JOIN ${this.space}.epochs p ON p.save_id=s.id
+        WHERE j.save_id=$1 AND j.request_key=$2 AND j.attempt=$3 AND j.lease_until>now()
+        AND j.state='DISPATCH_RESERVED' AND j.attempts=0 AND j.save_id=s.id AND j.epoch=p.epoch
+        AND j.policy=$7 AND j.brief_sha=$8 AND j.binding->>'visibilityVersion'=$9
+        AND j.branch_id=coalesce(s.branch_id,'root') AND s.revision>=j.revision
+        AND s.rule_version=j.binding->>'rulesVersion' AND coalesce(s.canon_artifact_hash,s.canon_version)=j.binding->>'canonVersion'`,
+      [...key(job),request,hashData(request),this.leaseMs,this.version,job.brief_sha,visibilityVersion]);
+      if (!result.rowCount) return false;
+      await client.query(`INSERT INTO ${this.space}.attempt_cost(attempt,request_sha,state) VALUES($1,$2,'SENDING')`,
+        [job.attempt,hashData(request)]);
+      return true;
+    });
+  }
+
+  async renew(job: Work) {
+    const result = await this.pool.query(`UPDATE ${this.space}.jobs SET lease_until=clock_timestamp()+($4*interval '1 millisecond')
+      WHERE save_id=$1 AND request_key=$2 AND attempt=$3 AND state='IN_FLIGHT' AND lease_until>clock_timestamp()`,
+    [...key(job),this.leaseMs]);
     return result.rowCount === 1;
   }
 
-  async receive(job: Work, response: ProviderEvidence): Promise<void> {
-    await this.pool.query(`UPDATE ${space}.jobs SET state='RAW_RECEIVED',evidence=$4,response_sha=$5,lease_until=NULL
-      WHERE save_id=$1 AND request_key=$2 AND attempt=$3 AND state='IN_FLIGHT' AND lease_until>now()`,
-    [...key(job),response,hashData(response)]);
+  get hardened() { return this.policy.hardened === true; }
+
+  get renewalInterval() { return Math.max(1, Math.floor(this.leaseMs / 3)); }
+
+  async receive(job: Work, response: ProviderEvidence): Promise<boolean> {
+    return this.transaction(async client => {
+      const row = (await client.query<{state: string; live: boolean | null}>(`SELECT state,lease_until>clock_timestamp() AS live FROM ${this.space}.jobs
+        WHERE save_id=$1 AND request_key=$2 AND attempt=$3 FOR UPDATE`, [...key(job)])).rows[0];
+      const state = response.source === 'simulated-provider' || response.source === 'offline-fixture' ? 'SIMULATED_ZERO'
+        : response.inputTokens != null && response.outputTokens != null ? 'USAGE_RECORDED' : 'UNKNOWN';
+      // Reconcile late usage even after erasure, without inserting a job, response body or archive.
+      await client.query(`UPDATE ${this.space}.attempt_cost SET state=$2,input_tokens=$3,output_tokens=$4,served_model=$5,
+        http_status=$6,reason=$7,received_at=clock_timestamp(),
+        settlement_ref=CASE WHEN $8::boolean AND $2='SIMULATED_ZERO' THEN attempt::text ELSE settlement_ref END
+        WHERE attempt=$1 AND received_at IS NULL`,
+      [job.attempt,state,response.inputTokens,response.outputTokens,response.servedModel,response.trace?.status,
+        !row?.live ? 'LATE_RESPONSE' : response.protocolError ?? null,this.space === 'narrative_n3_private']);
+      if (!row || !['IN_FLIGHT','OUTCOME_UNKNOWN'].includes(row.state)) return false;
+      const live = row.live === true && row.state === 'IN_FLIGHT';
+      const unknown = Boolean(response.trace && response.trace.status === null);
+      const publishable = live && !unknown;
+      const artifact = publishable ? null : finalizeArtifact(job.brief, { deliveryKind: 'FACTUAL_FALLBACK',
+        diagnostic: live ? response.protocolError ?? 'TRANSPORT_UNKNOWN' : 'LATE_RESPONSE' });
+      await client.query(`UPDATE ${this.space}.jobs SET state=$6,evidence=$4,response_sha=$5,artifact=$7,lease_until=NULL
+        WHERE save_id=$1 AND request_key=$2 AND attempt=$3 AND evidence IS NULL`,
+      [...key(job),response,hashData(response),publishable ? 'RAW_RECEIVED' : 'OUTCOME_UNKNOWN',artifact]);
+      return publishable;
+    });
   }
 
   async fail(job: Work, state: 'OUTCOME_UNKNOWN' | 'WITHHELD', reason: string) {
-    const artifact = finalizeArtifact(job.brief, { deliveryKind: 'WITHHELD', diagnostic: reason });
-    await this.pool.query(`UPDATE ${space}.jobs SET state=$4,artifact=$5,lease_until=NULL
-      WHERE save_id=$1 AND request_key=$2 AND attempt=$3 AND state=$6`,
-    [...key(job),state,artifact,state === 'OUTCOME_UNKNOWN' ? 'IN_FLIGHT' : 'DISPATCH_RESERVED']);
+    const artifact = finalizeArtifact(job.brief, { deliveryKind: state === 'OUTCOME_UNKNOWN' ? 'FACTUAL_FALLBACK' : 'WITHHELD', diagnostic: reason });
+    await this.transaction(async client => {
+      const changed = await client.query(`UPDATE ${this.space}.jobs SET state=$4,artifact=$5,lease_until=NULL
+        WHERE save_id=$1 AND request_key=$2 AND attempt=$3 AND state=$6`,
+      [...key(job),state,artifact,state === 'OUTCOME_UNKNOWN' ? 'IN_FLIGHT' : 'DISPATCH_RESERVED']);
+      if (changed.rowCount && state === 'OUTCOME_UNKNOWN') await client.query(`UPDATE ${this.space}.attempt_cost
+        SET state='UNKNOWN',reason=$2 WHERE attempt=$1 AND state='SENDING'`,[job.attempt,reason]);
+    });
   }
 
-  async finishOne(): Promise<boolean> {
-    const candidate = (await this.pool.query<Work & { owner_id: string }>(`SELECT j.*,s.owner_id FROM ${space}.jobs j
-      JOIN public.game_saves s ON s.id=j.save_id JOIN public.auth_accounts a ON a.id=s.owner_id AND a.closed_at IS NULL
-      WHERE j.state='RAW_RECEIVED' AND j.policy=$1 ORDER BY j.created_at,j.save_id,j.request_key LIMIT 1`, [this.version])).rows[0];
-    if (!candidate) return false;
+  async acknowledgeSettlement(attempt: string, reservationId: string) {
+    if (attempt !== reservationId) throw Error('SETTLEMENT_BINDING_MISMATCH');
+    await this.pool.query(`UPDATE ${this.space}.attempt_cost SET settlement_ref=$1::text WHERE attempt=$1::uuid`,[attempt]);
+  }
+
+  async finishOne(target?: JobTarget): Promise<boolean> {
     return this.transaction(async client => {
+      const candidate = (await client.query<Work & { owner_id: string }>(`SELECT j.*,s.owner_id FROM ${this.space}.jobs j
+      JOIN public.game_saves s ON s.id=j.save_id JOIN public.auth_accounts a ON a.id=s.owner_id AND a.closed_at IS NULL
+      WHERE j.state='RAW_RECEIVED' AND j.policy=$1
+        AND ((j.evidence->>'source' IS DISTINCT FROM 'official-provider' AND $4::boolean=false) OR EXISTS (
+          SELECT 1 FROM ${this.space}.attempt_cost c WHERE c.attempt=j.attempt AND c.settlement_ref IS NOT NULL))
+        AND ($2::text IS NULL OR (j.save_id=$2 AND j.request_key=$3)) ORDER BY j.created_at,j.save_id,j.request_key LIMIT 1`, [this.version,target?.save,target?.turn,this.hardened || this.space !== 'narrative_n3_private'])).rows[0];
+      if (!candidate) return false;
       if (!await this.lockOwner(client, candidate.owner_id)) return false;
       const row = (await this.selectVisible(client, candidate.owner_id, candidate.save_id, 'AND j.request_key=$3', [candidate.request_key], 1))[0];
       if (!row) {
-        await client.query(`UPDATE ${space}.jobs SET state='STALE',brief=NULL,request=NULL,evidence=NULL
+        await client.query(`UPDATE ${this.space}.jobs SET state='STALE'
           WHERE save_id=$1 AND request_key=$2 AND attempt=$3 AND state='RAW_RECEIVED'`, [...key(candidate)]);
         return true;
       }
+      const locked = await client.query(`SELECT 1 FROM ${this.space}.jobs WHERE save_id=$1 AND request_key=$2
+        AND attempt=$3 AND state='RAW_RECEIVED' FOR UPDATE SKIP LOCKED`, [...key(candidate)]);
+      if (!locked.rowCount) return false;
       if (row.state !== 'RAW_RECEIVED' || !row.brief || row.attempt !== candidate.attempt || !row.evidence || !row.request) return false;
       const brief = row.brief;
       let artifact: NarrativeArtifact;
@@ -252,20 +320,21 @@ export class NarrativeN3Repository {
             hashData(brief.binding) !== hashData(row.binding) || row.policy !== brief.binding.narrativePolicyVersion) throw new DraftError('EVIDENCE_OR_BINDING_DRIFT');
         draft = parseDraft(row.evidence, row.request.protocol);
         artifact = finalizeArtifact(brief, { deliveryKind: 'LITERARY', draft, rendered: renderDraft(draft, brief.anchors),
-          evidence: row.response_sha });
+          evidence: row.response_sha, response: row.evidence });
       } catch (error) {
         artifact = finalizeArtifact(brief, { deliveryKind: 'FACTUAL_FALLBACK',
           diagnostic: error instanceof DraftError ? error.code : 'RENDER_UNAVAILABLE',
           ...(draft ? { draft } : {}), ...(row.response_sha ? { evidence: row.response_sha } : {}) });
       }
       if (artifact.deliveryKind === 'LITERARY') {
-        const validated = await client.query(`UPDATE ${space}.jobs SET state='RENDER_VALIDATED',artifact=$4
+        const validated = await client.query(`UPDATE ${this.space}.jobs SET state='RENDER_VALIDATED',artifact=$4
           WHERE save_id=$1 AND request_key=$2 AND attempt=$3 AND state='RAW_RECEIVED'`, [...key(row), artifact]);
         if (!validated.rowCount) return false;
-        await client.query(`UPDATE ${space}.jobs SET state='PUBLISHED'
+        await client.query(`UPDATE ${this.space}.jobs SET state='PUBLISHED'
           WHERE save_id=$1 AND request_key=$2 AND attempt=$3 AND state='RENDER_VALIDATED'`, [...key(row)]);
+        for (const item of episodesFrom(brief, artifact)) await this.insertEpisode(client, row.binding, item);
       } else {
-        const saved = await client.query(`UPDATE ${space}.jobs SET state=$5,artifact=$4
+        const saved = await client.query(`UPDATE ${this.space}.jobs SET state=$5,artifact=$4
           WHERE save_id=$1 AND request_key=$2 AND attempt=$3 AND state='RAW_RECEIVED'`, [...key(row), artifact,
         artifact.diagnostics.some(entry => entry.code === 'TRANSPORT_UNKNOWN') ? 'OUTCOME_UNKNOWN' : 'FACTUAL_FALLBACK']);
         if (!saved.rowCount) return false;

@@ -52,6 +52,7 @@ export interface StoryOpportunity {
 
 export interface SceneDirection {
   primaryFunctions: readonly FunctionKind[];
+  craftCue?: string;
   focusSettlementIds: readonly string[];
   characterTensions: readonly string[];
   aestheticAxes: readonly string[];
@@ -79,6 +80,7 @@ export interface Episode {
   placeId: string;
   actorIds: readonly string[];
   subject: FunctionKind;
+  authorizedEcho?: { actor: string; quote: string };
   text: string;
 }
 
@@ -95,6 +97,9 @@ export interface Obligation {
 export interface SceneBrief {
   binding: NarrativeTurnBinding;
   viewpoint: 'player';
+  playerExpression?: string;
+  baseHistory?: readonly Episode[];
+  visibleRuleEvent?: { text: string; sourceRef: string };
   setting: { placeId: string; placeLabel: string; kind: SceneKind; gameMinute: number; visibleAnchors: readonly string[] };
   facts: NarrativeFacts;
   characters: readonly CharacterSituation[];
@@ -119,6 +124,7 @@ export interface NarrativePolicy {
   opportunities: boolean;
   director: boolean;
   enhancedRecall: boolean;
+  hardened?: true;
 }
 
 export const n3Policy: NarrativePolicy = Object.freeze({
@@ -130,5 +136,6 @@ export const n1rPolicy: NarrativePolicy = Object.freeze({
 export const visibilityVersion = 'p1-n3-author-view-v1';
 export const promptBudget = Object.freeze({ inputTokenUpper: 8192, outputTokenLimit: 2048 });
 export function policyVersion(policy: NarrativePolicy, protocol: DraftProtocol): string {
-  return `n3-policy-v2/${policy.id}/${[policy.characters, policy.opportunities, policy.director, policy.enhancedRecall].map(Number).join('')}/${protocol}`;
+  const version = policy.hardened ? 'n3-h-v1' : 'n3-policy-v2';
+  return `${version}/${policy.id}/${[policy.characters, policy.opportunities, policy.director, policy.enhancedRecall].map(Number).join('')}/${protocol}`;
 }
