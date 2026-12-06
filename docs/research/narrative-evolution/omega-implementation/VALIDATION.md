@@ -1,0 +1,7 @@
+# 验证记录
+
+D0 · 76994714fedaaea683fc3ee64c0cb87ad6293983。任务书本机 Git blob 2b1b4112e4c7eedead7ba2a8cbc7f28a1ca9e2de 与研究提交一致。Node 24.16.0，corepack pnpm 11.19.0，PostgreSQL 17.11。contracts/content/domain/api 均构建通过。
+
+在独立临时数据库运行仓库 db:migrate 后，从 apps/api 运行 vitest run --no-file-parallelism，显式包含 n3.test、extension-contract.test、n3.integration.test、closeout.integration.test。4 文件 15 项通过，0 跳过。第一次在空库运行时两个 suite 缺 game_saves 表；保留了原日志。运行目录旁 validation/d0-ready-test.txt 为复跑输出，d0-test.txt 为迁移前输出。新增供应商派发 0。
+
+D1–D8 验收矩阵当前为 NOT_RUN。
