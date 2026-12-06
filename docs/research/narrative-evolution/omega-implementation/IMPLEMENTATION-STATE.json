@@ -5,7 +5,7 @@
   "providerDispatch": "DISABLED",
   "instructionCommit": "da4fbf9ddeb6feb35870797c4e712aae3d6e3420",
   "baseCommit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
-  "stage": "D5",
+  "stage": "D4",
   "status": "PARTIAL",
   "repos": [
     {
@@ -24,14 +24,15 @@
       "target": "2d61ba8b90693f45e4def8da0992bd78de5dd56e"
     }
   ],
-  "lastCompletedAction": "真实 PG17 两连接锁等待过期后零发送、零计量行；捕获后结算回调中断，重启普通 worker 原 attempt 结算并发布，累计仅一次模拟派发。",
-  "nextAction": "继续 D4 新 profile 与 D3/D5 余项。",
+  "lastCompletedAction": "独立 Omega 规则版本在 PG17 创建真实存档，P1 玩家正常对话后岑九立约，下一次修炼后两人争一根绳，只有一方取得，同修订两事件、重复命令原回执、模拟正文发表均已断言。",
+  "nextAction": "D6 玩家公共投影及主仓浏览器；D4 全状态变体和认知替代链待验。",
   "tests": [
     "D0 / VALIDATION.md",
     "D1 contracts build and two targeted schema/legacy tests pass; consumer integrations pending D6/D7.",
     "候选 API build 通过，D2 定向及真实 PG 宿主测试 6/6，冻结 P1 语义校验通过，离线正文逐字发布到卷宗。",
     "独立 PG 17 实测发表、授权阅读进度单调合并、隔离后历史原文保持、删除后阅读进度清除。",
-    "真实 PG17 两连接锁等待过期后零发送、零计量行；捕获后结算回调中断，重启普通 worker 原 attempt 结算并发布，累计仅一次模拟派发。"
+    "真实 PG17 两连接锁等待过期后零发送、零计量行；捕获后结算回调中断，重启普通 worker 原 attempt 结算并发布，累计仅一次模拟派发。",
+    "独立 Omega 规则版本在 PG17 创建真实存档，P1 玩家正常对话后岑九立约，下一次修炼后两人争一根绳，只有一方取得，同修订两事件、重复命令原回执、模拟正文发表均已断言。"
   ],
   "migrationState": {
     "target": "isolated PostgreSQL 17.11",

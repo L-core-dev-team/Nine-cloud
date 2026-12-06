@@ -153,6 +153,32 @@ spec('N3 actual P1 rules, PostgreSQL and asynchronous presentation', () => {
     } finally { await blocker.query('ROLLBACK'); blocker.release(); await result; }
   });
 
+  it('Omega settles the players request and two competing intentions through the authority and journal',async()=>{
+    const {omegaReviewPlugin}=await import('../../services/omega-review-plugin.js');
+    const {loadTurnPlugin}=await import('../../../dist/services/turn-runtime.js');
+    const base=await loadTurnPlugin(fileURLToPath(new URL('../../../dist/services/p1-prologue-plugin.js',import.meta.url)));
+    const candidate=prepareTurnRuntime(await omegaReviewPlugin(base!));
+    const service=new AuthoritativeGameService(new PostgresCloudSaveRepository(pool),candidate);
+    const created=await service.create(owner,randomUUID(),{memoryMode:'continue'});
+    if(created.status!=='created') throw Error(created.status);
+    const save=created.save;
+    const repo=new NarrativeN3Repository(pool,{...n3Policy,hardened:true},'plain-text-v2');
+    const turn=createN3TurnHost(pool,candidate.rules,repo).service;
+    const accept={...action(save.saveId,0,text('对岑九说：请替我留绳')),actorId:save.state.playerId};
+    const first=await execute(turn,accept);
+    expect(first.decision.status==='accepted' && first.decision.events.map(e=>e.type)).toContain('omega.ferry.speech');
+    expect(await execute(turn,accept)).toEqual(first);
+    const second=await execute(turn,{...action(save.saveId,1,{kind:'cultivate',payload:{techniqueId:'tech_breath_basic',minutes:2}}),actorId:save.state.playerId});
+    if(second.decision.status!=='accepted') throw Error('TURN_REJECTED');
+    const allocation=second.decision.events.filter(e=>e.type==='omega.ferry.allocation');
+    expect(allocation.map(e=>[e.payload.actor,e.payload.outcome])).toEqual([['npc_cenjiu','awarded'],['omega_quay_keeper','relinquished']]);
+    expect(allocation.every(e=>e.beforeRevision===1 && e.afterRevision===2)).toBe(true);
+    const target={save:save.saveId,turn:second.idempotencyKey};
+    await new NarrativeN3Worker(repo,fixtureProvider).drain(1,target);
+    expect((await repo.read(owner,target.save,target.turn))?.state).toBe('PUBLISHED');
+    expect((await current(save.saveId)).state.facts.omegaDynamics).toMatchObject({ropeHolder:'npc_cenjiu',commitment:{state:'fulfilled'}});
+  });
+
   it('T01–T05/T09–T11/T15/T17/T18 captures real product story requests and compares N1-R with N3 on identical inputs', async () => {
     const start = await create();
     const native = createPostgresServerTurnRepository(pool, true);

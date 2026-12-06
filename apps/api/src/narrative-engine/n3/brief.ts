@@ -210,7 +210,7 @@ export function compileScene(input: TurnInput, history: SceneHistory, policy: Na
   }
 
   const bell = input.watch && policy.hardened ? '渡口的值渡记时人按时鸣铃。' : undefined;
-  const feedback = [...(bell ? [bell] : []), ...projected.settlements.map(row => row.authorizedDescription), ...accountFeedback,
+  const feedback = [...(bell ? [bell] : []), ...projected.settlements.map(row => row.authorizedDescription).filter(Boolean), ...accountFeedback,
     ...(hints.playerConditionLines ?? []), ...anchors.filter(anchor => anchor.allowedFrame === 'authorized_utterance').map(anchor => anchor.renderedText)];
   const absent = projected.settlements.some(row => row.kind === 'UNMAPPED');
   const repeated = functions.every(kind => kind === 'still') && !anchors.length &&

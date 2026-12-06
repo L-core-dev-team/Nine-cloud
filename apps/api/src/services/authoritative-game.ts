@@ -37,7 +37,7 @@ export class AuthoritativeGameService {
   if(save.state.facts.archiveKind==='local-untrusted-v1')return {status:'not_found'} as const;
   const additions=approvedPlayerActions(save);
   const supplied=this.runtime.actionSuggestions(save);
-  return {status:'ready',revision:save.revision,actions:[...additions,...supplied.filter(action=>action.kind!=='talk'||!additions.some(item=>item.kind==='talk'))]} as const;
+  return {status:'ready',revision:save.revision,actions:[...additions,...supplied.filter(action=>action.id.startsWith('omega.ferry.')||action.kind!=='talk'||!additions.some(item=>item.kind==='talk'))]} as const;
  }
  async create(ownerId:string,key:string,choices:Record<string,unknown>){
   if(!this.runtime)return {status:'rules_not_ready'} as const;

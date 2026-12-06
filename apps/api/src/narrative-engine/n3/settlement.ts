@@ -18,7 +18,12 @@ export const sceneKind = (key: string): SceneKind => Object.hasOwn(sceneKinds, k
 export const hashText = (text: string): string => 'sha256:' + createHash('sha256').update(text).digest('hex');
 export const hashData = (value: unknown): string => hashText(canonicalJson(value));
 
+import {isOmegaProfile} from '../../services/omega-profile.js';
+import {ferryContent} from '../../../../../packages/contracts/dist/narrative-dynamics.js';
+import {projectOmegaToP1State} from '../../../../../packages/domain/dist/narrative-dynamics.js';
+
 export function p1Facts(save: SaveEnvelope) {
+  if (isOmegaProfile(save)) return PrologueV1FactsSchema.parse(projectOmegaToP1State(save.state).facts);
   if (save.ruleVersion !== approval.ruleVersion || save.canonVersion !== approval.canonVersion) throw Error('RULE_PROJECTION_UNAVAILABLE');
   const { creationRequestHash: _serverOnly, ...facts } = save.state.facts;
   return PrologueV1FactsSchema.strip().parse(facts);
@@ -84,6 +89,22 @@ type SettlementDetail = {
   actor?: string | null; target?: unknown;
   volition?: NarrativeSettlement['volition']; materiality?: NarrativeSettlement['materiality'];
 };
+function projectFerryEvent(event:DomainEvent):SettlementDetail {
+  const p=event.payload;
+  if (event.type!=='omega.ferry.speech' && event.type!=='omega.ferry.allocation') throw Error('UNMAPPED_OMEGA_EVENT');
+  if (p.playerWitness===false) return {text:'',actor:null,function:'still',materiality:'silent'};
+  if (p.playerWitness!==true) throw Error('UNBOUND_WITNESS');
+  if (event.type==='omega.ferry.speech') {
+    const choice=enums(p.choice,['accept','refuse','waive'] as const);
+    if (p.speaker!==ferryContent.ferryman || p.utterance!==ferryContent.speech[choice]) throw Error('INVALID_SPEECH');
+    return {text:'岑九说：“'+ferryContent.speech[choice]+'”',actor:ferryContent.ferryman,function:'relation'};
+  }
+  const actor=enums(p.actor,[ferryContent.ferryman,ferryContent.keeper] as const);
+  const outcome=enums(p.outcome,['awarded','relinquished'] as const);
+  const name=actor===ferryContent.ferryman?'岑九':'管缆人';
+  return {text:name+(outcome==='awarded'?'领到了备用缆绳。':'未能领到备用缆绳。'),actor,function:'transaction'};
+}
+
 function projectEvent(event: DomainEvent): SettlementDetail {
   const p = event.payload;
   switch (event.type) {
@@ -163,7 +184,8 @@ export function compileSettlement(raw: TurnReceipt, before: SaveEnvelope, after:
   const functions: FunctionKind[] = [];
   const settlements = receipt.decision.events.map((event): NarrativeSettlement => {
     const localId = event.id + ':0';
-    const detail = projectEvent(event);
+    const detail = isOmegaProfile(after) && event.type.startsWith('omega.') ? projectFerryEvent(event) : projectEvent(event);
+    if (isOmegaProfile(after) && detail.outcome==='unknown') throw Error('UNMAPPED_OMEGA_EVENT');
     const deltas = resourceSettlement(event, after.state.playerId, localId);
     if (['item.consumed', 'item.acquired', 'quest.reward_claimed'].includes(event.type)) {
       const row = deltas.find(value => value.dimension === 'item_stack' &&

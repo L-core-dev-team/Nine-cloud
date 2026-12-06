@@ -59,7 +59,9 @@ if (cards) {
   await verifyLocalCardSchema(pool);
 }
 if(process.env.AUTH_MAIL_PREFLIGHT==='true')await emailAuth?.verifyMail();
-const plugin=emailAuth?await loadConfiguredTurnPlugin(process.env):undefined;
+const approvedPlugin=emailAuth?await loadConfiguredTurnPlugin(process.env):undefined;
+const plugin=n3Policy && process.env.JIUXIAO_NARRATIVE_N3==='fixture-omega' && approvedPlugin
+  ? await (await import('./services/omega-review-plugin.js')).omegaReviewPlugin(approvedPlugin) : approvedPlugin;
 const preparedRuntime=plugin?prepareTurnRuntime(plugin,await loadNarrativeSlots(process.env.NARRATIVE_CONFIG_PATH,process.env),Number(process.env.NARRATIVE_OUTPUT_BUDGET||32768)):undefined;
 const runtime=preparedRuntime&&plugin?await connectActionTextRuntime(preparedRuntime,plugin):undefined;
 const dataPolicy=process.env.NODE_ENV==='production'?loadDataPolicy(process.env.ACCOUNT_DATA_POLICY_PATH):undefined;
