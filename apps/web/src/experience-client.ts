@@ -18,6 +18,29 @@ function canonical(value:unknown):string|undefined {
   return JSON.stringify(value);
 }
 
+/** The R06 provider may derive only this bounded historical claim from the
+ * public receipt. It cannot substitute arbitrary prose for a stored story. */
+function ferryMemory(receipt:PlayerExperience['story']['items'][number]['receipt'], identity:PlayerExperience['identity']) {
+  const rule='prologue-v1.3-transcendence-r06-candidate';
+  if(identity.branchId!=='root'||identity.ruleVersion!==rule||identity.canonVersion!=='prologue-canon-v1.1-candidate'||
+    identity.canonArtifactHash!=='sha256:04ace8867f5c52e70529a6c0f9a6eaaf647e8ab33dbcc095bd7c83e1f0b88395'||
+    !('rulesVersion' in receipt)||receipt.branchId!=='root'||receipt.rulesVersion!==rule||
+    receipt.decision.status!=='accepted'||receipt.decision.outcome!=='success')return null;
+  const events=receipt.decision.events.filter(event=>event.type==='talk.occurred'&&event.source==='RULES'&&
+    event.branchId==='root'&&event.ruleVersion===rule&&event.payload.npcId==='npc_cenjiu'&&event.payload.topicTag==='obstacle_rockslide');
+  if(events.length!==1)return null;
+  const event=events[0]!, witness=event.payload.ferryWitness;
+  if(!object(witness)||Object.keys(witness).length!==5||
+    !['schemaVersion','locationId','ferryState','observedAtMinute','atRevision'].every(key=>Object.hasOwn(witness,key))||
+    witness.schemaVersion!==1||witness.locationId!=='loc_luhuadu'||
+    (witness.ferryState!=='aground'&&witness.ferryState!=='clear')||typeof witness.observedAtMinute!=='number'||
+    !Number.isSafeInteger(witness.observedAtMinute)||witness.observedAtMinute<0||witness.observedAtMinute!==receipt.clockMinute||
+    witness.atRevision!==event.afterRevision||event.afterRevision!==event.beforeRevision+1)return null;
+  const clear=witness.ferryState==='clear';
+  return {title:clear?'渡口交谈 · 当时已脱浅':'渡口交谈 · 当时仍搁浅',
+    text:`第 ${witness.observedAtMinute} 分钟，岑九在芦花渡与你交谈时见到：${clear?'渡船已不再搁浅':'渡船仍搁在浅处'}。此为那次交谈的见证。`};
+}
+
 /** Validate the closed core and the actual cross-repository presentation scope.
  * Provider proposals can select only an action already present in this core. */
 export function readExperience(value:unknown,saveId:string):Experience {
@@ -28,7 +51,9 @@ export function readExperience(value:unknown,saveId:string):Experience {
   if(integrations===undefined)return core;
   if(!object(integrations)||Object.keys(integrations).some(key=>!['genesis','visual'].includes(key)))return invalid();
   const genesis=integrations.genesis, visual=integrations.visual;
-  for(const [row,version] of [[genesis,'genesis-public-opportunities-r05-v1'],[visual,'yingjie-public-visual-r05-v1']] as const){
+  const r06=object(genesis)&&genesis.providerVersion==='genesis-public-opportunities-r06-v1';
+  for(const [row,version] of [[genesis,r06?'genesis-public-opportunities-r06-v1':'genesis-public-opportunities-r05-v1'],
+    [visual,r06?'yingjie-public-visual-r06-v1':'yingjie-public-visual-r05-v1']] as const){
     if(!object(row)||row.schemaVersion!==1||row.providerVersion!==version||row.sourceRevision!==core.revision||
       !object(row.identity)||!keys.every(key=>(row.identity as Record<string,unknown>)[key]===core.identity[key]))return invalid();
   }
@@ -49,9 +74,10 @@ export function readExperience(value:unknown,saveId:string):Experience {
     if(!object(row)||typeof row.id!=='string'||memories.has(row.id)||typeof row.title!=='string'||row.title.length>2_000||
       (row.textPreview!==null&&(typeof row.textPreview!=='string'||Array.from(row.textPreview).length>80))||typeof row.textTruncated!=='boolean')return invalid();
     const item=core.story.items.find(item=>item.receipt.idempotencyKey===row.turnId&&item.receipt.resultingRevision===row.revision);
-    if(!item||item.receipt.decision.status!=='accepted'||row.id!==`memory:${saveId}:${row.turnId}`||
-      row.textPreview!==(item.text===null?null:Array.from(item.text).slice(0,80).join(''))||
-      row.textTruncated!==(item.text!==null&&Array.from(item.text).length>80)||row.textSource!==item.source)return invalid();
+    if(!item||item.receipt.decision.status!=='accepted'||row.id!==`memory:${saveId}:${row.turnId}`)return invalid();
+    const witness=r06?ferryMemory(item.receipt,core.identity):null, text=witness?witness.text:item.text;
+    if((witness&&row.title!==witness.title)||row.textPreview!==(text===null?null:Array.from(text).slice(0,80).join(''))||
+      row.textTruncated!==(text!==null&&Array.from(text).length>80)||row.textSource!==(witness?'deterministic':item.source))return invalid();
     const source=row.source, events=item.receipt.decision.events;
     if(!object(source)||source.kind!=='committed-public-receipt'||!object(source.identity)||
       !keys.every(key=>(source.identity as Record<string,unknown>)[key]===core.identity[key])||
@@ -61,7 +87,8 @@ export function readExperience(value:unknown,saveId:string):Experience {
   }
   if(!object(visual)||typeof visual.eligible!=='boolean'||typeof visual.reason!=='string'||visual.reason.length>200)return invalid();
   if(visual.eligible){
-    if(core.identity.ruleVersion!=='prologue-v1.2-transcendence-r02-candidate'||
+    if((core.identity.ruleVersion!=='prologue-v1.2-transcendence-r02-candidate'&&
+      !(r06&&core.identity.ruleVersion==='prologue-v1.3-transcendence-r06-candidate'))||
       core.identity.canonVersion!=='prologue-canon-v1.1-candidate'||
       core.identity.canonArtifactHash!=='sha256:04ace8867f5c52e70529a6c0f9a6eaaf647e8ab33dbcc095bd7c83e1f0b88395')return invalid();
     const spec=core.view.sceneSpec, frame=visual.frame;

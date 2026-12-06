@@ -1,0 +1,66 @@
+{
+  "format": "transcendence-r03-owned-t1-fixture-v1",
+  "mode": "components",
+  "repo": "/workspace/scratch/914b19e157a8/Nine-cloud-r06-publication",
+  "out": "/workspace/scratch/914b19e157a8/Nine-cloud-r06-publication/docs/research/transcendence/round-06/evidence/publication/candidate",
+  "startedAt": "2026-12-06T06:17:14.439Z",
+  "commands": [
+    {
+      "command": [
+        "/workspace/scratch/914b19e157a8/r01-tools/node_modules/@embedded-postgres/linux-x64/native/bin/initdb",
+        "-D",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-r06-publication/docs/research/transcendence/round-06/evidence/publication/candidate/pg-0coOR9/data",
+        "-A",
+        "trust",
+        "-U",
+        "postgres",
+        "--no-locale",
+        "-E",
+        "UTF8"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "scripts/assert-test-database.mjs"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "command": [
+        "pnpm",
+        "--filter",
+        "@jiuxiao/db",
+        "db:migrate"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "scripts/build/t1-authority-ci.mjs"
+      ],
+      "code": 0,
+      "signal": null
+    }
+  ],
+  "status": "PASS",
+  "head": "2608cda256b157c54394993561111ce4f9539d3c",
+  "tree": "1fbd9738aad525d61226080536b3a139b32363ce",
+  "worktreeStatus": "M apps/api/src/services/narrative-publication-repository.ts\n M apps/api/src/services/narrative-publication.integration.test.ts\n?? docs/research/transcendence/round-06/evidence/publication/baseline/result.json\n?? docs/research/transcendence/round-06/evidence/publication/baseline/run.log\n?? docs/research/transcendence/round-06/evidence/publication/candidate/run.log",
+  "database": {
+    "version": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+    "directory": "/workspace/scratch/914b19e157a8/Nine-cloud-r06-publication/docs/research/transcendence/round-06/evidence/publication/candidate/pg-0coOR9/data",
+    "isolation": "read committed",
+    "owner": "postgres"
+  },
+  "cleanup": {
+    "ownedClusterRemoved": true,
+    "directory": "/workspace/scratch/914b19e157a8/Nine-cloud-r06-publication/docs/research/transcendence/round-06/evidence/publication/candidate/pg-0coOR9"
+  },
+  "completedAt": "2026-12-06T06:17:20.024Z"
+}

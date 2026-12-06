@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "scope": "Archive of existing root executions; no tests rerun, no product edits",
+  "sourceIdentity": {
+    "scope": "transcendence-r06-consequence-integrity",
+    "kind": "engineering-reviewed-nonproduction-candidate",
+    "authority": "project-transcendence-round-06-user-authorization",
+    "sourceSha256": "sha256:176ca9853a38ce5e76a8fa8edab26fc4e75389f62d0cd24f0b64fee68956f5d1",
+    "semanticSha256": "sha256:6c58db46730662684f7688fcc028ccdb457fb5fc354f4a6874b91a4cba83e6a0"
+  },
+  "finalWorkspace": {
+    "commit": "6e54e289c234dfb9697c9680c5c8a1f54d0b8808",
+    "commitEvidence": {
+      "build": "Three original build-manifest.json files and final build stdout explicitly record this commit.",
+      "typecheckAndUnit": "The original root executor supplied this binding in the final-gates task; these two stdout logs do not embed HEAD."
+    },
+    "sourceTree": "dirty",
+    "dirtyPathCount": 45,
+    "worktreeQualification": {
+      "observed": "The original build manifests record dirty / 45 changed paths; do not call the full tree clean.",
+      "executorContext": "Root reported these were untracked baseline and independent evidence files. The raw build manifest does not persist the 45-path list."
+    },
+    "configuredScripts": {
+      "typecheck": "pnpm --filter @jiuxiao/contracts build && pnpm --filter @jiuxiao/content build && pnpm --filter @jiuxiao/domain build && pnpm --filter @jiuxiao/scene... build && pnpm -r --filter=!@jiuxiao/scene-studio --filter=!@jiuxiao/scene-gate typecheck",
+      "build": "pnpm worldbook:runtime:check && pnpm -r --filter=!@jiuxiao/scene-studio --filter=!@jiuxiao/scene-gate build && node scripts/build/write-manifest.mjs --stage S6",
+      "test": "node scripts/p1-frozen-rules.mjs --check && pnpm --filter @jiuxiao/domain build && pnpm --filter @jiuxiao/scene... build && node work/core-regression.cjs && pnpm -r --filter=!@jiuxiao/scene-studio --filter=!@jiuxiao/scene-gate test"
+    },
+    "configuredExclusions": [
+      "@jiuxiao/scene-studio",
+      "@jiuxiao/scene-gate"
+    ],
+    "typecheck": {
+      "status": "PASS",
+      "rawLog": "workspace/final-typecheck.log.gz",
+      "evidence": "All configured workspace typechecks report Done; root executor reported successful completion.",
+      "persistedProcessExitCode": null
+    },
+    "build": {
+      "status": "PASS",
+      "rawLog": "workspace/final-build.log.gz",
+      "manifestFiles": [
+        "workspace/web-build-manifest.json",
+        "workspace/api-build-manifest.json",
+        "workspace/schema-build-manifest.json"
+      ],
+      "warningRetained": "Vite reports chunks exceeding 500 kB after minification; no warning suppression or performance claim.",
+      "persistedProcessExitCode": null
+    },
+    "vitest": {
+      "status": "PASS_WITH_SKIPS",
+      "rawLog": "workspace/final-unit.log.gz",
+      "scope": "Sum of seven package Vitest summaries only",
+      "passed": 1155,
+      "failed": 0,
+      "skipped": 126,
+      "packages": [
+        {
+          "packagePath": "packages/contracts",
+          "passed": 19,
+          "failed": 0,
+          "skipped": 0,
+          "rawSummary": "packages/contracts test:       Tests  19 passed (19)"
+        },
+        {
+          "packagePath": "packages/world",
+          "passed": 37,
+          "failed": 0,
+          "skipped": 0,
+          "rawSummary": "packages/world test:       Tests  37 passed (37)"
+        },
+        {
+          "packagePath": "packages/content",
+          "passed": 27,
+          "failed": 0,
+          "skipped": 0,
+          "rawSummary": "packages/content test:       Tests  27 passed (27)"
+        },
+        {
+          "packagePath": "packages/scene",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0,
+          "rawSummary": "packages/scene test:       Tests  5 passed (5)"
+        },
+        {
+          "packagePath": "packages/domain",
+          "passed": 142,
+          "failed": 0,
+          "skipped": 0,
+          "rawSummary": "packages/domain test:       Tests  142 passed (142)"
+        },
+        {
+          "packagePath": "apps/web",
+          "passed": 359,
+          "failed": 0,
+          "skipped": 0,
+          "rawSummary": "apps/web test:       Tests  359 passed (359)"
+        },
+        {
+          "packagePath": "apps/api",
+          "passed": 566,
+          "failed": 0,
+          "skipped": 126,
+          "rawSummary": "apps/api test:       Tests  566 passed | 126 skipped (692)"
+        }
+      ],
+      "persistedProcessExitCode": null
+    },
+    "additionalChecksNotAddedToVitestAggregate": [
+      {
+        "rawLogText": "28/28 core regressions passed",
+        "passed": 28
+      },
+      {
+        "rawLogText": "54/54 通过",
+        "passed": 54
+      },
+      {
+        "rawLogText": "apps/api test: ℹ tests 12; pass 12; fail 0; skipped 0",
+        "passed": 12,
+        "scope": "Node test database guard"
+      }
+    ]
+  },
+  "retainedUnitFailure": {
+    "status": "FAIL",
+    "rawLog": "workspace/first-unit.log.gz",
+    "passed": 1150,
+    "failed": 1,
+    "skipped": 126,
+    "packages": [
+      {
+        "packagePath": "packages/world",
+        "passed": 37,
+        "failed": 0,
+        "skipped": 0,
+        "rawSummary": "packages/world test:       Tests  37 passed (37)"
+      },
+      {
+        "packagePath": "packages/contracts",
+        "passed": 19,
+        "failed": 0,
+        "skipped": 0,
+        "rawSummary": "packages/contracts test:       Tests  19 passed (19)"
+      },
+      {
+        "packagePath": "packages/content",
+        "passed": 27,
+        "failed": 0,
+        "skipped": 0,
+        "rawSummary": "packages/content test:       Tests  27 passed (27)"
+      },
+      {
+        "packagePath": "packages/scene",
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0,
+        "rawSummary": "packages/scene test:       Tests  5 passed (5)"
+      },
+      {
+        "packagePath": "packages/domain",
+        "passed": 142,
+        "failed": 0,
+        "skipped": 0,
+        "rawSummary": "packages/domain test:       Tests  142 passed (142)"
+      },
+      {
+        "packagePath": "apps/web",
+        "passed": 355,
+        "failed": 0,
+        "skipped": 0,
+        "rawSummary": "apps/web test:       Tests  355 passed (355)"
+      },
+      {
+        "packagePath": "apps/api",
+        "passed": 565,
+        "failed": 1,
+        "skipped": 126,
+        "rawSummary": "apps/api test:       Tests  1 failed | 565 passed | 126 skipped (692)"
+      }
+    ],
+    "failedTest": "src/services/p1-review-rule-approval.test.ts / keeps the reviewed bundle independent of the lockfile and drift-labelled as a byte diagnostic",
+    "classification": "Test expectation had reconstructed only the R05 additive contracts export, not the R06 additive domain memory-evidence export; this is not a production baseline counterexample.",
+    "correctionCommit": "f48516b0e33c99a0ac40ed6104feab25cba1710e",
+    "correction": "Test reconstructs the exact historical bundle after removing only the two explicit additive exports. Historical author pin and production normalizer remain unchanged.",
+    "initialMainHead": null,
+    "initialMainHeadEvidence": "Not recorded in raw unit stdout; not inferred from current checkout."
+  },
+  "postgres": {
+    "first": {
+      "status": "FAIL",
+      "hostResult": "postgres-first/host-result.json",
+      "rawIntegrationLog": "postgres-first/integration.log.gz",
+      "passed": 66,
+      "failed": 2,
+      "skipped": 0,
+      "main": null,
+      "mainIdentityEvidence": "NOT_RECORDED in first host result; no commit inferred",
+      "postgres": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+      "node": "v24.22.3",
+      "startedAt": "2026-12-06T06:28:37.536Z",
+      "completedAt": "2026-12-06T06:28:55.419Z"
+    },
+    "fixed": {
+      "status": "PASS",
+      "hostResult": "postgres-fixed/host-result.json",
+      "rawIntegrationLog": "postgres-fixed/integration.log.gz",
+      "passed": 68,
+      "failed": 0,
+      "skipped": 0,
+      "main": {
+        "directory": "/workspace/scratch/914b19e157a8/Nine-cloud-r06",
+        "head": "2d2426416598a327ad72aa811adbc0ff0a8cfeab",
+        "tree": "46f6ce1638000c2a204dd017750fc4c58e668065",
+        "trackedChanges": ""
+      },
+      "mainIdentityEvidence": "recorded by owned runner",
+      "postgres": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+      "node": "v24.22.3",
+      "startedAt": "2026-12-06T06:30:05.930Z",
+      "completedAt": "2026-12-06T06:30:29.235Z",
+      "runtimeInputSha256": "4b2b321403ec698fdbfc928f59a79acc21e2ae9fca6aa70da32c288c870be948",
+      "runtimeInputSha256After": "4b2b321403ec698fdbfc928f59a79acc21e2ae9fca6aa70da32c288c870be948"
+    }
+  },
+  "retainedPostgresFailureNotes": [
+    {
+      "case": "immutable receipt/story/history",
+      "observedFailure": "JSON.stringify order differs after JSONB round trip; raw log shows equal values with reordered keys.",
+      "correctionCommit": "2d2426416598a327ad72aa811adbc0ff0a8cfeab",
+      "correction": "Canonical value comparison plus actual stored result::text comparison before and after subsequent turns.",
+      "classification": "Assertion representation mistake, not demonstrated historical receipt mutation."
+    },
+    {
+      "case": "same-value forgetting-policy witness",
+      "observedFailure": "Expected 后来已有更新的见证; actual compiled renderer emitted 后来获知情况已经改变.",
+      "executorDiagnosis": "Only API had been rebuilt after the domain wording change; domain/dist was stale. Root rebuilt the workspace before fixed execution.",
+      "provenanceLimit": "First run has no full dist input manifest; stale-build cause is the original executor diagnosis, not reconstructed hashes.",
+      "classification": "Build preparation failure, not a new production baseline."
+    }
+  ],
+  "identityFresh": {
+    "status": "PASS",
+    "rawResult": "identity-fresh/identity-result.json.gz",
+    "rawLog": "identity-fresh/identity.log.gz",
+    "passedChecks": 18,
+    "rawBoundFiles": 344,
+    "builtArtifacts": 17,
+    "startedAt": "2026-12-06T06:30:07.397Z",
+    "completedAt": "2026-12-06T06:30:31.899Z",
+    "mainHead": null,
+    "mainHeadEvidence": "The result binds exact source and artifact hashes, but does not persist a Git HEAD.",
+    "sourceSha256": "sha256:176ca9853a38ce5e76a8fa8edab26fc4e75389f62d0cd24f0b64fee68956f5d1",
+    "semanticSha256": "sha256:6c58db46730662684f7688fcc028ccdb457fb5fc354f4a6874b91a4cba83e6a0",
+    "checks": [
+      {
+        "name": "new source and aggregate pins match; historical aggregate does not approve the integrated implementation",
+        "status": "PASS"
+      },
+      {
+        "name": "actual freshly built loader returns R06 engineering identity without historical approval",
+        "status": "PASS"
+      },
+      {
+        "name": "historical R03 and R05 identity and digest implementations retain their exact bytes",
+        "status": "PASS"
+      },
+      {
+        "name": "memory, witness, publication, provider, rule and product manifests are raw bound",
+        "status": "PASS"
+      },
+      {
+        "name": "frozen rules, historical approval, original normalizer and content bytes remain unchanged",
+        "status": "PASS"
+      },
+      {
+        "name": "actual workspace package resolution stays in this independently installed checkout",
+        "status": "PASS"
+      },
+      {
+        "name": "unmodified disposable source/build fixture is accepted by its real loader",
+        "status": "PASS"
+      },
+      {
+        "name": "raw-bound mutation is rejected by real loader before import",
+        "status": "PASS"
+      },
+      {
+        "name": "raw-bound mutation is rejected by real loader before import",
+        "status": "PASS"
+      },
+      {
+        "name": "raw-bound mutation is rejected by real loader before import",
+        "status": "PASS"
+      },
+      {
+        "name": "raw-bound mutation is rejected by real loader before import",
+        "status": "PASS"
+      },
+      {
+        "name": "raw-bound mutation is rejected by real loader before import",
+        "status": "PASS"
+      },
+      {
+        "name": "raw-bound mutation is rejected by real loader before import",
+        "status": "PASS"
+      },
+      {
+        "name": "raw-bound mutation is rejected by real loader before import",
+        "status": "PASS"
+      },
+      {
+        "name": "raw-bound mutation is rejected by real loader before import",
+        "status": "PASS"
+      },
+      {
+        "name": "raw-bound mutation is rejected by real loader before import",
+        "status": "PASS"
+      },
+      {
+        "name": "raw-bound mutation is rejected by real loader before import",
+        "status": "PASS"
+      },
+      {
+        "name": "a newly added production helper cannot escape the current source manifest",
+        "status": "PASS"
+      }
+    ]
+  },
+  "limits": [
+    "126 skipped Vitest cases remain skipped; separate 68-case PostgreSQL success does not establish that all skipped cases ran.",
+    "These are original root execution results, not a new independent review by the archiving agent.",
+    "No production deploy, real external model, new art or human playtest is established by these gates.",
+    "Fresh identity gate ran before the later final unit/build commands; its exact recorded source/artifact identity is retained separately.",
+    "build-manifest Canon hash describes the default build metadata and is not a substitute for the R06 candidate runtime tuple."
+  ]
+}

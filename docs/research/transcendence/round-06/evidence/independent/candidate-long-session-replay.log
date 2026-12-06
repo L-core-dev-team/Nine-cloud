@@ -1,0 +1,12 @@
+{"phase":"prepare","turn":1,"revision":1,"interactionLog":1,"gameMinute":315,"eventPayloadBytes":548,"stateSha256":"386756f3521e5b32a40d4e0fa8d29f306bafb8a994bafea131147bf394dd9872","elapsedMs":184}
+{"phase":"prepare","turn":255,"revision":255,"interactionLog":255,"gameMinute":4125,"eventPayloadBytes":38144,"stateSha256":"ef4973e6caa4f8534574eddf8d838a31ef148164bbfa3f97f1ea3fbd2c46642f","elapsedMs":2018}
+{"phase":"prepare","turn":256,"revision":256,"interactionLog":256,"gameMinute":4140,"eventPayloadBytes":38292,"stateSha256":"795ac1bb4d9df034bc4faedd9527dfe8d07cdebfbef90a265d14335f48fa652f","elapsedMs":2031}
+{"phase":"prepare","turn":257,"revision":257,"interactionLog":256,"gameMinute":4155,"eventPayloadBytes":38366,"stateSha256":"622c3fed0d2dece8e0869d61febd2faea673b1bf9f871b13a86b8354de38e822","elapsedMs":2050}
+{"phase":"prepare","turn":1000,"revision":1000,"interactionLog":256,"gameMinute":15300,"eventPayloadBytes":38370,"stateSha256":"695c87f201ffe05c8abee1d8a9476a95724ce1da372c4524e4bae6a85f037010","elapsedMs":10554}
+{"phase":"prepare","turn":1727,"revision":1727,"interactionLog":256,"gameMinute":26205,"eventPayloadBytes":38370,"stateSha256":"c065f002deab95fd80324c5068ebf8f046ce5b97b23eb4c63a785fd51a1b634a","elapsedMs":18472}
+{"phase":"prepare","turn":1728,"revision":1728,"interactionLog":256,"gameMinute":26220,"eventPayloadBytes":38370,"stateSha256":"18d3aacef1254d349e4d5b967b4798e734fc310aa3afe152379590f8bf51adf4","elapsedMs":18482}
+{"phase":"prepare","turn":2000,"revision":2000,"interactionLog":256,"gameMinute":30300,"eventPayloadBytes":38370,"stateSha256":"62de13671b1d2a21e3c26f59fd0699f2b0b58a60121c7c5a08d3875ed4b38271","elapsedMs":21677}
+{"phase":"prepare","turn":2048,"revision":2048,"interactionLog":256,"gameMinute":31020,"eventPayloadBytes":38370,"stateSha256":"6a10d9468f4de488588a1e32458dfad8ae73d95ff48ff4047fda7167f8458661","elapsedMs":22297}
+{"phase":"prepare","turn":2049,"revision":2049,"interactionLog":256,"gameMinute":31035,"eventPayloadBytes":38370,"stateSha256":"056f8ce2bc71fb6d0698c80d5964540d959d9124e0d14690e6f840345165d3c4","elapsedMs":22316}
+{"phase":"prepare","turn":2050,"revision":2050,"interactionLog":256,"gameMinute":31050,"eventPayloadBytes":38370,"stateSha256":"aa350da0b5d007b241a43f68ef9e9c4f7beeaaee724a003ec4f8610e15571779","elapsedMs":22327}
+{"status":"PASS","completed":2050,"replayed":2050,"sourceStable":true,"elapsedMs":34871}

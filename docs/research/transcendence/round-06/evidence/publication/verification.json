@@ -1,0 +1,93 @@
+{
+  "format": "transcendence-r06-publication-verification-v1",
+  "scope": "T1 candidate protected component and real local HTTP; no production host admission",
+  "baseCommit": "2608cda256b157c54394993561111ce4f9539d3c",
+  "testedCodeCommit": "4d4d7b05a75548cf06014f1e4ca2716708ce9e21",
+  "trackedWorktreeCleanForFinal": true,
+  "boundInputsUnchanged": true,
+  "boundInputCount": 10,
+  "productFiles": [
+    "apps/api/src/services/narrative-publication-repository.ts"
+  ],
+  "testFiles": [
+    "apps/api/src/services/narrative-publication.integration.test.ts"
+  ],
+  "baseline": {
+    "status": "FAIL",
+    "passed": 13,
+    "failed": 4,
+    "skipped": 0,
+    "productSourceUnmodifiedFromBase": true,
+    "testInstrumentationUncommitted": true,
+    "newLifecycleCasesPresent": false,
+    "evidence": "baseline/result.json"
+  },
+  "firstCandidate": {
+    "status": "PASS",
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "trackedCodeUncommitted": true,
+    "evidence": "candidate/result.json"
+  },
+  "final": {
+    "status": "PASS",
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "newPublicationCases": 4,
+    "newLifecycleCases": 2,
+    "existingRegressionCases": 13,
+    "evidence": "final/result.json"
+  },
+  "publicationScheduling": {
+    "realDatabaseQueryBeforeBarrier": true,
+    "actualPublisherCommittedBeforeReaderResumed": true,
+    "publisherBlockedByReader": false,
+    "replacedQueryRows": false,
+    "realHttpNarration": true,
+    "baselineHttpStatus": 503,
+    "candidateHttpStatus": 200,
+    "worldRevisionUnchangedByReads": true,
+    "singlePublicationPerTurn": true
+  },
+  "lifecycleScheduling": {
+    "deleteFirst": "actual read waits for deletion commit then returns null",
+    "readFirst": "actual deletion waits for reader transaction then erases",
+    "lockWaitingMeasuredUsing": "pg_stat_activity and pg_blocking_pids",
+    "postDeletionPublicationRows": 0
+  },
+  "setup": {
+    "offlineInstall": "SETUP_FAILED: ERR_PNPM_NO_OFFLINE_META for @cloudflare/kv-asset-handler",
+    "dependencyReuse": "Identical lockfile; hard-linked immutable installed dependencies; normal pnpm command relinked and supply-chain 230-entry check passed",
+    "localWorkspaceDependencyRealpathsVerified": true,
+    "apiBuild": "PASS",
+    "apiTypecheck": "PASS",
+    "lockfileOrPolicyChanged": false
+  },
+  "unchangedBoundaries": [
+    "account/save lifecycle locking and deletion fencing",
+    "worker attempts, lease epochs and writer fence",
+    "receipt/context/body integrity checks",
+    "pending SQL and privileges",
+    "frozen rules, Canon, historical receipts and approvals",
+    "R05 whole-experience REPEATABLE READ READ ONLY path"
+  ],
+  "limitations": [
+    "Independent publication/history APIs have per-receipt generation/body coherence, not a new whole-page snapshot promise",
+    "An already consistent running response may be older than a publication completed before delivery; refresh observes publication",
+    "No production T1 host, external model, browser automation or human playtest run on this subtask",
+    "RR and generation-lock alternatives rejected by source/official documentation analysis; not experimentally benchmarked",
+    "Published body decoding and existing lifecycle/lease regressions are covered by this fixture; not a general concurrency proof",
+    "Existing component fixture uses its synthetic turn rule and real native settlement/auth/publication code; not a full R6 public gameplay journey"
+  ],
+  "sources": [
+    "https://www.postgresql.org/docs/17/transaction-iso.html",
+    "https://www.postgresql.org/docs/17/sql-select.html"
+  ],
+  "cleanup": {
+    "baseline": true,
+    "candidate": true,
+    "final": true
+  }
+}

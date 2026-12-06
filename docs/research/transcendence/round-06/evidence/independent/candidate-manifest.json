@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "agent": "/root/r06_adversary",
+  "role": "NONIMPLEMENTING_ADVERSARY",
+  "candidate": {
+    "head": "484fc551afb518f21834d0d8d1af7516b2ac2114",
+    "tree": "8653c8d6f47fc2fd70a8721f84f3f0df1f85cf26",
+    "checkout": "/workspace/scratch/914b19e157a8/Nine-cloud-r06-independent",
+    "worktreeCleanAfterAllRuns": true
+  },
+  "commands": [
+    {
+      "kind": "detached-worktree",
+      "cwd": "/workspace/scratch/914b19e157a8/Nine-cloud-r06",
+      "argv": [
+        "git",
+        "worktree",
+        "add",
+        "--detach",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-r06-independent",
+        "484fc551afb518f21834d0d8d1af7516b2ac2114"
+      ],
+      "exitCode": 0
+    },
+    {
+      "kind": "offline-install",
+      "cwd": "/workspace/scratch/914b19e157a8/Nine-cloud-r06-independent",
+      "argv": [
+        "pnpm",
+        "install",
+        "--offline",
+        "--frozen-lockfile"
+      ],
+      "stdoutAndStderr": "/workspace/scratch/914b19e157a8/r06-independent/candidate-install.log",
+      "exitCode": 0
+    },
+    {
+      "kind": "fresh-independent-build",
+      "cwd": "/workspace/scratch/914b19e157a8/Nine-cloud-r06-independent",
+      "argv": [
+        "pnpm",
+        "--filter",
+        "@jiuxiao/api...",
+        "build"
+      ],
+      "stdoutAndStderr": "/workspace/scratch/914b19e157a8/r06-independent/candidate-build.log",
+      "exitCode": 0
+    },
+    {
+      "kind": "full-legal-trace-and-replay",
+      "cwd": "/workspace/scratch/914b19e157a8/Nine-cloud-r06-independent",
+      "env": {
+        "NODE_ENV": "test"
+      },
+      "argv": [
+        "node",
+        "/workspace/scratch/914b19e157a8/r06-independent/long-session-replay.mjs",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-r06-independent",
+        "/workspace/scratch/914b19e157a8/r06-independent/candidate-long-session-replay.json",
+        "v13",
+        "484fc551afb518f21834d0d8d1af7516b2ac2114",
+        "2050"
+      ],
+      "stdoutAndStderr": "/workspace/scratch/914b19e157a8/r06-independent/candidate-long-session-replay.log",
+      "exitCode": 0
+    },
+    {
+      "kind": "owned-postgresql-probe",
+      "cwd": "/workspace/scratch/914b19e157a8/Nine-cloud-r06-independent",
+      "env": {
+        "NODE_ENV": "test",
+        "JIUXIAO_TEST_PG_BIN": "/workspace/scratch/914b19e157a8/r01-tools/node_modules/@embedded-postgres/linux-x64/native/bin"
+      },
+      "argv": [
+        "node",
+        "scripts/dev/transcendence-r02.mjs",
+        "--probe",
+        "/workspace/scratch/914b19e157a8/r06-independent/candidate-budget-owned",
+        "/workspace/scratch/914b19e157a8/r06-independent/historical-memory-budget.mjs",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-r06-independent",
+        "/workspace/scratch/914b19e157a8/r06-independent/candidate-historical-budget.json"
+      ],
+      "exitCode": 0
+    },
+    {
+      "kind": "owned-postgresql-probe",
+      "cwd": "/workspace/scratch/914b19e157a8/Nine-cloud-r06-independent",
+      "env": {
+        "NODE_ENV": "test",
+        "JIUXIAO_TEST_PG_BIN": "/workspace/scratch/914b19e157a8/r01-tools/node_modules/@embedded-postgres/linux-x64/native/bin"
+      },
+      "argv": [
+        "node",
+        "scripts/dev/transcendence-r02.mjs",
+        "--probe",
+        "/workspace/scratch/914b19e157a8/r06-independent/candidate-durable-owned",
+        "/workspace/scratch/914b19e157a8/r06-independent/durable-witness-adversary.mjs",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-r06-independent",
+        "/workspace/scratch/914b19e157a8/r06-independent/candidate-durable-witness.json",
+        "484fc551afb518f21834d0d8d1af7516b2ac2114"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "results": {
+    "historicalCapacity": {
+      "status": "PASS",
+      "cases": 3,
+      "baseline": {
+        "fail": 2,
+        "pass": 1
+      },
+      "probeUnchangedFromBaseline": true
+    },
+    "durableWitness": {
+      "status": "PASS",
+      "cases": 6,
+      "actualLegalCrowTalks": 346,
+      "finalPgRevision": 349
+    },
+    "longSession": {
+      "status": "PASS",
+      "completedTurns": 2050,
+      "replayedTurns": 2050,
+      "negativeControl": "DELTA_FACT_CONFLICT"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "CANDIDATE-ACCEPTANCE.md",
+      "bytes": 7713,
+      "sha256": "9c33cb290845a75d49017b2746105cc42362995109f36e074b6f44239c7a6a9e"
+    },
+    {
+      "path": "historical-memory-budget.mjs",
+      "bytes": 13361,
+      "sha256": "90f599e66a5eb32f22e348a4c7090dc2451f29d9624099a19a2cd1a063d6b26a"
+    },
+    {
+      "path": "long-session-replay.mjs",
+      "bytes": 11033,
+      "sha256": "941c8c697e4c597ca840881c6cdcccbd76ea8d0f98ffd9e41886465a4cc49c1e"
+    },
+    {
+      "path": "durable-witness-adversary.mjs",
+      "bytes": 16848,
+      "sha256": "cbec0cbbca3fe8473dbf71550c3398fc98317c5f586cd638a13ad6b816ff42f2"
+    },
+    {
+      "path": "candidate-historical-budget.json",
+      "bytes": 5457,
+      "sha256": "3e51dfeae00213b4b6f5fe7708fb169d148521a88bade97d7ef2c4b7eec6fbe6"
+    },
+    {
+      "path": "candidate-durable-witness.json",
+      "bytes": 10138,
+      "sha256": "533c5912a3e6eb8d6811059905b6912809a220b3d8488b61c966c24707b5e1c3"
+    },
+    {
+      "path": "candidate-long-session-replay.json",
+      "bytes": 10853,
+      "sha256": "ca389057a754dad0d2ee92288771fb88d0038eb6377ba126d113ceb5e86c1d5e"
+    },
+    {
+      "path": "candidate-long-session-replay.log",
+      "bytes": 2406,
+      "sha256": "56ec5bc7f6398df1ff3e18e685c5b2008d38e3ea66121001750d679f2b4e78f2"
+    },
+    {
+      "path": "candidate-install.log",
+      "bytes": 732,
+      "sha256": "f7a2b57e758d22a593483b87da45c1f7425762d04acba36833fb63af7db536a1"
+    },
+    {
+      "path": "candidate-build.log",
+      "bytes": 456,
+      "sha256": "8d08900cef87dbcb55796acf2b07a13ee92b2dbf5687dbb7fc04c36524b5a676"
+    },
+    {
+      "path": "candidate-budget-owned/database-guard.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate-budget-owned/host-result.json",
+      "bytes": 272,
+      "sha256": "6c97cb2171bd6f5480f3952244352ecde9f367ac7793c9e455753189a35f01ed"
+    },
+    {
+      "path": "candidate-budget-owned/initdb.log",
+      "bytes": 935,
+      "sha256": "31d51bb9fd05f7599bb083c44c520d59b11a8c1175152786a0c872894bce1482"
+    },
+    {
+      "path": "candidate-budget-owned/migrate.log",
+      "bytes": 342,
+      "sha256": "e236b0503d07b1e9cb7294576359a7d0dd41e3d438216ba4fdfb7d7ee23a63f3"
+    },
+    {
+      "path": "candidate-budget-owned/postgres.log",
+      "bytes": 1181,
+      "sha256": "dbafdce3018308bb91a5a335cd5a2c3b18ef40f3b7336fdd5d7289d025d05d69"
+    },
+    {
+      "path": "candidate-budget-owned/probe.log",
+      "bytes": 881,
+      "sha256": "2143e304e8ce71e9d594dc573886dfbc16be43db191f0be1e278803f13fcb544"
+    },
+    {
+      "path": "candidate-durable-owned/database-guard.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate-durable-owned/host-result.json",
+      "bytes": 272,
+      "sha256": "4b1967d761a7f41bd216643d33a3f1834f8504ec6fef68bd3266b84c69e187a2"
+    },
+    {
+      "path": "candidate-durable-owned/initdb.log",
+      "bytes": 935,
+      "sha256": "4c917975341e2fe1169b658c41e12b6431b02dbd78ae9e295340581e7dc406d6"
+    },
+    {
+      "path": "candidate-durable-owned/migrate.log",
+      "bytes": 342,
+      "sha256": "e236b0503d07b1e9cb7294576359a7d0dd41e3d438216ba4fdfb7d7ee23a63f3"
+    },
+    {
+      "path": "candidate-durable-owned/postgres.log",
+      "bytes": 1181,
+      "sha256": "767de28e892b7af07ccb64e97ed6cf19e317455253889846a818958dfdda0096"
+    },
+    {
+      "path": "candidate-durable-owned/probe.log",
+      "bytes": 2598,
+      "sha256": "3333999f9eef17ced874d446fd00103beecd0a29be1c1c56fbf400fb9a5642df"
+    }
+  ],
+  "notRunByThisAdversary": [
+    "Browser",
+    "HTTP authentication",
+    "T1 host admission",
+    "External model",
+    "Production deployment",
+    "Human literary evaluation"
+  ]
+}

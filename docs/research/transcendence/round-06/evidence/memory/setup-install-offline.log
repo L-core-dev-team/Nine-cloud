@@ -1,0 +1,8 @@
+Scope: all 11 workspace projects
+? Verifying lockfile against supply-chain policies (230 entries)...
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +131
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+✗ Lockfile failed supply-chain policy check (230 entries in 130ms)
+[ERR_PNPM_NO_OFFLINE_META] Failed to resolve @cloudflare/kv-asset-handler in package mirror /home/agent/.cache/pnpm/v11/metadata-full/registry.npmjs.org/@cloudflare/kv-asset-handler.jsonl

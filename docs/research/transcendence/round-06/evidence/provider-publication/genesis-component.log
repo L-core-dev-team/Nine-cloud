@@ -1,0 +1,50 @@
+✔ public action identity/text are preserved, sorted deterministically, without mutating input (5.817838ms)
+✔ unused private-shaped extras cannot affect this public-input projection; authorized actions are a positive control (0.836788ms)
+✔ unknown, known-negative and remembered facts do not become a second private eligibility engine (0.515463ms)
+✔ every identity/revision disagreement fails before producing offers or memories (1.812783ms)
+✔ duplicate action IDs and malformed actionable text fail; labels are only bounded presentation (0.393252ms)
+✔ a pending request stays exact after refreshed eligibility removes its original opportunity (0.666796ms)
+✔ receipt recovery checks request key, committed revision, save, rule and current branch (0.510455ms)
+✔ rejected and clarification receipts confirm decisions without inventing a committed memory (0.404418ms)
+✔ same-revision late text updates preserve memory identity and provenance, without rewriting historical meaning (0.283169ms)
+✔ accepted legal failure is an attempt; legacy outcome remains explicitly unspecified (0.554691ms)
+✔ future, duplicate, mixed-rule or broken-transition story provenance fails closed (0.599047ms)
+✔ a 900 KB-class public core has a <=24 KB projection; previews are Unicode-safe and full prose remains solely in story (6.254405ms)
+✔ bounded offer windows never truncate executable text or conceal how many page entries were omitted (1.08126ms)
+✔ integer overflow and altered persisted activation metadata are rejected (0.400222ms)
+✔ typed pickup, quest and return keep the exact public payload and use the existing typed turn endpoint (0.665865ms)
+✔ mixed playerSave identities and unexpected typed payload keys cannot silently become free-text proposals (0.274997ms)
+✔ public action identity/text are preserved, sorted deterministically, without mutating input (5.068309ms)
+✔ unused private-shaped extras cannot affect this public-input projection; authorized actions are a positive control (1.278462ms)
+✔ unknown, known-negative and remembered facts do not become a second private eligibility engine (0.793895ms)
+✔ every identity/revision disagreement fails before producing offers or memories (1.987021ms)
+✔ duplicate action IDs and malformed actionable text fail; labels are only bounded presentation (0.46601ms)
+✔ a pending request stays exact after refreshed eligibility removes its original opportunity (0.711283ms)
+✔ receipt recovery checks request key, committed revision, save, rule and current branch (0.715188ms)
+✔ rejected and clarification receipts confirm decisions without inventing a committed memory (0.5604ms)
+✔ same-revision late text updates preserve memory identity and provenance, without rewriting historical meaning (0.428654ms)
+✔ accepted legal failure is an attempt; legacy outcome remains explicitly unspecified (0.571165ms)
+✔ future, duplicate, mixed-rule or broken-transition story provenance fails closed (0.597755ms)
+✔ a 900 KB-class public core has a <=24 KB projection; previews are Unicode-safe and full prose remains solely in story (8.823226ms)
+✔ bounded offer windows never truncate executable text or conceal how many page entries were omitted (1.483005ms)
+✔ integer overflow and altered persisted activation metadata are rejected (0.623873ms)
+✔ typed pickup, quest and return keep the exact public payload and use the existing typed turn endpoint (1.113528ms)
+✔ mixed playerSave identities and unexpected typed payload keys cannot silently become free-text proposals (1.198439ms)
+✔ R05 negative control is a generic talk; R06 exposes only the committed historical ferry witness (11.456422ms)
+✔ later clearance, reload, reversed input and delayed prose cannot overwrite an earlier aground witness (1.742178ms)
+✔ current/private-shaped state cannot invent, revise or broadcast a receipt witness (5.098184ms)
+✔ only the exact new rule/Canon/artifact and direct named topic get the historical enhancement (1.942435ms)
+✔ five own fields, strict string states and safe stamped time reject coercion, extras and malformed witness claims (2.116561ms)
+✔ legacy or unsuccessful receipts cannot acquire a new successful witness interpretation (0.663302ms)
+✔ conflicting witnesses in one public receipt do not choose a claim by event order (0.348906ms)
+✔ zero/max safe minute, newest-page windows and the original Unicode/byte budgets remain bounded (4.580168ms)
+✔ the exact entry bytes can execute as a dependency-free data URL as the host loader requires (11.604286ms)
+ℹ tests 41
+ℹ suites 0
+ℹ pass 41
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 169.264981
+

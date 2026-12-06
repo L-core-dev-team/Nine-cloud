@@ -1,0 +1,38 @@
+Scope: all 11 workspace projects
+? Verifying lockfile against supply-chain policies (230 entries)...
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +131
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 131, reused 0, downloaded 0, added 0
+
+   ╭──────────────────────────────────────────────────────────────────────╮
+   │                                                                      │
+   │                 Update available! 11.25.0 → 12.26.0.                 │
+   │                 Changelog: https://pnpm.io/v/12.26.0                 │
+   │   To update, run: curl -fsSL https://get.pnpm.io/install.sh | sh -   │
+   │                                                                      │
+   ╰──────────────────────────────────────────────────────────────────────╯
+
+Progress: resolved 131, reused 0, downloaded 1, added 0
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: /workspace/.pnpm-store/v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 131, reused 0, downloaded 57, added 57
+Progress: resolved 131, reused 0, downloaded 123, added 123
+Progress: resolved 131, reused 0, downloaded 129, added 129
+✓ Lockfile passes supply-chain policies (230 entries in 9.6s)
+Progress: resolved 131, reused 0, downloaded 130, added 129
+Progress: resolved 131, reused 0, downloaded 130, added 130
+Progress: resolved 131, reused 0, downloaded 131, added 131, done
+.../esbuild@0.28.2/node_modules/esbuild postinstall$ node install.js
+.../esbuild@0.28.2/node_modules/esbuild postinstall: Done
+
+devDependencies:
++ @types/node 26.6.3
++ playwright 1.63.0
++ typescript 7.0.2
++ typescript-compiler-api <- typescript 6.0.2
++ vitest 5.0.3
+
+Done in 13.1s using pnpm v11.25.0

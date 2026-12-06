@@ -248,3 +248,240 @@ regexes = [
   "^\\s*'''\\^\\\\s\\*const normalLifecycle = new lifecycleModule\\\\\\.AccountLifecycle\\\\\\(pool, sent, secret, 'r03-synthetic-test-policy', true\\\\\\);\\\\s\\*\\$''',\\s*$",
   "^\\s*'''\\^\\\\s\\*const lifecycle = new lifecycleModule\\\\\\.AccountLifecycle\\\\\\(deletion\\\\\\.pool, sent, secret, 'r03-synthetic-test-policy', true\\\\\\);\\\\s\\*\\$''',\\s*$",
 ]
+
+# R06 exact public receipt UUIDs and recomputed compiled-file digests.
+# Evidence and negative controls: docs/research/transcendence/round-06/evidence/gitleaks-calibration/REVIEW.md
+# Only generic-api-key; each exact path AND complete exact JSON key/value line.
+
+[[rules.allowlists]]
+description = "R06 exact reviewed public receipt identifier or recomputed file digest"
+condition = "AND"
+regexTarget = "line"
+paths = ['''^docs/research/transcendence/round-06/evidence/independent/supplement/wire-original-r01\.json$''']
+regexes = [
+  '''^\s*"idempotencyKey": "209f5f3f-67ae-46e9-ad07-7ae145d01d79",?\s*$''',
+]
+
+[[rules.allowlists]]
+description = "R06 exact reviewed public receipt identifier or recomputed file digest"
+condition = "AND"
+regexTarget = "line"
+paths = ['''^docs/research/transcendence/round-06/evidence/independent/supplement/wire-original-r09\.json$''']
+regexes = [
+  '''^\s*"idempotencyKey": "209f5f3f-67ae-46e9-ad07-7ae145d01d79",?\s*$''',
+  '''^\s*"idempotencyKey": "3fe7c7b3-2e7c-44c5-9340-0fb03f335051",?\s*$''',
+  '''^\s*"idempotencyKey": "5cc4289a-6eae-49ce-9e9d-598830bc1ed5",?\s*$''',
+  '''^\s*"idempotencyKey": "baf70462-1d76-4a98-9942-d11d8b0261f6",?\s*$''',
+  '''^\s*"idempotencyKey": "de9bcf98-58a8-40e6-a6fc-8a77d7101da9",?\s*$''',
+  '''^\s*"idempotencyKey": "f55d9d8e-96c1-4793-9869-7fb380fb22a4",?\s*$''',
+  '''^\s*"idempotencyKey": "f8cd9c61-e392-4067-b240-24d77cb818ac",?\s*$''',
+  '''^\s*"idempotencyKey": "fd22184b-2b6e-41c6-adbc-627a9274e25e",?\s*$''',
+]
+
+[[rules.allowlists]]
+description = "R06 exact reviewed public receipt identifier or recomputed file digest"
+condition = "AND"
+regexTarget = "line"
+paths = ['''^docs/research/transcendence/round-06/evidence/independent/supplement/wire-original-r11\.json$''']
+regexes = [
+  '''^\s*"idempotencyKey": "209f5f3f-67ae-46e9-ad07-7ae145d01d79",?\s*$''',
+  '''^\s*"idempotencyKey": "3fe7c7b3-2e7c-44c5-9340-0fb03f335051",?\s*$''',
+  '''^\s*"idempotencyKey": "5cc4289a-6eae-49ce-9e9d-598830bc1ed5",?\s*$''',
+  '''^\s*"idempotencyKey": "7b1b669a-e42e-40c3-822d-56e568d0cd23",?\s*$''',
+  '''^\s*"idempotencyKey": "a146c02a-4502-4898-a1df-529277eb6943",?\s*$''',
+  '''^\s*"idempotencyKey": "baf70462-1d76-4a98-9942-d11d8b0261f6",?\s*$''',
+  '''^\s*"idempotencyKey": "de9bcf98-58a8-40e6-a6fc-8a77d7101da9",?\s*$''',
+  '''^\s*"idempotencyKey": "f55d9d8e-96c1-4793-9869-7fb380fb22a4",?\s*$''',
+  '''^\s*"idempotencyKey": "f8cd9c61-e392-4067-b240-24d77cb818ac",?\s*$''',
+  '''^\s*"idempotencyKey": "fd22184b-2b6e-41c6-adbc-627a9274e25e",?\s*$''',
+]
+
+[[rules.allowlists]]
+description = "R06 exact reviewed public receipt identifier or recomputed file digest"
+condition = "AND"
+regexTarget = "line"
+paths = ['''^docs/research/transcendence/round-06/evidence/independent/supplement/wire-r09-null-latest\.json$''']
+regexes = [
+  '''^\s*"idempotencyKey": "209f5f3f-67ae-46e9-ad07-7ae145d01d79",?\s*$''',
+  '''^\s*"idempotencyKey": "3fe7c7b3-2e7c-44c5-9340-0fb03f335051",?\s*$''',
+  '''^\s*"idempotencyKey": "5cc4289a-6eae-49ce-9e9d-598830bc1ed5",?\s*$''',
+  '''^\s*"idempotencyKey": "baf70462-1d76-4a98-9942-d11d8b0261f6",?\s*$''',
+  '''^\s*"idempotencyKey": "de9bcf98-58a8-40e6-a6fc-8a77d7101da9",?\s*$''',
+  '''^\s*"idempotencyKey": "f55d9d8e-96c1-4793-9869-7fb380fb22a4",?\s*$''',
+  '''^\s*"idempotencyKey": "f8cd9c61-e392-4067-b240-24d77cb818ac",?\s*$''',
+  '''^\s*"idempotencyKey": "fd22184b-2b6e-41c6-adbc-627a9274e25e",?\s*$''',
+]
+
+[[rules.allowlists]]
+description = "R06 exact reviewed public receipt identifier or recomputed file digest"
+condition = "AND"
+regexTarget = "line"
+paths = ['''^docs/research/transcendence/round-06/evidence/independent/supplement/wire-r09-opposing-prose\.json$''']
+regexes = [
+  '''^\s*"idempotencyKey": "209f5f3f-67ae-46e9-ad07-7ae145d01d79",?\s*$''',
+  '''^\s*"idempotencyKey": "3fe7c7b3-2e7c-44c5-9340-0fb03f335051",?\s*$''',
+  '''^\s*"idempotencyKey": "5cc4289a-6eae-49ce-9e9d-598830bc1ed5",?\s*$''',
+  '''^\s*"idempotencyKey": "baf70462-1d76-4a98-9942-d11d8b0261f6",?\s*$''',
+  '''^\s*"idempotencyKey": "de9bcf98-58a8-40e6-a6fc-8a77d7101da9",?\s*$''',
+  '''^\s*"idempotencyKey": "f55d9d8e-96c1-4793-9869-7fb380fb22a4",?\s*$''',
+  '''^\s*"idempotencyKey": "f8cd9c61-e392-4067-b240-24d77cb818ac",?\s*$''',
+  '''^\s*"idempotencyKey": "fd22184b-2b6e-41c6-adbc-627a9274e25e",?\s*$''',
+]
+
+[[rules.allowlists]]
+description = "R06 exact reviewed public receipt identifier or recomputed file digest"
+condition = "AND"
+regexTarget = "line"
+paths = ['''^docs/research/transcendence/round-06/evidence/independent/supplement/wire-second-r08\.json$''']
+regexes = [
+  '''^\s*"idempotencyKey": "31828bd0-139e-4249-88b4-fb8ea6458ff0",?\s*$''',
+  '''^\s*"idempotencyKey": "6a069756-20de-4a1c-8a17-b052e236e1ed",?\s*$''',
+  '''^\s*"idempotencyKey": "6c7aae0d-7f2d-46e8-ad3e-d6c8158feaf8",?\s*$''',
+  '''^\s*"idempotencyKey": "7ca658cd-e62d-4111-b518-df7b276b9c83",?\s*$''',
+  '''^\s*"idempotencyKey": "ad0f65f9-adbe-4b51-94b1-d47f16df38f7",?\s*$''',
+  '''^\s*"idempotencyKey": "bc95096a-c63d-4539-bef7-1f921e8c79fe",?\s*$''',
+  '''^\s*"idempotencyKey": "ff04eff2-832d-4596-9f72-21877e5c68c9",?\s*$''',
+]
+
+[[rules.allowlists]]
+description = "R06 exact reviewed public receipt identifier or recomputed file digest"
+condition = "AND"
+regexTarget = "line"
+paths = ['''^docs/research/transcendence/round-06/evidence/independent/supplement/wire-second-r10\.json$''']
+regexes = [
+  '''^\s*"idempotencyKey": "248b6bdb-7ad1-4efa-8cdb-f5fefce68391",?\s*$''',
+  '''^\s*"idempotencyKey": "31828bd0-139e-4249-88b4-fb8ea6458ff0",?\s*$''',
+  '''^\s*"idempotencyKey": "6a069756-20de-4a1c-8a17-b052e236e1ed",?\s*$''',
+  '''^\s*"idempotencyKey": "6c7aae0d-7f2d-46e8-ad3e-d6c8158feaf8",?\s*$''',
+  '''^\s*"idempotencyKey": "7ca658cd-e62d-4111-b518-df7b276b9c83",?\s*$''',
+  '''^\s*"idempotencyKey": "ad0f65f9-adbe-4b51-94b1-d47f16df38f7",?\s*$''',
+  '''^\s*"idempotencyKey": "bc95096a-c63d-4539-bef7-1f921e8c79fe",?\s*$''',
+  '''^\s*"idempotencyKey": "e632b1fb-67ef-4eec-a3d5-31a72bb1f8b5",?\s*$''',
+  '''^\s*"idempotencyKey": "ff04eff2-832d-4596-9f72-21877e5c68c9",?\s*$''',
+]
+
+[[rules.allowlists]]
+description = "R06 exact reviewed public receipt identifier or recomputed file digest"
+condition = "AND"
+regexTarget = "line"
+paths = ['''^docs/research/transcendence/round-06/evidence/t1-revalidation/after-inputs\.json$''']
+regexes = [
+  '''^\s*"apps/api/dist/card-import/model-access\.d\.ts": "306c995b25de2f71591071ef19c4897ac729f127849556e98a893de3ed9a5661",?\s*$''',
+  '''^\s*"apps/api/dist/card-import/model-access\.js": "1bb571d9af6e8ea5078059bce815da5bab27a9a193dbcb885431b80d48f77493",?\s*$''',
+  '''^\s*"apps/api/dist/card-import/model-access\.js\.map": "be653474e5f7f8a174ead9bd87d903ddecd66ac5d13a595ce0e32b04cbe193ea",?\s*$''',
+  '''^\s*"apps/api/dist/routes/auth\.d\.ts": "07d87a49ae9b67705787e8093bc2cf1440734c6a6c65a7ec0e6944d5777f5da5",?\s*$''',
+  '''^\s*"apps/api/dist/routes/auth\.js": "87a90c0a175f8bdbc2b2f57b6bb79d219728cfb028a7eaca69542c537286be00",?\s*$''',
+  '''^\s*"apps/api/dist/routes/auth\.js\.map": "f9f2879d8e1974442742a806112ccaed87c03f910966d4ed59df26f79da18838",?\s*$''',
+  '''^\s*"apps/api/dist/routes/supabase-auth\.d\.ts": "4f6fac1c94dc540105e7f6d84bbee0d0bf3fced19ef65b0da3d101b5d8ab1ce9",?\s*$''',
+  '''^\s*"apps/api/dist/routes/supabase-auth\.js": "6c32a19b327a92cc68341bb7050f0847575cfc433fbe3f51352043aff1e55f1a",?\s*$''',
+  '''^\s*"apps/api/dist/routes/supabase-auth\.js\.map": "d3dc31a394595a911f024897f12017b9f4a0f4289b103aa15ffa62c4c0a8fcf7",?\s*$''',
+  '''^\s*"apps/api/dist/services/auth-failure\.d\.ts": "e7d9b9d5140f24a7644244a095b9e3a289b5348da9bb772a03d5a1b6237144c4",?\s*$''',
+  '''^\s*"apps/api/dist/services/auth-failure\.js": "9afbd35c1ea6ead02744ff31b9a26b0d284bc055d571061cc6055e0962766d24",?\s*$''',
+  '''^\s*"apps/api/dist/services/auth-failure\.js\.map": "6e2e7f8583cbc1daeb5aaae96a80c3153d860b25999cd97643f7f6c52714e3c0",?\s*$''',
+  '''^\s*"apps/api/dist/services/auth-runtime\.d\.ts": "dac03e666aec84b62993b4704558a8faf316889cbfec6eab61646fe970dcea5e",?\s*$''',
+  '''^\s*"apps/api/dist/services/auth-runtime\.js": "1d4d9818d7636fec869ce8d3886cdc5afa0c6282aa734850e987a15e8c8a6116",?\s*$''',
+  '''^\s*"apps/api/dist/services/auth-runtime\.js\.map": "cbbb0c686a2ab3dd35397ecbdd3f4b7bd0ca6cfe1e3f58703b71e5d60d56223c",?\s*$''',
+  '''^\s*"apps/api/dist/services/email-auth\.d\.ts": "1e9fbbc76b8b2b224aba975a3fe7148b5b957aee8dfa095e9282382ec0fbcf42",?\s*$''',
+  '''^\s*"apps/api/dist/services/email-auth\.js": "4027472fa324b20926be88724cbfa22b7942539f18392f30e9444cf9bd5ee975",?\s*$''',
+  '''^\s*"apps/api/dist/services/email-auth\.js\.map": "69558405b5fed931fb3549f70721e6c1bbca7ec18604d2fb135ab8aeb9eada9b",?\s*$''',
+  '''^\s*"apps/api/dist/services/postgres-email-auth\.d\.ts": "3329a6bff45b4831a963a241687b06ecd5b6e2af9e6561476181101c6e27d2ee",?\s*$''',
+  '''^\s*"apps/api/dist/services/postgres-email-auth\.js": "7407480606a3456bed4bbf4a1bf990b7e749b42b70f1c33d90a09d967c3cfcfe",?\s*$''',
+  '''^\s*"apps/api/dist/services/postgres-email-auth\.js\.map": "8038913dff5638898aab3df06901e65042e06ef064f09d574a8efbc18ea970f3",?\s*$''',
+  '''^\s*"apps/api/dist/services/supabase-auth\.d\.ts": "87522cf6d0551ca023c9ede9623c79de0447cd5d472d3cdea65e3655be1936ef",?\s*$''',
+  '''^\s*"apps/api/dist/services/supabase-auth\.js": "2623202db07d925f6190d477912b4d188bd0136eaf36a63faadd37dbec802d13",?\s*$''',
+  '''^\s*"apps/api/dist/services/supabase-auth\.js\.map": "386e63cffec82f541943852c511835f161355be6d12745e56c976950f2e32ce0",?\s*$''',
+  '''^\s*"apps/api/dist/services/tencent-ses-api\.d\.ts": "67a379d9e51d8c4b5eda45e2f93def9487fe4e2f999798c301a7753a48c89bcc",?\s*$''',
+  '''^\s*"apps/api/dist/services/tencent-ses-api\.js": "76eddd9867ec2d0e66683b993c0ad92d64914de5aa3cfef01f239912683d6ea5",?\s*$''',
+  '''^\s*"apps/api/dist/services/tencent-ses-api\.js\.map": "20e4e6b5e7b7e355e32166721f1ac8ae5a703e0896d7fc6e3f5b212e5dde7e8f",?\s*$''',
+  '''^\s*"packages/db/dist/drizzle/0003_s6_email_auth\.sql": "581214973cadd1a37ac0157d5dbbd90d32125d47502dabcc9bb0b0173ae719cb",?\s*$''',
+  '''^\s*"packages/db/dist/drizzle/0008_sec_integrity_auth_limits\.sql": "8f55be10d57ee90387c442eb8f151867b95d6e02cd6ed339c83e26e38a171d0f",?\s*$''',
+]
+
+[[rules.allowlists]]
+description = "R06 exact reviewed public receipt identifier or recomputed file digest"
+condition = "AND"
+regexTarget = "line"
+paths = ['''^docs/research/transcendence/round-06/evidence/t1-revalidation/before-inputs\.json$''']
+regexes = [
+  '''^\s*"apps/api/dist/card-import/model-access\.d\.ts": "306c995b25de2f71591071ef19c4897ac729f127849556e98a893de3ed9a5661",?\s*$''',
+  '''^\s*"apps/api/dist/card-import/model-access\.js": "1bb571d9af6e8ea5078059bce815da5bab27a9a193dbcb885431b80d48f77493",?\s*$''',
+  '''^\s*"apps/api/dist/card-import/model-access\.js\.map": "be653474e5f7f8a174ead9bd87d903ddecd66ac5d13a595ce0e32b04cbe193ea",?\s*$''',
+  '''^\s*"apps/api/dist/routes/auth\.d\.ts": "07d87a49ae9b67705787e8093bc2cf1440734c6a6c65a7ec0e6944d5777f5da5",?\s*$''',
+  '''^\s*"apps/api/dist/routes/auth\.js": "87a90c0a175f8bdbc2b2f57b6bb79d219728cfb028a7eaca69542c537286be00",?\s*$''',
+  '''^\s*"apps/api/dist/routes/auth\.js\.map": "f9f2879d8e1974442742a806112ccaed87c03f910966d4ed59df26f79da18838",?\s*$''',
+  '''^\s*"apps/api/dist/routes/supabase-auth\.d\.ts": "4f6fac1c94dc540105e7f6d84bbee0d0bf3fced19ef65b0da3d101b5d8ab1ce9",?\s*$''',
+  '''^\s*"apps/api/dist/routes/supabase-auth\.js": "6c32a19b327a92cc68341bb7050f0847575cfc433fbe3f51352043aff1e55f1a",?\s*$''',
+  '''^\s*"apps/api/dist/routes/supabase-auth\.js\.map": "d3dc31a394595a911f024897f12017b9f4a0f4289b103aa15ffa62c4c0a8fcf7",?\s*$''',
+  '''^\s*"apps/api/dist/services/auth-failure\.d\.ts": "e7d9b9d5140f24a7644244a095b9e3a289b5348da9bb772a03d5a1b6237144c4",?\s*$''',
+  '''^\s*"apps/api/dist/services/auth-failure\.js": "9afbd35c1ea6ead02744ff31b9a26b0d284bc055d571061cc6055e0962766d24",?\s*$''',
+  '''^\s*"apps/api/dist/services/auth-failure\.js\.map": "6e2e7f8583cbc1daeb5aaae96a80c3153d860b25999cd97643f7f6c52714e3c0",?\s*$''',
+  '''^\s*"apps/api/dist/services/auth-runtime\.d\.ts": "dac03e666aec84b62993b4704558a8faf316889cbfec6eab61646fe970dcea5e",?\s*$''',
+  '''^\s*"apps/api/dist/services/auth-runtime\.js": "1d4d9818d7636fec869ce8d3886cdc5afa0c6282aa734850e987a15e8c8a6116",?\s*$''',
+  '''^\s*"apps/api/dist/services/auth-runtime\.js\.map": "cbbb0c686a2ab3dd35397ecbdd3f4b7bd0ca6cfe1e3f58703b71e5d60d56223c",?\s*$''',
+  '''^\s*"apps/api/dist/services/email-auth\.d\.ts": "1e9fbbc76b8b2b224aba975a3fe7148b5b957aee8dfa095e9282382ec0fbcf42",?\s*$''',
+  '''^\s*"apps/api/dist/services/email-auth\.js": "4027472fa324b20926be88724cbfa22b7942539f18392f30e9444cf9bd5ee975",?\s*$''',
+  '''^\s*"apps/api/dist/services/email-auth\.js\.map": "69558405b5fed931fb3549f70721e6c1bbca7ec18604d2fb135ab8aeb9eada9b",?\s*$''',
+  '''^\s*"apps/api/dist/services/postgres-email-auth\.d\.ts": "3329a6bff45b4831a963a241687b06ecd5b6e2af9e6561476181101c6e27d2ee",?\s*$''',
+  '''^\s*"apps/api/dist/services/postgres-email-auth\.js": "7407480606a3456bed4bbf4a1bf990b7e749b42b70f1c33d90a09d967c3cfcfe",?\s*$''',
+  '''^\s*"apps/api/dist/services/postgres-email-auth\.js\.map": "8038913dff5638898aab3df06901e65042e06ef064f09d574a8efbc18ea970f3",?\s*$''',
+  '''^\s*"apps/api/dist/services/supabase-auth\.d\.ts": "87522cf6d0551ca023c9ede9623c79de0447cd5d472d3cdea65e3655be1936ef",?\s*$''',
+  '''^\s*"apps/api/dist/services/supabase-auth\.js": "2623202db07d925f6190d477912b4d188bd0136eaf36a63faadd37dbec802d13",?\s*$''',
+  '''^\s*"apps/api/dist/services/supabase-auth\.js\.map": "386e63cffec82f541943852c511835f161355be6d12745e56c976950f2e32ce0",?\s*$''',
+  '''^\s*"apps/api/dist/services/tencent-ses-api\.d\.ts": "67a379d9e51d8c4b5eda45e2f93def9487fe4e2f999798c301a7753a48c89bcc",?\s*$''',
+  '''^\s*"apps/api/dist/services/tencent-ses-api\.js": "76eddd9867ec2d0e66683b993c0ad92d64914de5aa3cfef01f239912683d6ea5",?\s*$''',
+  '''^\s*"apps/api/dist/services/tencent-ses-api\.js\.map": "20e4e6b5e7b7e355e32166721f1ac8ae5a703e0896d7fc6e3f5b212e5dde7e8f",?\s*$''',
+  '''^\s*"packages/db/dist/drizzle/0003_s6_email_auth\.sql": "581214973cadd1a37ac0157d5dbbd90d32125d47502dabcc9bb0b0173ae719cb",?\s*$''',
+  '''^\s*"packages/db/dist/drizzle/0008_sec_integrity_auth_limits\.sql": "8f55be10d57ee90387c442eb8f151867b95d6e02cd6ed339c83e26e38a171d0f",?\s*$''',
+]
+
+[[rules.allowlists]]
+description = "R06 exact reviewed public receipt identifier or recomputed file digest"
+condition = "AND"
+regexTarget = "line"
+paths = ['''^tests/fixtures/transcendence-r06/experience-r01-aground\.json$''']
+regexes = [
+  '''^\s*"idempotencyKey": "bc95096a-c63d-4539-bef7-1f921e8c79fe",?\s*$''',
+]
+
+[[rules.allowlists]]
+description = "R06 exact reviewed public receipt identifier or recomputed file digest"
+condition = "AND"
+regexTarget = "line"
+paths = ['''^tests/fixtures/transcendence-r06/experience-r04-blocked\.json$''']
+regexes = [
+  '''^\s*"idempotencyKey": "31828bd0-139e-4249-88b4-fb8ea6458ff0",?\s*$''',
+  '''^\s*"idempotencyKey": "6a069756-20de-4a1c-8a17-b052e236e1ed",?\s*$''',
+  '''^\s*"idempotencyKey": "bc95096a-c63d-4539-bef7-1f921e8c79fe",?\s*$''',
+  '''^\s*"idempotencyKey": "ff04eff2-832d-4596-9f72-21877e5c68c9",?\s*$''',
+]
+
+[[rules.allowlists]]
+description = "R06 exact reviewed public receipt identifier or recomputed file digest"
+condition = "AND"
+regexTarget = "line"
+paths = ['''^tests/fixtures/transcendence-r06/experience-r07-clear\.json$''']
+regexes = [
+  '''^\s*"idempotencyKey": "31828bd0-139e-4249-88b4-fb8ea6458ff0",?\s*$''',
+  '''^\s*"idempotencyKey": "6a069756-20de-4a1c-8a17-b052e236e1ed",?\s*$''',
+  '''^\s*"idempotencyKey": "6c7aae0d-7f2d-46e8-ad3e-d6c8158feaf8",?\s*$''',
+  '''^\s*"idempotencyKey": "ad0f65f9-adbe-4b51-94b1-d47f16df38f7",?\s*$''',
+  '''^\s*"idempotencyKey": "bc95096a-c63d-4539-bef7-1f921e8c79fe",?\s*$''',
+  '''^\s*"idempotencyKey": "ff04eff2-832d-4596-9f72-21877e5c68c9",?\s*$''',
+]
+
+[[rules.allowlists]]
+description = "R06 exact reviewed public receipt identifier or recomputed file digest"
+condition = "AND"
+regexTarget = "line"
+paths = ['''^tests/fixtures/transcendence-r06/experience-r10-clear-talk\.json$''']
+regexes = [
+  '''^\s*"idempotencyKey": "248b6bdb-7ad1-4efa-8cdb-f5fefce68391",?\s*$''',
+  '''^\s*"idempotencyKey": "31828bd0-139e-4249-88b4-fb8ea6458ff0",?\s*$''',
+  '''^\s*"idempotencyKey": "6a069756-20de-4a1c-8a17-b052e236e1ed",?\s*$''',
+  '''^\s*"idempotencyKey": "6c7aae0d-7f2d-46e8-ad3e-d6c8158feaf8",?\s*$''',
+  '''^\s*"idempotencyKey": "7ca658cd-e62d-4111-b518-df7b276b9c83",?\s*$''',
+  '''^\s*"idempotencyKey": "ad0f65f9-adbe-4b51-94b1-d47f16df38f7",?\s*$''',
+  '''^\s*"idempotencyKey": "bc95096a-c63d-4539-bef7-1f921e8c79fe",?\s*$''',
+  '''^\s*"idempotencyKey": "e632b1fb-67ef-4eec-a3d5-31a72bb1f8b5",?\s*$''',
+  '''^\s*"idempotencyKey": "ff04eff2-832d-4596-9f72-21877e5c68c9",?\s*$''',
+]

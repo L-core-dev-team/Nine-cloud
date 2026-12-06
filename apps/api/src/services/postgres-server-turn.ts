@@ -48,8 +48,9 @@ export function createPostgresServerTurnRepository(pool: Pool, requiresLiveAccou
     },
     getReceiptForOwner: (owner, id, key) => turns.getReceiptForOwner(owner, id, key),
     getForOwner: (owner, id) => turns.getForOwner(owner, id),
-    getAuthorizedObservationPage: (owner, id, npcId, cursor, limit) => turns.getAuthorizedObservationPage(owner, id, npcId, cursor, limit),
+    getAuthorizedObservationPage: (owner, id, npcId, cursor, limit, throughRevision) => turns.getAuthorizedObservationPage(owner, id, npcId, cursor, limit, throughRevision),
     recallObservationPage: (owner, id, npcId, cursor, limit, throughRevision) => turns.getAuthorizedObservationPage(owner, id, npcId, cursor, limit, throughRevision),
+    currentObservationHeads: (owner, id, npcId, policy, throughRevision) => turns.getCurrentObservationHeads(owner, id, npcId, policy, throughRevision),
     recordNonAcceptedDecision: input => turns.recordNonAcceptedDecision(input),
     commitAcceptedTurn: input => turns.commitAcceptedTurn(input),
     recordNarrativeStatus: async(owner,id,key,attempt,status)=>{

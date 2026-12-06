@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "archivedAtUTC": "2026-12-06T06:41:00.471084+00:00",
+  "archiveOnly": true,
+  "testsRerunByArchiver": false,
+  "files": [
+    {
+      "path": "workspace/final-typecheck.log.gz",
+      "sourcePath": "/tmp/nine-cloud-r06-final-typecheck.log",
+      "encoding": "gzip",
+      "rawBytes": 1107,
+      "rawSha256": "07457634181e995474fdbf67f7cbe8bb3ac3a670dbac571e2abb53397d687450",
+      "storedBytes": 261,
+      "storedSha256": "0d9730c490c99a8efa424661861b67556d0aaa4bb46f176fd8a1f9f46d3053c7",
+      "roundTripByteIdentical": true
+    },
+    {
+      "path": "workspace/final-build.log.gz",
+      "sourcePath": "/tmp/nine-cloud-r06-final-build.log",
+      "encoding": "gzip",
+      "rawBytes": 47730,
+      "rawSha256": "aa4f15915eb35f724d1a4c4b4d9c22492dc8f7174753bbb0c5abaa61db572e51",
+      "storedBytes": 6753,
+      "storedSha256": "5b91a956256723215e8f3be10ff3f87876815fff8721fe94f72df7b4f15b0ea8",
+      "roundTripByteIdentical": true
+    },
+    {
+      "path": "workspace/final-unit.log.gz",
+      "sourcePath": "/tmp/nine-cloud-r06-final-unit.log",
+      "encoding": "gzip",
+      "rawBytes": 9555,
+      "rawSha256": "57497a75cf6e8d83cfebfbe390d59a221134b6fd759f8a49bc04ef534b5924fc",
+      "storedBytes": 3873,
+      "storedSha256": "bcaafe00b43181edc27936dcda8e456eb55bef1ab0bdf266b63980dbe30bc992",
+      "roundTripByteIdentical": true
+    },
+    {
+      "path": "workspace/first-unit.log.gz",
+      "sourcePath": "/tmp/nine-cloud-r06-unit.log",
+      "encoding": "gzip",
+      "rawBytes": 11439,
+      "rawSha256": "321756847872304ff66c9501e87637891cd19fae0ceae9521f6d4a742a618fe2",
+      "storedBytes": 4582,
+      "storedSha256": "a1bb5c60ce3faac95c9149a71477730fe08c11ffd1e5983dbcf0e4bde5f228c7",
+      "roundTripByteIdentical": true
+    },
+    {
+      "path": "workspace/web-build-manifest.json",
+      "sourcePath": "/workspace/scratch/914b19e157a8/Nine-cloud-r06/apps/web/dist/build-manifest.json",
+      "encoding": "identity",
+      "rawBytes": 290,
+      "rawSha256": "70a5e86088f904f72ccf42864499a3981fa4f6b57e12e4b9355078cd685f01c4",
+      "storedBytes": 290,
+      "storedSha256": "70a5e86088f904f72ccf42864499a3981fa4f6b57e12e4b9355078cd685f01c4",
+      "roundTripByteIdentical": true
+    },
+    {
+      "path": "workspace/api-build-manifest.json",
+      "sourcePath": "/workspace/scratch/914b19e157a8/Nine-cloud-r06/apps/api/dist/build-manifest.json",
+      "encoding": "identity",
+      "rawBytes": 290,
+      "rawSha256": "9d2c252f99a7247c180d9352c3e85706ed19af9e9e733b2ed7db293f83fe0329",
+      "storedBytes": 290,
+      "storedSha256": "9d2c252f99a7247c180d9352c3e85706ed19af9e9e733b2ed7db293f83fe0329",
+      "roundTripByteIdentical": true
+    },
+    {
+      "path": "workspace/schema-build-manifest.json",
+      "sourcePath": "/workspace/scratch/914b19e157a8/Nine-cloud-r06/packages/db/dist/build-manifest.json",
+      "encoding": "identity",
+      "rawBytes": 303,
+      "rawSha256": "95b44fd840c5f04b97b907a40737eed5393fa04c5c692bddedb0594ac9404157",
+      "storedBytes": 303,
+      "storedSha256": "95b44fd840c5f04b97b907a40737eed5393fa04c5c692bddedb0594ac9404157",
+      "roundTripByteIdentical": true
+    },
+    {
+      "path": "postgres-first/host-result.json",
+      "sourcePath": "/workspace/scratch/914b19e157a8/Nine-cloud-r06/test-results/r06-postgres-first/host-result.json",
+      "encoding": "identity",
+      "rawBytes": 456,
+      "rawSha256": "ddb4fe420b80f17907eb910e44d439da97c9e1e3fd8c4d8a60398eeb5f4b5bb0",
+      "storedBytes": 456,
+      "storedSha256": "ddb4fe420b80f17907eb910e44d439da97c9e1e3fd8c4d8a60398eeb5f4b5bb0",
+      "roundTripByteIdentical": true
+    },
+    {
+      "path": "postgres-first/database-guard.log.gz",
+      "sourcePath": "/workspace/scratch/914b19e157a8/Nine-cloud-r06/test-results/r06-postgres-first/database-guard.log",
+      "encoding": "gzip",
+      "rawBytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "storedBytes": 20,
+      "storedSha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "roundTripByteIdentical": true
+    },
+    {
+      "path": "postgres-first/postgres.log.gz",
+      "sourcePath": "/workspace/scratch/914b19e157a8/Nine-cloud-r06/test-results/r06-postgres-first/postgres.log",
+      "encoding": "gzip",
+      "rawBytes": 12363,
+      "rawSha256": "b757a994e8c9bb56deacfc16366686eafd87afed24e80d9d6746b64ec9e88b68",
+      "storedBytes": 3219,
+      "storedSha256": "107bfe48c8e90cb37d0565595403ff226a312da21994222ecb52de60e92a8ea1",
+      "roundTripByteIdentical": true
+    },
+    {
+      "path": "postgres-first/migrate.log.gz",
+      "sourcePath": "/workspace/scratch/914b19e157a8/Nine-cloud-r06/test-results/r06-postgres-first/migrate.log",
+      "encoding": "gzip",
+      "rawBytes": 330,
+      "rawSha256": "94d77e89e74bbc3322bbab8fa3715306f1c5e976412558119f6475fbd3a73ebd",
+      "storedBytes": 245,
+      "storedSha256": "ca350cd3a9421da1ef14a11fdbb6dda8890f66ab236e9f2947e583eac909482e",
+      "roundTripByteIdentical": true
+    },
+    {
+      "path": "postgres-first/initdb.log.gz",
+      "sourcePath": "/workspace/scratch/914b19e157a8/Nine-cloud-r06/test-results/r06-postgres-first/initdb.log",
+      "encoding": "gzip",
+      "rawBytes": 935,
+      "rawSha256": "08e1018719caf3dd8e5884c75bf4075a3f3ac3d4c1d5999d842b50539ddd719d",
+      "storedBytes": 528,
+      "storedSha256": "a4bbd288635cce17de408679cb70f66bb6bc0eecab7e9a050aa54cf3a471694c",
+      "roundTripByteIdentical": true
+    },
+    {
+      "path": "postgres-first/integration.log.gz",
+      "sourcePath": "/workspace/scratch/914b19e157a8/Nine-cloud-r06/test-results/r06-postgres-first/integration.log",
+      "encoding": "gzip",
+      "rawBytes": 14299,
+      "rawSha256": "f1525b782cf75affa6968756510cbba8848b924e41db9262e03cd8a9cec34ce3",
+      "storedBytes": 3781,
+      "storedSha256": "1f4fcc0285b0afd15f149fdccbbfecc47516b8a28fcb1f6dd213f49374015c64",
+      "roundTripByteIdentical": true
+    },
+    {
+      "path": "postgres-first/outer-runner.log.gz",
+      "sourcePath": "/tmp/nine-cloud-r06-postgres.log",
+      "encoding": "gzip",
+      "rawBytes": 1013,
+      "rawSha256": "db57645dca2417c663c8ce2497cc203546837b93c9052b277e9d5f632ec1c5c4",
+      "storedBytes": 516,
+      "storedSha256": "06dc7eee672c115bbf48fa59a7bc0a008e5ee75e08bf281b1a0001050facdadd",
+      "roundTripByteIdentical": true
+    },
+    {
+      "path": "postgres-fixed/host-result.json",
+      "sourcePath": "/workspace/scratch/914b19e157a8/Nine-cloud-r06/test-results/r06-postgres-fixed/host-result.json",
+      "encoding": "identity",
+      "rawBytes": 1922,
+      "rawSha256": "792adc15dc0f091f3368431b732c1449028e442452417f62bcad9632f0805019",
+      "storedBytes": 1922,
+      "storedSha256": "792adc15dc0f091f3368431b732c1449028e442452417f62bcad9632f0805019",
+      "roundTripByteIdentical": true
+    },
+    {
+      "path": "postgres-fixed/database-guard.log.gz",
+      "sourcePath": "/workspace/scratch/914b19e157a8/Nine-cloud-r06/test-results/r06-postgres-fixed/database-guard.log",
+      "encoding": "gzip",
+      "rawBytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "storedBytes": 20,
+      "storedSha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "roundTripByteIdentical": true
+    },
+    {
+      "path": "postgres-fixed/postgres.log.gz",
+      "sourcePath": "/workspace/scratch/914b19e157a8/Nine-cloud-r06/test-results/r06-postgres-fixed/postgres.log",
+      "encoding": "gzip",
+      "rawBytes": 12365,
+      "rawSha256": "9b3fcaaac6ee30072ade9b3b2bb3cf2bc43534f3244061991a7cd460fcc941b0",
+      "storedBytes": 3209,
+      "storedSha256": "7868505e80896b66abe6fe65e9963f499fe5467c4347c9a0ba034f91c8afc510",
+      "roundTripByteIdentical": true
+    },
+    {
+      "path": "postgres-fixed/migrate.log.gz",
+      "sourcePath": "/workspace/scratch/914b19e157a8/Nine-cloud-r06/test-results/r06-postgres-fixed/migrate.log",
+      "encoding": "gzip",
+      "rawBytes": 330,
+      "rawSha256": "94d77e89e74bbc3322bbab8fa3715306f1c5e976412558119f6475fbd3a73ebd",
+      "storedBytes": 245,
+      "storedSha256": "ca350cd3a9421da1ef14a11fdbb6dda8890f66ab236e9f2947e583eac909482e",
+      "roundTripByteIdentical": true
+    },
+    {
+      "path": "postgres-fixed/initdb.log.gz",
+      "sourcePath": "/workspace/scratch/914b19e157a8/Nine-cloud-r06/test-results/r06-postgres-fixed/initdb.log",
+      "encoding": "gzip",
+      "rawBytes": 935,
+      "rawSha256": "14170b099788fd86b0a26400a6501f4d5a4a6d0d789ff3cd0a19a67c8fc9a439",
+      "storedBytes": 528,
+      "storedSha256": "b7c22cfae8e02c78c014da5c137a438447bf86b0f695152419a05e9541b90aaf",
+      "roundTripByteIdentical": true
+    },
+    {
+      "path": "postgres-fixed/integration.log.gz",
+      "sourcePath": "/workspace/scratch/914b19e157a8/Nine-cloud-r06/test-results/r06-postgres-fixed/integration.log",
+      "encoding": "gzip",
+      "rawBytes": 7140,
+      "rawSha256": "9d20db632518f32a39ad7222f420fdd4ec8850a277f0cf74f1cfefbdb5a80ce5",
+      "storedBytes": 1827,
+      "storedSha256": "b8359f6dfd4c368ede3d72c6c656a433ca4e24423d13909a339256c3f301ad97",
+      "roundTripByteIdentical": true
+    },
+    {
+      "path": "postgres-fixed/runtime-inputs.json.gz",
+      "sourcePath": "/workspace/scratch/914b19e157a8/Nine-cloud-r06/test-results/r06-postgres-fixed/runtime-inputs.json",
+      "encoding": "gzip",
+      "rawBytes": 53588,
+      "rawSha256": "80bbfb938a3bc8caae4a257737541b97ef651cb6a454150f71b386a4ee43951b",
+      "storedBytes": 20664,
+      "storedSha256": "e8ecf96ba9fd462a7c666fa354be313b1148d40ae4a0de010f470c0f89e2f6ef",
+      "roundTripByteIdentical": true
+    },
+    {
+      "path": "postgres-fixed/outer-runner.log.gz",
+      "sourcePath": "/tmp/nine-cloud-r06-postgres-fixed.log",
+      "encoding": "gzip",
+      "rawBytes": 1699,
+      "rawSha256": "98109252079f1d1a7adab5818ea28fd419f05c77869f8f1cb7e51a34c3fed682",
+      "storedBytes": 798,
+      "storedSha256": "1f96ef8404cb2f8960fef506a42189ba68056a8190e88ba3f1da7e265bb28c9f",
+      "roundTripByteIdentical": true
+    },
+    {
+      "path": "identity-fresh/identity-result.json.gz",
+      "sourcePath": "/workspace/scratch/914b19e157a8/Nine-cloud-r06/test-results/r06-identity-fresh/identity-result.json",
+      "encoding": "gzip",
+      "rawBytes": 72590,
+      "rawSha256": "0d9186284a3b13989cb8c0a1af4910913d89592ccd7bfa3ebf5de549cd6b084c",
+      "storedBytes": 22597,
+      "storedSha256": "3cb4e019d361cc32e9815c4a2fb4ac48237f3692e3ec91bf32d8de2d9f0b05b8",
+      "roundTripByteIdentical": true
+    },
+    {
+      "path": "identity-fresh/identity.log.gz",
+      "sourcePath": "/tmp/nine-cloud-r06-identity-fresh.log",
+      "encoding": "gzip",
+      "rawBytes": 758,
+      "rawSha256": "fc7f7681bf16328b90b7dc0115b225ef582cf30505af794b83fec990874efd38",
+      "storedBytes": 382,
+      "storedSha256": "7c52443dba9a91e8dd3c4b28b6acdfa1b927862321f6c6d3d6782886e884974d",
+      "roundTripByteIdentical": true
+    }
+  ]
+}

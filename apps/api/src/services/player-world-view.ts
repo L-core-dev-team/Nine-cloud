@@ -3,9 +3,12 @@ import { PrologueV1FactsSchema, StateDeltaSchema, type SaveEnvelope, type StateD
 import { PROLOGUE_V1_CONTENT_PACK, PROLOGUE_V1_RULEBOOK_CANDIDATE as book } from '@jiuxiao/content/p1-review-candidate';
 import { PROLOGUE_V11_RULE_VERSION, prologueV11ClueLabel } from '@jiuxiao/content/prologue-v11';
 import { PROLOGUE_V12_RULE_VERSION } from '@jiuxiao/content/prologue-v12';
+import { PROLOGUE_V13_RULE_VERSION } from '@jiuxiao/content/prologue-v13';
 import type { PrologueV1Rulebook } from '@jiuxiao/domain';
 import { approvedLabel } from './approved-player-actions.js';
 import { readPrologueV12Observation } from './prologue-v12-observation.js';
+import { readPrologueV13Observation } from './prologue-v13-observation.js';
+import { readR06FerryWitness } from './r06-ferry-witness.js';
 
 const legacyClueLabels = new Map(PROLOGUE_V1_CONTENT_PACK.entries.flatMap(entry =>
   entry.kind === 'clue' ? [[entry.id, entry.content.observationLabel] as const] : []));
@@ -100,14 +103,14 @@ export function playerSave(save: SaveEnvelope): SaveEnvelope {
 }
 
 function currentObservation(save: SaveEnvelope, receipt: TurnReceipt | null | undefined) {
-  if (save.ruleVersion !== PROLOGUE_V12_RULE_VERSION || save.schemaVersion !== 3 || !receipt ||
+  if (![PROLOGUE_V12_RULE_VERSION, PROLOGUE_V13_RULE_VERSION].includes(save.ruleVersion) || save.schemaVersion !== 3 || !receipt ||
       receipt.saveId !== save.saveId || receipt.resultingRevision !== save.revision ||
       !('branchId' in receipt) || receipt.branchId !== save.branchId || receipt.rulesVersion !== save.ruleVersion ||
       receipt.decision.status !== 'accepted') return null;
   for (const event of receipt.decision.events) {
     if (!('branchId' in event) || event.saveId !== save.saveId || event.branchId !== save.branchId ||
         event.ruleVersion !== save.ruleVersion || event.afterRevision !== save.revision) continue;
-    const observation = readPrologueV12Observation(event);
+    const observation = readPrologueV13Observation(event) ?? readPrologueV12Observation(event);
     if (observation) return { ...observation, eventId: event.id, turnId: receipt.idempotencyKey,
       targetId: event.payload.targetId as string, method: event.payload.method as 'scan' | 'study' };
   }
@@ -123,7 +126,7 @@ export function worldView(save: SaveEnvelope, latestReceipt?: TurnReceipt | null
   const activeSublocation = stateFields.currentSublocationId.safeParse(facts.currentSublocationId).data;
   const presence = PrologueV1FactsSchema.shape.npcPresence.safeParse(facts.npcPresence).data ?? [];
   const present = book.npcs.filter(npc => npc.locationId === locationId && presence.includes(npc.npcId));
-  const candidate = save.ruleVersion === PROLOGUE_V12_RULE_VERSION;
+  const candidate = save.ruleVersion === PROLOGUE_V12_RULE_VERSION || save.ruleVersion === PROLOGUE_V13_RULE_VERSION;
   const labels = (ids: readonly string[]) => ids.flatMap(id => {
     // Object identity must not assert that the passage is still obstructed.
     // This v1.2 name is state-independent; historical prose and aliases stay intact.
@@ -242,8 +245,12 @@ function projectEvents(events: readonly ReceiptEvent[]): ReceiptEvent[] {
       const observation = publicObservation({ targetId, method, result, clueId, clueLevel, blockedReason });
       if (!observation) return [];
       payload = { ...payload, ...observation };
-      const stamp = 'branchId' in event ? readPrologueV12Observation(event) : undefined;
+      const stamp = 'branchId' in event ? readPrologueV13Observation(event) ?? readPrologueV12Observation(event) : undefined;
       if (stamp) payload.observation = stamp;
+    }
+    if (event.type === 'talk.occurred' && 'branchId' in event) {
+      const witness = readR06FerryWitness(event);
+      if (witness) payload.ferryWitness = witness;
     }
     const delta = publicDelta(event.payload.stateDelta);
     if (delta) payload.stateDelta = delta;

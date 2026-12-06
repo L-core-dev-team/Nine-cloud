@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "meaning": "initial fixture non-matches also occur without R06 allowlists",
+  "initialExpected": 129,
+  "originalConfigDetected": 123,
+  "calibratedConfigDetected": 123,
+  "findingPositionsEqual": true,
+  "notAProductFailure": true,
+  "notEvidenceOfAllowlistWeakening": true
+}

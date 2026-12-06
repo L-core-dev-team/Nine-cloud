@@ -1,4 +1,6 @@
 import { TurnReceiptSchema, type TurnReceipt } from '@jiuxiao/contracts';
+import { assertNarrativeMemoryEvidenceScope, assertNarrativeObservationEvidence,
+  type NarrativeMemoryEvidenceScope, type NarrativeObservationEvidence } from './memory/narrative-evidence.js';
 
 export const narrativeRoles = ['director', 'premiumDirector', 'story', 'stateManager', 'archive'] as const;
 export type NarrativeRole = typeof narrativeRoles[number];
@@ -6,8 +8,10 @@ export type RoleOutput = { text: string; outputTokens: number|null };
 export type NarrativeContext = {
   npcMemories: readonly {
     npcId: string;
-    observations: readonly { summary: string; accessibility: number }[];
+    observations: readonly { summary: string; accessibility: number; evidence?: NarrativeObservationEvidence }[];
   }[];
+  /** Present only for the explicitly selected candidate temporal-memory context. */
+  memoryEvidence?: NarrativeMemoryEvidenceScope;
   /** Deterministic, state-derived prose constraints for the current turn. */
   playerConditionLines?: readonly string[];
   npcUtterances?: readonly { npcId: string; line: string }[];
@@ -27,7 +31,7 @@ export class NarrativeScheduler {
   async run(rawReceipt: TurnReceipt, cancellation: AbortSignal, rawContext?: NarrativeContext): Promise<ScheduleResult> {
     const receipt = TurnReceiptSchema.parse(rawReceipt);
     if (receipt.decision.status !== 'accepted') throw new Error('TURN_NOT_COMMITTED');
-    const context = validateNarrativeContext(rawContext ?? { npcMemories: [] });
+    const context = validateNarrativeContext(rawContext ?? { npcMemories: [] }, receipt);
     const candidates: Partial<Record<NarrativeRole, string>> = {}; const trace: RoleTrace[] = []; let reserved = 0;
     for (const role of narrativeRoles) {
       if (cancellation.aborted) throw new Error('NARRATIVE_CANCELLED');
@@ -60,15 +64,17 @@ export class NarrativeScheduler {
   narrator() { return async (receipt: TurnReceipt, signal: AbortSignal, context?: NarrativeContext) => (await this.run(receipt, signal, context)).text; }
 }
 
-function validateNarrativeContext(value: NarrativeContext): NarrativeContext {
+function validateNarrativeContext(value: NarrativeContext, receipt: TurnReceipt): NarrativeContext {
   if (!value || typeof value !== 'object' ||
-      Object.keys(value).some(key => !['npcMemories', 'playerConditionLines', 'npcUtterances'].includes(key)) ||
+      Object.keys(value).some(key => !['npcMemories', 'playerConditionLines', 'npcUtterances', 'memoryEvidence'].includes(key)) ||
       !Array.isArray(value.npcMemories) || value.npcMemories.length > 16 ||
       (value.playerConditionLines !== undefined && (!Array.isArray(value.playerConditionLines) || value.playerConditionLines.length > 4)) ||
       (value.npcUtterances !== undefined && (!Array.isArray(value.npcUtterances) || value.npcUtterances.length > 8))) {
     throw new Error('INVALID_NARRATIVE_CONTEXT');
   }
+  if (Object.hasOwn(value, 'memoryEvidence')) assertNarrativeMemoryEvidenceScope(value.memoryEvidence, receipt);
   const seenNpcIds = new Set<string>();
+  const seenGrantIds = new Set<string>();
   for (const memory of value.npcMemories) {
     if (!memory || typeof memory !== 'object' || Object.keys(memory).length !== 2
       || typeof memory.npcId !== 'string' || !memory.npcId.trim() || memory.npcId.length > 200
@@ -77,11 +83,17 @@ function validateNarrativeContext(value: NarrativeContext): NarrativeContext {
     }
     seenNpcIds.add(memory.npcId);
     for (const observation of memory.observations) {
-      if (!observation || typeof observation !== 'object' || Object.keys(observation).length !== 2
+      if (!observation || typeof observation !== 'object' || Object.keys(observation).length !== (value.memoryEvidence ? 3 : 2)
+        || Object.keys(observation).some(key => !['summary', 'accessibility', ...(value.memoryEvidence ? ['evidence'] : [])].includes(key))
         || typeof observation.summary !== 'string' || !observation.summary.trim() || observation.summary.length > 4000
         || typeof observation.accessibility !== 'number' || !Number.isFinite(observation.accessibility)
         || observation.accessibility < 0 || observation.accessibility > 1) {
         throw new Error('INVALID_NARRATIVE_CONTEXT');
+      }
+      if (value.memoryEvidence) {
+        assertNarrativeObservationEvidence(observation.evidence, value.memoryEvidence, memory.npcId);
+        if (seenGrantIds.has(observation.evidence.grantId)) throw Error('INVALID_NARRATIVE_MEMORY_EVIDENCE');
+        seenGrantIds.add(observation.evidence.grantId);
       }
     }
   }

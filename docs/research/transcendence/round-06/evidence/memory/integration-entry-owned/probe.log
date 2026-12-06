@@ -1,0 +1,13 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/workspace/scratch/914b19e157a8/Nine-cloud-r06-memory/apps/api[39m
+
+ [32m✓[39m src/services/narrative-memory-context.integration.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 404[2mms[22m[39m
+   [32m✓[39m temporal narrative context over actual authorized PostgreSQL records [2m(1)[22m
+     [33m[2m✓[22m[39m preserves six source/time/ownership/history properties through the actual repositories and consumers[33m 403[2mms[22m[39m
+ [32m✓[39m src/services/npc-memory-turn-transaction.integration.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 138[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 01:23:16
+[2m   Duration [22m 962ms[2m (tests 42%, transform 38%, import 19%, worker 1%)[22m
+

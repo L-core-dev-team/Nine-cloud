@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "status": "FAIL",
+  "startedAt": "2026-12-06T06:19:21.973Z",
+  "root": "/workspace/scratch/914b19e157a8/Nine-cloud-r05",
+  "head": "f0270fc0ecd4b61c4998b8a474cb1ceb81656bf1",
+  "tree": "1fbd9738aad525d61226080536b3a139b32363ce",
+  "worktree": "",
+  "cases": [
+    {
+      "name": "aligned-real-consumers-preserve-superseded-state",
+      "status": "FAIL",
+      "error": "Superseded current-state reaches ordinary narration without a supersession qualifier\n+ actual - expected\n\n+ undefined\n- 'superseded'\n"
+    },
+    {
+      "name": "replay-before-invalidation-does-not-learn-the-future",
+      "status": "FAIL",
+      "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 'last-observed'\n"
+    },
+    {
+      "name": "history-belief-unclassified-and-acquisition-time-remain-distinct",
+      "status": "FAIL",
+      "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 'historical'\n"
+    },
+    {
+      "name": "legacy-output-remains-the-original-unversioned-shape",
+      "status": "PASS",
+      "legacyContextVersionChanged": false
+    },
+    {
+      "name": "reload-and-ownership-use-real-persisted-authorized-rows",
+      "status": "PASS",
+      "reloadUsesDatabase": true,
+      "unauthorizedRows": 0
+    },
+    {
+      "name": "context-read-does-not-rewrite-receipts-or-previous-observations",
+      "status": "PASS",
+      "receipts": 5,
+      "observations": 5,
+      "supersessions": 1
+    }
+  ],
+  "limitations": [
+    "Real PostgreSQL and real atomic authorized observation/supersession commits; isolated synthetic owner.",
+    "Explicitly classified authorization fixture, not a pre-existing signed P1 player journey.",
+    "This proves structured context preservation, not model-generated prose or literary superiority.",
+    "Temporal candidate is explicitly requested; legacy context format is independently checked for compatibility.",
+    "The authorizing event revision and NPC observation minute do not invent an occurrence time for the fact described."
+  ],
+  "database": {
+    "version": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+    "isolation": "read committed"
+  },
+  "consumerObservation": {
+    "explicitCurrentSummary": "topic_gate：门已打开。",
+    "ordinarySummaries": [
+      {
+        "summary": "topic_gate：有人说起旧事。",
+        "evidence": null
+      },
+      {
+        "summary": "topic_gate：门已打开。",
+        "evidence": null
+      },
+      {
+        "summary": "topic_gate：门仍关闭。",
+        "evidence": null
+      }
+    ]
+  },
+  "completedAt": "2026-12-06T06:19:22.248Z"
+}

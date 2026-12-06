@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "agent": "/root/r06_adversary",
+  "role": "NONIMPLEMENTING_ADVERSARY",
+  "baseline": {
+    "executedCheckout": "/workspace/scratch/914b19e157a8/Nine-cloud-r05",
+    "executedCommit": "f0270fc0ecd4b61c4998b8a474cb1ceb81656bf1",
+    "tree": "1fbd9738aad525d61226080536b3a139b32363ce",
+    "equivalentFetchedR05Head": "2608cda256b157c54394993561111ce4f9539d3c"
+  },
+  "commands": [
+    {
+      "cwd": "/workspace/scratch/914b19e157a8/Nine-cloud-r05",
+      "env": {
+        "NODE_ENV": "test",
+        "JIUXIAO_TEST_PG_BIN": "/workspace/scratch/914b19e157a8/r01-tools/node_modules/@embedded-postgres/linux-x64/native/bin"
+      },
+      "argv": [
+        "node",
+        "scripts/dev/transcendence-r02.mjs",
+        "--probe",
+        "/workspace/scratch/914b19e157a8/r06-independent/baseline-budget-owned",
+        "/workspace/scratch/914b19e157a8/r06-independent/historical-memory-budget.mjs",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-r05",
+        "/workspace/scratch/914b19e157a8/r06-independent/baseline-historical-budget.json"
+      ],
+      "actualExitCode": 1,
+      "classification": "SUBSTANTIVE_BASELINE_FAILURE_2_FAIL_1_PASS"
+    },
+    {
+      "cwd": "/workspace/scratch/914b19e157a8",
+      "env": {
+        "NODE_ENV": "test"
+      },
+      "argv": [
+        "node",
+        "/workspace/scratch/914b19e157a8/r06-independent/talk-log-limit.mjs",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-r05",
+        "/workspace/scratch/914b19e157a8/r06-independent/baseline-talk-log-limit-final.json"
+      ],
+      "stdoutAndStderr": "/workspace/scratch/914b19e157a8/r06-independent/baseline-talk-log-limit-final.log",
+      "actualExitCode": 1,
+      "classification": "SUBSTANTIVE_BASELINE_FAILURE_1727_OF_2050_COMPLETED"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "BASELINE-EVIDENCE.md",
+      "bytes": 7190,
+      "sha256": "1aa8d556b1cf8d501406fe4e8dbc373e79d36487a4978834c363b6517e1b50d5"
+    },
+    {
+      "path": "historical-memory-budget.mjs",
+      "bytes": 13361,
+      "sha256": "90f599e66a5eb32f22e348a4c7090dc2451f29d9624099a19a2cd1a063d6b26a"
+    },
+    {
+      "path": "baseline-historical-budget.json",
+      "bytes": 5672,
+      "sha256": "39ae11c736f6e1080b92350275b95c0bdaf173360487cd75068ef91d6dc5c557"
+    },
+    {
+      "path": "talk-log-limit.mjs",
+      "bytes": 7357,
+      "sha256": "29edfac50c213dbb0906797ec5f0f98615c00899d7c6e18a6ae6f4b701854e9b"
+    },
+    {
+      "path": "baseline-talk-log-limit-final.json",
+      "bytes": 5493,
+      "sha256": "711015fdcd741ca325e1e9fe02d52d9d9199ff03de1c87b9a3f87587ab0ddcc4"
+    },
+    {
+      "path": "baseline-talk-log-limit-final.log",
+      "bytes": 576,
+      "sha256": "ed084b522fc2dea1856e74f586ee4434627a9fa4e27ecb9aa20c47a9c0f312a2"
+    },
+    {
+      "path": "talk-log-initial-setup.json",
+      "bytes": 608,
+      "sha256": "fa0a96b1279bd85a618b4b7affe14c7873413c72d4f2978bee27b2c0ce17e673"
+    },
+    {
+      "path": "talk-log-envelope-setup.json",
+      "bytes": 4165,
+      "sha256": "9a7317c3a686018e1e1d58471e706a84707907ef3553929111a2390141393ab3"
+    },
+    {
+      "path": "talk-log-envelope-setup.log",
+      "bytes": 174,
+      "sha256": "1cfa4239259a9497dbe43f003b20610d18db0658f0815886cf34fb36f52e2d84"
+    },
+    {
+      "path": "talk-log-limit-initial.mjs",
+      "bytes": 5360,
+      "sha256": "322d8a7f53ef3c9a16558cdb1b400682d9ec069f0adaf92bb29395970222d8bf"
+    },
+    {
+      "path": "talk-log-envelope-setup-interpretation.json",
+      "bytes": 594,
+      "sha256": "b56ee90411ae3ce4946abb29e535378ff5eb645ab6a0b691fc61e6aa7831933a"
+    },
+    {
+      "path": "baseline-talk-log-limit-v2.json",
+      "bytes": 4804,
+      "sha256": "b053b652c0b9ca9a6e6a38e639d37cb85394cb565029bd6cc70f090404f10f36"
+    },
+    {
+      "path": "baseline-talk-log-limit-v2.log",
+      "bytes": 576,
+      "sha256": "d672a80cdab125cc89f2e9e349b0000084afeba3beedea1f243485bb71352f96"
+    },
+    {
+      "path": "talk-log-limit-discovery.mjs",
+      "bytes": 5687,
+      "sha256": "611d7c77f858e12dc24989a66f07cf04b4ec09150b7cdfe145d3fa21c5a32864"
+    },
+    {
+      "path": "talk-log-discovery-interpretation.json",
+      "bytes": 677,
+      "sha256": "d54e1a1828db5e676e44ac91098e54b9af5605ef514e825b32d2720d2033082f"
+    },
+    {
+      "path": "baseline-budget-owned/database-guard.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline-budget-owned/host-result.json",
+      "bytes": 429,
+      "sha256": "a6ddf7d7c5ac76d6a6d6af400ac36ffd1995b17f83ac29afd7f6defc80be3f8d"
+    },
+    {
+      "path": "baseline-budget-owned/initdb.log",
+      "bytes": 935,
+      "sha256": "65604a2a4824be1858d5fdbc88f28a1652aa738a9513c2c16e3e13b0949cc8f9"
+    },
+    {
+      "path": "baseline-budget-owned/migrate.log",
+      "bytes": 330,
+      "sha256": "d4eb5f65f7e9cb24315985cbbfce779ebd641537cd6232126a3ef6c444f2caf2"
+    },
+    {
+      "path": "baseline-budget-owned/postgres.log",
+      "bytes": 1257,
+      "sha256": "78ea4d4e229977fa09730032dd41fc90afed89c196a3c54354889db31087902a"
+    },
+    {
+      "path": "baseline-budget-owned/probe.log",
+      "bytes": 1046,
+      "sha256": "e50410107bdc064aecf53b2a792354cbc4a0bb8dd0d99a602ce558d36cc7c1f4"
+    }
+  ],
+  "candidateAcceptance": "NOT_RUN_FIXED_INTEGRATED_CANDIDATE_PENDING"
+}

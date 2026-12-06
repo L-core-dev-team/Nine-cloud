@@ -1,0 +1,33 @@
+{
+  "format": "r06-publication-raw-logs-v1",
+  "losslessVerified": true,
+  "logs": [
+    {
+      "phase": "baseline",
+      "file": "baseline/run.log.gz",
+      "encoding": "gzip",
+      "uncompressedBytes": 69527,
+      "uncompressedSha256": "58b69760bb1f046a14bd434e1aa9e30d39f2b8067466b9255d8dac4e18b48beb",
+      "compressedSha256": "a35190fa53135b2bb88c82777d7d34f1bc6cd5ad0c7176d3ed3afb183ea61d57",
+      "excerpt": "baseline/summary.log"
+    },
+    {
+      "phase": "candidate",
+      "file": "candidate/run.log.gz",
+      "encoding": "gzip",
+      "uncompressedBytes": 62503,
+      "uncompressedSha256": "87c1f91175db9cd449dd8d4b40bc2bf20153a5440ac56684a23e2a2e689a2094",
+      "compressedSha256": "968359955a04542539523bb5a42e8c48e143bf0e60ce0482a623c253d1964f9e",
+      "excerpt": "candidate/summary.log"
+    },
+    {
+      "phase": "final",
+      "file": "final/run.log.gz",
+      "encoding": "gzip",
+      "uncompressedBytes": 64357,
+      "uncompressedSha256": "57f501d355738dbcfc872b10f8f88150be00c0e797cdd45544f2f2f129709c43",
+      "compressedSha256": "8332645b071cdcb8683469beb6d6ec4404d86c21ba2466a92715831c6a31a0ae",
+      "excerpt": "final/summary.log"
+    }
+  ]
+}

@@ -1,0 +1,461 @@
+{
+  "format": "transcendence-round-06-verification-v1",
+  "round": 6,
+  "remainingAtStart": 8,
+  "remainingAfterRound": 7,
+  "userDate": "2026-12-05",
+  "userTimezone": "America/Los_Angeles",
+  "status": "LOCALLY_VERIFIED_NONPRODUCTION_CANDIDATE",
+  "scope": "Executed evidence at fixed identities. Later publication/head/CI observations are recorded in the candidate Draft PR body; no future CI result is preclaimed.",
+  "baseline": "baseline.json",
+  "sourceIdentity": {
+    "scope": "transcendence-r06-consequence-integrity",
+    "authority": "project-transcendence-round-06-user-authorization",
+    "sourceSha256": "sha256:176ca9853a38ce5e76a8fa8edab26fc4e75389f62d0cd24f0b64fee68956f5d1",
+    "semanticSha256": "sha256:6c58db46730662684f7688fcc028ccdb457fb5fc354f4a6874b91a4cba83e6a0",
+    "rawBoundInputs": 344,
+    "legacyAstEntries": 35,
+    "ruleVersion": "prologue-v1.3-transcendence-r06-candidate",
+    "canonVersion": "prologue-canon-v1.1-candidate",
+    "canonArtifactHash": "sha256:04ace8867f5c52e70529a6c0f9a6eaaf647e8ab33dbcc095bd7c83e1f0b88395",
+    "oldSignaturesReassigned": false,
+    "frozenV1V11V12Changed": false,
+    "pinItself": "Bound by complete Git tree, excluded from recursive source self-hash"
+  },
+  "testedPoints": [
+    {
+      "purpose": "Nonimplementer independent build/PG counterexamples/full trace replay",
+      "head": "484fc551afb518f21834d0d8d1af7516b2ac2114",
+      "tree": "8653c8d6f47fc2fd70a8721f84f3f0df1f85cf26",
+      "evidence": "evidence/independent/candidate-manifest.json"
+    },
+    {
+      "purpose": "Final official PostgreSQL 68 tests",
+      "head": "2d2426416598a327ad72aa811adbc0ff0a8cfeab",
+      "tree": "46f6ce1638000c2a204dd017750fc4c58e668065",
+      "evidence": "evidence/final-gates/postgres-fixed/host-result.json"
+    },
+    {
+      "purpose": "Second real browser journey and independent T1 execution",
+      "head": "af9e5415213c3851b19136e3c6db11a028970423",
+      "tree": "d84573954033f0ed2491b8261124f79da67b97f8",
+      "evidence": "evidence/browser/second/host-result.json"
+    },
+    {
+      "purpose": "Final configured workspace typecheck/build/test",
+      "head": "6e54e289c234dfb9697c9680c5c8a1f54d0b8808",
+      "worktree": "Untracked baseline/independent evidence; raw build manifests record sourceTree=dirty and dirtyPathCount=45",
+      "evidence": "evidence/final-gates/verification.json"
+    }
+  ],
+  "gates": {
+    "configuredWorkspace": {
+      "typecheck": {
+        "command": "pnpm typecheck",
+        "status": "PASS"
+      },
+      "build": {
+        "command": "pnpm build",
+        "status": "PASS",
+        "retainedWarning": "Vite chunk size above 500 kB"
+      },
+      "vitest": {
+        "command": "pnpm test",
+        "status": "PASS_WITH_SKIPS",
+        "passed": 1155,
+        "failed": 0,
+        "skipped": 126,
+        "packages": {
+          "contracts": 19,
+          "world": 37,
+          "content": 27,
+          "scene": 5,
+          "domain": 142,
+          "web": 359,
+          "api": 566
+        },
+        "skipsIn": "api"
+      },
+      "additionalWithinTestCommand": {
+        "coreRegressions": 28,
+        "legacyChecks": 54,
+        "nodeDatabaseGuard": 12,
+        "countedInVitestAggregate": false
+      },
+      "configuredExclusions": [
+        "@jiuxiao/scene-studio",
+        "@jiuxiao/scene-gate"
+      ],
+      "evidence": "evidence/final-gates/verification.json",
+      "stdoutLimit": "Raw typecheck/unit stdout does not embed HEAD/process exit code; executable context is the original root tool execution. The archive preserves this qualification."
+    },
+    "officialPostgres": {
+      "command": "JIUXIAO_TEST_PG_BIN=<owned PG bin> JIUXIAO_R06_GENESIS_ROOT=<pinned checkout> JIUXIAO_R06_YINGJIE_ROOT=<pinned checkout> node scripts/dev/transcendence-r06.mjs --integration test-results/r06-postgres-fixed",
+      "version": "17.12",
+      "status": "PASS",
+      "files": 17,
+      "passed": 68,
+      "failed": 0,
+      "skipped": 0,
+      "composition": "63 existing + one temporal-memory wrapper + four witness cases; the wrapper executes the same six component assertions, not six extra tests",
+      "runtimeInputSha256Before": "4b2b321403ec698fdbfc928f59a79acc21e2ae9fca6aa70da32c288c870be948",
+      "runtimeInputSha256After": "4b2b321403ec698fdbfc928f59a79acc21e2ae9fca6aa70da32c288c870be948",
+      "evidence": "evidence/final-gates/postgres-fixed/host-result.json"
+    },
+    "identity": {
+      "command": "node scripts/transcendence-r06-identity-check.mjs test-results/r06-identity-fresh",
+      "status": "PASS",
+      "checks": 18,
+      "loaderMutationRejections": 11,
+      "evidence": "evidence/final-gates/identity-fresh/identity-result.json.gz",
+      "limitation": "Source/build byte identity and real-loader rejection controls, not complete supply-chain proof"
+    },
+    "publication": {
+      "baseline": {
+        "passed": 13,
+        "failed": 4
+      },
+      "final": {
+        "passed": 19,
+        "failed": 0,
+        "skipped": 0
+      },
+      "additionalCases": {
+        "race": 4,
+        "lifecycle": 2
+      },
+      "realHttpBefore": 503,
+      "realHttpAfter": 200,
+      "evidence": "evidence/publication/verification.json",
+      "independentExecution": "Same 19 implementation-designed cases independently rerun by memory agent at af9e541; not 19 independent new cases"
+    },
+    "t1Revalidation": {
+      "commands": "See evidence/t1-revalidation/verification.json; owned helper modes components and boundary",
+      "status": "PASS",
+      "componentTests": 19,
+      "compiledAndTestInputsStable": 542,
+      "ordinaryEngineeringControl": "PASS",
+      "refusalDiagnostics": [
+        "NARRATIVE_T1_ISOLATED_PAIRED_RUNTIME_REQUIRED",
+        "PREVIEW_RULE_SEMANTIC_MISMATCH"
+      ],
+      "refusalPersistedRowsUnchanged": true,
+      "positiveHost": "NOT_RUN_ON_R06",
+      "evidence": "evidence/t1-revalidation/verification.json"
+    },
+    "secretScanCalibration": {
+      "tool": "gitleaks 8.30.1",
+      "base": "2608cda256b157c54394993561111ce4f9539d3c",
+      "head": "8e74a5fd0d54bc633e3d0c0cbe553e2a7355768e",
+      "before": {
+        "status": "FAIL",
+        "findings": 140
+      },
+      "reviewedFindings": {
+        "publicReceiptUuids": 82,
+        "recomputedFileDigests": 58
+      },
+      "after": {
+        "status": "PASS",
+        "findings": 0
+      },
+      "exactPaths": 13,
+      "exactKeyValuePatterns": 129,
+      "changedValueDetected": 129,
+      "changedFieldDetected": 129,
+      "changedPathDetected": 129,
+      "initialInsufficientControl": {
+        "detected": 123,
+        "expected": 129,
+        "originalConfigSameLocations": true
+      },
+      "configurationSha256": "5dd70ec711191153652decf4c1ff8f3781ec645a766bb85075e136a1c95d78cb",
+      "evidence": "evidence/gitleaks-calibration/REVIEW.md",
+      "scope": "Fixed-range calibration only; final complete publication range scanned separately after all artifacts are committed"
+    }
+  },
+  "independent": {
+    "author": "/root/r06_adversary",
+    "role": "NONIMPLEMENTING_ADVERSARY",
+    "historicalBudget": {
+      "baseline": {
+        "passed": 1,
+        "failed": 2,
+        "selects": 101,
+        "returnedRows": 10101,
+        "sqlRevisionCutoff": null
+      },
+      "final": {
+        "passed": 3,
+        "failed": 0,
+        "selects": 1,
+        "returnedRows": 1,
+        "sqlRevisionCutoff": 1
+      },
+      "layer": "Real PostgreSQL + actual ServerTurn adapter and one real initial talk; 10,000 future rows explicitly synthetic storage fixture",
+      "narrator": "Capture-only callback; API enum source:model is not an external model call"
+    },
+    "durableWitness": {
+      "passed": 6,
+      "failed": 0,
+      "finalRevision": 349,
+      "journalEvictionAtRevision": 347,
+      "journalBytesAtEviction": 63814,
+      "trueIntermediateLegalTalks": 346,
+      "newSameValueWitnessAtRevision": 348,
+      "realCasWinnerRevision": 349,
+      "loserEvents": 0,
+      "loserReceipts": 0,
+      "layer": "Real rules, transactions, persistence, retrieval, retry and head-query scheduling; no forged query rows"
+    },
+    "longSession": {
+      "requestedActions": 2050,
+      "acceptedActions": 2050,
+      "replayedTransitions": 2050,
+      "maxProjectedLogEntries": 256,
+      "maxEventPayloadBytes": 38370,
+      "baselineAcceptedActions": 1727,
+      "baselineFailedTurn": 1728,
+      "baselineDiagnostic": "ENV_PAYLOAD_INVALID",
+      "baselineLastAcceptedPayloadBytes": 255876,
+      "baselineNextMandatoryDeltaLowerBoundBytes": 256024,
+      "eventPayloadLimitBytes": 256000,
+      "negativeReplayDiagnostic": "DELTA_FACT_CONFLICT",
+      "postgresPersistenceOf2050Actions": false,
+      "counting": "One full legal trace and replay; not 4100 independently designed tests",
+      "finalStateSha256": "aa350da0b5d007b241a43f68ef9e9c4f7beeaaee724a003ec4f8610e15571779"
+    },
+    "supplementalCapturedWire": {
+      "first": 5,
+      "second": 2,
+      "status": "PASS",
+      "layer": "Metamorphic mutations of actual captures, not newly observed backend outcomes"
+    },
+    "supplementalBrowserFixture": {
+      "passed": 4,
+      "status": "PASS",
+      "pageErrors": 0,
+      "layer": "Real CloudGame/IndexedDB/Chromium with explicit HTTP fixtures; not natural PG/network concurrency"
+    },
+    "evidence": [
+      "evidence/independent/BASELINE-EVIDENCE.md",
+      "evidence/independent/CANDIDATE-ACCEPTANCE.md",
+      "evidence/independent/supplement/SUPPLEMENT.md",
+      "evidence/independent/FINAL-READONLY-REVIEW.md"
+    ],
+    "manifests": [
+      {
+        "path": "evidence/independent/baseline-manifest.json",
+        "sha256": "4cf10c2ba1c10a0832050110d93d8d0053db5de152ce98d5692948c62e29a578"
+      },
+      {
+        "path": "evidence/independent/candidate-manifest.json",
+        "sha256": "08e0664187f3c03df397a278dd5b32cd20ebe610f301e25ad37499e1b3cd58fd"
+      },
+      {
+        "path": "evidence/independent/supplement/supplement-manifest.json",
+        "sha256": "96fda6a7aba36db6bbc003c6a6f1b74bd7f66f1ca1672ff6f5105a53a8cb5058"
+      },
+      {
+        "path": "evidence/independent/FINAL-READONLY-REVIEW.md",
+        "sha256": "3ca8f384a587e31f44265b74e4c4c692fd818c107305f7ca5f14453470e2430e"
+      }
+    ]
+  },
+  "realThreeRepositoryBrowser": {
+    "command": "See evidence/browser/second/invocation.json (exact argv/env); node scripts/dev/transcendence-r06.mjs --verify <fresh output>",
+    "status": "PASS",
+    "browser": "Chromium 158.0.8127.0",
+    "postgres": "17.12",
+    "node": "24.22.3",
+    "acceptedTurns": 10,
+    "checksPassed": 12,
+    "pageErrors": 0,
+    "auth": "Actual HttpOnly guest session cookies; another real guest denied three reads and original turn replay",
+    "backend": "Actual main Hono/API/owned PostgreSQL and both exact-byte provider modules; no backend HTTP mock",
+    "mediaInstrumentation": "Hold and release result after real image decode; controlled timing, not fabricated image or natural outage",
+    "stableRuntimeInputCount": 457,
+    "runtimeInputSha256": "727e43cb18546c4a41821551757c741900163705d44404d121a89173764adb3c",
+    "originalR1ReceiptAndProse": "UNCHANGED_AFTER_RELOAD_AND_EXACT_RETRY",
+    "revisionAfterRetry": 10,
+    "ownedProcessesStopped": true,
+    "ownedClusterRemoved": true,
+    "evidence": "evidence/browser/README.md"
+  },
+  "providers": {
+    "evidence": "evidence/provider-publication/verification.json",
+    "genesis": {
+      "pr": 4,
+      "url": "https://github.com/L-core-dev-team/Nine-cloud-Genesis-of-Destiny/pull/4",
+      "head": "2d61ba8b90693f45e4def8da0992bd78de5dd56e",
+      "base": "45d717be5d5be035d68f8518fd4f57bcc87aad3d",
+      "tree": "6f5c6bfdd114e09189dbfe625120569461f56c04",
+      "ci": {
+        "run": 47618282785,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      "oldTests": 16,
+      "r06Tests": 25,
+      "newR06Cases": 9,
+      "entrySha256": "49778ca520d38da3082d38ca80d827340e18dfbc3ced4d809033241c9acbbd6d"
+    },
+    "yingjie": {
+      "pr": 7,
+      "url": "https://github.com/L-core-dev-team/Nine-cloud-Yingjie/pull/7",
+      "head": "573b36eff475e481f5ca0651cde6023ae1c6bb47",
+      "base": "e22798b91d603a22badb00be9ea0d47c3e932d33",
+      "tree": "ddb54d53c7795ab6f570f8dfbbbda4dcf4614992",
+      "ci": {
+        "run": 47618290901,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      "oldTests": 8,
+      "r06Tests": 14,
+      "newR06Cases": 6,
+      "entrySha256": "bbbcbd185c5ae358812633fc134d038aa549d727deac933e6314f33759cb50a6"
+    },
+    "merged": false,
+    "deployed": false,
+    "rootFreshRemoteRead": "Both PR heads/bases/draft/open/unmerged and exact-head CI independently reread by root during finalization"
+  },
+  "retainedFailures": [
+    {
+      "name": "Publication original race",
+      "status": "FAIL",
+      "evidence": "evidence/publication/baseline/result.json"
+    },
+    {
+      "name": "Temporal component baseline",
+      "status": "FAIL",
+      "passed": 3,
+      "failed": 3,
+      "evidence": "evidence/memory/baseline.json"
+    },
+    {
+      "name": "Historical budget and old long-session trace",
+      "status": "FAIL",
+      "evidence": "evidence/independent/BASELINE-EVIDENCE.md"
+    },
+    {
+      "name": "Initial PG verification preparation",
+      "status": "FAIL",
+      "passed": 66,
+      "failed": 2,
+      "reason": "JSONB key ordering assertion; stale domain dist before complete rebuild",
+      "evidence": "evidence/final-gates/verification.json"
+    },
+    {
+      "name": "Initial full unit legacy bundle reconstruction",
+      "status": "FAIL",
+      "passed": 1150,
+      "failed": 1,
+      "skipped": 126,
+      "reason": "Two exact additive exports must be removed to reproduce original author bundle; old pin not changed",
+      "evidence": "evidence/final-gates/workspace/first-unit.log.gz"
+    },
+    {
+      "name": "First actual browser",
+      "status": "FAIL",
+      "completedChecksPassed": 8,
+      "acceptedTurns": 11,
+      "reason": "Incorrect expectation that oldest card remained in bounded 10KB projection; complete old story/receipt unchanged; second run removed an unnecessary intermediate move",
+      "evidence": "evidence/browser/first/first-run-window-diagnostic.json"
+    },
+    {
+      "name": "Historical H3B2S false admission",
+      "status": "FAIL_RETAINED_NOT_RERUN_AS_PASS",
+      "expected": 0,
+      "actual": 1
+    }
+  ],
+  "classification": {
+    "implementedAndVerified": [
+      "single-statement publication coherence",
+      "receipt-bounded narrative SQL retrieval",
+      "explicit temporal evidence context",
+      "versioned direct NPC witness and transactional durable supersession",
+      "bounded interaction projection with full event replay",
+      "exact-byte provider pair and real authenticated three-repository journey"
+    ],
+    "researchOrDesignCandidates": [
+      "new explicitly versioned positive asynchronous narrative paired runtime",
+      "bounded current-memory retrieval beyond 10000 observations",
+      "narrow fact-constrained literary/clock presentation alternatives"
+    ],
+    "unfinished": [
+      "H3B2S existing false admission",
+      "new v1.3 positive T1 host",
+      "P4 historical-slot recall of superseded current-state",
+      "additional places/cameras/characters",
+      "later re-blocking, delayed-learning gameplay and non-root world branches",
+      "complete autonomous Genesis world"
+    ],
+    "notRun": [
+      "external model calls",
+      "paid inference",
+      "new artwork generation",
+      "human literary/gameplay trial",
+      "production deployment",
+      "R06 positive T1 host/browser"
+    ],
+    "unknown": [
+      "production build SHA"
+    ],
+    "noGeneralClaims": [
+      "universal noninterference/security proof",
+      "statistical failure-rate estimate",
+      "latency benchmark",
+      "complete supply-chain proof",
+      "literary superiority or original game mechanic proved"
+    ]
+  },
+  "publication": {
+    "branch": "transcendence/r06-consequence-integrity",
+    "baseBranch": "transcendence/r05-unified-runtime",
+    "baseHead": "2608cda256b157c54394993561111ce4f9539d3c",
+    "mainRemoteStatus": "POST_REPORT_OBSERVATION_IN_DRAFT_PR_BODY",
+    "exactHeadCi": "Query the actual publication head; local tests/old CI are not a substitute",
+    "fullRangeSecretScan": "Re-run over the final byte-part storage delivery after commit; persist exact result in the Draft PR body. Prior whole-image tree scan remains in evidence/delivery/original-full-tree-scan.json.",
+    "merges": 0,
+    "productionDeployments": 0,
+    "prepublicationScan": {
+      "status": "PASS",
+      "base": "2608cda256b157c54394993561111ce4f9539d3c",
+      "head": "346fe3799041999d4cf26b305228c229effb158f",
+      "tree": "15c2c673d00d5b4447ef12e73d0adafb92a9eab6",
+      "exitCode": 0,
+      "findings": 0,
+      "record": "evidence/delivery/prepublication-scan.json",
+      "recordSha256": "92b5f701f8d8b9c3c7edcc503255753eec4002789778b3279dbcbb5e9bbcc7af",
+      "scope": "Entire then-committed candidate; this record is added afterwards. Final range is scanned again and recorded in the Draft PR body."
+    },
+    "codeSnapshot": {
+      "local": "484fc551afb518f21834d0d8d1af7516b2ac2114",
+      "remote": "a7f1fbb7efd9bf950c682e0bd1329dcdbf3c1a81",
+      "tree": "8653c8d6f47fc2fd70a8721f84f3f0df1f85cf26",
+      "parent": "2608cda256b157c54394993561111ce4f9539d3c",
+      "rootIndependentGithubGet": "CONFIRMED"
+    },
+    "binaryEvidenceStorage": {
+      "files": 2,
+      "parts": 6,
+      "maxPartBytes": 262144,
+      "reconstruction": "PASS_BYTE_EQUAL_TO_ORIGINAL_CAPTURES",
+      "manifest": "evidence/delivery/binary-storage.json",
+      "result": "evidence/delivery/binary-reconstruction.json",
+      "originalManifestsChanged": false,
+      "imagePixelsChanged": false,
+      "reason": "A large blob call twice had no result and was interrupted; no permission/approval denial or fixed API size limit is asserted"
+    }
+  },
+  "nextRound": {
+    "number": 7,
+    "remainingIncludingNext": 7,
+    "workingRoundsFlexible": 5,
+    "integrationAcceptanceReserve": 2,
+    "prompt": "../NEXT-ROUND.md"
+  },
+  "countingRule": "Do not add overlapping suites, repeats, wrapper assertions or trace steps into a fictional grand total."
+}

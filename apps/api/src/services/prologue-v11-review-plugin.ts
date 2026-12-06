@@ -9,7 +9,7 @@ import { PROLOGUE_V1_ACTION_TEMPLATES } from '@jiuxiao/domain/nlu/prologue-v1-fi
 import { assertP1SaveMemoryPolicy } from './p1-memory-policy.js';
 import { createP1NluRuntime } from './p1-nlu-runtime.js';
 import { P1_REVIEW_RULE_APPROVAL } from './p1-review-rule-approval.js';
-import { matchesHistoricalP1ReviewPlugin, matchesTranscendenceR03Identity, matchesTranscendenceR05Identity, type TurnPlugin } from './turn-runtime.js';
+import { matchesHistoricalP1ReviewPlugin, matchesTranscendenceR03Identity, matchesTranscendenceR05Identity, matchesTranscendenceR06Identity, type TurnPlugin } from './turn-runtime.js';
 
 const normalDependencies = {
   mechanics: PROLOGUE_V1,
@@ -38,7 +38,8 @@ export function createPrologueV11ReviewPlugin(basePlugin: TurnPlugin): TurnPlugi
   const historicalBase = basePlugin.engineeringIdentity === undefined &&
     matchesHistoricalP1ReviewPlugin(basePlugin);
   const engineeringBase = basePlugin.reviewApproval === undefined &&
-    (matchesTranscendenceR03Identity(basePlugin.engineeringIdentity) || matchesTranscendenceR05Identity(basePlugin.engineeringIdentity));
+    (matchesTranscendenceR03Identity(basePlugin.engineeringIdentity) || matchesTranscendenceR05Identity(basePlugin.engineeringIdentity)
+      || matchesTranscendenceR06Identity(basePlugin.engineeringIdentity));
   if (process.env.NODE_ENV === 'production' || !basePlugin.rules ||
       (!historicalBase && !engineeringBase) ||
       basePlugin.rules.ruleVersion !== P1_REVIEW_RULE_APPROVAL.ruleVersion ||

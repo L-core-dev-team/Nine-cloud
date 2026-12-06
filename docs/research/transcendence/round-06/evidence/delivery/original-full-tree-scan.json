@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "startedAt": "2026-12-06T06:47:15.989641+00:00",
+  "completedAt": "2026-12-06T06:47:18.044907+00:00",
+  "base": "2608cda256b157c54394993561111ce4f9539d3c",
+  "head": "d5d91cb0dfa7385494173020cb3fd6f64888eff6",
+  "tree": "b713f996434d4cb951353fd4189240a98e70a0ee",
+  "cleanWorktree": true,
+  "argv": [
+    "node",
+    "scripts/audit/secret-scan.mjs",
+    "--base",
+    "2608cda256b157c54394993561111ce4f9539d3c",
+    "--head",
+    "d5d91cb0dfa7385494173020cb3fd6f64888eff6"
+  ],
+  "environment": {
+    "GITLEAKS_BIN": "/workspace/scratch/914b19e157a8/r02-tools/gitleaks"
+  },
+  "exitCode": 0,
+  "stdout": "Secret scan passed: gitleaks 8.30.1 found no leaks in 2608cda256b1..d5d91cb0dfa7.\n",
+  "stderr": "",
+  "configurationSha256": "5dd70ec711191153652decf4c1ff8f3781ec645a766bb85075e136a1c95d78cb",
+  "scope": "Every committed deliverable, including previous scan record; this final observation is persisted in the Draft PR body to avoid a self-referential commit."
+}

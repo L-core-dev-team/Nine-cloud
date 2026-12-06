@@ -1,0 +1,120 @@
+{
+  "agent": "/root/r06_adversary",
+  "mainHead": "484fc551afb518f21834d0d8d1af7516b2ac2114",
+  "node": "v24.22.3",
+  "startedAt": "2026-12-06T06:34:31.330Z",
+  "level": "ACTUAL_CHROMIUM_CLOUDGAME_WITH_DECLARED_CAPTURE_DERIVED_HTTP_FIXTURES",
+  "testSha256": "b753765c389567c0b6b18fc58eb1bbf93f552f420ef86da0b50feaa6b446508d",
+  "sourceBefore": {
+    "apps/web/src/experience-client.ts": "19ed446b0a327cf3648806a64112802e9ab4f3c728632075ddc71d312b177fd0",
+    "apps/web/src/routes/CloudGame.tsx": "bcb4238b50a9e3e43bc48ccf9d6b798311284d7db17c2e1caaa8c29592890da0",
+    "apps/web/src/cloud-sync.ts": "37731ca98958ca0513133a4ebbf40754eb26a59c61df5a28856608fea4d920ca",
+    "apps/web/src/cloud-game-cache-bridge.ts": "1cff8f92ee3a7ff9ad53ce563485ee3efcdf7a115d0d5fbb4860495f2480a35a",
+    "apps/web/src/turn-narration.ts": "56f358385f81828633f2dfc8b5b8dad5470c43254d8fc1c1a2bad7aad5483ae2"
+  },
+  "checks": [
+    {
+      "name": "Actual CloudGame starts with the admitted null story at unchanged real R9 identity",
+      "status": "PASS",
+      "storyText": "观察这段经历的原剧情尚未留存，行动记录仍在。",
+      "memoryText": "一次已结算的尝试行动已记下，原文尚未留存。回看这段经历"
+    },
+    {
+      "name": "Real refresh accepts same-revision late publication and updates both prose and memory preview",
+      "status": "PASS",
+      "actual": {
+        "story": "观察落石已不再阻断渡槽口的通路。这次没有发现新的线索。",
+        "memory": "一次已结算的尝试落石已不再阻断渡槽口的通路。\n这次没有发现新的线索。回看这段经历",
+        "visualPlate": "/tianguang/loc_wangqitai-cleared/detail"
+      }
+    },
+    {
+      "name": "The ordinary refresh entrance disables another refresh while its response is held",
+      "status": "PASS",
+      "heldActualExperienceRequest": true,
+      "reloadDisabled": true
+    },
+    {
+      "name": "An older null/source-null response at the same revision cannot erase actual displayed prose or preview",
+      "status": "PASS",
+      "actual": {
+        "story": "观察落石已不再阻断渡槽口的通路。这次没有发现新的线索。",
+        "memory": "一次已结算的尝试落石已不再阻断渡槽口的通路。\n这次没有发现新的线索。回看这段经历",
+        "visualPlate": "/tianguang/loc_wangqitai-cleared/detail"
+      },
+      "hypothesis": "NULL_ERASURE_NOT_REPRODUCED; existing CloudGame retention protects both views"
+    }
+  ],
+  "apiRequests": [
+    {
+      "phase": "initial-null",
+      "method": "GET",
+      "path": "/api/auth/session"
+    },
+    {
+      "phase": "initial-null",
+      "method": "GET",
+      "path": "/api/games/<save>/experience"
+    },
+    {
+      "phase": "initial-null",
+      "method": "GET",
+      "path": "/api/games/<save>/turns/<turn>/narration"
+    },
+    {
+      "phase": "published",
+      "method": "GET",
+      "path": "/api/games/<save>/experience"
+    },
+    {
+      "phase": "late-null",
+      "method": "GET",
+      "path": "/api/games/<save>/experience"
+    }
+  ],
+  "errors": [],
+  "fixtures": {
+    "publishedSha256": "7c1c0e889d6de47e59aa7d144216d17b880c637ea2428b68c8e70e1919b88783",
+    "nullVariantSha256": "fe0379757ff43f54cdbab2ffd54783cf26b1bffb479b99054f9c6d18112c442e"
+  },
+  "limitations": [
+    "Actual CloudGame, readExperience, revision cursor, IndexedDB bridge, refresh handler and React rendering are used without replacement.",
+    "Auth/session and experience/narration HTTP are explicitly controlled fixtures; this is not a real authenticated API or PostgreSQL test.",
+    "Null is a declared mutation of a real captured public response. No stale-null backend response is claimed to have occurred naturally.",
+    "This verifies the real UI merge path and its ordinary refresh mutual exclusion, not a fabricated direct invocation of React internals.",
+    "No external model, production service, browser session belonging to another agent, or paid resource is used."
+  ],
+  "browser": "158.0.8127.0",
+  "browserArgs": [
+    "--ash-no-nudges",
+    "--disable-domain-reliability",
+    "--disable-print-preview",
+    "--disk-cache-size=33554432",
+    "--no-default-browser-check",
+    "--no-pings",
+    "--font-render-hinting=none",
+    "--disable-features=AudioServiceOutOfProcess,IsolateOrigins,site-per-process",
+    "--enable-features=SharedArrayBuffer",
+    "--ignore-gpu-blocklist",
+    "--in-process-gpu",
+    "--use-gl=angle",
+    "--use-angle=swiftshader",
+    "--enable-unsafe-swiftshader",
+    "--allow-running-insecure-content",
+    "--disable-setuid-sandbox",
+    "--disable-site-isolation-trials",
+    "--headless='shell'",
+    "--no-sandbox",
+    "--no-zygote"
+  ],
+  "status": "PASS",
+  "sourceAfter": {
+    "apps/web/src/experience-client.ts": "19ed446b0a327cf3648806a64112802e9ab4f3c728632075ddc71d312b177fd0",
+    "apps/web/src/routes/CloudGame.tsx": "bcb4238b50a9e3e43bc48ccf9d6b798311284d7db17c2e1caaa8c29592890da0",
+    "apps/web/src/cloud-sync.ts": "37731ca98958ca0513133a4ebbf40754eb26a59c61df5a28856608fea4d920ca",
+    "apps/web/src/cloud-game-cache-bridge.ts": "1cff8f92ee3a7ff9ad53ce563485ee3efcdf7a115d0d5fbb4860495f2480a35a",
+    "apps/web/src/turn-narration.ts": "56f358385f81828633f2dfc8b5b8dad5470c43254d8fc1c1a2bad7aad5483ae2"
+  },
+  "sourceStable": true,
+  "completedAt": "2026-12-06T06:34:42.411Z"
+}

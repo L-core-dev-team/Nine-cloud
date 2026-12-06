@@ -1,0 +1,31 @@
+2026-12-06 01:23:13.956 EST [29] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+2026-12-06 01:23:13.956 EST [29] LOG:  listening on IPv4 address "127.0.0.1", port 41495
+2026-12-06 01:23:13.958 EST [32] LOG:  database system was shut down at 2026-12-06 01:23:13 EST
+2026-12-06 01:23:13.961 EST [29] LOG:  database system is ready to accept connections
+2026-12-06 01:23:17.362 EST [143] ERROR:  new row for relation "turn_events" violates check constraint "turn_events_branch_id_check"
+2026-12-06 01:23:17.362 EST [143] DETAIL:  Failing row contains (invalid-branch-648f4722-7a15-4c1c-89b4-68eacc3836e3, s4-save-b9474821-d720-4825-a258-a43f192cea08, 0b6f3971-d215-4492-a499-7cdf426be9e4-invalid-branch, 1, travel.completed, 0, 1, {"destinationId": "gate-1"}, 2026-12-06 01:23:17.339-05, RULES, rules-test-v1, 5eaf7e2af340338253a820659c3a4650a4cfba1129d5b94d738e4feedff45aa4, 36ec45ba1126bbcf0225920e2e2cbea9c89d8f6fed99a27925388b1c85d6221d, branch-preview).
+2026-12-06 01:23:17.362 EST [143] STATEMENT:  INSERT INTO turn_events (id,save_id,idempotency_key,sequence,event_type,source,rule_version,before_revision,after_revision,payload,occurred_at,branch_id)
+	       SELECT $1,save_id,idempotency_key || '-invalid-branch',sequence+1,event_type,source,rule_version,before_revision,after_revision,payload,occurred_at,'branch-preview'
+	       FROM turn_events WHERE save_id=$2 LIMIT 1
+2026-12-06 01:23:17.371 EST [144] ERROR:  AUTHORIZED_OBSERVATION_IMMUTABLE
+2026-12-06 01:23:17.371 EST [144] CONTEXT:  PL/pgSQL function protect_npc_authorized_observation_outbox() line 4 at RAISE
+2026-12-06 01:23:17.371 EST [144] STATEMENT:  UPDATE npc_authorized_observation_outbox SET summary=$2 WHERE grant_id=$1
+2026-12-06 01:23:17.376 EST [145] ERROR:  AUTHORIZED_OBSERVATION_ERASURE_REQUIRED
+2026-12-06 01:23:17.376 EST [145] CONTEXT:  PL/pgSQL function protect_npc_authorized_observation_outbox() line 16 at RAISE
+2026-12-06 01:23:17.376 EST [145] STATEMENT:  DELETE FROM npc_authorized_observation_outbox WHERE grant_id=$1
+2026-12-06 01:23:17.380 EST [146] ERROR:  AUTHORIZED_OBSERVATION_ERASURE_REQUIRED
+2026-12-06 01:23:17.380 EST [146] CONTEXT:  PL/pgSQL function protect_npc_authorized_observation_outbox() line 16 at RAISE
+2026-12-06 01:23:17.380 EST [146] STATEMENT:  DELETE FROM npc_authorized_observation_outbox WHERE grant_id=$1
+2026-12-06 01:23:17.389 EST [146] ERROR:  forced journal failure
+2026-12-06 01:23:17.389 EST [146] CONTEXT:  PL/pgSQL function jiuxiao_test_reject_memory_write() line 1 at RAISE
+2026-12-06 01:23:17.389 EST [146] STATEMENT:  INSERT INTO npc_memory_journals (save_id, schema_version, revision, payload, updated_at) VALUES ($1, 1, $2, $3::jsonb, now()) ON CONFLICT (save_id) DO UPDATE SET schema_version = EXCLUDED.schema_version, revision = EXCLUDED.revision, payload = EXCLUDED.payload, updated_at = now()
+2026-12-06 01:23:17.460 EST [148] ERROR:  update or delete on table "game_saves" violates foreign key constraint "turn_events_save_id_game_saves_id_fk" on table "turn_events"
+2026-12-06 01:23:17.460 EST [148] DETAIL:  Key (id)=(s4-save-fff61cd4-1de1-4a49-846e-614df286746d) is still referenced from table "turn_events".
+2026-12-06 01:23:17.460 EST [148] STATEMENT:  DELETE FROM game_saves WHERE id=$1 AND owner_id=$2
+2026-12-06 01:23:17.489 EST [29] LOG:  received fast shutdown request
+2026-12-06 01:23:17.489 EST [29] LOG:  aborting any active transactions
+2026-12-06 01:23:17.490 EST [29] LOG:  background worker "logical replication launcher" (PID 35) exited with exit code 1
+2026-12-06 01:23:17.491 EST [30] LOG:  shutting down
+2026-12-06 01:23:17.491 EST [30] LOG:  checkpoint starting: shutdown immediate
+2026-12-06 01:23:17.497 EST [30] LOG:  checkpoint complete: wrote 1079 buffers (6.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.006 s, sync=0.001 s, total=0.006 s; sync files=497, longest=0.001 s, average=0.000 s; distance=5589 kB, estimate=5589 kB; lsn=0/1A7D7A0, redo lsn=0/1A7D7A0
+2026-12-06 01:23:17.499 EST [29] LOG:  database system is shut down

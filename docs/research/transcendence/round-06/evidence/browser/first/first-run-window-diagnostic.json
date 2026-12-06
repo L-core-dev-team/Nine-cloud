@@ -1,0 +1,39 @@
+{
+  "status": "DIAGNOSTIC_ASSERTIONS_PASS",
+  "originalBrowserRun": "FAIL_RETAINED",
+  "classifiedFailure": "The test expected the first card beyond the documented 10KB projection window.",
+  "checkedAtUTC": "2026-12-06T06:32:29.837Z",
+  "sourceLayer": "Previously recorded real authenticated R1/R11 /experience responses; this is not a fresh database read.",
+  "inputs": {
+    "experience-r01-aground.json": "cd0e2797f9045343b599257e98f04ae9a28749f1e6d3d7c52c51ca401e8e881d",
+    "experience-r11-clear-talk.json": "acf2e40278fad4855958fec93151a017138786b5562fd69110ae3bc8899f0d05",
+    "browser-result.json": "b69ab1cc8914e81fe267a26b25a853790e62d8230154220803488188d3e46f43",
+    "host-result.json": "844fd0df8d5699cafe2f8ed007569ce26df3b3defd25779a90579f282e4865ed"
+  },
+  "firstTurnId": "209f5f3f-67ae-46e9-ad07-7ae145d01d79",
+  "fullStoryAndReceiptStillReturnedUnchanged": true,
+  "oldTextSha256": "e398e0fc949719292d4daecd90d2fbf22fd439ac99c5cf0c77e1566965b2b7b5",
+  "storyCount": 11,
+  "memoryCount": 10,
+  "memoryRevisions": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "memoryWindow": {
+    "pageCount": 11,
+    "omittedCount": 1,
+    "hasMore": true
+  },
+  "projectionBytes": 12462,
+  "runtimeInputsStillMatchStartManifestAtDiagnostic": true,
+  "runtimeInputCount": 457,
+  "newProse": "岑九望了望岸边：这次见到的船，已不再搁浅。\n我先前记下过：岑九在芦花渡与你交谈时，看见渡船仍搁在浅处。后来已有更新的见证，这段旧记忆不能再当作眼前的事实。"
+}

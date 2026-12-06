@@ -1,0 +1,117 @@
+{
+  "agent": "/root/r06_adversary",
+  "role": "NONIMPLEMENTING_ADVERSARY",
+  "node": "v24.22.3",
+  "level": "REAL_POSTGRES_REPOSITORY_AND_SERVER_TURN_WITH_EXPLICIT_SYNTHETIC_FUTURE_STORAGE_FIXTURE",
+  "startedAt": "2026-12-06T06:21:46.431Z",
+  "head": "f0270fc0ecd4b61c4998b8a474cb1ceb81656bf1",
+  "tree": "1fbd9738aad525d61226080536b3a139b32363ce",
+  "testSha256": "90f599e66a5eb32f22e348a4c7090dc2451f29d9624099a19a2cd1a063d6b26a",
+  "sourceBefore": {
+    "apps/api/src/services/narrative-memory-context.ts": "7dd21c6e23a39ad6d91b1fbdb339e075820f4f9189d053c43e78bee3949bd6fa",
+    "apps/api/dist/services/narrative-memory-context.js": "26717552db22fd521e75001c2c8dadb8f9944ef4ac684238d40bd4742dd0271b",
+    "apps/api/src/services/npc-memory-turn-transaction.ts": "ac7176324291f6acde35f801117b9401b8a3e237d677080d69f0298b564f38df",
+    "apps/api/dist/services/npc-memory-turn-transaction.js": "8513bbdd82d04a775d910b1288a37d6086647922efcd3c821e0502cd01ba7783",
+    "apps/api/src/services/postgres-server-turn.ts": "bf3f3f7b08a733a5bec2d45667f48a02cf03327cadc1f3d2f0f494794a9b6d6e",
+    "apps/api/dist/services/postgres-server-turn.js": "ebf8e2dd45e5bf07dede1944c5e722ddac491ee63de0de5a57cc0ad96519dbc8",
+    "apps/api/src/services/server-turn.ts": "29a2de0396ffced3cffdb851a23395226522170f147731ff8944aa5d2662fffe",
+    "apps/api/dist/services/server-turn.js": "e9d541d4397377976b1ebc9b83b144f58de77fe9e46430a94a6a471aab4d7cf4",
+    "packages/domain/src/memory/turn-journal.ts": "b63d95b37d4e53878c54dd86e3b2c26b3464cedec3a315d18d7c49ec3c1701b1",
+    "packages/domain/dist/memory/turn-journal.js": "b0878e3fb057ff9ca5e40390419485c8bb9603e67553b0de09485f8208e23ee9"
+  },
+  "cases": [
+    {
+      "name": "Historical R1 narrative context is independent of 10000 later stored observations through the real adapter",
+      "status": "FAIL",
+      "reads": {
+        "queries": 101,
+        "returnedSqlRows": 10101,
+        "boundaries": [
+          null
+        ]
+      },
+      "error": {
+        "name": "Error",
+        "message": "NARRATIVE_MEMORY_LIMIT_EXCEEDED"
+      }
+    },
+    {
+      "name": "Raw repository as-of positive control reads only R1 and wrong owner reads nothing",
+      "status": "PASS",
+      "authorizedRead": {
+        "queries": 1,
+        "returnedSqlRows": 1,
+        "boundaries": [
+          1
+        ]
+      },
+      "wrongOwnerRead": {
+        "queries": 1,
+        "returnedSqlRows": 0,
+        "boundaries": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "Original accepted request retry still delivers the same historical memory through real ServerTurnService",
+      "status": "FAIL",
+      "actual": {
+        "status": "accepted",
+        "duplicate": true,
+        "narrative": {
+          "status": "failed",
+          "code": "NARRATIVE_UNAVAILABLE"
+        },
+        "callbackDelta": 0,
+        "reads": {
+          "queries": 101,
+          "returnedSqlRows": 10101,
+          "boundaries": [
+            null
+          ]
+        }
+      },
+      "error": {
+        "name": "AssertionError",
+        "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'failed'\n- 'received'\n"
+      }
+    }
+  ],
+  "limitations": [
+    "One initial game and one talk commit use the actual v1.2 rules and actual atomic repository.",
+    "The following 10000 rows are declared persisted schema-valid future observations, not 10000 executed P1 player actions. Current P1 reaches an earlier interaction/event budget boundary.",
+    "Synthetic future events pass actual contract parsing, actual grant projection and outbox validation; PostgreSQL builds their real event hash chain and enforces original FKs/triggers.",
+    "The capture-only narrator callback observes context delivery; it is not an external model or literary quality test.",
+    "No HTTP authentication, browser, T1 host admission, production database, or paid model was exercised."
+  ],
+  "postgres": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+  "initialControl": {
+    "revision": 1,
+    "authorizedRows": 1,
+    "narratorInvoked": true,
+    "contextPresent": true
+  },
+  "futureFixture": {
+    "outboxRows": 10001,
+    "originalReceiptRevision": 1,
+    "storedSaveRevision": 10001,
+    "eventHashChainValid": true
+  },
+  "originalReceiptUnchanged": true,
+  "sourceAfter": {
+    "apps/api/src/services/narrative-memory-context.ts": "7dd21c6e23a39ad6d91b1fbdb339e075820f4f9189d053c43e78bee3949bd6fa",
+    "apps/api/dist/services/narrative-memory-context.js": "26717552db22fd521e75001c2c8dadb8f9944ef4ac684238d40bd4742dd0271b",
+    "apps/api/src/services/npc-memory-turn-transaction.ts": "ac7176324291f6acde35f801117b9401b8a3e237d677080d69f0298b564f38df",
+    "apps/api/dist/services/npc-memory-turn-transaction.js": "8513bbdd82d04a775d910b1288a37d6086647922efcd3c821e0502cd01ba7783",
+    "apps/api/src/services/postgres-server-turn.ts": "bf3f3f7b08a733a5bec2d45667f48a02cf03327cadc1f3d2f0f494794a9b6d6e",
+    "apps/api/dist/services/postgres-server-turn.js": "ebf8e2dd45e5bf07dede1944c5e722ddac491ee63de0de5a57cc0ad96519dbc8",
+    "apps/api/src/services/server-turn.ts": "29a2de0396ffced3cffdb851a23395226522170f147731ff8944aa5d2662fffe",
+    "apps/api/dist/services/server-turn.js": "e9d541d4397377976b1ebc9b83b144f58de77fe9e46430a94a6a471aab4d7cf4",
+    "packages/domain/src/memory/turn-journal.ts": "b63d95b37d4e53878c54dd86e3b2c26b3464cedec3a315d18d7c49ec3c1701b1",
+    "packages/domain/dist/memory/turn-journal.js": "b0878e3fb057ff9ca5e40390419485c8bb9603e67553b0de09485f8208e23ee9"
+  },
+  "sourceStable": true,
+  "status": "FAIL",
+  "completedAt": "2026-12-06T06:21:48.429Z"
+}

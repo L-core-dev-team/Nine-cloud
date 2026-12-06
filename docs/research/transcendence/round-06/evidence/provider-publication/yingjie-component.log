@@ -1,0 +1,31 @@
+✔ current blocked observation includes reviewed flock; public clearance retires old coordinates and describes incomplete bird rendering (3.181297ms)
+✔ unknown and remembered-only states do not acquire current blocked pictures; authorized negative knowledge still works (1.447311ms)
+✔ save/rule/Canon/artifact/root/revision/place/time must bind across outer view and SceneSpec (0.531697ms)
+✔ all three public clearance witnesses must agree; duplicated/contradictory current facts fail closed (0.454252ms)
+✔ scope remains one reviewed place/detail and unchanged rule semantics; invalid solar positions never render (0.458389ms)
+✔ same-revision late prose and unused private-shaped fields do not churn a picture or leak through token (0.460431ms)
+✔ projection is immutable and input stays untouched; a former capture carries its own revision without becoming a new view (0.397879ms)
+✔ invalid top-level values return an ineligible plan without inventing scope (0.143633ms)
+✔ current blocked observation includes reviewed flock; public clearance retires old coordinates and describes incomplete bird rendering (3.35893ms)
+✔ unknown and remembered-only states do not acquire current blocked pictures; authorized negative knowledge still works (0.666006ms)
+✔ save/rule/Canon/artifact/root/revision/place/time must bind across outer view and SceneSpec (0.680737ms)
+✔ all three public clearance witnesses must agree; duplicated/contradictory current facts fail closed (0.612867ms)
+✔ scope remains one reviewed place/detail and unchanged rule semantics; invalid solar positions never render (0.549814ms)
+✔ same-revision late prose and unused private-shaped fields do not churn a picture or leak through token (0.580909ms)
+✔ projection is immutable and input stays untouched; a former capture carries its own revision without becoming a new view (0.872901ms)
+✔ invalid top-level values return an ineligible plan without inventing scope (1.292693ms)
+✔ R05 rejects the R06 rule; R06 explicitly admits only unchanged blocked/cleared detail rendering (4.360483ms)
+✔ the new tuple preserves unknown, remembered-only and explicit-clearance distinctions (0.520209ms)
+✔ rule, Canon and artifact are exact tuples, never a version prefix or transferable approval (0.480772ms)
+✔ a ferry conversation cannot authorize a ferry picture, other place, wide camera or old time (0.372632ms)
+✔ same-revision historical witness/prose changes do not substitute for the current scene or churn its token (0.492889ms)
+✔ exact R06 entry bytes execute without dependency resolution (11.240292ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 135.436995
+

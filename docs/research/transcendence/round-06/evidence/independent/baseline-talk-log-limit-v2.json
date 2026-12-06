@@ -1,0 +1,91 @@
+{
+  "agent": "/root/r06_adversary",
+  "role": "NONIMPLEMENTING_ADVERSARY",
+  "level": "REAL_RULES_AND_TURN_VALIDATION_FROM_REAL_INITIAL_STATE_NO_DATABASE",
+  "startedAt": "2026-12-06T06:18:13.729Z",
+  "head": "f0270fc0ecd4b61c4998b8a474cb1ceb81656bf1",
+  "tree": "1fbd9738aad525d61226080536b3a139b32363ce",
+  "testSha256": "611d7c77f858e12dc24989a66f07cf04b4ec09150b7cdfe145d3fa21c5a32864",
+  "ruleVersion": "prologue-v1.2-transcendence-r02-candidate",
+  "sourceBefore": {
+    "packages/domain/src/prologue-v1-rules.ts": "c8b68595c1c3f38da660c6781edbdde77eb1111a8be0a684440167a8c929319f",
+    "packages/domain/dist/prologue-v1-rules.js": "b5e6682b2a24a706a4459c6b1a30932a0c927169739da7841426f35ae5b09391",
+    "packages/domain/src/event-log.ts": "810547b4b1b43bb8952d722651c167363c6964d1ecc418c431a2e8805b2c7529",
+    "packages/domain/dist/event-log.js": "6b9215d50c80253be7d05551a14bbe4ce05fd8a44117a130bceecb41a076576c",
+    "packages/contracts/src/prologue.ts": "901dd80e74c81ea68d942312816bcf84dc7fd69283fa65ee1aa1d2747ad07273",
+    "packages/contracts/dist/prologue.js": "e4edf14379108926e23c5ada451d59b57ac5140e5b247648a1203f8f66f6b448",
+    "apps/api/src/services/prologue-v12-review-plugin.ts": "4783265fe8a7d5bf2f8d8d32d363eb911a6676701cfb5e3db7551d73348a56fe",
+    "apps/api/dist/services/prologue-v12-review-plugin.js": "fc9363fc3144d6b77c422073f31577624e64365506c774820c0b54a9e39176ba",
+    "apps/api/src/services/p1-rule-semantic-functions.ts": "b64d39a09fabffe0bf817721d612254f8ec48b3cc078d164651be659d4715b8a",
+    "apps/api/dist/services/p1-rule-semantic-functions.js": "305d208ea7190f875413e33522ea108c8f2f52fa6a132b5fad3adf7a2ee0d4a3",
+    "apps/api/src/services/p1-memory-policy.ts": "82984d77000311cc5ea134607276694f02ad3bc4822938761b1a930014eaab81",
+    "apps/api/dist/services/p1-memory-policy.js": "3d2376861006eb3665d72ff5ed1aba68264f90d95291fc94a77d62bb670e83ed"
+  },
+  "completedTransitions": 1727,
+  "checkpoints": [
+    {
+      "turn": 1,
+      "revision": 1,
+      "interactionLog": 1,
+      "gameMinute": 315,
+      "elapsedMs": 23
+    },
+    {
+      "turn": 512,
+      "revision": 512,
+      "interactionLog": 512,
+      "gameMinute": 7980,
+      "elapsedMs": 4377
+    },
+    {
+      "turn": 1024,
+      "revision": 1024,
+      "interactionLog": 1024,
+      "gameMinute": 15660,
+      "elapsedMs": 16073
+    },
+    {
+      "turn": 1536,
+      "revision": 1536,
+      "interactionLog": 1536,
+      "gameMinute": 23340,
+      "elapsedMs": 35728
+    }
+  ],
+  "limitations": [
+    "All transitions use actual rules and reducers; no forged state or no-op replacement reducer.",
+    "This probe executes the domain transaction path, not PostgreSQL persistence, HTTP, browser or external model.",
+    "An intentional resource ceiling could reject a request with a domain decision; this checks for thrown schema exceptions instead."
+  ],
+  "boundary": {
+    "turn": 1728,
+    "status": "recorded",
+    "decision": {
+      "status": "rejected",
+      "code": "ENV_PAYLOAD_INVALID",
+      "message": "行动数据无效，世界状态没有变化。",
+      "revision": 1727
+    }
+  },
+  "status": "PASS",
+  "finalRevision": 1727,
+  "finalInteractionLog": 1727,
+  "finalStateSha256": "64d174c49d590da3e85f072cbe67ed6e2be792af0601fab107744a1e4609bade",
+  "elapsedMs": 44834,
+  "sourceAfter": {
+    "packages/domain/src/prologue-v1-rules.ts": "c8b68595c1c3f38da660c6781edbdde77eb1111a8be0a684440167a8c929319f",
+    "packages/domain/dist/prologue-v1-rules.js": "b5e6682b2a24a706a4459c6b1a30932a0c927169739da7841426f35ae5b09391",
+    "packages/domain/src/event-log.ts": "810547b4b1b43bb8952d722651c167363c6964d1ecc418c431a2e8805b2c7529",
+    "packages/domain/dist/event-log.js": "6b9215d50c80253be7d05551a14bbe4ce05fd8a44117a130bceecb41a076576c",
+    "packages/contracts/src/prologue.ts": "901dd80e74c81ea68d942312816bcf84dc7fd69283fa65ee1aa1d2747ad07273",
+    "packages/contracts/dist/prologue.js": "e4edf14379108926e23c5ada451d59b57ac5140e5b247648a1203f8f66f6b448",
+    "apps/api/src/services/prologue-v12-review-plugin.ts": "4783265fe8a7d5bf2f8d8d32d363eb911a6676701cfb5e3db7551d73348a56fe",
+    "apps/api/dist/services/prologue-v12-review-plugin.js": "fc9363fc3144d6b77c422073f31577624e64365506c774820c0b54a9e39176ba",
+    "apps/api/src/services/p1-rule-semantic-functions.ts": "b64d39a09fabffe0bf817721d612254f8ec48b3cc078d164651be659d4715b8a",
+    "apps/api/dist/services/p1-rule-semantic-functions.js": "305d208ea7190f875413e33522ea108c8f2f52fa6a132b5fad3adf7a2ee0d4a3",
+    "apps/api/src/services/p1-memory-policy.ts": "82984d77000311cc5ea134607276694f02ad3bc4822938761b1a930014eaab81",
+    "apps/api/dist/services/p1-memory-policy.js": "3d2376861006eb3665d72ff5ed1aba68264f90d95291fc94a77d62bb670e83ed"
+  },
+  "sourceStable": true,
+  "completedAt": "2026-12-06T06:18:58.574Z"
+}

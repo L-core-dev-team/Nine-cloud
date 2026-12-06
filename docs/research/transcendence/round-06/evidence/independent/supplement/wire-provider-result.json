@@ -1,0 +1,125 @@
+{
+  "agent": "/root/r06_adversary",
+  "level": "CAPTURED_REAL_HTTP_WIRE_DERIVED_PROVIDER_AND_ACTUAL_CLIENT_COMPONENT",
+  "startedAt": "2026-12-06T06:33:40.736Z",
+  "node": "v24.22.3",
+  "testSha256": "cd49f3515badf42e66ef1c16e2f88c165883aecce62473912dd829d3ce06237b",
+  "pins": {
+    "main": {
+      "head": "484fc551afb518f21834d0d8d1af7516b2ac2114",
+      "file": "apps/web/src/experience-client.ts",
+      "sha256": "19ed446b0a327cf3648806a64112802e9ab4f3c728632075ddc71d312b177fd0"
+    },
+    "genesis": {
+      "head": "2b3acd5adfbb492214fcd0317b6b89e19a11984d",
+      "file": "packages/runtime-r06/index.mjs",
+      "sha256": "49778ca520d38da3082d38ca80d827340e18dfbc3ced4d809033241c9acbbd6d"
+    },
+    "visual": {
+      "head": "5b1e4485477211474992f8b85173d5083333b94c",
+      "file": "packages/runtime-r06/index.mjs",
+      "sha256": "bbbcbd185c5ae358812633fc134d038aa549d727deac933e6314f33759cb50a6"
+    }
+  },
+  "cases": [
+    {
+      "name": "Locked providers reproduce all three captured integrations and the actual client accepts them",
+      "status": "PASS",
+      "validatedRevisions": [
+        1,
+        9,
+        11
+      ],
+      "oldMemoryUnchangedAtR9": true
+    },
+    {
+      "name": "Contradictory late prose at R1 cannot rewrite its aground witness inside the current R9 clear view",
+      "status": "PASS",
+      "mutation": {
+        "revision": 1,
+        "text": "迟到的测试正文声称：那次交谈时船早已脱浅，旧搁浅见证不存在。",
+        "source": "model"
+      },
+      "oldTitle": "渡口交谈 · 当时仍搁浅",
+      "currentVisual": "PUBLIC_CLEARANCE"
+    },
+    {
+      "name": "Opposing prose for every stored story does not alter public opportunities, R1 witness or current clear visual",
+      "status": "PASS",
+      "changedTextRows": 9,
+      "currentVisual": "PUBLIC_CLEARANCE"
+    },
+    {
+      "name": "R11 clear witness ignores opposing prose while the real bounded omission of R1 remains explicit",
+      "status": "PASS",
+      "newTitle": "渡口交谈 · 当时已脱浅",
+      "memoryWindow": {
+        "pageCount": 11,
+        "omittedCount": 1,
+        "hasMore": true
+      },
+      "r1FullStoryStillPresent": true
+    },
+    {
+      "name": "Actual client admits both equal-revision publication directions; world rollback and ownership epoch checks remain separate",
+      "status": "PASS",
+      "nullThenPublishedAccepted": true,
+      "publishedThenNullAccepted": true,
+      "classification": "CURSOR_ADMISSION_IS_NOT_UI_OVERWRITE; actual CloudGame merge path requires separate observation"
+    }
+  ],
+  "limitations": [
+    "Original HTTP captures were acquired by /root/r06_publication; this agent did not perform that browser journey.",
+    "Contradictory/null prose variants are explicit test mutations of captured public wire, not responses observed from the real backend.",
+    "Receipts, public world state, rule identity, revision and authorized actions remain unchanged in every prose mutation.",
+    "The cursor handles world revision admission only; accepting an equal-revision response does not itself prove UI text loss."
+  ],
+  "before": {
+    "main": {
+      "head": "484fc551afb518f21834d0d8d1af7516b2ac2114",
+      "entrySha256": "19ed446b0a327cf3648806a64112802e9ab4f3c728632075ddc71d312b177fd0"
+    },
+    "genesis": {
+      "head": "2b3acd5adfbb492214fcd0317b6b89e19a11984d",
+      "entrySha256": "49778ca520d38da3082d38ca80d827340e18dfbc3ced4d809033241c9acbbd6d"
+    },
+    "visual": {
+      "head": "5b1e4485477211474992f8b85173d5083333b94c",
+      "entrySha256": "bbbcbd185c5ae358812633fc134d038aa549d727deac933e6314f33759cb50a6"
+    }
+  },
+  "fixtures": [
+    {
+      "file": "/workspace/scratch/914b19e157a8/r06-independent/supplement/wire-original-r01.json",
+      "sha256": "cd0e2797f9045343b599257e98f04ae9a28749f1e6d3d7c52c51ca401e8e881d",
+      "revision": 1
+    },
+    {
+      "file": "/workspace/scratch/914b19e157a8/r06-independent/supplement/wire-original-r09.json",
+      "sha256": "7c1c0e889d6de47e59aa7d144216d17b880c637ea2428b68c8e70e1919b88783",
+      "revision": 9
+    },
+    {
+      "file": "/workspace/scratch/914b19e157a8/r06-independent/supplement/wire-original-r11.json",
+      "sha256": "acf2e40278fad4855958fec93151a017138786b5562fd69110ae3bc8899f0d05",
+      "revision": 11
+    }
+  ],
+  "status": "PASS",
+  "after": {
+    "main": {
+      "head": "484fc551afb518f21834d0d8d1af7516b2ac2114",
+      "entrySha256": "19ed446b0a327cf3648806a64112802e9ab4f3c728632075ddc71d312b177fd0"
+    },
+    "genesis": {
+      "head": "2b3acd5adfbb492214fcd0317b6b89e19a11984d",
+      "entrySha256": "49778ca520d38da3082d38ca80d827340e18dfbc3ced4d809033241c9acbbd6d"
+    },
+    "visual": {
+      "head": "5b1e4485477211474992f8b85173d5083333b94c",
+      "entrySha256": "bbbcbd185c5ae358812633fc134d038aa549d727deac933e6314f33759cb50a6"
+    }
+  },
+  "sourceStable": true,
+  "completedAt": "2026-12-06T06:33:41.136Z"
+}

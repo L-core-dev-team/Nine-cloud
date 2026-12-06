@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "status": "DRAFT_CANDIDATES_PUBLISHED",
+  "production": "NOT_DEPLOYED",
+  "merge": "NOT_PERFORMED",
+  "historicalPRs": "UNCHANGED",
+  "toolCorrection": "update_ref returned 422 Reference does not exist and performed no mutation. Explicit create_branch created the new refs.",
+  "providers": [
+    {
+      "repository": "L-core-dev-team/Nine-cloud-Genesis-of-Destiny",
+      "baseRef": "transcendence/r05-public-opportunities",
+      "baseCommit": "45d717be5d5be035d68f8518fd4f57bcc87aad3d",
+      "baseTree": "60a34e4abb4ef8d2fcf9604a7e18f4aa0a5e7b92",
+      "branch": "transcendence/r06-ferry-memories",
+      "implementationHead": "2b3acd5adfbb492214fcd0317b6b89e19a11984d",
+      "publicationLocalHead": "f12c1c68630aafd17364a90d6aac9e8e541fa7f1",
+      "publicationRemoteHead": "2d61ba8b90693f45e4def8da0992bd78de5dd56e",
+      "completeTree": "6f5c6bfdd114e09189dbfe625120569461f56c04",
+      "entrySha256": "49778ca520d38da3082d38ca80d827340e18dfbc3ced4d809033241c9acbbd6d",
+      "pr": {
+        "number": 4,
+        "url": "https://github.com/L-core-dev-team/Nine-cloud-Genesis-of-Destiny/pull/4",
+        "base": "transcendence/r05-public-opportunities",
+        "baseSha": "45d717be5d5be035d68f8518fd4f57bcc87aad3d",
+        "draft": true,
+        "state": "open",
+        "merged": false
+      },
+      "remoteTreeVerification": {
+        "command": "git fetch origin transcendence/r06-ferry-memories; git rev-parse FETCH_HEAD FETCH_HEAD^{tree}; git diff --exit-code HEAD FETCH_HEAD",
+        "exitCode": 0,
+        "output": "From https://github.com/L-core-dev-team/Nine-cloud-Genesis-of-Destiny\n * branch            transcendence/r06-ferry-memories -> FETCH_HEAD\n2d61ba8b90693f45e4def8da0992bd78de5dd56e\n6f5c6bfdd114e09189dbfe625120569461f56c04\n"
+      },
+      "localTests": {
+        "command": "node --test packages/runtime-r05/test/*.test.mjs packages/runtime-r06/test/*.test.mjs",
+        "exitCode": 0,
+        "executions": 41,
+        "newR06Cases": 9,
+        "oldR05Cases": 16,
+        "inheritedR06CompatibilityCases": 16,
+        "log": "genesis-component.log"
+      },
+      "ciQuery": {
+        "commitSha": "2d61ba8b90693f45e4def8da0992bd78de5dd56e",
+        "event": "pull_request"
+      },
+      "ci": [
+        {
+          "id": 47618282785,
+          "name": "Genesis R06 runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 1,
+          "jobs_url": "https://api.github.com/repos/L-core-dev-team/Nine-cloud-Genesis-of-Destiny/actions/runs/47618282785/jobs",
+          "logs_url": "https://api.github.com/repos/L-core-dev-team/Nine-cloud-Genesis-of-Destiny/actions/runs/47618282785/logs",
+          "workflow_id": 442728290,
+          "url": "https://github.com/L-core-dev-team/Nine-cloud-Genesis-of-Destiny/actions/runs/47618282785"
+        }
+      ],
+      "publicationDelta": "Only .github/workflows/runtime-r06.yml was added after the implementation commit; all provider production bytes are unchanged."
+    },
+    {
+      "repository": "L-core-dev-team/Nine-cloud-Yingjie",
+      "baseRef": "transcendence/r05-unified-consumer",
+      "baseCommit": "e22798b91d603a22badb00be9ea0d47c3e932d33",
+      "baseTree": "10a52355efd42c68aa50da8a485a091c5a84fe40",
+      "branch": "transcendence/r06-witness-visual",
+      "implementationHead": "5b1e4485477211474992f8b85173d5083333b94c",
+      "publicationLocalHead": "ebe376ffe6d0e3d70c1dc4276c475b2ebc349d14",
+      "publicationRemoteHead": "573b36eff475e481f5ca0651cde6023ae1c6bb47",
+      "completeTree": "ddb54d53c7795ab6f570f8dfbbbda4dcf4614992",
+      "entrySha256": "bbbcbd185c5ae358812633fc134d038aa549d727deac933e6314f33759cb50a6",
+      "pr": {
+        "number": 7,
+        "url": "https://github.com/L-core-dev-team/Nine-cloud-Yingjie/pull/7",
+        "base": "transcendence/r05-unified-consumer",
+        "baseSha": "e22798b91d603a22badb00be9ea0d47c3e932d33",
+        "draft": true,
+        "state": "open",
+        "merged": false
+      },
+      "remoteTreeVerification": {
+        "command": "git fetch origin transcendence/r06-witness-visual; git rev-parse FETCH_HEAD FETCH_HEAD^{tree}; git diff --exit-code HEAD FETCH_HEAD",
+        "exitCode": 0,
+        "output": "From https://github.com/L-core-dev-team/Nine-cloud-Yingjie\n * branch            transcendence/r06-witness-visual -> FETCH_HEAD\n573b36eff475e481f5ca0651cde6023ae1c6bb47\nddb54d53c7795ab6f570f8dfbbbda4dcf4614992\n"
+      },
+      "localTests": {
+        "command": "node --test packages/runtime-r05/test/*.test.mjs packages/runtime-r06/test/*.test.mjs",
+        "exitCode": 0,
+        "executions": 22,
+        "newR06Cases": 6,
+        "oldR05Cases": 8,
+        "inheritedR06CompatibilityCases": 8,
+        "log": "yingjie-component.log"
+      },
+      "ciQuery": {
+        "commitSha": "573b36eff475e481f5ca0651cde6023ae1c6bb47",
+        "event": "pull_request"
+      },
+      "ci": [
+        {
+          "id": 47618290901,
+          "name": "Yingjie R06 runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 1,
+          "jobs_url": "https://api.github.com/repos/L-core-dev-team/Nine-cloud-Yingjie/actions/runs/47618290901/jobs",
+          "logs_url": "https://api.github.com/repos/L-core-dev-team/Nine-cloud-Yingjie/actions/runs/47618290901/logs",
+          "workflow_id": 442728345,
+          "url": "https://github.com/L-core-dev-team/Nine-cloud-Yingjie/actions/runs/47618290901"
+        }
+      ],
+      "publicationDelta": "Only .github/workflows/runtime-r06.yml was added after the implementation commit; all provider production bytes are unchanged."
+    }
+  ]
+}

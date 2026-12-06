@@ -1,0 +1,30 @@
+{
+  "kind": "actual-public-http-captures",
+  "mainHead": "af9e5415213c3851b19136e3c6db11a028970423",
+  "source": "scripts/dev/transcendence-r06.mjs --verify, second execution",
+  "browser": "Chromium 158.0.8127.0",
+  "syntheticOwnedAccounts": true,
+  "externalModel": "NOT_RUN",
+  "files": [
+    {
+      "path": "experience-r01-aground.json",
+      "bytes": 19447,
+      "sha256": "2f2453b9fdaea86f7a51c2f93118426ecad2e884890e8b955848f296e185d3c6"
+    },
+    {
+      "path": "experience-r04-blocked.json",
+      "bytes": 34314,
+      "sha256": "8549933bde7d3e243480242f89c8b2302aa614e35dc5fe78f9a22f16b4738be6"
+    },
+    {
+      "path": "experience-r07-clear.json",
+      "bytes": 50487,
+      "sha256": "4206a475907564fa55c43d4345697538e87a760b85b6c4e1a67a15d1b7c0c14f"
+    },
+    {
+      "path": "experience-r10-clear-talk.json",
+      "bytes": 63254,
+      "sha256": "134fdc6f2d04d145c91cdb49ece4a917d3d0e5636b56234ff2858c2d7af69f87"
+    }
+  ]
+}

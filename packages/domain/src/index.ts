@@ -9,4 +9,5 @@ export * from './memory/belief.js';
 export * from './memory/retrieve.js';
 export * from './memory/turn-journal.js';
 export * from './memory/recall-authorized.js';
+export * from './memory/narrative-evidence.js';
 export * from './nlu/index.js';

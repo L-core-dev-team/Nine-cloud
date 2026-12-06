@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "status": "PASS",
+  "startedAt": "2026-12-06T06:23:16.437Z",
+  "root": "/workspace/scratch/914b19e157a8/Nine-cloud-r06-memory",
+  "head": "713431043915b9c54d27b8612a4e283bac88ccac",
+  "tree": "20e0667e1b0122d5bcaa7ff4efb65c05b4445208",
+  "worktree": "?? docs/research/transcendence/round-06/evidence/memory/baseline-owned/\n?? docs/research/transcendence/round-06/evidence/memory/baseline.json\n?? docs/research/transcendence/round-06/evidence/memory/candidate-first-owned/\n?? docs/research/transcendence/round-06/evidence/memory/candidate-first.json\n?? docs/research/transcendence/round-06/evidence/memory/fixed-build-unit.log\n?? docs/research/transcendence/round-06/evidence/memory/fixed-owned/\n?? docs/research/transcendence/round-06/evidence/memory/integration-entry-owned/",
+  "cases": [
+    {
+      "name": "aligned-real-consumers-preserve-superseded-state",
+      "status": "PASS",
+      "explicitThroughRevision": 2,
+      "narrativeThroughRevision": 3
+    },
+    {
+      "name": "replay-before-invalidation-does-not-learn-the-future",
+      "status": "PASS",
+      "onlySourceRevision": 1
+    },
+    {
+      "name": "history-belief-unclassified-and-acquisition-time-remain-distinct",
+      "status": "PASS",
+      "reportedFactOccurrenceTime": "UNKNOWN",
+      "actualAcquisitionMinute": 60
+    },
+    {
+      "name": "legacy-output-remains-the-original-unversioned-shape",
+      "status": "PASS",
+      "legacyContextVersionChanged": false
+    },
+    {
+      "name": "reload-and-ownership-use-real-persisted-authorized-rows",
+      "status": "PASS",
+      "reloadUsesDatabase": true,
+      "unauthorizedRows": 0
+    },
+    {
+      "name": "context-read-does-not-rewrite-receipts-or-previous-observations",
+      "status": "PASS",
+      "receipts": 5,
+      "observations": 5,
+      "supersessions": 1
+    }
+  ],
+  "limitations": [
+    "Real PostgreSQL and real atomic authorized observation/supersession commits; isolated synthetic owner.",
+    "Explicitly classified authorization fixture, not a pre-existing signed P1 player journey.",
+    "This proves structured context preservation, not model-generated prose or literary superiority.",
+    "Temporal candidate is explicitly requested; legacy context format is independently checked for compatibility.",
+    "The authorizing event revision and NPC observation minute do not invent an occurrence time for the fact described."
+  ],
+  "database": {
+    "version": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+    "isolation": "read committed"
+  },
+  "consumerObservation": {
+    "explicitCurrentSummary": "topic_gate：门已打开。",
+    "ordinarySummaries": [
+      {
+        "summary": "topic_gate：有人说起旧事。",
+        "evidence": {
+          "grantId": "grant:v2:52:r06-memory-save-8f9714d7-b5e8-4322-a49c-7bf666ea82a54:root18:npc_memory_fixture36:6f70013c-d870-4e00-b7fa-33c679f7971131:r06-memory-component-fixture-v1",
+          "npcId": "npc_memory_fixture",
+          "eventId": "6f70013c-d870-4e00-b7fa-33c679f79711",
+          "eventRevision": 3,
+          "observedAtMinute": 45,
+          "channel": "witnessed",
+          "authorizationPolicyVersion": "r06-memory-component-fixture-v1",
+          "memoryClass": "unclassified",
+          "status": "unclassified"
+        }
+      },
+      {
+        "summary": "topic_gate：门已打开。",
+        "evidence": {
+          "grantId": "grant:v2:52:r06-memory-save-8f9714d7-b5e8-4322-a49c-7bf666ea82a54:root18:npc_memory_fixture36:5333ad77-1ac8-446e-af65-83d2295b7c4631:r06-memory-component-fixture-v1",
+          "npcId": "npc_memory_fixture",
+          "eventId": "5333ad77-1ac8-446e-af65-83d2295b7c46",
+          "eventRevision": 2,
+          "observedAtMinute": 30,
+          "channel": "witnessed",
+          "authorizationPolicyVersion": "r06-memory-component-fixture-v1",
+          "memoryClass": "current-state",
+          "status": "last-observed"
+        }
+      },
+      {
+        "summary": "topic_gate：门仍关闭。",
+        "evidence": {
+          "grantId": "grant:v2:52:r06-memory-save-8f9714d7-b5e8-4322-a49c-7bf666ea82a54:root18:npc_memory_fixture36:2543ea66-08d0-4732-beba-bd24d2133dba31:r06-memory-component-fixture-v1",
+          "npcId": "npc_memory_fixture",
+          "eventId": "2543ea66-08d0-4732-beba-bd24d2133dba",
+          "eventRevision": 1,
+          "observedAtMinute": 15,
+          "channel": "witnessed",
+          "authorizationPolicyVersion": "r06-memory-component-fixture-v1",
+          "memoryClass": "current-state",
+          "status": "superseded",
+          "supersededAtRevision": 2,
+          "supersededByEventId": "5333ad77-1ac8-446e-af65-83d2295b7c46"
+        }
+      }
+    ]
+  },
+  "completedAt": "2026-12-06T06:23:16.561Z"
+}

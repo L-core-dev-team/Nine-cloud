@@ -1,0 +1,27 @@
+{
+  "purpose": "pre-final calibration only",
+  "base": "2608cda256b157c54394993561111ce4f9539d3c",
+  "head": "8e74a5fd0d54bc633e3d0c0cbe553e2a7355768e",
+  "gitleaksVersion": "8.30.1",
+  "gitleaksBinarySha256": "88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509",
+  "configBeforeSha256": "d9eecea79006d2d131b6f10fb4ae5cf97d2435896fee0ea9df4d4f4e73f4866a",
+  "command": [
+    "/workspace/scratch/914b19e157a8/r02-tools/gitleaks",
+    "git",
+    "--no-banner",
+    "--redact",
+    "--exit-code",
+    "1",
+    "--report-format",
+    "json",
+    "--report-path",
+    "/workspace/scratch/914b19e157a8/Nine-cloud-r06-secret/docs/research/transcendence/round-06/evidence/gitleaks-calibration/before.report.json",
+    "--config",
+    "/workspace/scratch/914b19e157a8/Nine-cloud-r06-secret/.gitleaks.toml",
+    "--log-opts=2608cda256b157c54394993561111ce4f9539d3c..8e74a5fd0d54bc633e3d0c0cbe553e2a7355768e",
+    "/workspace/scratch/914b19e157a8/Nine-cloud-r06-secret"
+  ],
+  "exitCode": 1,
+  "findings": 140,
+  "reportSha256": "3e721baf4ab59c6bb4e41ad7ae0990707a639c6addb0252fff72d480137d2079"
+}

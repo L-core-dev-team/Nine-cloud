@@ -1,0 +1,5 @@
+{"name":"Actual CloudGame starts with the admitted null story at unchanged real R9 identity","status":"PASS","storyText":"观察这段经历的原剧情尚未留存，行动记录仍在。","memoryText":"一次已结算的尝试行动已记下，原文尚未留存。回看这段经历"}
+{"name":"Real refresh accepts same-revision late publication and updates both prose and memory preview","status":"PASS","actual":{"story":"观察落石已不再阻断渡槽口的通路。这次没有发现新的线索。","memory":"一次已结算的尝试落石已不再阻断渡槽口的通路。\n这次没有发现新的线索。回看这段经历","visualPlate":"/tianguang/loc_wangqitai-cleared/detail"}}
+{"name":"The ordinary refresh entrance disables another refresh while its response is held","status":"PASS","heldActualExperienceRequest":true,"reloadDisabled":true}
+{"name":"An older null/source-null response at the same revision cannot erase actual displayed prose or preview","status":"PASS","actual":{"story":"观察落石已不再阻断渡槽口的通路。这次没有发现新的线索。","memory":"一次已结算的尝试落石已不再阻断渡槽口的通路。\n这次没有发现新的线索。回看这段经历","visualPlate":"/tianguang/loc_wangqitai-cleared/detail"},"hypothesis":"NULL_ERASURE_NOT_REPRODUCED; existing CloudGame retention protects both views"}
+{"status":"PASS","checks":4,"sourceStable":true}

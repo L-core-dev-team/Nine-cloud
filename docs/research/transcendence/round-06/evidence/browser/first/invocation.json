@@ -1,0 +1,21 @@
+{
+  "startedAt": "2026-12-06T06:30:10.108Z",
+  "completedAt": "2026-12-06T06:31:40.471Z",
+  "cwd": "/workspace/scratch/914b19e157a8/Nine-cloud-r06",
+  "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+  "args": [
+    "scripts/dev/transcendence-r06.mjs",
+    "--verify",
+    "/workspace/scratch/914b19e157a8/Nine-cloud-r06/test-results/r06-browser-first"
+  ],
+  "env": {
+    "NODE_ENV": "test",
+    "JIUXIAO_TEST_PG_BIN": "/workspace/scratch/914b19e157a8/r01-tools/node_modules/@embedded-postgres/linux-x64/native/bin",
+    "JIUXIAO_R06_GENESIS_ROOT": "/workspace/scratch/914b19e157a8/Nine-cloud-Genesis-r06",
+    "JIUXIAO_R06_YINGJIE_ROOT": "/workspace/scratch/914b19e157a8/Nine-cloud-Yingjie-r06",
+    "PLAYWRIGHT_BROWSER_EXECUTABLE": "/tmp/chromium",
+    "PLAYWRIGHT_CHROMIUM_ARGS": "[\"--ash-no-nudges\",\"--disable-domain-reliability\",\"--disable-print-preview\",\"--disk-cache-size=33554432\",\"--no-default-browser-check\",\"--no-pings\",\"--font-render-hinting=none\",\"--disable-features=AudioServiceOutOfProcess,IsolateOrigins,site-per-process\",\"--enable-features=SharedArrayBuffer\",\"--ignore-gpu-blocklist\",\"--in-process-gpu\",\"--use-gl=angle\",\"--use-angle=swiftshader\",\"--enable-unsafe-swiftshader\",\"--allow-running-insecure-content\",\"--disable-setuid-sandbox\",\"--disable-site-isolation-trials\",\"--headless='shell'\",\"--no-sandbox\",\"--no-zygote\"]"
+  },
+  "browserConfigPath": "/workspace/scratch/914b19e157a8/r06-browser-config.json",
+  "exitCode": 1
+}

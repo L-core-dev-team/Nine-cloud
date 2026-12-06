@@ -1,0 +1,5 @@
+{"turn":1,"revision":1,"interactionLog":1,"gameMinute":315,"elapsedMs":23}
+{"turn":512,"revision":512,"interactionLog":512,"gameMinute":7980,"elapsedMs":4377}
+{"turn":1024,"revision":1024,"interactionLog":1024,"gameMinute":15660,"elapsedMs":16073}
+{"turn":1536,"revision":1536,"interactionLog":1536,"gameMinute":23340,"elapsedMs":35728}
+{"status":"PASS","completed":1727,"boundary":{"turn":1728,"status":"recorded","decision":{"status":"rejected","code":"ENV_PAYLOAD_INVALID","message":"行动数据无效，世界状态没有变化。","revision":1727}},"sourceStable":true}

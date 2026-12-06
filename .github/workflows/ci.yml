@@ -113,8 +113,8 @@ jobs:
       - name: Verify the independent invited playtest entry
         run: node --test tests/integration/playtest-worker.test.mjs
       - run: pnpm build
-      - name: Verify R05 source identity and real loader mutation rejection
-        run: node scripts/transcendence-r05-identity-check.mjs
+      - name: Verify R06 source identity and real loader mutation rejection
+        run: node scripts/transcendence-r06-identity-check.mjs
       - name: Scan the workspace web build for prohibited artifacts
         # Check actual build output for scene pilot code and private data.
         run: pnpm scan:artifacts
@@ -162,11 +162,13 @@ jobs:
         run: node scripts/build/t1-authority-ci.mjs
         env:
           TEST_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/jiuxiao_test
+      - name: Test explicit mutually exclusive T1 admission modes
+        run: node --test scripts/build/t1-admission-mode.test.mjs
       # The historical preview-browser mode remains available explicitly. This
       # engineering tree must reject that old host approval, not inherit it.
-      - name: Check R05 T1 host refusal and historical preview refusal
+      - name: Check R06 T1 host refusal and historical preview refusal
         timeout-minutes: 8
-        run: T1_ADMISSION_R05_BOUNDARY=true node scripts/build/t1-authority-ci.mjs
+        run: T1_ADMISSION_R06_BOUNDARY=true node scripts/build/t1-authority-ci.mjs
         env:
           TEST_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/jiuxiao_test
       - name: Exercise local model protocol through browser, session and disposable PostgreSQL
@@ -230,6 +232,7 @@ jobs:
             test-results/card-pg/
             test-results/card-real-play/*/receipt.json
             test-results/t1-admission/
+            test-results/transcendence-r06-identity/
       - name: Preserve CI installation and test diagnostics
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

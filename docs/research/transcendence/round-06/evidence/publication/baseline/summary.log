@@ -1,0 +1,8 @@
+R06_PUBLICATION_INTERLEAVING {"kind":"presentation","publishedBeforeResume":true,"publicationWaitedForReader":false,"readError":"NARRATIVE_MANAGED_INTEGRITY_FAILURE"}
+R06_PUBLICATION_INTERLEAVING {"kind":"history","publishedBeforeResume":true,"publicationWaitedForReader":false,"readError":"NARRATIVE_MANAGED_INTEGRITY_FAILURE"}
+R06_PUBLICATION_INTERLEAVING {"kind":"story","publishedBeforeResume":true,"publicationWaitedForReader":false,"readError":"NARRATIVE_MANAGED_INTEGRITY_FAILURE"}
+R06_PUBLICATION_INTERLEAVING {"kind":"narration-http","publishedBeforeResume":true,"publicationWaitedForReader":false,"readError":"expected 503 to be 200 // Object.is equality"}
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  4 failed | 13 passed (17)
+   Duration  2.01s (tests 62%, transform 25%, import 13%)

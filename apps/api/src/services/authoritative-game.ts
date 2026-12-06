@@ -11,6 +11,7 @@ import { PROLOGUE_V1_CONTENT_PACK } from '@jiuxiao/content/p1-review-candidate';
 import { validateCanonRuntime } from '@jiuxiao/content/worldbook';
 import { PROLOGUE_V11_CANON_VERSION, PROLOGUE_V11_RULE_VERSION } from '@jiuxiao/content/prologue-v11';
 import { PROLOGUE_V12_RULE_VERSION } from '@jiuxiao/content/prologue-v12';
+import { PROLOGUE_V13_RULE_VERSION } from '@jiuxiao/content/prologue-v13';
 import { P1_REVIEW_RULE_APPROVAL } from './p1-review-rule-approval.js';
 import { isCharacterProfile, type CharacterProfile } from '../../../../packages/contracts/dist/character-profile.js';
 import type { GameReadOptions, GameReadSnapshot, StoryReader } from './game-read-snapshot.js';
@@ -59,7 +60,7 @@ export function selectReceiptRuntime(receipt:TurnReceipt, preferred?:GameRuntime
 }
 
 function usesReviewCanon(ruleVersion:string):boolean {
- return ruleVersion===PROLOGUE_V11_RULE_VERSION || ruleVersion===PROLOGUE_V12_RULE_VERSION;
+ return ruleVersion===PROLOGUE_V11_RULE_VERSION || ruleVersion===PROLOGUE_V12_RULE_VERSION || ruleVersion===PROLOGUE_V13_RULE_VERSION;
 }
 
 export class AuthoritativeGameService {
@@ -172,7 +173,8 @@ export class AuthoritativeGameService {
   const canonArtifactHash=await computeCanonRuntimeArtifactHash(this.runtime.rules.canonVersion);
   const state=this.runtime.initialState({ownerId,saveId,choices:ruleChoices});
   if(state.facts.archiveKind==='local-untrusted-v1')throw new Error('INVALID_AUTHORITATIVE_INITIAL_STATE');
-  const memoryPolicy=createP1SaveMemoryPolicy(memoryMode.data,0,this.runtime.rules.memoryPolicyVersion);
+  const memoryPolicy=this.runtime.createMemoryPolicy?.(memoryMode.data)
+    ??createP1SaveMemoryPolicy(memoryMode.data,0,this.runtime.rules.memoryPolicyVersion);
   const save=SaveEnvelopeSchema.parse({schemaVersion:3,saveId,revision:0,ruleVersion:this.runtime.rules.ruleVersion,canonVersion:this.runtime.rules.canonVersion,canonArtifactHash,memoryPolicyVersion:this.runtime.rules.memoryPolicyVersion,memoryMode:memoryMode.data,memoryPolicy,branchId:'root',parentBranchId:null,forkRevision:0,createdPolicyVersion:memoryPolicy.policyVersion,sourceMigrationId:null,state:{...state,facts:{...state.facts,creationRequestHash:hash}}});
   if(await this.repository.createForOwner(ownerId,save,characterProfile))return {status:'created',save,...(characterProfile ? {characterProfile} : {}),duplicate:false} as const;
   const winner=await this.repository.getForOwner(ownerId,saveId);

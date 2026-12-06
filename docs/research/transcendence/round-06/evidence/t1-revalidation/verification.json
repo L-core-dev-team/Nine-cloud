@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "executionLayer": "Independent execution of existing component and engineering-refusal fixtures; not independent test design or positive T1 host admission.",
+  "runtimeSourceSha256": "sha256:176ca9853a38ce5e76a8fa8edab26fc4e75389f62d0cd24f0b64fee68956f5d1",
+  "sourcePinCheck": "PASS",
+  "beforeHead": "af9e5415213c3851b19136e3c6db11a028970423",
+  "afterHead": "af9e5415213c3851b19136e3c6db11a028970423",
+  "sourceUnchanged": true,
+  "compiledAndTestInputCount": 542,
+  "changedCompiledOrTestInputs": [],
+  "committedPathsChangedDuringRun": [],
+  "beforeWorktreeStatus": "?? docs/research/transcendence/round-06/evidence/independent/BASELINE-EVIDENCE.md\n?? docs/research/transcendence/round-06/evidence/independent/CANDIDATE-ACCEPTANCE.md\n?? docs/research/transcendence/round-06/evidence/independent/baseline-budget-owned/database-guard.log\n?? docs/research/transcendence/round-06/evidence/independent/baseline-budget-owned/host-result.json\n?? docs/research/transcendence/round-06/evidence/independent/baseline-budget-owned/initdb.log\n?? docs/research/transcendence/round-06/evidence/independent/baseline-budget-owned/migrate.log\n?? docs/research/transcendence/round-06/evidence/independent/baseline-budget-owned/postgres.log\n?? docs/research/transcendence/round-06/evidence/independent/baseline-budget-owned/probe.log\n?? docs/research/transcendence/round-06/evidence/independent/baseline-historical-budget.json\n?? docs/research/transcendence/round-06/evidence/independent/baseline-manifest.json\n?? docs/research/transcendence/round-06/evidence/independent/baseline-talk-log-limit-final.json\n?? docs/research/transcendence/round-06/evidence/independent/baseline-talk-log-limit-final.log\n?? docs/research/transcendence/round-06/evidence/independent/baseline-talk-log-limit-v2.json\n?? docs/research/transcendence/round-06/evidence/independent/baseline-talk-log-limit-v2.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-budget-owned/database-guard.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-budget-owned/host-result.json\n?? docs/research/transcendence/round-06/evidence/independent/candidate-budget-owned/initdb.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-budget-owned/migrate.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-budget-owned/postgres.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-budget-owned/probe.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-build.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-durable-owned/database-guard.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-durable-owned/host-result.json\n?? docs/research/transcendence/round-06/evidence/independent/candidate-durable-owned/initdb.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-durable-owned/migrate.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-durable-owned/postgres.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-durable-owned/probe.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-durable-witness.json\n?? docs/research/transcendence/round-06/evidence/independent/candidate-historical-budget.json\n?? docs/research/transcendence/round-06/evidence/independent/candidate-install.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-long-session-replay.json\n?? docs/research/transcendence/round-06/evidence/independent/candidate-long-session-replay.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-manifest.json\n?? docs/research/transcendence/round-06/evidence/independent/durable-witness-adversary.mjs\n?? docs/research/transcendence/round-06/evidence/independent/historical-memory-budget.mjs\n?? docs/research/transcendence/round-06/evidence/independent/long-session-replay.mjs\n?? docs/research/transcendence/round-06/evidence/independent/talk-log-discovery-interpretation.json\n?? docs/research/transcendence/round-06/evidence/independent/talk-log-envelope-setup-interpretation.json\n?? docs/research/transcendence/round-06/evidence/independent/talk-log-envelope-setup.json\n?? docs/research/transcendence/round-06/evidence/independent/talk-log-envelope-setup.log\n?? docs/research/transcendence/round-06/evidence/independent/talk-log-initial-setup.json\n?? docs/research/transcendence/round-06/evidence/independent/talk-log-limit-discovery.mjs\n?? docs/research/transcendence/round-06/evidence/independent/talk-log-limit-initial.mjs\n?? docs/research/transcendence/round-06/evidence/independent/talk-log-limit.mjs",
+  "afterWorktreeStatus": "?? docs/research/transcendence/round-06/evidence/independent/BASELINE-EVIDENCE.md\n?? docs/research/transcendence/round-06/evidence/independent/CANDIDATE-ACCEPTANCE.md\n?? docs/research/transcendence/round-06/evidence/independent/baseline-budget-owned/database-guard.log\n?? docs/research/transcendence/round-06/evidence/independent/baseline-budget-owned/host-result.json\n?? docs/research/transcendence/round-06/evidence/independent/baseline-budget-owned/initdb.log\n?? docs/research/transcendence/round-06/evidence/independent/baseline-budget-owned/migrate.log\n?? docs/research/transcendence/round-06/evidence/independent/baseline-budget-owned/postgres.log\n?? docs/research/transcendence/round-06/evidence/independent/baseline-budget-owned/probe.log\n?? docs/research/transcendence/round-06/evidence/independent/baseline-historical-budget.json\n?? docs/research/transcendence/round-06/evidence/independent/baseline-manifest.json\n?? docs/research/transcendence/round-06/evidence/independent/baseline-talk-log-limit-final.json\n?? docs/research/transcendence/round-06/evidence/independent/baseline-talk-log-limit-final.log\n?? docs/research/transcendence/round-06/evidence/independent/baseline-talk-log-limit-v2.json\n?? docs/research/transcendence/round-06/evidence/independent/baseline-talk-log-limit-v2.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-budget-owned/database-guard.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-budget-owned/host-result.json\n?? docs/research/transcendence/round-06/evidence/independent/candidate-budget-owned/initdb.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-budget-owned/migrate.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-budget-owned/postgres.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-budget-owned/probe.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-build.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-durable-owned/database-guard.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-durable-owned/host-result.json\n?? docs/research/transcendence/round-06/evidence/independent/candidate-durable-owned/initdb.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-durable-owned/migrate.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-durable-owned/postgres.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-durable-owned/probe.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-durable-witness.json\n?? docs/research/transcendence/round-06/evidence/independent/candidate-historical-budget.json\n?? docs/research/transcendence/round-06/evidence/independent/candidate-install.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-long-session-replay.json\n?? docs/research/transcendence/round-06/evidence/independent/candidate-long-session-replay.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-manifest.json\n?? docs/research/transcendence/round-06/evidence/independent/durable-witness-adversary.mjs\n?? docs/research/transcendence/round-06/evidence/independent/historical-memory-budget.mjs\n?? docs/research/transcendence/round-06/evidence/independent/long-session-replay.mjs\n?? docs/research/transcendence/round-06/evidence/independent/talk-log-discovery-interpretation.json\n?? docs/research/transcendence/round-06/evidence/independent/talk-log-envelope-setup-interpretation.json\n?? docs/research/transcendence/round-06/evidence/independent/talk-log-envelope-setup.json\n?? docs/research/transcendence/round-06/evidence/independent/talk-log-envelope-setup.log\n?? docs/research/transcendence/round-06/evidence/independent/talk-log-initial-setup.json\n?? docs/research/transcendence/round-06/evidence/independent/talk-log-limit-discovery.mjs\n?? docs/research/transcendence/round-06/evidence/independent/talk-log-limit-initial.mjs\n?? docs/research/transcendence/round-06/evidence/independent/talk-log-limit.mjs",
+  "fixtureCommit": "917a587908bad3de837b7914f89e1a6132e17660",
+  "fixtureUnchanged": true,
+  "components": {
+    "status": "PASS",
+    "actualHead": "af9e5415213c3851b19136e3c6db11a028970423",
+    "vitestFiles": 1,
+    "tests": 19,
+    "ownedClusterRemoved": true
+  },
+  "boundary": {
+    "status": "PASS",
+    "actualHead": "af9e5415213c3851b19136e3c6db11a028970423",
+    "scope": "R06_T1_ADMISSION_BOUNDARY",
+    "mode": "r06-boundary",
+    "ordinaryReviewControl": {
+      "status": "PASS",
+      "runtime": "ordinary-engineering-review",
+      "ruleVersion": "prologue-v1-candidate-20261005",
+      "revision": 1,
+      "retainedNarrative": "received"
+    },
+    "negative": [
+      {
+        "label": "ordinary engineering review with T1",
+        "diagnostic": "NARRATIVE_T1_ISOLATED_PAIRED_RUNTIME_REQUIRED"
+      },
+      {
+        "label": "v1.2 with T1",
+        "diagnostic": "NARRATIVE_T1_ISOLATED_PAIRED_RUNTIME_REQUIRED"
+      },
+      {
+        "label": "v1.3 with T1",
+        "diagnostic": "NARRATIVE_T1_ISOLATED_PAIRED_RUNTIME_REQUIRED"
+      },
+      {
+        "label": "historical host approval on the R06 tree",
+        "diagnostic": "PREVIEW_RULE_SEMANTIC_MISMATCH"
+      }
+    ],
+    "rowCountsUnchanged": true,
+    "historicalPreviewBrowser": {
+      "status": "NOT_RUN_ON_R06",
+      "reason": "The preserved historical mode requires its own matching implementation identity."
+    },
+    "ownedClusterRemoved": true
+  },
+  "notRun": [
+    "External model calls",
+    "T1 authorized host positive path",
+    "Production deployment"
+  ],
+  "commands": [
+    {
+      "mode": "components",
+      "argv": [
+        "node",
+        "docs/research/transcendence/round-06/t1-owned-fixture.mjs",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-r06",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-r06-memory/docs/research/transcendence/round-06/evidence/t1-revalidation/components",
+        "components"
+      ],
+      "environment": {
+        "JIUXIAO_TEST_PG_BIN": "/workspace/scratch/914b19e157a8/r01-tools/node_modules/@embedded-postgres/linux-x64/native/bin"
+      }
+    },
+    {
+      "mode": "boundary",
+      "argv": [
+        "node",
+        "docs/research/transcendence/round-06/t1-owned-fixture.mjs",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-r06",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-r06-memory/docs/research/transcendence/round-06/evidence/t1-revalidation/boundary",
+        "boundary"
+      ],
+      "environment": {
+        "JIUXIAO_TEST_PG_BIN": "/workspace/scratch/914b19e157a8/r01-tools/node_modules/@embedded-postgres/linux-x64/native/bin"
+      }
+    }
+  ]
+}

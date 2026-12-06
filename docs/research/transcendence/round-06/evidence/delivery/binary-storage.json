@@ -1,0 +1,66 @@
+{
+  "format": "transcendence-r06-binary-storage-parts-v1",
+  "purpose": "Byte-preserving evidence transport, not image editing or generation",
+  "previousLocalDeliveryHead": "d5d91cb0dfa7385494173020cb3fd6f64888eff6",
+  "previousLocalDeliveryTree": "b713f996434d4cb951353fd4189240a98e70a0ee",
+  "transportObservation": {
+    "firstCall": "Long create_blob batch g3:98 interrupted without a result for clear-main.png; other successful objects independently verified and reused",
+    "secondCall": "clear-main.png create_blob had no success or error result after 171.5 seconds and was interrupted",
+    "otherLargePng": "Not submitted as a complete blob; both expected object GETs returned 404 before packing",
+    "permissionOrApprovalRejection": "NONE_OBSERVED",
+    "hardSizeLimit": "UNKNOWN; no undocumented fixed API limit asserted",
+    "codeSnapshotRemote": "a7f1fbb7efd9bf950c682e0bd1329dcdbf3c1a81"
+  },
+  "originalManifests": "Preserved byte-for-byte; reconstruct these two paths into a fresh output tree before checking their original archive manifests",
+  "chunkSizeLimit": 262144,
+  "files": [
+    {
+      "originalRelativePath": "evidence/browser/second/clear-main.png",
+      "originalBytes": 738491,
+      "originalSha256": "c8012410f74ae50711367b4936fdb8b97ac324169310429fdee12c45ca8f2049",
+      "originalGitBlobSha": "e60cc019ea3a05df57182dbe8cea19276c8d700f",
+      "originalCaptureRetainedAt": "/workspace/scratch/914b19e157a8/Nine-cloud-r06/test-results/r06-browser-second/clear-main.png",
+      "parts": [
+        {
+          "relativePath": "evidence/delivery/binary-parts/browser-clear-main.part-01.bin",
+          "bytes": 262144,
+          "sha256": "60903061237f40a8d8db271a2780b073f440f5d45f88475d92e804a92117d413"
+        },
+        {
+          "relativePath": "evidence/delivery/binary-parts/browser-clear-main.part-02.bin",
+          "bytes": 262144,
+          "sha256": "8ad879509f30cca8b92d369e71cbd378c93a163621500e20c23a6b907d2d2b73"
+        },
+        {
+          "relativePath": "evidence/delivery/binary-parts/browser-clear-main.part-03.bin",
+          "bytes": 214203,
+          "sha256": "3bfffe293d481846e0d26dbd5b9a4985d921840ee9f35da6f93416a2656ca421"
+        }
+      ]
+    },
+    {
+      "originalRelativePath": "evidence/independent/supplement/actual-ui-after-late-null.png",
+      "originalBytes": 744237,
+      "originalSha256": "81136d6578473f87ec14c1370361d4f84f5ddff2ad6ed3a974e7900755d71728",
+      "originalGitBlobSha": "2bc5927b544e06b8aeb689ce74c04cc495fae329",
+      "originalCaptureRetainedAt": "/workspace/scratch/914b19e157a8/r06-independent/supplement/actual-ui-after-late-null.png",
+      "parts": [
+        {
+          "relativePath": "evidence/delivery/binary-parts/independent-late-null.part-01.bin",
+          "bytes": 262144,
+          "sha256": "981142bec756efa123588d6d7b263b690841760c7160459174b13792935f2440"
+        },
+        {
+          "relativePath": "evidence/delivery/binary-parts/independent-late-null.part-02.bin",
+          "bytes": 262144,
+          "sha256": "dec01241df57a4eefdf455fd0d1de4c5a82fb61d99ca1566e7e754a6d20d3652"
+        },
+        {
+          "relativePath": "evidence/delivery/binary-parts/independent-late-null.part-03.bin",
+          "bytes": 219949,
+          "sha256": "2b7e87c41263111c1517c83aa6731999f515c61b7ac24e4c6260dad6c47e4d91"
+        }
+      ]
+    }
+  ]
+}
