@@ -14,8 +14,8 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
 export async function openAdmissionCheck(root, temp, admin, evidenceDir, legacyRoot = root,
   mode = 'historical-preview-browser') {
-  assert.ok(['historical-preview-browser', 'r03-boundary', 'r05-boundary'].includes(mode), 'Unknown T1 admission mode');
-  const boundaryRound = { 'r03-boundary': 'R03', 'r05-boundary': 'R05' }[mode];
+  assert.ok(['historical-preview-browser', 'r03-boundary', 'r05-boundary', 'r06-boundary'].includes(mode), 'Unknown T1 admission mode');
+  const boundaryRound = { 'r03-boundary': 'R03', 'r05-boundary': 'R05', 'r06-boundary': 'R06' }[mode];
   const engineeringBoundary = boundaryRound !== undefined;
   if (engineeringBoundary) {
     assert.notEqual(process.env.NODE_ENV, 'production', `${boundaryRound} boundary fixture is test-only`);
@@ -134,11 +134,13 @@ export async function openAdmissionCheck(root, temp, admin, evidenceDir, legacyR
       if (engineeringBoundary) {
         // The caller selects exactly one reviewed candidate. Never infer a newer
         // identity from the running host or accept either historical identity.
-        const candidate = mode === 'r05-boundary'
-          ? (await import(pathToFileURL(join(root, 'apps/api/dist/services/transcendence-r05-identity.js')).href))
-            .TRANSCENDENCE_R05_ENGINEERING_IDENTITY
-          : (await import(pathToFileURL(join(root, 'apps/api/dist/services/transcendence-r03-identity.js')).href))
-            .TRANSCENDENCE_R03_ENGINEERING_IDENTITY;
+        const candidates = {
+          'r03-boundary': ['transcendence-r03-identity.js', 'TRANSCENDENCE_R03_ENGINEERING_IDENTITY'],
+          'r05-boundary': ['transcendence-r05-identity.js', 'TRANSCENDENCE_R05_ENGINEERING_IDENTITY'],
+          'r06-boundary': ['transcendence-r06-identity.js', 'TRANSCENDENCE_R06_ENGINEERING_IDENTITY'],
+        };
+        const [file, symbol] = candidates[mode];
+        const candidate = (await import(pathToFileURL(join(root, 'apps/api/dist/services', file)).href))[symbol];
         assert.equal(loaded?.event, 'transcendence_engineering_candidate_loaded');
         for (const [key, value] of Object.entries(candidate)) assert.equal(loaded[key], value);
         evidence.source.engineeringCandidate = loaded;
@@ -197,6 +199,8 @@ export async function openAdmissionCheck(root, temp, admin, evidenceDir, legacyR
           { JIUXIAO_RELEASE_CHANNEL: '', TURN_RULES_APPROVAL_PATH: '' },
           'NARRATIVE_T1_ISOLATED_PAIRED_RUNTIME_REQUIRED');
         await rejected('v1.2 with T1', { JIUXIAO_PROLOGUE_V12_REVIEW: 'true' },
+          'NARRATIVE_T1_ISOLATED_PAIRED_RUNTIME_REQUIRED');
+        if (mode === 'r06-boundary') await rejected('v1.3 with T1', { JIUXIAO_PROLOGUE_V13_REVIEW: 'true' },
           'NARRATIVE_T1_ISOLATED_PAIRED_RUNTIME_REQUIRED');
         await rejected(`historical host approval on the ${boundaryRound} tree`, {}, 'PREVIEW_RULE_SEMANTIC_MISMATCH');
         const after = await storedCounts();

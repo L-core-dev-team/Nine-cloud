@@ -23,6 +23,7 @@ import {loadNarrativeSlots} from './services/provider-narrative.js';
 import { AuthoritativeGameService, selectGameRuntime, selectReceiptRuntime } from './services/authoritative-game.js';
 import { createPrologueV11ReviewPlugin } from './services/prologue-v11-review-plugin.js';
 import { createPrologueV12ReviewPlugin } from './services/prologue-v12-review-plugin.js';
+import { createPrologueV13ReviewPlugin } from './services/prologue-v13-review-plugin.js';
 import { playerReceipt } from './services/player-world-view.js';
 import { connectActionTextRuntime } from './services/gameplay-runtime.js';
 
@@ -50,7 +51,7 @@ if (t1Enabled) {
   };
   if (!loopback(hostname) || !isolatedDatabase(databaseUrl) || !isolatedDatabase(workerUrl!)
     || process.env.JIUXIAO_RELEASE_CHANNEL !== 'preview-1' || process.env.JIUXIAO_PROLOGUE_V11_REVIEW === 'true'
-    || process.env.JIUXIAO_PROLOGUE_V12_REVIEW === 'true') {
+    || process.env.JIUXIAO_PROLOGUE_V12_REVIEW === 'true' || process.env.JIUXIAO_PROLOGUE_V13_REVIEW === 'true') {
     throw Error('NARRATIVE_T1_ISOLATED_PAIRED_RUNTIME_REQUIRED');
   }
 }
@@ -97,6 +98,13 @@ if(process.env.AUTH_MAIL_PREFLIGHT==='true')await emailAuth?.verifyMail();
 const plugin=emailAuth?await loadConfiguredTurnPlugin(process.env):undefined;
 const v11Review = process.env.JIUXIAO_PROLOGUE_V11_REVIEW === 'true';
 const v12Review = process.env.JIUXIAO_PROLOGUE_V12_REVIEW === 'true';
+const v13Review = process.env.JIUXIAO_PROLOGUE_V13_REVIEW === 'true';
+if (process.env.JIUXIAO_PROLOGUE_V13_REVIEW !== undefined && !['true', 'false'].includes(process.env.JIUXIAO_PROLOGUE_V13_REVIEW)) {
+  throw Error('PROLOGUE_V13_INVALID_REVIEW_FLAG');
+}
+if (v13Review && (v11Review || v12Review || !['test', 'development'].includes(process.env.NODE_ENV ?? '') || !plugin)) {
+  throw Error('PROLOGUE_V13_REQUIRES_REVIEW_RUNTIME');
+}
 if (v12Review && (v11Review || !['test', 'development'].includes(process.env.NODE_ENV ?? '') || !plugin)) {
   throw new Error('PROLOGUE_V12_REQUIRES_REVIEW_RUNTIME');
 }
@@ -106,9 +114,11 @@ if (v11Review && (!['test', 'development'].includes(process.env.NODE_ENV ?? '') 
 const slots = plugin ? await loadNarrativeSlots(process.env.NARRATIVE_CONFIG_PATH, process.env) : {};
 const budget = Number(process.env.NARRATIVE_OUTPUT_BUDGET || 32768);
 const originalRuntime = plugin ? await connectActionTextRuntime(prepareTurnRuntime(plugin, slots, budget), plugin) : undefined;
-const v11Runtime = (v11Review || v12Review) && plugin ? prepareTurnRuntime(createPrologueV11ReviewPlugin(plugin), slots, budget) : undefined;
-const runtime = v12Review && plugin ? prepareTurnRuntime(createPrologueV12ReviewPlugin(plugin), slots, budget) : v11Runtime ?? originalRuntime;
-const compatibility = originalRuntime ? (v12Review && v11Runtime ? [v11Runtime, originalRuntime] : v11Review ? [originalRuntime] : []) : [];
+const v11Runtime = (v11Review || v12Review || v13Review) && plugin ? prepareTurnRuntime(createPrologueV11ReviewPlugin(plugin), slots, budget) : undefined;
+const v12Runtime = (v12Review || v13Review) && plugin ? prepareTurnRuntime(createPrologueV12ReviewPlugin(plugin), slots, budget) : undefined;
+const runtime = v13Review && plugin ? prepareTurnRuntime(createPrologueV13ReviewPlugin(plugin), slots, budget) : v12Runtime ?? v11Runtime ?? originalRuntime;
+const compatibility = originalRuntime ? (v13Review && v12Runtime && v11Runtime ? [v12Runtime, v11Runtime, originalRuntime]
+  : v12Review && v11Runtime ? [v11Runtime, originalRuntime] : v11Review ? [originalRuntime] : []) : [];
 const rulesForSave = runtime ? (save: Parameters<typeof selectGameRuntime>[0]) =>
   selectGameRuntime(save, runtime, compatibility)?.rules : undefined;
 const fallback: ReturnType<typeof prepareTurnRuntime>['narrativeFallback'] = runtime?.narrativeFallback ? (receipt, context) => {

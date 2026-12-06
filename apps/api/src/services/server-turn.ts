@@ -3,12 +3,12 @@ import type { NarrationStatus } from './narrative-publication-repository.js';
 import { randomUUID } from 'node:crypto';
 import {
   ActionIntentSchema, DomainEventSchema, evidenceFactIds, SaveEnvelopeSchema, TurnReceiptSchema,
-  type ActionIntent, type Decision, type SaveEnvelope, type SaveEnvelopeV2, type SaveEnvelopeV3, type TurnReceipt,
+  type ActionIntent, type Decision, type SaveEnvelope, type SaveEnvelopeV2, type SaveEnvelopeV3, type TurnReceipt, type MemoryMode,
 } from '@jiuxiao/contracts';
 import {
   prepareTurn, prepareNpcMemoryTurn,
   readGameMinute,
-  type EventReducer, type PrepareNpcMemoryTurnOptions, type NpcMemoryJournal,
+  type EventReducer, type PrepareNpcMemoryTurnOptions, type NpcMemoryJournal, type AuthorizedRecallObservation,
 } from '@jiuxiao/domain';
 import type {
   AcceptedTurnCommitInput, AcceptedTurnCommitResult,
@@ -28,6 +28,11 @@ export interface ServerTurnRules {
   decide(intent: ActionIntent, save: SaveEnvelope): Decision;
   reduce: EventReducer;
   grantsForEvent: PrepareNpcMemoryTurnOptions['grantsForEvent'];
+  /** Explicit new-rule hook. Old rules do not acquire supersession semantics. */
+  supersessionsForEvent?: (event: Parameters<PrepareNpcMemoryTurnOptions['grantsForEvent']>[0],
+    previous: readonly AuthorizedRecallObservation[]) => ReturnType<NonNullable<PrepareNpcMemoryTurnOptions['supersessionsForEvent']>>;
+  narrativeMemorySemantics?: 'authorized-temporal-r06-v1';
+  assertMemoryPolicy?: (save: SaveEnvelope) => MemoryMode;
   policyForNpc(npcId: string, save?: SaveEnvelope): ReturnType<PrepareNpcMemoryTurnOptions['policyForNpc']>;
 }
 export interface ServerTurnRepository {
@@ -39,6 +44,8 @@ export interface ServerTurnRepository {
   getAuthorizedObservationPage?: AuthorizedObservationPageReader;
   /** Read-only authorized recall page for the P4 NPC memory recall endpoint. */
   recallObservationPage?: AuthorizedRecallPageReader;
+  currentObservationHeads?: (ownerId: string, saveId: string, npcId: string,
+    authorizationPolicyVersion: string, throughRevision: number) => Promise<AuthorizedRecallObservation[]>;
   recordNarrativeStatus?(ownerId:string,saveId:string,requestId:string,attemptId:string,status:'generating'|'received'|'unavailable'|'timeout'|'cancelled'):Promise<void>;
 }
 export type NarrativeResult =
@@ -131,15 +138,37 @@ export class ServerTurnService {
     const committedEvents = prepared.receipt.decision.status === 'accepted'
       ? prepared.receipt.decision.events.map(event => DomainEventSchema.parse(event))
       : [];
+    // A bounded journal cannot identify a durable current-state predecessor.
+    // Read only the old revision's authorized heads; the existing save CAS then
+    // rejects any competing turn before observations/supersessions can commit.
+    const priorObservations: AuthorizedRecallObservation[] = [];
+    if (rules.supersessionsForEvent) {
+      if (!this.repository.currentObservationHeads) throw Error('AUTHORIZED_CURRENT_OBSERVATION_READER_UNAVAILABLE');
+      const requests = new Map<string, { npcId: string; policy: string }>();
+      for (const event of committedEvents) for (const grant of rules.grantsForEvent(event)) {
+        if (grant.memoryClass === 'current-state') requests.set(`${grant.npcId}\0${grant.authorizationPolicyVersion}`,
+          { npcId: grant.npcId, policy: grant.authorizationPolicyVersion });
+      }
+      for (const { npcId, policy } of requests.values()) {
+        const rows = await this.repository.currentObservationHeads(ownerId, save.saveId, npcId, policy, save.revision);
+        if (rows.some(row => row.saveId !== save.saveId || row.npcId !== npcId || row.branchId !== 'root'
+          || row.authorizationPolicyVersion !== policy || row.eventRevision > save.revision
+          || row.memoryClass !== 'current-state' || row.supersessions.length !== 0)) throw Error('AUTHORIZED_CURRENT_OBSERVATION_SCOPE_MISMATCH');
+        priorObservations.push(...rows);
+      }
+    }
     const next = prepareNpcMemoryTurn({ journal, saveId: save.saveId,
       beforeRevision: save.revision, afterRevision: prepared.save.revision,
       events: committedEvents,
       observedAtMinute: readGameMinute(prepared.save.state),
-      grantsForEvent: rules.grantsForEvent.bind(rules), policyForNpc: npcId => rules.policyForNpc(npcId, save) });
+      grantsForEvent: rules.grantsForEvent.bind(rules), policyForNpc: npcId => rules.policyForNpc(npcId, save),
+      ...(rules.supersessionsForEvent ? { supersessionsForEvent: (event: Parameters<PrepareNpcMemoryTurnOptions['grantsForEvent']>[0]) =>
+        rules.supersessionsForEvent!(event, priorObservations) } : {}) });
     const committed = await this.repository.commitAcceptedTurn({ ownerId, expectedRevision: save.revision,
       receipt: prepared.receipt, save: prepared.save,
       events: committedEvents,
       previousJournal: journal, nextJournal: next.journal, authorizedObservations: next.authorizedObservations,
+      ...(rules.supersessionsForEvent ? { authorizedSupersessions: next.authorizedSupersessions } : {}),
       requestNarrative, ...(cancellation ? {cancellation} : {}) });
     if (committed.kind === 'not_found') return { status: 'not_found' };
     if (committed.kind === 'idempotency_conflict') return { status: 'idempotency_conflict' };
@@ -181,7 +210,10 @@ export class ServerTurnService {
         try {
           if (save && (save.schemaVersion === 2 || save.schemaVersion === 3)) {
             const readAuthorizedPage = this.repository.getAuthorizedObservationPage?.bind(this.repository);
+            const selectedRules = typeof this.rules === 'function' ? this.rules(save) : this.rules;
             context = { ...(await buildNarrativeMemoryContext({ ownerId, receipt, save: save as SaveEnvelopeV2 | SaveEnvelopeV3,
+              ...(selectedRules?.narrativeMemorySemantics ? { semantics: selectedRules.narrativeMemorySemantics,
+                ...(selectedRules.assertMemoryPolicy ? { assertMemoryPolicy: selectedRules.assertMemoryPolicy } : {}) } : {}),
               ...(readAuthorizedPage ? { readAuthorizedPage } : {}) })), ...buildP1NarrativeHints(receipt, save) };
           }
         } catch {

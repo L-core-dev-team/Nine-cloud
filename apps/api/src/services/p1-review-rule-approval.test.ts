@@ -7,7 +7,7 @@ import { P1_REVIEW_RULE_APPROVAL } from './p1-review-rule-approval.js';
 import { evaluateP1ReviewSemanticGate } from './p1-review-semantic-gate.js';
 import { loadTurnPlugin } from './turn-runtime.js';
 import p1ProloguePlugin, { P1_RULE_SEMANTIC_INPUTS } from './p1-prologue-plugin.js';
-import { TRANSCENDENCE_R05_ENGINEERING_IDENTITY } from './transcendence-r05-identity.js';
+import { TRANSCENDENCE_R06_ENGINEERING_IDENTITY } from './transcendence-r06-identity.js';
 
 describe('P1 semantic review approval gate', () => {
   it('keeps the reviewed bundle independent of the lockfile and drift-labelled as a byte diagnostic', () => {
@@ -55,7 +55,7 @@ describe('P1 semantic review approval gate', () => {
       const plugin = await loadTurnPlugin(path);
       expect(plugin).toBeDefined();
       expect(plugin!.reviewApproval).toBeUndefined();
-      expect(plugin!.engineeringIdentity).toEqual(TRANSCENDENCE_R05_ENGINEERING_IDENTITY);
+      expect(plugin!.engineeringIdentity).toEqual(TRANSCENDENCE_R06_ENGINEERING_IDENTITY);
       expect(log).toHaveBeenCalledWith(expect.stringContaining('transcendence_engineering_candidate_loaded'));
     } finally {
       log.mockRestore();

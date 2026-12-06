@@ -1,0 +1,9 @@
+{
+  "mode": "--probe",
+  "startedAt": "2026-12-06T06:19:18.403Z",
+  "node": "v24.22.3",
+  "status": "FAIL",
+  "postgres": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+  "error": "AssertionError [ERR_ASSERTION]: probe failed; see /workspace/scratch/914b19e157a8/Nine-cloud-r06-memory/docs/research/transcendence/round-06/evidence/memory/baseline-owned/probe.log\n\n1 !== 0\n",
+  "completedAt": "2026-12-06T06:19:22.310Z"
+}

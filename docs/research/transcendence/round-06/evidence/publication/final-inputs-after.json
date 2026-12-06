@@ -1,0 +1,46 @@
+{
+  "head": "4d4d7b05a75548cf06014f1e4ca2716708ce9e21",
+  "trackedStatus": "",
+  "inputs": [
+    {
+      "path": "apps/api/src/services/narrative-publication-repository.ts",
+      "sha256": "2d03a13f907eefb6d6d75131bc4bac693b82f46b85da1c5d8e11b4ea7009a912"
+    },
+    {
+      "path": "apps/api/src/services/narrative-publication.integration.test.ts",
+      "sha256": "cf4f792bba9a970b295c4924bfc304b5d52db9955b5da506935f328aa0feef3b"
+    },
+    {
+      "path": "apps/api/dist/services/narrative-publication-repository.js",
+      "sha256": "e11bbd5ac41c9c40b327c8a0b6a9ebaf84d10d0b95b7f648039a644e62eeedca"
+    },
+    {
+      "path": "apps/api/src/routes/narrative-publications.ts",
+      "sha256": "27cb4028237d375bb582e9566406ca5c7e8384e33930003554efa44a6beeb43d"
+    },
+    {
+      "path": "apps/api/src/services/narrative-ownership-v2.ts",
+      "sha256": "2f9ece160e71eb80f3aef24ece8c5ee937bcdbb4a9b47a1173ee1a2f02865857"
+    },
+    {
+      "path": "packages/db/pending/0027_narrative_publication.sql",
+      "sha256": "e7790fb3c1fdd7084ce21f3510e6d3c785894afd46b4c4bee38818f459e92f12"
+    },
+    {
+      "path": "packages/db/pending/0028_narrative_ownership.sql",
+      "sha256": "d85007a0dc5922668261081bb6c3ae66f102cdd2bb004349f7d7dde46fbae015"
+    },
+    {
+      "path": "scripts/build/t1-authority-ci.mjs",
+      "sha256": "28e50fd6b31aa5b39f2145b5f1f33e0e045b00695c40740c3a10c61e8c15bdde"
+    },
+    {
+      "path": "docs/research/transcendence/round-03/t1-owned-fixture.mjs",
+      "sha256": "87be92aa366745aff77f9916ef3bdef8fdfdf28ac1ad984cc92eae73a92e6682"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "0fc65b3cdceb848c7cb28e1092eba8d64e934ffd9e247e038dcb83475ce74581"
+    }
+  ]
+}

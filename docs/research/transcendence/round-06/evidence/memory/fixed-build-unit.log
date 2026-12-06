@@ -1,0 +1,11 @@
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+
+ RUN  v5.0.3 /workspace/scratch/914b19e157a8/Nine-cloud-r06-memory/apps/api
+
+
+ Test Files  5 passed (5)
+      Tests  32 passed (32)
+   Start at  01:22:43
+   Duration  596ms (transform 54%, import 36%, tests 8%, worker 1%)
+

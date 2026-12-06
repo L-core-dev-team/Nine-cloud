@@ -7,7 +7,10 @@ import { createHash, randomBytes } from 'node:crypto';
 import { mkdtempSync, readFileSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve, join } from 'node:path';
+import { readT1AdmissionMode } from './t1-admission-mode.mjs';
 const root=resolve(import.meta.dirname,'../..');
+const admissionMode = readT1AdmissionMode(process.env);
+const admissionEnabled = admissionMode !== undefined;
 const base=new URL(process.env.TEST_DATABASE_URL || '');
 if (!['postgresql:','postgres:'].includes(base.protocol) || !['127.0.0.1','localhost'].includes(base.hostname) ||
     base.pathname!=='/jiuxiao_test' || base.search || base.hash) throw Error('T1_DEDICATED_LOOPBACK_TEST_REQUIRED');
@@ -16,15 +19,6 @@ const require=createRequire(join(root,'packages/db/package.json'));
 const {Pool}=require('pg');
 const {drizzle}=require('drizzle-orm/node-postgres');
 const {migrate}=require('drizzle-orm/node-postgres/migrator');
-const browserAdmission = process.env.T1_ADMISSION_BROWSER === 'true';
-const r03Boundary = process.env.T1_ADMISSION_R03_BOUNDARY === 'true';
-const r05AdmissionFlag = process.env.T1_ADMISSION_R05_BOUNDARY;
-if (r05AdmissionFlag !== undefined && !['false', 'true'].includes(r05AdmissionFlag)) throw Error('T1_R05_ADMISSION_FLAG_INVALID');
-const r05Boundary = r05AdmissionFlag === 'true';
-if ([browserAdmission, r03Boundary, r05Boundary].filter(Boolean).length > 1) throw Error('T1_ADMISSION_MODES_EXCLUSIVE');
-if (r03Boundary && process.env.NODE_ENV === 'production') throw Error('T1_R03_TEST_CONTEXT_REQUIRED');
-if (r05Boundary && process.env.NODE_ENV === 'production') throw Error('T1_R05_TEST_CONTEXT_REQUIRED');
-const admissionEnabled = browserAdmission || r03Boundary || r05Boundary;
 const suffix=randomBytes(8).toString('hex'), name='jiuxiao_test_t1'+suffix;
 const tmp=mkdtempSync(join(tmpdir(),'jiuxiao-t1-'));
 const admin=new Pool({connectionString:base.href,max:1}), roles=[];
@@ -85,7 +79,7 @@ try {
     admission = await openAdmissionCheck(root, tmp, fixture,
       resolve(process.env.T1_ADMISSION_EVIDENCE_DIR ?? join(root, 'test-results/t1-admission')),
       resolve(process.env.T1_ADMISSION_LEGACY_ROOT ?? root),
-      r05Boundary ? 'r05-boundary' : r03Boundary ? 'r03-boundary' : 'historical-preview-browser');
+      admissionMode);
     await admission.beforeInstall(legacyUrl);
     await admin.query('ALTER ROLE ' + retired + ' NOLOGIN');
     await fixture.query('DROP OWNED BY ' + retired);

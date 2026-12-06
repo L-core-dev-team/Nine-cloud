@@ -267,7 +267,17 @@ export class NarrativePublicationRepository {
       if (receipt.saveId !== save || receipt.idempotencyKey !== key
         || (expected && (receipt.requestFingerprint !== expected.requestFingerprint
           || receipt.resultingRevision !== expected.resultingRevision))) throw Error('NARRATIVE_RECEIPT_MISMATCH');
-      const g = (await c.query('SELECT id,state FROM public.narrative_generation_requests WHERE save_id=$1 AND request_key=$2', [save, key])).rows[0];
+      // A worker may publish while the account/save lifecycle read locks are
+      // held: both sides take compatible FOR SHARE locks. Read the mutable
+      // generation state and its publication in ONE statement snapshot. The
+      // ownership/context/receipt identities remain sealed under those locks
+      // (or under the caller's existing read-only MVCC snapshot).
+      const g = (await c.query(`SELECT g.id,g.state,p.id AS publication_id,p.source_id,p.request_key,p.version,
+        s.body,s.body_sha,s.utf16_length,s.utf8_length
+        FROM public.narrative_generation_requests g
+        LEFT JOIN (public.narrative_publications p JOIN public.narrative_sources s ON s.id=p.source_id)
+          ON p.generation_id=g.id
+        WHERE g.save_id=$1 AND g.request_key=$2`, [save, key])).rows[0];
       const o=(await c.query(`SELECT o.*,o.receipt_sha=encode(sha256(convert_to(r.result::text,'UTF8')),'hex') AS intact
         FROM public.narrative_receipt_ownership o JOIN public.turn_requests r ON r.save_id=o.save_id AND r.idempotency_key=o.request_key
         WHERE o.owner_id=$1 AND o.save_id=$2 AND o.request_key=$3`,[owner,save,key])).rows[0];
@@ -304,8 +314,7 @@ export class NarrativePublicationRepository {
         AND context_sha=encode(sha256(convert_to(context::text,'UTF8')),'hex')`,
         [g.id,owner,o.receipt_sha,o.renderer_version,o.context_version])).rowCount)
         throw Error('NARRATIVE_MANAGED_INTEGRITY_FAILURE');
-      const p = (await c.query(`SELECT p.*,s.body,s.body_sha,s.utf16_length,s.utf8_length FROM public.narrative_publications p
-        JOIN public.narrative_sources s ON s.id=p.source_id WHERE p.generation_id=$1`, [g.id])).rows[0];
+      const p = g.publication_id ? { ...g, id:g.publication_id } : null;
       if (p) {
         if (g.state !== 'published') throw Error('NARRATIVE_MANAGED_INTEGRITY_FAILURE');
         return { settlement: 'accepted', generation: 'published', publication: 'published', source: this.decode(p, receipt.resultingRevision) };

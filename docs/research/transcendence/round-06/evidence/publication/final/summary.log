@@ -1,0 +1,9 @@
+R06_PUBLICATION_INTERLEAVING {"kind":"presentation","publishedBeforeResume":true,"publicationWaitedForReader":false,"readError":null}
+R06_PUBLICATION_INTERLEAVING {"kind":"history","publishedBeforeResume":true,"publicationWaitedForReader":false,"readError":null}
+R06_PUBLICATION_INTERLEAVING {"kind":"story","publishedBeforeResume":true,"publicationWaitedForReader":false,"readError":null}
+R06_PUBLICATION_INTERLEAVING {"kind":"narration-http","publishedBeforeResume":true,"publicationWaitedForReader":false,"readError":null}
+R06_LIFECYCLE_INTERLEAVING {"order":"delete-first","realLockWait":true,"postDeletionRead":null}
+R06_LIFECYCLE_INTERLEAVING {"order":"read-first","realLockWait":true,"postDeletionRead":null}
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Duration  2.86s (tests 62%, transform 24%, import 14%)

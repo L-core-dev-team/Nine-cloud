@@ -15,10 +15,10 @@ function engineeringBase(): TurnPlugin {
 }
 
 describe('R05 integrated engineering identity boundary', () => {
-  it('keeps genuine historical rule input distinct from the integrated loader result', async () => {
+  it('keeps historical R05 factory metadata distinct from author approval', () => {
     vi.stubEnv('NODE_ENV', 'test');
     vi.spyOn(console, 'info').mockImplementation(() => undefined);
-    const loaded = await loadTurnPlugin(fileURLToPath(new URL('./p1-prologue-plugin.js', import.meta.url)));
+    const loaded = engineeringBase();
     expect(loaded!.reviewApproval).toBeUndefined();
     expect(loaded!.engineeringIdentity).toEqual(identity);
     expect(p1Plugin.reviewApproval).toEqual(P1_REVIEW_RULE_APPROVAL);

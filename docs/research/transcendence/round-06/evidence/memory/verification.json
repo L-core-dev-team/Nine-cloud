@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "component": "R06 authorized temporal narrative memory",
+  "implementationCommit": "713431043915b9c54d27b8612a4e283bac88ccac",
+  "sameValueWordingCommit": "36fcbb8abeec2e86bb157d5d4a24f6811b621640",
+  "remoteBase": "2608cda256b157c54394993561111ce4f9539d3c",
+  "baselineTreeEquivalent": true,
+  "runs": [
+    {
+      "file": "baseline.json",
+      "actualRoot": "/workspace/scratch/914b19e157a8/Nine-cloud-r05",
+      "head": "f0270fc0ecd4b61c4998b8a474cb1ceb81656bf1",
+      "tree": "1fbd9738aad525d61226080536b3a139b32363ce",
+      "status": "FAIL",
+      "pass": 3,
+      "fail": 3,
+      "sourceStatus": "",
+      "sha256": "4b4ba91e7cfdeb4cf022e372fb5eb094947ebe0d0b3eb71017c65b01718a2ba7"
+    },
+    {
+      "file": "candidate-first.json",
+      "actualRoot": "/workspace/scratch/914b19e157a8/Nine-cloud-r06-memory",
+      "head": "2608cda256b157c54394993561111ce4f9539d3c",
+      "tree": "1fbd9738aad525d61226080536b3a139b32363ce",
+      "status": "PASS",
+      "pass": 6,
+      "fail": 0,
+      "sourceStatus": "M apps/api/src/services/narrative-memory-context.ts\n M packages/domain/src/index.ts\n M packages/domain/src/narrative-scheduler.ts\n M packages/domain/src/provider-narrative.ts\n?? docs/research/transcendence/round-06/\n?? packages/domain/src/memory/narrative-evidence.ts",
+      "sha256": "aba2ac3a0fa4a3a2d76f2ff5346bb0729ab109c78718d7d6ccf88f2c9a3eb766"
+    },
+    {
+      "file": "fixed.json",
+      "actualRoot": "/workspace/scratch/914b19e157a8/Nine-cloud-r06-memory",
+      "head": "713431043915b9c54d27b8612a4e283bac88ccac",
+      "tree": "20e0667e1b0122d5bcaa7ff4efb65c05b4445208",
+      "status": "PASS",
+      "pass": 6,
+      "fail": 0,
+      "sourceStatus": "?? docs/research/transcendence/round-06/evidence/memory/baseline-owned/\n?? docs/research/transcendence/round-06/evidence/memory/baseline.json\n?? docs/research/transcendence/round-06/evidence/memory/candidate-first-owned/\n?? docs/research/transcendence/round-06/evidence/memory/candidate-first.json\n?? docs/research/transcendence/round-06/evidence/memory/fixed-build-unit.log\n?? docs/research/transcendence/round-06/evidence/memory/fixed-owned/\n?? docs/research/transcendence/round-06/evidence/memory/integration-entry-owned/",
+      "sha256": "5b76827a9b86ea155b986155fc8b5902171a96a9d766493054fa5bcac7b5a462"
+    }
+  ],
+  "fixedUnit": {
+    "files": 5,
+    "tests": 32,
+    "status": "PASS",
+    "log": "fixed-build-unit.log"
+  },
+  "integrationEntry": {
+    "files": 2,
+    "vitestTests": 3,
+    "status": "PASS",
+    "log": "integration-entry-owned/probe.log",
+    "overlap": "One test wraps the same six real-PG cases; two are existing atomic transaction regressions."
+  },
+  "sameValueWordingCheck": {
+    "status": "PASS",
+    "tests": 8,
+    "files": 1,
+    "source": "7134310 with pending two-file correction committed as 36fcbb8",
+    "rawLog": "NOT_SAVED",
+    "summary": "domain build and temporal file passed; seven cases overlap previous unit run"
+  },
+  "limitations": [
+    "Authorized real-PG fixture, not pre-existing legal P1 current-state journey.",
+    "No external model or generated prose evaluation.",
+    "No browser run.",
+    "Actual ServerTurnService adapter forwarding is root integration work.",
+    "No production, merge, deployment or approval inheritance."
+  ]
+}

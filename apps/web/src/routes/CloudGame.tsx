@@ -5,7 +5,7 @@ import { EvidenceSchema, ActionIntentSchema, SaveEnvelopeSchema, TurnReceiptSche
 import { CloudHttpError, cloudRequest } from '../cloud-sync';
 import {createExperienceCursor,readExperience,type Experience} from '../experience-client';
 import {IntegratedVisual} from '../tianguang/IntegratedVisual';
-const unifiedExperience=import.meta.env.VITE_R05_EXPERIENCE==='true';
+const unifiedExperience=import.meta.env.VITE_R05_EXPERIENCE==='true'||import.meta.env.VITE_R06_EXPERIENCE==='true';
 import { createIdempotencyKey, readActionDraft, writeActionDraft } from '../storage';
 import { formatReceiptDelta, projectReceiptEvents } from '../receipt-event-view';
 import { GameShell, GameInfoDialog } from '../components/GameShell';

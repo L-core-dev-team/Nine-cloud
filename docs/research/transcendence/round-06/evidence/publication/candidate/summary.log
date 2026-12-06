@@ -1,0 +1,7 @@
+R06_PUBLICATION_INTERLEAVING {"kind":"presentation","publishedBeforeResume":true,"publicationWaitedForReader":false,"readError":null}
+R06_PUBLICATION_INTERLEAVING {"kind":"history","publishedBeforeResume":true,"publicationWaitedForReader":false,"readError":null}
+R06_PUBLICATION_INTERLEAVING {"kind":"story","publishedBeforeResume":true,"publicationWaitedForReader":false,"readError":null}
+R06_PUBLICATION_INTERLEAVING {"kind":"narration-http","publishedBeforeResume":true,"publicationWaitedForReader":false,"readError":null}
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Duration  2.05s (tests 65%, transform 24%, import 11%)

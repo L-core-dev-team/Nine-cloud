@@ -56,16 +56,16 @@ describe.skipIf(!adminUrl)('T1 pending protected patch on an isolated synthetic 
     const intent=(revision=0):ActionIntent=>({kind:'move',actorId:'player',saveId,expectedRevision:revision,idempotencyKey:randomUUID(),payload:{destinationId:'gate'}});
     return {owner,saveId,intent,cookie:'jx_session='+guest.token,token:guest.token};
   }
-  function app(){
+  function app(publications=reads){
     const http=new Hono();
     const auth = { resolveOwnerId: async (request: Request) =>
       (await resolver.resolve(sessionToken(request)))?.ownerId ?? null };
-    mountNarrativePublications(http, auth, reads);
+    mountNarrativePublications(http, auth, publications);
     mountServerTurnRoutes(http, { auth, service });
     return http;
   }
-  async function readThroughNewHost(path:string,cookie:string,injectFailure=false){
-    const server=serve({fetch:app().fetch,hostname:'127.0.0.1',port:0});
+  async function readThroughNewHost(path:string,cookie:string,injectFailure=false,publications=reads){
+    const server=serve({fetch:app(publications).fetch,hostname:'127.0.0.1',port:0});
     let portNo=0;
     try {
       if(!server.listening)await once(server,'listening');
@@ -138,6 +138,151 @@ describe.skipIf(!adminUrl)('T1 pending protected patch on an isolated synthetic 
       expect(access.rows[0]).toEqual({verify:false,write:false});
     }
   });
+
+  it.each(['presentation','history','story','narration-http'] as const)(
+    'R06 %s stays coherent when a real publication races a read',async(kind)=>{
+      const f=await fixture(),intent=await heldTurn(f);
+      const lease=await writes.claim(f.owner,f.saveId,intent.idempotencyKey);
+      if(!lease)throw Error('EXPECTED_LEASE');
+      expect(await reads.presentation(f.owner,f.saveId,intent.idempotencyKey)).toMatchObject({
+        generation:'running',publication:'pending',source:null,
+      });
+      let reached!:()=>void,resume!:()=>void,paused=false,finished=false;
+      const atGeneration=new Promise<void>(ok=>{reached=ok;});
+      const resumed=new Promise<void>(ok=>{resume=ok;});
+      const traced=new Proxy(runtime,{get(target,key){
+        if(key!=='connect')return typeof Reflect.get(target,key)==='function'?Reflect.get(target,key).bind(target):Reflect.get(target,key);
+        return async()=>{
+          const client=await runtime.connect();
+          return new Proxy(client,{get(c,prop){
+            if(prop!=='query')return typeof Reflect.get(c,prop)==='function'?Reflect.get(c,prop).bind(c):Reflect.get(c,prop);
+            return async(sql:string,values?:unknown[])=>{
+              const result=await c.query(sql,values);
+              if(!paused&&(sql.startsWith('SELECT id,state FROM public.narrative_generation_requests')
+                || sql.startsWith('SELECT g.id,g.state,p.id AS publication_id'))&&values?.[0]===f.saveId){
+                // Pause only AFTER PostgreSQL has returned the actual generation row.
+                // Neither the returned row nor the publisher's writes are mocked.
+                expect(result.rows[0]?.state).toBe('running');paused=true;reached();await resumed;
+              }
+              return result;
+            };
+          }});
+        };
+      }});
+      const racing=new NarrativePublicationRepository(traced,limits,options);
+      const path='/api/games/'+f.saveId+'/turns/'+intent.idempotencyKey+'/narration';
+      const reading=(kind==='presentation'?racing.presentation(f.owner,f.saveId,intent.idempotencyKey)
+        :kind==='history'?racing.history(f.owner,f.saveId)
+        :kind==='story'?racing.story(f.owner,f.saveId,1)
+        :readThroughNewHost(path,f.cookie,false,racing))
+        .then(value=>({value,error:undefined}),error=>({value:undefined,error:error as Error}));
+      await Promise.race([atGeneration,reading.then(()=>{throw Error('READ_DID_NOT_REACH_GENERATION_BARRIER');})]);
+      let publication:Awaited<ReturnType<typeof writes.publish>>|undefined;
+      let publishedBeforeResume=false,publicationWaitedForReader=false;
+      const publishing=writes.publish(lease,'a real committed concurrent publication').then(value=>{
+        publication=value;finished=true;return value;
+      },error=>{finished=true;throw error;});
+      try{
+        const workerName=new URL(process.env.T1_WORKER_URL!).username,until=Date.now()+1000;
+        while(!finished&&!publicationWaitedForReader&&Date.now()<until){
+          publicationWaitedForReader=Boolean((await admin.query(
+            "SELECT 1 FROM pg_stat_activity WHERE usename=$1 AND wait_event_type='Lock' AND cardinality(pg_blocking_pids(pid))>0",[workerName]
+          )).rowCount);
+          if(!finished&&!publicationWaitedForReader)await new Promise(ok=>setTimeout(ok,5));
+        }
+        expect(finished||publicationWaitedForReader).toBe(true);
+        publishedBeforeResume=Boolean(publication);
+      }finally{resume();}
+      const observed=await reading;
+      await publishing;
+      console.log('R06_PUBLICATION_INTERLEAVING',JSON.stringify({kind,publishedBeforeResume,publicationWaitedForReader,
+        readError:observed.error?.message??null}));
+      expect(observed.error?.message).toBeUndefined();
+      const value=observed.value as any;
+      if(kind==='story'){
+        expect(value.items).toHaveLength(1);
+        expect([null,'a real committed concurrent publication']).toContain(value.items[0].text);
+        expect(value.items[0].source).toBe(value.items[0].text===null?null:'deterministic');
+      }else if(kind==='narration-http'){
+        expect(value.turnId).toBe(intent.idempotencyKey);
+        expect(['running','received']).toContain(value.status);
+        expect(value.text).toBe(value.status==='running'?undefined:'a real committed concurrent publication');
+      }else{
+        const presentation=kind==='history'?value.items[0]?.presentation:value;
+        expect(['running','published']).toContain(presentation.generation);
+        expect(presentation.publication).toBe(presentation.generation==='running'?'pending':'published');
+        expect(presentation.source?.text??null).toBe(presentation.generation==='running'?null:'a real committed concurrent publication');
+      }
+      expect(publication).toBeDefined();
+      expect(await reads.presentation(f.owner,f.saveId,intent.idempotencyKey)).toMatchObject({
+        generation:'published',publication:'published',source:{text:'a real committed concurrent publication'},
+      });
+      expect(await reads.source(f.owner,f.saveId,publication!.sourceId)).toEqual(publication);
+      expect((await actual.loadSave(f.owner,f.saveId))?.revision).toBe(1);
+      expect((await admin.query('SELECT count(*)::int AS n FROM narrative_publications WHERE save_id=$1',[f.saveId])).rows[0].n).toBe(1);
+    },10000);
+
+  it.each(['delete-first','read-first'] as const)(
+    'R06 preserves lifecycle fencing with %s',async(order)=>{
+      const f=await fixture(),intent=await heldTurn(f);
+      const lease=await writes.claim(f.owner,f.saveId,intent.idempotencyKey);
+      if(!lease)throw Error('EXPECTED_LEASE');
+      await writes.publish(lease,'published before lifecycle overlap');
+      const op=randomUUID(),hash=hashToken(f.token);
+      await admin.query("INSERT INTO account_operations(id,owner_id,session_hash,operation,old_email,phase,expires_at) SELECT $1,id,$2,'delete',email,'ready',now()+interval '5 minutes' FROM auth_accounts WHERE id=$3",[op,hash,f.owner]);
+      let acquired!:()=>void,resume!:()=>void;
+      const atBarrier=new Promise<void>(ok=>{acquired=ok;});
+      const resumed=new Promise<void>(ok=>{resume=ok;});
+      const lifecycle=new AccountLifecycle(runtime,async()=>{},'synthetic-proof-'.repeat(3),'fixture-policy',true,()=>true,undefined,undefined,erasure,
+        async(c,owner)=>{await eraseNarrativeForOwner(c,owner);if(order==='delete-first'){acquired();await resumed;}});
+      const waitForLock=async(name:string)=>{
+        const until=Date.now()+3000;
+        while(Date.now()<until){
+          if((await admin.query("SELECT 1 FROM pg_stat_activity WHERE usename=$1 AND wait_event_type='Lock' AND cardinality(pg_blocking_pids(pid))>0",[name])).rowCount)return;
+          await new Promise(ok=>setTimeout(ok,5));
+        }
+        throw Error('EXPECTED_ACTUAL_LIFECYCLE_LOCK_WAIT');
+      };
+      if(order==='delete-first'){
+        const deletion=lifecycle.complete(f.owner,hash,op,'DELETE_ACCOUNT');
+        await Promise.race([atBarrier,deletion.then(()=>{throw Error('DELETE_BARRIER_NOT_REACHED');})]);
+        const reading=reads.presentation(f.owner,f.saveId,intent.idempotencyKey);
+        try{await waitForLock(new URL(process.env.T1_RUNTIME_URL!).username);}
+        finally{resume();}
+        await deletion;
+        expect(await reading).toBeNull();
+      }else{
+        let paused=false;
+        const traced=new Proxy(runtime,{get(target,key){
+          if(key!=='connect')return typeof Reflect.get(target,key)==='function'?Reflect.get(target,key).bind(target):Reflect.get(target,key);
+          return async()=>{
+            const client=await runtime.connect();
+            return new Proxy(client,{get(c,prop){
+              if(prop!=='query')return typeof Reflect.get(c,prop)==='function'?Reflect.get(c,prop).bind(c):Reflect.get(c,prop);
+              return async(sql:string,values?:unknown[])=>{
+                const result=await c.query(sql,values);
+                if(!paused&&(sql.startsWith('SELECT id,state FROM public.narrative_generation_requests')
+                  ||sql.startsWith('SELECT g.id,g.state,p.id AS publication_id'))&&values?.[0]===f.saveId){
+                  expect(result.rows[0]?.state).toBe('published');paused=true;acquired();await resumed;
+                }
+                return result;
+              };
+            }});
+          };
+        }});
+        const reading=new NarrativePublicationRepository(traced,limits,options).presentation(f.owner,f.saveId,intent.idempotencyKey);
+        await Promise.race([atBarrier,reading.then(()=>{throw Error('READ_BARRIER_NOT_REACHED');})]);
+        const deletion=lifecycle.complete(f.owner,hash,op,'DELETE_ACCOUNT');
+        try{await waitForLock(new URL(process.env.T1_ERASURE_URL!).username);}
+        finally{resume();}
+        expect(await reading).toMatchObject({generation:'published',source:{text:'published before lifecycle overlap'}});
+        await deletion;
+      }
+      expect(await reads.presentation(f.owner,f.saveId,intent.idempotencyKey)).toBeNull();
+      expect(await reads.history(f.owner,f.saveId)).toBeNull();
+      expect((await admin.query('SELECT count(*)::int AS n FROM narrative_publications WHERE save_id=$1',[f.saveId])).rows[0].n).toBe(0);
+      console.log('R06_LIFECYCLE_INTERLEAVING',JSON.stringify({order,realLockWait:true,postDeletionRead:null}));
+    },10000);
 
   it('R05 reads T1 bodies in the game snapshot without locking out publication, then refreshes at the same revision',async()=>{
     const f=await fixture('continue'), intent=await heldTurn(f);

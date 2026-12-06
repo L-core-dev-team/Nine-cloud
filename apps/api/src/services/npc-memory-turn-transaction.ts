@@ -277,6 +277,30 @@ export class PostgresNpcMemoryTurnRepository {
     return { items, nextCursor: hasMore && last ? { eventRevision: last.eventRevision, grantId: last.grantId } : null };
   }
 
+  /** Durable heads for one rules-owned visibility policy, at the loaded save revision.
+   * No journal truncation or later supersession can change this historical query. */
+  async getCurrentObservationHeads(ownerId: string, saveId: string, npcId: string,
+    authorizationPolicyVersion: string, throughRevision: number): Promise<AuthorizedRecallObservation[]> {
+    const owner = normalizeOwnerId(ownerId);
+    if (!isValidId(saveId) || typeof npcId !== 'string' || !npcId.trim() || npcId.length > 200
+      || typeof authorizationPolicyVersion !== 'string' || !authorizationPolicyVersion.trim() || authorizationPolicyVersion.length > 200
+      || !Number.isSafeInteger(throughRevision) || throughRevision < 0) throw new TypeError('Invalid current observation query.');
+    const result = await this.database.query<AuthorizedObservationRow>(
+      `SELECT o.grant_id,o.grant_id_version,o.save_id,o.branch_id,o.npc_id,o.event_id,o.event_revision,o.observed_at_minute,
+       o.channel,o.memory_class,o.authorization_policy_version,o.authorized_fields,o.authorized_facts,o.summary,
+       '[]'::jsonb AS supersessions FROM npc_authorized_observation_outbox o
+       JOIN game_saves s ON s.id=o.save_id
+       WHERE s.id=$1 AND s.owner_id=$2 AND o.npc_id=$3 AND o.branch_id='root'
+         AND o.authorization_policy_version=$4 AND o.memory_class='current-state' AND o.event_revision<=$5
+         AND NOT EXISTS (SELECT 1 FROM cloud_archive_trash t WHERE t.save_id=s.id)
+         AND NOT EXISTS (SELECT 1 FROM npc_memory_observation_supersessions x
+           WHERE x.observation_grant_id=o.grant_id AND x.superseded_at_revision<=$5)
+       ORDER BY o.event_revision DESC,o.grant_id DESC LIMIT 65`,
+      [saveId, owner, npcId, authorizationPolicyVersion, throughRevision]);
+    if (result.rows.length > 64) throw Error('AUTHORIZED_CURRENT_OBSERVATION_LIMIT_EXCEEDED');
+    return result.rows.map(parseAuthorizedObservationRow);
+  }
+
   async commitAcceptedTurn(input: AcceptedTurnCommitInput): Promise<AcceptedTurnCommitResult> {
     const commit = normalizeCommit(input);
     const client = await this.database.connect();
