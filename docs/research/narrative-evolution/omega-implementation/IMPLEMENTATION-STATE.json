@@ -5,8 +5,8 @@
   "providerDispatch": "DISABLED",
   "instructionCommit": "da4fbf9ddeb6feb35870797c4e712aae3d6e3420",
   "baseCommit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
-  "stage": "D0",
-  "status": "BASELINE_VERIFIED",
+  "stage": "D1",
+  "status": "CONTRACT_TESTED",
   "repos": [
     {
       "name": "Nine-cloud",
@@ -24,10 +24,11 @@
       "target": "2d61ba8b90693f45e4def8da0992bd78de5dd56e"
     }
   ],
-  "lastCompletedAction": "PostgreSQL host migrations and 15 baseline tests passed",
-  "nextAction": "D1 strict versioned contract and legacy identity resolution",
+  "lastCompletedAction": "D1 contracts build and two targeted schema/legacy tests pass; consumer integrations pending D6/D7.",
+  "nextAction": "D2 connect complete context and body protocol",
   "tests": [
-    "D0 / VALIDATION.md"
+    "D0 / VALIDATION.md",
+    "D1 contracts build and two targeted schema/legacy tests pass; consumer integrations pending D6/D7."
   ],
   "migrationState": {
     "target": "isolated PostgreSQL 17.11",

@@ -5,3 +5,5 @@ D0 · 76994714fedaaea683fc3ee64c0cb87ad6293983。任务书本机 Git blob 2b1b41
 在独立临时数据库运行仓库 db:migrate 后，从 apps/api 运行 vitest run --no-file-parallelism，显式包含 n3.test、extension-contract.test、n3.integration.test、closeout.integration.test。4 文件 15 项通过，0 跳过。第一次在空库运行时两个 suite 缺 game_saves 表；保留了原日志。运行目录旁 validation/d0-ready-test.txt 为复跑输出，d0-test.txt 为迁移前输出。新增供应商派发 0。
 
 D1–D8 验收矩阵当前为 NOT_RUN。
+
+D1 基线合同解析与非法状态组合，contracts build 与 narrative-omega.test.ts 通过。主仓 v2 处于合同阶段，映界视觉消费与万象生激活消费均待 D7 固定版本验证。旧 reader 保留。

@@ -1,3 +1,5 @@
+export * from "./narrative-omega.js";
+
 /** Player-facing N3 data contract. IDs and revision always refer to a settled turn. */
 export interface NarrativeTurnBinding {
   schemaVersion: 1;
