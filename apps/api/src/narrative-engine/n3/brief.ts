@@ -10,6 +10,8 @@ import {
   type Obligation, type RenderAnchor, type SceneBrief, type SceneDirection, type StoryOpportunity,
 } from './types.js';
 
+import { compileFactBundles } from './context.js';
+
 const pack = new Map<string, Readonly<Record<string, unknown>>>(PROLOGUE_V1_CONTENT_PACK.entries.map(entry => [entry.id, entry.content]));
 
 export type TurnInput = { before: SaveEnvelope; after: SaveEnvelope; receipt: TurnReceipt; requested: boolean; playerExpression?: string; watch?: import('./watch-rule.js').WatchObservation };
@@ -155,7 +157,7 @@ export function compileScene(input: TurnInput, history: SceneHistory, policy: Na
     && view.knownAtRevision <= binding.afterRevision && view.validFrom <= setting.gameMinute
     && (view.validUntil === null || view.validUntil > setting.gameMinute)).map(view => {
       const shared = sharedEpisodes.get(view.sourceRef);
-      return speaking && actors.length === 1 && view.mode === 'knows' && shared
+      return protocol !== 'plain-text-v2' && speaking && actors.length === 1 && view.mode === 'knows' && shared
         ? { ...view, visibility: 'shared' as const, summary: shared } : view;
     });
   const obligations = [...history.obligations];
@@ -198,7 +200,7 @@ export function compileScene(input: TurnInput, history: SceneHistory, policy: Na
     const recent = newFacts.npcInteractionLog.filter(event => event.npcId === 'npc_cenjiu').at(-1);
     const uncleared = newFacts.obstacleState === 'blocked';
     characters.push({
-      actorId: 'npc_cenjiu', name: '岑九', stableCharacterRefs: ['芦花渡摆渡人，工钱按趟算。'],
+      actorId: 'npc_cenjiu', name: '岑九', stableCharacterRefs: protocol === 'plain-text-v2' ? [String(pack.get('npc_cenjiu')!.identity)] : ['芦花渡摆渡人，工钱按趟算。'],
       currentGoalRefs: uncleared ? ['过渡的生计受阻'] : ['维持渡口的日常生计'],
       tensionRefs: uncleared ? ['渡口堵着，摆渡工钱随趟数停了下来。'] : [],
       relationshipRefs: recent ? [policy.hardened && recent.outcome === 'refuse' ? '此前的交谈以拒绝告终。' : '曾有过交谈。'] : [],
@@ -242,11 +244,12 @@ export function compileScene(input: TurnInput, history: SceneHistory, policy: Na
     visibleAnchors: bell ? [...setting.visibleAnchors,bell] : setting.visibleAnchors, actionResults: projected.settlements.filter(row => row.kind !== "UNMAPPED" && row.materiality !== "silent").map(row => row.kind + ":" + row.outcome),
     gameMinute: setting.gameMinute, validThroughRevision: binding.afterRevision };
   return {
+    ...(protocol === 'plain-text-v2' ? { factBundles: compileFactBundles({facts,binding,characters,setting}) } : {}),
     binding, viewpoint: 'player', setting, facts, characters, visibleActorIds: visibleActors, knowledge,
     ...(policy.hardened ? { baseHistory } : {}),
     ...(bell && input.watch ? { visibleRuleEvent: { text: bell, sourceRef: input.watch.sourceRef } } : {}),
     ...(policy.hardened && input.playerExpression ? { playerExpression: input.playerExpression } : {}),
-    obligations, opportunities, continuity, anchors, direction: policy.director ? directScene({
+    obligations, opportunities, continuity, anchors, direction: policy.director && (protocol !== 'plain-text-v2' || functions.some(kind => kind === 'relation' || kind === 'cultivation')) ? directScene({
       setting, facts, characters, continuity, turnFunctions: functions,
     }, policy.hardened) : null,
     promptBudget, feedback, disposition, visual, turnFunctions: functions,
@@ -257,7 +260,7 @@ export function compileScene(input: TurnInput, history: SceneHistory, policy: Na
 export function episodesFrom(brief: SceneBrief, artifact?: NarrativeArtifact): Episode[] {
   const shared = { placeId: brief.setting.placeId, revision: brief.binding.afterRevision,
     gameMinute: brief.setting.gameMinute, actorIds: brief.visibleActorIds };
-  if (artifact && brief.binding.narrativePolicyVersion.startsWith('n3-h-')) {
+  if (artifact && (brief.factBundles || brief.binding.narrativePolicyVersion.startsWith('n3-h-'))) {
     // Record that an expression was delivered. Never feed the writer's invention into later factual memory.
     if (artifact.deliveryKind !== 'LITERARY' || !artifact.renderedHash) return [];
     const quote = brief.anchors.find(row => row.allowedFrame === 'authorized_utterance' && row.speakerId &&

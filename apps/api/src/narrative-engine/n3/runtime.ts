@@ -64,7 +64,7 @@ export class NarrativeN3Worker {
 export const fixtureProvider: DraftProvider = async request => {
   const scene = JSON.parse(request.data) as { 引用: { 标记: string; 必需: boolean }[] };
   const lines = ['【离线叙事夹具】这段文字用于验证回合交付。'];
-  lines.push(...scene.引用.filter(row => row.必需).map(row => row.标记));
+  lines.push(...(scene.引用 ?? []).filter(row => row.必需).map(row => row.标记));
   const prose = lines.join('\n\n');
   const content = request.protocol === 'json-prose-v1' ? JSON.stringify({ prose }) : prose;
   return { content, finish: 'stop', raw: { fixture: true, content }, source: 'offline-fixture' };
@@ -81,6 +81,7 @@ export function offlinePolicy(env: NodeJS.ProcessEnv, hostname: string, database
       env.SUPABASE_AUTH_ENABLED === 'true' || env.AUTH_MAIL_PREFLIGHT === 'true') {
     throw Error('N3_ISOLATED_HOST_REQUIRED');
   }
+  if (route === 'fixture-omega') return {...n3Policy,hardened:true};
   if (route === 'simulated-n3h' || route === 'simulated-n1r') return {
     ...(route === 'simulated-n3h' ? n3Policy : n1rPolicy), hardened: true,
   };
@@ -102,6 +103,10 @@ export async function installOfflineSchema(pool: Pool, namespace = 'narrative_n3
 }
 
 export function offlineProtocol(env: NodeJS.ProcessEnv): DraftProtocol {
+  if (env.JIUXIAO_NARRATIVE_N3 === 'fixture-omega') {
+    if (env.JIUXIAO_N3_DRAFT_PROTOCOL && env.JIUXIAO_N3_DRAFT_PROTOCOL !== 'plain-text-v2') throw Error('N3_UNAPPROVED_PROTOCOL');
+    return 'plain-text-v2';
+  }
   const value = env.JIUXIAO_N3_DRAFT_PROTOCOL ?? (env.JIUXIAO_NARRATIVE_N3?.startsWith('simulated-') ? 'plain-text-v1' : 'json-prose-v1');
   if (value !== 'json-prose-v1' && value !== 'plain-text-v1') throw Error('N3_UNAPPROVED_PROTOCOL');
   return value;

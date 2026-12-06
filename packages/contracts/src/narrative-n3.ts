@@ -63,7 +63,7 @@ export interface NarrativeArtifact {
   deliveryKind: 'LITERARY' | 'FACTUAL_FALLBACK' | 'NO_NARRATIVE_REQUIRED' | 'WITHHELD';
   diagnostics: readonly { code: string; severity: 'hard' | 'soft' | 'unknown' }[];
   providerEvidenceRef?: string;
-  normalization?: { rawContentHash: string; normalizedProseHash: string; changed: boolean; method: 'trim' | 'json-prose-and-trim' };
+  normalization?: { rawContentHash: string; normalizedProseHash: string; changed: boolean; method: 'trim' | 'json-prose-and-trim' | 'identity' };
   source: 'offline-fixture' | 'simulated-provider' | 'official-provider' | 'authoritative-feedback';
 }
 

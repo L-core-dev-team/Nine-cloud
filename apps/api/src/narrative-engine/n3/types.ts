@@ -6,7 +6,7 @@ export type {
   NarrativeSettlement, NarrativeTurnBinding, ResourceSettlement, VisualSceneIntent,
 } from '../../../../../packages/contracts/dist/narrative-n3.js';
 
-export type DraftProtocol = 'json-prose-v1' | 'plain-text-v1';
+export type DraftProtocol = 'json-prose-v1' | 'plain-text-v1' | 'plain-text-v2';
 export type SceneKind = 'commerce' | 'battle' | 'ritual' | 'ferry' | 'road' | 'unknown';
 export type FunctionKind = 'crisis' | 'transaction' | 'discovery' | 'relation' | 'cultivation' | 'travel' | 'reward' | 'recollection' | 'still';
 export type KnowledgeMode = 'knows' | 'believes' | 'suspects' | 'does_not_know' | 'unknown';
@@ -98,6 +98,7 @@ export interface SceneBrief {
   binding: NarrativeTurnBinding;
   viewpoint: 'player';
   playerExpression?: string;
+  factBundles?: readonly import("../../../../../packages/contracts/dist/narrative-omega.js").FactBundle[];
   baseHistory?: readonly Episode[];
   visibleRuleEvent?: { text: string; sourceRef: string };
   setting: { placeId: string; placeLabel: string; kind: SceneKind; gameMinute: number; visibleAnchors: readonly string[] };
@@ -136,6 +137,6 @@ export const n1rPolicy: NarrativePolicy = Object.freeze({
 export const visibilityVersion = 'p1-n3-author-view-v1';
 export const promptBudget = Object.freeze({ inputTokenUpper: 8192, outputTokenLimit: 2048 });
 export function policyVersion(policy: NarrativePolicy, protocol: DraftProtocol): string {
-  const version = policy.hardened ? 'n3-h-v1' : 'n3-policy-v2';
+  const version = protocol === 'plain-text-v2' ? 'omega-policy-v1' : policy.hardened ? 'n3-h-v1' : 'n3-policy-v2';
   return `${version}/${policy.id}/${[policy.characters, policy.opportunities, policy.director, policy.enhancedRecall].map(Number).join('')}/${protocol}`;
 }

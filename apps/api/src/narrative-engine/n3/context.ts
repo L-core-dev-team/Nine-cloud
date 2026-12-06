@@ -1,0 +1,82 @@
+import { FactBundleSchema, type FactBundle } from '../../../../../packages/contracts/dist/narrative-omega.js';
+import { PROLOGUE_V1_CONTENT_PACK } from '@jiuxiao/content/p1-review-candidate';
+import { hashData } from './settlement.js';
+import type { SceneBrief } from './types.js';
+
+export function gameClock(minute: number) {
+  if (!Number.isSafeInteger(minute) || minute < 0) throw Error('INVALID_GAME_MINUTE');
+  const dayMinute = minute % 1440;
+  const localTime = [Math.floor(dayMinute / 60), dayMinute % 60].map(n => String(n).padStart(2,'0')).join(':');
+  return {gameMinute:minute, localTime};
+}
+
+export function compileFactBundles(brief: Pick<SceneBrief,'facts'|'binding'|'characters'|'setting'>): FactBundle[] {
+  const {binding,facts} = brief;
+  const current = {frame:'current' as const,eventMinute:facts.gameMinute,learnedMinute:facts.gameMinute,
+    validFrom:facts.gameMinute,validUntil:null,dependsOn:[]};
+  const eventSource = (eventId:string) => ({kind:'event' as const,eventId,receiptDigest:binding.receiptId,afterRevision:binding.afterRevision});
+  const rows:FactBundle[] = facts.settlementTrace.filter(r => r.materiality !== 'silent' || facts.resources.some(resource => resource.settlementId === r.settlementId)).map(r => ({
+    ...current,id:r.settlementId,subjectIds:[r.actorId ?? brief.setting.placeId,...r.targetIds],predicate:'action.result',
+    value:{description:r.authorizedDescription,outcome:r.outcome,volition:r.volition},source:[eventSource(r.eventRef)],
+  }));
+  for (const resource of facts.resources) {
+    const settlement = facts.settlementTrace.find(r => r.settlementId === resource.settlementId);
+    if (!settlement) throw Error('MISSING_RESOURCE_EVENT');
+    rows.push({...current,id:resource.settlementId+':'+resource.resourceId,subjectIds:[resource.holderId],
+      predicate:'resource.change',value:{holderId:resource.holderId,resourceId:resource.resourceId,unit:resource.unit,
+        before:resource.before,after:resource.after,delta:resource.delta},source:[eventSource(settlement.eventRef)],
+      dependsOn:[settlement.settlementId]});
+  }
+  for (const person of brief.characters) {
+    if (person.actorId !== 'npc_cenjiu') continue;
+    const entry = PROLOGUE_V1_CONTENT_PACK.entries.find(row => row.id === person.actorId);
+    if (!entry || !('identity' in entry.content) || entry.content.identity !== '芦花渡摆渡人，工钱按趟算，一天一趟。') throw Error('UNREGISTERED_COMPENSATION_TERMS');
+    rows.push({...current,id:'cenjiu.compensation',subjectIds:[person.actorId],predicate:'work.compensation',
+      value:{unit:'trip',dailyTrips:1,condition:'按趟算'},source:[{kind:'content',entryId:entry.id,artifactHash:hashData(entry),fieldPath:'content.identity'}]});
+  }
+  return rows.map(row => FactBundleSchema.parse(row));
+}
+
+export function meaningClosure(rows: readonly FactBundle[], required: readonly string[]) {
+  const byId = new Map(rows.map(row => [row.id,row]));
+  if (byId.size !== rows.length) throw Error('DUPLICATE_FACT_ID');
+  const ordered = new Map<string,FactBundle>();
+  const path = new Set<string>();
+  function visit(id:string) {
+    if (ordered.has(id)) return;
+    const row = byId.get(id);
+    if (!row || path.has(id)) throw Error('INCOMPLETE_FACT_CLOSURE');
+    path.add(id);
+    row.dependsOn.forEach(visit);
+    path.delete(id);
+    ordered.set(id,row);
+  }
+  required.forEach(visit);
+  return [...ordered.values()];
+}
+
+export function compileAuthorView(brief:SceneBrief) {
+  const bundles = brief.factBundles;
+  if (!bundles) throw Error('OMEGA_FACTS_UNAVAILABLE');
+  const selected = meaningClosure(bundles,bundles.map(row=>row.id));
+  const clock = gameClock(brief.setting.gameMinute);
+  const mandatory = {
+    当前行动:brief.playerExpression,当轮变化:selected.filter(row=>row.predicate==='action.result').map(row=>row.value),
+    时间:clock.localTime,地点:brief.setting.placeLabel,当场所见:brief.visibleRuleEvent?.text,
+    在场人物:brief.characters.map(row=>({姓名:row.name,身份:row.stableCharacterRefs,此刻的关切:row.currentGoalRefs})),
+    规则变化:selected.filter(row=>row.predicate==='resource.change').map(row=>row.value),
+    人物可用见闻:brief.knowledge.filter(view=>view.visibility==='shared' && view.summary).map(view=>({
+      人物:view.holderId,框架:view.mode,内容:view.summary,获知修订:view.knownAtRevision,
+    })),
+    待履行:brief.obligations.filter(row=>row.state==='OPEN' && (!row.placeId || row.placeId===brief.setting.placeId)).map(row=>row.label),
+    已获准的人物说法:brief.anchors.filter(a=>a.allowedFrame==='authorized_utterance').map(a=>({说话人:a.speakerId,可用原话:a.renderedText})),
+  };
+  const optional:unknown[] = [];
+  for (const ep of brief.continuity) {
+    if (ep.kind==='K1') optional.push({玩家先前经历:ep.text,当时:gameClock(ep.gameMinute).localTime,游戏分钟:ep.gameMinute});
+    else if (ep.authorizedEcho) optional.push({往日表达:ep.authorizedEcho.quote,说话人:ep.authorizedEcho.actor});
+  }
+  if (brief.direction?.craftCue) optional.push({可取写法:brief.direction.craftCue});
+  return {mandatory,optional};
+}
+

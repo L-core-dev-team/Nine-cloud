@@ -5,8 +5,8 @@
   "providerDispatch": "DISABLED",
   "instructionCommit": "da4fbf9ddeb6feb35870797c4e712aae3d6e3420",
   "baseCommit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
-  "stage": "D1",
-  "status": "CONTRACT_TESTED",
+  "stage": "D2",
+  "status": "CORE_PATH_VERIFIED",
   "repos": [
     {
       "name": "Nine-cloud",
@@ -24,11 +24,12 @@
       "target": "2d61ba8b90693f45e4def8da0992bd78de5dd56e"
     }
   ],
-  "lastCompletedAction": "D1 contracts build and two targeted schema/legacy tests pass; consumer integrations pending D6/D7.",
-  "nextAction": "D2 connect complete context and body protocol",
+  "lastCompletedAction": "候选 API build 通过，D2 定向及真实 PG 宿主测试 6/6，冻结 P1 语义校验通过，离线正文逐字发布到卷宗。",
+  "nextAction": "D3 revision-bounded history and publication continuity; full cross-product presentation pending D6/D7.",
   "tests": [
     "D0 / VALIDATION.md",
-    "D1 contracts build and two targeted schema/legacy tests pass; consumer integrations pending D6/D7."
+    "D1 contracts build and two targeted schema/legacy tests pass; consumer integrations pending D6/D7.",
+    "候选 API build 通过，D2 定向及真实 PG 宿主测试 6/6，冻结 P1 语义校验通过，离线正文逐字发布到卷宗。"
   ],
   "migrationState": {
     "target": "isolated PostgreSQL 17.11",

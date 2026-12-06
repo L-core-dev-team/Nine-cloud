@@ -8,4 +8,3 @@ export * from './legacy-save.js';
 export * from './turn.js';
 export * from './state-delta.js';
 export * from './prologue.js';
-export * from './narrative-omega.js';

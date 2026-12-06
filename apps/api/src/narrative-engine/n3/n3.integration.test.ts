@@ -63,6 +63,30 @@ spec('N3 actual P1 rules, PostgreSQL and asynchronous presentation', () => {
     return data.save;
   }
 
+  it('Omega preserves the complete person and original author bytes through publication and archive', async () => {
+    const save = await create();
+    const repo = new NarrativeN3Repository(pool, {...n3Policy,hardened:true}, 'plain-text-v2');
+    const candidate = createN3TurnHost(pool,runtime.rules,repo);
+    const receipt = await execute(candidate.service,{...action(save.saveId,save.revision,text('对岑九说：这石头怎么办')),actorId:save.state.playerId});
+    const target = {save:save.saveId,turn:receipt.idempotencyKey};
+    const original = '  潮水落了。\r\n潮水落了。\n';
+    let calls = 0;
+    const worker = new NarrativeN3Worker(repo,async request => {
+      calls++;
+      expect(request.data).toContain('一天一趟');
+      expect(request.data).not.toContain('可信回执');
+      expect(request.protocol).toBe('plain-text-v2');
+      return {source:'offline-fixture',raw:{fixture:true},content:original,finish:'stop'};
+    });
+    await worker.drain(2,target);
+    expect(calls).toBe(1);
+    const view = await repo.read(owner,target.save,target.turn);
+    expect(view?.state).toBe('PUBLISHED');
+    expect(view?.artifact?.renderedProse).toBe(original);
+    expect(view?.artifact?.normalization?.method).toBe('identity');
+    expect((await repo.archive(owner,target.save,100))?.[0]?.artifact?.renderedProse).toBe(original);
+  });
+
   it('T01–T05/T09–T11/T15/T17/T18 captures real product story requests and compares N1-R with N3 on identical inputs', async () => {
     const start = await create();
     const native = createPostgresServerTurnRepository(pool, true);

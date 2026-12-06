@@ -2,8 +2,8 @@ import type { ExchangeReply } from './transport.js';
 import { DraftError, type DraftProvider, type DraftProtocol, type ProviderEvidence } from './draft.js';
 
 export type WireProfile =
-  | { kind: 'responses'; requestedModel: string; servedModels: readonly string[]; format: 'schema' | 'plain-text'; serviceTier?: 'default' }
-  | { kind: 'chat'; requestedModel: string; servedModels: readonly string[]; format: 'json-object' | 'plain-text'; temperature: number };
+  | { kind: 'responses'; requestedModel: string; servedModels: readonly string[]; format: 'schema' | 'plain-text' | 'plain-text-v2'; serviceTier?: 'default' }
+  | { kind: 'chat'; requestedModel: string; servedModels: readonly string[]; format: 'json-object' | 'plain-text' | 'plain-text-v2'; temperature: number };
 type Envelope = Record<string, unknown>;
 type Exchange = (wire: Envelope, signal: AbortSignal, attemptId?: string) => Promise<unknown>;
 
@@ -16,10 +16,10 @@ const proseSchema = {
 };
 
 export function makeWireRequest(profile: WireProfile, request: Parameters<DraftProvider>[0]): Envelope {
-  const protocol: DraftProtocol = profile.format === 'plain-text' ? 'plain-text-v1' : 'json-prose-v1';
+  const protocol: DraftProtocol = profile.format === 'plain-text-v2' ? 'plain-text-v2' : profile.format === 'plain-text' ? 'plain-text-v1' : 'json-prose-v1';
   if (request.protocol !== protocol) throw new DraftError('DRAFT_PROTOCOL_DRIFT');
   const messages = [{ role: 'system', content: request.system }, { role: 'user', content: request.data }];
-  const structured = profile.format !== 'plain-text';
+  const structured = protocol === 'json-prose-v1';
   return profile.kind === 'responses' ? {
     model: profile.requestedModel, input: messages, reasoning: { effort: 'none' },
     ...(profile.serviceTier ? { service_tier: profile.serviceTier } : {}),

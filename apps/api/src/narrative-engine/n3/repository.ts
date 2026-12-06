@@ -319,7 +319,7 @@ export class NarrativeN3Repository {
             row.brief_sha !== hashData(brief) || row.request.protocol !== this.protocol ||
             hashData(brief.binding) !== hashData(row.binding) || row.policy !== brief.binding.narrativePolicyVersion) throw new DraftError('EVIDENCE_OR_BINDING_DRIFT');
         draft = parseDraft(row.evidence, row.request.protocol);
-        artifact = finalizeArtifact(brief, { deliveryKind: 'LITERARY', draft, rendered: renderDraft(draft, brief.anchors),
+        artifact = finalizeArtifact(brief, { deliveryKind: 'LITERARY', draft, rendered: renderDraft(draft, brief.anchors, row.request.protocol),
           evidence: row.response_sha, response: row.evidence });
       } catch (error) {
         artifact = finalizeArtifact(brief, { deliveryKind: 'FACTUAL_FALLBACK',

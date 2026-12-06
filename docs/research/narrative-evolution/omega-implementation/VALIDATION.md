@@ -7,3 +7,5 @@ D0 · 76994714fedaaea683fc3ee64c0cb87ad6293983。任务书本机 Git blob 2b1b41
 D1–D8 验收矩阵当前为 NOT_RUN。
 
 D1 基线合同解析与非法状态组合，contracts build 与 narrative-omega.test.ts 通过。主仓 v2 处于合同阶段，映界视觉消费与万象生激活消费均待 D7 固定版本验证。旧 reader 保留。
+
+D2 · 候选 API build 通过，D2 定向及真实 PG 宿主测试 6/6，冻结 P1 语义校验通过，离线正文逐字发布到卷宗。 C/P 余项待集成验证，保留门禁。

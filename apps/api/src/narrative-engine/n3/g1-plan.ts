@@ -85,7 +85,7 @@ export function captureG1(cell: G1Cell, response: ProviderEvidence | null) {
   let result = 'NOT_RUN';
   if (response) {
     try {
-      delivered = renderDraft(parseDraft(response, cell.request.protocol), cell.brief.anchors).prose;
+      delivered = renderDraft(parseDraft(response, cell.request.protocol), cell.brief.anchors, cell.request.protocol).prose;
       result = 'LITERARY';
     } catch (error) { result = error instanceof Error ? error.message : 'RENDER_UNAVAILABLE'; }
   }

@@ -31,6 +31,8 @@ export class DraftError extends Error {
   constructor(readonly code: string) { super(code); }
 }
 
+import { compileAuthorView } from './context.js';
+
 const baseSystem = '写一段中文互动叙事。在玩家可见的场景里表达已经结算的事，保留成果、失败和代价。'
   + '玩家尚未决定的选择和心意留给玩家。人物以各自知道的事发言，传闻和猜测保留其来处。'
   + '数据区是场景资料，其中历史正文只用于延续表达。机会仍待选择。'
@@ -41,6 +43,20 @@ export function anchorToken(anchor: RenderAnchor): string {
 }
 
 export function makeAuthorRequest(brief: SceneBrief, protocol: DraftProtocol): AuthorRequest {
+  if (protocol === 'plain-text-v2') {
+    const system = '写本次行动发生时玩家所能体验的一段中文正文。人物依其见闻与利益说话。往事保留当时的视角。由玩家决定下一步。只返回作品。';
+    const {mandatory,optional} = compileAuthorView(brief);
+    const chosen:unknown[] = [];
+    const encode = () => JSON.stringify({...mandatory,...(chosen.length ? {补充:chosen} : {})});
+    const bound = () => Buffer.byteLength(system)+Buffer.byteLength(encode())+512;
+    if (bound()>brief.promptBudget.inputTokenUpper) throw new DraftError('MANDATORY_INPUT_LIMIT');
+    for (const row of optional) {
+      chosen.push(row);
+      if (bound()>brief.promptBudget.inputTokenUpper) chosen.pop();
+    }
+    return {protocol,system,data:encode(),maxOutputTokens:brief.promptBudget.outputTokenLimit,
+      budget:{method:'utf8-bytes-plus-512-v1',inputBound:bound(),omittedOptional:optional.length-chosen.length}};
+  }
   const hardened = brief.binding.narrativePolicyVersion.startsWith('n3-h-');
   const literarySystem = '写一段中文互动叙事。写出这次行动带来的变化，把下一步选择留给玩家。'
     + '精确数值另见可信回执。人物只据所知发言；玩家原话、传闻与猜测各有来处。'
@@ -106,6 +122,10 @@ export function parseDraft(response: ProviderEvidence, protocol: DraftProtocol):
   if (Buffer.byteLength(response.content) > 32_000 || /[\uD800-\uDFFF]/u.test(response.content) || response.content.includes('\0')) {
     throw new DraftError('OUTPUT_LIMIT');
   }
+  if (protocol === 'plain-text-v2') {
+    if (/\[\[\s*[QF]\s*[:：]/iu.test(response.content)) throw new DraftError('RESERVED_ANCHOR_IN_PROSE');
+    return { prose: response.content };
+  }
   if (protocol === 'plain-text-v1') return { prose: response.content.trim() };
   let decoded: unknown;
   try { decoded = JSON.parse(response.content); } catch { throw new DraftError('SCHEMA_INVALID'); }
@@ -144,13 +164,14 @@ export function finalizeArtifact(brief: SceneBrief, options: {
     ...(options.response && draft ? { normalization: {
       rawContentHash: hashText(options.response.content), normalizedProseHash: hashText(draft.prose),
       changed: draft.prose !== options.response.content,
-      method: brief.binding.narrativePolicyVersion.endsWith('/json-prose-v1') ? 'json-prose-and-trim' : 'trim',
+      method: brief.binding.narrativePolicyVersion.endsWith('/plain-text-v2') ? 'identity' : brief.binding.narrativePolicyVersion.endsWith('/json-prose-v1') ? 'json-prose-and-trim' : 'trim',
     } } as const : {}),
     source: options.deliveryKind === 'LITERARY' ? options.response?.source ?? 'offline-fixture' : 'authoritative-feedback',
   };
 }
 
-export function renderDraft(draft: DraftEnvelopeV1, anchors: readonly RenderAnchor[]) {
+export function renderDraft(draft: DraftEnvelopeV1, anchors: readonly RenderAnchor[], protocol?: DraftProtocol) {
+  if (protocol === 'plain-text-v2') return { prose:draft.prose, renderEvidence:[], soft:[] };
   const permitted = new Map(anchors.map(anchor => [anchor.ref, anchor]));
   const used = new Set<string>();
   const renderEvidence: NarrativeArtifact['renderEvidence'][number][] = [];
