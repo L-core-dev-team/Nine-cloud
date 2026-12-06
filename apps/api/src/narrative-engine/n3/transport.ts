@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { hashData } from './settlement.js';
 import type { WireProfile } from './provider-wire.js';
 
@@ -13,6 +13,10 @@ export interface ExchangeReply {
   source: 'official-provider' | 'simulated-provider';
   trace: TransportTrace;
   body: string;
+  capture?: {
+    receivedBytes: number; prefixBytes:number; prefixSha256:string | null; prefixBase64:string | null;
+    complete:boolean; decoding:'utf8' | 'invalid' | 'unavailable'; redacted:boolean;
+  };
 }
 
 export function safeCause(error: unknown): string {
@@ -36,7 +40,12 @@ export function httpExchange(profile: WireProfile, connection:
     const headers: Record<string,string> = { 'Content-Type': 'application/json' };
     if (profile.kind === 'responses') headers['X-Client-Request-Id'] = attemptId;
     let body = '';
-    let bodyBytes = 0;
+    const limit = 4 * 1024 * 1024;
+    const chunks:Buffer[] = [];
+    let receivedBytes = 0;
+    let prefixBytes = 0;
+    let complete = false;
+    let decoding: 'utf8' | 'invalid' | 'unavailable' = 'unavailable';
     try {
       if (connection.kind === 'official') {
         const secret = connection.credential();
@@ -51,32 +60,46 @@ export function httpExchange(profile: WireProfile, connection:
       trace.serverId = serverId && /^[a-zA-Z0-9:_-]{1,160}$/.test(serverId) ? serverId : null;
       const reader = response.body?.getReader();
       if (reader) {
-        const decoder = new TextDecoder();
         try {
           while (true) {
             const part = await reader.read();
-            if (part.done) break;
-            bodyBytes += part.value.byteLength;
-            if (bodyBytes > 4 * 1024 * 1024) {
+            if (part.done) { complete = true; break; }
+            receivedBytes += part.value.byteLength;
+            const prefix = part.value.subarray(0,limit-prefixBytes);
+            if (prefix.length) chunks.push(Buffer.from(prefix));
+            prefixBytes += prefix.length;
+            if (receivedBytes > limit) {
               trace.problem = 'RESPONSE_SIZE_LIMIT';
               await reader.cancel();
               break;
             }
-            body += decoder.decode(part.value, { stream:true });
           }
-          body += decoder.decode();
-        } catch (error) { trace.problem = safeCause(error); if (trace.problem === 'TRANSPORT_UNKNOWN') trace.problem = 'RESPONSE_INCOMPLETE'; }
+        } catch (error) { trace.problem ??= safeCause(error); if (trace.problem === 'TRANSPORT_UNKNOWN') trace.problem = 'RESPONSE_INCOMPLETE'; }
         finally { reader.releaseLock(); }
-      }
-      if (headers.Authorization && (body.includes(headers.Authorization.slice(7)) || trace.serverId?.includes(headers.Authorization.slice(7)))) {
+      } else { complete = true; }
+      const bytes = Buffer.concat(chunks,prefixBytes);
+      try {
+        body = new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(bytes);
+        decoding = 'utf8';
+      } catch { decoding = 'invalid'; trace.problem ??= 'INVALID_UTF8'; }
+      // Only a complete, checked payload is eligible for private raw-byte retention on a credentialed connection.
+      const secret = headers.Authorization?.slice(7);
+      if (secret && (!complete || bytes.includes(Buffer.from(secret)) || trace.serverId?.includes(secret))) {
         trace.serverId = null;
         body = ''; trace.problem = 'CREDENTIAL_REFLECTION';
-      } else if (!response.ok) trace.problem = response.status === 429 ? 'RATE_LIMIT' : 'HTTP_ERROR';
+      } else if (!response.ok && !trace.problem) trace.problem = response.status === 429 ? 'RATE_LIMIT' : 'HTTP_ERROR';
     } catch (error) {
       trace.problem = safeCause(error);
       if (trace.headersAt && trace.problem === 'TRANSPORT_UNKNOWN') trace.problem = 'RESPONSE_INCOMPLETE';
     }
     trace.completedAt = new Date().toISOString();
-    return { transportVersion: 1, source: connection.kind === 'official' ? 'official-provider' : 'simulated-provider', trace, body };
+    const redacted = trace.problem === 'CREDENTIAL_REFLECTION';
+    const bytes = Buffer.concat(chunks,prefixBytes);
+    // PostgreSQL jsonb cannot represent an embedded NUL. The byte evidence still preserves this malformed envelope.
+    if (body.includes('\0')) { body = ''; trace.problem ??= 'INVALID_ENVELOPE'; }
+    const capture = {receivedBytes,prefixBytes:redacted ? 0 : prefixBytes,complete,decoding,redacted,
+      prefixSha256:redacted ? null : createHash('sha256').update(bytes).digest('hex'),
+      prefixBase64:redacted ? null : bytes.toString('base64')};
+    return { transportVersion: 1, capture, source: connection.kind === 'official' ? 'official-provider' : 'simulated-provider', trace, body };
   };
 }

@@ -1,3 +1,4 @@
+import { httpExchange } from './transport.js';
 import { expect, it } from 'vitest';
 import { gameClock, meaningClosure } from './context.js';
 import { parseDraft, renderDraft, type AuthorRequest } from './draft.js';
@@ -22,4 +23,16 @@ it('rejects mismatched wire protocols before either provider exchange',()=>{
     expect(wire).not.toHaveProperty('text');
     expect(()=>makeWireRequest({...profile,format:'plain-text'},request)).toThrow('DRAFT_PROTOCOL_DRIFT');
   }
+});
+
+it('retains bounded original bytes and rejects invalid UTF-8 without substituting prose',async()=>{
+  const profile={kind:'chat',format:'plain-text-v2',servedModels:['sim'],requestedModel:'sim',temperature:1} as const;
+  const exchange=(bytes:Uint8Array<ArrayBuffer>)=>httpExchange(profile,{kind:'simulated',fetch:async()=>new Response(bytes)});
+  const bad=await exchange(Uint8Array.of(0xc0,0xaf))({},new AbortController().signal);
+  expect(bad.trace.problem).toBe('INVALID_UTF8');
+  expect(bad.body).toBe('');
+  expect(bad.capture).toMatchObject({complete:true,decoding:'invalid',prefixBase64:'wK8=',receivedBytes:2});
+  const limited=await exchange(new Uint8Array(4*1024*1024+1))({},new AbortController().signal);
+  expect(limited.trace.problem).toBe('RESPONSE_SIZE_LIMIT');
+  expect(limited.capture).toMatchObject({complete:false,receivedBytes:4194305,prefixBytes:4194304});
 });

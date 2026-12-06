@@ -6,6 +6,19 @@ import { DraftError, type DraftProvider, type DraftProtocol } from './draft.js';
 import { narrativeSpace, NarrativeN3Repository, type JobTarget } from './repository.js';
 import { n1rPolicy, n3Policy, type NarrativePolicy } from './types.js';
 
+type SettleCapture = (attempt: string, response: Awaited<ReturnType<DraftProvider>>) => Promise<string>;
+
+/** A settlement implementation must be idempotent for the exact attempt and usage payload. */
+export async function recoverCapturedAttempt(repository: NarrativeN3Repository, settle?: SettleCapture, target?: JobTarget) {
+  const captured = await repository.pendingCapture(target);
+  if (!captured) return false;
+  if (!settle) throw Error('CAPTURE_SETTLEMENT_REQUIRED');
+  const receipt = await settle(captured.attempt,captured.response);
+  await repository.acknowledgeSettlement(captured.attempt,receipt);
+  await repository.finishOne(captured.target);
+  return true;
+}
+
 export class NarrativeN3Worker {
   constructor(private readonly repository: NarrativeN3Repository, private readonly provider: DraftProvider,
     private readonly timeoutMs = 15_000,
@@ -15,6 +28,7 @@ export class NarrativeN3Worker {
   async drain(limit = 8, target?: JobTarget): Promise<number> {
     let processed = 0;
     for (; processed < limit; processed++) {
+      if (await recoverCapturedAttempt(this.repository,this.settle,target)) continue;
       if (await this.repository.finishOne(target)) continue;
       const job = await this.repository.reserve(target);
       if (!job) break;
@@ -36,9 +50,10 @@ export class NarrativeN3Worker {
       }).catch(() => controller.abort()); }, this.repository.renewalInterval);
       let received = false;
       const intake = Promise.resolve().then(() => this.provider(request, controller.signal, job.attempt)).then(async response => {
-        await this.repository.receive(job, response);
+        const captured = await this.repository.receive(job, response);
         received = true;
-        if (this.settle) await this.repository.acknowledgeSettlement(job.attempt, await this.settle(job.attempt, response));
+        if (this.settle && captured) await recoverCapturedAttempt(this.repository,this.settle,{save:job.save_id,turn:job.request_key});
+        if (this.settle && !captured) await this.repository.acknowledgeSettlement(job.attempt, await this.settle(job.attempt, response));
       });
       try {
         await Promise.race([

@@ -141,7 +141,7 @@ export class NarrativeN3Repository {
         prior.binding.visibilityVersion!==b.visibilityVersion || prior.setting.placeId!==current.setting.placeId ||
         hashData([...prior.visibleActorIds].sort())!==hashData([...current.visibleActorIds].sort())) return;
     // A passage involving a former personal grant or obligation needs re-authorization outside this narrow profile.
-    if (prior.knowledge.length || prior.obligations.length || prior.expression ||
+    if (prior.knowledge.some(view=>view.visibility==='shared' && view.summary) || prior.obligations.length || prior.expression ||
         prior.factBundles.some(row=>row.source.some(ref=>ref.kind!=='event' && ref.kind!=='content'))) return;
     const text = artifact.renderedProse.split(/(?:\r?\n){2,}/u).find(p=>p.trim() && Array.from(p).length<=160);
     if (text) return {text,publicationHash:artifact.renderedHash,turnId:prior.binding.turnId,revision:prior.binding.afterRevision,sourceChecked:true};
@@ -236,9 +236,10 @@ export class NarrativeN3Repository {
         VALUES($1,coalesce((SELECT epoch FROM ${this.space}.epochs WHERE save_id=$1),0)+1)
         ON CONFLICT(save_id) DO UPDATE SET epoch=n3h_dev_rules.revoked_saves.epoch+1 RETURNING epoch`,[save])).rows[0].epoch;
       const lanes = await client.query('SELECT namespace FROM n3h_dev_rules.save_lanes WHERE save_id=$1 ORDER BY namespace',[save]);
-      for (const scope of new Set([this.space,...lanes.rows.map(row=>narrativeSpace(row.namespace))])) {
+      for (const scope of [...new Set([this.space,...lanes.rows.map(row=>narrativeSpace(row.namespace))])].sort()) {
         await client.query(`INSERT INTO ${scope}.epochs(save_id,epoch) VALUES($1,$2)
           ON CONFLICT(save_id) DO UPDATE SET epoch=excluded.epoch`, [save,epoch]);
+        await client.query(`SELECT request_key FROM ${scope}.jobs WHERE save_id=$1 ORDER BY request_key FOR UPDATE`, [save]);
         await client.query(`UPDATE ${scope}.attempt_cost c SET state='UNKNOWN',reason='ARCHIVE_DELETED_AFTER_SEND'
           FROM ${scope}.jobs j WHERE j.save_id=$1 AND c.attempt=j.attempt AND c.state='SENDING'`, [save]);
         await client.query(`DELETE FROM ${scope}.jobs WHERE save_id=$1`, [save]);
@@ -267,24 +268,29 @@ export class NarrativeN3Repository {
         JOIN public.auth_accounts a ON a.id=s.owner_id AND a.closed_at IS NULL
         JOIN ${this.space}.epochs p ON p.save_id=j.save_id AND p.epoch=j.epoch
         WHERE ($5::text IS NULL OR (j.save_id=$5 AND j.request_key=$6)) AND j.policy=$1 AND j.attempts=0 AND j.brief IS NOT NULL AND j.binding->>'visibilityVersion'=$4
-        AND (j.state='QUEUED' OR (j.state='DISPATCH_RESERVED' AND j.lease_until<=now()))
+        AND (j.state='QUEUED' OR (j.state='DISPATCH_RESERVED' AND j.lease_until<=clock_timestamp()))
         AND s.rule_version=j.binding->>'rulesVersion' AND s.revision>=j.revision
         AND coalesce(s.canon_artifact_hash,s.canon_version)=j.binding->>'canonVersion'
         AND coalesce(s.branch_id,'root')=j.branch_id
         ORDER BY j.created_at,j.save_id,j.request_key LIMIT 1 FOR UPDATE OF j SKIP LOCKED
-      ) UPDATE ${this.space}.jobs j SET state='DISPATCH_RESERVED',attempt=$2,lease_until=now()+($3*interval '1 millisecond')
+      ) UPDATE ${this.space}.jobs j SET state='DISPATCH_RESERVED',attempt=$2,lease_until=clock_timestamp()+($3*interval '1 millisecond')
        FROM candidate c WHERE j.save_id=c.save_id AND j.request_key=c.request_key RETURNING j.*`, [this.version, attempt, this.leaseMs, visibilityVersion,target?.save,target?.turn])).rows[0];
       return row ?? null;
     });
   }
 
+  private async lockAttempt(client: PoolClient, job: Work) {
+    await client.query(`SELECT 1 FROM ${this.space}.jobs WHERE save_id=$1 AND request_key=$2 AND attempt=$3 FOR UPDATE`, [...key(job)]);
+  }
+
   async start(job: Work, request: AuthorRequest): Promise<boolean> {
     return this.transaction(async client => {
+      await this.lockAttempt(client,job);
       const result = await client.query(`UPDATE ${this.space}.jobs j SET state='IN_FLIGHT',attempts=1,request=$4,request_sha=$5,
-        dispatched_at=now(),lease_until=now()+($6*interval '1 millisecond')
+        dispatched_at=now(),lease_until=clock_timestamp()+($6*interval '1 millisecond')
         FROM public.game_saves s JOIN public.auth_accounts a ON a.id=s.owner_id AND a.closed_at IS NULL
         JOIN ${this.space}.epochs p ON p.save_id=s.id
-        WHERE j.save_id=$1 AND j.request_key=$2 AND j.attempt=$3 AND j.lease_until>now()
+        WHERE j.save_id=$1 AND j.request_key=$2 AND j.attempt=$3 AND j.lease_until>clock_timestamp()
         AND j.state='DISPATCH_RESERVED' AND j.attempts=0 AND j.save_id=s.id AND j.epoch=p.epoch
         AND j.policy=$7 AND j.brief_sha=$8 AND j.binding->>'visibilityVersion'=$9
         AND j.branch_id=coalesce(s.branch_id,'root') AND s.revision>=j.revision
@@ -298,10 +304,13 @@ export class NarrativeN3Repository {
   }
 
   async renew(job: Work) {
-    const result = await this.pool.query(`UPDATE ${this.space}.jobs SET lease_until=clock_timestamp()+($4*interval '1 millisecond')
+    return this.transaction(async client => {
+      await this.lockAttempt(client,job);
+      const result = await client.query(`UPDATE ${this.space}.jobs SET lease_until=clock_timestamp()+($4*interval '1 millisecond')
       WHERE save_id=$1 AND request_key=$2 AND attempt=$3 AND state='IN_FLIGHT' AND lease_until>clock_timestamp()`,
     [...key(job),this.leaseMs]);
-    return result.rowCount === 1;
+      return result.rowCount === 1;
+    });
   }
 
   get hardened() { return this.policy.hardened === true; }
@@ -310,6 +319,7 @@ export class NarrativeN3Repository {
 
   async receive(job: Work, response: ProviderEvidence): Promise<boolean> {
     return this.transaction(async client => {
+      await this.lockAttempt(client,job);
       const row = (await client.query<{state: string; live: boolean | null}>(`SELECT state,lease_until>clock_timestamp() AS live FROM ${this.space}.jobs
         WHERE save_id=$1 AND request_key=$2 AND attempt=$3 FOR UPDATE`, [...key(job)])).rows[0];
       const state = response.source === 'simulated-provider' || response.source === 'offline-fixture' ? 'SIMULATED_ZERO'
@@ -343,6 +353,21 @@ export class NarrativeN3Repository {
       if (changed.rowCount && state === 'OUTCOME_UNKNOWN') await client.query(`UPDATE ${this.space}.attempt_cost
         SET state='UNKNOWN',reason=$2 WHERE attempt=$1 AND state='SENDING'`,[job.attempt,reason]);
     });
+  }
+
+  async pendingCapture(target?: JobTarget) {
+    const row = (await this.pool.query<Work & {cost_request_sha:string}>(`SELECT j.*,c.request_sha AS cost_request_sha
+      FROM ${this.space}.jobs j JOIN ${this.space}.attempt_cost c ON c.attempt=j.attempt
+      WHERE j.policy=$1 AND j.state='RAW_RECEIVED' AND c.received_at IS NOT NULL AND c.settlement_ref IS NULL
+      AND ($2::text IS NULL OR (j.save_id=$2 AND j.request_key=$3))
+      ORDER BY j.created_at,j.save_id,j.request_key LIMIT 1`, [this.version,target?.save,target?.turn])).rows[0];
+    if (!row) return null;
+    if (!row.request || !row.evidence || !row.brief || row.cost_request_sha!==row.request_sha ||
+        hashData(row.request)!==row.request_sha || hashData(row.evidence)!==row.response_sha ||
+        hashData(row.brief)!==row.brief_sha || hashData(row.brief.binding)!==hashData(row.binding) ||
+        row.request.protocol!==this.protocol || row.policy!==row.binding.narrativePolicyVersion ||
+        (row.evidence.trace && row.evidence.trace.attemptId!==row.attempt)) throw Error('CAPTURE_BINDING_DRIFT');
+    return {attempt:row.attempt,response:row.evidence,target:{save:row.save_id,turn:row.request_key}};
   }
 
   async acknowledgeSettlement(attempt: string, reservationId: string) {

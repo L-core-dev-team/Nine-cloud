@@ -96,6 +96,63 @@ spec('N3 actual P1 rules, PostgreSQL and asynchronous presentation', () => {
     expect((await pool.query('SELECT * FROM narrative_n3_private.read_positions WHERE save_id=$1',[target.save])).rowCount).toBe(0);
   });
 
+  it('Omega restarts after durable capture and failed accounting with one send',async () => {
+    const namespace='n3h_dev_'+randomUUID().replaceAll('-','').slice(0,20);
+    await installOfflineSchema(pool,namespace);
+    const open=()=>new NarrativeN3Repository(pool,{...n3Policy,hardened:true},'plain-text-v2',5000,namespace);
+    const save=await create();
+    const repo=open();
+    const receipt=await execute(createN3TurnHost(pool,runtime.rules,repo).service,
+      {...action(save.saveId,0,text('观察渡船')),actorId:save.state.playerId});
+    const target={save:save.saveId,turn:receipt.idempotencyKey};
+    let sends=0;
+    const seen=new Map<string,string>();
+    const send:typeof fixtureProvider=async (...args)=>{ sends++; return fixtureProvider(...args); };
+    const crash=new NarrativeN3Worker(repo,send,5000,async(attempt,reply)=>{
+      seen.set(attempt,JSON.stringify([reply.content,reply.source]));
+      throw Error('INTERRUPTED_AFTER_SETTLEMENT');
+    });
+    await expect(crash.drain(1,target)).rejects.toThrow('INTERRUPTED_AFTER_SETTLEMENT');
+    expect((await repo.read(owner,target.save,target.turn))?.state).toBe('RAW_RECEIVED');
+    const restarted=new NarrativeN3Worker(open(),send,5000,async (attempt,reply)=>{
+      expect(seen.get(attempt)).toBe(JSON.stringify([reply.content,reply.source]));
+      return attempt;
+    });
+    expect(await restarted.drain(2,target)).toBe(1);
+    expect(await restarted.drain(1,target)).toBe(0);
+    expect(sends).toBe(1);
+    expect((await repo.read(owner,target.save,target.turn))?.state).toBe('PUBLISHED');
+    expect((await pool.query(`SELECT attempt::text=settlement_ref AS valid FROM ${namespace}.attempt_cost`)).rows).toEqual([{valid:true}]);
+  });
+
+  it('Omega refuses a send whose reservation expires while a second connection waits for its row lock',async () => {
+    const save=await create();
+    const repo=new NarrativeN3Repository(pool,{...n3Policy,hardened:true},'plain-text-v2',5000);
+    const receipt=await execute(createN3TurnHost(pool,runtime.rules,repo).service,
+      {...action(save.saveId,0,text('观察渡船')),actorId:save.state.playerId});
+    const target={save:save.saveId,turn:receipt.idempotencyKey};
+    const job=await repo.reserve(target);
+    if (!job) throw Error('RESERVATION_MISSING');
+    const blocker=await pool.connect();
+    let result:Promise<boolean> | undefined;
+    try {
+      await blocker.query('BEGIN');
+      const pid=(await blocker.query('SELECT pg_backend_pid() AS pid')).rows[0].pid;
+      await blocker.query("UPDATE narrative_n3_private.jobs SET lease_until=clock_timestamp()+interval '300 milliseconds' WHERE attempt=$1",[job.attempt]);
+      result=repo.start(job,repo.prepare(job));
+      const deadline=Date.now()+3000;
+      while (!(await pool.query('SELECT 1 FROM pg_stat_activity WHERE $1=ANY(pg_blocking_pids(pid))',[pid])).rowCount) {
+        if (Date.now()>deadline) throw Error('SECOND_CONNECTION_DID_NOT_WAIT');
+        await blocker.query('SELECT pg_sleep(0.01)');
+      }
+      await blocker.query('SELECT pg_sleep(greatest(0,extract(epoch FROM lease_until-clock_timestamp()))) FROM narrative_n3_private.jobs WHERE attempt=$1',[job.attempt]);
+      await blocker.query('COMMIT');
+      expect(await result).toBe(false);
+      expect((await pool.query('SELECT attempts FROM narrative_n3_private.jobs WHERE attempt=$1',[job.attempt])).rows[0].attempts).toBe(0);
+      expect((await pool.query('SELECT 1 FROM narrative_n3_private.attempt_cost WHERE attempt=$1',[job.attempt])).rowCount).toBe(0);
+    } finally { await blocker.query('ROLLBACK'); blocker.release(); await result; }
+  });
+
   it('T01–T05/T09–T11/T15/T17/T18 captures real product story requests and compares N1-R with N3 on identical inputs', async () => {
     const start = await create();
     const native = createPostgresServerTurnRepository(pool, true);

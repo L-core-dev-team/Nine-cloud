@@ -1,7 +1,7 @@
 import { readFile, statfs, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { NarrativeN3Worker, simulatedProvider } from '../../dist/narrative-engine/n3/runtime.js';
+import { NarrativeN3Worker, recoverCapturedAttempt, simulatedProvider } from '../../dist/narrative-engine/n3/runtime.js';
 import { httpExchange } from '../../dist/narrative-engine/n3/transport.js';
 import { makeWireRequest, wireDraftProvider } from '../../dist/narrative-engine/n3/provider-wire.js';
 import { hashData } from '../../dist/narrative-engine/n3/settlement.js';
@@ -136,13 +136,21 @@ export async function executeDev(dir,mode,simulationProvider = simulatedProvider
           if (job.evidence) check(job.response_sha === hashData(job.evidence) && job.evidence.trace?.fingerprint === cell.wireSha &&
             job.evidence.trace?.attemptId === job.attempt,'CAPTURED_RESPONSE_DRIFT');
           if (job.state==='IN_FLIGHT' && !job.evidence) await repo.fail(job,'OUTCOME_UNKNOWN','INTERRUPTED_AFTER_SEND');
+          if (job.state==='RAW_RECEIVED') {
+            await recoverCapturedAttempt(repo,async (id,evidence)=>{
+              const ledger=await openForBoundSettlement(ledgerFile);
+              await ledger.settle({id,costCny:knownCost(evidence,cell,simulation)});
+              return id;
+            },target);
+            await repo.finishOne(target);
+          } else {
           if (state.reservations[job.attempt]) {
             const settlement = await openForBoundSettlement(ledgerFile);
             await settlement.settle({id:job.attempt,costCny:job.attempts===0 ? 0 : knownCost(job.evidence,cell,simulation)});
             if (job.attempts===0) await repo.fail(job,'WITHHELD','STOPPED_BEFORE_SEND');
           }
           await repo.acknowledgeSettlement(job.attempt,job.attempt);
-          if (job.state==='RAW_RECEIVED') await repo.finishOne(target);
+          }
         } else if (job.attempts===0 && !quarantined.has(cell.provider)) {
           if (!simulation) check((await decisionTip()).hash === acceptedDecision,'ADJUDICATION_CHANGED');
           const ledger = await openSpendLedger(ledgerFile);
