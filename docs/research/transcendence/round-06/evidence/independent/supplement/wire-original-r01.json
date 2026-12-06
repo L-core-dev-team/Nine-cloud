@@ -1,0 +1,646 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "saveId": "game-03ab40770564d2b90c4068d107e493dbcdd450d3c064bd792a6823a47ac7b96b",
+    "branchId": "root",
+    "ruleVersion": "prologue-v1.3-transcendence-r06-candidate",
+    "canonVersion": "prologue-canon-v1.1-candidate",
+    "canonArtifactHash": "sha256:04ace8867f5c52e70529a6c0f9a6eaaf647e8ab33dbcc095bd7c83e1f0b88395"
+  },
+  "revision": 1,
+  "game": {
+    "save": {
+      "schemaVersion": 3,
+      "saveId": "game-03ab40770564d2b90c4068d107e493dbcdd450d3c064bd792a6823a47ac7b96b",
+      "canonVersion": "prologue-canon-v1.1-candidate",
+      "canonArtifactHash": "sha256:04ace8867f5c52e70529a6c0f9a6eaaf647e8ab33dbcc095bd7c83e1f0b88395",
+      "ruleVersion": "prologue-v1.3-transcendence-r06-candidate",
+      "memoryPolicyVersion": "r06-witness-memory-policy-v1",
+      "memoryMode": "continue",
+      "memoryPolicy": {
+        "mode": "continue",
+        "policyVersion": "r06-witness-memory-policy-v1",
+        "schemaVersion": 1,
+        "clockBasis": "game-minute+npc-grant-sequence-v1",
+        "policyArtifactHash": "sha256:5da8bd8e61e4859e5492b5393e3f458b12ded9cc36025858415fbe51c27261de",
+        "cueDictionaryHash": "sha256:d3dcd20c850741d5095b960488310007a163b03b53cb40aaa60b57dae9031e31",
+        "normalizerVersion": "NFKC-lowercase-space-v1",
+        "retrievalVersion": "authorized-cue-recall-v2",
+        "visibilityPolicyVersion": "r06-direct-ferry-witness-v1",
+        "visibilityPolicyHash": "sha256:c3705df134e7c6ee520cce6fcfac9e9224e64d269ecaa10a704c35bfa9ef0332",
+        "createdAtRevision": 0
+      },
+      "branchId": "root",
+      "parentBranchId": null,
+      "forkRevision": 0,
+      "createdPolicyVersion": "r06-witness-memory-policy-v1",
+      "sourceMigrationId": null,
+      "revision": 1,
+      "state": {
+        "playerId": "player-b61a4a5a82b41ab1638d0b50",
+        "locationId": "loc_luhuadu",
+        "elapsedMinutes": 15,
+        "facts": {
+          "gameMinute": 315,
+          "stamina": 100,
+          "spiritStamina": 100,
+          "cultivationProgress": 0,
+          "questState": {
+            "status": "unavailable",
+            "rewardClaimed": false
+          },
+          "idleCount": 0,
+          "currentSublocationId": null,
+          "inventory": [],
+          "clues": [],
+          "knownLocations": [
+            "loc_luhuadu",
+            "loc_wangqitai"
+          ],
+          "knownTechniques": [
+            "tech_breath_basic"
+          ],
+          "injuryFlags": [],
+          "observationLog": []
+        }
+      }
+    },
+    "latestReceipt": {
+      "idempotencyKey": "209f5f3f-67ae-46e9-ad07-7ae145d01d79",
+      "saveId": "game-03ab40770564d2b90c4068d107e493dbcdd450d3c064bd792a6823a47ac7b96b",
+      "requestFingerprint": "sha256:v1:2c098e5f0e7bf8e3df8cc6ac7ba7f5e704ec04fee82c440b41c755107d56ae3a",
+      "branchId": "root",
+      "rulesVersion": "prologue-v1.3-transcendence-r06-candidate",
+      "clockMinute": 315,
+      "rng": {
+        "seed": null,
+        "draws": 0
+      },
+      "decision": {
+        "status": "accepted",
+        "outcome": "success",
+        "events": [
+          {
+            "id": "1184615e-eab1-8666-a565-f44b53dc9a1c",
+            "saveId": "game-03ab40770564d2b90c4068d107e493dbcdd450d3c064bd792a6823a47ac7b96b",
+            "type": "talk.occurred",
+            "beforeRevision": 0,
+            "afterRevision": 1,
+            "occurredAt": "2026-12-06T06:30:25.370Z",
+            "source": "RULES",
+            "ruleVersion": "prologue-v1.3-transcendence-r06-candidate",
+            "payload": {
+              "npcId": "npc_cenjiu",
+              "outcome": "refuse",
+              "kecCount": 1,
+              "topicTag": "obstacle_rockslide",
+              "ferryWitness": {
+                "schemaVersion": 1,
+                "locationId": "loc_luhuadu",
+                "ferryState": "aground",
+                "observedAtMinute": 315,
+                "atRevision": 1
+              },
+              "stateDelta": {
+                "timeChange": 15,
+                "locationChange": null,
+                "factChanges": [
+                  {
+                    "key": "gameMinute",
+                    "before": {
+                      "present": true,
+                      "value": 300
+                    },
+                    "after": {
+                      "present": true,
+                      "value": 315
+                    }
+                  }
+                ]
+              }
+            },
+            "branchId": "root"
+          }
+        ],
+        "nextRevision": 1
+      },
+      "resultingRevision": 1
+    },
+    "opening": [
+      "船底擦过沙洲，芦花没到膝。",
+      "渡口那边本该有船。",
+      "岸上一行新脚印，进去就没了。",
+      "篙在身后一点。「喏，到了。」"
+    ],
+    "scene": {
+      "location": "芦花渡",
+      "inventory": []
+    }
+  },
+  "view": {
+    "saveId": "game-03ab40770564d2b90c4068d107e493dbcdd450d3c064bd792a6823a47ac7b96b",
+    "branchId": "root",
+    "ruleVersion": "prologue-v1.3-transcendence-r06-candidate",
+    "canonVersion": "prologue-canon-v1.1-candidate",
+    "canonArtifactHash": "sha256:04ace8867f5c52e70529a6c0f9a6eaaf647e8ab33dbcc095bd7c83e1f0b88395",
+    "schemaVersion": 1,
+    "revision": 1,
+    "gameMinute": 315,
+    "place": {
+      "id": "loc_luhuadu",
+      "label": "芦花渡"
+    },
+    "sublocationId": null,
+    "knownPlaces": [
+      {
+        "id": "loc_luhuadu",
+        "label": "芦花渡"
+      },
+      {
+        "id": "loc_wangqitai",
+        "label": "望气台"
+      }
+    ],
+    "knownFacts": [],
+    "currentFacts": [],
+    "obstacleCleared": false,
+    "currentObservation": null,
+    "presentNpcs": [
+      {
+        "id": "npc_cenjiu",
+        "label": "岑九"
+      },
+      {
+        "id": "npc_shuiyuya",
+        "label": "灰羽鸦"
+      }
+    ],
+    "visibleObjects": [
+      {
+        "id": "obj_ferry",
+        "label": "渡船"
+      },
+      {
+        "id": "obj_ferry_gear",
+        "label": "舟具"
+      }
+    ],
+    "quest": [],
+    "factExcerpts": {},
+    "sceneSpec": {
+      "schemaVersion": 0,
+      "clearance": false,
+      "visibleObjects": [
+        {
+          "id": "obj_ferry",
+          "label": "渡船"
+        },
+        {
+          "id": "obj_ferry_gear",
+          "label": "舟具"
+        }
+      ],
+      "stand": {
+        "saveId": "game-03ab40770564d2b90c4068d107e493dbcdd450d3c064bd792a6823a47ac7b96b",
+        "branchId": "root",
+        "ruleVersion": "prologue-v1.3-transcendence-r06-candidate",
+        "canonVersion": "prologue-canon-v1.1-candidate",
+        "canonArtifactHash": "sha256:04ace8867f5c52e70529a6c0f9a6eaaf647e8ab33dbcc095bd7c83e1f0b88395",
+        "placeId": "loc_luhuadu",
+        "sublocationId": null,
+        "revision": 1,
+        "gameMinute": 315
+      },
+      "time": {
+        "day": 0,
+        "clock": "05:15",
+        "solarTerm": "秋分"
+      },
+      "seed": "5d3033bf5062792a",
+      "light": {
+        "sun": {
+          "altitudeDeg": 3.1296450642121636,
+          "azimuthDeg": 92.08013341617868,
+          "declinationDeg": -0.2343226475759206,
+          "hourAngleDeg": -86.25
+        },
+        "moon": {
+          "altitudeDeg": 0.48069651236617306,
+          "azimuthDeg": 91.77254232108056,
+          "phase": 0.0005414686022121584,
+          "label": "朔"
+        },
+        "weather": null
+      },
+      "anchors": [
+        {
+          "id": "ambient:sky",
+          "kind": "ambient",
+          "label": "天空"
+        }
+      ],
+      "cameraFamilies": [
+        {
+          "id": "wide",
+          "safeAreas": {
+            "wide": [
+              0.08,
+              0.1,
+              0.84,
+              0.62
+            ],
+            "tablet": [
+              0.1,
+              0.1,
+              0.8,
+              0.52
+            ],
+            "phone": [
+              0.12,
+              0.08,
+              0.76,
+              0.4
+            ]
+          }
+        },
+        {
+          "id": "approach",
+          "safeAreas": {
+            "wide": [
+              0.14,
+              0.12,
+              0.72,
+              0.62
+            ],
+            "tablet": [
+              0.12,
+              0.1,
+              0.76,
+              0.6
+            ],
+            "phone": [
+              0.1,
+              0.08,
+              0.8,
+              0.5
+            ]
+          }
+        },
+        {
+          "id": "interaction",
+          "safeAreas": {
+            "wide": [
+              0.2,
+              0.16,
+              0.6,
+              0.57
+            ],
+            "tablet": [
+              0.16,
+              0.12,
+              0.68,
+              0.57
+            ],
+            "phone": [
+              0.12,
+              0.1,
+              0.76,
+              0.51
+            ]
+          }
+        },
+        {
+          "id": "detail",
+          "safeAreas": {
+            "wide": [
+              0.24,
+              0.18,
+              0.52,
+              0.57
+            ],
+            "tablet": [
+              0.2,
+              0.16,
+              0.6,
+              0.55
+            ],
+            "phone": [
+              0.14,
+              0.1,
+              0.72,
+              0.5
+            ]
+          }
+        }
+      ],
+      "fallback": {
+        "kind": "text",
+        "altText": "芦花渡 · 05:15"
+      }
+    }
+  },
+  "story": {
+    "items": [
+      {
+        "receipt": {
+          "idempotencyKey": "209f5f3f-67ae-46e9-ad07-7ae145d01d79",
+          "saveId": "game-03ab40770564d2b90c4068d107e493dbcdd450d3c064bd792a6823a47ac7b96b",
+          "requestFingerprint": "sha256:v1:2c098e5f0e7bf8e3df8cc6ac7ba7f5e704ec04fee82c440b41c755107d56ae3a",
+          "branchId": "root",
+          "rulesVersion": "prologue-v1.3-transcendence-r06-candidate",
+          "clockMinute": 315,
+          "rng": {
+            "seed": null,
+            "draws": 0
+          },
+          "decision": {
+            "status": "accepted",
+            "outcome": "success",
+            "events": [
+              {
+                "id": "1184615e-eab1-8666-a565-f44b53dc9a1c",
+                "saveId": "game-03ab40770564d2b90c4068d107e493dbcdd450d3c064bd792a6823a47ac7b96b",
+                "type": "talk.occurred",
+                "beforeRevision": 0,
+                "afterRevision": 1,
+                "occurredAt": "2026-12-06T06:30:25.370Z",
+                "source": "RULES",
+                "ruleVersion": "prologue-v1.3-transcendence-r06-candidate",
+                "payload": {
+                  "npcId": "npc_cenjiu",
+                  "outcome": "refuse",
+                  "kecCount": 1,
+                  "topicTag": "obstacle_rockslide",
+                  "ferryWitness": {
+                    "schemaVersion": 1,
+                    "locationId": "loc_luhuadu",
+                    "ferryState": "aground",
+                    "observedAtMinute": 315,
+                    "atRevision": 1
+                  },
+                  "stateDelta": {
+                    "timeChange": 15,
+                    "locationChange": null,
+                    "factChanges": [
+                      {
+                        "key": "gameMinute",
+                        "before": {
+                          "present": true,
+                          "value": 300
+                        },
+                        "after": {
+                          "present": true,
+                          "value": 315
+                        }
+                      }
+                    ]
+                  }
+                },
+                "branchId": "root"
+              }
+            ],
+            "nextRevision": 1
+          },
+          "resultingRevision": 1
+        },
+        "text": "岑九指向浅水里的船：这次见到的船，仍搁在浅处。",
+        "source": "deterministic"
+      }
+    ],
+    "nextBefore": null
+  },
+  "actions": [
+    {
+      "id": "talk:npc_cenjiu:obstacle_rockslide",
+      "kind": "talk",
+      "label": "问岑九：这石头怎么办",
+      "text": "对岑九说：这石头怎么办"
+    },
+    {
+      "id": "talk:npc_cenjiu:player_warning",
+      "kind": "talk",
+      "label": "问岑九：不要去望气台",
+      "text": "对岑九说：不要去望气台"
+    },
+    {
+      "id": "acquire:src_ferry_shore",
+      "kind": "acquire_item",
+      "label": "拾取避水符",
+      "text": "拾取避水符",
+      "intent": {
+        "kind": "acquire_item",
+        "payload": {
+          "itemId": "item_bishuifu",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "id": "move:loc_wangqitai",
+      "kind": "move",
+      "label": "前往望气台",
+      "text": "去望气台"
+    },
+    {
+      "id": "move:subloc_ferry_berm",
+      "kind": "move",
+      "label": "前往渡口作业位",
+      "text": "去渡口作业位"
+    },
+    {
+      "id": "observe:obj_ferry:scan",
+      "kind": "observe",
+      "label": "观察渡船",
+      "text": "观察渡船"
+    },
+    {
+      "id": "observe:obj_ferry:study",
+      "kind": "observe",
+      "label": "细察渡船",
+      "text": "细察渡船"
+    },
+    {
+      "id": "observe:obj_ferry_gear:scan",
+      "kind": "observe",
+      "label": "观察舟具",
+      "text": "观察舟具"
+    },
+    {
+      "id": "observe:obj_ferry_gear:study",
+      "kind": "observe",
+      "label": "细察舟具",
+      "text": "细察舟具"
+    }
+  ],
+  "integrations": {
+    "genesis": {
+      "schemaVersion": 1,
+      "providerVersion": "genesis-public-opportunities-r06-v1",
+      "identity": {
+        "saveId": "game-03ab40770564d2b90c4068d107e493dbcdd450d3c064bd792a6823a47ac7b96b",
+        "branchId": "root",
+        "ruleVersion": "prologue-v1.3-transcendence-r06-candidate",
+        "canonVersion": "prologue-canon-v1.1-candidate",
+        "canonArtifactHash": "sha256:04ace8867f5c52e70529a6c0f9a6eaaf647e8ab33dbcc095bd7c83e1f0b88395"
+      },
+      "actorId": "player-b61a4a5a82b41ab1638d0b50",
+      "sourceRevision": 1,
+      "opportunities": [
+        {
+          "id": "genesis:acquire:src_ferry_shore",
+          "actionId": "acquire:src_ferry_shore",
+          "kind": "acquire_item",
+          "title": "拾取避水符",
+          "titleTruncated": false,
+          "text": "拾取避水符",
+          "intent": {
+            "kind": "acquire_item",
+            "payload": {
+              "itemId": "item_bishuifu",
+              "quantity": 1
+            }
+          },
+          "optional": true,
+          "promisesOutcome": false
+        },
+        {
+          "id": "genesis:move:loc_wangqitai",
+          "actionId": "move:loc_wangqitai",
+          "kind": "move",
+          "title": "前往望气台",
+          "titleTruncated": false,
+          "text": "去望气台",
+          "optional": true,
+          "promisesOutcome": false
+        },
+        {
+          "id": "genesis:move:subloc_ferry_berm",
+          "actionId": "move:subloc_ferry_berm",
+          "kind": "move",
+          "title": "前往渡口作业位",
+          "titleTruncated": false,
+          "text": "去渡口作业位",
+          "optional": true,
+          "promisesOutcome": false
+        },
+        {
+          "id": "genesis:observe:obj_ferry:scan",
+          "actionId": "observe:obj_ferry:scan",
+          "kind": "observe",
+          "title": "观察渡船",
+          "titleTruncated": false,
+          "text": "观察渡船",
+          "optional": true,
+          "promisesOutcome": false
+        },
+        {
+          "id": "genesis:observe:obj_ferry:study",
+          "actionId": "observe:obj_ferry:study",
+          "kind": "observe",
+          "title": "细察渡船",
+          "titleTruncated": false,
+          "text": "细察渡船",
+          "optional": true,
+          "promisesOutcome": false
+        },
+        {
+          "id": "genesis:observe:obj_ferry_gear:scan",
+          "actionId": "observe:obj_ferry_gear:scan",
+          "kind": "observe",
+          "title": "观察舟具",
+          "titleTruncated": false,
+          "text": "观察舟具",
+          "optional": true,
+          "promisesOutcome": false
+        },
+        {
+          "id": "genesis:observe:obj_ferry_gear:study",
+          "actionId": "observe:obj_ferry_gear:study",
+          "kind": "observe",
+          "title": "细察舟具",
+          "titleTruncated": false,
+          "text": "细察舟具",
+          "optional": true,
+          "promisesOutcome": false
+        },
+        {
+          "id": "genesis:talk:npc_cenjiu:obstacle_rockslide",
+          "actionId": "talk:npc_cenjiu:obstacle_rockslide",
+          "kind": "talk",
+          "title": "问岑九：这石头怎么办",
+          "titleTruncated": false,
+          "text": "对岑九说：这石头怎么办",
+          "optional": true,
+          "promisesOutcome": false
+        },
+        {
+          "id": "genesis:talk:npc_cenjiu:player_warning",
+          "actionId": "talk:npc_cenjiu:player_warning",
+          "kind": "talk",
+          "title": "问岑九：不要去望气台",
+          "titleTruncated": false,
+          "text": "对岑九说：不要去望气台",
+          "optional": true,
+          "promisesOutcome": false
+        }
+      ],
+      "memories": [
+        {
+          "id": "memory:game-03ab40770564d2b90c4068d107e493dbcdd450d3c064bd792a6823a47ac7b96b:209f5f3f-67ae-46e9-ad07-7ae145d01d79",
+          "revision": 1,
+          "turnId": "209f5f3f-67ae-46e9-ad07-7ae145d01d79",
+          "title": "渡口交谈 · 当时仍搁浅",
+          "outcome": "success",
+          "source": {
+            "kind": "committed-public-receipt",
+            "identity": {
+              "saveId": "game-03ab40770564d2b90c4068d107e493dbcdd450d3c064bd792a6823a47ac7b96b",
+              "branchId": "root",
+              "ruleVersion": "prologue-v1.3-transcendence-r06-candidate",
+              "canonVersion": "prologue-canon-v1.1-candidate",
+              "canonArtifactHash": "sha256:04ace8867f5c52e70529a6c0f9a6eaaf647e8ab33dbcc095bd7c83e1f0b88395"
+            },
+            "revision": 1,
+            "turnId": "209f5f3f-67ae-46e9-ad07-7ae145d01d79",
+            "events": [
+              {
+                "eventId": "1184615e-eab1-8666-a565-f44b53dc9a1c",
+                "type": "talk.occurred",
+                "occurredAt": "2026-12-06T06:30:25.370Z"
+              }
+            ],
+            "omittedEventCount": 0
+          },
+          "textPreview": "第 315 分钟，岑九在芦花渡与你交谈时见到：渡船仍搁在浅处。此为那次交谈的见证。",
+          "textTruncated": false,
+          "textSource": "deterministic"
+        }
+      ],
+      "nextBefore": null,
+      "opportunityWindow": {
+        "pageCount": 9,
+        "omittedCount": 0,
+        "hasMore": false
+      },
+      "memoryWindow": {
+        "pageCount": 1,
+        "omittedCount": 0,
+        "hasMore": false
+      }
+    },
+    "visual": {
+      "schemaVersion": 1,
+      "providerVersion": "yingjie-public-visual-r06-v1",
+      "identity": {
+        "saveId": "game-03ab40770564d2b90c4068d107e493dbcdd450d3c064bd792a6823a47ac7b96b",
+        "branchId": "root",
+        "ruleVersion": "prologue-v1.3-transcendence-r06-candidate",
+        "canonVersion": "prologue-canon-v1.1-candidate",
+        "canonArtifactHash": "sha256:04ace8867f5c52e70529a6c0f9a6eaaf647e8ab33dbcc095bd7c83e1f0b88395"
+      },
+      "sourceRevision": 1,
+      "eligible": false,
+      "reason": "UNSUPPORTED_PLACE"
+    }
+  }
+}

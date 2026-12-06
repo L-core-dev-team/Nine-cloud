@@ -1,0 +1,10 @@
+{
+  "product": "jiuxiao",
+  "stage": "S6",
+  "kind": "api",
+  "commit": "6e54e289c234dfb9697c9680c5c8a1f54d0b8808",
+  "sourceTree": "dirty",
+  "dirtyPathCount": 45,
+  "saveSchemaVersion": 3,
+  "canonArtifactHash": "sha256:ee4237a75d64729cdfba08937dc40f81855e59c90bd5c88fc4eb24e29a2a4572"
+}

@@ -1,0 +1,10 @@
+{
+  "classification": "SETUP_FAILED",
+  "validTransitionsExecuted": 0,
+  "rawResult": "talk-log-envelope-setup.json",
+  "rawLog": "talk-log-envelope-setup.log",
+  "originalProbe": "talk-log-limit-initial.mjs",
+  "actualDiagnostic": "PROLOGUE_V12_ENVELOPE_REQUIRED",
+  "cause": "The initial probe used a V2 save while the real v1.2 rules require the existing V3 envelope.",
+  "correction": "Use the real initial state and policy with the actual authoritative creation V3 fields and actual computed Canon artifact. Keep the original setup output; its raw FAIL is not a product counterexample."
+}

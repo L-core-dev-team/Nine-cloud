@@ -1,0 +1,36 @@
+{
+  "capturingAgent": "/root/r06_publication",
+  "acquisitionByThisAdversary": false,
+  "producerMainHead": "2d2426416598a327ad72aa811adbc0ff0a8cfeab",
+  "consumerMainHead": "484fc551afb518f21834d0d8d1af7516b2ac2114",
+  "productFilesEqualBetweenHeads": true,
+  "observedGitDiffBetweenHeads": [
+    "apps/api/src/services/r06-witness.integration.test.ts",
+    "scripts/dev/transcendence-r06.mjs",
+    "tests/e2e/transcendence-r06.mjs"
+  ],
+  "originalBrowserRunLimit": "Producer reported eight PASS then an R11 two-card DOM timeout: the existing 10KB memory window legitimately omitted R1; original story remained. This supplement does not reinterpret that timeout as product data loss.",
+  "fixtures": [
+    {
+      "copiedFrom": "/workspace/scratch/914b19e157a8/Nine-cloud-r06/test-results/r06-browser-first/experience-r01-aground.json",
+      "file": "wire-original-r01.json",
+      "sha256": "cd0e2797f9045343b599257e98f04ae9a28749f1e6d3d7c52c51ca401e8e881d",
+      "bytes": 19447,
+      "revision": 1
+    },
+    {
+      "copiedFrom": "/workspace/scratch/914b19e157a8/Nine-cloud-r06/test-results/r06-browser-first/experience-r09-clear-observation.json",
+      "file": "wire-original-r09.json",
+      "sha256": "7c1c0e889d6de47e59aa7d144216d17b880c637ea2428b68c8e70e1919b88783",
+      "bytes": 60104,
+      "revision": 9
+    },
+    {
+      "copiedFrom": "/workspace/scratch/914b19e157a8/Nine-cloud-r06/test-results/r06-browser-first/experience-r11-clear-talk.json",
+      "file": "wire-original-r11.json",
+      "sha256": "acf2e40278fad4855958fec93151a017138786b5562fd69110ae3bc8899f0d05",
+      "bytes": 65832,
+      "revision": 11
+    }
+  ]
+}

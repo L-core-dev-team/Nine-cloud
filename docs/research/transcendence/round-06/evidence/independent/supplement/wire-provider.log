@@ -1,0 +1,6 @@
+{"name":"Locked providers reproduce all three captured integrations and the actual client accepts them","status":"PASS","validatedRevisions":[1,9,11],"oldMemoryUnchangedAtR9":true}
+{"name":"Contradictory late prose at R1 cannot rewrite its aground witness inside the current R9 clear view","status":"PASS","mutation":{"revision":1,"text":"迟到的测试正文声称：那次交谈时船早已脱浅，旧搁浅见证不存在。","source":"model"},"oldTitle":"渡口交谈 · 当时仍搁浅","currentVisual":"PUBLIC_CLEARANCE"}
+{"name":"Opposing prose for every stored story does not alter public opportunities, R1 witness or current clear visual","status":"PASS","changedTextRows":9,"currentVisual":"PUBLIC_CLEARANCE"}
+{"name":"R11 clear witness ignores opposing prose while the real bounded omission of R1 remains explicit","status":"PASS","newTitle":"渡口交谈 · 当时已脱浅","memoryWindow":{"pageCount":11,"omittedCount":1,"hasMore":true},"r1FullStoryStillPresent":true}
+{"name":"Actual client admits both equal-revision publication directions; world rollback and ownership epoch checks remain separate","status":"PASS","nullThenPublishedAccepted":true,"publishedThenNullAccepted":true,"classification":"CURSOR_ADMISSION_IS_NOT_UI_OVERWRITE; actual CloudGame merge path requires separate observation"}
+{"status":"PASS","cases":5,"sourceStable":true}

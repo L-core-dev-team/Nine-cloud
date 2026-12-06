@@ -1,0 +1,58 @@
+{
+  "agent": "/root/r06_adversary",
+  "level": "SECOND_REAL_BROWSER_WIRE_DERIVED_PROVIDER_AND_CLIENT_COMPONENT",
+  "startedAt": "2026-12-06T06:35:02.595Z",
+  "node": "v24.22.3",
+  "testSha256": "c92d9cc56876ad201303fae240b57dd095c5177bfff7b11444e7f8680aaebef9",
+  "cases": [
+    {
+      "name": "Actual second journey contains both distinct historical witnesses; opposite late prose cannot swap their meanings",
+      "status": "PASS",
+      "titles": [
+        "渡口交谈 · 当时仍搁浅",
+        "渡口交谈 · 当时已脱浅"
+      ],
+      "memoryWindow": {
+        "pageCount": 10,
+        "omittedCount": 0,
+        "hasMore": false
+      },
+      "originalReceiptsUnchanged": true
+    },
+    {
+      "name": "Actual second R8 clear visual and old aground memorial both survive contrary prose for the whole story page",
+      "status": "PASS",
+      "revision": 8,
+      "visualReason": "PUBLIC_CLEARANCE",
+      "oldTitle": "渡口交谈 · 当时仍搁浅"
+    }
+  ],
+  "limitations": [
+    "The second actual browser journey belongs to /root/r06_publication, not this agent.",
+    "Both contradictory prose variants are deliberate test mutations; no original receipt or world view is changed.",
+    "Component/provider transformation and validation only; no new authenticated HTTP, PG transaction or model call."
+  ],
+  "sourceBefore": {
+    "main": "19ed446b0a327cf3648806a64112802e9ab4f3c728632075ddc71d312b177fd0",
+    "genesis": "49778ca520d38da3082d38ca80d827340e18dfbc3ced4d809033241c9acbbd6d",
+    "visual": "bbbcbd185c5ae358812633fc134d038aa549d727deac933e6314f33759cb50a6"
+  },
+  "fixtures": [
+    {
+      "file": "wire-second-r08.json",
+      "sha256": "98a12c210e6b42e3d13227e7e213bb9e84c50d3b729d0af173440582967698eb"
+    },
+    {
+      "file": "wire-second-r10.json",
+      "sha256": "134fdc6f2d04d145c91cdb49ece4a917d3d0e5636b56234ff2858c2d7af69f87"
+    }
+  ],
+  "status": "PASS",
+  "sourceAfter": {
+    "main": "19ed446b0a327cf3648806a64112802e9ab4f3c728632075ddc71d312b177fd0",
+    "genesis": "49778ca520d38da3082d38ca80d827340e18dfbc3ced4d809033241c9acbbd6d",
+    "visual": "bbbcbd185c5ae358812633fc134d038aa549d727deac933e6314f33759cb50a6"
+  },
+  "sourceStable": true,
+  "completedAt": "2026-12-06T06:35:02.736Z"
+}

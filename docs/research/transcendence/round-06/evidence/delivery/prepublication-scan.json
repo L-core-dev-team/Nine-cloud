@@ -1,0 +1,28 @@
+{
+  "format": "transcendence-r06-complete-range-scan-v1",
+  "status": "PASS",
+  "startedAt": "2026-12-06T06:46:57.164360+00:00",
+  "completedAt": "2026-12-06T06:46:58.602509+00:00",
+  "base": "2608cda256b157c54394993561111ce4f9539d3c",
+  "head": "346fe3799041999d4cf26b305228c229effb158f",
+  "tree": "15c2c673d00d5b4447ef12e73d0adafb92a9eab6",
+  "cleanWorktree": true,
+  "argv": [
+    "node",
+    "scripts/audit/secret-scan.mjs",
+    "--base",
+    "2608cda256b157c54394993561111ce4f9539d3c",
+    "--head",
+    "346fe3799041999d4cf26b305228c229effb158f"
+  ],
+  "environment": {
+    "GITLEAKS_BIN": "/workspace/scratch/914b19e157a8/r02-tools/gitleaks"
+  },
+  "version": "8.30.1",
+  "binarySha256": "88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509",
+  "configurationSha256": "5dd70ec711191153652decf4c1ff8f3781ec645a766bb85075e136a1c95d78cb",
+  "exitCode": 0,
+  "stdout": "Secret scan passed: gitleaks 8.30.1 found no leaks in 2608cda256b1..346fe3799041.\n",
+  "stderr": "",
+  "scope": "All committed R06 implementation, tests, reports, original evidence and calibration at this exact head; scan record added afterwards is not inside this self-referential range."
+}

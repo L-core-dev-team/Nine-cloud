@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "scope": "calibration only, not final complete published range",
+  "base": "2608cda256b157c54394993561111ce4f9539d3c",
+  "head": "8e74a5fd0d54bc633e3d0c0cbe553e2a7355768e",
+  "gitleaksVersion": "8.30.1",
+  "originalFindings": 140,
+  "remainingFindingsSameRange": 0,
+  "exceptionPaths": 13,
+  "uniquePathKeyValueLines": 129,
+  "configBeforeSha256": "d9eecea79006d2d131b6f10fb4ae5cf97d2435896fee0ea9df4d4f4e73f4866a",
+  "configAfterSha256": "5dd70ec711191153652decf4c1ff8f3781ec645a766bb85075e136a1c95d78cb",
+  "categories": {
+    "public-receipt-uuid": 82,
+    "recomputed-file-sha256": 58
+  },
+  "controls": [
+    {
+      "case": "exact-reviewed-lines",
+      "exitCode": 0,
+      "expectedFindingLines": 0,
+      "actualFindingLines": 0,
+      "allEntriesMatchedExpectation": true
+    },
+    {
+      "case": "changed-value",
+      "exitCode": 1,
+      "expectedFindingLines": 129,
+      "actualFindingLines": 129,
+      "allEntriesMatchedExpectation": true
+    },
+    {
+      "case": "changed-field",
+      "exitCode": 1,
+      "expectedFindingLines": 129,
+      "actualFindingLines": 129,
+      "allEntriesMatchedExpectation": true
+    },
+    {
+      "case": "changed-path",
+      "exitCode": 1,
+      "expectedFindingLines": 129,
+      "actualFindingLines": 129,
+      "allEntriesMatchedExpectation": true
+    }
+  ]
+}

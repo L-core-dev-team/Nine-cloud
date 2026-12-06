@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "agent": "/root/r06_adversary",
+  "role": "NONIMPLEMENTING_ADVERSARY",
+  "scope": "Independent supplemental provider/client metamorphic and actual UI fixture delivery tests",
+  "consumerMainHead": "484fc551afb518f21834d0d8d1af7516b2ac2114",
+  "priorManifestsUnchanged": true,
+  "commands": [
+    {
+      "cwd": "/workspace/scratch/914b19e157a8/Nine-cloud-r06-independent",
+      "env": {
+        "NODE_ENV": "test"
+      },
+      "argv": [
+        "node",
+        "/workspace/scratch/914b19e157a8/r06-independent/supplement/wire-provider-adversary.mjs"
+      ],
+      "stdoutAndStderr": "/workspace/scratch/914b19e157a8/r06-independent/supplement/wire-provider.log",
+      "exitCode": 0,
+      "report": "wire-provider-result.json"
+    },
+    {
+      "cwd": "/workspace/scratch/914b19e157a8/Nine-cloud-r06-independent",
+      "env": {
+        "NODE_ENV": "test"
+      },
+      "argv": [
+        "node",
+        "/workspace/scratch/914b19e157a8/r06-independent/supplement/wire-second-journey-adversary.mjs"
+      ],
+      "stdoutAndStderr": "/workspace/scratch/914b19e157a8/r06-independent/supplement/wire-second-journey.log",
+      "exitCode": 0,
+      "report": "wire-second-journey-result.json"
+    },
+    {
+      "cwd": "/workspace/scratch/914b19e157a8/Nine-cloud-r06-independent",
+      "env": {
+        "NODE_ENV": "test"
+      },
+      "argv": [
+        "node",
+        "/workspace/scratch/914b19e157a8/r06-independent/supplement/actual-ui-null-order.mjs"
+      ],
+      "stdoutAndStderr": "/workspace/scratch/914b19e157a8/r06-independent/supplement/actual-ui-null-order.log",
+      "exitCode": 0,
+      "report": "actual-ui-null-order-result.json"
+    }
+  ],
+  "results": {
+    "firstJourneyWireCases": {
+      "passed": 5,
+      "failed": 0
+    },
+    "secondJourneyWireCases": {
+      "passed": 2,
+      "failed": 0
+    },
+    "actualUiNullPublicationOrder": {
+      "passed": 4,
+      "failed": 0,
+      "browser": "158.0.8127.0",
+      "pageErrors": 0,
+      "transport": "DECLARED_CAPTURE_DERIVED_HTTP_FIXTURES",
+      "erasureHypothesis": "NOT_REPRODUCED_THROUGH_ACTUAL_CLOUDGAME"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "SUPPLEMENT.md",
+      "bytes": 6804,
+      "sha256": "b1855ca8bb506d12e46848b639703597eaef8983777a5f865ebbdf6b3d4ca0be"
+    },
+    {
+      "path": "actual-ui-after-late-null.png",
+      "bytes": 744237,
+      "sha256": "81136d6578473f87ec14c1370361d4f84f5ddff2ad6ed3a974e7900755d71728"
+    },
+    {
+      "path": "actual-ui-null-order-result.json",
+      "bytes": 5387,
+      "sha256": "ee6357023ac380d1da6ae61db54351a9adf96f8db7f1332d34fa2aaf95b7df46"
+    },
+    {
+      "path": "actual-ui-null-order.log",
+      "bytes": 1427,
+      "sha256": "5a45ccbcf7a190e341daafc20f3cb1cf468de76004cdcef196330614e7bca55e"
+    },
+    {
+      "path": "actual-ui-null-order.mjs",
+      "bytes": 11594,
+      "sha256": "b753765c389567c0b6b18fc58eb1bbf93f552f420ef86da0b50feaa6b446508d"
+    },
+    {
+      "path": "actual-ui-vite.log",
+      "bytes": 73,
+      "sha256": "247a62255e5963a5744cecd1c280501be40ce9ff67c784da5700510247abf55d"
+    },
+    {
+      "path": "fixture-provenance.json",
+      "bytes": 1647,
+      "sha256": "b51e5269adcc62369c60fbe2c3b6aa6a6bf8f5051c39c864355dfd8173a0240f"
+    },
+    {
+      "path": "fixture-second-provenance.json",
+      "bytes": 977,
+      "sha256": "5de712a508b22647b7bf8928434ac90e08e25cb9f4eb7cc2bf30115b31e046a3"
+    },
+    {
+      "path": "wire-original-r01.json",
+      "bytes": 19447,
+      "sha256": "cd0e2797f9045343b599257e98f04ae9a28749f1e6d3d7c52c51ca401e8e881d"
+    },
+    {
+      "path": "wire-original-r09.json",
+      "bytes": 60104,
+      "sha256": "7c1c0e889d6de47e59aa7d144216d17b880c637ea2428b68c8e70e1919b88783"
+    },
+    {
+      "path": "wire-original-r11.json",
+      "bytes": 65832,
+      "sha256": "acf2e40278fad4855958fec93151a017138786b5562fd69110ae3bc8899f0d05"
+    },
+    {
+      "path": "wire-provider-adversary.mjs",
+      "bytes": 9807,
+      "sha256": "cd49f3515badf42e66ef1c16e2f88c165883aecce62473912dd829d3ce06237b"
+    },
+    {
+      "path": "wire-provider-result.json",
+      "bytes": 4941,
+      "sha256": "fcd5a10c85e75474f61a32e86e71304668b21c0fba9cee952bd7121a1d62aeed"
+    },
+    {
+      "path": "wire-provider.log",
+      "bytes": 1364,
+      "sha256": "7ded1ebb71e0a1354a14739a9898bd32187093fbe8d36a102a556e9a36595ba5"
+    },
+    {
+      "path": "wire-r09-null-latest.json",
+      "bytes": 59932,
+      "sha256": "fe0379757ff43f54cdbab2ffd54783cf26b1bffb479b99054f9c6d18112c442e"
+    },
+    {
+      "path": "wire-r09-opposing-prose.json",
+      "bytes": 59468,
+      "sha256": "4c2f32f9f0980f6bb10af55fc80d134f7e4ccb8380d62dfad6b2964e4db36f00"
+    },
+    {
+      "path": "wire-second-journey-adversary.mjs",
+      "bytes": 6196,
+      "sha256": "c92d9cc56876ad201303fae240b57dd095c5177bfff7b11444e7f8680aaebef9"
+    },
+    {
+      "path": "wire-second-journey-result.json",
+      "bytes": 2252,
+      "sha256": "b8b9edad2d37ddf3f3e76b034bf93515881d4ce4d3086eed365185722ae64783"
+    },
+    {
+      "path": "wire-second-journey.log",
+      "bytes": 593,
+      "sha256": "befd88051f34460ba34e92f8fff37233b35877102cbb395ca8376c91694185b4"
+    },
+    {
+      "path": "wire-second-r08.json",
+      "bytes": 56051,
+      "sha256": "98a12c210e6b42e3d13227e7e213bb9e84c50d3b729d0af173440582967698eb"
+    },
+    {
+      "path": "wire-second-r10.json",
+      "bytes": 63254,
+      "sha256": "134fdc6f2d04d145c91cdb49ece4a917d3d0e5636b56234ff2858c2d7af69f87"
+    }
+  ]
+}

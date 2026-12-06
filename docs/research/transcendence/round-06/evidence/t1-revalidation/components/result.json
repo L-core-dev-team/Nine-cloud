@@ -1,0 +1,66 @@
+{
+  "format": "transcendence-r06-owned-t1-fixture-v1",
+  "mode": "components",
+  "repo": "/workspace/scratch/914b19e157a8/Nine-cloud-r06",
+  "out": "/workspace/scratch/914b19e157a8/Nine-cloud-r06-memory/docs/research/transcendence/round-06/evidence/t1-revalidation/components",
+  "startedAt": "2026-12-06T06:33:34.805Z",
+  "commands": [
+    {
+      "command": [
+        "/workspace/scratch/914b19e157a8/r01-tools/node_modules/@embedded-postgres/linux-x64/native/bin/initdb",
+        "-D",
+        "/workspace/scratch/914b19e157a8/Nine-cloud-r06-memory/docs/research/transcendence/round-06/evidence/t1-revalidation/components/pg-sIHHAJ/data",
+        "-A",
+        "trust",
+        "-U",
+        "postgres",
+        "--no-locale",
+        "-E",
+        "UTF8"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "scripts/assert-test-database.mjs"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "command": [
+        "pnpm",
+        "--filter",
+        "@jiuxiao/db",
+        "db:migrate"
+      ],
+      "code": 0,
+      "signal": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "scripts/build/t1-authority-ci.mjs"
+      ],
+      "code": 0,
+      "signal": null
+    }
+  ],
+  "status": "PASS",
+  "head": "af9e5415213c3851b19136e3c6db11a028970423",
+  "tree": "d84573954033f0ed2491b8261124f79da67b97f8",
+  "worktreeStatus": "?? docs/research/transcendence/round-06/evidence/independent/BASELINE-EVIDENCE.md\n?? docs/research/transcendence/round-06/evidence/independent/CANDIDATE-ACCEPTANCE.md\n?? docs/research/transcendence/round-06/evidence/independent/baseline-budget-owned/database-guard.log\n?? docs/research/transcendence/round-06/evidence/independent/baseline-budget-owned/host-result.json\n?? docs/research/transcendence/round-06/evidence/independent/baseline-budget-owned/initdb.log\n?? docs/research/transcendence/round-06/evidence/independent/baseline-budget-owned/migrate.log\n?? docs/research/transcendence/round-06/evidence/independent/baseline-budget-owned/postgres.log\n?? docs/research/transcendence/round-06/evidence/independent/baseline-budget-owned/probe.log\n?? docs/research/transcendence/round-06/evidence/independent/baseline-historical-budget.json\n?? docs/research/transcendence/round-06/evidence/independent/baseline-manifest.json\n?? docs/research/transcendence/round-06/evidence/independent/baseline-talk-log-limit-final.json\n?? docs/research/transcendence/round-06/evidence/independent/baseline-talk-log-limit-final.log\n?? docs/research/transcendence/round-06/evidence/independent/baseline-talk-log-limit-v2.json\n?? docs/research/transcendence/round-06/evidence/independent/baseline-talk-log-limit-v2.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-budget-owned/database-guard.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-budget-owned/host-result.json\n?? docs/research/transcendence/round-06/evidence/independent/candidate-budget-owned/initdb.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-budget-owned/migrate.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-budget-owned/postgres.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-budget-owned/probe.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-build.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-durable-owned/database-guard.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-durable-owned/host-result.json\n?? docs/research/transcendence/round-06/evidence/independent/candidate-durable-owned/initdb.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-durable-owned/migrate.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-durable-owned/postgres.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-durable-owned/probe.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-durable-witness.json\n?? docs/research/transcendence/round-06/evidence/independent/candidate-historical-budget.json\n?? docs/research/transcendence/round-06/evidence/independent/candidate-install.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-long-session-replay.json\n?? docs/research/transcendence/round-06/evidence/independent/candidate-long-session-replay.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-manifest.json\n?? docs/research/transcendence/round-06/evidence/independent/durable-witness-adversary.mjs\n?? docs/research/transcendence/round-06/evidence/independent/historical-memory-budget.mjs\n?? docs/research/transcendence/round-06/evidence/independent/long-session-replay.mjs\n?? docs/research/transcendence/round-06/evidence/independent/talk-log-discovery-interpretation.json\n?? docs/research/transcendence/round-06/evidence/independent/talk-log-envelope-setup-interpretation.json\n?? docs/research/transcendence/round-06/evidence/independent/talk-log-envelope-setup.json\n?? docs/research/transcendence/round-06/evidence/independent/talk-log-envelope-setup.log\n?? docs/research/transcendence/round-06/evidence/independent/talk-log-initial-setup.json\n?? docs/research/transcendence/round-06/evidence/independent/talk-log-limit-discovery.mjs\n?? docs/research/transcendence/round-06/evidence/independent/talk-log-limit-initial.mjs\n?? docs/research/transcendence/round-06/evidence/independent/talk-log-limit.mjs",
+  "database": {
+    "version": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+    "directory": "/workspace/scratch/914b19e157a8/Nine-cloud-r06-memory/docs/research/transcendence/round-06/evidence/t1-revalidation/components/pg-sIHHAJ/data",
+    "isolation": "read committed",
+    "owner": "postgres"
+  },
+  "cleanup": {
+    "ownedClusterRemoved": true,
+    "directory": "/workspace/scratch/914b19e157a8/Nine-cloud-r06-memory/docs/research/transcendence/round-06/evidence/t1-revalidation/components/pg-sIHHAJ"
+  },
+  "completedAt": "2026-12-06T06:33:43.128Z"
+}

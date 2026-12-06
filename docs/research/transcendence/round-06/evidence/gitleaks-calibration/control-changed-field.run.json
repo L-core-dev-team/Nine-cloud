@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/workspace/scratch/914b19e157a8/r02-tools/gitleaks",
+    "git",
+    "--no-banner",
+    "--redact",
+    "--exit-code",
+    "1",
+    "--report-format",
+    "json",
+    "--report-path",
+    "/workspace/scratch/914b19e157a8/Nine-cloud-r06-secret/docs/research/transcendence/round-06/evidence/gitleaks-calibration/control-changed-field.report.json",
+    "--config",
+    "/workspace/scratch/914b19e157a8/Nine-cloud-r06-secret/.gitleaks.toml",
+    "--log-opts=4ee76a3190ee68536567a35db6d111f112eb8012..a42c777b7004b18d362015cd3ad71295559f833a",
+    "/tmp/r06-secret-control-hjdxfam4"
+  ],
+  "exitCode": 1,
+  "findings": 129,
+  "reportSha256": "921309e8860bb1686376657be779f9fa4b1ebb41d0bc943370e44b66b4d42f37"
+}

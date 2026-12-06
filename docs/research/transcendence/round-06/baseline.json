@@ -1,0 +1,81 @@
+{
+  "format": "transcendence-round-06-baseline-v1",
+  "round": 6,
+  "remainingAtStart": 8,
+  "userDate": "2026-12-05",
+  "userTimezone": "America/Los_Angeles",
+  "restore": "Uploaded NEXT-ROUND (2).md matched the R05 complete R06 startup prompt; resumed R06, not R01/R02/R05.",
+  "repositories": [
+    {
+      "repository": "L-core-dev-team/Nine-cloud",
+      "pullRequest": 155,
+      "url": "https://github.com/L-core-dev-team/Nine-cloud/pull/155",
+      "head": "2608cda256b157c54394993561111ce4f9539d3c",
+      "headRef": "transcendence/r05-unified-runtime",
+      "base": "69b541b66ec24f2b4b36f251f24586e0cab10e47",
+      "baseRef": "transcendence/r04-visual-evidence",
+      "draft": true,
+      "state": "open",
+      "merged": false
+    },
+    {
+      "repository": "L-core-dev-team/Nine-cloud-Genesis-of-Destiny",
+      "pullRequest": 3,
+      "url": "https://github.com/L-core-dev-team/Nine-cloud-Genesis-of-Destiny/pull/3",
+      "head": "45d717be5d5be035d68f8518fd4f57bcc87aad3d",
+      "headRef": "transcendence/r05-public-opportunities",
+      "base": "375e1b1e6ac4f71a3ee966f4060702bd29c69e6e",
+      "baseRef": "transcendence/r01-observation-equivalence",
+      "draft": true,
+      "state": "open",
+      "merged": false
+    },
+    {
+      "repository": "L-core-dev-team/Nine-cloud-Yingjie",
+      "pullRequest": 6,
+      "url": "https://github.com/L-core-dev-team/Nine-cloud-Yingjie/pull/6",
+      "head": "e22798b91d603a22badb00be9ea0d47c3e932d33",
+      "headRef": "transcendence/r05-unified-consumer",
+      "base": "83cdeb196ea500dff5463c00b5ff45f3d6309789",
+      "baseRef": "transcendence/r04-authoritative-visual",
+      "draft": true,
+      "state": "open",
+      "merged": false
+    }
+  ],
+  "mainBranch": {
+    "ref": "main",
+    "sha": "684aced90726dc9366cb0f156629a992c5e756a4"
+  },
+  "mainCiAtRestore": {
+    "head": "2608cda256b157c54394993561111ce4f9539d3c",
+    "run": 47037357568,
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/L-core-dev-team/Nine-cloud/actions/runs/47037357568"
+  },
+  "changedSincePriorHandoff": "No R05 PR head drift, merge or production build identity was observed. Earlier R05 report status is retained as historical evidence; refreshed CI does not rewrite it.",
+  "equivalentPriorLocalMain": {
+    "head": "f0270fc0ecd4b61c4998b8a474cb1ceb81656bf1",
+    "remote": "2608cda256b157c54394993561111ce4f9539d3c",
+    "tree": "1fbd9738aad525d61226080536b3a139b32363ce"
+  },
+  "isolation": {
+    "main": "transcendence/r06-consequence-integrity",
+    "genesis": "transcendence/r06-ferry-memories",
+    "yingjie": "transcendence/r06-witness-visual"
+  },
+  "production": {
+    "buildSha": "UNKNOWN",
+    "deployed": false,
+    "userDataAccessed": false
+  },
+  "retainedFailure": {
+    "name": "H3B2S false admission",
+    "expected": 0,
+    "actual": 1,
+    "status": "FAIL",
+    "source": "R01–R05 evidence; not rerun as a passing R06 claim"
+  }
+}
+

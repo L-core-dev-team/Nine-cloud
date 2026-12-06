@@ -1,0 +1,45 @@
+{
+  "mode": "--verify",
+  "startedAt": "2026-12-06T06:30:10.183Z",
+  "node": "v24.22.3",
+  "nodeExecutable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+  "status": "FAIL",
+  "main": {
+    "directory": "/workspace/scratch/914b19e157a8/Nine-cloud-r06",
+    "head": "2d2426416598a327ad72aa811adbc0ff0a8cfeab",
+    "tree": "46f6ce1638000c2a204dd017750fc4c58e668065",
+    "trackedChanges": ""
+  },
+  "workspaceBindings": {
+    "@jiuxiao/contracts": "/workspace/scratch/914b19e157a8/Nine-cloud-r06/packages/contracts/dist/index.js",
+    "@jiuxiao/domain": "/workspace/scratch/914b19e157a8/Nine-cloud-r06/packages/domain/dist/index.js",
+    "@jiuxiao/content": "/workspace/scratch/914b19e157a8/Nine-cloud-r06/packages/content/dist/index.js",
+    "@jiuxiao/scene": "/workspace/scratch/914b19e157a8/Nine-cloud-r06/packages/scene/dist/index.js"
+  },
+  "providers": {
+    "genesis": {
+      "directory": "/workspace/scratch/914b19e157a8/Nine-cloud-Genesis-r06",
+      "head": "2b3acd5adfbb492214fcd0317b6b89e19a11984d",
+      "tree": "fdaa28c9dcfb62e03de29caad591fb6c0b6e6995",
+      "trackedChanges": ""
+    },
+    "visual": {
+      "directory": "/workspace/scratch/914b19e157a8/Nine-cloud-Yingjie-r06",
+      "head": "5b1e4485477211474992f8b85173d5083333b94c",
+      "tree": "3afa0b8a691aee1ffd750cc2099e612afbf582bb",
+      "trackedChanges": ""
+    }
+  },
+  "candidateFlags": {
+    "JIUXIAO_PROLOGUE_V13_REVIEW": true,
+    "VITE_R06_EXPERIENCE": true
+  },
+  "externalModel": "NOT_RUN",
+  "newArtwork": "NOT_RUN",
+  "humanPlaytest": "NOT_RUN",
+  "runtimeInputSha256": "4b2b321403ec698fdbfc928f59a79acc21e2ae9fca6aa70da32c288c870be948",
+  "postgres": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+  "origin": "http://127.0.0.1:15176",
+  "error": "AssertionError [ERR_ASSERTION]: browser failed; see /workspace/scratch/914b19e157a8/Nine-cloud-r06/test-results/r06-browser-first/browser.log\n\n1 !== 0\n",
+  "completedAt": "2026-12-06T06:31:35.428Z"
+}

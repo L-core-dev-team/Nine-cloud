@@ -1,0 +1,26 @@
+{
+  "reviewer": "r06_memory",
+  "scope": "Independent source/constraint review of publication read and durable current-head implementation; reviewer did not implement those changes.",
+  "reviewType": "SOURCE_REVIEW_ONLY",
+  "head": "2d2426416598a327ad72aa811adbc0ff0a8cfeab",
+  "files": {
+    "apps/api/src/services/narrative-publication-repository.ts": "2d03a13f907eefb6d6d75131bc4bac693b82f46b85da1c5d8e11b4ea7009a912",
+    "apps/api/src/services/npc-memory-turn-transaction.ts": "42215002b853f9436966d7af399b5fa5ff9ce3343466a75a0ffa71634a0b0f48",
+    "apps/api/src/services/postgres-server-turn.ts": "4731a031c5e3558cc05c2c9e555a85b192c9e3fca85336444045e928c4f30ed2",
+    "apps/api/src/services/server-turn.ts": "dd12097aaebcd21dfde6048b7bea2901751a0632631a14db3ab2458d36c31f7f",
+    "packages/db/pending/0027_narrative_publication.sql": "e7790fb3c1fdd7084ce21f3510e6d3c785894afd46b4c4bee38818f459e92f12",
+    "packages/db/pending/0028_narrative_ownership.sql": "d85007a0dc5922668261081bb6c3ae66f102cdd2bb004349f7d7dde46fbae015",
+    "packages/db/drizzle/0020_npc_memory_recall_semantics.sql": "af1f6e79ac9993a28dddd418b2e38bf5927add04d78d173e99dca05477281084"
+  },
+  "newIndependentPostgresExperiment": "NOT_RUN",
+  "blockingCounterexample": "NOT_FOUND in this scoped review; not a general security proof",
+  "assertions": [
+    "The mutable publication generation state and source are read in one SQL statement snapshot.",
+    "Existing composite foreign keys bind publication generation, request, save, and source generation.",
+    "Lifecycle locks or an explicit read-only snapshot preserve the ownership scope; receipts/context are immutable.",
+    "Current heads bind owner, save, NPC, policy, root branch and revision upper bound.",
+    "Supersession rows bind their globally unique observation grant through a trigger to the same save/branch/NPC and a later rules event.",
+    "Current-head read uses loaded save revision; the existing transactional save CAS rejects concurrent stale commits.",
+    "The 64-head capacity limit fails explicitly rather than dropping authority sources."
+  ]
+}

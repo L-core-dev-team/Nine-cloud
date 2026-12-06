@@ -1,0 +1,8 @@
+{
+  "rawResult": "baseline-talk-log-limit-v2.json",
+  "rawProbe": "talk-log-limit-discovery.mjs",
+  "rawPredicate": "No thrown schema exception; a returned rejection was classified PASS.",
+  "actualObservation": "1727 real initial-state rule transitions succeeded. Turn 1728 returned recorded rejected ENV_PAYLOAD_INVALID; turn 2049 was never reached.",
+  "classification": "CAPACITY_BOUNDARY_OBSERVED_NOT_SUSTAINED_PLAYABILITY_PASS",
+  "correction": "The final probe requires all requested transitions to complete and separately measures a lower bound on the next mandatory event payload. Keep the raw discovery result and do not count its PASS as long-session acceptance."
+}

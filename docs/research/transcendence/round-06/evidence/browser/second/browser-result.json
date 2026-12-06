@@ -1,0 +1,296 @@
+{
+  "status": "PASS",
+  "startedAt": "2026-12-06T06:33:26.008Z",
+  "browser": "158.0.8127.0",
+  "browserArgs": [
+    "--ash-no-nudges",
+    "--disable-domain-reliability",
+    "--disable-print-preview",
+    "--disk-cache-size=33554432",
+    "--no-default-browser-check",
+    "--no-pings",
+    "--font-render-hinting=none",
+    "--disable-features=AudioServiceOutOfProcess,IsolateOrigins,site-per-process",
+    "--enable-features=SharedArrayBuffer",
+    "--ignore-gpu-blocklist",
+    "--in-process-gpu",
+    "--use-gl=angle",
+    "--use-angle=swiftshader",
+    "--enable-unsafe-swiftshader",
+    "--allow-running-insecure-content",
+    "--disable-setuid-sandbox",
+    "--disable-site-isolation-trials",
+    "--headless='shell'",
+    "--no-sandbox",
+    "--no-zygote"
+  ],
+  "checks": [
+    {
+      "name": "A real UI-created R06 continue save uses one HttpOnly session and both pinned providers",
+      "status": "PASS",
+      "layer": "real browser + authenticated HTTP + owned PostgreSQL",
+      "identity": {
+        "saveId": "game-d1fe95c683184b9e0b16385be3f1a166bbfbdc86279ab283637057d59622a9ea",
+        "branchId": "root",
+        "ruleVersion": "prologue-v1.3-transcendence-r06-candidate",
+        "canonVersion": "prologue-canon-v1.1-candidate",
+        "canonArtifactHash": "sha256:04ace8867f5c52e70529a6c0f9a6eaaf647e8ab33dbcc095bd7c83e1f0b88395"
+      }
+    },
+    {
+      "name": "The first selected real talk opportunity commits an aground witness and explicitly historical Genesis memory",
+      "status": "PASS",
+      "layer": "real browser + authenticated HTTP + owned PostgreSQL",
+      "historicalTurnId": "bc95096a-c63d-4539-bef7-1f921e8c79fe",
+      "historicalRevision": 1,
+      "witness": {
+        "schemaVersion": 1,
+        "locationId": "loc_luhuadu",
+        "ferryState": "aground",
+        "observedAtMinute": 315,
+        "atRevision": 1
+      },
+      "receiptSha256": "9ec1457cf96bc983106892c059ca6f3098d78d89aa2da9d874510f8f2f938ff3",
+      "proseSha256": "e398e0fc949719292d4daecd90d2fbf22fd439ac99c5cf0c77e1566965b2b7b5"
+    },
+    {
+      "name": "Leaving the witness behind does not manufacture a current platform observation or image",
+      "status": "PASS",
+      "layer": "real browser + authenticated HTTP + owned PostgreSQL",
+      "revision": 3,
+      "visualReason": "NO_CURRENT_BLOCKED_WITNESS"
+    },
+    {
+      "name": "A first real R06 observation admits the reviewed blocked detail and live bird layer",
+      "status": "PASS",
+      "layer": "real browser + authenticated HTTP + owned PostgreSQL",
+      "revision": 4,
+      "canvasSha256": "b83a3556a8ecab7e316232aa60e0c886ef3a3ad58d4236a871840d4f59207026",
+      "bytes": 444542
+    },
+    {
+      "name": "Actual ward consumption and reef combat clear the world without inventing a remote ferry conversation",
+      "status": "PASS",
+      "layer": "real browser + authenticated HTTP + owned PostgreSQL",
+      "revision": 7,
+      "sublocation": "subloc_reef_ledge"
+    },
+    {
+      "name": "Genuinely decoded old flock layers cannot overlay the R06 cleared frame",
+      "status": "PASS",
+      "layer": "real decoded media completion held by browser harness; actual turns, HTTP bytes and rendered GPU frame",
+      "decodes": [
+        {
+          "path": "/tianguang/loc_wangqitai/detail.flock.webp",
+          "status": "released",
+          "width": 1280
+        },
+        {
+          "path": "/tianguang/loc_wangqitai/detail.flock.webp",
+          "status": "released",
+          "width": 1280
+        }
+      ],
+      "canvasSha256": "7d1d7cd03dec2e5c7a9ecd6dcbd7f770ec53f37371a4f86b773f177f944ace51",
+      "revision": 7
+    },
+    {
+      "name": "New clear observation and current clear image coexist with the unchanged old aground talk",
+      "status": "PASS",
+      "layer": "real browser + authenticated HTTP + owned PostgreSQL",
+      "historicalRevision": 1,
+      "currentRevision": 8
+    },
+    {
+      "name": "Returning to the ferry stays text-only and does not rewrite the old witness before a new talk",
+      "status": "PASS",
+      "layer": "real browser + authenticated HTTP + owned PostgreSQL",
+      "revision": 9,
+      "visualReason": "UNSUPPORTED_PLACE"
+    },
+    {
+      "name": "A new same-place clear talk gives current clear prose, qualified past memory and two distinct historical cards",
+      "status": "PASS",
+      "layer": "real browser + authenticated HTTP + owned PostgreSQL",
+      "revision": 10,
+      "oldTurnId": "bc95096a-c63d-4539-bef7-1f921e8c79fe",
+      "newTurnId": "e632b1fb-67ef-4eec-a3d5-31a72bb1f8b5",
+      "currentProseSha256": "3cad1dd7266ff408c3aa231b171b3fc9887ccc58a43343f180de6bfeff8b24a5"
+    },
+    {
+      "name": "Reload and the exact old request retry retain the old receipt/prose and do not advance or reclassify the world",
+      "status": "PASS",
+      "layer": "real browser + authenticated HTTP + owned PostgreSQL",
+      "oldRevision": 1,
+      "currentRevision": 10,
+      "receiptSha256": "9ec1457cf96bc983106892c059ca6f3098d78d89aa2da9d874510f8f2f938ff3",
+      "proseSha256": "e398e0fc949719292d4daecd90d2fbf22fd439ac99c5cf0c77e1566965b2b7b5"
+    },
+    {
+      "name": "A separate real guest cookie cannot read either provider, old story/receipt or replay the owner action",
+      "status": "PASS",
+      "layer": "real separate browser cookie jar + native guest auth + authenticated HTTP + owned PostgreSQL",
+      "unauthenticatedStatus": 401,
+      "foreignReads": [
+        {
+          "endpoint": "/api/games/<save>/experience",
+          "status": 404,
+          "bodySha256": "c1557014198ae2c7d9855f75121be32e717dc4b3f4f71e7c0f9749cc29b59af6"
+        },
+        {
+          "endpoint": "/api/games/<save>/story",
+          "status": 404,
+          "bodySha256": "c1557014198ae2c7d9855f75121be32e717dc4b3f4f71e7c0f9749cc29b59af6"
+        },
+        {
+          "endpoint": "/api/games/<save>/receipts/<old-key>",
+          "status": 404,
+          "bodySha256": "c1557014198ae2c7d9855f75121be32e717dc4b3f4f71e7c0f9749cc29b59af6"
+        }
+      ],
+      "foreignRetryStatus": 404
+    },
+    {
+      "name": "The opted-in main page reads integrated snapshots and has no uncaught browser errors",
+      "status": "PASS",
+      "layer": "real browser + authenticated HTTP + owned PostgreSQL",
+      "pageReadPaths": [
+        "/api/games/<save>/experience",
+        "/api/games/<save>/experience",
+        "/api/games/<save>/experience",
+        "/api/games/<save>/experience",
+        "/api/games/<save>/experience",
+        "/api/games/<save>/experience",
+        "/api/games/<save>/experience",
+        "/api/games/<save>/experience",
+        "/api/games/<save>/experience",
+        "/api/games/<save>/experience",
+        "/api/games/<save>/experience",
+        "/api/games/<save>/experience"
+      ],
+      "errors": []
+    }
+  ],
+  "turns": [
+    {
+      "revision": 1,
+      "route": "/api/games/<save>/turns",
+      "artifact": "turn-01.json",
+      "eventTypes": [
+        "talk.occurred"
+      ],
+      "receiptSha256": "9ec1457cf96bc983106892c059ca6f3098d78d89aa2da9d874510f8f2f938ff3",
+      "proseSha256": "e398e0fc949719292d4daecd90d2fbf22fd439ac99c5cf0c77e1566965b2b7b5",
+      "narrativeSource": "deterministic"
+    },
+    {
+      "revision": 2,
+      "route": "/api/turns",
+      "artifact": "turn-02.json",
+      "eventTypes": [
+        "item.acquired"
+      ],
+      "receiptSha256": "02fe6bf97bc11b42030f170e0c3e0209b4f6f714335a1ab97951ed567a38c769",
+      "proseSha256": "eec04d17cfddc9867c9e3ecd7c2cd15bca020a697227ef5d8b302e5e62f8ff50",
+      "narrativeSource": "deterministic"
+    },
+    {
+      "revision": 3,
+      "route": "/api/games/<save>/turns",
+      "artifact": "turn-03.json",
+      "eventTypes": [
+        "move.arrived"
+      ],
+      "receiptSha256": "69af39781734841a6cd00e035c067a64c21a7e5569676adc759a3cf60e6b196b",
+      "proseSha256": "97dc995a0bcdc5178d62a03e7482c49d0bc291bdcd727a591c2b749767da052d",
+      "narrativeSource": "deterministic"
+    },
+    {
+      "revision": 4,
+      "route": "/api/games/<save>/turns",
+      "artifact": "turn-04.json",
+      "eventTypes": [
+        "observe.result"
+      ],
+      "receiptSha256": "4b287263704cce5ca7b22c9efa18388f85c5b180443d4f5aab870626380874dc",
+      "proseSha256": "cd56969de162ee877ee476283938f129a7cbff8b17243164470ee61ed4f5e13b",
+      "narrativeSource": "deterministic"
+    },
+    {
+      "revision": 5,
+      "route": "/api/games/<save>/turns",
+      "artifact": "turn-05.json",
+      "eventTypes": [
+        "move.arrived"
+      ],
+      "receiptSha256": "85e565208b103ba858df6f49e895f8409e431b94587cd85cae45bea03d9b6a3b",
+      "proseSha256": "97dc995a0bcdc5178d62a03e7482c49d0bc291bdcd727a591c2b749767da052d",
+      "narrativeSource": "deterministic"
+    },
+    {
+      "revision": 6,
+      "route": "/api/games/<save>/turns",
+      "artifact": "turn-06.json",
+      "eventTypes": [
+        "item.consumed",
+        "item.depleted"
+      ],
+      "receiptSha256": "a18d980597e7cc455db72ccc12ddf2bdffcc826ef9ba454145c77e89714c6a33",
+      "proseSha256": "3a2c6530ea44c02437f291d8faa05d442aa1d349ae2855d3079f66dd51602ff7",
+      "narrativeSource": "deterministic"
+    },
+    {
+      "revision": 7,
+      "route": "/api/games/<save>/turns",
+      "artifact": "turn-07.json",
+      "eventTypes": [
+        "combat.resolved",
+        "quest.completed"
+      ],
+      "receiptSha256": "5625bbdf4ce392c0f8403f6440afc3e1af2807c2eba12919d991ccf54391d87d",
+      "proseSha256": "5da3f3f41b458096dc48c251e446176722b0682b07b105befe6b0e40cf0b1427",
+      "narrativeSource": "deterministic"
+    },
+    {
+      "revision": 8,
+      "route": "/api/games/<save>/turns",
+      "artifact": "turn-08.json",
+      "eventTypes": [
+        "observe.result"
+      ],
+      "receiptSha256": "08f57d0d12e572b2284228dd8b6ea1335c0dc526992926047974f3370bcc43f2",
+      "proseSha256": "9ce04afdaf5a74f1bf6d82e8c9805af4c307982d9ac4935e43fd9211c6f3efa6",
+      "narrativeSource": "deterministic"
+    },
+    {
+      "revision": 9,
+      "route": "/api/games/<save>/turns",
+      "artifact": "turn-09.json",
+      "eventTypes": [
+        "move.arrived"
+      ],
+      "receiptSha256": "9af7b0c5519f1d0c46ee59864fdf45a879de9c1b6379f860b6e8a3300037092d",
+      "proseSha256": "004843db259a752c0323489860d770a6d06a329891b4b14e82733fc9e26a8b00",
+      "narrativeSource": "deterministic"
+    },
+    {
+      "revision": 10,
+      "route": "/api/games/<save>/turns",
+      "artifact": "turn-10.json",
+      "eventTypes": [
+        "talk.occurred"
+      ],
+      "receiptSha256": "e16823f2733de06d1f4c9c55534033fc840fe35c16d0b625ef42fd5d3cf17aa0",
+      "proseSha256": "3cad1dd7266ff408c3aa231b171b3fc9887ccc58a43343f180de6bfeff8b24a5",
+      "narrativeSource": "deterministic"
+    }
+  ],
+  "errors": [],
+  "externalModel": "NOT_RUN",
+  "generatedImage": "NOT_RUN",
+  "humanPlaytest": "NOT_RUN",
+  "independentReview": "NOT_CLAIMED",
+  "scope": "Actual main UI with VITE_R06_EXPERIENCE, real cookie auth/API/owned PostgreSQL, two pinned repository providers",
+  "completedAt": "2026-12-06T06:34:06.816Z",
+  "phase": "foreign-cookie-boundary"
+}

@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { Pool } from 'pg';
 import { ActionIntentSchema, type ActionIntent, type SaveEnvelope } from '@jiuxiao/contracts';
+import { canonicalJson } from '@jiuxiao/domain';
 import { AuthoritativeGameService } from './authoritative-game.js';
 import { PostgresCloudSaveRepository } from './postgres-cloud-save-repository.js';
 import { PostgresNpcMemoryTurnRepository } from './npc-memory-turn-transaction.js';
@@ -70,7 +71,10 @@ describe.skipIf(!databaseUrl)('R06 real-rule witness transactions on PostgreSQL'
 
   it('learns clearance only in a later same-place conversation and preserves old receipt, story and authorized history', async () => {
     const f = await fixture(), first = await f.act('free_text', { text: '对岑九说：这石头怎么办' });
-    const original = JSON.stringify(first.value.receipt), originalText = first.value.narrative;
+    const original = canonicalJson(first.value.receipt), originalText = first.value.narrative;
+    const storedText = async () => (await pool.query('SELECT result::text AS value FROM turn_requests WHERE save_id=$1 AND idempotency_key=$2',
+      [f.id, first.request.idempotencyKey])).rows[0].value;
+    const originalStoredText = await storedText();
     expect(first.context?.npcMemories[0]?.observations[0]).toMatchObject({ evidence: { status: 'last-observed', eventRevision: 1 } });
     const originalHead = (await f.heads())[0]!;
     expect(originalHead.authorizedFacts.ferryWitness).toMatchObject({ ferryState: 'aground' });
@@ -95,7 +99,7 @@ describe.skipIf(!databaseUrl)('R06 real-rule witness transactions on PostgreSQL'
       expect.objectContaining({ evidence: expect.objectContaining({ status: 'last-observed', grantId: head[0]!.grantId }) }),
     ]));
     expect(later.value.narrative).toMatchObject({ status: 'received', text: expect.stringContaining('旧记忆不能再当作眼前的事实') });
-    expect(JSON.stringify(first.value.receipt)).toBe(original);
+    expect(canonicalJson(first.value.receipt)).toBe(original);
     expect(await f.heads(1)).toEqual([originalHead]);
     if (current.schemaVersion !== 3) throw Error('V3 required');
     const historical = await buildNarrativeMemoryContext({ ownerId: f.owner, save: current, receipt: first.value.receipt,
@@ -104,7 +108,8 @@ describe.skipIf(!databaseUrl)('R06 real-rule witness transactions on PostgreSQL'
     expect(historical).toEqual(first.context && { npcMemories: first.context.npcMemories, memoryEvidence: first.context.memoryEvidence });
     const replay = await turns.execute(f.owner, first.request, true);
     expect(replay).toMatchObject({ status: 'accepted', duplicate: true, narrative: originalText });
-    expect(replay.status === 'accepted' && JSON.stringify(replay.receipt)).toBe(original);
+    expect(replay.status === 'accepted' && canonicalJson(replay.receipt)).toBe(original);
+    expect(await storedText()).toBe(originalStoredText);
     expect((await f.load()).revision).toBe(current.revision);
     const story = await archive.read(f.owner, f.id, current.revision);
     expect(story.items.find(item => item.receipt.idempotencyKey === first.request.idempotencyKey)?.text)

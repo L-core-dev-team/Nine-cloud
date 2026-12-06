@@ -1,0 +1,23 @@
+{
+  "capturingAgent": "/root/r06_publication",
+  "acquisitionByThisAdversary": false,
+  "producerMainHead": "af9e5415213c3851b19136e3c6db11a028970423",
+  "producerReportedResult": "12 browser checks PASS, 10 actual legal turns; not independently repeated here",
+  "consumerMainHead": "484fc551afb518f21834d0d8d1af7516b2ac2114",
+  "fixtures": [
+    {
+      "copiedFrom": "/workspace/scratch/914b19e157a8/Nine-cloud-r06/test-results/r06-browser-second/experience-r08-clear-observation.json",
+      "file": "wire-second-r08.json",
+      "sha256": "98a12c210e6b42e3d13227e7e213bb9e84c50d3b729d0af173440582967698eb",
+      "bytes": 56051,
+      "revision": 8
+    },
+    {
+      "copiedFrom": "/workspace/scratch/914b19e157a8/Nine-cloud-r06/test-results/r06-browser-second/experience-r10-clear-talk.json",
+      "file": "wire-second-r10.json",
+      "sha256": "134fdc6f2d04d145c91cdb49ece4a917d3d0e5636b56234ff2858c2d7af69f87",
+      "bytes": 63254,
+      "revision": 10
+    }
+  ]
+}

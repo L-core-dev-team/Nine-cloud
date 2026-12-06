@@ -24,8 +24,9 @@ describe('P1 semantic review approval gate', () => {
     }));
     const digestInput = `${definition.format}\n${manifest.map(({ path, sha256 }) => `${path}\0${sha256}`).join('\n')}\n`;
     const bundleSha256 = `sha256:${createHash('sha256').update(digestInput, 'utf8').digest('hex')}`;
-    // R05 adds a public experience export. The old author signature does NOT
-    // approve these new bytes. Prove the exact additive delta while keeping the
+    // R05 adds a public experience export; R06 adds qualified memory evidence.
+    // The old author signature does NOT approve these new bytes. Prove only
+    // these exact additive deltas while keeping the
     // historical bundle pin and runtime source normalizer untouched.
     expect(bundleSha256).not.toBe(P1_REVIEW_RULE_APPROVAL.bundleSha256);
     const indexPath='packages/contracts/src/index.ts';
@@ -34,8 +35,14 @@ describe('P1 semantic review approval gate', () => {
     expect(currentIndex.endsWith(addition)).toBe(true);
     expect(currentIndex.split(addition)).toHaveLength(2);
     const historicalIndex=currentIndex.slice(0,-addition.length);
+    const domainIndexPath='packages/domain/src/index.ts';
+    const currentDomainIndex=readFileSync(resolve(repositoryRoot,domainIndexPath),'utf8');
+    const temporalAddition="export * from './memory/narrative-evidence.js';\n";
+    expect(currentDomainIndex.split(temporalAddition)).toHaveLength(2);
+    const historicalDomainIndex=currentDomainIndex.replace(temporalAddition,'');
     const historicalManifest=manifest.map(row=>row.path===indexPath
-      ?{...row,sha256:createHash('sha256').update(historicalIndex).digest('hex')}:row);
+      ?{...row,sha256:createHash('sha256').update(historicalIndex).digest('hex')}
+      :row.path===domainIndexPath?{...row,sha256:createHash('sha256').update(historicalDomainIndex).digest('hex')}:row);
     const historicalInput=`${definition.format}\n${historicalManifest.map(({path,sha256})=>`${path}\0${sha256}`).join('\n')}\n`;
     expect(`sha256:${createHash('sha256').update(historicalInput).digest('hex')}`).toBe(P1_REVIEW_RULE_APPROVAL.bundleSha256);
 

@@ -1,0 +1,154 @@
+{
+  "agent": "/root/r06_adversary",
+  "role": "NONIMPLEMENTING_ADVERSARY",
+  "level": "REAL_POSTGRES_REAL_SERVER_TURN_LEGAL_GAMEPLAY_DETERMINISTIC_NARRATIVE",
+  "node": "v24.22.3",
+  "expectedHead": "484fc551afb518f21834d0d8d1af7516b2ac2114",
+  "startedAt": "2026-12-06T06:29:27.517Z",
+  "testSha256": "cbec0cbbca3fe8473dbf71550c3398fc98317c5f586cd638a13ad6b816ff42f2",
+  "cases": [
+    {
+      "name": "No prior witness is unknown; first same-location talk authorizes one actual current-state observation",
+      "status": "PASS",
+      "revision": 1,
+      "narrative": {
+        "status": "received",
+        "text": "岑九指向浅水里的船：这次见到的船，仍搁在浅处。",
+        "source": "deterministic"
+      }
+    },
+    {
+      "name": "Real unrelated legal interactions evict the old witness from bounded journal without deleting durable knowledge",
+      "status": "PASS",
+      "actualLegalCrowTalks": 346,
+      "journalRevision": 347,
+      "journalBytes": 63814,
+      "durableWitnessStillPresent": true
+    },
+    {
+      "name": "Same-value new local witness supersedes an evicted durable predecessor and retains qualified historical narrative",
+      "status": "PASS",
+      "newRevision": 348,
+      "oldEvidence": {
+        "grantId": "grant:v2:69:game-4ec1e5a18ea03b34bf62a57a15df7c96e101e867b29addc7cf9ae58405f965404:root10:npc_cenjiu36:a8e0f781-8359-898c-b093-7d896cf77fcf27:r06-direct-ferry-witness-v1",
+        "npcId": "npc_cenjiu",
+        "eventId": "a8e0f781-8359-898c-b093-7d896cf77fcf",
+        "eventRevision": 1,
+        "observedAtMinute": 315,
+        "channel": "witnessed",
+        "authorizationPolicyVersion": "r06-direct-ferry-witness-v1",
+        "memoryClass": "current-state",
+        "status": "superseded",
+        "supersededAtRevision": 348,
+        "supersededByEventId": "36871ae9-6f3b-87eb-b9d5-3b4fd7e81216"
+      },
+      "narrative": {
+        "status": "received",
+        "text": "岑九指向浅水里的船：这次见到的船，仍搁在浅处。\n我先前记下过：岑九在芦花渡与你交谈时，看见渡船仍搁在浅处。后来已有更新的见证，这段旧记忆不能再当作眼前的事实。",
+        "source": "deterministic"
+      }
+    },
+    {
+      "name": "Reloaded service retries original receipt with exactly the original temporal context and deterministic text",
+      "status": "PASS",
+      "originalReceiptUnchanged": true,
+      "originalNarrativeUnchanged": true,
+      "asOfHeads": 1
+    },
+    {
+      "name": "Durable head reads cannot cross account, NPC, policy or pre-observation revision",
+      "status": "PASS",
+      "deniedRows": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "A competing real turn wins after old-head read; stale CAS commits no loser observation or supersession",
+      "status": "PASS",
+      "winnerCommittedBeforeLoserResume": true,
+      "results": {
+        "winnerRevision": 349,
+        "loser": {
+          "status": "revision_conflict",
+          "currentRevision": 349
+        },
+        "counts": {
+          "loser_events": 0,
+          "loser_receipts": 0,
+          "winner_observations": 1,
+          "winner_supersessions": 1
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Only initial auth-account setup is inserted directly; all game saves/events/outbox/supersessions/journals are written by real game and turn services.",
+    "A transparent wrapper pauses one actual current-head SELECT result; it does not replace returned data, rules, reducers or commits.",
+    "Narrative uses the actual deterministic authored fallback, with capture of its real authorized context; no model call is made.",
+    "No HTTP/browser, T1 host admission, remote mutation, production deployment or human evaluation is claimed.",
+    "This probe targets same-value witness renewal and durable eviction/CAS, not the separate before/after-clearance product journey."
+  ],
+  "head": "484fc551afb518f21834d0d8d1af7516b2ac2114",
+  "tree": "8653c8d6f47fc2fd70a8721f84f3f0df1f85cf26",
+  "sourceBefore": {
+    "apps/api/src/services/prologue-v13-review-plugin.ts": "987493fe391eb5c775d0dbae635f39f9d651fcbe89c7d581da4ca198c0aa0475",
+    "apps/api/dist/services/prologue-v13-review-plugin.js": "3c8764f25acf99b774d8629a16ef5d750f227304b707268d0e4168d4af2a249a",
+    "apps/api/src/services/r06-ferry-witness.ts": "2612c81bf150f0229c4faaab645c29af06501ef9c3ebc3448c56596dfc5455a7",
+    "apps/api/dist/services/r06-ferry-witness.js": "f08e27223dff4c6524533893593e14d772ffa4587030623396be34b760b2f381",
+    "apps/api/src/services/r06-memory-policy.ts": "4f57857bac405c53ab602077bdca8d8d013e0e9f54d8d7056b1ddcd42808e329",
+    "apps/api/dist/services/r06-memory-policy.js": "feed987f1979b04f8fe02a7bedd1196376f1ad5c6ec111ff357fca4244c1c878",
+    "apps/api/src/services/server-turn.ts": "dd12097aaebcd21dfde6048b7bea2901751a0632631a14db3ab2458d36c31f7f",
+    "apps/api/dist/services/server-turn.js": "d5b391456ca2e45b5e82f190c5691e1fe47cd4aa39abd9b7ebef6572e50a667c",
+    "apps/api/src/services/npc-memory-turn-transaction.ts": "42215002b853f9436966d7af399b5fa5ff9ce3343466a75a0ffa71634a0b0f48",
+    "apps/api/dist/services/npc-memory-turn-transaction.js": "367c0fac6601f61ffc6d3ce1a3962853d20b79c9051901c209765d6fe905c608",
+    "apps/api/src/services/postgres-server-turn.ts": "4731a031c5e3558cc05c2c9e555a85b192c9e3fca85336444045e928c4f30ed2",
+    "apps/api/dist/services/postgres-server-turn.js": "c64951acba633c978afaa7519da5a4d3bc8cf84159406ac98e135676a2f9b1c0",
+    "apps/api/src/services/narrative-memory-context.ts": "b45c2608f08ebdfb53991f22715d416bc66f44d71b5238a391090b225e30e874",
+    "apps/api/dist/services/narrative-memory-context.js": "c40da7b9e4263f5dd88e2d85fead51ace9ce40c8dfa32f89ebb495ccec23edab",
+    "packages/domain/src/memory/narrative-evidence.ts": "1a7e1f78692e791391869f45df20957ebba9c5c8b09fee238dd8e231ab220f43",
+    "packages/domain/dist/memory/narrative-evidence.js": "40bb00882f8bd53a00d6daeeb714780e621c6971401fe415461260bfb407cccf",
+    "packages/domain/src/memory/turn-journal.ts": "b63d95b37d4e53878c54dd86e3b2c26b3464cedec3a315d18d7c49ec3c1701b1",
+    "packages/domain/dist/memory/turn-journal.js": "b0878e3fb057ff9ca5e40390419485c8bb9603e67553b0de09485f8208e23ee9",
+    "packages/domain/src/event-log.ts": "810547b4b1b43bb8952d722651c167363c6964d1ecc418c431a2e8805b2c7529",
+    "packages/domain/dist/event-log.js": "6b9215d50c80253be7d05551a14bbe4ce05fd8a44117a130bceecb41a076576c",
+    "packages/domain/src/prologue-v1-rules.ts": "c8b68595c1c3f38da660c6781edbdde77eb1111a8be0a684440167a8c929319f",
+    "packages/domain/dist/prologue-v1-rules.js": "b5e6682b2a24a706a4459c6b1a30932a0c927169739da7841426f35ae5b09391",
+    "packages/content/src/prologue-v13.ts": "9806d455d7d4ac96cc670b4851c9c09a7993d11641d5d8884afa26033ce1569a",
+    "packages/content/dist/prologue-v13.js": "814bba07cc24d406eb07d57baedbc3a2f064a5df6c1f6aec994fde7a11f623d7"
+  },
+  "postgres": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+  "fullEventHashChainValid": true,
+  "status": "PASS",
+  "finalHead": "484fc551afb518f21834d0d8d1af7516b2ac2114",
+  "sourceAfter": {
+    "apps/api/src/services/prologue-v13-review-plugin.ts": "987493fe391eb5c775d0dbae635f39f9d651fcbe89c7d581da4ca198c0aa0475",
+    "apps/api/dist/services/prologue-v13-review-plugin.js": "3c8764f25acf99b774d8629a16ef5d750f227304b707268d0e4168d4af2a249a",
+    "apps/api/src/services/r06-ferry-witness.ts": "2612c81bf150f0229c4faaab645c29af06501ef9c3ebc3448c56596dfc5455a7",
+    "apps/api/dist/services/r06-ferry-witness.js": "f08e27223dff4c6524533893593e14d772ffa4587030623396be34b760b2f381",
+    "apps/api/src/services/r06-memory-policy.ts": "4f57857bac405c53ab602077bdca8d8d013e0e9f54d8d7056b1ddcd42808e329",
+    "apps/api/dist/services/r06-memory-policy.js": "feed987f1979b04f8fe02a7bedd1196376f1ad5c6ec111ff357fca4244c1c878",
+    "apps/api/src/services/server-turn.ts": "dd12097aaebcd21dfde6048b7bea2901751a0632631a14db3ab2458d36c31f7f",
+    "apps/api/dist/services/server-turn.js": "d5b391456ca2e45b5e82f190c5691e1fe47cd4aa39abd9b7ebef6572e50a667c",
+    "apps/api/src/services/npc-memory-turn-transaction.ts": "42215002b853f9436966d7af399b5fa5ff9ce3343466a75a0ffa71634a0b0f48",
+    "apps/api/dist/services/npc-memory-turn-transaction.js": "367c0fac6601f61ffc6d3ce1a3962853d20b79c9051901c209765d6fe905c608",
+    "apps/api/src/services/postgres-server-turn.ts": "4731a031c5e3558cc05c2c9e555a85b192c9e3fca85336444045e928c4f30ed2",
+    "apps/api/dist/services/postgres-server-turn.js": "c64951acba633c978afaa7519da5a4d3bc8cf84159406ac98e135676a2f9b1c0",
+    "apps/api/src/services/narrative-memory-context.ts": "b45c2608f08ebdfb53991f22715d416bc66f44d71b5238a391090b225e30e874",
+    "apps/api/dist/services/narrative-memory-context.js": "c40da7b9e4263f5dd88e2d85fead51ace9ce40c8dfa32f89ebb495ccec23edab",
+    "packages/domain/src/memory/narrative-evidence.ts": "1a7e1f78692e791391869f45df20957ebba9c5c8b09fee238dd8e231ab220f43",
+    "packages/domain/dist/memory/narrative-evidence.js": "40bb00882f8bd53a00d6daeeb714780e621c6971401fe415461260bfb407cccf",
+    "packages/domain/src/memory/turn-journal.ts": "b63d95b37d4e53878c54dd86e3b2c26b3464cedec3a315d18d7c49ec3c1701b1",
+    "packages/domain/dist/memory/turn-journal.js": "b0878e3fb057ff9ca5e40390419485c8bb9603e67553b0de09485f8208e23ee9",
+    "packages/domain/src/event-log.ts": "810547b4b1b43bb8952d722651c167363c6964d1ecc418c431a2e8805b2c7529",
+    "packages/domain/dist/event-log.js": "6b9215d50c80253be7d05551a14bbe4ce05fd8a44117a130bceecb41a076576c",
+    "packages/domain/src/prologue-v1-rules.ts": "c8b68595c1c3f38da660c6781edbdde77eb1111a8be0a684440167a8c929319f",
+    "packages/domain/dist/prologue-v1-rules.js": "b5e6682b2a24a706a4459c6b1a30932a0c927169739da7841426f35ae5b09391",
+    "packages/content/src/prologue-v13.ts": "9806d455d7d4ac96cc670b4851c9c09a7993d11641d5d8884afa26033ce1569a",
+    "packages/content/dist/prologue-v13.js": "814bba07cc24d406eb07d57baedbc3a2f064a5df6c1f6aec994fde7a11f623d7"
+  },
+  "sourceStable": true,
+  "completedAt": "2026-12-06T06:29:37.831Z"
+}

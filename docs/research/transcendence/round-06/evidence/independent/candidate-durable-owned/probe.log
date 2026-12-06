@@ -1,0 +1,12 @@
+{"name":"No prior witness is unknown; first same-location talk authorizes one actual current-state observation","status":"PASS","revision":1,"narrative":{"status":"received","text":"岑九指向浅水里的船：这次见到的船，仍搁在浅处。","source":"deterministic"}}
+{"phase":"legal-journal-eviction","actions":64,"revision":65}
+{"phase":"legal-journal-eviction","actions":128,"revision":129}
+{"phase":"legal-journal-eviction","actions":192,"revision":193}
+{"phase":"legal-journal-eviction","actions":256,"revision":257}
+{"phase":"legal-journal-eviction","actions":320,"revision":321}
+{"name":"Real unrelated legal interactions evict the old witness from bounded journal without deleting durable knowledge","status":"PASS","actualLegalCrowTalks":346,"journalRevision":347,"journalBytes":63814,"durableWitnessStillPresent":true}
+{"name":"Same-value new local witness supersedes an evicted durable predecessor and retains qualified historical narrative","status":"PASS","newRevision":348,"oldEvidence":{"grantId":"grant:v2:69:game-4ec1e5a18ea03b34bf62a57a15df7c96e101e867b29addc7cf9ae58405f965404:root10:npc_cenjiu36:a8e0f781-8359-898c-b093-7d896cf77fcf27:r06-direct-ferry-witness-v1","npcId":"npc_cenjiu","eventId":"a8e0f781-8359-898c-b093-7d896cf77fcf","eventRevision":1,"observedAtMinute":315,"channel":"witnessed","authorizationPolicyVersion":"r06-direct-ferry-witness-v1","memoryClass":"current-state","status":"superseded","supersededAtRevision":348,"supersededByEventId":"36871ae9-6f3b-87eb-b9d5-3b4fd7e81216"},"narrative":{"status":"received","text":"岑九指向浅水里的船：这次见到的船，仍搁在浅处。\n我先前记下过：岑九在芦花渡与你交谈时，看见渡船仍搁在浅处。后来已有更新的见证，这段旧记忆不能再当作眼前的事实。","source":"deterministic"}}
+{"name":"Reloaded service retries original receipt with exactly the original temporal context and deterministic text","status":"PASS","originalReceiptUnchanged":true,"originalNarrativeUnchanged":true,"asOfHeads":1}
+{"name":"Durable head reads cannot cross account, NPC, policy or pre-observation revision","status":"PASS","deniedRows":[0,0,0,0]}
+{"name":"A competing real turn wins after old-head read; stale CAS commits no loser observation or supersession","status":"PASS","winnerCommittedBeforeLoserResume":true,"results":{"winnerRevision":349,"loser":{"status":"revision_conflict","currentRevision":349},"counts":{"loser_events":0,"loser_receipts":0,"winner_observations":1,"winner_supersessions":1}}}
+{"status":"PASS","cases":6,"pass":6,"sourceStable":true}

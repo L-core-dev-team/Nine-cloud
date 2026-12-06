@@ -1,0 +1,8 @@
+{
+  "gitleaksVersion": "8.30.1",
+  "base": "2608cda256b157c54394993561111ce4f9539d3c",
+  "head": "8e74a5fd0d54bc633e3d0c0cbe553e2a7355768e",
+  "command": "GITLEAKS_BIN=/workspace/scratch/914b19e157a8/r02-tools/gitleaks node scripts/audit/secret-scan.mjs --base 2608cda256b157c54394993561111ce4f9539d3c --head 8e74a5fd0d54bc633e3d0c0cbe553e2a7355768e",
+  "exitCode": 0,
+  "scope": "same calibration range only; not final post-archive range"
+}

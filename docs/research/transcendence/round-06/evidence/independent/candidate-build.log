@@ -1,0 +1,13 @@
+Scope: 6 of 11 workspace projects
+packages/content build$ tsc -p tsconfig.json
+packages/contracts build$ tsc -p tsconfig.json
+packages/world build$ tsc -p tsconfig.json
+packages/contracts build: Done
+packages/domain build$ tsc -p tsconfig.json
+packages/content build: Done
+packages/world build: Done
+packages/scene build$ tsc -p tsconfig.json
+packages/scene build: Done
+packages/domain build: Done
+apps/api build$ tsc -p tsconfig.json
+apps/api build: Done

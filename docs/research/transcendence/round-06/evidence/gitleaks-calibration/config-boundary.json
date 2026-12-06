@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "defaultRulesUnchanged": true,
+  "allPreviousConfigurationUnchanged": true,
+  "changedRuleOnly": "generic-api-key",
+  "newExactPathAllowlists": 13,
+  "exactLinePatterns": 129,
+  "runtimeSourceInventoryCount": 344,
+  "calibrationPathsIncludedInRuntimeIdentity": false
+}

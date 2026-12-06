@@ -1,0 +1,4 @@
+{"name":"Historical R1 narrative context is independent of 10000 later stored observations through the real adapter","status":"PASS","contextEqual":true,"reads":{"queries":1,"returnedSqlRows":1,"boundaries":[1]}}
+{"name":"Raw repository as-of positive control reads only R1 and wrong owner reads nothing","status":"PASS","authorizedRead":{"queries":1,"returnedSqlRows":1,"boundaries":[1]},"wrongOwnerRead":{"queries":1,"returnedSqlRows":0,"boundaries":[1]}}
+{"name":"Original accepted request retry still delivers the same historical memory through real ServerTurnService","status":"PASS","actual":{"status":"accepted","duplicate":true,"narrative":{"status":"received","text":"独立测试已接收授权上下文。","source":"model"},"callbackDelta":1,"reads":{"queries":1,"returnedSqlRows":1,"boundaries":[1]}}}
+{"status":"PASS","cases":3,"pass":3,"fail":0,"sourceStable":true}

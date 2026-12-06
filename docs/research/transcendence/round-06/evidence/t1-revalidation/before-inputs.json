@@ -1,0 +1,1932 @@
+{
+  "capturedAtUTC": "2026-12-06T06:33:34.700693+00:00",
+  "repository": "/workspace/scratch/914b19e157a8/Nine-cloud-r06",
+  "head": "af9e5415213c3851b19136e3c6db11a028970423",
+  "tree": "d84573954033f0ed2491b8261124f79da67b97f8",
+  "worktreeStatus": "?? docs/research/transcendence/round-06/evidence/independent/BASELINE-EVIDENCE.md\n?? docs/research/transcendence/round-06/evidence/independent/CANDIDATE-ACCEPTANCE.md\n?? docs/research/transcendence/round-06/evidence/independent/baseline-budget-owned/database-guard.log\n?? docs/research/transcendence/round-06/evidence/independent/baseline-budget-owned/host-result.json\n?? docs/research/transcendence/round-06/evidence/independent/baseline-budget-owned/initdb.log\n?? docs/research/transcendence/round-06/evidence/independent/baseline-budget-owned/migrate.log\n?? docs/research/transcendence/round-06/evidence/independent/baseline-budget-owned/postgres.log\n?? docs/research/transcendence/round-06/evidence/independent/baseline-budget-owned/probe.log\n?? docs/research/transcendence/round-06/evidence/independent/baseline-historical-budget.json\n?? docs/research/transcendence/round-06/evidence/independent/baseline-manifest.json\n?? docs/research/transcendence/round-06/evidence/independent/baseline-talk-log-limit-final.json\n?? docs/research/transcendence/round-06/evidence/independent/baseline-talk-log-limit-final.log\n?? docs/research/transcendence/round-06/evidence/independent/baseline-talk-log-limit-v2.json\n?? docs/research/transcendence/round-06/evidence/independent/baseline-talk-log-limit-v2.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-budget-owned/database-guard.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-budget-owned/host-result.json\n?? docs/research/transcendence/round-06/evidence/independent/candidate-budget-owned/initdb.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-budget-owned/migrate.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-budget-owned/postgres.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-budget-owned/probe.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-build.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-durable-owned/database-guard.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-durable-owned/host-result.json\n?? docs/research/transcendence/round-06/evidence/independent/candidate-durable-owned/initdb.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-durable-owned/migrate.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-durable-owned/postgres.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-durable-owned/probe.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-durable-witness.json\n?? docs/research/transcendence/round-06/evidence/independent/candidate-historical-budget.json\n?? docs/research/transcendence/round-06/evidence/independent/candidate-install.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-long-session-replay.json\n?? docs/research/transcendence/round-06/evidence/independent/candidate-long-session-replay.log\n?? docs/research/transcendence/round-06/evidence/independent/candidate-manifest.json\n?? docs/research/transcendence/round-06/evidence/independent/durable-witness-adversary.mjs\n?? docs/research/transcendence/round-06/evidence/independent/historical-memory-budget.mjs\n?? docs/research/transcendence/round-06/evidence/independent/long-session-replay.mjs\n?? docs/research/transcendence/round-06/evidence/independent/talk-log-discovery-interpretation.json\n?? docs/research/transcendence/round-06/evidence/independent/talk-log-envelope-setup-interpretation.json\n?? docs/research/transcendence/round-06/evidence/independent/talk-log-envelope-setup.json\n?? docs/research/transcendence/round-06/evidence/independent/talk-log-envelope-setup.log\n?? docs/research/transcendence/round-06/evidence/independent/talk-log-initial-setup.json\n?? docs/research/transcendence/round-06/evidence/independent/talk-log-limit-discovery.mjs\n?? docs/research/transcendence/round-06/evidence/independent/talk-log-limit-initial.mjs\n?? docs/research/transcendence/round-06/evidence/independent/talk-log-limit.mjs",
+  "runtimeSourceSha256": "sha256:176ca9853a38ce5e76a8fa8edab26fc4e75389f62d0cd24f0b64fee68956f5d1",
+  "runtimeSourceFiles": [
+    {
+      "path": "apps/api/package.json",
+      "sha256": "9006139ced5e179c7bedc807e9f02b2c2fc5fdaca62cac5b69353c1d4aec8332"
+    },
+    {
+      "path": "apps/api/src/app.ts",
+      "sha256": "5bbe798249602b7d426772e4e322717a017029e9c08990d793471a6feb840679"
+    },
+    {
+      "path": "apps/api/src/card-import/card-model-provider.ts",
+      "sha256": "dcc9a23b311b5d4240b0dd9c39068af335fc29032d2143b1755dcfe8f1e565b3"
+    },
+    {
+      "path": "apps/api/src/card-import/card-provider-runtime.ts",
+      "sha256": "7de47dc0aee913c3a0528e0e3dfac10fcf210b4ed9342dc9e9db4fd2596488d9"
+    },
+    {
+      "path": "apps/api/src/card-import/context.ts",
+      "sha256": "884484ec26a7380dbdec59baf5dce36f9902abff09ecaa6a5f48ecac019ab94f"
+    },
+    {
+      "path": "apps/api/src/card-import/export.ts",
+      "sha256": "a9bb741ea84ec0cb47f1612d532f44afbe24239fd9c9586e6835706b9dc8df1f"
+    },
+    {
+      "path": "apps/api/src/card-import/history-recall.ts",
+      "sha256": "033a6e20406520df6a1d419d701426027f1ba95742585dd590cf3cfcea2a5bd0"
+    },
+    {
+      "path": "apps/api/src/card-import/host.ts",
+      "sha256": "fd4b342d4db8450b9248e1d0c496a2d52c1a0ceea4f643e6a03ac50a48d536ef"
+    },
+    {
+      "path": "apps/api/src/card-import/local-provider.ts",
+      "sha256": "0ebb4874606cdeaf07793f0ddc9ceb8add92330ffffaa99c32ea63769838d5d5"
+    },
+    {
+      "path": "apps/api/src/card-import/local-runtime.ts",
+      "sha256": "f3c570a913427d8dfae7fe1fb00ae0e5e7c5d3630aa0a0c7ce3ef66a6a0d297d"
+    },
+    {
+      "path": "apps/api/src/card-import/model-access.ts",
+      "sha256": "5bd402b1d13434843828ced61d8e8ae3496b82eefb4ec6a6da69536a224e30fd"
+    },
+    {
+      "path": "apps/api/src/card-import/model-budget.ts",
+      "sha256": "24547bb604e549dbce2864d9032f9e80dd12dfd97ba0252fb1c78920f9309ce3"
+    },
+    {
+      "path": "apps/api/src/card-import/parser.ts",
+      "sha256": "9fb379d50d5d9af2e845f54b473fb9cc4e9f13096eccde754d9afa78bb5585da"
+    },
+    {
+      "path": "apps/api/src/card-import/provider-egress.ts",
+      "sha256": "5a27e8f095c6212c61aa7b7ef9f33ca183449d9146b0ad07c9b4a73003364abc"
+    },
+    {
+      "path": "apps/api/src/card-import/router.ts",
+      "sha256": "a87d48585d150d1512c208a9550304a4dd662a8142b23242c4cb04f4257628c7"
+    },
+    {
+      "path": "apps/api/src/card-import/schema.sql",
+      "sha256": "6b19324412646b9ae81dc160921d4d4a741f5d2d523aa78d9660d96818968d12"
+    },
+    {
+      "path": "apps/api/src/card-import/service.ts",
+      "sha256": "d913f4c09a880c21b9b9ab03636a866127dda2d4f5a0640705339ad82f42dd0f"
+    },
+    {
+      "path": "apps/api/src/card-import/thumbnail-worker.ts",
+      "sha256": "c754ad2d333217d3071c52641507d8a48a318274bc9f58539278ba68eabb140e"
+    },
+    {
+      "path": "apps/api/src/card-import/thumbnail.ts",
+      "sha256": "dbbc07f885b115e3d26d72a366dd04f107f5a88f46e90e9949c6cf6a71b91ab4"
+    },
+    {
+      "path": "apps/api/src/card-import/worldbook.ts",
+      "sha256": "2913980799ce481de914c55f214c549b5bcf4d117855f7bee8d40dc5edcf2ab0"
+    },
+    {
+      "path": "apps/api/src/index.ts",
+      "sha256": "6a5cf3e67da86e50531122cfcf123b1c9e2cee2c8d53b552498fa482baee5d06"
+    },
+    {
+      "path": "apps/api/src/routes/account.ts",
+      "sha256": "cf0fc31924365c66638563d2ff25cd147f885e510221f46a32a011f5fee58e9c"
+    },
+    {
+      "path": "apps/api/src/routes/auth.ts",
+      "sha256": "8cda20a6249cda14ebb02e75cee1d5cd2c044b8565e3b4f3f2c0b27bdd0b49f3"
+    },
+    {
+      "path": "apps/api/src/routes/games.ts",
+      "sha256": "7f030792cdb9fa039b9e49b8821a56be7f2345ed4aa58b10e51149f7b6d9b204"
+    },
+    {
+      "path": "apps/api/src/routes/narrative-publications.ts",
+      "sha256": "27cb4028237d375bb582e9566406ca5c7e8384e33930003554efa44a6beeb43d"
+    },
+    {
+      "path": "apps/api/src/routes/saves.ts",
+      "sha256": "067b6bd14afdb79eb0be034cc7b8e637ed35b4592677d09e7aa233c5eae33450"
+    },
+    {
+      "path": "apps/api/src/routes/supabase-auth.ts",
+      "sha256": "a06e5dd8ad760cd6d0ee54a978cbef9b4ff094bf13e48f83382d6935b05fedb8"
+    },
+    {
+      "path": "apps/api/src/routes/turn-http.ts",
+      "sha256": "27507c8b45d113c610677c6776bddcf55226be6da248f205a5e5bf2bc8f2d2e8"
+    },
+    {
+      "path": "apps/api/src/routes/turns.ts",
+      "sha256": "58a929fb36f72213dead6b5ff2665baeeb0d142c6d08eb703a442f23153abf03"
+    },
+    {
+      "path": "apps/api/src/services/account-export.ts",
+      "sha256": "6fab17b58143a9fe3d7dd220e7f49c6f300ef6bf2abf89f6e5bc02b0f7f90117"
+    },
+    {
+      "path": "apps/api/src/services/account-lifecycle.ts",
+      "sha256": "436de3d23a91c9e6a1fa5178240bdcbec5cd48d695a1b9caebf86f169384fce0"
+    },
+    {
+      "path": "apps/api/src/services/account-rate-limit.ts",
+      "sha256": "534263e0189991b498e0556970cce2e407bfd8b6098de8d0b3469318203723a3"
+    },
+    {
+      "path": "apps/api/src/services/account-save-lock.ts",
+      "sha256": "6fde51856941c7033d87da682aada2918cff582d8fed36aec6f63a1950692ef9"
+    },
+    {
+      "path": "apps/api/src/services/approved-player-actions.ts",
+      "sha256": "2c29631fca0693942fc10dda491afcd0e3b005e330fcba4067ac13705b94a5df"
+    },
+    {
+      "path": "apps/api/src/services/auth-failure.ts",
+      "sha256": "b02897f723630a7bf648ec3fbd01a89d829e4ae87016096fddc97044d680945f"
+    },
+    {
+      "path": "apps/api/src/services/auth-runtime.ts",
+      "sha256": "c6a76977cbb19f5070b1210635993d692d2511e3888fcf6beea823e5cca3c54e"
+    },
+    {
+      "path": "apps/api/src/services/author-rules-gate.ts",
+      "sha256": "b5151e5a5a8ecad00fa75f15bac6e991039bfe17adb089956326b2d6d617cb10"
+    },
+    {
+      "path": "apps/api/src/services/authoritative-game.ts",
+      "sha256": "f4dcc0e7c4c6c949b05533f99104303abd4ae067492f14a4d3ed993b84d19486"
+    },
+    {
+      "path": "apps/api/src/services/cloud-archive-lifecycle.ts",
+      "sha256": "8eacee6bc00f1db90eb0e2f71cbe2d89bbb23e74630c19a1b157402dc87ae2ed"
+    },
+    {
+      "path": "apps/api/src/services/cloud-save-service.ts",
+      "sha256": "0a18b5d5c98760dfedce26e93a158ccd347c3a369d5d91bc6f95a695436efa67"
+    },
+    {
+      "path": "apps/api/src/services/data-policy-node.ts",
+      "sha256": "72062d770a9a606bdbb609cf38c90f664dc56675c9c8de50c8c0efbe37490f0d"
+    },
+    {
+      "path": "apps/api/src/services/data-policy.ts",
+      "sha256": "aa140bb965ca3f86ed8fd96b2bb8e0b9fbc200dee62dbaa3ad8121f68ff76045"
+    },
+    {
+      "path": "apps/api/src/services/data-retention.ts",
+      "sha256": "59f2339ff77101847d13c0c4b1954bd903c3c076e91c5786ded3025d5b024eb6"
+    },
+    {
+      "path": "apps/api/src/services/email-auth.ts",
+      "sha256": "d9ee44f80a9762cd903087fcefd6f23027c29d1cc4d1e331a235c963cdb2d873"
+    },
+    {
+      "path": "apps/api/src/services/entitlement-ledger.ts",
+      "sha256": "cf7583ef35e1b1ddff43eb514a3facf009bec55239134fb2ee3fa3dc9ada476a"
+    },
+    {
+      "path": "apps/api/src/services/experience-provider-pins.ts",
+      "sha256": "08a355048b316d62673c02c004a2b0b635d216cb9cdc9f02cb689e5261c2b071"
+    },
+    {
+      "path": "apps/api/src/services/experience-provider-r06-pins.ts",
+      "sha256": "0b16c86a604d56b9b4807ee7bcb548492e9731dcabc8df0cb8038886ecafc8bd"
+    },
+    {
+      "path": "apps/api/src/services/experience-providers.ts",
+      "sha256": "25c75fccfe3bd9ff3fa561f4f44bfdb91871aee9e0fe5e3555c225eac1b24d9b"
+    },
+    {
+      "path": "apps/api/src/services/external-erasure.ts",
+      "sha256": "b228ee464934bba0f9a2f3ca19b02d1c3c2ebf8788026e9b83b0ea9bd96499c4"
+    },
+    {
+      "path": "apps/api/src/services/game-read-snapshot.ts",
+      "sha256": "163cfe8d91baac2343ac7f6755581cb0e84c7284e41a260416f21799678c15f3"
+    },
+    {
+      "path": "apps/api/src/services/gameplay-runtime.ts",
+      "sha256": "ddff1ec691026dc3ddde5a342df8fe4e9acfb18c2abcdf7f6bea68b6b09409f7"
+    },
+    {
+      "path": "apps/api/src/services/narrative-memory-context.ts",
+      "sha256": "b45c2608f08ebdfb53991f22715d416bc66f44d71b5238a391090b225e30e874"
+    },
+    {
+      "path": "apps/api/src/services/narrative-outbox-worker.ts",
+      "sha256": "c82e2d191388873d2808d52a475da7f0d078d55d76b614a24f72b287151e91ae"
+    },
+    {
+      "path": "apps/api/src/services/narrative-ownership-v2.ts",
+      "sha256": "2f9ece160e71eb80f3aef24ece8c5ee937bcdbb4a9b47a1173ee1a2f02865857"
+    },
+    {
+      "path": "apps/api/src/services/narrative-publication-repository.ts",
+      "sha256": "2d03a13f907eefb6d6d75131bc4bac693b82f46b85da1c5d8e11b4ea7009a912"
+    },
+    {
+      "path": "apps/api/src/services/narrative-scheduler.ts",
+      "sha256": "069c877a1954b1ced1df1bd95b7967645f5bb2ea36d26fd6483f08aee9c866af"
+    },
+    {
+      "path": "apps/api/src/services/narrative-v2-runtime.ts",
+      "sha256": "99b5fb09a03b1ce52826bc597453b3c76d434af176192695705b33a5618ba5bf"
+    },
+    {
+      "path": "apps/api/src/services/npc-memory-recall.ts",
+      "sha256": "a494821ec2941564ffb01a086d66e744abdf3aa6b5ede50ad5d6f36c45f9c800"
+    },
+    {
+      "path": "apps/api/src/services/npc-memory-turn-transaction.ts",
+      "sha256": "42215002b853f9436966d7af399b5fa5ff9ce3343466a75a0ffa71634a0b0f48"
+    },
+    {
+      "path": "apps/api/src/services/p1-memory-policy.ts",
+      "sha256": "82984d77000311cc5ea134607276694f02ad3bc4822938761b1a930014eaab81"
+    },
+    {
+      "path": "apps/api/src/services/p1-narrative-hints.ts",
+      "sha256": "60a774390f82b50c85bb4e1305c668e2f8586160c192de83f0d72335c53430e2"
+    },
+    {
+      "path": "apps/api/src/services/p1-nlu-runtime.ts",
+      "sha256": "836e7acb5ac651f4f3947a4d86e72f82b6619c45fc4c679d17d4f0ea735d4a43"
+    },
+    {
+      "path": "apps/api/src/services/p1-prologue-plugin.ts",
+      "sha256": "e3d1fc56643e644841c3aa929a8ef95f24239242da77db1b3e2ad09aa25b2637"
+    },
+    {
+      "path": "apps/api/src/services/p1-review-rule-approval.ts",
+      "sha256": "025eeff4f95e26ea9be8115f0f6027a2f065f87c4470a032edd97f2772cab65e"
+    },
+    {
+      "path": "apps/api/src/services/p1-review-semantic-gate.ts",
+      "sha256": "f14b4db5c79dd0bd1d5ae4dbaf277e77970175598833f8f7743e6276ebf8e55c"
+    },
+    {
+      "path": "apps/api/src/services/p1-rule-semantic-functions.ts",
+      "sha256": "b64d39a09fabffe0bf817721d612254f8ec48b3cc078d164651be659d4715b8a"
+    },
+    {
+      "path": "apps/api/src/services/player-experience.ts",
+      "sha256": "a0474d7dd886ec87c4556fdeefae68b357342f9a3caeb001a67382ee2111cbd8"
+    },
+    {
+      "path": "apps/api/src/services/player-world-view.ts",
+      "sha256": "f38dccead3372804c268209f1b4202eb8919f241782a41a0e11a9f2ec6ee1dfd"
+    },
+    {
+      "path": "apps/api/src/services/policy-cloud-save-repository.ts",
+      "sha256": "6a85276eb799a188a4587020513d69edd527833ac1c93c69fdc2807e08c262d3"
+    },
+    {
+      "path": "apps/api/src/services/postgres-cloud-save-repository.ts",
+      "sha256": "631edfeb1515373b0ac57cac88921b7a82268db6832e586af0acc2bbd8b11730"
+    },
+    {
+      "path": "apps/api/src/services/postgres-email-auth.ts",
+      "sha256": "ce327b3f5f8fb5df9e89d820bf0a56cae45703314e5e0608f4c8f65d30e68973"
+    },
+    {
+      "path": "apps/api/src/services/postgres-entitlement-ledger.ts",
+      "sha256": "06d1151c7045fcea16fb59152053ac83ef3c0b354452ce4d8d43dd37c6ff5d7d"
+    },
+    {
+      "path": "apps/api/src/services/postgres-server-turn.ts",
+      "sha256": "4731a031c5e3558cc05c2c9e555a85b192c9e3fca85336444045e928c4f30ed2"
+    },
+    {
+      "path": "apps/api/src/services/preview-release-runtime.ts",
+      "sha256": "8c0a257c1e09df6d0e02029c638908837cae60894edb2ba764dfde77eea8fa81"
+    },
+    {
+      "path": "apps/api/src/services/preview-rule-approval.ts",
+      "sha256": "8c0a3a16ed91b58c60133c61821f612f92594de0cde48d9db2c7543086df1d07"
+    },
+    {
+      "path": "apps/api/src/services/prologue-v11-review-plugin.ts",
+      "sha256": "eef0e500da8a8eee836fa85985751dc72c629cde9538e08c3dfa048b9bcb100a"
+    },
+    {
+      "path": "apps/api/src/services/prologue-v12-observation.ts",
+      "sha256": "124b33c0acb4e7b26a7334ad54e6c89d9d12ef352b9efa5965654a3b12042751"
+    },
+    {
+      "path": "apps/api/src/services/prologue-v12-review-plugin.ts",
+      "sha256": "4783265fe8a7d5bf2f8d8d32d363eb911a6676701cfb5e3db7551d73348a56fe"
+    },
+    {
+      "path": "apps/api/src/services/prologue-v13-observation.ts",
+      "sha256": "0680fa5cb0b183c3d35c326b7370c7d5522e1b911b00201f99680514067b5b3a"
+    },
+    {
+      "path": "apps/api/src/services/prologue-v13-review-plugin.ts",
+      "sha256": "987493fe391eb5c775d0dbae635f39f9d651fcbe89c7d581da4ca198c0aa0475"
+    },
+    {
+      "path": "apps/api/src/services/provider-narrative.ts",
+      "sha256": "5dbc4cfe75519327e87c5086844ff1e1a9cc776728acb252eb52252506a962dd"
+    },
+    {
+      "path": "apps/api/src/services/r06-ferry-witness.ts",
+      "sha256": "2612c81bf150f0229c4faaab645c29af06501ef9c3ebc3448c56596dfc5455a7"
+    },
+    {
+      "path": "apps/api/src/services/r06-memory-policy.ts",
+      "sha256": "4f57857bac405c53ab602077bdca8d8d013e0e9f54d8d7056b1ddcd42808e329"
+    },
+    {
+      "path": "apps/api/src/services/rule-resolver.ts",
+      "sha256": "502ebf2260788a24141effc4b4613ec85938064c5b913e1c15318a48167a6712"
+    },
+    {
+      "path": "apps/api/src/services/rule-semantic-fingerprint.ts",
+      "sha256": "8e5793ccd50540d3270dc5ee89365e5beada116bf245911a210618a7ea989720"
+    },
+    {
+      "path": "apps/api/src/services/save-storage-contract.ts",
+      "sha256": "f5c29dd49ee4057cbb93ecfe5a47523d443078fc1c7831683c211616ec6aa5b4"
+    },
+    {
+      "path": "apps/api/src/services/server-turn.ts",
+      "sha256": "dd12097aaebcd21dfde6048b7bea2901751a0632631a14db3ab2458d36c31f7f"
+    },
+    {
+      "path": "apps/api/src/services/story-archive.ts",
+      "sha256": "0b8b3ad0e6f797d7547c2c07dc5e8c5cd0c3a44cb8c6783f501306e05307c5be"
+    },
+    {
+      "path": "apps/api/src/services/supabase-auth.ts",
+      "sha256": "689ebe6154a580f7c0b6c7ab80b64deeaffa0a0119cd0d2c66285c3b64da482f"
+    },
+    {
+      "path": "apps/api/src/services/tencent-ses-api.ts",
+      "sha256": "96efc2aa7115aff5406ce414ecbef5a361a529d1fc527a9096e267f2381c12c9"
+    },
+    {
+      "path": "apps/api/src/services/transcendence-r03-identity.ts",
+      "sha256": "c3339ae80cf3dcde95092d8ccac56201d40703682a144444f0bbf915601758e7"
+    },
+    {
+      "path": "apps/api/src/services/transcendence-r05-identity.ts",
+      "sha256": "8e75ce9d3d7063a197f6001fdd16d466a059f7df35329a728576de1fb35024be"
+    },
+    {
+      "path": "apps/api/src/services/turn-runtime.ts",
+      "sha256": "aa108eec54067081eec4c3cc9a05e5472bbad113d2ee7d332ee59a25f486c8dc"
+    },
+    {
+      "path": "apps/api/src/services/turnstile.ts",
+      "sha256": "a73d0ce593998b23c181cdf3bcf7eb10617cc522a1c369afe4d83b2a9129ae88"
+    },
+    {
+      "path": "apps/api/src/worker-configuration.d.ts",
+      "sha256": "349a76452453ca3a2210b9566691ccc03a50f2544526baaeeed1b038922ba913"
+    },
+    {
+      "path": "apps/api/src/worker.ts",
+      "sha256": "f4852f2005e901c07a6f8c99894d852c87f78e78b267ff04a6f4854f1592aae7"
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "6f874b69d89a8d7a70f786f1396c0d1e3f756c748eb6967d6af01c3e0ac49e1e"
+    },
+    {
+      "path": "apps/web/src/action-draft.ts",
+      "sha256": "da8af2f04304b6ac011a3c20f1690c56eb886dc91a23c771036d009b105b06bf"
+    },
+    {
+      "path": "apps/web/src/ai-call-logs.ts",
+      "sha256": "569b01bc390b23b07966e4e4e1aff741d0a4fc715837778dbaf0ece604abbbad"
+    },
+    {
+      "path": "apps/web/src/ai-generation-request.ts",
+      "sha256": "1647c2e30ecdfb2b9df3188bc154b3006b1fe1ce59b6e282e97d616b4b19d886"
+    },
+    {
+      "path": "apps/web/src/ai-model-compatibility.ts",
+      "sha256": "bde6758b19d1cbfbd9d4af92b734f793fe82171244266a5311f16d3604ec6ff1"
+    },
+    {
+      "path": "apps/web/src/ai-model-inventory.ts",
+      "sha256": "6cbbb5b7c22c7ed7450c3e87a92b488bc1cefefb1ce77b1c7b42f27d458becdc"
+    },
+    {
+      "path": "apps/web/src/ai-model-list.ts",
+      "sha256": "2dc2ab7c381dd089797739d01eec4fa66ef2d8f8aa7c76b0ace38f0056f9186e"
+    },
+    {
+      "path": "apps/web/src/ai-model-pricing.ts",
+      "sha256": "0946207e14e5471569887a6e5b8bf6f92c03854084f183af6120d0b32299e1bd"
+    },
+    {
+      "path": "apps/web/src/ai-protocols.ts",
+      "sha256": "07435976b2babb47fcd84add81793935c404cccfb936df1810cfdd9f4a306b67"
+    },
+    {
+      "path": "apps/web/src/ai-provider-catalog.ts",
+      "sha256": "83dac450483ea9c85a00d96b7868658c44cae9f4e11d32c19f8d223135cdadcb"
+    },
+    {
+      "path": "apps/web/src/ai-provider-errors.ts",
+      "sha256": "7c6eb3122bf6a110daf4b78f44acdedd761409abcc979403f7674701b927549c"
+    },
+    {
+      "path": "apps/web/src/ai-settings.tsx",
+      "sha256": "55af250339cb1d55eda64fdc7d3fa7df77ecd9addad6de4372f52199680274b9"
+    },
+    {
+      "path": "apps/web/src/ambient-audio.ts",
+      "sha256": "0a4d416e2cff77b7913858c91da02da468727f827156d508577f254b01bfcdad"
+    },
+    {
+      "path": "apps/web/src/api-url.ts",
+      "sha256": "48728455e3d84f7ff93f45ec72dd52470ada11530dfbf3b24a1e67df6af93a53"
+    },
+    {
+      "path": "apps/web/src/authoritative-turn-store.ts",
+      "sha256": "bf8bc3aab7256914512957096d987c60e8d59d385b37ba49c2d9511dbaa1643f"
+    },
+    {
+      "path": "apps/web/src/candidate-atlas.ts",
+      "sha256": "5fc154abd6defaffb3f26484c558952105fbbb7260c7f963adf6ed88f21c0871"
+    },
+    {
+      "path": "apps/web/src/card-availability.ts",
+      "sha256": "7199b52bf3ea9861d283d62a25e6c7c7dbf4158d396dfef886f62cbdb5d61966"
+    },
+    {
+      "path": "apps/web/src/card-import-client.ts",
+      "sha256": "06d021780deee6241a6e61df17c3560546d185c3b2921e82e58b9f041fcb14bb"
+    },
+    {
+      "path": "apps/web/src/card-ui-fixture.tsx",
+      "sha256": "220274c7702cf3a05a39161773d77b6ef038d9bdbc50b9bbf329020c805f72a4"
+    },
+    {
+      "path": "apps/web/src/character-options.ts",
+      "sha256": "c030d6f8910daedae8359a83823e7a8c9c66ce5d6eb1256c811fa02edbe671d1"
+    },
+    {
+      "path": "apps/web/src/cloud-game-cache-bridge.ts",
+      "sha256": "1cff8f92ee3a7ff9ad53ce563485ee3efcdf7a115d0d5fbb4860495f2480a35a"
+    },
+    {
+      "path": "apps/web/src/cloud-game-cache.ts",
+      "sha256": "6520caee8e85fc04418873d7e790a4901bc42495cba8b79f820fe06fd3986a22"
+    },
+    {
+      "path": "apps/web/src/cloud-sync.ts",
+      "sha256": "37731ca98958ca0513133a4ebbf40754eb26a59c61df5a28856608fea4d920ca"
+    },
+    {
+      "path": "apps/web/src/components/DesignSpecimen.tsx",
+      "sha256": "60affb5a8e445839a542f0af572132831284a46f374abb5ae662104695bb13ae"
+    },
+    {
+      "path": "apps/web/src/components/GameShell.tsx",
+      "sha256": "a7004a58d9958953b6f828d90580997d14f274200523730be457fcf95c91167a"
+    },
+    {
+      "path": "apps/web/src/components/GlassHeader.tsx",
+      "sha256": "922e82fc0a025674be41ab32c056f4d8181e6d704827923e43c811cab53741f7"
+    },
+    {
+      "path": "apps/web/src/components/LiquidGlass.tsx",
+      "sha256": "6648c9db5e9baa89a5e1c60ccf0134611475372d4d4d74029cb16c663f72337f"
+    },
+    {
+      "path": "apps/web/src/components/LiquidGlassDemo.tsx",
+      "sha256": "da26e512be447f9a978512bc8ce3585999ef027c4fc32f8a98acac3ab69275d7"
+    },
+    {
+      "path": "apps/web/src/components/ModelPicker.tsx",
+      "sha256": "bb245edf935e64387f0c292646361baf44205cb9f987d9fa7bf64148107749e5"
+    },
+    {
+      "path": "apps/web/src/components/ReadableData.tsx",
+      "sha256": "b4f06cd82af10ac3870c8ce8d8a39a21129347aa9e0fd86cddc30e55ca2287b8"
+    },
+    {
+      "path": "apps/web/src/components/RouteModuleBoundary.tsx",
+      "sha256": "a9e6650eea5504348665027c41acb6f0f9434be3e333f185889a8d3ee238dc3b"
+    },
+    {
+      "path": "apps/web/src/components/design-specimen.css",
+      "sha256": "ac880c0a9e842a748eccf949df3cef9f01db34433c99075c10b78e1aee1fe8b6"
+    },
+    {
+      "path": "apps/web/src/components/folio-sample.ts",
+      "sha256": "680af8e4b4c93fd79ea01c6234195c83aa9a3763a96dd68f6ffdefcc48343769"
+    },
+    {
+      "path": "apps/web/src/components/game-shell.css",
+      "sha256": "6c2f986051418d188125f7d4ebad60ce147d5a6c48e6bf5c3e0d7e3c11c36cec"
+    },
+    {
+      "path": "apps/web/src/components/liquid-glass-demo.css",
+      "sha256": "d6887a0a5339afaa4127280f21dec00dcafbcf3b48bcdf36b39d8d73a748bdf1"
+    },
+    {
+      "path": "apps/web/src/components/liquid-glass.css",
+      "sha256": "b4e22240ff7ace6a5c7e6c6b3f5a43501be2f3df4bc49cebd6192c806847eb2d"
+    },
+    {
+      "path": "apps/web/src/components/story-first.css",
+      "sha256": "f2e2aeeadae0ac1421ea67db6ce0ef2e2c179eb9bf4fd33b4dfa829b2d823257"
+    },
+    {
+      "path": "apps/web/src/design-system/fonts.css",
+      "sha256": "1b327f41e8f578633a79dcc67274d4ddcf6f5fd7eaf50768a311192bcbf5f7c4"
+    },
+    {
+      "path": "apps/web/src/design-system/jx-e.css",
+      "sha256": "295c13f1f6a4b4d089040b56a2f289192a63e0418b471a73fae203c968acd8ca"
+    },
+    {
+      "path": "apps/web/src/design-system/light-controller.ts",
+      "sha256": "ccfe71969c7611640cf31453b0d752d1a38736229ff4b93e2ec9945de1fc9e60"
+    },
+    {
+      "path": "apps/web/src/design-system/story-e.css",
+      "sha256": "fc14622db2b8c22b1ded5ef9d283d88153e4485e9251bcf1df174dbf7051b502"
+    },
+    {
+      "path": "apps/web/src/design-system/tokens-v2.css",
+      "sha256": "9a5c1e8b7c96e0ffe3c1642ae95edca7270c7b0916c616e7c1878677523fdc1e"
+    },
+    {
+      "path": "apps/web/src/design-system/tokens.css",
+      "sha256": "745beea729afb0b16c7189f7c4ace459aa5019cd0368db858a0271b75a5a9743"
+    },
+    {
+      "path": "apps/web/src/design-system/tool-e.css",
+      "sha256": "1c53cb4f629d616419ed3e2c3cef27e2fb9f883438470a23f4fc80d068f4440c"
+    },
+    {
+      "path": "apps/web/src/experience-client.ts",
+      "sha256": "19ed446b0a327cf3648806a64112802e9ab4f3c728632075ddc71d312b177fd0"
+    },
+    {
+      "path": "apps/web/src/export-save.ts",
+      "sha256": "5dac55f1a83c029dc05708a11de238030569db440cefef2b1e8da439a5e40cdf"
+    },
+    {
+      "path": "apps/web/src/game-creation.ts",
+      "sha256": "3336c15b89656c4be101cd39345e5902ad58ac43c97386907275ef9d3aa75ce2"
+    },
+    {
+      "path": "apps/web/src/gameplay-brief.ts",
+      "sha256": "429864993f173ac6c3db93ea7e21a92bc7850ae660d9fad5781b348a7b64ef02"
+    },
+    {
+      "path": "apps/web/src/graphics-settings.ts",
+      "sha256": "5e55c6b80ee439bdd63d4a28383e3735b541a6037c11f239e841f49c04741f7e"
+    },
+    {
+      "path": "apps/web/src/idb.ts",
+      "sha256": "c7f1041a3eb1a79dfdf4646848cb0a8fc01bf9d6221de61c1232b51e94cb396d"
+    },
+    {
+      "path": "apps/web/src/internal-turn-workspace.ts",
+      "sha256": "84cb4093f7bb047b285533d3e3c5827a7175ef2d1cdcc9e489a1c0d2c7e285f5"
+    },
+    {
+      "path": "apps/web/src/legacy.ts",
+      "sha256": "44b9303de11765d5200309f0d011f81562ca877435800e872c9608e87e903583"
+    },
+    {
+      "path": "apps/web/src/main.tsx",
+      "sha256": "afb3cd9ff34581d034c76a90d3a52b5b385c826909e1c474d46be952b6795c39"
+    },
+    {
+      "path": "apps/web/src/media-compat.ts",
+      "sha256": "04772f9d8e4f439b6821d952789ad849d0244f0d8006fe329df1e08f2fa9064c"
+    },
+    {
+      "path": "apps/web/src/p2-candidate-action-parser.ts",
+      "sha256": "9f6bb989800a1856223f64cbe5d122b1cad8bbeec322e4a562698bb03eb680d9"
+    },
+    {
+      "path": "apps/web/src/p2-candidate-digest-queue.ts",
+      "sha256": "318c061d4ef94002625bc9abe42c868acdca4e70093aac5fed039827bca6e008"
+    },
+    {
+      "path": "apps/web/src/p2-candidate-digest-review.ts",
+      "sha256": "3f087208e6b8e165011843e60dd278eeeae72ad0d289a781885ad95b381d655d"
+    },
+    {
+      "path": "apps/web/src/p2-candidate-memory-store.ts",
+      "sha256": "465297bef528f67adefe1bf48c231085fd47ae19d547dd33e2aaec4d0bdc728a"
+    },
+    {
+      "path": "apps/web/src/p2-candidate-narrative.ts",
+      "sha256": "23b720820bc4bdd8e329d19ce7a29169301e8e09c89faf0c6d498063fb3266b5"
+    },
+    {
+      "path": "apps/web/src/p2-candidate-offline-store.ts",
+      "sha256": "5ddaa6b3316091da14247b66282f99d59a3a8ff7025a1b9617f304f6e64cf2e2"
+    },
+    {
+      "path": "apps/web/src/p2-candidate-offline.ts",
+      "sha256": "f0b7b96e70c4031640cf9e480fa68401d64ad1096052563511dc25959b45aca2"
+    },
+    {
+      "path": "apps/web/src/p2-review-gameplay-runtime.ts",
+      "sha256": "d1be8565ffe51bc3ea5dc44128845c01ec592f0843ceedcb7fa98e5835bf342a"
+    },
+    {
+      "path": "apps/web/src/page-narrative.ts",
+      "sha256": "963e26779dbff740407e163f2f1c7d920f8d7ce679b33a57bc00080e4fa9c871"
+    },
+    {
+      "path": "apps/web/src/pages/Landing/Landing.tsx",
+      "sha256": "390c1a46b44d02fbefd21f7dc7b4ee39e5d6532ebef265b585d2c8f477e91478"
+    },
+    {
+      "path": "apps/web/src/pages/Landing/landing-e.css",
+      "sha256": "1f943494b79258d113670ab5ab2196fc6bee75de4515b723625321f5075bc49c"
+    },
+    {
+      "path": "apps/web/src/pages/Landing/landing.css",
+      "sha256": "bf67a724db5c10fd7f59b18a675faf454a4b651157ce534193773afbc7f49348"
+    },
+    {
+      "path": "apps/web/src/pages/archive-e.css",
+      "sha256": "f71227776d3ac00550e0e9eecf9e357d6f3f443ea4f4d567c06b76c280cdf5f3"
+    },
+    {
+      "path": "apps/web/src/pages/lobby-e.css",
+      "sha256": "9615644842fbf9b1d30a46d05ebce4ff6e5c435e8656a09e2d81d8b6aab59722"
+    },
+    {
+      "path": "apps/web/src/pages/world-e.css",
+      "sha256": "e790aeb373654026678aea75e1e4acc88e5253e755e7e1696e8527f92ee88f79"
+    },
+    {
+      "path": "apps/web/src/playtest-channel.ts",
+      "sha256": "1847a9a3a83ada43fdf4f6ba3c5d97e78614badde2555aa04670bbd57747901d"
+    },
+    {
+      "path": "apps/web/src/receipt-event-view.ts",
+      "sha256": "52748cd0b5d83ecd45d43a49075a84fa4bb4c0c72e3dd13f85413e874eaeaefb"
+    },
+    {
+      "path": "apps/web/src/routes/AccountLifecyclePanel.tsx",
+      "sha256": "70c40e9459f9cf2f4fca430a923b6932087588a5b876d946e934798f735f4c07"
+    },
+    {
+      "path": "apps/web/src/routes/CardArea.tsx",
+      "sha256": "c818a7e8909dc2f41396b5bbdc66a372e81bbb6975885a79929cbf5a4f9ce0ac"
+    },
+    {
+      "path": "apps/web/src/routes/CardLibrary.tsx",
+      "sha256": "148d8270ef14037a6094f516cd0c127e2b11e5d81b6e5eec6a440d2c9184099d"
+    },
+    {
+      "path": "apps/web/src/routes/CardProfile.tsx",
+      "sha256": "290332f388711e880f49c389ed4cf78bfb827626f72f32900f7069053884d531"
+    },
+    {
+      "path": "apps/web/src/routes/CardSession.tsx",
+      "sha256": "62ebacf82276e0ddc3d4f6f00abf938479cc71c12642ee7b73607a9d26d851b5"
+    },
+    {
+      "path": "apps/web/src/routes/CloudGame.tsx",
+      "sha256": "bcb4238b50a9e3e43bc48ccf9d6b798311284d7db17c2e1caaa8c29592890da0"
+    },
+    {
+      "path": "apps/web/src/routes/CloudSettings.tsx",
+      "sha256": "8b16acf8e51a02e21e401cb43417f6b115fde2944c41dc10a6e2f5d832c6b709"
+    },
+    {
+      "path": "apps/web/src/routes/GraphicsSettings.tsx",
+      "sha256": "7a0c84d37e02135756bf47adb18994eb64b5e390eee9e7c77f43222591f9e34f"
+    },
+    {
+      "path": "apps/web/src/routes/P2ReviewGame.tsx",
+      "sha256": "1b9598a1148345f00365ddb632f44c8171a1a8b36d777915369ba90f18d279aa"
+    },
+    {
+      "path": "apps/web/src/routes/TurnWorkspace.tsx",
+      "sha256": "ccaed68b75d5f38d3c0c19ad7fafd5b3811be9a31dc87e3fdbf88b4d8df78c56"
+    },
+    {
+      "path": "apps/web/src/routes/WorldbookPanel.tsx",
+      "sha256": "3ec9cda46c6717f70c0a38ce211318002ad2ca5829c6ed39a187d921773d240d"
+    },
+    {
+      "path": "apps/web/src/routes/card-e.css",
+      "sha256": "03a62d0697e396b06b4bedccf55feeeeb2016f1393c9068f2a0194062aeb680f"
+    },
+    {
+      "path": "apps/web/src/routes/card-ui.css",
+      "sha256": "003ff9038e961823772f89cdcf6fe1eb115caeaa14e0b23cf168ff81e20a448d"
+    },
+    {
+      "path": "apps/web/src/routes/cloud-game-errors.ts",
+      "sha256": "02666af76496d51da71fbe6e4d01c3df5f2e8c32344f010f367cc3efaf335cea"
+    },
+    {
+      "path": "apps/web/src/routes/liezhuan-e.css",
+      "sha256": "38fa286e696f10a96cea1e131f92b4a3b637b1a1fc8ffa959c8cea87a348c6c6"
+    },
+    {
+      "path": "apps/web/src/routes/worldbook-e.css",
+      "sha256": "dea3f009486d5d00f7dafd2391d1bc873b4c0aab2654eed26d8c121f1aa60542"
+    },
+    {
+      "path": "apps/web/src/scene-media.ts",
+      "sha256": "9c0f4a011c0dfdf7aaa1d1fc75dde9d567a61ca2ebdf73d9115d60fcc82dbf2b"
+    },
+    {
+      "path": "apps/web/src/scene.tsx",
+      "sha256": "705a0f569af22125c76b7a56f928d5aa9c4afe5ad35d328fedf4d584568faaa3"
+    },
+    {
+      "path": "apps/web/src/scenes/SceneAtmosphere.tsx",
+      "sha256": "da4f662e1def9e88cce275176f9a3bc95fd2e693825d217fba8cf05019f1fc87"
+    },
+    {
+      "path": "apps/web/src/storage.ts",
+      "sha256": "0b308ba4b0217345bf4ad5f1583e83ba1df37aca065f371af7243713f3808ec0"
+    },
+    {
+      "path": "apps/web/src/style.css",
+      "sha256": "38d584452de04af46ad2f753bc8642b9fc0ae47bfcaf56184e24a96b605f6383"
+    },
+    {
+      "path": "apps/web/src/test-fixtures/experience-r05/README.md",
+      "sha256": "e2c9480b07ba97a249f27e973fbd7ac207c9ab7e88e92ee49c6fce4d07142470"
+    },
+    {
+      "path": "apps/web/src/test-fixtures/experience-r05/fixture-r0-experience.json",
+      "sha256": "685eedb736ac4ede1884f129139e23bbabc019096580aa7767b59043616f007e"
+    },
+    {
+      "path": "apps/web/src/test-fixtures/experience-r05/fixture-r1-unobserved-experience.json",
+      "sha256": "ed7de291ed5d04a989728ce321b593611ad4bc61823569062b1280bb329f1496"
+    },
+    {
+      "path": "apps/web/src/test-fixtures/experience-r05/fixture-r2-blocked-experience.json",
+      "sha256": "36ee8559cdd72d637639076557ee8e5e2d591c4b0eae2ab3b1c0c925931566de"
+    },
+    {
+      "path": "apps/web/src/test-fixtures/experience-r05/fixture-r4-cleared-experience.json",
+      "sha256": "5e680c32b0fb1efd8179302bf7c5be7cae189227e670007132243feb8c155778"
+    },
+    {
+      "path": "apps/web/src/tianguang/IntegratedVisual.tsx",
+      "sha256": "7ad2ea4fff715799e61e305cd5b2c22d8c024b0638cbdd3211c787d55a1056dc"
+    },
+    {
+      "path": "apps/web/src/tianguang/Soundscape.tsx",
+      "sha256": "79c13a73f5a3e1583a987cd4e575f24b1d7cdb86629b8c16a2c87c024ad435d7"
+    },
+    {
+      "path": "apps/web/src/tianguang/TianguangScene.tsx",
+      "sha256": "b35be5e00303955a7a14a831f495e4bcb3de984c0e73d1354750003b9b845829"
+    },
+    {
+      "path": "apps/web/src/tianguang/director.ts",
+      "sha256": "e7c1d3a6d8b9e18a1d22166746a579446ec3287139b8d0fb505d052c58a3cd25"
+    },
+    {
+      "path": "apps/web/src/tianguang/renderer-gpu.ts",
+      "sha256": "e8479a12d5dee75feac309e56a8706c331dd6a8efdeda51cff6d3c60627d40c9"
+    },
+    {
+      "path": "apps/web/src/tianguang/renderer.ts",
+      "sha256": "061ebfa251c7ff1cfe0997dfb5bc74a3f6826733db1784917ec2b00a035a679f"
+    },
+    {
+      "path": "apps/web/src/tianguang/tianguang.css",
+      "sha256": "d3057be0bb16ef958a1be3b4fc06c051975570542f6ef6d4ef847a6831b65827"
+    },
+    {
+      "path": "apps/web/src/turn-client.ts",
+      "sha256": "a116dc99fc27adb31c0ccba6afc27dee60736ea47078617a81cca321ffbae48f"
+    },
+    {
+      "path": "apps/web/src/turn-narration.ts",
+      "sha256": "56f358385f81828633f2dfc8b5b8dad5470c43254d8fc1c1a2bad7aad5483ae2"
+    },
+    {
+      "path": "apps/web/src/ui/AiTwoModels.tsx",
+      "sha256": "1bf7b68469131b109f60fa8bc41fffe5498d025850edce927896100fed0c9d7b"
+    },
+    {
+      "path": "apps/web/src/ui/CardPortrait.tsx",
+      "sha256": "92cc4f2fb5518608d85083b2dd8b8fa2b3f8cecf366e9eae787d6aef8d0ec73d"
+    },
+    {
+      "path": "apps/web/src/ui/Folio.tsx",
+      "sha256": "670a2339fcfe07d19b27a76c4ddd651387a657781b40af530fede6aa1d26fa5f"
+    },
+    {
+      "path": "apps/web/src/ui/Ornaments.tsx",
+      "sha256": "001124c94962454f924adff08f7606bd3d7b6e5327b1ceb312dcf15c430b06ac"
+    },
+    {
+      "path": "apps/web/src/ui/ReadingPrefs.tsx",
+      "sha256": "c9f6cb86e75d367cb8c2586d1d5a2f82eff861a62d61b4a229b443004abd801e"
+    },
+    {
+      "path": "apps/web/src/ui/RealmSeal.tsx",
+      "sha256": "47418a2f899b99a9396d7cb9368b10f3ee9a0d7e3fbc08de1dd675e5e91e57dd"
+    },
+    {
+      "path": "apps/web/src/ui/ai-two-e.css",
+      "sha256": "d16d481e2d72cc9b838498516494295d3bd1fbd14937b72a98672d7aef01612d"
+    },
+    {
+      "path": "apps/web/src/ui/card-availability-cache.ts",
+      "sha256": "190ef99d08d21311debcfe20a906cc9f3d58b29668c5f1cf9dc229c1dc19becb"
+    },
+    {
+      "path": "apps/web/src/ui/folio-e.css",
+      "sha256": "223f2d1e9f3341cb5e02cbc67d29e9b572e32fb6a0b30f84e01a2a1af45f974a"
+    },
+    {
+      "path": "apps/web/src/ui/folio-flag.ts",
+      "sha256": "e715701c2f081e1c26a15cb53a473288e766e79a1b73fef52dc8771c79a1f1fb"
+    },
+    {
+      "path": "apps/web/src/ui/realm-e.css",
+      "sha256": "5a049bc60330a1d50b2cce6abe0e1f9f26d99301f1ec889c78ff570ebd59c8ff"
+    },
+    {
+      "path": "apps/web/src/ui/realm.ts",
+      "sha256": "b9af84de3769db6f90dfa325db3a95ccced9fe20b397fc24530e700673b47ae7"
+    },
+    {
+      "path": "apps/web/src/ui/recent.ts",
+      "sha256": "4df7d152d1c1ebb80f733e432df9ba06a78e4652eb37b56fd14c5bdb95d10f1b"
+    },
+    {
+      "path": "apps/web/src/ui/resume.ts",
+      "sha256": "f229f4be82d19ed4c1eaf38b5e2770da8d45c34e65b2e157b6c1159745547362"
+    },
+    {
+      "path": "apps/web/src/use-cloud-game-session.ts",
+      "sha256": "b7b71b561624ac10a5da367552edc259ef586d13b22a8c0cb0e50d6464675d1c"
+    },
+    {
+      "path": "art/tianguang/manifest.json",
+      "sha256": "9a69eeef92c896addf675ca759f39a8a7c51a11a809ef67b6ae2a74a4ec0a14b"
+    },
+    {
+      "path": "packages/content/package.json",
+      "sha256": "05022b09376f3058d9ae0290763979d3d43169d0ee1408b3313d933476b03c3f"
+    },
+    {
+      "path": "packages/content/src/canon-artifact.ts",
+      "sha256": "dfe5cbdf92f1bd7b7c31e565e173188ebfcb543f2fc3c6fe4e2f70cf701b4d26"
+    },
+    {
+      "path": "packages/content/src/canon-receipts.json",
+      "sha256": "9b47fd7db0ac756437f4658afb02c5ad0040b08fcdccb92092da90b333330e60"
+    },
+    {
+      "path": "packages/content/src/canon-runtime-v1.1-candidate.json",
+      "sha256": "04ace8867f5c52e70529a6c0f9a6eaaf647e8ab33dbcc095bd7c83e1f0b88395"
+    },
+    {
+      "path": "packages/content/src/canon-runtime.json",
+      "sha256": "ee4237a75d64729cdfba08937dc40f81855e59c90bd5c88fc4eb24e29a2a4572"
+    },
+    {
+      "path": "packages/content/src/canon.registry.json",
+      "sha256": "2fbaab0609bf51edae91996be32e8a6c76a1b496b2a6d80bb926dcef8b391943"
+    },
+    {
+      "path": "packages/content/src/index.ts",
+      "sha256": "b46be0f4e70c868ea0910abc2904270d614403c4929e800547429f16e8a8c277"
+    },
+    {
+      "path": "packages/content/src/p1-review-candidate.ts",
+      "sha256": "d50a57870bec999721fafc02b7f70025ea6c4206aa85632054411b5aa024281d"
+    },
+    {
+      "path": "packages/content/src/prologue-v11.ts",
+      "sha256": "852ef92fe3f0c0212904b30bcda66c66eb458ef2fe327ce680559575734b4695"
+    },
+    {
+      "path": "packages/content/src/prologue-v12.ts",
+      "sha256": "763f112aad6cb757cf46c868fa7528ea55f4219cd31ded209333dc8a40d2146a"
+    },
+    {
+      "path": "packages/content/src/prologue-v13.ts",
+      "sha256": "9806d455d7d4ac96cc670b4851c9c09a7993d11641d5d8884afa26033ce1569a"
+    },
+    {
+      "path": "packages/content/src/prologue/prologue-v1.rulebook-candidate.ts",
+      "sha256": "e45ede3035770bc4dcc56c85daddfd567314eea9ac8bfbc3821edda89f6a53c4"
+    },
+    {
+      "path": "packages/content/src/prologue/prologue-v1.ts",
+      "sha256": "5a73149978919112d2ec2e29064a0c82e5c487c68b46444d9b5699b00fb49d7a"
+    },
+    {
+      "path": "packages/content/src/realm-order.ts",
+      "sha256": "9847047e4fe5026654326317b8ae10f1da6d1e214851664978859a7cbb7fd616"
+    },
+    {
+      "path": "packages/content/src/rules/prologue-v1.constants.ts",
+      "sha256": "f759db23414c2987e61d9c45d712686be0a56b2ccf71fb9c8f54881909533e3d"
+    },
+    {
+      "path": "packages/content/src/scenes/manifest.ts",
+      "sha256": "27227fcc154cbd9c7b169294b17b48c93944d17086c4a784edf4ec2deaf966c7"
+    },
+    {
+      "path": "packages/content/src/source-register.ts",
+      "sha256": "bf85252796ad4e41b3d2d422eaa61cf34c751d3ae739be2065b23eba1fba9e22"
+    },
+    {
+      "path": "packages/content/src/worldbook-publisher.ts",
+      "sha256": "421468c5c9cf6972a969a9a68cb00e40e9012d7a865320684d3e6440503ebe1a"
+    },
+    {
+      "path": "packages/content/src/worldbook.ts",
+      "sha256": "c58637ad8a86ff8ccd90dfe7501dbf113b0d49ee097b631e0cb3aec8eedbf532"
+    },
+    {
+      "path": "packages/contracts/package.json",
+      "sha256": "9e79c577bf1f3a4d2630f7f89517e924a480d9f8ba9eb82ecaa4f227d5a5e240"
+    },
+    {
+      "path": "packages/contracts/src/action.ts",
+      "sha256": "47c4d032048a3931981580127a84886fddd2d77f7a1f5cdb326f41c76d27af6a"
+    },
+    {
+      "path": "packages/contracts/src/character-profile.ts",
+      "sha256": "be77262084e2b8282747133ffa8c478ea6fd354b0962625dfbe3e207d6e7c552"
+    },
+    {
+      "path": "packages/contracts/src/decision.ts",
+      "sha256": "a7c61da21a856423791d9758ece67be467ceb099f41b34b14d4581a9b100876a"
+    },
+    {
+      "path": "packages/contracts/src/errors.ts",
+      "sha256": "695eb0dbe55c92e97b23e96e7b948f898c1950c99c3951666d9bf12428dcba9d"
+    },
+    {
+      "path": "packages/contracts/src/event.ts",
+      "sha256": "8f536702ce7c3deb998916f08882391646e73b38a1962a6441290fee519750ba"
+    },
+    {
+      "path": "packages/contracts/src/experience.ts",
+      "sha256": "9cfebd554a6e02c319cb9c34b35112d1968cc9e298fc792b223894de504bc53d"
+    },
+    {
+      "path": "packages/contracts/src/index.ts",
+      "sha256": "d5bbcc55faaf4bbbb219fab8f149345373bacc53608acd47532d9b1ac7d8b3cb"
+    },
+    {
+      "path": "packages/contracts/src/json-bounds.ts",
+      "sha256": "38bcd46b149da54edfd614349f7c2233c720bbe4b3af58d2eb3eb7851c24a9c7"
+    },
+    {
+      "path": "packages/contracts/src/legacy-save.ts",
+      "sha256": "7afb14648bfe628a97909634e7e328d4ac677dc10b92d1fc806ec3ef925745c3"
+    },
+    {
+      "path": "packages/contracts/src/prologue.ts",
+      "sha256": "901dd80e74c81ea68d942312816bcf84dc7fd69283fa65ee1aa1d2747ad07273"
+    },
+    {
+      "path": "packages/contracts/src/save.ts",
+      "sha256": "cd7a76f0d4e26e6d3dcb078498b035e0e1828b54365bebe18e565af70780e0ed"
+    },
+    {
+      "path": "packages/contracts/src/state-delta.ts",
+      "sha256": "f73404acf344cb5f2d009df1d19aa621dad09ef3bee5ff46ede9e7852258ae59"
+    },
+    {
+      "path": "packages/contracts/src/turn.ts",
+      "sha256": "8d20a49ca6c68ecb53c617c67c1760d68ffc7880cc1429a94ea24ac50d456204"
+    },
+    {
+      "path": "packages/contracts/src/world.ts",
+      "sha256": "285db04f009dc0f27e24427350ed8ce75c70c69dd89da7adfff42febb9c1252a"
+    },
+    {
+      "path": "packages/db/drizzle/0000_glamorous_robbie_robertson.sql",
+      "sha256": "731b447f3b3b0e19b3e1600f0a44d71dab9607f7db109977574e692adbae81e5"
+    },
+    {
+      "path": "packages/db/drizzle/0001_s7_entitlement_ledger.sql",
+      "sha256": "8fbb82cfa3196510c6707e8f66b11eec8a2058c81f64ca3e2febb5371021f084"
+    },
+    {
+      "path": "packages/db/drizzle/0002_s4_npc_memory_atomic.sql",
+      "sha256": "de22e094b3cec254b155e468909d62c6a27b4d2e5f2911a4f68571ff88f0ca77"
+    },
+    {
+      "path": "packages/db/drizzle/0003_s6_email_auth.sql",
+      "sha256": "581214973cadd1a37ac0157d5dbbd90d32125d47502dabcc9bb0b0173ae719cb"
+    },
+    {
+      "path": "packages/db/drizzle/0004_s6_archive_trash.sql",
+      "sha256": "e078859176232b4eb450c05dd12e04872702587980f9bea35e0fd499b0974c28"
+    },
+    {
+      "path": "packages/db/drizzle/0005_fearless_shatterstar.sql",
+      "sha256": "08ec61fa3e76e496602938bdbd79056278fba98bc177e254a1c649c9d27f63ab"
+    },
+    {
+      "path": "packages/db/drizzle/0006_next_the_enforcers.sql",
+      "sha256": "5f68293a854a6770d7d8b2adcdc5b43e1fc1b4af168e84be75a7e98c0f55312b"
+    },
+    {
+      "path": "packages/db/drizzle/0007_account_erasure_ledger.sql",
+      "sha256": "1b24e43cdc643b13d9b45931d2daba555ef087a0269092e09a799bd00302f417"
+    },
+    {
+      "path": "packages/db/drizzle/0008_sec_integrity_auth_limits.sql",
+      "sha256": "8f55be10d57ee90387c442eb8f151867b95d6e02cd6ed339c83e26e38a171d0f"
+    },
+    {
+      "path": "packages/db/drizzle/0009_overjoyed_crystal.sql",
+      "sha256": "b4f810987bc54b18763397ea4c4cb36f3692e1fe9946e0e76b9da1b58efa7af6"
+    },
+    {
+      "path": "packages/db/drizzle/0010_retention_purge_receipt.sql",
+      "sha256": "2398f7c4c9766588d090fb26cc895450c704e52faa88f7799b7498e768388dc7"
+    },
+    {
+      "path": "packages/db/drizzle/0011_test_cleanup_database_guard.sql",
+      "sha256": "822d18d761301ca77880d59a465d6e8cc36a1d0e3025665d197dea3ff1b3fee1"
+    },
+    {
+      "path": "packages/db/drizzle/0012_closeout_runtime_controls.sql",
+      "sha256": "28124b7cdf5596ab08894bede0add68b05b4990aa214c47a9889880ad25cc31c"
+    },
+    {
+      "path": "packages/db/drizzle/0013_event_integrity_ownership.sql",
+      "sha256": "5cea34a3374c3e56619972d341a9a16e2ecce527378db44ae30866734f41498a"
+    },
+    {
+      "path": "packages/db/drizzle/0014_npc_authorized_observation_outbox.sql",
+      "sha256": "5501f275773e55a7ab897cba4aecb0dba345d67fce58f1f32a47dff4b7e04f0a"
+    },
+    {
+      "path": "packages/db/drizzle/0015_p1_gameplay_persistence.sql",
+      "sha256": "14711c747eb5a87106a3492bd28249d4cc33c0f95dec9acfece1fb3aeb985a66"
+    },
+    {
+      "path": "packages/db/drizzle/0016_supabase_external_identity.sql",
+      "sha256": "3eaadd2f9c07e41dfe90398f80a21de6cfe4e74377bd806b106b24ed4315401d"
+    },
+    {
+      "path": "packages/db/drizzle/0017_p2_authority_lineage.sql",
+      "sha256": "cfcf2348c6da5d3c7bf0e91e3f998a207aa060ee3135b436223e17bf1983095c"
+    },
+    {
+      "path": "packages/db/drizzle/0018_p2_canon_artifact_identity.sql",
+      "sha256": "a4e878fbb3579cfa73eb82e157f25ec3704a195a18c95b1b7f8d0a47885b4d17"
+    },
+    {
+      "path": "packages/db/drizzle/0019_p1_guest_accounts.sql",
+      "sha256": "02926e4864b38556029adaff31e92214226b90dea8a0699ea7808e760036ddff"
+    },
+    {
+      "path": "packages/db/drizzle/0020_npc_memory_recall_semantics.sql",
+      "sha256": "af1f6e79ac9993a28dddd418b2e38bf5927add04d78d173e99dca05477281084"
+    },
+    {
+      "path": "packages/db/drizzle/0021_p4_recall_upgrade_catchup.sql",
+      "sha256": "fc0caec22e795d06f40b5577b31ce022420cca2ded98b8e9d7b04d14566e16e4"
+    },
+    {
+      "path": "packages/db/drizzle/0021_recall_upgrade_compatibility.sql",
+      "sha256": "63698efc15825b0c9e638ced2d8fcb1ae515cc987fa5cf2a0add6aed79496367"
+    },
+    {
+      "path": "packages/db/drizzle/0022_function_scope_hardening.sql",
+      "sha256": "64b731c2a843519271e716f7b8d0b3e26e66476af7280e01fd9767e0262eabeb"
+    },
+    {
+      "path": "packages/db/drizzle/0023_legacy_0017_0019_catchup.sql",
+      "sha256": "94e2ba9c3ee3d607d764986271bfd0cdc1f387b5c7b3e82a721315c09fe2a410"
+    },
+    {
+      "path": "packages/db/drizzle/0024_story_narratives.sql",
+      "sha256": "33589e90725a17a66cee9d0e21a5eba8630fa27dc66a1b31db13d4b964887eed"
+    },
+    {
+      "path": "packages/db/drizzle/0025_card_install_upgrade.sql",
+      "sha256": "2bd4a0e809a248b9867a8fd3c35e783900082a83d3b3ea92510a8bd8aea6db42"
+    },
+    {
+      "path": "packages/db/drizzle/0026_account_recovery_governance.sql",
+      "sha256": "e7f1302d1467fde8d73ccba3d0de7b3d971df8b10aac1a2112a952009ccbb814"
+    },
+    {
+      "path": "packages/db/drizzle/0029_game_character_profile.sql",
+      "sha256": "7e6f12ca205fa0ae8634d1a5110f3d5ab63c9561835d6dc8f692e5a9549cd66c"
+    },
+    {
+      "path": "packages/db/drizzle/0030_turn_event_chain_checkpoint.sql",
+      "sha256": "63e7e8e5fa3c3b9180d46cc15669bd162c1deb901544f798040359e6861f4863"
+    },
+    {
+      "path": "packages/db/drizzle/meta/0000_snapshot.json",
+      "sha256": "f601d91494c395a648005f50948fa5090695297820daa778b45faa335e3aad2e"
+    },
+    {
+      "path": "packages/db/drizzle/meta/0001_snapshot.json",
+      "sha256": "1246ef4c65508709fadb4ec5a631a6bec24e7a72b8195ff72f002e8e64b79a1f"
+    },
+    {
+      "path": "packages/db/drizzle/meta/0002_snapshot.json",
+      "sha256": "28d844eeb488586bb0cf096050156bd64afc5649cae9dd7129177260410ec062"
+    },
+    {
+      "path": "packages/db/drizzle/meta/0003_snapshot.json",
+      "sha256": "582855119ec6600fa268e8d335824e673aee0584975b583ad383c7dd89828dbc"
+    },
+    {
+      "path": "packages/db/drizzle/meta/0004_snapshot.json",
+      "sha256": "7f0ed5dc6d60eb243d123c9266f58c23f05cfce25dd1eeb204322370ef3a4c14"
+    },
+    {
+      "path": "packages/db/drizzle/meta/0005_snapshot.json",
+      "sha256": "1f56f8b371f9c85f68bc902434c402026e7c93cf9bfa1d5770395e23333f3f7b"
+    },
+    {
+      "path": "packages/db/drizzle/meta/0006_snapshot.json",
+      "sha256": "856c8d0676f33fbc2e83e070e8cdabf43df29594f24f51d35171ebee1f3ca870"
+    },
+    {
+      "path": "packages/db/drizzle/meta/0007_snapshot.json",
+      "sha256": "22b904fbe4fa6e322a898cba18d6778c64a919ca80ef37baab5d5b0205c65ec4"
+    },
+    {
+      "path": "packages/db/drizzle/meta/0008_snapshot.json",
+      "sha256": "4d4c7c5d19869ff5cdbe700abea1d9b0ced46ab77d3d9df11931d152841503e2"
+    },
+    {
+      "path": "packages/db/drizzle/meta/0009_snapshot.json",
+      "sha256": "c4f5d11eeb3845cf1a3dc74f94f7a0dd2d1942702ca252c24ed5d601481a32e9"
+    },
+    {
+      "path": "packages/db/drizzle/meta/0023_snapshot.json",
+      "sha256": "de56af4747b36c12fcd1b07ae2b0bcf9aad94e5faec60b0f1da2c2c863b15e24"
+    },
+    {
+      "path": "packages/db/drizzle/meta/_journal.json",
+      "sha256": "e8797b8707179a4c9a4fe0984e1b198000b0e285a6963d7aabc1e41eba09de88"
+    },
+    {
+      "path": "packages/db/package.json",
+      "sha256": "cb0dd318d9ed4c035ef5eaf22ae1ccc866c055034cbbe54beeff49266279fe49"
+    },
+    {
+      "path": "packages/db/pending/0027_narrative_publication.sql",
+      "sha256": "e7790fb3c1fdd7084ce21f3510e6d3c785894afd46b4c4bee38818f459e92f12"
+    },
+    {
+      "path": "packages/db/pending/0028_narrative_ownership.sql",
+      "sha256": "d85007a0dc5922668261081bb6c3ae66f102cdd2bb004349f7d7dde46fbae015"
+    },
+    {
+      "path": "packages/db/src/schema.ts",
+      "sha256": "881cef88d9251ff3b8affc5e884366c4c03ccea25b1aa263a17218a4848b3fd3"
+    },
+    {
+      "path": "packages/domain/package.json",
+      "sha256": "588219c8a868974e3cd7c9ee475ff876e14da1bef95aba812f676d08e0518e4a"
+    },
+    {
+      "path": "packages/domain/src/__golden__/prologue-v1-replay.json",
+      "sha256": "8041d8c08e1db70836f134d01449f2735896751aec6bf64436046e81c17e3fd7"
+    },
+    {
+      "path": "packages/domain/src/event-log.ts",
+      "sha256": "810547b4b1b43bb8952d722651c167363c6964d1ecc418c431a2e8805b2c7529"
+    },
+    {
+      "path": "packages/domain/src/index.ts",
+      "sha256": "a407703bfe030a04afb7b6ed2218849d9492cdab8d37dac30be4f8aa57c1d493"
+    },
+    {
+      "path": "packages/domain/src/memory/belief.ts",
+      "sha256": "b716efe88e001a7ef0b14f8929eac8156e47e45bf2000654ae485ab59c1a1a9c"
+    },
+    {
+      "path": "packages/domain/src/memory/narrative-evidence.ts",
+      "sha256": "1a7e1f78692e791391869f45df20957ebba9c5c8b09fee238dd8e231ab220f43"
+    },
+    {
+      "path": "packages/domain/src/memory/p4-recall-cues-v1.json",
+      "sha256": "d3dcd20c850741d5095b960488310007a163b03b53cb40aaa60b57dae9031e31"
+    },
+    {
+      "path": "packages/domain/src/memory/p4-recall-policy-v1.json",
+      "sha256": "a7e096c182da6e5e77f2f5d8ae6fafe84786e8c481ea2b033125aecb8529a70c"
+    },
+    {
+      "path": "packages/domain/src/memory/p4-recall-policy-v2.json",
+      "sha256": "5da8bd8e61e4859e5492b5393e3f458b12ded9cc36025858415fbe51c27261de"
+    },
+    {
+      "path": "packages/domain/src/memory/policy.ts",
+      "sha256": "859cd67c856a6a654eb3f4c6ced416869c56b6574a88eeeeda491c76e9cfde1c"
+    },
+    {
+      "path": "packages/domain/src/memory/recall-authorized.ts",
+      "sha256": "ad1703c120d1a3fe2ee6cf30dc2b506929bbc296204467ff28b50b1db566792e"
+    },
+    {
+      "path": "packages/domain/src/memory/retrieve.ts",
+      "sha256": "4b912ad7d175e380dbcb533a5bd42e9074a17532cf7235803ddf670ba4f26aa3"
+    },
+    {
+      "path": "packages/domain/src/memory/turn-journal.ts",
+      "sha256": "b63d95b37d4e53878c54dd86e3b2c26b3464cedec3a315d18d7c49ec3c1701b1"
+    },
+    {
+      "path": "packages/domain/src/narrative-scheduler.ts",
+      "sha256": "937f615ff19dd4765e3e4077a699fdbcf51d5d814bb8287a357903fddafeccb1"
+    },
+    {
+      "path": "packages/domain/src/nlu/action-parser.ts",
+      "sha256": "fb7374c307998b2a384bfad385e6a5ce19bd9501bc1982b29aade0e2bdd72e70"
+    },
+    {
+      "path": "packages/domain/src/nlu/index.ts",
+      "sha256": "38391f5c8ae965779fff766fa95e4164cc745b7d5225a97f27041c4c14ba566e"
+    },
+    {
+      "path": "packages/domain/src/nlu/prologue-v1-nlu-fixtures.ts",
+      "sha256": "53ed4f2b9204cd0ae2220537b32238a1d9bb644eb25285b13da6f90df41b62b5"
+    },
+    {
+      "path": "packages/domain/src/projection.ts",
+      "sha256": "0fd33f1040113f34d40c76c321852673147b65d85e723e1f042bb783cce8af9a"
+    },
+    {
+      "path": "packages/domain/src/prologue-v1-rules.ts",
+      "sha256": "c8b68595c1c3f38da660c6781edbdde77eb1111a8be0a684440167a8c929319f"
+    },
+    {
+      "path": "packages/domain/src/prologue-v1-time.ts",
+      "sha256": "480171d4e2117024b593bacbd93521149c3e972ade693083f5c2813095d06ffe"
+    },
+    {
+      "path": "packages/domain/src/provider-http.ts",
+      "sha256": "16e75b142c0e6333281c7618ed47e2664b4992d30ab6fa75da63b96bed64a584"
+    },
+    {
+      "path": "packages/domain/src/provider-narrative.ts",
+      "sha256": "d9ad4f0cd4611c1170e4adca3aa182c0816b3093249704268ef902e9e38e23a0"
+    },
+    {
+      "path": "packages/domain/src/provider-protocol.ts",
+      "sha256": "9f4552e842e39159d8e1e7c033695f88eb33745707723c5caba0b88bc7ccec3f"
+    },
+    {
+      "path": "packages/domain/src/rules.ts",
+      "sha256": "62d09f33ee9a14a7bdaf9f29c064319d723dd51422fbd19104f33da37bcbcc06"
+    },
+    {
+      "path": "packages/domain/src/state-delta.ts",
+      "sha256": "f7e8d143f125a06300d73154a17073697b91bccff0a2f8c2772b77f6a33ad142"
+    },
+    {
+      "path": "packages/scene/package.json",
+      "sha256": "e40fd331ddf6e2e00ec319c4d2bbe0535672779ad5c7db07436cb34887cdbcb8"
+    },
+    {
+      "path": "packages/scene/src/index.ts",
+      "sha256": "21384bdfe9ac59f957e7bc37628b2bc35f02bf1185bbfda5859eb187a615658d"
+    },
+    {
+      "path": "packages/world/package.json",
+      "sha256": "06fe3803a9aa792769bfb579b77fc354ac573533302213d0591925aaf0000ada"
+    },
+    {
+      "path": "packages/world/src/calendar.ts",
+      "sha256": "669668dbd89ad4880b9ee134ea671dad211c179316c379768a04c761f69efa20"
+    },
+    {
+      "path": "packages/world/src/index.ts",
+      "sha256": "aba0dbb75e4295fa66cd2e24acfec213b0fba6bcd837324d950474d5ba7084b5"
+    },
+    {
+      "path": "packages/world/src/math.ts",
+      "sha256": "011267fe23db2718d7168c4b69c9b4e786460d610beed5aed44ac81a25bc9523"
+    },
+    {
+      "path": "packages/world/src/moon.ts",
+      "sha256": "17844f7a6ed16f10a3ec9230f9894001a50b43cde87406c2abb401c00e496f8b"
+    },
+    {
+      "path": "packages/world/src/places.ts",
+      "sha256": "7d976fe1269b802c0a766a00809831997a06a1b2bc1e1495251f5573e9877a0c"
+    },
+    {
+      "path": "packages/world/src/random.ts",
+      "sha256": "c12bc0108b6c15a5376a0d196245683c2715bbeaf267ee82ddb1ecbb80eabe62"
+    },
+    {
+      "path": "packages/world/src/stars.ts",
+      "sha256": "c23945aa80dabde8df57465f7f2745eaf82df7cd48b49d429d6ebbb8bd172a60"
+    },
+    {
+      "path": "packages/world/src/sun.ts",
+      "sha256": "dd82b7170fb70c704345453d55b3496abbc5fc93e351c2e3d467cd4b49cc00e3"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "0fc65b3cdceb848c7cb28e1092eba8d64e934ffd9e247e038dcb83475ce74581"
+    },
+    {
+      "path": "scripts/build/t1-admission-mode.mjs",
+      "sha256": "f4e5867dc5a3a1b12ad5c8e41a1eda018e62522350b7596c4f9c779908435421"
+    },
+    {
+      "path": "scripts/build/t1-authority-ci.mjs",
+      "sha256": "ca1ceb841eed1b3538a11eb72664b6aa6bbf5e3eba39532067af6c32b906c123"
+    },
+    {
+      "path": "scripts/p1-frozen-rules.lock.json",
+      "sha256": "f6ce7295443160f92461fe1fca4cc55eb73e00ca4cddea83079bd85dd60abbb4"
+    },
+    {
+      "path": "scripts/p1-frozen-rules.mjs",
+      "sha256": "88aed32215549eb34b0c8ea36be72df7e826ac9c16e64df50f7faf7fb74e62c8"
+    },
+    {
+      "path": "scripts/p1-rule-semantic-source-digest.mjs",
+      "sha256": "b78e08796d6d87106c4a4045367b1498c7244980b6e6fe70247df0cbfa838cf1"
+    },
+    {
+      "path": "scripts/transcendence-r03-source-digest.mjs",
+      "sha256": "bbcf4b0dc18a9d96a7015b4c2023205774c17c55eb27f10304ea30d4990b7d2c"
+    },
+    {
+      "path": "scripts/transcendence-r05-source-digest.mjs",
+      "sha256": "418a1197233d9f881fe0df61243a71c4f8f73f4780df4a0a7bc5bca1a61aaf24"
+    },
+    {
+      "path": "scripts/transcendence-r06-source-digest.mjs",
+      "sha256": "56fb088ab02a9d133ac66f26a2cc4ae746059fee59e37331f881c2c312feb91c"
+    },
+    {
+      "path": "tests/e2e/t1-admission.mjs",
+      "sha256": "96e57da04840cc86a9d2cf4936f1f4f045a2d579bd3fa2edc3a9188a793ac454"
+    }
+  ],
+  "compiledAndTestInputs": {
+    "apps/api/dist/app.d.ts": "9996198932c9cf2e212eea9eae7e8e4f114f9f2c2f2bb2d462454a1d1b89f2c6",
+    "apps/api/dist/app.js": "8d6b3c9e08046954f35962172d78912ebc329e35532d16f54398d2b7afff94ce",
+    "apps/api/dist/app.js.map": "3b11200f107e0896b5332b8c15ac18a6df970da5ad8453433b06e0f01b861466",
+    "apps/api/dist/build-manifest.json": "c60675fd5bda33344a937a003f3b55a29dec4701c07a1a95e052873bf0d785c1",
+    "apps/api/dist/card-import/card-model-provider.d.ts": "4348bb56e9e9ec1216e04e925f7948d783efdbbb606bb2ff7f2ad703d629936f",
+    "apps/api/dist/card-import/card-model-provider.js": "55eff3c76412cf5178bad6a0a2f2d26fec7dcf6b0c06921e9ff8bf033857112a",
+    "apps/api/dist/card-import/card-model-provider.js.map": "1ad0f311bd3967974b51d94783c62b2c163b70baa43bd54372855973f23c5776",
+    "apps/api/dist/card-import/card-provider-runtime.d.ts": "bef4406d72a7c9517be8dfbcb84b9eba23c87ee60144b1a61cec279115f9ad6a",
+    "apps/api/dist/card-import/card-provider-runtime.js": "099da7770fc57bb75a147c9997205a76f5821cb5de2eb60a82e94e539cabc501",
+    "apps/api/dist/card-import/card-provider-runtime.js.map": "903c87a0f0aa440679f7ccb24d99283cc09150a9519a2007bd9bae9a1439e3eb",
+    "apps/api/dist/card-import/context.d.ts": "a182e6dfab6ceeea226ecadacbbff39a136f584550be9783b3e3a15a97023d1a",
+    "apps/api/dist/card-import/context.js": "e91aa0d79139ad2d52a3cdd7ad260c4ec365e2413b33a5cb3407dc307710b890",
+    "apps/api/dist/card-import/context.js.map": "3abe92d0df7b385667af9a1ad15d3f4b509317747e706a45ead6a5624f9ba7b6",
+    "apps/api/dist/card-import/export.d.ts": "0d87f0e04c1bc723170b6c79d6142507f2fe258099e532e94ed80406345f79f4",
+    "apps/api/dist/card-import/export.js": "da493946a6ad093456491d9e7feb178742eb8f468d24bbdff2e09894c57a94df",
+    "apps/api/dist/card-import/export.js.map": "bda388aae3a39da472ded37df1a11ff3c5fde185d45c2cc39c188d1292051ba5",
+    "apps/api/dist/card-import/history-recall.d.ts": "584a9f07d1d67da2e55f6d4229180294e232501f1e12f30f821b403e947b5d8d",
+    "apps/api/dist/card-import/history-recall.js": "49b7722efcd968b9ec3ded2bb75a885bde9ba56e21c8ff15d95b88ea24fff8f2",
+    "apps/api/dist/card-import/history-recall.js.map": "a0da230ced9545c369da898296f949e7e84deccb8d0d9ca3b786f07dedebfb92",
+    "apps/api/dist/card-import/host.d.ts": "de5db978d6ecdacc18dde2dc864d575f3cf9e9cc7815a0bc7d27f4f86f26d289",
+    "apps/api/dist/card-import/host.js": "107bd8fc1a175a27a6ce4c1fc274bc572275acc9f5d8034bfb323ecf76a871a9",
+    "apps/api/dist/card-import/host.js.map": "8f0a29c4a92e5e0c1e26028f3ac2ea27a84b2feffcf5132c1d4e1a1b2fdef10a",
+    "apps/api/dist/card-import/local-provider.d.ts": "aa132b9a27e24e81716b5fe53eb44b271982b9cdb6df47970af52ff45a1f5faf",
+    "apps/api/dist/card-import/local-provider.js": "cf2fad452ec821a1aa378ab0ae3e0e2bd58c83b1b59581866683e61e42aa02d8",
+    "apps/api/dist/card-import/local-provider.js.map": "09564b4646017729c646954afadcc0280c24dee013e6c88e92deac14659e717d",
+    "apps/api/dist/card-import/local-runtime.d.ts": "de1eecb144bf973c87c7e7fd20fd304f2fdd70a96606707c36a46e3c92bc3087",
+    "apps/api/dist/card-import/local-runtime.js": "17de339c8a1b972f06e12dc949e5205b580eda21d50cd0a9a360ff4d8a97437f",
+    "apps/api/dist/card-import/local-runtime.js.map": "bd838c93925ce420df11ee271ef1c9e4fb8afeb6b8b7993f86e14a98c14c06aa",
+    "apps/api/dist/card-import/model-access.d.ts": "306c995b25de2f71591071ef19c4897ac729f127849556e98a893de3ed9a5661",
+    "apps/api/dist/card-import/model-access.js": "1bb571d9af6e8ea5078059bce815da5bab27a9a193dbcb885431b80d48f77493",
+    "apps/api/dist/card-import/model-access.js.map": "be653474e5f7f8a174ead9bd87d903ddecd66ac5d13a595ce0e32b04cbe193ea",
+    "apps/api/dist/card-import/model-budget.d.ts": "0f1c1706d3e4e288f9a5359a5a031c9356194456e0a8bf405138e0242be8c550",
+    "apps/api/dist/card-import/model-budget.js": "f7dd4890e9e6b281ab2a18cf0d6c51f7ab24834c68e6faebdb5e5aa145008ee2",
+    "apps/api/dist/card-import/model-budget.js.map": "26cbdcdc4f47221ff77d7066fd98e85cf10f36f0ea139accf23f4bdb46804f31",
+    "apps/api/dist/card-import/parser.d.ts": "6cf743243f34baa729330ceb2d2387815e7fda0c8d10acaef941b2f1b325bdd8",
+    "apps/api/dist/card-import/parser.js": "7fb2e4aadb2a0ac54c8f3e51216ffd1ac2eff459c79ebb7be8b19ab75fa92f5b",
+    "apps/api/dist/card-import/parser.js.map": "f31a2580304a65576bdebb1434d5b91c6b69bd28c1f9fc3b2703aa017fcb62f7",
+    "apps/api/dist/card-import/provider-egress.d.ts": "5a38bfc3cd3a922882356fde1c352708a3162e721006a4ce8424189276875d35",
+    "apps/api/dist/card-import/provider-egress.js": "01bd66ef3d0b220e2fce34ef5147d147a212f4de1c4d0c48eb866f5d300e5fca",
+    "apps/api/dist/card-import/provider-egress.js.map": "f965b775cd1243b98772e1c628d8de2885a332c84e99b04a63f98c6014b3fdd3",
+    "apps/api/dist/card-import/router.d.ts": "1b2fa6d935584c3f2cdbfe3eead1bcf33a95151b329d11cc04628f2b1747df3e",
+    "apps/api/dist/card-import/router.js": "2d1f67d2878660ac652f97e5d38a30f2da5c56faa5125f0aa1cffb94ca771eea",
+    "apps/api/dist/card-import/router.js.map": "1ab172dda54d68210780d028280ec20fb9da155501bc4695a79f1cf574bc755e",
+    "apps/api/dist/card-import/service.d.ts": "79fba7b04ef0783a2252b61b87de30067a27ab5cb3228fbbbbe2354f4c75ffa9",
+    "apps/api/dist/card-import/service.js": "bf75bc840f9ce80a6b213c48ee5a6a598f31d991e599c704081d658a08f3b53d",
+    "apps/api/dist/card-import/service.js.map": "ae620c7686e12922000f1b337e9710cbb77b130be464ddedfe80aa6b869b20ea",
+    "apps/api/dist/card-import/thumbnail-worker.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "apps/api/dist/card-import/thumbnail-worker.js": "9b4f4241cb13b2fc8bd8e2859a56c74118e7ac9b2e1265645afc0c5fe974682b",
+    "apps/api/dist/card-import/thumbnail-worker.js.map": "21833df18712157d7fcd0b95a1d4d28cc53bb1d56545e2687f569c195263f1d9",
+    "apps/api/dist/card-import/thumbnail.d.ts": "774c5c20ed40a477e14aeadf761939eb47dd479aef98acaab3c9011fcf71fb25",
+    "apps/api/dist/card-import/thumbnail.js": "6d1abc4ec78d5fb10233658d30535180f6b34d1fdeacb3afaeee19b5ca19069b",
+    "apps/api/dist/card-import/thumbnail.js.map": "e59842f3bf98b9b6ee01ba7482c145ea14911d28ba1a372c130726ea6f255bf9",
+    "apps/api/dist/card-import/worldbook.d.ts": "a2df363169bd1cbeb56ad7003383602b65113e23008e533d4f4188ceb11368a3",
+    "apps/api/dist/card-import/worldbook.js": "5c6c152506b4c538b2794ebd489e17c20a98b6b2d2c218df8faaff930f861452",
+    "apps/api/dist/card-import/worldbook.js.map": "abb136d6230e6d743f7b7a9c9f3f56cf3e4182f68ec8953ebef3698d378d8e06",
+    "apps/api/dist/index.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "apps/api/dist/index.js": "4f01432b29c20c9b1999345ee3b5e8e3771a7e459058e2d2edcc7c8cdfa5735f",
+    "apps/api/dist/index.js.map": "bddf395b04eb33be354b80ad7fb5ee60ec061b2350e224169eeada0755bf759f",
+    "apps/api/dist/routes/account.d.ts": "e8c6eda948345ac2973061267616eb7bbec7da0e23c81823a0f5a08c23bd5e4c",
+    "apps/api/dist/routes/account.js": "1c945d4afa1c0fef9dafa01290654374118bc51720a6ebea24156f916fb707ce",
+    "apps/api/dist/routes/account.js.map": "7f0b3ffe803da090a3ccdaa4ca9fa3749df9ad407d02d9e5ddf154c17079f48b",
+    "apps/api/dist/routes/auth.d.ts": "07d87a49ae9b67705787e8093bc2cf1440734c6a6c65a7ec0e6944d5777f5da5",
+    "apps/api/dist/routes/auth.js": "87a90c0a175f8bdbc2b2f57b6bb79d219728cfb028a7eaca69542c537286be00",
+    "apps/api/dist/routes/auth.js.map": "f9f2879d8e1974442742a806112ccaed87c03f910966d4ed59df26f79da18838",
+    "apps/api/dist/routes/games.d.ts": "e31d044c74fe7754da00a35b5acaadae3adb538772a38842b6d34cfade21721b",
+    "apps/api/dist/routes/games.js": "5450a922eb07b83a18691c57c82fdcd727482209ddfcc7fb421f461e030127b1",
+    "apps/api/dist/routes/games.js.map": "133412fbfd75a72ac972e6481d7918490289a6f96196a1e77c0d914d15a864fa",
+    "apps/api/dist/routes/narrative-publications.d.ts": "0a1cf0c61a5b0d3f936954f57c08c4ef943986b4a37bfaf68e01837535a15fd2",
+    "apps/api/dist/routes/narrative-publications.js": "40c465edd268363338d5217b618e9d9b5638d668d1cceb5856e9fde6c3629085",
+    "apps/api/dist/routes/narrative-publications.js.map": "0a8a78ec5d938d4942837024a0bb95aa635abc41a779148e34d7848a1018849a",
+    "apps/api/dist/routes/saves.d.ts": "e7c68ead55d634450182bcc9c938ab7870e6f760cb53ebffd32dc954830a50bf",
+    "apps/api/dist/routes/saves.js": "6f1e4e655410b857d2d1a104278c63c9c3b789baf9e96602823f733a9f8c68ec",
+    "apps/api/dist/routes/saves.js.map": "b64a1eeb7d7dcc50e2869c1113fec91708347bd21376c5dbffba6e50286a84f3",
+    "apps/api/dist/routes/supabase-auth.d.ts": "4f6fac1c94dc540105e7f6d84bbee0d0bf3fced19ef65b0da3d101b5d8ab1ce9",
+    "apps/api/dist/routes/supabase-auth.js": "6c32a19b327a92cc68341bb7050f0847575cfc433fbe3f51352043aff1e55f1a",
+    "apps/api/dist/routes/supabase-auth.js.map": "d3dc31a394595a911f024897f12017b9f4a0f4289b103aa15ffa62c4c0a8fcf7",
+    "apps/api/dist/routes/turn-http.d.ts": "45c1ecfe163a91872ec2e896727901d1745b98c78231c22759c2ef3f2d7bd0aa",
+    "apps/api/dist/routes/turn-http.js": "ba2893f0c1c08b3c4b8b1f366faf74abb13c491558c76e8b1825571d97b8a293",
+    "apps/api/dist/routes/turn-http.js.map": "04fa906a710e600d16b2e7942e0e78d85a176f4ccdb85d816f7481fb0254c2be",
+    "apps/api/dist/routes/turns.d.ts": "62f5f3f808d29819d7297343a5a50289da7fcf6c1698e9ae4f15474b07defe4d",
+    "apps/api/dist/routes/turns.js": "8d963705f28b1b01d5b79942e3a72c0f93048b083e52a8ba163789bf9c5dcf81",
+    "apps/api/dist/routes/turns.js.map": "697588aec4cbfad45cecbd70e7c7401b6ae36aae7bf7c6fe65330fdded3cba38",
+    "apps/api/dist/services/account-export.d.ts": "d2b58c25d2d598d89b81fde030b15a6cf4e9c4f57c39b1740466f67af0cb4ad2",
+    "apps/api/dist/services/account-export.js": "7aca5694ca56eb638c4b78fc29120e665d577570e968928fd5688251c306a2cd",
+    "apps/api/dist/services/account-export.js.map": "c72878b299d4b3f5814effa1c05665ebe7df257437f11c1a3b11647d4057567c",
+    "apps/api/dist/services/account-lifecycle.d.ts": "2506125a3fa51863a3d045016de1bde2d32a85b57ab29f74fea1a50ff0586c3b",
+    "apps/api/dist/services/account-lifecycle.js": "06c5835c6ab72696bb13bbe849dd7a8efde82813cc422ba64cfe80cece23ea2e",
+    "apps/api/dist/services/account-lifecycle.js.map": "bc43c47810435bd72b365842c44f398c321438da085f564009370593a9815731",
+    "apps/api/dist/services/account-rate-limit.d.ts": "43c3b38bddbb3abeb4d42340bef6d410f2bd5674eb4b0efa0113898e375da918",
+    "apps/api/dist/services/account-rate-limit.js": "47f6fa592a69cc2d34586550f9fc25a8a8c864b437bd048504d30e5306a2ff5f",
+    "apps/api/dist/services/account-rate-limit.js.map": "2194061d9c0c95a6f0ab7efdd35eaab68f86b58048775985e987424c63f97452",
+    "apps/api/dist/services/account-save-lock.d.ts": "e91fd6ae01949e81c0544afbc850d28e7b69f36c967feaa13e965e406e06c9a3",
+    "apps/api/dist/services/account-save-lock.js": "74d89e0623645f6545826166a3047da7199e430fe881b5c5db0e5e4a8ff90a85",
+    "apps/api/dist/services/account-save-lock.js.map": "c0bbcc43138a5fd289de058405867bbd918b6b2e9c6c2aeb93248c4b5a93321a",
+    "apps/api/dist/services/approved-player-actions.d.ts": "63f819c3a9f987f5770fb7d8afd31473da1f5f7e44abcf104c14245a1af15faf",
+    "apps/api/dist/services/approved-player-actions.js": "8dbb3489bbd53b3b7e8e7d91e6e2184177320f9166791fdf0424e005345949ff",
+    "apps/api/dist/services/approved-player-actions.js.map": "29e527c1e653d685564f80500d0c9965664eb46dba176ec34991a1ea4175cc25",
+    "apps/api/dist/services/auth-failure.d.ts": "e7d9b9d5140f24a7644244a095b9e3a289b5348da9bb772a03d5a1b6237144c4",
+    "apps/api/dist/services/auth-failure.js": "9afbd35c1ea6ead02744ff31b9a26b0d284bc055d571061cc6055e0962766d24",
+    "apps/api/dist/services/auth-failure.js.map": "6e2e7f8583cbc1daeb5aaae96a80c3153d860b25999cd97643f7f6c52714e3c0",
+    "apps/api/dist/services/auth-runtime.d.ts": "dac03e666aec84b62993b4704558a8faf316889cbfec6eab61646fe970dcea5e",
+    "apps/api/dist/services/auth-runtime.js": "1d4d9818d7636fec869ce8d3886cdc5afa0c6282aa734850e987a15e8c8a6116",
+    "apps/api/dist/services/auth-runtime.js.map": "cbbb0c686a2ab3dd35397ecbdd3f4b7bd0ca6cfe1e3f58703b71e5d60d56223c",
+    "apps/api/dist/services/author-rules-gate.d.ts": "abc794ab1db2a3b961aa69af1760e73acd961c1f8a99a41eedeb6bffe18d65e6",
+    "apps/api/dist/services/author-rules-gate.js": "29b2a18fa06449fe376d45138c17fd940eba41779c366ec19823a4c2f15d6090",
+    "apps/api/dist/services/author-rules-gate.js.map": "32cddfeb2d6c471c4165f6c2bc87757b0500d14ca3b22a58756bc381d0bde88b",
+    "apps/api/dist/services/authoritative-game.d.ts": "c1dcbe422e97a898c16a03840269dc75f5e7c07219987a0c3cdbefa3e10f95ef",
+    "apps/api/dist/services/authoritative-game.js": "3267a4c3e49d4972ef4064434c294a4ecae12537edddafbff10c5907008b2a7f",
+    "apps/api/dist/services/authoritative-game.js.map": "6bf2f2d90506fc3c3d1a48b6c4f871ed7c4181318f731f56cfe7bf54cd2aba04",
+    "apps/api/dist/services/cloud-archive-lifecycle.d.ts": "1eaf06a7299df5bb737ecba033ee68429d451973e72b390f663407e99676652d",
+    "apps/api/dist/services/cloud-archive-lifecycle.js": "0724b7584ccf190a8e43e29dd2d5ec927dcb463322469628eeb27c308a7a6f85",
+    "apps/api/dist/services/cloud-archive-lifecycle.js.map": "bf95fb32f003882f8eac85abb42ba0624575f4be403ec7f5867d977df5d95405",
+    "apps/api/dist/services/cloud-save-service.d.ts": "bcdca89c8d1079e1237acc595bbded12de287612e59282d029910c8b53159a8f",
+    "apps/api/dist/services/cloud-save-service.js": "220d1395e04ec12fe2c3010008609abb1487f3fd4223569b9ade1339d4c485a7",
+    "apps/api/dist/services/cloud-save-service.js.map": "7a0952b38e86e6811e2f0220d5666da6e30b83b622a261fd627393c0b13bb34d",
+    "apps/api/dist/services/data-policy-node.d.ts": "a695234534a97ecd3be2c04e5d20a820b6f179e4f3f10e21402d7b2fd07337d9",
+    "apps/api/dist/services/data-policy-node.js": "1723a9f9ad507f2a9a2e2dda022580de004fcef6ddaa41c07b9c436df346844b",
+    "apps/api/dist/services/data-policy-node.js.map": "d9cf4bed9aa05508da6a0e57bb4625b41da9fc70f6b3fdf0f4b819b02ba1446e",
+    "apps/api/dist/services/data-policy.d.ts": "40a0cff7229b445fa99bb21e5290594b08d3fdc117fba42c01bd8197d1a8d2ff",
+    "apps/api/dist/services/data-policy.js": "06b56cc1df1fed5e91a4dd6667c6c90bf97d2f65f001b38ab410f2284587c708",
+    "apps/api/dist/services/data-policy.js.map": "993d55cb0f6357d1849bd9a4210fae62e69b042f51cf5a5da9c6c487ed75e38e",
+    "apps/api/dist/services/data-retention.d.ts": "524c24079e1b45a28b6f44e9f6c69323a761c4ae4acdeeb55d59415dbb5daca0",
+    "apps/api/dist/services/data-retention.js": "c975d2c5b255900c20e47b39bb1f49f1e4b83850e010ac5e126a67d8b402c89f",
+    "apps/api/dist/services/data-retention.js.map": "c730eaf48b9c7809ebda13e73eb40de0903fb6951202e84054e1b6d4414cfc5b",
+    "apps/api/dist/services/email-auth.d.ts": "1e9fbbc76b8b2b224aba975a3fe7148b5b957aee8dfa095e9282382ec0fbcf42",
+    "apps/api/dist/services/email-auth.js": "4027472fa324b20926be88724cbfa22b7942539f18392f30e9444cf9bd5ee975",
+    "apps/api/dist/services/email-auth.js.map": "69558405b5fed931fb3549f70721e6c1bbca7ec18604d2fb135ab8aeb9eada9b",
+    "apps/api/dist/services/entitlement-ledger.d.ts": "e8628502353b15f277a6fb8ec53b7b2962b63de14d05e738dc5f516c9b0d0b4e",
+    "apps/api/dist/services/entitlement-ledger.js": "c00e8c5ba1bebf09760e0ce79f4a6b6c47d2d993f2fe034ce9abd1316f4785de",
+    "apps/api/dist/services/entitlement-ledger.js.map": "ecf36644a3901698d73de4f363f01b9c34e31bb6e8b030c0e986147636ad1967",
+    "apps/api/dist/services/experience-provider-pins.d.ts": "b34cdc98b4a0674b6fc12614518b7a9b004f5292f9b4d1d16fa8fb0f8c74aafc",
+    "apps/api/dist/services/experience-provider-pins.js": "c6653b18705a347432e32515400f9a24fc6671b4ebe6a2097c95b204e6eccf83",
+    "apps/api/dist/services/experience-provider-pins.js.map": "228a1cb78fbd1abcfc16869e05e751da433b032662465871f98d31cbef5f8f6f",
+    "apps/api/dist/services/experience-provider-r06-pins.d.ts": "a2f475c58e8dee7f49fbe8fb13a6ca020da289e05fdf3c2720eeacc50570bd37",
+    "apps/api/dist/services/experience-provider-r06-pins.js": "1065d65c79b56c57ecd1fc57e7165c5105f0b8300f27cb5f0b1fcc4a95a6b0ce",
+    "apps/api/dist/services/experience-provider-r06-pins.js.map": "04164c3c4f6de1e8781480e03428e5ecf2505e90571ba45737619496cc1ef70b",
+    "apps/api/dist/services/experience-providers.d.ts": "94d0aa67a545bfc50d1bcb5e0162288188020c38475db626f1f00a7319796995",
+    "apps/api/dist/services/experience-providers.js": "a2003bbc625206e8b054c875deba71eaaffe7848622c85b6bb0d523a62043253",
+    "apps/api/dist/services/experience-providers.js.map": "993a9f43ffc119997640ea404a19020ad645fe1c389dc0c9c018ebbd550dc551",
+    "apps/api/dist/services/external-erasure.d.ts": "7c39da488fa76a3de0a799678eed2383935034ba0e14b61c8b4dd4bc40ac49d2",
+    "apps/api/dist/services/external-erasure.js": "371a0d32396e69cd655bf5b25364910c92ff58803b19afb98c2ceee7de1f0dca",
+    "apps/api/dist/services/external-erasure.js.map": "2419de61b2846c244eda927462a83886cecd3a39a53b710b7a07fd993e62a6eb",
+    "apps/api/dist/services/game-read-snapshot.d.ts": "60ecaeac00ada0da16aae2de6cbddf032a3ce7e2cec9a47883e2c93483ee81cd",
+    "apps/api/dist/services/game-read-snapshot.js": "312c5053362729626b1e61129fe8d99ca149727bbf7b68f405dd3f734aff73b0",
+    "apps/api/dist/services/game-read-snapshot.js.map": "ec2e1e739cf569cdda2057a4bd20fdbb44169e9cc901528dcfac1132a217665f",
+    "apps/api/dist/services/gameplay-runtime.d.ts": "17551fdd039a2111efd4a2cad248bbaa69a760cdea3dc842df9ff03c5cc96848",
+    "apps/api/dist/services/gameplay-runtime.js": "ecc8565bedb63675dcd1812dfa49506eb431569eb3c762ba31296f6838dcb242",
+    "apps/api/dist/services/gameplay-runtime.js.map": "945d1b4a6959155d8303c67ef02309e72baf31255158580a94d6f644788ebc5c",
+    "apps/api/dist/services/narrative-memory-context.d.ts": "796f6d20e589c4c97c6b8f259a1b570fa3f32fe1f2427ac8d424a79d80f1da4e",
+    "apps/api/dist/services/narrative-memory-context.js": "c40da7b9e4263f5dd88e2d85fead51ace9ce40c8dfa32f89ebb495ccec23edab",
+    "apps/api/dist/services/narrative-memory-context.js.map": "ea833c9572b0e42df28ce1253ffd184f7c36ec87846441730ae8a0a2792381fc",
+    "apps/api/dist/services/narrative-outbox-worker.d.ts": "ec90339e74b0a30992f099b824a9ab50b1c47cb3669b3ea503267ed129a85666",
+    "apps/api/dist/services/narrative-outbox-worker.js": "c5139a8d3cab3b8fd3f87a7a76895cd2d6dfe11ba493f7c1a60f441ab4c1d3c2",
+    "apps/api/dist/services/narrative-outbox-worker.js.map": "00e40f8a85671bd56448b8b6573bec7c43ac7bf4a9d7eff615787e81aa9b6f30",
+    "apps/api/dist/services/narrative-ownership-v2.d.ts": "923f756315e4c875b4669d39125980a85e1d7e50ecbc96082be9465a429a70ce",
+    "apps/api/dist/services/narrative-ownership-v2.js": "c960c37d89434e37d67d204d557591fd5c14abda7e0fdf994f343064795aae41",
+    "apps/api/dist/services/narrative-ownership-v2.js.map": "0963d703a329063d18f442a298831cff2a44d11295ddb775994bad6860706612",
+    "apps/api/dist/services/narrative-publication-repository.d.ts": "12de5337bea345e9398a29cf93815ce34799dd6cbec986d2878f21be8bca7e51",
+    "apps/api/dist/services/narrative-publication-repository.js": "e11bbd5ac41c9c40b327c8a0b6a9ebaf84d10d0b95b7f648039a644e62eeedca",
+    "apps/api/dist/services/narrative-publication-repository.js.map": "3caf46009634605194bfb8252bf37b839d73ade4844445a7d3c4e6587ace3801",
+    "apps/api/dist/services/narrative-scheduler.d.ts": "069c877a1954b1ced1df1bd95b7967645f5bb2ea36d26fd6483f08aee9c866af",
+    "apps/api/dist/services/narrative-scheduler.js": "bdb66358b30c5de5f59fd79be7017746fe4b7238dbb5405217b92993dec7637f",
+    "apps/api/dist/services/narrative-scheduler.js.map": "0da7a201ef45f6055d00495d22f8e0793482d0a9125669eb458a6decf9176a5e",
+    "apps/api/dist/services/narrative-v2-runtime.d.ts": "22f3d94d94b8aabe25e384f48df8be2d022278c67a3828dc884cb585d69f7ebf",
+    "apps/api/dist/services/narrative-v2-runtime.js": "86b1933b0f743535d6c77cf715ae4d1e7bf78906019e26b68922fb1f202a5e44",
+    "apps/api/dist/services/narrative-v2-runtime.js.map": "77e66c9c0da1f719ef96400f97e86c0a61bcec9012cf285ea2af95e17c919f35",
+    "apps/api/dist/services/npc-memory-recall.d.ts": "705a38c1de35653309b1789bd2c64936c927a093e2815845e849a1ccddd258cd",
+    "apps/api/dist/services/npc-memory-recall.js": "b9b607fdc691ef0d1f83bd568d6a5e921c43cb87bc0323b1bb4a4af4bfec6d6b",
+    "apps/api/dist/services/npc-memory-recall.js.map": "d2307b06015a5bafc0cd4bf13a9d31262a0bda1afbd7e069fdce66e0de121d6e",
+    "apps/api/dist/services/npc-memory-turn-transaction.d.ts": "e6ce17d9be3383709d9e0967c908d78974163c88e8dc0d020f0c8a26bde0e5fb",
+    "apps/api/dist/services/npc-memory-turn-transaction.js": "367c0fac6601f61ffc6d3ce1a3962853d20b79c9051901c209765d6fe905c608",
+    "apps/api/dist/services/npc-memory-turn-transaction.js.map": "bf64425600329cc475780fa74a8a639c1623e025fe26a8cfb78975e4550176c6",
+    "apps/api/dist/services/p1-memory-policy.d.ts": "4f088d0256c24a60f5553df488ba2b701f66840f5762b52070d88478c0ff3c87",
+    "apps/api/dist/services/p1-memory-policy.js": "3d2376861006eb3665d72ff5ed1aba68264f90d95291fc94a77d62bb670e83ed",
+    "apps/api/dist/services/p1-memory-policy.js.map": "c689c0aa3af47db6a21f88f987c2e7881d6340de279b93f5ae99096376803807",
+    "apps/api/dist/services/p1-narrative-hints.d.ts": "acaed4f50511858a7be657a350f72fee6a29714087c16849a181f9c50e993247",
+    "apps/api/dist/services/p1-narrative-hints.js": "81b39198f5f2ed9f1162d664a099fcac06d2cc5561b89c9f0da9794b078dbdfb",
+    "apps/api/dist/services/p1-narrative-hints.js.map": "6ceaf90b390c6aadeac08faced786e2b06b3f10c8df25c71e3cc5c2c4a96d513",
+    "apps/api/dist/services/p1-nlu-runtime.d.ts": "06ab395e192c8a65331f3d4e5618a8c57b291e7079e4b7a034a4a77bc1270c01",
+    "apps/api/dist/services/p1-nlu-runtime.js": "e64e72cdd62bf4b30d4ccb71afdea0372e75509dfdfbdf366b285cfc4afdae76",
+    "apps/api/dist/services/p1-nlu-runtime.js.map": "9bde2e22c5b94ba3b189c2b2c1f2071f8d6c164d936a5dd49b8163671e9e1020",
+    "apps/api/dist/services/p1-prologue-plugin.d.ts": "ed6c932cd9dc3537fc9b6bf4debb16326217368e2bcab79a2d1e305ce387cff5",
+    "apps/api/dist/services/p1-prologue-plugin.js": "836a216fdd1f84ada501c4064c9d747ce0bac6c767f42285c2d94b4e6413fa78",
+    "apps/api/dist/services/p1-prologue-plugin.js.map": "6e3753053b1ac8d7adf5ed19b5334f709ac1d1a67841bf60cd2cfea212141622",
+    "apps/api/dist/services/p1-review-rule-approval.d.ts": "3c19b9fd364c2e1e974f5c586b5f6b052326ceabe2df10e80e18fbf3e37d361b",
+    "apps/api/dist/services/p1-review-rule-approval.js": "91b8132f46ef94d36efdf7a9ef7ccbf8468e591cbec79bf8f39d9aa1b484e291",
+    "apps/api/dist/services/p1-review-rule-approval.js.map": "bd4f71693d573e4c6a6e6e97034cdd506f1e3dbd9a82cb674a9afcd359f8c2d6",
+    "apps/api/dist/services/p1-review-semantic-gate.d.ts": "80d2df4287426b3582efa57aeaae2d1c49fbaa5f781b58b944f2222c9e9d086e",
+    "apps/api/dist/services/p1-review-semantic-gate.js": "096e1a391f1a7bbc90df721c34bf3d0f9eba9a07080b98fd461f45c4e30891a9",
+    "apps/api/dist/services/p1-review-semantic-gate.js.map": "0731deea6f692e192dfc14488266f9e3aa1bf0f8466299e3f23a903a95aa1ea2",
+    "apps/api/dist/services/p1-rule-semantic-functions.d.ts": "802b944a295c5b478226637c2f6dd030e0fb2f364530fb971864bf453378f15e",
+    "apps/api/dist/services/p1-rule-semantic-functions.js": "305d208ea7190f875413e33522ea108c8f2f52fa6a132b5fad3adf7a2ee0d4a3",
+    "apps/api/dist/services/p1-rule-semantic-functions.js.map": "c34a78c187ffa7b5b5d2064db4b5dbde2e7e3d9f12fc390fa97812a307b71d24",
+    "apps/api/dist/services/player-experience.d.ts": "1a2bc4d055e5ad8aa59b24756dd25320c861993e151649015c192e0fb004f46d",
+    "apps/api/dist/services/player-experience.js": "da089b7da6c5e53075e8a88ea8a759022fa39a7c5b95932d08b4033a5ef48e75",
+    "apps/api/dist/services/player-experience.js.map": "347bcb44ffc9ef605c71d58aa43d5282630763221e402bc375dc0d19bfd59461",
+    "apps/api/dist/services/player-world-view.d.ts": "d783f344f00caeea06a42c86025bf449d30b89976a47b542291939dd3ca1f6ac",
+    "apps/api/dist/services/player-world-view.js": "69c0b3832883eae296838c4abfa9be5b136c62f30175fda077ad82c16623c275",
+    "apps/api/dist/services/player-world-view.js.map": "9c465ea71f916081d99d877a1351720d394907209532e4a7d1dfe7612ea05528",
+    "apps/api/dist/services/policy-cloud-save-repository.d.ts": "cc558cf31a8793d32a42ab066db5779493691ec47c33e60530236bfd798d1f31",
+    "apps/api/dist/services/policy-cloud-save-repository.js": "b24df8f53b96870e2d5d9386afe16e90b8e18a70fb0d2db648a8ca266895077e",
+    "apps/api/dist/services/policy-cloud-save-repository.js.map": "917167c6e9667d12a7f7f824b0ae04b3dfa4b6fd3e3860bfda4926b6c93a9c76",
+    "apps/api/dist/services/postgres-cloud-save-repository.d.ts": "56f1491fbfd89abf8e763f554ac2735587da9e919e034e1bbc153df0cb946a69",
+    "apps/api/dist/services/postgres-cloud-save-repository.js": "8d5779670170ce978e190d084952620f355b8f942a69e0e07fccdc24e5a6fcfb",
+    "apps/api/dist/services/postgres-cloud-save-repository.js.map": "f482b441c82d4dfaf41e43261237d9a494cece7e04b163152284e6d9cf255ded",
+    "apps/api/dist/services/postgres-email-auth.d.ts": "3329a6bff45b4831a963a241687b06ecd5b6e2af9e6561476181101c6e27d2ee",
+    "apps/api/dist/services/postgres-email-auth.js": "7407480606a3456bed4bbf4a1bf990b7e749b42b70f1c33d90a09d967c3cfcfe",
+    "apps/api/dist/services/postgres-email-auth.js.map": "8038913dff5638898aab3df06901e65042e06ef064f09d574a8efbc18ea970f3",
+    "apps/api/dist/services/postgres-entitlement-ledger.d.ts": "1c2fba801bb27bb51b795193e15e681fe583fb9b077744fc6bd4291f93582cc0",
+    "apps/api/dist/services/postgres-entitlement-ledger.js": "2e295fb5a43e9f2dad893a55be5f23f7ab2fb15169873c50602cda368c0a1442",
+    "apps/api/dist/services/postgres-entitlement-ledger.js.map": "88c07c5418f850ed8f23a34c912c3a239b8b4cd6370ff55e76d2a10afba2348d",
+    "apps/api/dist/services/postgres-server-turn.d.ts": "6ea0e794d6aef4ceca77be3ab865b7327b7e25d059b06dfd9019b070fe05e407",
+    "apps/api/dist/services/postgres-server-turn.js": "c64951acba633c978afaa7519da5a4d3bc8cf84159406ac98e135676a2f9b1c0",
+    "apps/api/dist/services/postgres-server-turn.js.map": "59c27db7bc4d3b053f1ba4b3ab16c0e1799445d138d2ecaf8520678ccef5653f",
+    "apps/api/dist/services/preview-release-runtime.d.ts": "de24bcfd9559cdf314fb01d41f18de562a566abdf86a0455b3586ac91148f938",
+    "apps/api/dist/services/preview-release-runtime.js": "a42f091bbce5578f06d41182fe8aaf1cf8e68a0b4637609bc3b0ae157419dd11",
+    "apps/api/dist/services/preview-release-runtime.js.map": "503b74717ec86992c45602f0dad1118c3005e993bef0f267b014d99d7c2b41be",
+    "apps/api/dist/services/preview-rule-approval.d.ts": "b7f271aaafc8a9a4501464054d5801b558f23d5814a35404c15fe953f1d03296",
+    "apps/api/dist/services/preview-rule-approval.js": "33b3529c805b8c6f99bf5f5c879c027dfd1f21a6fc6aaaf645bc7804c28a408b",
+    "apps/api/dist/services/preview-rule-approval.js.map": "00fc395aa1a3bff61bb3a2e56422396544d1baa98468d6b1a0d93b97fb2846d6",
+    "apps/api/dist/services/prologue-v11-review-plugin.d.ts": "63d788a5d7c7255e27c66b18c63edc965e77870e7cbe9dcaea2c76d9545b1621",
+    "apps/api/dist/services/prologue-v11-review-plugin.js": "f4b9918609ae4ad543e70829b868f9c7f82520a36fb6156df5ddcf11e4f7770e",
+    "apps/api/dist/services/prologue-v11-review-plugin.js.map": "33d30f0e3bc4568c78dee0b9fe148664412700be800966a7309f78116a38c68f",
+    "apps/api/dist/services/prologue-v12-observation.d.ts": "036ab5af0e0436164f1e712b76a7ba53f337e6aa366cff4d7448eb228282230d",
+    "apps/api/dist/services/prologue-v12-observation.js": "549d3794f088f4c1ef797f40faf51b036b3ef9e513382f9a387f6bab26f25886",
+    "apps/api/dist/services/prologue-v12-observation.js.map": "07e680acd9d96a05b90bfa8e139ee6d8922b0dc2e84e518fdc0e031a2bf40a74",
+    "apps/api/dist/services/prologue-v12-review-plugin.d.ts": "e14ef33c2ae696d6d32d792028d023f65f24543b336359047c596934b0d993ae",
+    "apps/api/dist/services/prologue-v12-review-plugin.js": "fc9363fc3144d6b77c422073f31577624e64365506c774820c0b54a9e39176ba",
+    "apps/api/dist/services/prologue-v12-review-plugin.js.map": "487a202eddb45af587e8147e7b99260f0697f5f772549f6cf2fce3125bb37c05",
+    "apps/api/dist/services/prologue-v13-observation.d.ts": "db30b27299358f162f28a4f7383f4174e2235318a72e20129273a00d8271965c",
+    "apps/api/dist/services/prologue-v13-observation.js": "3c50f31061eacea99ddf1b52aa35f60e24dd0b17c02a58caf02ca7b333e7a479",
+    "apps/api/dist/services/prologue-v13-observation.js.map": "dfac1aa9d686ad70df620ac8aa1482c5afba33a2ad1a2dc8b6a6fb12351a0f99",
+    "apps/api/dist/services/prologue-v13-review-plugin.d.ts": "495cc92fcfa9b1b04a19e06bc54b5d462f57b18ee8ef14ae891266543686857d",
+    "apps/api/dist/services/prologue-v13-review-plugin.js": "3c8764f25acf99b774d8629a16ef5d750f227304b707268d0e4168d4af2a249a",
+    "apps/api/dist/services/prologue-v13-review-plugin.js.map": "a6a7ea6a8b5628189a952e2ea75c364f7da7813aeb76199259756ae81f7e645b",
+    "apps/api/dist/services/provider-narrative.d.ts": "a0cebba7b19f8f6e13e37fb5c108811778d6cff968f832c91c9da9648a4b0938",
+    "apps/api/dist/services/provider-narrative.js": "2f21fd8057026a0b4c34c94a10831d3845ddab862771d93d5109ffc6294bcd2b",
+    "apps/api/dist/services/provider-narrative.js.map": "b5c103d998620838d9db85ae3c887e24364508e6677e079abd6add7f586d9f54",
+    "apps/api/dist/services/r06-ferry-witness.d.ts": "48350d586d92af195d893325dc36e6b520b82833d3f11ee899302310cbd38704",
+    "apps/api/dist/services/r06-ferry-witness.js": "f08e27223dff4c6524533893593e14d772ffa4587030623396be34b760b2f381",
+    "apps/api/dist/services/r06-ferry-witness.js.map": "5073a035b4e523a6c29e423e374cfa9d9d24e7a0011347459590917e8d7ec034",
+    "apps/api/dist/services/r06-memory-policy.d.ts": "aa963bc2ef7632553fb841014ca4cf754b875e1f370c71177b7db5fb8c22d5d6",
+    "apps/api/dist/services/r06-memory-policy.js": "feed987f1979b04f8fe02a7bedd1196376f1ad5c6ec111ff357fca4244c1c878",
+    "apps/api/dist/services/r06-memory-policy.js.map": "3e43bf56ce3c3428cef0c67498a000054ea755a0d66330b61ff15e1c62f25730",
+    "apps/api/dist/services/rule-resolver.d.ts": "b7ef708db4273111afec74bdd8be672f61857614d91737edca882d90c7eeaf8c",
+    "apps/api/dist/services/rule-resolver.js": "b3781107e14963c8cdac3029aa927e70f8f1605391ca976a4091c2df796b45c6",
+    "apps/api/dist/services/rule-resolver.js.map": "a24c00c574acf2ceb0982c94262f7599e10d863e555a36e01413da7476e59a9b",
+    "apps/api/dist/services/rule-semantic-fingerprint.d.ts": "4c0bde9dfdb7993cb5129b86c6cb7378740cbf3af761cfb835915dd536c89b4d",
+    "apps/api/dist/services/rule-semantic-fingerprint.js": "fbe340771f14b8d1140f80d0423c712fddf7e199a04e5cd040dd9c6928b1c1dd",
+    "apps/api/dist/services/rule-semantic-fingerprint.js.map": "883925551f822307794ac395529b8aa3ecec81fcfd2f59cd11138dc4c7889369",
+    "apps/api/dist/services/save-storage-contract.d.ts": "19ac29aff187a7f0568b605fbedfd2870eaa70398fc9a40a3915b333190f745f",
+    "apps/api/dist/services/save-storage-contract.js": "9bff69284495af5d2111cb73f14bf470bf210a5c5d9ec2cfecfda74c875db733",
+    "apps/api/dist/services/save-storage-contract.js.map": "ddfb270453d521c47d01483cb1e2fa87a2e731e233ee11d21dbb3c7aa8659d8e",
+    "apps/api/dist/services/server-turn.d.ts": "10851f46350c72a16a1f41df1263f48ae0a548b1aeed2d8ca54ce340b4c53ec9",
+    "apps/api/dist/services/server-turn.js": "d5b391456ca2e45b5e82f190c5691e1fe47cd4aa39abd9b7ebef6572e50a667c",
+    "apps/api/dist/services/server-turn.js.map": "164991c107f6fe33b8677c7bc71c6aafe4093bfd227b776f993726fdb90a13c8",
+    "apps/api/dist/services/story-archive.d.ts": "0a3a54d7e648f07aa8068afb559dbcbcf8397476f0c32479d3938d36a7749f10",
+    "apps/api/dist/services/story-archive.js": "92e12db066ec92734c51d0ea1fd1ae6f5e068bb1ebb64a238fb5aa1d90c432ad",
+    "apps/api/dist/services/story-archive.js.map": "17963284b684539fcc39f21a82e75430b5a71ebf71832ceffa3de71233a081bb",
+    "apps/api/dist/services/supabase-auth.d.ts": "87522cf6d0551ca023c9ede9623c79de0447cd5d472d3cdea65e3655be1936ef",
+    "apps/api/dist/services/supabase-auth.js": "2623202db07d925f6190d477912b4d188bd0136eaf36a63faadd37dbec802d13",
+    "apps/api/dist/services/supabase-auth.js.map": "386e63cffec82f541943852c511835f161355be6d12745e56c976950f2e32ce0",
+    "apps/api/dist/services/tencent-ses-api.d.ts": "67a379d9e51d8c4b5eda45e2f93def9487fe4e2f999798c301a7753a48c89bcc",
+    "apps/api/dist/services/tencent-ses-api.js": "76eddd9867ec2d0e66683b993c0ad92d64914de5aa3cfef01f239912683d6ea5",
+    "apps/api/dist/services/tencent-ses-api.js.map": "20e4e6b5e7b7e355e32166721f1ac8ae5a703e0896d7fc6e3f5b212e5dde7e8f",
+    "apps/api/dist/services/transcendence-r03-identity.d.ts": "d493c385954f9607c90025b692570156098e66d9331d56557c49439a84056069",
+    "apps/api/dist/services/transcendence-r03-identity.js": "3252826c374e23a6e3a53efd4260bf1ada3e66d3ad3a57d7e69fc5d3b110d687",
+    "apps/api/dist/services/transcendence-r03-identity.js.map": "80ab3662cde869902b2341b469e35507b5fe1774075c06aa1b1c47dddbb5ee11",
+    "apps/api/dist/services/transcendence-r05-identity.d.ts": "d38aac08a231fd4e88a0d8f9eef8e93480b56dad6c85fadc6793cafcda2702d4",
+    "apps/api/dist/services/transcendence-r05-identity.js": "993ea1e0f6f71dba449b539725a3069b8e605bffd06ad64db9d081bf32b68c4e",
+    "apps/api/dist/services/transcendence-r05-identity.js.map": "bebf5961b4d21e75cba31cc067d82e0da9fd5794308a6157a6d8739911659e86",
+    "apps/api/dist/services/transcendence-r06-identity.d.ts": "7e83d810d49f05cc10543f490d4a33241f3548faddf2f7a4f211f4bf8ec6022a",
+    "apps/api/dist/services/transcendence-r06-identity.js": "2ad0ac8fab53dc2308b567be54cbda4509f593b926e9ea1ba090c550882de0a2",
+    "apps/api/dist/services/transcendence-r06-identity.js.map": "51ad582661f75555fd5b342441d809c50a8b16053c78b27133ccc2cce3dfebdd",
+    "apps/api/dist/services/turn-runtime.d.ts": "3f4ac8b1283393a967d3620fcd6902576144df7916ba7c9ff7d8f22ba10d6709",
+    "apps/api/dist/services/turn-runtime.js": "9f7cc38b54d997f5a1da905b2582b0670277d25bbfb99dd87fa8cbea0c7b2e32",
+    "apps/api/dist/services/turn-runtime.js.map": "3625ede15d85823e25aa53117805063aebb125b72d709b5e65373da62add3aa1",
+    "apps/api/dist/services/turnstile.d.ts": "2fde20791044b54c481e91b9275ba16c1d8bed56b6d0d673b212339c6dca5dfc",
+    "apps/api/dist/services/turnstile.js": "97d8e92aee7ed302dd01d1523081c52c70cb5a1e932a6bd346697364ad92521f",
+    "apps/api/dist/services/turnstile.js.map": "1ff2ebca3f75ed5e69fcaab5e79827f8f180fcb0a162d06e31b2999190505c40",
+    "apps/api/dist/worker.d.ts": "b9768f4a22e971318f361665fa9400a7593067dd27ad62f23f2f55fab5bbaae9",
+    "apps/api/dist/worker.js": "50b3ffc6c7af6dbd212b49fcf3990775f4e6ac3514b7420360c3407fd62bdea7",
+    "apps/api/dist/worker.js.map": "aa147f75fd82598290670fd2d5082c8568be7ee477cb66d6ba33e6b7a9e8fa4e",
+    "packages/contracts/dist/action.d.ts": "1a65f83304864c01ae24ef7a85fabe883ef0edbecb249892185b90230302a48a",
+    "packages/contracts/dist/action.js": "2005dd2bda2bbe789051ea53942a8cfb705b33a86708ff116bfff5d412baae8b",
+    "packages/contracts/dist/action.js.map": "7dae699718c12cc74cc4c28d0f4e9027a7103e0a136a32a3496db19a56b4ba47",
+    "packages/contracts/dist/character-profile.d.ts": "0b2dc4c2c089bc41dbc2f95dcb031a77388c3564d0bbb7d68fa2ac3ee32df6b7",
+    "packages/contracts/dist/character-profile.js": "3615e6e155ba5b1a591e8cc2aefe552b0463deeb0ea49d9b47a2221347c19098",
+    "packages/contracts/dist/character-profile.js.map": "88740d94d69ad8c1c726b5d7a3ac7a9986a97d6debc1ad9dd94bc75746210dd9",
+    "packages/contracts/dist/decision.d.ts": "fe6f38e867e84a923a763578100d07b8d29eaa86cc7002cbe6740b2e3dd83d2a",
+    "packages/contracts/dist/decision.js": "f2c9ae268435cb03d1347262067148f4189f5eed2ffe7dda12385a3b36093af7",
+    "packages/contracts/dist/decision.js.map": "10f747510327a13e28905ceb8be468b53c042ff384628c1830d75546dac958aa",
+    "packages/contracts/dist/errors.d.ts": "1d7962afd8aa1ba6811756040d99bd967e9f5828e6f616c7ded1d10d7ab8c9ad",
+    "packages/contracts/dist/errors.js": "7ad27218d5bb998fb894d6a76df3791d18e22978d0792cb658a3e37e583bf7ce",
+    "packages/contracts/dist/errors.js.map": "524763613c0b3d55a51f031b537e097ae012a04ab72fa2b6cdc6a4809e961127",
+    "packages/contracts/dist/event.d.ts": "ae684fc745354e25fd402bd920d49d94adf09e16121b8e158269a25233eddf5b",
+    "packages/contracts/dist/event.js": "c834ec8d6122f636185fc35ad14f78479267cec3da5f3289338601a2821a4745",
+    "packages/contracts/dist/event.js.map": "d799cd06829de5d7773b8a784f8686e8cd7b6f2537902ca598c181878bd5e013",
+    "packages/contracts/dist/experience.d.ts": "9d11107a8a95afd497c5ddae84669dccdadc7ddbdacdd6721cb6591824f80b63",
+    "packages/contracts/dist/experience.js": "cf8ca359b81cd32238b7a9207ccdffda2df9f2a3b735affd5e779f755475071a",
+    "packages/contracts/dist/experience.js.map": "6adc2246213b17626d0241a3f8214137ebab3fa23e9286304171d2f13f415377",
+    "packages/contracts/dist/index.d.ts": "d5bbcc55faaf4bbbb219fab8f149345373bacc53608acd47532d9b1ac7d8b3cb",
+    "packages/contracts/dist/index.js": "d87a5ac11567bb3a755a4271afa760bdb345018e9a3864be2e37dcfae9d04df1",
+    "packages/contracts/dist/index.js.map": "db1e7be73fa3ff87209f1a98f52a7d6c22fa7558e32f487bdcb3013717686d72",
+    "packages/contracts/dist/json-bounds.d.ts": "10b896276542532d158b19e601597648c664dc0ba85cdfce070bc64fa0402ccf",
+    "packages/contracts/dist/json-bounds.js": "f28a4d9f42aeaccaffb73b23b67ca193bb22fdb0b19d0c232b5db6dc0455e39a",
+    "packages/contracts/dist/json-bounds.js.map": "62bcb2cb63d79be8d91cfa93cc68de2b36bf8a609e149421939a6a9daa55f983",
+    "packages/contracts/dist/legacy-save.d.ts": "682c4e8dc035596a6da9573990491de740243915547b6dbcc1b6fb1303c3d5ea",
+    "packages/contracts/dist/legacy-save.js": "7af36fffc5f116c2c0de0e50421f589f299deb3511075a4a3614de7ed9d2de53",
+    "packages/contracts/dist/legacy-save.js.map": "6355d77f76a687f14a890a639853412c5fb8a5d098a58cea8bde1a411117548f",
+    "packages/contracts/dist/prologue.d.ts": "58bc8549a02acfaee5fefd75ded8221d2c46f0d66c0f3f1ee64b9d0a0212ece4",
+    "packages/contracts/dist/prologue.js": "e4edf14379108926e23c5ada451d59b57ac5140e5b247648a1203f8f66f6b448",
+    "packages/contracts/dist/prologue.js.map": "f7ed2637df8731be18247998ca746d8e49c4c21a73c33685c1e674ee3d54f985",
+    "packages/contracts/dist/save.d.ts": "f91c61f1cd031ce36142bbc6d5bec55fd9f1cf1ee4ae296052a23cd1daa22de5",
+    "packages/contracts/dist/save.js": "639abaa1951073ed871a795ea45b288a1a654af15490fa31d99a642cbcb48937",
+    "packages/contracts/dist/save.js.map": "c45cde6dadf47385701685c2620a2cd0c0029982d8d38e460fef744efa4e0fa4",
+    "packages/contracts/dist/state-delta.d.ts": "b40c3851d7850732f3e73c7d7c094ba4c678a2da2ca3ae7000136687123e7ebe",
+    "packages/contracts/dist/state-delta.js": "10cc76ce3b8199518721c3f30cbaa784741af09bda24485509a122b62e606cc0",
+    "packages/contracts/dist/state-delta.js.map": "685b56580071a4c7e616241e0494d792801ddc927423ec268a5f509733892dc5",
+    "packages/contracts/dist/turn.d.ts": "03dbdde15d2f1954d7c7e324d92b7a0f6026b04aeb9ed611423f0acf794154d1",
+    "packages/contracts/dist/turn.js": "cdcd3d94871852f8b94dba72be986198c295de6c41c1a5cb0094be04648a4f3f",
+    "packages/contracts/dist/turn.js.map": "b1bb0ec2842e627b73c35fc940c0599a7e79191d807fc82e128eec544380bd28",
+    "packages/contracts/dist/world.d.ts": "9d467af8dca8b58b4d34775291341df57e80a6c7e02c666c246fae85b05b0863",
+    "packages/contracts/dist/world.js": "3e504cbbf2ad556041a3bb41c412e21b60305d984420503d9594346357c7b273",
+    "packages/contracts/dist/world.js.map": "a04f8b60643a0a36b46944d4b25f1449855b2bb2089dd81ab3c488b4acc4f623",
+    "packages/domain/dist/event-log.d.ts": "5d47405f354d31eb4c32dcc9ee4639dcf46110af32c609d1807ddb836549daa7",
+    "packages/domain/dist/event-log.js": "6b9215d50c80253be7d05551a14bbe4ce05fd8a44117a130bceecb41a076576c",
+    "packages/domain/dist/event-log.js.map": "1d443548e16206aa8477655a3ac94a2694e28a2bab4deec98a4e37f67f4bd40d",
+    "packages/domain/dist/index.d.ts": "a407703bfe030a04afb7b6ed2218849d9492cdab8d37dac30be4f8aa57c1d493",
+    "packages/domain/dist/index.js": "d2ee71db104f3cc441a4e7726c0e034f19226277a8f3a08db855e8d00c1f085b",
+    "packages/domain/dist/index.js.map": "0bdeec17a08ff388ad6194fa812e3c1d58ebe458dd29f10dd70c832c7906c647",
+    "packages/domain/dist/memory/belief.d.ts": "8555bed07cc0386158a97c67adeeae3217c8e2f13d70d945714432baa3350f26",
+    "packages/domain/dist/memory/belief.js": "e74b71070b8bd2be35b2d932a9b3753b5784a9bc05c86e4fee7a932de6f6f9e3",
+    "packages/domain/dist/memory/belief.js.map": "3744654eadf769bf1829c9c60bf761e817143423045cf5294f91b98d50d61e7e",
+    "packages/domain/dist/memory/narrative-evidence.d.ts": "613b4a814b6977f4c1f09595df379984c2809754f69c8cc25a8af8a5f6d14584",
+    "packages/domain/dist/memory/narrative-evidence.js": "40bb00882f8bd53a00d6daeeb714780e621c6971401fe415461260bfb407cccf",
+    "packages/domain/dist/memory/narrative-evidence.js.map": "057167fce9d342f359938a996f491eee83a9cfdc09178db9816a60753fa53337",
+    "packages/domain/dist/memory/policy.d.ts": "18931059acb0a47ad6c9366ac141564542835797546dbccb067cc1d7b030fec3",
+    "packages/domain/dist/memory/policy.js": "1b3e231c916e48a8874048e6412cac61ed1836ba16eeb4f7ea0ab203d528c1a3",
+    "packages/domain/dist/memory/policy.js.map": "ef4bdff22271c515721eebd010f06a0c2ec902db6fcd3adc5af25944b5d39738",
+    "packages/domain/dist/memory/recall-authorized.d.ts": "15ea6e6a99ddd66b6ad4337e3543ced75a79a93b87087734bdf0e443541ac567",
+    "packages/domain/dist/memory/recall-authorized.js": "44589e0a7561bb6812def7c4022270af441f11da64d36bffb094f8a99971f4ae",
+    "packages/domain/dist/memory/recall-authorized.js.map": "8c915e0dea1da20d67ee2449f3be5b97577f2aef7428a2bcd7293051d860da51",
+    "packages/domain/dist/memory/retrieve.d.ts": "387e70192c68b5ab04d98bf9ddc1eedf81d9f70cbb09ee6441c8ada3eaa5e850",
+    "packages/domain/dist/memory/retrieve.js": "fab339706e82531a324fe77399e12899cb602c1b2aa9c8586bf676631715dc0b",
+    "packages/domain/dist/memory/retrieve.js.map": "767a18a289c590ca8d7717450de1df8ab29867980196c36fdd6511fac933d042",
+    "packages/domain/dist/memory/turn-journal.d.ts": "7aad3ce4b205570aef9f797ad7e4710e5c1d006bd4a1406ac6811b2451fe04d6",
+    "packages/domain/dist/memory/turn-journal.js": "b0878e3fb057ff9ca5e40390419485c8bb9603e67553b0de09485f8208e23ee9",
+    "packages/domain/dist/memory/turn-journal.js.map": "70bc4cb9053151410ba851d26ac4c2c0960c119c5ecfae6d307ae759ddab6035",
+    "packages/domain/dist/narrative-scheduler.d.ts": "09372770c746b23c2f021f4e1518870531357e00322aaa37df83a4d4b9d29c5a",
+    "packages/domain/dist/narrative-scheduler.js": "e10983f6beabd334b92653d5f4b8bde1fa2fdb86c07dd712463bb0519f0e89c0",
+    "packages/domain/dist/narrative-scheduler.js.map": "eba2d8c78c52321bc931675edc8a372de3c7a15fc648c1bffd5aa84e05f14ae9",
+    "packages/domain/dist/nlu/action-parser.d.ts": "90a9cc923349d23fb97af4597e6775285a9ae78469083f8e3a0a4038fd9f4a22",
+    "packages/domain/dist/nlu/action-parser.js": "7e35eb6f42e99ce6e7d61174e33a778f89cb4f2c194967c651187c8de49f3ec0",
+    "packages/domain/dist/nlu/action-parser.js.map": "994a1815f1cd0d756a8ee1756ed61e43f1461f8645127599efca957458d3f727",
+    "packages/domain/dist/nlu/index.d.ts": "38391f5c8ae965779fff766fa95e4164cc745b7d5225a97f27041c4c14ba566e",
+    "packages/domain/dist/nlu/index.js": "ff9ac95d0b4b9a29a23865c00ecaa297d138ff9ec1cd2d101b3a03768d4b1657",
+    "packages/domain/dist/nlu/index.js.map": "1ac1385b7aae8be45caf7059e6a5bef7427fe33e2f69e25798ada5ab2b929bea",
+    "packages/domain/dist/nlu/prologue-v1-nlu-fixtures.d.ts": "47537c784d1c93e2ff969ec486abc9d3dffb02f9bdd47f358168c36411e07c82",
+    "packages/domain/dist/nlu/prologue-v1-nlu-fixtures.js": "569de99cb337f1aaaf3227f504c490e8650103203b0b90e9ec0ea05f484a9c1d",
+    "packages/domain/dist/nlu/prologue-v1-nlu-fixtures.js.map": "5c20f0defa4379098e50bb114f93356bbcd88cd5ae53ca44a2fa1e1cd7e57396",
+    "packages/domain/dist/projection.d.ts": "3325820e05df49209bf25e746afd206331bbd9fd10f91563b5a06e43213388c8",
+    "packages/domain/dist/projection.js": "4b05668f4da2ba0497927ad8fcea1680d375bea3c7f81f25eb9aeeb11d01d7be",
+    "packages/domain/dist/projection.js.map": "d88ce3221357b37c92f638f417d4706582810acff72bbd3ddfd42bbdad1da218",
+    "packages/domain/dist/prologue-v1-rules.d.ts": "d99eab980d4c071585435b8e838f1760cf3290f8be882944f56996f828ca89fe",
+    "packages/domain/dist/prologue-v1-rules.js": "b5e6682b2a24a706a4459c6b1a30932a0c927169739da7841426f35ae5b09391",
+    "packages/domain/dist/prologue-v1-rules.js.map": "9e36905634b4cd1d13dfcd69dca922e832779f2c965018b502bea7dcf08e1f7f",
+    "packages/domain/dist/prologue-v1-time.d.ts": "25e3b6fbce76ed0339d3ed476e58f32fb2ec93919981eca59cf521575dadc174",
+    "packages/domain/dist/prologue-v1-time.js": "61d2fb31b56560a3cb1fdfaa91e4e6587d3f87489f5ac5cd318762462a8efe78",
+    "packages/domain/dist/prologue-v1-time.js.map": "1d9c456f954428b795039745de949d6192aafbca5500021aac81f6c21c4e4e0b",
+    "packages/domain/dist/provider-http.d.ts": "68878ce2badd595d1d0869192eeed6835b67588515b2a05c16a614683c8d324d",
+    "packages/domain/dist/provider-http.js": "d322c3a98a40b6a8992e07f5d9f274f54b31fde427d800c393c7245bc2488f46",
+    "packages/domain/dist/provider-http.js.map": "4a7f22e6b66aa5e274e06eb9d8b4ff7eadcd0446ed3cdb4d436a982a6972bd3b",
+    "packages/domain/dist/provider-narrative.d.ts": "0f177ad3efb48db597560007591f737d9f1b9d8b4133077a1c51b091f9f7b448",
+    "packages/domain/dist/provider-narrative.js": "236045bcd5e04e75f9f321e248610b1238d7c7c4fa89aaaf8ed93ab6cdab00a8",
+    "packages/domain/dist/provider-narrative.js.map": "2ee2abd840e160a36b4970663b49c246b8bce50b24d797c140fe49268dbb80b2",
+    "packages/domain/dist/provider-protocol.d.ts": "24686374383c6c667454734f20dbf83251249faaf486493a5849e42c661391fc",
+    "packages/domain/dist/provider-protocol.js": "f67b46e6170c53758d9a2e5bf3546815ed73613ec3ab204770eb1abc7cc953e1",
+    "packages/domain/dist/provider-protocol.js.map": "326fc672fad2f5e0e32464dbbaeb15f1d579a5173c603534b3358454c7d7fce3",
+    "packages/domain/dist/rules.d.ts": "966d75608751a4f909fe55c4ff758697ad72ed247e5573f70e3f4a9a844581f7",
+    "packages/domain/dist/rules.js": "f4371c4819a633b7271e0c303cb252c313deb12f2b9eb9eb4cf00c2597c55230",
+    "packages/domain/dist/rules.js.map": "1f8e7f60efa05dd066ede84b78659b49e2823f826f223d508604a266c111da84",
+    "packages/domain/dist/state-delta.d.ts": "23e2df6bf3f662bff1b1773f08858f8331fc6b313680bd9490fb71532a008de3",
+    "packages/domain/dist/state-delta.js": "8c5d1bcb2c6cb8ebdf5b70d49d7b0cb40481ca544763a24ac6f3f9d46a04c879",
+    "packages/domain/dist/state-delta.js.map": "7643e0acb2955249f5459b13b91def26400e228219b81ca06bc7b7bc38b0817f",
+    "packages/content/dist/canon-artifact.d.ts": "e4c3a5c11eafb315341115175ba03786998274834672b96c347fc6a494ce49d9",
+    "packages/content/dist/canon-artifact.js": "545b3a961d3beb356754f512c3c3a36b1f542f62941ff56ed4ee54a8940b87a8",
+    "packages/content/dist/canon-artifact.js.map": "8ed770412ba15719731a4450590325784e15e7fc00d671a9fa4ee7b1b3ce0703",
+    "packages/content/dist/canon-receipts.json": "140ed1ce53b940a476972578e9af744c5d654a41a29f9d2a7b03f2a7b7c83353",
+    "packages/content/dist/canon-runtime-v1.1-candidate.json": "85aac1f0d1df741389878f63481e0d3aa943bb33404f5d900d539fc1773a2742",
+    "packages/content/dist/canon-runtime.json": "f8cbacbe393a8722c6cd465b27d55768dd499e11e640db35b577fba1932e0b7c",
+    "packages/content/dist/canon.registry.json": "dc756676c3584667b81af5a461b1e8d151c7038bd49fd50d42340fcd2e0c6d80",
+    "packages/content/dist/index.d.ts": "b46be0f4e70c868ea0910abc2904270d614403c4929e800547429f16e8a8c277",
+    "packages/content/dist/index.js": "870bb9f05b82de1eaadf39b8fd97498360420cd1dfd6aabc3ba1ae06b0b6c35a",
+    "packages/content/dist/index.js.map": "b3bd66df0686226c03d4a526da25624bfee639a4d29af85e3dcd4cfe5797462b",
+    "packages/content/dist/p1-review-candidate.d.ts": "d50a57870bec999721fafc02b7f70025ea6c4206aa85632054411b5aa024281d",
+    "packages/content/dist/p1-review-candidate.js": "8c2552e79da951df280be2fb2ed2d7d221ad24d3a4c774c3224363d9cecd6c99",
+    "packages/content/dist/p1-review-candidate.js.map": "58a9d76a5e0c47f4dab4070e0668ab2b936065cfe5422669910e715f0a5becb4",
+    "packages/content/dist/prologue/prologue-v1.d.ts": "28ce4bcbcf7e3ba07cfec136a91edea4bafa0b3a2422c109e3b7352c185ef770",
+    "packages/content/dist/prologue/prologue-v1.js": "470cdac4f38e12fd6ba9abd5e5241e52f749ae65a404d2a81882d3ce5854c8f6",
+    "packages/content/dist/prologue/prologue-v1.js.map": "12823c212bf61e3b13f1db2c1086a66162ffc4a9e65d71389b65e9643584b040",
+    "packages/content/dist/prologue/prologue-v1.rulebook-candidate.d.ts": "68e137668f580a6ae07501a937e9a80402b751fd78246743ac74940edaed4a94",
+    "packages/content/dist/prologue/prologue-v1.rulebook-candidate.js": "058d3dcf40c577da4fa7277a3bebad1f422699e346220a643a73131fca825913",
+    "packages/content/dist/prologue/prologue-v1.rulebook-candidate.js.map": "8fb83b442b975c5d72e529d35159e58e644e9b5e6a8dce2be81dfeb57c4c3b23",
+    "packages/content/dist/prologue/prologue-v1.test.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "packages/content/dist/prologue/prologue-v1.test.js": "65b2f24eef8731de8800fb1d83f7e6a149b8800ec58f9a04a507631c700837c4",
+    "packages/content/dist/prologue/prologue-v1.test.js.map": "4c6fdba787f8a54431ec22482e9ff4b7556c00325c64651bf60b5b83983dd6ef",
+    "packages/content/dist/prologue-v11.d.ts": "7253e1834012e145bf40a3b9cdf62bf6ce50079f6a911d11023e4fd5ef7f8a54",
+    "packages/content/dist/prologue-v11.js": "3476db8ef6b72b185d73e291cde2c69acda75a8617bebdf04a2671909b05b3b8",
+    "packages/content/dist/prologue-v11.js.map": "caafb60bdcf36a8e6b442a48e3756e6b7ca29fbdd7482ba0e7b1f4a5cb8a6e5e",
+    "packages/content/dist/prologue-v12.d.ts": "e101368f8f92f7e26ed4d99ad18eec2893bf7b5a37b9b270a893842428d791ab",
+    "packages/content/dist/prologue-v12.js": "23fde2e2078ece1f6f056dbaac2d90305992d2d8016de20ccfc9bce7fa401522",
+    "packages/content/dist/prologue-v12.js.map": "29fecaba8f3e357baa4a9ccf4281f80335a1b62e78f595cb208e97c05833a633",
+    "packages/content/dist/prologue-v13.d.ts": "6626af75d6e9e7a34d242851795c1fe947a6eeac52ee94ee3c3bb34f2b26932c",
+    "packages/content/dist/prologue-v13.js": "814bba07cc24d406eb07d57baedbc3a2f064a5df6c1f6aec994fde7a11f623d7",
+    "packages/content/dist/prologue-v13.js.map": "79d929bd8b9372ee64e1ab79ad72abc6c3cca9c1729c6a6f8a78b09cb877d1ea",
+    "packages/content/dist/realm-order.d.ts": "f3563eaeb1b89438f2962fc2073ec6ec00cd0b24ceb00e2b7d290abe87f3d084",
+    "packages/content/dist/realm-order.js": "271f7f1409499b10b14bcf2acf12af14a48383569f8ff3f5fbc03212b45fbbc4",
+    "packages/content/dist/realm-order.js.map": "f88a6fa44c465031b408b49887dd15ff31e54672920dfa5bdeb21d8d2710b419",
+    "packages/content/dist/rules/prologue-v1.constants.d.ts": "075daafb4908bf76d5f2ed507adc426ac5aa61d21b224e7114f47d99e90a309a",
+    "packages/content/dist/rules/prologue-v1.constants.js": "d75889c7964cf2e20956f4fd8ef06c6b252866ba4b3b5fcccad27052ae64811b",
+    "packages/content/dist/rules/prologue-v1.constants.js.map": "ba8bfd5265e93b77720b98d2a14dd6d2ca8409e56614754f8d150a72837f9512",
+    "packages/content/dist/rules/prologue-v1.constants.test.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "packages/content/dist/rules/prologue-v1.constants.test.js": "ce0767e0a5a05cab4f4220ad8ed2a4170da08287988ce965f616f6bc82f1dfb2",
+    "packages/content/dist/rules/prologue-v1.constants.test.js.map": "1caeda43a6a40d7453efcbb3960240ddc3713b68bc1791e46aa4f4e568a62fe6",
+    "packages/content/dist/scenes/manifest.d.ts": "7383392e7e36428ad02f1d6afc686b88d1a36f82f8be149aa4a1e5f6773a56d1",
+    "packages/content/dist/scenes/manifest.js": "a190602334cbe5f05bb6e242e89412aac9fa289473f958255b5e2f53dcd064f3",
+    "packages/content/dist/scenes/manifest.js.map": "2c93feb08204481e00c587e5b49874edbae7e14febf23508412917e79fdf5a10",
+    "packages/content/dist/scenes/manifest.test.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "packages/content/dist/scenes/manifest.test.js": "d6d362d9b8c5bff4e202c619301ae63de473d3366cb1f9ad60ebe037483d7650",
+    "packages/content/dist/scenes/manifest.test.js.map": "ecee9d03000f4d329ee430102984922cd276d8d7cbbcad1f727298ce358735e4",
+    "packages/content/dist/source-register.d.ts": "b14f75706ec707c48bbb0184e62a1de41723c7f4abc774ed70a8c1311ad944f6",
+    "packages/content/dist/source-register.js": "6536bfb9f013bc5054a8336a2470c394a90dada59c8e3325b5f6a48abf74ef76",
+    "packages/content/dist/source-register.js.map": "340da6b7f9488bed05543d74ccf3c3b511162060f077533540a5bda4e9d609fa",
+    "packages/content/dist/worldbook-publisher.d.ts": "97aa9f68949b32246f08dda87853ff8580b836ed25bc27f7b0ea86920a8398fd",
+    "packages/content/dist/worldbook-publisher.js": "07bd5495adeebf0927f479c2ce8b02fceac209ec0965dda30ff5a7d3ef72d675",
+    "packages/content/dist/worldbook-publisher.js.map": "3ba0d18350967ebc62933ee57e4f7296c2128bcff13641a57a29693087694af5",
+    "packages/content/dist/worldbook-publisher.test.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "packages/content/dist/worldbook-publisher.test.js": "dfa4546d5186a123adcd4c7a7b0ca88beb2207631ae137217dcc81f48066c983",
+    "packages/content/dist/worldbook-publisher.test.js.map": "62d849d51744dde51d56cc44b4ec52371cbe134139018c0fbb0f4a736ec78416",
+    "packages/content/dist/worldbook.d.ts": "5dba38a1d0fc7e2bd950b1872cef4610a6a46b91a2f420a5e3e0a6b94ab43d30",
+    "packages/content/dist/worldbook.js": "4a84eca891bf3762d3684773684922a012f220e0a184c6e25c21c4c24b5ccaf2",
+    "packages/content/dist/worldbook.js.map": "743564f4bde4b30d0d916e7818625b8f740070540bc4041b0f2a172606f26f90",
+    "packages/content/dist/worldbook.test.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "packages/content/dist/worldbook.test.js": "2daf8b265a83652ce4f71c902d5877200cad1fe88e273750f5fef2da9ed5119f",
+    "packages/content/dist/worldbook.test.js.map": "7b4b16996173892ecfaa102571f0dd4ac68abf48a2e62d9597266641d107101d",
+    "packages/world/dist/calendar.d.ts": "8b75e19f18ef6d32af9367d4e310bd517837b881c2fb1d5b55cb478d379eb934",
+    "packages/world/dist/calendar.js": "6b47e7417d7295794316e0276ab19ac2bf5935a64f1d854b953055d56c6c2144",
+    "packages/world/dist/calendar.js.map": "37bbd9757da89373090c7d28f6c50d12b95b68751906f28301e403573a83dce7",
+    "packages/world/dist/calendar.test.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "packages/world/dist/calendar.test.js": "1186bf19d8f3f16474544b31cece6aa873d8520668c9d6d0b690f914d9f5f8e4",
+    "packages/world/dist/calendar.test.js.map": "3ed8ec9899dc443fe769a752f22fa4c6a0ff6552cf5d46905bff107844115db9",
+    "packages/world/dist/index.d.ts": "aba0dbb75e4295fa66cd2e24acfec213b0fba6bcd837324d950474d5ba7084b5",
+    "packages/world/dist/index.js": "364065ad877bf8d37810b998952ca34c190d58d040658bcea15c6cf638e9d7c2",
+    "packages/world/dist/index.js.map": "f6616d80a2d00d9e8fd592eab0f62ffbbe744e0e408f92e8bde2a5f2c9782c26",
+    "packages/world/dist/math.d.ts": "956bd26a5fd6ebb2535160692cd5df2cb0f2096effcf35f2161cc00f8343f05d",
+    "packages/world/dist/math.js": "dafabe5984109af7dfeea57587d84f6eb1e0c58e831599504f4272b10215541e",
+    "packages/world/dist/math.js.map": "6cfbdd30b70a0f22072cc4d750d647feb7015dc8bc7abd06bf098f98c7ba4322",
+    "packages/world/dist/moon.d.ts": "ccca476af12c684673a4823b3763e989d42aa18c4f09d80150211ab51e57999e",
+    "packages/world/dist/moon.js": "9db926fc4114a4dd2bf7654abbb9cc8e7d1a75d23d5fcc0811d4cc37f2738e37",
+    "packages/world/dist/moon.js.map": "0fc6b95b04e8a2ba1db75b5e217866e099dc79b6b4e0da8e9c1d987fbfb1bb86",
+    "packages/world/dist/moon.test.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "packages/world/dist/moon.test.js": "b27680ebc4a3882e3bc4e213d8e5a446b7eb102face175471477a83bad3a166f",
+    "packages/world/dist/moon.test.js.map": "017a8ed195d0c8817574dcab69867fe47f529e6227f92d9f0f8092d58284d079",
+    "packages/world/dist/places.d.ts": "cc46b09c4a64fcc77e8a3646f5bc99f3f8e2900941b211981f4731a905409d7b",
+    "packages/world/dist/places.js": "d8b05b6feb25addfce4de141ea987d296473ce5c9d69576f4135398817c4f2e9",
+    "packages/world/dist/places.js.map": "2f69cd772b1a2dbeee2ba066374e341afa20171e72ae458281c7560ca76a5f30",
+    "packages/world/dist/places.test.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "packages/world/dist/places.test.js": "055b7e44a1407712d519503bcfc3949f3cacc879bbe4aadab649a048e438c6c7",
+    "packages/world/dist/places.test.js.map": "f5782fb60e6b867797af9cb4c16af0f55efd8227c7faddcd210967e25d98c255",
+    "packages/world/dist/random.d.ts": "1e4cd934e8c9ec4a5dca77fc96f5f39f5681f0df5bbedb253b3236145a397d75",
+    "packages/world/dist/random.js": "fcd992a706439d66907841593f0705ad91d101301ba6816218ac61ba580e766c",
+    "packages/world/dist/random.js.map": "9ec79f4a9e73e27c6f0eb27a3dc08c93d85dbbcc4ddb1f63f54269d420959a0f",
+    "packages/world/dist/stars.d.ts": "e21f30fbd9bef8020c328e6c1d38362ef7c3282f8a18d37d8dd2b42b92e2b7b3",
+    "packages/world/dist/stars.js": "74f636f0d34f051010229b5b6367b73f8d881cad9fcaffe3cc7007d73b5d7daa",
+    "packages/world/dist/stars.js.map": "90a6867ceea26c4a362e19baaad171d8ca242741aa4dfe84260bac6945e992ff",
+    "packages/world/dist/stars.test.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "packages/world/dist/stars.test.js": "b18bf35ee72ac8f16e6eae18199334467bf8d31397089bbdbe3d0d02dd347cf1",
+    "packages/world/dist/stars.test.js.map": "eff3b33656fa4533995429cd73b205a1a4e00edd5222567fc1be2206b8d7ba7d",
+    "packages/world/dist/sun.d.ts": "9026606d50ed24d76a3bc460ce1be146f0d56c3275c1dfa653da2c78f8e731ae",
+    "packages/world/dist/sun.js": "83bee8011975f5d6372927494649c8e8975a401c4cecf1d188910624f57661cd",
+    "packages/world/dist/sun.js.map": "d6d4328c1e77bb7ab45c97cf24c0b8cce330ad93bf09e82a9ecd7a402cec8d2d",
+    "packages/world/dist/sun.test.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "packages/world/dist/sun.test.js": "226d65b40377d3750d20980ca18ca7ba582029d224f0751dea9e4d83284e51fb",
+    "packages/world/dist/sun.test.js.map": "8774f0207e2dcf7d99fb3334fa359b45f3ecc57bdd45426d29f3b17646da11a3",
+    "packages/scene/dist/index.d.ts": "c81adfd23445adf862cfc314331c62a5ed599205abafa6be5c728e818e19e5a4",
+    "packages/scene/dist/index.js": "24e640d8c3bad8b9eb0b52e34531e0dce0bb6f2d9c33846a183e538d274394af",
+    "packages/scene/dist/index.js.map": "d4216df0a0df8245e97db6e34170f0ca8ca66ee0da0585e9116c72ef12631780",
+    "packages/scene/dist/index.test.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "packages/scene/dist/index.test.js": "f4e2db30127bac14ee429278f0be83f387bde0f09f86b94f70831be7883bd507",
+    "packages/scene/dist/index.test.js.map": "0b038987b0fc83c739008a56ab1d68c4570b57f3fc9e0f7fdb7e67572d774a2a",
+    "packages/db/dist/build-manifest.json": "5b7cbbcb22b57607802d83bb0088c4f234541c708e97df6ca8db04d303ff29b0",
+    "packages/db/dist/drizzle/0000_glamorous_robbie_robertson.sql": "731b447f3b3b0e19b3e1600f0a44d71dab9607f7db109977574e692adbae81e5",
+    "packages/db/dist/drizzle/0001_s7_entitlement_ledger.sql": "8fbb82cfa3196510c6707e8f66b11eec8a2058c81f64ca3e2febb5371021f084",
+    "packages/db/dist/drizzle/0002_s4_npc_memory_atomic.sql": "de22e094b3cec254b155e468909d62c6a27b4d2e5f2911a4f68571ff88f0ca77",
+    "packages/db/dist/drizzle/0003_s6_email_auth.sql": "581214973cadd1a37ac0157d5dbbd90d32125d47502dabcc9bb0b0173ae719cb",
+    "packages/db/dist/drizzle/0004_s6_archive_trash.sql": "e078859176232b4eb450c05dd12e04872702587980f9bea35e0fd499b0974c28",
+    "packages/db/dist/drizzle/0005_fearless_shatterstar.sql": "08ec61fa3e76e496602938bdbd79056278fba98bc177e254a1c649c9d27f63ab",
+    "packages/db/dist/drizzle/0006_next_the_enforcers.sql": "5f68293a854a6770d7d8b2adcdc5b43e1fc1b4af168e84be75a7e98c0f55312b",
+    "packages/db/dist/drizzle/0007_account_erasure_ledger.sql": "1b24e43cdc643b13d9b45931d2daba555ef087a0269092e09a799bd00302f417",
+    "packages/db/dist/drizzle/0008_sec_integrity_auth_limits.sql": "8f55be10d57ee90387c442eb8f151867b95d6e02cd6ed339c83e26e38a171d0f",
+    "packages/db/dist/drizzle/0009_overjoyed_crystal.sql": "b4f810987bc54b18763397ea4c4cb36f3692e1fe9946e0e76b9da1b58efa7af6",
+    "packages/db/dist/drizzle/0010_retention_purge_receipt.sql": "2398f7c4c9766588d090fb26cc895450c704e52faa88f7799b7498e768388dc7",
+    "packages/db/dist/drizzle/0011_test_cleanup_database_guard.sql": "822d18d761301ca77880d59a465d6e8cc36a1d0e3025665d197dea3ff1b3fee1",
+    "packages/db/dist/drizzle/0012_closeout_runtime_controls.sql": "28124b7cdf5596ab08894bede0add68b05b4990aa214c47a9889880ad25cc31c",
+    "packages/db/dist/drizzle/0013_event_integrity_ownership.sql": "5cea34a3374c3e56619972d341a9a16e2ecce527378db44ae30866734f41498a",
+    "packages/db/dist/drizzle/0014_npc_authorized_observation_outbox.sql": "5501f275773e55a7ab897cba4aecb0dba345d67fce58f1f32a47dff4b7e04f0a",
+    "packages/db/dist/drizzle/0015_p1_gameplay_persistence.sql": "14711c747eb5a87106a3492bd28249d4cc33c0f95dec9acfece1fb3aeb985a66",
+    "packages/db/dist/drizzle/0016_supabase_external_identity.sql": "3eaadd2f9c07e41dfe90398f80a21de6cfe4e74377bd806b106b24ed4315401d",
+    "packages/db/dist/drizzle/0017_p2_authority_lineage.sql": "cfcf2348c6da5d3c7bf0e91e3f998a207aa060ee3135b436223e17bf1983095c",
+    "packages/db/dist/drizzle/0018_p2_canon_artifact_identity.sql": "a4e878fbb3579cfa73eb82e157f25ec3704a195a18c95b1b7f8d0a47885b4d17",
+    "packages/db/dist/drizzle/0019_p1_guest_accounts.sql": "02926e4864b38556029adaff31e92214226b90dea8a0699ea7808e760036ddff",
+    "packages/db/dist/drizzle/0020_npc_memory_recall_semantics.sql": "af1f6e79ac9993a28dddd418b2e38bf5927add04d78d173e99dca05477281084",
+    "packages/db/dist/drizzle/0021_p4_recall_upgrade_catchup.sql": "fc0caec22e795d06f40b5577b31ce022420cca2ded98b8e9d7b04d14566e16e4",
+    "packages/db/dist/drizzle/0021_recall_upgrade_compatibility.sql": "63698efc15825b0c9e638ced2d8fcb1ae515cc987fa5cf2a0add6aed79496367",
+    "packages/db/dist/drizzle/0022_function_scope_hardening.sql": "64b731c2a843519271e716f7b8d0b3e26e66476af7280e01fd9767e0262eabeb",
+    "packages/db/dist/drizzle/0023_legacy_0017_0019_catchup.sql": "94e2ba9c3ee3d607d764986271bfd0cdc1f387b5c7b3e82a721315c09fe2a410",
+    "packages/db/dist/drizzle/0024_story_narratives.sql": "33589e90725a17a66cee9d0e21a5eba8630fa27dc66a1b31db13d4b964887eed",
+    "packages/db/dist/drizzle/0025_card_install_upgrade.sql": "2bd4a0e809a248b9867a8fd3c35e783900082a83d3b3ea92510a8bd8aea6db42",
+    "packages/db/dist/drizzle/0026_account_recovery_governance.sql": "e7f1302d1467fde8d73ccba3d0de7b3d971df8b10aac1a2112a952009ccbb814",
+    "packages/db/dist/drizzle/0029_game_character_profile.sql": "7e6f12ca205fa0ae8634d1a5110f3d5ab63c9561835d6dc8f692e5a9549cd66c",
+    "packages/db/dist/drizzle/0030_turn_event_chain_checkpoint.sql": "63e7e8e5fa3c3b9180d46cc15669bd162c1deb901544f798040359e6861f4863",
+    "packages/db/dist/drizzle/meta/0000_snapshot.json": "f601d91494c395a648005f50948fa5090695297820daa778b45faa335e3aad2e",
+    "packages/db/dist/drizzle/meta/0001_snapshot.json": "1246ef4c65508709fadb4ec5a631a6bec24e7a72b8195ff72f002e8e64b79a1f",
+    "packages/db/dist/drizzle/meta/0002_snapshot.json": "28d844eeb488586bb0cf096050156bd64afc5649cae9dd7129177260410ec062",
+    "packages/db/dist/drizzle/meta/0003_snapshot.json": "582855119ec6600fa268e8d335824e673aee0584975b583ad383c7dd89828dbc",
+    "packages/db/dist/drizzle/meta/0004_snapshot.json": "7f0ed5dc6d60eb243d123c9266f58c23f05cfce25dd1eeb204322370ef3a4c14",
+    "packages/db/dist/drizzle/meta/0005_snapshot.json": "1f56f8b371f9c85f68bc902434c402026e7c93cf9bfa1d5770395e23333f3f7b",
+    "packages/db/dist/drizzle/meta/0006_snapshot.json": "856c8d0676f33fbc2e83e070e8cdabf43df29594f24f51d35171ebee1f3ca870",
+    "packages/db/dist/drizzle/meta/0007_snapshot.json": "22b904fbe4fa6e322a898cba18d6778c64a919ca80ef37baab5d5b0205c65ec4",
+    "packages/db/dist/drizzle/meta/0008_snapshot.json": "4d4c7c5d19869ff5cdbe700abea1d9b0ced46ab77d3d9df11931d152841503e2",
+    "packages/db/dist/drizzle/meta/0009_snapshot.json": "c4f5d11eeb3845cf1a3dc74f94f7a0dd2d1942702ca252c24ed5d601481a32e9",
+    "packages/db/dist/drizzle/meta/0023_snapshot.json": "de56af4747b36c12fcd1b07ae2b0bcf9aad94e5faec60b0f1da2c2c863b15e24",
+    "packages/db/dist/drizzle/meta/_journal.json": "e8797b8707179a4c9a4fe0984e1b198000b0e285a6963d7aabc1e41eba09de88",
+    "packages/db/dist/schema.d.ts": "6a05aece83a6da5e16b139ad766373127932c19be8a838ed0b36362c131baf86",
+    "packages/db/dist/schema.js": "d4c94665d2e4e1e3033343a4348fe5838a442c01ebd07fbe6ca4871f9b271c16",
+    "packages/db/dist/schema.js.map": "0c4213891ae8f3f04552d7990b8bd2b62a91856282794baf6d7d2d45f0973bfb",
+    "apps/api/src/services/narrative-publication.integration.test.ts": "cf4f792bba9a970b295c4924bfc304b5d52db9955b5da506935f328aa0feef3b",
+    "apps/api/src/services/transcendence-r06-identity.ts": "d462f6c12f24b03f8a428300af44642a3da1c21720c3e85f61d53b8ed9bec3d8",
+    "scripts/build/t1-authority-ci.mjs": "ca1ceb841eed1b3538a11eb72664b6aa6bbf5e3eba39532067af6c32b906c123",
+    "scripts/build/t1-admission-mode.mjs": "f4e5867dc5a3a1b12ad5c8e41a1eda018e62522350b7596c4f9c779908435421",
+    "tests/e2e/t1-admission.mjs": "96e57da04840cc86a9d2cf4936f1f4f045a2d579bd3fa2edc3a9188a793ac454"
+  },
+  "fixtureCommit": "917a587908bad3de837b7914f89e1a6132e17660",
+  "fixtureSha256": "d6923301bfcb3153719b2518d188946eb7bc2c7ada703d782286d3201274c8e5"
+}

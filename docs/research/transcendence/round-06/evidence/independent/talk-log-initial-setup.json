@@ -1,0 +1,9 @@
+{
+  "classification": "SETUP_FAILED",
+  "casesExecuted": 0,
+  "command": "node /workspace/scratch/914b19e157a8/r06-independent/talk-log-limit.mjs /workspace/scratch/914b19e157a8/Nine-cloud-r05 /workspace/scratch/914b19e157a8/r06-independent/baseline-talk-log-limit.json",
+  "actualExitCode": 1,
+  "actualDiagnostic": "PROLOGUE_V12_REQUIRES_REVIEW_RUNTIME",
+  "cause": "The initial invocation omitted NODE_ENV=test; the existing runtime admission guard refused before any case executed.",
+  "correction": "Rerun the unchanged probe with NODE_ENV=test; no product guard or historical approval was modified."
+}
