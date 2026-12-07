@@ -2,13 +2,13 @@ import { createHash } from 'node:crypto';
 import type { WorldState } from '@jiuxiao/contracts';
 import { createPrologueV1EventReducer, createPrologueV1RuleModule, evaluate, canonicalJson, type VersionedRuleModule } from '@jiuxiao/domain';
 import { PROLOGUE_V1_RULEBOOK_CANDIDATE as p1 } from '@jiuxiao/content/p1-review-candidate';
-import { FerryStateSchema, ferryContent, omegaRuleVersion } from '../../../../packages/contracts/dist/narrative-dynamics.js';
+import { ferryContent, omegaRuleVersion } from '../../../../packages/contracts/dist/narrative-dynamics.js';
 import { advanceDynamicsAtTurnEnd, initialFerryState, projectOmegaToP1State, reduceFerryEvent } from '../../../../packages/domain/dist/narrative-dynamics.js';
 import type { ServerTurnRules } from './server-turn.js';
 import type { TurnPlugin } from './turn-runtime.js';
 
 import {commitmentObservation} from './omega-observations.js';
-import {omegaCanonVersion} from './omega-profile.js';
+import {ferryPlayerActions,omegaCanonVersion} from './omega-profile.js';
 const book={...p1,ruleVersion:omegaRuleVersion,canonVersion:omegaCanonVersion};
 
 export async function omegaReviewPlugin(base:TurnPlugin):Promise<TurnPlugin> {
@@ -60,13 +60,7 @@ export async function omegaReviewPlugin(base:TurnPlugin):Promise<TurnPlugin> {
     resolveFreeText:(intent,save,decide)=>base.resolveFreeText!(intent,{...save,state:projectOmegaToP1State(save.state)},(action)=>decide(action,save)),
     actionSuggestions(save){
       const actions=base.actionSuggestions!({...save,state:projectOmegaToP1State(save.state)});
-      if (save.state.locationId!==ferryContent.place) return actions;
-      const dynamics=FerryStateSchema.parse(save.state.facts.omegaDynamics);
-      const available=Object.entries(ferryContent.requests).filter(([id])=>id==='waive' ?
-        dynamics.commitment?.state==='open' : dynamics.request==='undecided' && !dynamics.ropeHolder);
-      return [...available.map(([id,phrase])=>({
-        id:'omega.ferry.'+id,kind:'talk' as const,label:phrase,text:'对岑九说：'+phrase,
-      })),...actions];
+      return [...ferryPlayerActions(save),...actions];
     },
   };
 }

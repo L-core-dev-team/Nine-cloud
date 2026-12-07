@@ -87,6 +87,7 @@ export function OmegaReading({save,read}:{save:SaveEnvelope;read:(path:string,me
       return (
     <section className="story-prose" data-reading-id={p.turnId} key={p.turnId}>
       {feedback.map((line,i)=><p key={i}>{line}</p>)}
+      {item.expressionQuarantined && <p>此稿已停止用于后续表达接续。</p>}
       {text!==null && <p style={{whiteSpace:'pre-wrap'}}>{text}</p>}
       {p.status==='pending'&&<p role="status">正文生成中</p>}
       {['failed','withheld'].includes(p.status)&&<p role="status">本回合仅交付规则结果。</p>}

@@ -321,6 +321,11 @@ spec('N3 actual P1 rules, PostgreSQL and asynchronous presentation', () => {
     expect(grants.rows).toEqual([{event_revision:1,memory_class:'current-state',superseded_at_revision:2},
       {event_revision:2,memory_class:'current-state',superseded_at_revision:null}]);
     const historical=await repo.visibleObligationsAt(owner,save.saveId,'root',0,1);
+    const past=await repo.visibleMemoryAt(owner,save.saveId,'root',0,1);
+    const present=await repo.visibleMemoryAt(owner,save.saveId,'root',0,2);
+    expect(past?.knowledge).toHaveLength(1);
+    expect(past?.knowledge[0]).not.toHaveProperty('supersededAtRevision');
+    expect(present?.knowledge.find(v=>v.usageFrame==='said')?.supersededAtRevision).toBe(2);
     const promise=historical?.find(row=>row.id==='omega.ferry.promise');
     expect(promise).toMatchObject({state:'OPEN'});
     expect(promise?.resolutionRef).toBeUndefined();

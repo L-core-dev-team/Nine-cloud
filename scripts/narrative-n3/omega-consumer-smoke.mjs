@@ -13,7 +13,7 @@ export async function checkExternalConsumers(first,page,origin,read) {
   assert.equal(visual.acceptsOmegaVisual(plan.token,visual.projectOmegaVisual(first,first.scope,{...request,sessionGeneration:2})),false);
   assert.throws(()=>genesis.projectOmegaExperience(first,{...first.scope,deletionEpoch:first.scope.deletionEpoch+1}));
   const projection=genesis.projectOmegaExperience(first,first.scope);
-  const chosen=projection.opportunities.find(row=>row.kind==='talk');
+  const chosen=projection.opportunities.find(row=>row.actionId==='omega.ferry.waive');
   assert.ok(chosen);
   const activation=genesis.prepareActivation(projection,chosen.id,randomUUID());
   assert.equal(activation.request.requestNarrative,false);
@@ -29,6 +29,8 @@ export async function checkExternalConsumers(first,page,origin,read) {
   assert.equal(next.revision,first.revision+1);
   assert.equal(next.story.items[0].presentation.status,'not_requested');
   assert.equal(next.story.items[0].text,null);
+  assert.ok(next.story.items[0].feedback.some(line=>line.includes('好，这绳子照常分。')));
+  assert.ok(!next.actions.some(action=>action.id==='omega.ferry.waive'));
   const history=await page.request.get(origin+'/api/games/'+next.scope.saveId+'/experience/history?before='+first.revision+'&epoch='+next.scope.deletionEpoch);
   assert.equal(history.status(),200);
   const historical=await history.json();

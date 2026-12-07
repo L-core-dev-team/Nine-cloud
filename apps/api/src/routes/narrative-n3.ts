@@ -3,7 +3,7 @@ import type { CloudSaveRouteAuth } from './saves.js';
 import type { NarrativeN3Repository } from '../narrative-engine/n3/repository.js';
 
 export function mountNarrativeN3(app: Hono, auth: CloudSaveRouteAuth,
-  repository: Pick<NarrativeN3Repository, 'read' | 'archive' | 'invalidate'> & Partial<Pick<NarrativeN3Repository,'publicExperience'|'markRead'|'visibleObligationsAt'>>) {
+  repository: Pick<NarrativeN3Repository, 'read' | 'archive' | 'invalidate'> & Partial<Pick<NarrativeN3Repository,'publicExperience'|'markRead'|'visibleMemoryAt'>>) {
   const path = '/api/games/:saveId/narrative/n3' as const;
 
   if (repository.markRead) app.post('/api/games/:saveId/experience/read',async c=>{
@@ -20,16 +20,16 @@ export function mountNarrativeN3(app: Hono, auth: CloudSaveRouteAuth,
       return accepted ? c.json({accepted:true}) : c.json({code:'PROGRESS_UNAVAILABLE'},409);
     } catch { return c.json({code:'EXPERIENCE_UNAVAILABLE'},503); }
   });
-  if (repository.visibleObligationsAt) app.get('/api/games/:saveId/experience/obligations',async c=>{
+  if (repository.visibleMemoryAt) app.get('/api/games/:saveId/experience/obligations',async c=>{
     const owner=await auth.resolveOwnerId(c.req.raw).catch(()=>null);
     if (!owner) return c.json({code:'UNAUTHENTICATED'},401);
     const {branch,epoch,revision}=c.req.query();
     if (!branch || !/^\d{1,10}$/.test(epoch??'') || !/^\d{1,10}$/.test(revision??''))
       return c.json({code:'INVALID_SCOPE'},400);
     try {
-      const items=await repository.visibleObligationsAt!(owner,c.req.param('saveId'),branch,Number(epoch),Number(revision));
+      const memory=await repository.visibleMemoryAt!(owner,c.req.param('saveId'),branch,Number(epoch),Number(revision));
       c.header('Cache-Control','no-store');
-      return items ? c.json({branch,epoch:Number(epoch),throughRevision:Number(revision),items}) : c.json({code:'NOT_FOUND'},404);
+      return memory ? c.json({branch,epoch:Number(epoch),throughRevision:Number(revision),...memory}) : c.json({code:'NOT_FOUND'},404);
     } catch { return c.json({code:'EXPERIENCE_UNAVAILABLE'},503); }
   });
   if (repository.publicExperience) app.get('/api/games/:saveId/experience',async c=>{

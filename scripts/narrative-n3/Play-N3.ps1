@@ -1,6 +1,6 @@
 param(
   [ValidateSet('fixture-omega','fixture-n3','fixture-n1r','simulated-n3h','simulated-n1r','off')][string]$Mode = 'simulated-n3h',
-  [ValidateSet('normal','read-only','feedback-only')][string]$Operation = 'normal',
+  [ValidateSet('normal','read-only','feedback-only','no-expression')][string]$Operation = 'normal',
   [int]$Port = 19284,
   [int]$ApiPort = 19283
 )

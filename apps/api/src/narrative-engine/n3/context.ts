@@ -66,7 +66,7 @@ export function compileAuthorView(brief:SceneBrief) {
     在场人物:brief.characters.map(row=>({姓名:row.name,身份:row.stableCharacterRefs,此刻的关切:row.currentGoalRefs})),
     规则变化:selected.filter(row=>row.predicate==='resource.change').map(row=>row.value),
     人物可用见闻:brief.knowledge.filter(view=>view.visibility==='shared' && view.summary).map(view=>({
-      人物:view.holderId,框架:view.usageFrame??view.mode,内容:view.summary,获知修订:view.knownAtRevision,来源事件:view.sourceRef,
+      人物:view.holderId,框架:view.usageFrame??view.mode,内容:view.summary,获知修订:view.knownAtRevision,来源事件:view.sourceRef,后续可见修订:view.supersededAtRevision,
     })),
     待履行:brief.obligations.filter(row=>row.state==='OPEN' && (!row.placeId || row.placeId===brief.setting.placeId)).map(row=>row.label),
     已获准的人物说法:brief.anchors.filter(a=>a.allowedFrame==='authorized_utterance').map(a=>({说话人:a.speakerId,可用原话:a.renderedText})),

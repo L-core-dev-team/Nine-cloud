@@ -198,7 +198,7 @@ export function compileScene(input: TurnInput, history: SceneHistory, policy: Na
     if (existing < 0) obligations.push(obligation);
     else obligations[existing] = obligation;
   }
-  const actions = approvedPlayerActions({ ...after, state: { ...after.state, facts: newFacts } });
+  const actions = approvedPlayerActions(isOmegaProfile(after) ? after : { ...after, state: { ...after.state, facts: newFacts } });
   const opportunities: StoryOpportunity[] = [];
   if (policy.hardened && policy.opportunities) {
     for (const debt of obligations.filter(row => row.state === 'OPEN' && row.id === quest)) {

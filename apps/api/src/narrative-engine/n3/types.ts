@@ -16,6 +16,7 @@ export interface KnowledgeView {
   holderId: string;
   mode: KnowledgeMode;
   usageFrame?: 'said' | 'observed';
+  supersededAtRevision?: number;
   sourceRef: string;
   knownAtRevision: number;
   validFrom: number;

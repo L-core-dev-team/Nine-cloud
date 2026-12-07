@@ -1,7 +1,7 @@
 import { PrologueV1FactsSchema, type SaveEnvelope } from '@jiuxiao/contracts';
 import { PROLOGUE_V1_CONTENT_PACK, PROLOGUE_V1_RULEBOOK_CANDIDATE as book } from '@jiuxiao/content/p1-review-candidate';
 import { P1_REVIEW_RULE_APPROVAL as approval } from './p1-review-rule-approval.js';
-import {isOmegaProfile} from './omega-profile.js';
+import {ferryPlayerActions,isOmegaProfile} from './omega-profile.js';
 const entries = new Map(PROLOGUE_V1_CONTENT_PACK.entries.map(entry=>[entry.id,entry]));
 export function approvedLabel(id:string):string|null {
  const value=(entries.get(id)?.content as Readonly<Record<string,unknown>>|undefined)?.name;
@@ -31,5 +31,5 @@ export function approvedPlayerActions(save:SaveEnvelope) {
   const name=approvedLabel(save.state.locationId);if(name)actions.push({id:'return-to-location',kind:'move',label:`返回${name}`,text:`返回${name}`,intent:{kind:'move',payload:{destinationId:save.state.locationId}}});
  }
  if(facts.questState.status==='completed'&&!facts.questState.rewardClaimed)actions.unshift({id:'quest:claim',kind:'quest',label:'领取任务奖励',text:'领取任务奖励',intent:{kind:'quest',payload:{questId:book.quest.questId,choiceId:'claim_reward'}}});
- return actions;
+ return omega ? [...ferryPlayerActions(save),...actions] : actions;
 }

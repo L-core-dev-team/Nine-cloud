@@ -49,7 +49,7 @@ export class NarrativeN3Repository {
   private readonly version: string;
   private readonly space: string;
   constructor(private readonly pool: Pool, private readonly policy: NarrativePolicy, private readonly protocol: DraftProtocol,
-    private readonly leaseMs = 30_000, namespace = 'narrative_n3_private') {
+    private readonly leaseMs = 30_000, namespace = 'narrative_n3_private',private readonly allowExpression=true) {
     this.space = narrativeSpace(namespace);
     this.version = policyVersion(policy, protocol);
   }
@@ -95,8 +95,10 @@ export class NarrativeN3Repository {
         validFrom: row.observedAtMinute, validUntil: null, mode: observedMode(row.memoryClass, row.channel),
         visibility: 'holder' as const, summary: '',
       }));
-      const superseded = new Set(commit.authorizedSupersessions?.map(row => row.observationGrantId));
-      const knowledge = [...history.knowledge, ...liveGrants].filter(view => !superseded.has(view.factId));
+      const superseded = new Set(commit.authorizedSupersessions?.filter(row=>this.protocol!=='plain-text-v2' ||
+        commit.events.some(e=>e.id===row.supersededByEventId && e.payload.playerWitness===true)).map(row => row.observationGrantId));
+      const knowledge = [...history.knowledge,...liveGrants].flatMap(view=>!superseded.has(view.factId) ? [view] :
+        this.protocol==='plain-text-v2' ? [{...view,supersededAtRevision:binding.afterRevision}] : []);
       brief = compileScene(input, { ...history, knowledge }, this.policy, epoch, this.protocol);
       if (this.protocol === 'plain-text-v2' && brief.disposition === 'generate') {
         const expression = await this.adjacentExpression(client,brief);
@@ -143,21 +145,8 @@ export class NarrativeN3Repository {
       : (await client.query(`
       SELECT data FROM ${this.space}.obligations WHERE save_id=$1 AND branch_id=$2 AND epoch=$3 ORDER BY id`, base.slice(0, 3))).rows.map(row => row.data);
     if (this.protocol==='plain-text-v2') {
-      const rows=actors.length ? (await client.query(`SELECT o.grant_id,o.npc_id,o.event_id,o.event_revision,o.observed_at_minute,
-        o.authorization_policy_version,e.event_type,e.payload->>'utterance' AS utterance,e.payload->>'actor' AS actor,e.payload->>'outcome' AS outcome
-        FROM public.npc_authorized_observation_outbox o JOIN public.turn_events e ON e.id=o.event_id AND e.save_id=o.save_id
-        JOIN ${this.space}.jobs j ON j.request_key=e.idempotency_key AND j.save_id=e.save_id AND j.epoch=$3 AND j.policy=$6
-        WHERE o.save_id=$1 AND o.branch_id=$2 AND e.branch_id=o.branch_id AND o.event_revision<$4 AND o.npc_id=ANY($5::text[])
-          AND o.authorization_policy_version IN ('omega-own-speech-v1','omega-witnessed-commitment-v1')
-          AND e.rule_version=$7 AND e.source='RULES' AND e.payload->'playerWitness'='true'::jsonb
-          AND NOT EXISTS(SELECT 1 FROM public.npc_memory_observation_supersessions x WHERE x.save_id=o.save_id AND x.branch_id=o.branch_id
-            AND x.npc_id=o.npc_id AND x.observation_grant_id=o.grant_id AND x.superseded_at_revision<=$4)
-        ORDER BY o.event_revision DESC,o.grant_id LIMIT 24`,[...base,actors,this.version,binding.rulesVersion])).rows : [];
-      const knowledge=rows.flatMap(row=>{
-        const frame=publicFerryKnowledge(row.event_type,true,row.utterance,row.actor,row.outcome,row.npc_id,row.authorization_policy_version);
-        return frame ? [{...frame,factId:row.grant_id,holderId:row.npc_id,sourceRef:row.event_id,
-          knownAtRevision:row.event_revision,validFrom:row.observed_at_minute,validUntil:null}] : [];
-      });
+      const knowledge=await this.ferryKnowledge(client,binding.saveId,binding.branchId,binding.deletionEpoch,
+        binding.beforeRevision,actors,binding.rulesVersion);
       return {episodes,obligations,knowledge};
     }
     const knowledge = actors.length ? (await client.query(`SELECT o.grant_id,o.npc_id,o.event_id,o.event_revision,o.observed_at_minute,o.channel,o.memory_class
@@ -173,10 +162,38 @@ export class NarrativeN3Repository {
     return { episodes, obligations, knowledge };
   }
 
+  private async ferryKnowledge(client:PoolClient,save:string,branch:string,epoch:number,throughRevision:number,
+    actors:string[],ruleVersion:string) {
+      const rows=actors.length ? (await client.query(`SELECT o.grant_id,o.npc_id,o.event_id,o.event_revision,o.observed_at_minute,
+        x.visible_revision,o.authorization_policy_version,e.event_type,e.payload->>'utterance' AS utterance,e.payload->>'actor' AS actor,e.payload->>'outcome' AS outcome
+        FROM public.npc_authorized_observation_outbox o JOIN public.turn_events e ON e.id=o.event_id AND e.save_id=o.save_id
+        JOIN ${this.space}.jobs j ON j.request_key=e.idempotency_key AND j.save_id=e.save_id AND j.epoch=$3 AND j.policy=$6
+        LEFT JOIN LATERAL (SELECT min(x.superseded_at_revision) AS visible_revision
+          FROM public.npc_memory_observation_supersessions x JOIN public.turn_events change
+          ON change.id=x.superseded_by_event_id AND change.save_id=x.save_id AND change.branch_id=x.branch_id
+          WHERE x.save_id=o.save_id AND x.branch_id=o.branch_id AND x.npc_id=o.npc_id AND x.observation_grant_id=o.grant_id
+          AND x.superseded_at_revision<=$4 AND change.payload->'playerWitness'='true'::jsonb) x ON TRUE
+        WHERE o.save_id=$1 AND o.branch_id=$2 AND e.branch_id=o.branch_id AND o.event_revision<=$4 AND o.npc_id=ANY($5::text[])
+          AND o.authorization_policy_version IN ('omega-own-speech-v1','omega-witnessed-commitment-v1')
+          AND e.rule_version=$7 AND e.source='RULES' AND e.payload->'playerWitness'='true'::jsonb
+        ORDER BY o.event_revision DESC,o.grant_id LIMIT 24`,[save,branch,epoch,throughRevision,actors,this.version,ruleVersion])).rows : [];
+      return rows.flatMap(row=>{
+        const frame=publicFerryKnowledge(row.event_type,true,row.utterance,row.actor,row.outcome,row.npc_id,row.authorization_policy_version);
+        return frame ? [{...frame,factId:row.grant_id,holderId:row.npc_id,sourceRef:row.event_id,
+          knownAtRevision:row.event_revision,validFrom:row.observed_at_minute,validUntil:null,...(row.visible_revision==null?{}:{supersededAtRevision:Number(row.visible_revision)})}] : [];
+      });
+  }
+
   private async adjacentExpression(client:PoolClient, current:SceneBrief): Promise<SceneBrief['expression']> {
     const b = current.binding;
-    if (b.branchId !== 'root' || !current.factBundles) return;
-    const previous = (await client.query<Job>(`SELECT j.* FROM ${this.space}.jobs j
+    if (!this.allowExpression || b.branchId !== 'root' || !current.factBundles) return;
+    const previous = (await client.query<Job & {manifest:unknown;body:Buffer;event_ids:string[]}>(`SELECT j.*,m.manifest,p.body,
+      ARRAY(SELECT e.id::text FROM public.turn_events e WHERE e.save_id=j.save_id AND e.branch_id=j.branch_id
+        AND e.idempotency_key=j.request_key AND e.after_revision=j.revision AND e.source='RULES'
+        AND (e.event_type NOT LIKE 'omega.%' OR e.payload->'playerWitness'='true'::jsonb)) AS event_ids
+      FROM ${this.space}.jobs j JOIN ${this.space}.wire_manifests m ON m.attempt=j.attempt AND m.save_id=j.save_id AND m.request_key=j.request_key
+      JOIN ${this.space}.omega_publications p ON p.save_id=j.save_id AND p.request_key=j.request_key AND p.epoch=j.epoch
+        AND p.content_hash=j.artifact->>'renderedHash' AND p.receipt_digest=j.binding->>'receiptId'
       WHERE j.save_id=$1 AND j.branch_id=$2 AND j.epoch=$3 AND j.revision=$4 AND j.policy=$5 AND j.state='PUBLISHED'
       AND NOT EXISTS(SELECT 1 FROM ${this.space}.expression_quarantine q WHERE q.save_id=j.save_id AND q.request_key=j.request_key
         AND q.publication_hash=j.artifact->>'renderedHash')`,[b.saveId,b.branchId,b.deletionEpoch,b.beforeRevision,this.version])).rows[0];
@@ -187,6 +204,16 @@ export class NarrativeN3Repository {
         prior.binding.rulesVersion!==b.rulesVersion || prior.binding.canonVersion!==b.canonVersion ||
         prior.binding.visibilityVersion!==b.visibilityVersion || prior.setting.placeId!==current.setting.placeId ||
         hashData([...prior.visibleActorIds].sort())!==hashData([...current.visibleActorIds].sort())) return;
+    const manifest=FrozenSourceManifestSchema.safeParse(previous.manifest);
+    if (!manifest.success || manifest.data.scope.saveId!==b.saveId || manifest.data.scope.branchId!==b.branchId ||
+        manifest.data.scope.deletionEpoch!==b.deletionEpoch || manifest.data.scope.ruleVersion!==b.rulesVersion ||
+        manifest.data.scope.canonArtifactHash!==b.canonVersion || manifest.data.scope.visibilityPolicyVersion!==b.visibilityVersion ||
+        manifest.data.receiptDigest!==prior.binding.receiptId || !previous.body.equals(Buffer.from(artifact.renderedProse))) return;
+    const content=new Set(current.factBundles.flatMap(f=>f.source.filter(s=>s.kind==='content').map(canonicalOmegaValue)));
+    const original=new Set(prior.factBundles.flatMap(f=>f.source.map(canonicalOmegaValue)));
+    if (original.size!==manifest.data.sources.length || manifest.data.sources.some(ref=>!original.has(canonicalOmegaValue(ref)) ||
+        (ref.kind==='event' ? ref.receiptDigest!==prior.binding.receiptId || ref.afterRevision!==prior.binding.afterRevision ||
+          !previous.event_ids.includes(ref.eventId) : ref.kind!=='content' || !content.has(canonicalOmegaValue(ref))))) return;
     // A passage involving a former personal grant or obligation needs re-authorization outside this narrow profile.
     if (prior.knowledge.some(view=>view.visibility==='shared' && view.summary) || prior.obligations.length || prior.expression ||
         prior.factBundles.some(row=>row.source.some(ref=>ref.kind!=='event' && ref.kind!=='content'))) return;
@@ -260,6 +287,10 @@ export class NarrativeN3Repository {
   }
 
   async visibleObligationsAt(owner:string,saveId:string,branchId:string,epoch:number,revision:number) {
+    return (await this.visibleMemoryAt(owner,saveId,branchId,epoch,revision))?.items??null;
+  }
+
+  async visibleMemoryAt(owner:string,saveId:string,branchId:string,epoch:number,revision:number) {
     if (this.protocol!=='plain-text-v2' || branchId!=='root' || !Number.isSafeInteger(revision) ||
         revision<0 || !Number.isSafeInteger(epoch) || epoch<0) return null;
     return this.transaction(async client=>{
@@ -277,7 +308,8 @@ export class NarrativeN3Repository {
         AND j.epoch=v.epoch AND j.policy=$5 AND j.binding->>'visibilityVersion'=$6
         WHERE v.save_id=$1 AND v.branch_id=$2 AND v.epoch=$3 AND v.revision<=$4 ORDER BY v.id,v.revision DESC`,
       [saveId,branchId,epoch,revision,this.version,visibilityVersion]);
-      return rows.rows.map(row=>row.data);
+      const views=await this.ferryKnowledge(client,saveId,branchId,epoch,revision,[ferryContent.ferryman],scope.rule_version);
+      return {items:rows.rows.map(row=>row.data),knowledge:views.map(({factId:_,...publicView})=>publicView)};
     });
   }
 
@@ -296,9 +328,10 @@ export class NarrativeN3Repository {
       const identity={saveId,branchId:save.branchId,ruleVersion:save.ruleVersion,canonVersion:save.canonVersion,canonArtifactHash};
       const scope={...identity,deletionEpoch:result.rows[0].epoch,visibilityPolicyVersion:visibilityVersion};
       const page=await client.query(`SELECT j.request_key,j.binding,j.revision,j.state,j.feedback,j.presentation_revision,
-         r.result,p.publication_id,p.protocol,p.content_hash,p.body,coalesce(pos.codepoints,0) AS read_codepoints
+         r.result,p.publication_id,p.protocol,p.content_hash,p.body,coalesce(pos.codepoints,0) AS read_codepoints,(q.request_key IS NOT NULL) AS quarantined
         FROM ${this.space}.jobs j JOIN public.turn_requests r ON r.save_id=j.save_id AND r.idempotency_key=j.request_key
         LEFT JOIN ${this.space}.omega_publications p ON p.save_id=j.save_id AND p.request_key=j.request_key AND p.epoch=j.epoch
+        LEFT JOIN ${this.space}.expression_quarantine q ON q.save_id=p.save_id AND q.request_key=p.request_key AND q.publication_hash=p.content_hash
         LEFT JOIN ${this.space}.read_positions pos ON pos.save_id=j.save_id AND pos.request_key=j.request_key AND pos.publication_hash=p.content_hash
         WHERE j.save_id=$1 AND j.branch_id=$2 AND j.epoch=$3 AND j.policy=$4 AND j.revision<=$5
         ORDER BY j.revision DESC LIMIT 21`,[saveId,save.branchId,scope.deletionEpoch,this.version,Math.min(save.revision,throughRevision??save.revision)]);
@@ -317,7 +350,7 @@ export class NarrativeN3Repository {
           presentationRevision:Number(row.presentation_revision),policyVersion:this.version,receiptDigest:row.binding.receiptId,
           taskId:status==='not_requested'?null:row.request_key,generationMode:status==='not_requested'?'none':'fixture',
           status,publication:published?{publicationId:row.publication_id,contentHash:row.content_hash,bodyProtocol:row.protocol}:null});
-        return {receipt:playerReceipt(receipt),text:body,source:published?'deterministic':null,presentation,feedback:row.feedback,readCodepoints:Number(row.read_codepoints)};
+        return {receipt:playerReceipt(receipt),text:body,source:published?'deterministic':null,presentation,feedback:row.feedback,expressionQuarantined:row.quarantined,readCodepoints:Number(row.read_codepoints)};
       });
       const revision=save.revision;
       const place={id:save.state.locationId,label:approvedLabel(save.state.locationId)??'当前地点'};
@@ -573,7 +606,7 @@ export class NarrativeN3Repository {
         const revoked=await client.query(`SELECT 1 FROM ${this.space}.expression_quarantine
           WHERE save_id=$1 AND request_key=$2 AND publication_hash=$3`,
         [row.save_id,brief.expression.turnId,brief.expression.publicationHash]);
-        if (revoked.rowCount) {
+        if (!this.allowExpression || revoked.rowCount) {
           const artifact=finalizeArtifact(brief,{deliveryKind:'WITHHELD',diagnostic:'EXPRESSION_SOURCE_QUARANTINED'});
           await client.query(`UPDATE ${this.space}.jobs SET state='WITHHELD',artifact=$4
             WHERE save_id=$1 AND request_key=$2 AND attempt=$3`,[...key(row),artifact]);
@@ -634,6 +667,7 @@ export class NarrativeN3Repository {
   }
 
   prepare(job: Work,encodeWire?:WireEncoder) {
+    if (!this.allowExpression && job.brief.expression) throw new DraftError('EXPRESSION_DISABLED');
     if (job.brief_sha !== hashData(job.brief) || hashData(job.brief.binding) !== hashData(job.binding) ||
         job.policy !== this.version || job.binding.narrativePolicyVersion !== this.version ||
         job.binding.visibilityVersion !== visibilityVersion || job.binding.saveId !== job.save_id ||
