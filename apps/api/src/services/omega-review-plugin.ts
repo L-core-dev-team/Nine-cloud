@@ -7,6 +7,7 @@ import { advanceDynamicsAtTurnEnd, initialFerryState, projectOmegaToP1State, red
 import type { ServerTurnRules } from './server-turn.js';
 import type { TurnPlugin } from './turn-runtime.js';
 
+import {commitmentObservation} from './omega-observations.js';
 import {omegaCanonVersion} from './omega-profile.js';
 const book={...p1,ruleVersion:omegaRuleVersion,canonVersion:omegaCanonVersion};
 
@@ -33,6 +34,8 @@ export async function omegaReviewPlugin(base:TurnPlugin):Promise<TurnPlugin> {
   }};
   const rules:ServerTurnRules={...base.rules,ruleVersion:omegaRuleVersion,canonVersion:omegaCanonVersion,reduce,
     grantsForEvent(event){
+      const observation=commitmentObservation(event);
+      if (observation) return [observation.grant];
       if (event.type!=='omega.ferry.speech') return base.grantsForEvent(event);
       const speech=event.payload;
       if (speech.playerWitness!==true || speech.speaker!==ferryContent.ferryman ||

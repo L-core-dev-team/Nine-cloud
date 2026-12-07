@@ -63,7 +63,7 @@ export function advanceDynamicsAtTurnEnd(intent:ActionIntent,save:SaveEnvelope,a
         next.request=choice==='accept'?'accepted':choice==='refuse'?'declined':'waived';
         if (choice==='accept') {
           next.eligibleRevision=save.revision+2;
-          next.commitment={state:'open',beneficiary:save.state.playerId,createdBy:id,dueMinute:next.dueMinute,resolution:null};
+          next.commitment={state:'open',grantVersion:1,beneficiary:save.state.playerId,createdBy:id,dueMinute:next.dueMinute,resolution:null};
         }
         if (choice==='waive' && next.commitment) { next.commitment.state='waived'; next.commitment.resolution=id; }
         return {choice,speaker:ferry.ferryman,audience:[save.state.playerId],utterance:ferry.speech[choice],cause:playerEvents[0]!.id};

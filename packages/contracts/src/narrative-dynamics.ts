@@ -17,7 +17,7 @@ export const FerryStateSchema = z.strictObject({
   version:z.literal(1), dueMinute:z.int().nonnegative(), eligibleRevision:z.int().nonnegative(),
   ropeHolder:FerryActorSchema.nullable(), intentions:z.tuple([FerryIntentionSchema,FerryIntentionSchema]),
   commitment:z.strictObject({state:z.enum(['open','fulfilled','broken','waived']),createdBy:z.uuid(),
-    beneficiary:z.string().min(1),dueMinute:z.int().nonnegative(),resolution:z.uuid().nullable()}).nullable(),
+    grantVersion:z.literal(1).optional(),beneficiary:z.string().min(1),dueMinute:z.int().nonnegative(),resolution:z.uuid().nullable()}).nullable(),
   request:z.enum(['undecided','accepted','declined','waived']),
 }).refine(s=>s.intentions[0].actorId===ferryContent.ferryman && s.intentions[1].actorId===ferryContent.keeper &&
   s.intentions[0].goal==='reserve-for-ferry' && s.intentions[1].goal==='secure-quay' &&

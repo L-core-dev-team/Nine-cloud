@@ -194,8 +194,38 @@ spec('N3 actual P1 rules, PostgreSQL and asynchronous presentation', () => {
     const first=await execute(turn,accept);
     expect(first.decision.status==='accepted' && first.decision.events.map(e=>e.type)).toContain('omega.ferry.speech');
     expect(await execute(turn,accept)).toEqual(first);
-    const second=await execute(turn,{...action(save.saveId,1,{kind:'cultivate',payload:{techniqueId:'tech_breath_basic',minutes:2}}),actorId:save.state.playerId});
+    const cultivate={...action(save.saveId,1,{kind:'cultivate',payload:{techniqueId:'tech_breath_basic',minutes:2}}),actorId:save.state.playerId};
+    const points=[
+      ['narrative_n3_private.jobs','INSERT','save_id'],
+      ['turn_requests','INSERT','save_id'],['turn_events','INSERT','save_id'],
+      ['npc_authorized_observation_outbox','INSERT','save_id'],['npc_memory_observation_supersessions','INSERT','save_id'],
+      ['game_saves','UPDATE','id'],['npc_memory_journals','UPDATE','save_id'],
+    ] as const;
+    const tag='omega_fault_'+randomUUID().replaceAll('-','');
+    const fn='narrative_n3_private.'+tag;
+    const quotedSave=(await pool.query('SELECT quote_literal($1::text) AS id',[save.saveId])).rows[0].id as string;
+    const snapshot=async()=>Promise.all(points.map(async ([table,,field])=>{
+      const row=await pool.query(`SELECT jsonb_agg(to_jsonb(t) ORDER BY to_jsonb(t)::text) AS rows FROM ${table} t WHERE ${field}=$1`,[save.saveId]);
+      return row.rows[0].rows;
+    }));
+    const before=await snapshot();
+    await pool.query(`CREATE FUNCTION ${fn}() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'OMEGA_INJECTED_FAILURE'; END; $$`);
+    try {
+      for (const [table,operation,field] of points) {
+        await pool.query(`CREATE TRIGGER ${tag} AFTER ${operation} ON ${table} FOR EACH ROW WHEN (NEW.${field}=${quotedSave}) EXECUTE FUNCTION ${fn}()`);
+        try {
+          await expect(execute(turn,cultivate)).rejects.toThrow('OMEGA_INJECTED_FAILURE');
+          expect(await snapshot(),table).toEqual(before);
+        } finally { await pool.query(`DROP TRIGGER ${tag} ON ${table}`); }
+      }
+    } finally { await pool.query(`DROP FUNCTION ${fn}()`); }
+    const second=await execute(turn,cultivate);
     if(second.decision.status!=='accepted') throw Error('TURN_REJECTED');
+    const grants=await pool.query(`SELECT o.event_revision,o.memory_class,x.superseded_at_revision
+      FROM npc_authorized_observation_outbox o LEFT JOIN npc_memory_observation_supersessions x ON x.observation_grant_id=o.grant_id
+      WHERE o.save_id=$1 AND o.authorization_policy_version='omega-witnessed-commitment-v1' ORDER BY o.event_revision`,[save.saveId]);
+    expect(grants.rows).toEqual([{event_revision:1,memory_class:'current-state',superseded_at_revision:2},
+      {event_revision:2,memory_class:'current-state',superseded_at_revision:null}]);
     const historical=await repo.visibleObligationsAt(owner,save.saveId,'root',0,1);
     const promise=historical?.find(row=>row.id==='omega.ferry.promise');
     expect(promise).toMatchObject({state:'OPEN'});

@@ -1,3 +1,5 @@
+import {isOmegaProfile} from '../../services/omega-profile.js';
+import {commitmentSupersessions} from '../../services/omega-observations.js';
 import { advanceWatch } from './watch-rule.js';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { ActionIntentSchema, SaveEnvelopeSchema } from '@jiuxiao/contracts';
@@ -13,7 +15,7 @@ type N3Result = ServerTurnResult & { presentation?: NarrativePresentationPort | 
  * installs an outbox record before the receipt INSERT, using a deferred foreign key. */
 export function createN3TurnHost(pool: Pool, rules: ServerTurnRules, narrative: NarrativeN3Repository, companions: readonly NarrativeN3Repository[] = []): { repository: ServerTurnRepository; service: ServerTurnService } {
   const scope = new AsyncLocalStorage<{ requested: boolean; playerExpression?: string }>();
-  const repository = createPostgresServerTurnRepository(pool, true, undefined, async (client, commit) => {
+  const postgres = createPostgresServerTurnRepository(pool, true, undefined, async (client, commit) => {
     const settings = scope.getStore();
     if (!settings) throw Error('N3_TURN_SCOPE_REQUIRED');
     const row = (await client.query('SELECT revision,snapshot FROM public.game_saves WHERE id=$1 AND owner_id=$2',
@@ -24,6 +26,14 @@ export function createN3TurnHost(pool: Pool, rules: ServerTurnRules, narrative: 
     const observation = narrative.hardened ? await advanceWatch(client, input) : null;
     for (const lane of [narrative, ...companions]) await lane.seed(client, commit, { ...input, ...(observation ? { watch: observation } : {}) });
   });
+
+  const repository:ServerTurnRepository=isOmegaProfile(rules) ? {
+    ...postgres,
+    commitAcceptedTurn(commit) {
+      const authorizedSupersessions=commitmentSupersessions(commit.save.saveId,commit.events);
+      return postgres.commitAcceptedTurn({...commit,authorizedSupersessions});
+    },
+  } : postgres;
 
   class N3TurnService extends ServerTurnService {
     override async execute(owner: string, raw: unknown, requestNarrative = false, cancellation?: AbortSignal): Promise<N3Result> {
