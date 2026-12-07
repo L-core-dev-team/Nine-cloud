@@ -167,7 +167,8 @@ export class NarrativeN3Repository {
       if (!source || source.state!=='PUBLISHED' || source.artifact?.renderedHash!==hash) return false;
       await client.query(`INSERT INTO ${this.space}.expression_quarantine VALUES($1,$2,$3) ON CONFLICT DO NOTHING`,[save,turn,hash]);
       await client.query(`UPDATE ${this.space}.jobs SET state='WITHHELD' WHERE save_id=$1
-        AND state IN ('QUEUED','DISPATCH_RESERVED') AND brief->'expression'->>'publicationHash'=$2`,[save,hash]);
+        AND state IN ('QUEUED','DISPATCH_RESERVED') AND brief->'expression'->>'publicationHash'=$2
+        AND brief->'expression'->>'turnId'=$3`,[save,hash,turn]);
       return true;
     });
   }
@@ -487,6 +488,18 @@ export class NarrativeN3Repository {
       if (!locked.rowCount) return false;
       if (row.state !== 'RAW_RECEIVED' || !row.brief || row.attempt !== candidate.attempt || !row.evidence || !row.request) return false;
       const brief = row.brief;
+      if (this.protocol==='plain-text-v2' && brief.expression) {
+        // selectVisible holds a shared save lock; quarantine takes the exclusive lock on that same save.
+        const revoked=await client.query(`SELECT 1 FROM ${this.space}.expression_quarantine
+          WHERE save_id=$1 AND request_key=$2 AND publication_hash=$3`,
+        [row.save_id,brief.expression.turnId,brief.expression.publicationHash]);
+        if (revoked.rowCount) {
+          const artifact=finalizeArtifact(brief,{deliveryKind:'WITHHELD',diagnostic:'EXPRESSION_SOURCE_QUARANTINED'});
+          await client.query(`UPDATE ${this.space}.jobs SET state='WITHHELD',artifact=$4
+            WHERE save_id=$1 AND request_key=$2 AND attempt=$3`,[...key(row),artifact]);
+          return true;
+        }
+      }
       let artifact: NarrativeArtifact;
       let draft: ReturnType<typeof parseDraft> | undefined;
       try {

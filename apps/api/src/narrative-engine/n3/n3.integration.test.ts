@@ -96,6 +96,32 @@ spec('N3 actual P1 rules, PostgreSQL and asynchronous presentation', () => {
     expect((await pool.query('SELECT * FROM narrative_n3_private.read_positions WHERE save_id=$1',[target.save])).rowCount).toBe(0);
   });
 
+  it('withholds a captured draft after its exact expression source is quarantined',async()=>{
+    const save=await create();
+    const repo=new NarrativeN3Repository(pool,{...n3Policy,hardened:true},'plain-text-v2');
+    const turn=createN3TurnHost(pool,runtime.rules,repo).service;
+    const request=async(revision:number)=>execute(turn,{...action(save.saveId,revision,{kind:'cultivate',payload:{techniqueId:'tech_breath_basic',minutes:2}}),actorId:save.state.playerId});
+    const first=await request(0);
+    await new NarrativeN3Worker(repo,fixtureProvider).drain(1,{save:save.saveId,turn:first.idempotencyKey});
+    const source=(await repo.read(owner,save.saveId,first.idempotencyKey))!.artifact!;
+    const next=await request(1);
+    const target={save:save.saveId,turn:next.idempotencyKey};
+    const job=await repo.reserve(target);
+    if (!job) throw Error('RESERVATION_MISSING');
+    expect(job.brief.expression?.publicationHash).toBe(source.renderedHash);
+    const author=repo.prepare(job);
+    expect(await repo.start(job,author)).toBe(true);
+    const reply=await fixtureProvider(author,new AbortController().signal,job.attempt);
+    expect(await repo.receive(job,reply)).toBe(true);
+    expect(await repo.quarantineExpression(owner,save.saveId,first.idempotencyKey,source.renderedHash!)).toBe(true);
+    await repo.acknowledgeSettlement(job.attempt,job.attempt);
+    expect(await repo.finishOne(target)).toBe(true);
+    expect((await repo.read(owner,target.save,target.turn))?.state).toBe('WITHHELD');
+    expect(await repo.reserve(target)).toBeNull();
+    const stored=await pool.query('SELECT 1 FROM narrative_n3_private.omega_publications WHERE save_id=$1 AND request_key=$2',[target.save,target.turn]);
+    expect(stored.rowCount).toBe(0);
+  });
+
   it('Omega restarts after durable capture and failed accounting with one send',async () => {
     const namespace='n3h_dev_'+randomUUID().replaceAll('-','').slice(0,20);
     await installOfflineSchema(pool,namespace);
