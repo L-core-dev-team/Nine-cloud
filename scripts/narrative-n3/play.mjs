@@ -1,6 +1,8 @@
 import { spawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readFile, realpath, stat } from 'node:fs/promises';
+import { createReadStream } from 'node:fs';
+import { relative, resolve, sep, extname, isAbsolute } from 'node:path';
 import { createServer, request as httpRequest } from 'node:http';
 import { fileURLToPath } from 'node:url';
 
@@ -23,6 +25,18 @@ const assets = new Map(await Promise.all([
   ['/play.js', 'play.js', 'text/javascript'],
 ].map(async ([path, file, type]) => [path, [await readFile(new URL(file, import.meta.url)), type]])));
 
+const webDist=fileURLToPath(new URL('apps/web/dist/',root));
+const webTypes={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml',
+  '.png':'image/png','.webp':'image/webp','.woff2':'font/woff2','.json':'application/json','.avif':'image/avif'};
+async function serveWeb(path,response) {
+  const filename=path.startsWith('/game/')?'index.html':decodeURIComponent(path.slice(1));
+  const base=await realpath(webDist);
+  const file=await realpath(resolve(base,filename));
+  const local=relative(base,file);
+  if (local==='..' || local.startsWith('..'+sep) || isAbsolute(local) || !(await stat(file)).isFile()) throw Error('NOT_FOUND');
+  response.writeHead(200,{'Content-Type':webTypes[extname(file)]??'application/octet-stream','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
+  createReadStream(file).on('error',()=>response.destroy()).pipe(response);
+}
 const server = createServer((request, response) => {
   const url = new URL(request.url ?? '/', origin);
   if (url.origin !== origin) { response.writeHead(403).end(); return; }
@@ -33,7 +47,12 @@ const server = createServer((request, response) => {
     response.end(asset[0]);
     return;
   }
-  if (url.pathname !== '/ready' && !url.pathname.startsWith('/api/')) { response.writeHead(404).end(); return; }
+  if (url.pathname !== '/ready' && !url.pathname.startsWith('/api/')) {
+    if (route==='fixture-omega' && request.method==='GET' && /^\/(game|assets|fonts|media|tianguang)\//.test(url.pathname)) {
+      void serveWeb(url.pathname,response).catch(()=>response.writeHead(404).end());
+    } else response.writeHead(404).end();
+    return;
+  }
   const forwarded = httpRequest({ hostname: '127.0.0.1', port: apiPort, path: url.pathname + url.search,
     method: request.method, headers: { ...request.headers, host: '127.0.0.1:' + apiPort } },
   incoming => { response.writeHead(incoming.statusCode ?? 502, incoming.headers); incoming.pipe(response); });

@@ -76,5 +76,12 @@ if ($Mode -eq 'fixture-omega' -and $env:N3_TEST_DATABASE_URL -eq 'postgresql://p
 if (!(Test-Path (Join-Path $root 'apps/api/dist/index.js'))) {
   throw 'Build @jiuxiao/api before starting the isolated host.'
 }
+if ($Mode -eq 'fixture-omega' -and !(Test-Path (Join-Path $root 'apps/web/dist/index.html'))) {
+  Push-Location $root
+  try {
+    corepack pnpm --filter @jiuxiao/web build
+    if ($LASTEXITCODE -ne 0) { throw 'Isolated game web build failed.' }
+  } finally { Pop-Location }
+}
 node (Join-Path $PSScriptRoot 'play.mjs')
 exit $LASTEXITCODE

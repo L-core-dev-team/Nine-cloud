@@ -20,7 +20,8 @@ try {
     await delay(150);
   }
   browser=await chromium.launch({headless:true,channel:'msedge'});
-  const page=await browser.newPage();
+  const context=await browser.newContext();
+  const page=await context.newPage();
   await page.goto(origin);
   await page.locator('#new').click();
   await page.waitForFunction(()=>document.querySelector('#location').textContent.includes('修订 0'));
@@ -45,6 +46,14 @@ try {
   await page.waitForFunction(()=>document.querySelector('#status').textContent==='published');
   assert.equal(await page.locator('#prose').textContent(),body);
   if (process.env.OMEGA_CAPTURE_PATH) await page.screenshot({path:process.env.OMEGA_CAPTURE_PATH});
+  const product=await page.context().newPage();
+  await product.goto(origin+'/game/'+id);
+  const article=product.locator('[data-reading-id="'+first.story.items[0].presentation.turnId+'"]');
+  await article.getByText(body,{exact:true}).waitFor();
+  assert.match(await article.textContent(),/我留到下一趟船/);
+  await product.reload();
+  await article.getByText(body,{exact:true}).waitFor();
+  await product.close();
   if (process.env.OMEGA_CONSUMER_TEST) {
     const {checkExternalConsumers}=await import('./omega-consumer-smoke.mjs');
     await checkExternalConsumers(first,page,origin,read);

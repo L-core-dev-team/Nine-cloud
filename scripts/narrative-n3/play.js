@@ -60,6 +60,8 @@ async function refreshGame() {
   const current = await api(gamePath());
   if (save !== saveId) return;
   omegaMode=current.save.ruleVersion==='omega-ferry-dev-v1';
+  el('product').hidden=!omegaMode;
+  if(omegaMode) el('product').href='/game/'+encodeURIComponent(save);
   revision = current.save.revision;
   turnKey = current.latestReceipt?.idempotencyKey ?? null;
   el('location').textContent = current.scene.location + ' · 修订 ' + revision;

@@ -17,3 +17,5 @@ D5 · 真实 PG17 两连接锁等待过期后零发送、零计量行；捕获�
 D4 · 独立 Omega 规则版本在 PG17 创建真实存档，P1 玩家正常对话后岑九立约，下一次修炼后两人争一根绳，只有一方取得，同修订两事件、重复命令原回执、模拟正文发表均已断言。 P1 原签署语义 SHA 保持。
 
 D6–D7 · 主仓 API、web typecheck 已通过。PG17 + Edge 在实际认证会话执行留绳对话，必要话语可见，模拟供应商正文发表、刷新保持哈希，匿名读取被拒、删后卷宗为空。映界根据本修订已见讲话生成视觉意图，拒收换会话或下一回合的旧 token。万象生将冻结的原请求发回主仓，缺回执维持 unknown；真实 accepted 后 revision+1，正文 not_requested。没有媒体生成或在线模型调用。脚本见 scripts/narrative-n3/omega-host-smoke.mjs 与 omega-consumer-smoke.mjs。
+
+D6 实际游戏页 · 构建 web 后，通过登录会话进入 /game/:id；同一真实回合的必要答复及已发布原文可见，刷新后原文精确相同。Edge 测试同时经过三个本地仓库，退出码 0。供应商为离线夹具。此项仅覆盖该场景。运行输出在隔离目录 validation/omega-product.log。
