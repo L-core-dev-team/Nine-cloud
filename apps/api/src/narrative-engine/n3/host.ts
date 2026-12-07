@@ -13,7 +13,7 @@ type N3Result = ServerTurnResult & { presentation?: NarrativePresentationPort | 
 
 /** The signed rule service and transaction stay intact. The existing transaction guard
  * installs an outbox record before the receipt INSERT, using a deferred foreign key. */
-export function createN3TurnHost(pool: Pool, rules: ServerTurnRules, narrative: NarrativeN3Repository, companions: readonly NarrativeN3Repository[] = []): { repository: ServerTurnRepository; service: ServerTurnService } {
+export function createN3TurnHost(pool: Pool, rules: ServerTurnRules, narrative: NarrativeN3Repository, companions: readonly NarrativeN3Repository[] = [],feedbackOnly=false): { repository: ServerTurnRepository; service: ServerTurnService } {
   const scope = new AsyncLocalStorage<{ requested: boolean; playerExpression?: string }>();
   const postgres = createPostgresServerTurnRepository(pool, true, undefined, async (client, commit) => {
     const settings = scope.getStore();
@@ -40,7 +40,7 @@ export function createN3TurnHost(pool: Pool, rules: ServerTurnRules, narrative: 
       const intent = ActionIntentSchema.safeParse(raw);
       const action = intent.success ? intent.data : undefined;
       const words = action?.kind === 'free_text' ? action.payload.text : action?.kind === 'talk' ? action.payload.utterance : undefined;
-      const result = await scope.run({ requested: requestNarrative, ...(words && words.length <= 400 ? { playerExpression: words } : {}) }, () => super.execute(owner, raw, false, cancellation));
+      const result = await scope.run({ requested: requestNarrative && !feedbackOnly, ...(words && words.length <= 400 ? { playerExpression: words } : {}) }, () => super.execute(owner, raw, false, cancellation));
       if (result.status !== 'accepted') return result;
       try {
         const view = await narrative.read(owner, result.receipt.saveId, result.receipt.idempotencyKey);

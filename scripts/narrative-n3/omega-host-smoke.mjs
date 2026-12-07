@@ -6,19 +6,27 @@ import {chromium} from 'playwright';
 
 const origin='http://127.0.0.1:19874';
 if ((await fetch(origin+'/ready').catch(()=>null)) || (await fetch('http://127.0.0.1:19873/ready').catch(()=>null))) throw Error('TEST_PORT_IN_USE');
-const host=fork(new URL('./play.mjs',import.meta.url),[],{silent:true,windowsHide:true,env:{
-  ...process.env,JIUXIAO_NARRATIVE_N3:'fixture-omega',N3_PLAY_PORT:'19874',N3_API_PORT:'19873',
-}});
-host.stdout.resume();
-let errorLog='';
-host.stderr.on('data',chunk=>{errorLog=(errorLog+chunk).slice(-1200)});
-let browser;
-try {
+const secret=crypto.randomUUID()+crypto.randomUUID();
+let errorLog='',host,browser;
+async function startHost(operation) {
+  host=fork(new URL('./play.mjs',import.meta.url),[],{silent:true,windowsHide:true,env:{
+    ...process.env,N3_SESSION_SECRET:secret,JIUXIAO_NARRATIVE_N3:'fixture-omega',JIUXIAO_OMEGA_OPERATION:operation,
+    N3_PLAY_PORT:'19874',N3_API_PORT:'19873',
+  }});
+  host.stdout.resume();
+  host.stderr.on('data',chunk=>{errorLog=(errorLog+chunk).slice(-1200)});
   for (let i=0;i<150;i++) {
     if (host.exitCode!==null) throw Error('HOST_EXIT '+errorLog);
-    if ((await fetch(origin+'/ready').catch(()=>null))?.ok) break;
+    if ((await fetch(origin+'/ready').catch(()=>null))?.ok) return;
     await delay(150);
   }
+  throw Error('HOST_NOT_READY');
+}
+async function stopHost(){
+  if(host?.connected && host.exitCode===null){const stopped=once(host,'exit');host.send('stop');await stopped}
+}
+try {
+  await startHost('normal');
   browser=await chromium.launch({headless:true,channel:'msedge'});
   const context=await browser.newContext();
   const page=await context.newPage();
@@ -85,6 +93,27 @@ try {
     assert.equal(await product.locator('[data-reading-id]').count(),21);
     assert.equal(await older.count(),0);
   }
+  if (process.env.OMEGA_ROLLBACK_TEST) {
+    const before=await read();
+    await stopHost();
+    await startHost('read-only');
+    const result=await page.request.post(origin+'/api/games/'+id+'/turns',{headers:{Origin:origin},data:{text:'观察渡船',idempotencyKey:crypto.randomUUID(),expectedRevision:before.revision}});
+    assert.equal(result.status(),503);
+    assert.equal((await result.json()).code,'OMEGA_READ_ONLY');
+    assert.deepEqual((await read()).story,before.story);
+    await stopHost();
+    await startHost('feedback-only');
+    const turn=await page.request.post(origin+'/api/games/'+id+'/turns',{headers:{Origin:origin},data:{text:'对岑九说：这石头怎么办',idempotencyKey:crypto.randomUUID(),expectedRevision:before.revision,requestNarrative:true}});
+    assert.equal(turn.status(),200);
+    const feedback=await read();
+    assert.equal(feedback.revision,before.revision+1);
+    assert.equal(feedback.story.items[0].presentation.status,'not_requested');
+    await stopHost();
+    await startHost('normal');
+    assert.deepEqual((await read()).story,feedback.story);
+    const archive=await page.request.get(path+'/history?before=1&epoch='+first.scope.deletionEpoch);
+    assert.equal((await archive.json()).story.items[0].text,body);
+  }
   await product.close();
   page.once('dialog',dialog=>dialog.accept());
   const erasure=page.waitForResponse(r=>r.request().method()==='DELETE');
@@ -95,8 +124,8 @@ try {
   assert.equal((await page.request.get(promiseUrl)).status(),404);
   assert.ok(after.scope.deletionEpoch>first.scope.deletionEpoch);
   console.log(JSON.stringify({mode:'offline',rule:first.identity.ruleVersion,publication:first.story.items[0].presentation.publication,
-    history21:Boolean(process.env.OMEGA_HISTORY_TEST),speechDelivered:true,refresh:true,anonymousDenied:true,erased:true,consumerCheck:Boolean(process.env.OMEGA_CONSUMER_TEST)}));
+    rollback:Boolean(process.env.OMEGA_ROLLBACK_TEST),history21:Boolean(process.env.OMEGA_HISTORY_TEST),speechDelivered:true,refresh:true,anonymousDenied:true,erased:true,consumerCheck:Boolean(process.env.OMEGA_CONSUMER_TEST)}));
 } finally {
   await browser?.close();
-  if (host.exitCode===null && host.connected) {const stopped=once(host,'exit');host.send('stop');await stopped}
+  await stopHost();
 }

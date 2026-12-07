@@ -69,7 +69,7 @@ const child = spawn(process.execPath, [fileURLToPath(new URL('apps/api/dist/inde
     DATABASE_URL: database, TURN_RULES_MODULE: fileURLToPath(new URL('apps/api/dist/services/p1-prologue-plugin.js', root)),
     AUTH_ENABLED: 'true', AUTH_PUBLIC_ORIGIN: origin, AUTH_SECRET: process.env.N3_SESSION_SECRET ?? randomBytes(32).toString('hex'),
     AUTH_MAILER: 'smtp', AUTH_MAIL_FROM: 'n3-fixture@example.invalid', SMTP_URL: 'smtp://127.0.0.1:1',
-    JIUXIAO_NARRATIVE_N3: route, JIUXIAO_N3_DRAFT_PROTOCOL: process.env.JIUXIAO_N3_DRAFT_PROTOCOL,
+    JIUXIAO_OMEGA_OPERATION:process.env.JIUXIAO_OMEGA_OPERATION, JIUXIAO_NARRATIVE_N3: route, JIUXIAO_N3_DRAFT_PROTOCOL: process.env.JIUXIAO_N3_DRAFT_PROTOCOL,
     JIUXIAO_N3_DISABLE_STRATEGIES: process.env.JIUXIAO_N3_DISABLE_STRATEGIES,
   }, stdio: 'inherit', windowsHide: true,
 });

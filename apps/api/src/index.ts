@@ -69,8 +69,11 @@ const cloudRepository=process.env.NODE_ENV==='production'?new PolicyCloudSaveRep
 const n3Protocol = n3Policy ? offlineProtocol(process.env) : undefined;
 if (n3Policy && (!runtime || !emailAuth)) throw Error('N3_RULES_AND_AUTH_REQUIRED');
 if (n3Policy) await installOfflineSchema(pool);
+const omegaMode=process.env.JIUXIAO_OMEGA_OPERATION??'normal';
+if (!['normal','read-only','feedback-only'].includes(omegaMode) ||
+    (omegaMode!=='normal' && n3Protocol!=='plain-text-v2')) throw Error('INVALID_OMEGA_OPERATION');
 const narrativeN3 = n3Policy && n3Protocol ? new NarrativeN3Repository(pool, n3Policy, n3Protocol) : undefined;
-const n3Host = narrativeN3 && runtime ? createN3TurnHost(pool, runtime.rules, narrativeN3) : undefined;
+const n3Host = narrativeN3 && runtime ? createN3TurnHost(pool, runtime.rules, narrativeN3,[],omegaMode==='feedback-only') : undefined;
 const turnRepository=n3Host?.repository ?? createPostgresServerTurnRepository(pool, true,process.env.NODE_ENV==='production'?()=>dataPolicy:undefined);
 const storyArchive=process.env.STORY_ARCHIVE_ENABLED==='true'?new StoryArchive(pool):undefined;
 if(storyArchive)await pool.query('SELECT narrative_text FROM story_narratives LIMIT 0');
@@ -93,7 +96,7 @@ const app = createApp({ query: sql => pool.query(sql) }, emailAuth ? {
   memoryRecall: turnRepository.recallObservationPage ? { reader: turnRepository.recallObservationPage } : undefined,
 } : undefined, cards);
 
-const n3Worker = narrativeN3 ? new NarrativeN3Worker(narrativeN3, n3Policy?.hardened
+const n3Worker = narrativeN3 && omegaMode==='normal' ? new NarrativeN3Worker(narrativeN3, n3Policy?.hardened
   ? simulatedProvider({ kind: 'responses', requestedModel: 'simulated', servedModels: ['simulated'],
     format: n3Protocol === 'plain-text-v2' ? 'plain-text-v2' : n3Protocol === 'plain-text-v1' ? 'plain-text' : 'schema' }) : fixtureProvider) : undefined;
 let drain: Promise<number | void> | undefined;
@@ -102,7 +105,13 @@ const n3Timer = n3Worker ? setInterval(() => {
     .finally(() => { drain = undefined; });
 }, 100) : undefined;
 n3Timer?.unref();
-const server = serve({ fetch: app.fetch, port, hostname });
+const server = serve({ fetch:request=>{
+  const route=new URL(request.url).pathname;
+  if (omegaMode==='read-only' && !['GET','HEAD','OPTIONS'].includes(request.method) &&
+      route.startsWith('/api/') && !route.startsWith('/api/auth/'))
+    return Response.json({code:'OMEGA_READ_ONLY'},{status:503,headers:{'Cache-Control':'no-store'}});
+  return app.fetch(request);
+}, port, hostname });
 console.log(`jiuxiao-api listening on ${hostname}:${port}`);
 for (const signal of ['SIGINT', 'SIGTERM'] as const) {
   process.on(signal, () => {

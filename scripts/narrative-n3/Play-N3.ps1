@@ -1,11 +1,13 @@
 param(
   [ValidateSet('fixture-omega','fixture-n3','fixture-n1r','simulated-n3h','simulated-n1r','off')][string]$Mode = 'simulated-n3h',
+  [ValidateSet('normal','read-only','feedback-only')][string]$Operation = 'normal',
   [int]$Port = 19284,
   [int]$ApiPort = 19283
 )
 
 $ErrorActionPreference = 'Stop'
 $env:JIUXIAO_NARRATIVE_N3 = $Mode
+$env:JIUXIAO_OMEGA_OPERATION = $Operation
 $env:N3_PLAY_PORT = [string]$Port
 $env:N3_API_PORT = [string]$ApiPort
 if (!$env:N3_TEST_DATABASE_URL) {
