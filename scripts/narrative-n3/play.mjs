@@ -11,7 +11,7 @@ if (![port, apiPort].every(value => Number.isInteger(value) && value >= 1024 && 
 const origin = 'http://127.0.0.1:' + port;
 const root = new URL('../../', import.meta.url);
 const route = process.env.JIUXIAO_NARRATIVE_N3 ?? 'fixture-n3';
-if (!['fixture-n3','fixture-n1r','simulated-n3h','simulated-n1r','off'].includes(route)) throw Error('N3 fixture modes only');
+if (!['fixture-omega','fixture-n3','fixture-n1r','simulated-n3h','simulated-n1r','off'].includes(route)) throw Error('N3 fixture modes only');
 const database = process.env.N3_TEST_DATABASE_URL;
 if (!database) throw Error('N3_TEST_DATABASE_URL is required');
 const target = new URL(database);

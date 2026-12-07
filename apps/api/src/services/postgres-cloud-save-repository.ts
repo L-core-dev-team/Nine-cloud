@@ -25,7 +25,7 @@ interface SaveRow extends QueryResultRow {
   snapshot: unknown;
 }
 
-function rowToEnvelope(row: SaveRow): SaveEnvelope {
+export function rowToEnvelope(row: SaveRow): SaveEnvelope {
   if (row.schema_version === 1) {
     if (row.canon_artifact_hash !== null || row.memory_mode !== null || row.memory_policy !== null || row.branch_id !== null || row.parent_branch_id !== null
       || row.fork_revision !== null || row.created_policy_version !== null || row.source_migration_id !== null) {

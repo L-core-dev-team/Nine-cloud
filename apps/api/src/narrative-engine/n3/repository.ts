@@ -1,3 +1,10 @@
+import { TurnReceiptSchema } from '@jiuxiao/contracts';
+import { PresentationEnvelopeV2Schema } from '../../../../../packages/contracts/dist/narrative-omega.js';
+import {rowToEnvelope} from '../../services/postgres-cloud-save-repository.js';
+import {computeCanonRuntimeArtifactHash} from '../../services/authoritative-game.js';
+import {playerReceipt,playerSave} from '../../services/omega-player-view.js';
+import {approvedLabel,approvedPlayerActions} from '../../services/approved-player-actions.js';
+import {isOmegaProfile} from '../../services/omega-profile.js';
 import { randomUUID } from 'node:crypto';
 import type { Pool, PoolClient } from 'pg';
 import type { NarrativeArtifact, NarrativeDeliveryState, NarrativePresentationPort, NarrativeTurnBinding } from './types.js';
@@ -56,6 +63,11 @@ export class NarrativeN3Repository {
       VALUES($1,coalesce((SELECT epoch FROM n3h_dev_rules.revoked_saves WHERE save_id=$1),0)) ON CONFLICT DO NOTHING`,[save.saveId]);
     const epoch: number = (await client.query(`SELECT epoch FROM ${this.space}.epochs WHERE save_id=$1`, [save.saveId])).rows[0].epoch;
     const binding = bindTurn(input, epoch, this.policy, this.protocol);
+    if (this.protocol==='plain-text-v2') {
+      const owned=await client.query(`INSERT INTO n3h_dev_rules.omega_writer(save_id,request_key,epoch,namespace,policy,receipt_digest)
+        VALUES($1,$2,$3,$4,$5,$6) ON CONFLICT DO NOTHING`,[save.saveId,binding.turnId,epoch,this.space,this.version,binding.receiptId]);
+      if (!owned.rowCount) throw Error('OMEGA_WRITER_ALREADY_BOUND');
+    }
     let brief: SceneBrief | null = null;
     let failure = '';
     const history = await this.history(client, binding, save.state.locationId,
@@ -204,6 +216,56 @@ export class NarrativeN3Repository {
     });
   }
 
+  async publicExperience(owner:string,saveId:string) {
+    if (this.protocol!=='plain-text-v2') return null;
+    const canonArtifactHash=await computeCanonRuntimeArtifactHash();
+    return this.transaction(async client=>{
+      await client.query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY');
+      const result=await client.query(`SELECT s.*,coalesce(e.epoch,0) AS epoch FROM public.game_saves s
+        JOIN public.auth_accounts a ON a.id=s.owner_id AND a.closed_at IS NULL
+        LEFT JOIN ${this.space}.epochs e ON e.save_id=s.id
+        WHERE s.id=$1 AND s.owner_id=$2 AND NOT EXISTS(SELECT 1 FROM public.cloud_archive_trash t WHERE t.save_id=s.id)`,[saveId,owner]);
+      if (!result.rowCount) return null;
+      const save=rowToEnvelope(result.rows[0]);
+      if (save.schemaVersion!==3 || !isOmegaProfile(save) || save.canonArtifactHash!==canonArtifactHash) return null;
+      const identity={saveId,branchId:save.branchId,ruleVersion:save.ruleVersion,canonVersion:save.canonVersion,canonArtifactHash};
+      const scope={...identity,deletionEpoch:result.rows[0].epoch,visibilityPolicyVersion:visibilityVersion};
+      const page=await client.query(`SELECT j.request_key,j.binding,j.revision,j.state,j.feedback,j.presentation_revision,
+         r.result,p.publication_id,p.protocol,p.content_hash,p.body
+        FROM ${this.space}.jobs j JOIN public.turn_requests r ON r.save_id=j.save_id AND r.idempotency_key=j.request_key
+        LEFT JOIN ${this.space}.omega_publications p ON p.save_id=j.save_id AND p.request_key=j.request_key AND p.epoch=j.epoch
+        WHERE j.save_id=$1 AND j.branch_id=$2 AND j.epoch=$3 AND j.policy=$4 AND j.revision<=$5
+        ORDER BY j.revision DESC LIMIT 20`,[saveId,save.branchId,scope.deletionEpoch,this.version,save.revision]);
+      const items=page.rows.map(row=>{
+        const receipt=TurnReceiptSchema.parse(row.result);
+        if (row.binding.receiptId!==hashData(receipt) || row.binding.canonVersion!==canonArtifactHash ||
+            row.binding.rulesVersion!==identity.ruleVersion || row.binding.visibilityVersion!==scope.visibilityPolicyVersion)
+          throw Error('PUBLIC_RECEIPT_BINDING');
+        const body: string|null=row.body?.toString('utf8')??null;
+        if (row.state==='PUBLISHED' && (body===null || hashText(body)!==row.content_hash)) throw Error('PUBLIC_BODY_BINDING');
+        const published=row.state==='PUBLISHED';
+        const status=published?'published':row.state==='NO_NARRATIVE_REQUIRED'?'not_requested':
+          ['QUEUED','IN_FLIGHT','DISPATCH_RESERVED','RAW_RECEIVED','RENDER_VALIDATED'].includes(row.state)?'pending':
+          row.state==='WITHHELD'?'withheld':'failed';
+        const presentation=PresentationEnvelopeV2Schema.parse({scope,turnId:row.request_key,worldRevision:row.revision,
+          presentationRevision:Number(row.presentation_revision),policyVersion:this.version,receiptDigest:row.binding.receiptId,
+          taskId:status==='not_requested'?null:row.request_key,generationMode:status==='not_requested'?'none':'fixture',
+          status,publication:published?{publicationId:row.publication_id,contentHash:row.content_hash,bodyProtocol:row.protocol}:null});
+        return {receipt:playerReceipt(receipt),text:body,source:published?'deterministic':null,presentation,feedback:row.feedback};
+      });
+      const revision=save.revision;
+      const place={id:save.state.locationId,label:approvedLabel(save.state.locationId)??'当前地点'};
+      return {schemaVersion:1,identity,revision,scope,game:{save:playerSave(save)},
+        view:{schemaVersion:1,...identity,revision,place,sceneSpec:null},actions:approvedPlayerActions(save),
+        visual:{placeId:place.id,worldRevision:revision,
+          witnesses:items.filter(row=>row.presentation.worldRevision===revision && row.receipt?.decision.status==='accepted')
+            .flatMap(row=>row.receipt?.decision.status==='accepted'?row.receipt.decision.events
+              .filter(e=>e.type==='omega.ferry.speech').map(e=>({eventId:e.id,turnId:row.presentation.turnId,
+                receiptDigest:row.presentation.receiptDigest,kind:'ferry-speaker',actorId:'npc_cenjiu'})):[])},
+        story:{items,nextBefore:items.length===20 ? items[19]!.presentation.worldRevision-1 : null}};
+    });
+  }
+
   private async lockOwner(client: PoolClient, owner: string) {
     return (await client.query('SELECT id FROM public.auth_accounts WHERE id=$1 AND closed_at IS NULL FOR SHARE', [owner])).rowCount === 1;
   }
@@ -245,6 +307,7 @@ export class NarrativeN3Repository {
         await client.query(`DELETE FROM ${scope}.jobs WHERE save_id=$1`, [save]);
         await client.query(`DELETE FROM ${scope}.obligations WHERE save_id=$1`, [save]);
       }
+      await client.query('DELETE FROM n3h_dev_rules.omega_writer WHERE save_id=$1',[save]);
       return true;
     });
   }
@@ -268,13 +331,16 @@ export class NarrativeN3Repository {
         JOIN public.auth_accounts a ON a.id=s.owner_id AND a.closed_at IS NULL
         JOIN ${this.space}.epochs p ON p.save_id=j.save_id AND p.epoch=j.epoch
         WHERE ($5::text IS NULL OR (j.save_id=$5 AND j.request_key=$6)) AND j.policy=$1 AND j.attempts=0 AND j.brief IS NOT NULL AND j.binding->>'visibilityVersion'=$4
+        AND (j.policy NOT LIKE 'omega-%' OR EXISTS(SELECT 1 FROM n3h_dev_rules.omega_writer w
+          WHERE w.save_id=j.save_id AND w.request_key=j.request_key AND w.epoch=j.epoch AND w.policy=j.policy
+          AND w.namespace=$7 AND w.receipt_digest=j.binding->>'receiptId'))
         AND (j.state='QUEUED' OR (j.state='DISPATCH_RESERVED' AND j.lease_until<=clock_timestamp()))
         AND s.rule_version=j.binding->>'rulesVersion' AND s.revision>=j.revision
         AND coalesce(s.canon_artifact_hash,s.canon_version)=j.binding->>'canonVersion'
         AND coalesce(s.branch_id,'root')=j.branch_id
         ORDER BY j.created_at,j.save_id,j.request_key LIMIT 1 FOR UPDATE OF j SKIP LOCKED
       ) UPDATE ${this.space}.jobs j SET state='DISPATCH_RESERVED',attempt=$2,lease_until=clock_timestamp()+($3*interval '1 millisecond')
-       FROM candidate c WHERE j.save_id=c.save_id AND j.request_key=c.request_key RETURNING j.*`, [this.version, attempt, this.leaseMs, visibilityVersion,target?.save,target?.turn])).rows[0];
+       FROM candidate c WHERE j.save_id=c.save_id AND j.request_key=c.request_key RETURNING j.*`, [this.version, attempt, this.leaseMs, visibilityVersion,target?.save,target?.turn,this.space])).rows[0];
       return row ?? null;
     });
   }
@@ -380,9 +446,12 @@ export class NarrativeN3Repository {
       const candidate = (await client.query<Work & { owner_id: string }>(`SELECT j.*,s.owner_id FROM ${this.space}.jobs j
       JOIN public.game_saves s ON s.id=j.save_id JOIN public.auth_accounts a ON a.id=s.owner_id AND a.closed_at IS NULL
       WHERE j.state='RAW_RECEIVED' AND j.policy=$1
+        AND (j.policy NOT LIKE 'omega-%' OR EXISTS(SELECT 1 FROM n3h_dev_rules.omega_writer w
+          WHERE w.save_id=j.save_id AND w.request_key=j.request_key AND w.epoch=j.epoch AND w.policy=j.policy
+          AND w.namespace=$5 AND w.receipt_digest=j.binding->>'receiptId'))
         AND ((j.evidence->>'source' IS DISTINCT FROM 'official-provider' AND $4::boolean=false) OR EXISTS (
           SELECT 1 FROM ${this.space}.attempt_cost c WHERE c.attempt=j.attempt AND c.settlement_ref IS NOT NULL))
-        AND ($2::text IS NULL OR (j.save_id=$2 AND j.request_key=$3)) ORDER BY j.created_at,j.save_id,j.request_key LIMIT 1`, [this.version,target?.save,target?.turn,this.hardened || this.space !== 'narrative_n3_private'])).rows[0];
+        AND ($2::text IS NULL OR (j.save_id=$2 AND j.request_key=$3)) ORDER BY j.created_at,j.save_id,j.request_key LIMIT 1`, [this.version,target?.save,target?.turn,this.hardened || this.space !== 'narrative_n3_private',this.space])).rows[0];
       if (!candidate) return false;
       if (!await this.lockOwner(client, candidate.owner_id)) return false;
       const row = (await this.selectVisible(client, candidate.owner_id, candidate.save_id, 'AND j.request_key=$3', [candidate.request_key], 1))[0];
@@ -411,6 +480,17 @@ export class NarrativeN3Repository {
           ...(draft ? { draft } : {}), ...(row.response_sha ? { evidence: row.response_sha } : {}) });
       }
       if (artifact.deliveryKind === 'LITERARY') {
+        if (this.protocol==='plain-text-v2') {
+          const owned=await client.query(`SELECT 1 FROM n3h_dev_rules.omega_writer WHERE save_id=$1 AND request_key=$2
+            AND epoch=$3 AND namespace=$4 AND policy=$5 AND receipt_digest=$6`,
+          [row.save_id,row.request_key,row.epoch,this.space,this.version,brief.binding.receiptId]);
+          if (!owned.rowCount || !artifact.renderedProse || hashText(artifact.renderedProse)!==artifact.renderedHash)
+            throw Error('OMEGA_PUBLICATION_BINDING');
+          await client.query(`INSERT INTO ${this.space}.omega_publications
+            (save_id,request_key,epoch,publication_id,content_hash,body,receipt_digest,brief_sha,protocol)
+            VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)`,[row.save_id,row.request_key,row.epoch,randomUUID(),artifact.renderedHash,
+            Buffer.from(artifact.renderedProse,'utf8'),brief.binding.receiptId,row.brief_sha,this.protocol]);
+        }
         const validated = await client.query(`UPDATE ${this.space}.jobs SET state='RENDER_VALIDATED',artifact=$4
           WHERE save_id=$1 AND request_key=$2 AND attempt=$3 AND state='RAW_RECEIVED'`, [...key(row), artifact]);
         if (!validated.rowCount) return false;

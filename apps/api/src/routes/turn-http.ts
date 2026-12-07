@@ -1,3 +1,4 @@
+import {playerReceipt} from '../services/omega-player-view.js';
 import type { ServerTurnResult } from '../services/server-turn.js';
 
 type TurnHttpStatus = 200 | 400 | 404 | 409 | 503;
@@ -12,6 +13,6 @@ export function serverTurnHttpResponse(result: ServerTurnResult): { status: Turn
     case 'idempotency_conflict': return { status: 409, body: { code: 'IDEMPOTENCY_CONFLICT' } };
     case 'clarification_conflict': return { status: 409, body: { code: 'CLARIFICATION_CONFLICT' } };
     case 'revision_conflict': return { status: 409, body: { code: 'REVISION_CONFLICT', currentRevision: result.currentRevision } };
-    default: return { status: 200, body: result };
+    default: return { status: 200, body: {...result,receipt:playerReceipt(result.receipt)} };
   }
 }

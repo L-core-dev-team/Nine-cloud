@@ -116,3 +116,30 @@ CREATE TABLE IF NOT EXISTS narrative_n3_private.read_positions (
   PRIMARY KEY(save_id,request_key,publication_hash),
   FOREIGN KEY(save_id,request_key) REFERENCES narrative_n3_private.jobs(save_id,request_key) ON DELETE CASCADE
 );
+
+-- Only the Omega writer owns publications here. Existing protocol archives remain readable by their original reader.
+CREATE TABLE IF NOT EXISTS n3h_dev_rules.omega_writer (
+  save_id text NOT NULL REFERENCES public.game_saves(id) ON DELETE CASCADE,
+  request_key text NOT NULL, epoch integer NOT NULL, namespace text NOT NULL,
+  policy text NOT NULL, receipt_digest text NOT NULL, PRIMARY KEY(save_id,request_key,epoch)
+);
+CREATE SEQUENCE IF NOT EXISTS narrative_n3_private.presentation_revision;
+ALTER TABLE narrative_n3_private.jobs ADD COLUMN IF NOT EXISTS presentation_revision bigint;
+CREATE OR REPLACE FUNCTION narrative_n3_private.advance_presentation() RETURNS trigger LANGUAGE plpgsql AS $body$
+BEGIN
+  IF NEW.policy LIKE 'omega-policy-v1/%' THEN
+    IF TG_OP = 'INSERT' OR OLD.state IS DISTINCT FROM NEW.state THEN
+      NEW.presentation_revision := nextval('narrative_n3_private.presentation_revision');
+    END IF;
+  END IF;
+  RETURN NEW;
+END
+$body$;
+CREATE OR REPLACE TRIGGER omega_presentation_revision BEFORE INSERT OR UPDATE OF state ON narrative_n3_private.jobs
+  FOR EACH ROW EXECUTE FUNCTION narrative_n3_private.advance_presentation();
+CREATE TABLE IF NOT EXISTS narrative_n3_private.omega_publications (
+  save_id text NOT NULL, request_key text NOT NULL, epoch integer NOT NULL, publication_id uuid NOT NULL UNIQUE,
+  content_hash text NOT NULL, body bytea NOT NULL, receipt_digest text NOT NULL, brief_sha text NOT NULL,
+  protocol text NOT NULL CHECK(protocol='plain-text-v2'), PRIMARY KEY(save_id,request_key,epoch),
+  FOREIGN KEY(save_id,request_key) REFERENCES narrative_n3_private.jobs(save_id,request_key) ON DELETE CASCADE
+);

@@ -176,6 +176,11 @@ spec('N3 actual P1 rules, PostgreSQL and asynchronous presentation', () => {
     const target={save:save.saveId,turn:second.idempotencyKey};
     await new NarrativeN3Worker(repo,fixtureProvider).drain(1,target);
     expect((await repo.read(owner,target.save,target.turn))?.state).toBe('PUBLISHED');
+    const experience=await repo.publicExperience(owner,save.saveId);
+    expect(experience?.story.items[0]?.presentation.status).toBe('published');
+    expect(experience?.story.items[0]?.text).toBe((await repo.read(owner,target.save,target.turn))?.artifact?.renderedProse);
+    expect(JSON.stringify(experience)).not.toMatch(/omegaDynamics|stateDelta|creationRequestHash/);
+    expect(await repo.publicExperience(other,save.saveId)).toBeNull();
     expect((await current(save.saveId)).state.facts.omegaDynamics).toMatchObject({ropeHolder:'npc_cenjiu',commitment:{state:'fulfilled'}});
   });
 

@@ -61,3 +61,8 @@ export const FrozenSourceManifestSchema = z.strictObject({schemaVersion:z.litera
   sources:z.array(SourceRefSchema).refine(refs => new Set(refs.map(canonicalOmegaValue)).size === refs.length,
     'duplicate source identity'),wireHash:digest});
 
+
+export const OmegaReadingPageSchema=z.object({revision:z.int().nonnegative(),scope:AuthorityScopeV2Schema,story:z.object({
+  items:z.array(z.object({presentation:PresentationEnvelopeV2Schema,text:z.string().nullable(),feedback:z.array(z.string())})).max(20),
+})});
+export type OmegaReadingPage=z.infer<typeof OmegaReadingPageSchema>;

@@ -1,3 +1,4 @@
+import {playerReceipt,playerSave} from '../services/omega-player-view.js';
 import type { StoryArchive } from '../services/story-archive.js';
 import type { Hono } from 'hono';
 import { ActionIntentSchema, TurnReceiptSchema, type TurnReceipt } from '@jiuxiao/contracts';
@@ -31,7 +32,7 @@ export function mountGames(
       const raw = await readReceipt(owner, game.save.saveId, c.req.param('key'));
       const receipt = raw ? TurnReceiptSchema.parse(raw) : null;
       if (receipt && (receipt.saveId !== game.save.saveId || receipt.idempotencyKey !== c.req.param('key'))) throw Error('INVALID_RECEIPT');
-      return c.json({ status: receipt ? 'confirmed' : 'unknown', receipt, revision: game.save.revision });
+      return c.json({ status: receipt ? 'confirmed' : 'unknown', receipt:playerReceipt(receipt), revision: game.save.revision });
     } catch { return c.json({ code: 'GAME_UNAVAILABLE' }, 503); }
   });
   app.get('/api/games/:saveId', async c => {
@@ -40,7 +41,7 @@ export function mountGames(
     try {
       const result = await service.read(owner, c.req.param('saveId'));
       if (result.status === 'not_found') return c.json({ code: 'NOT_FOUND' }, 404);
-      return c.json({ save: result.save, characterProfile: result.characterProfile, latestReceipt: result.latestReceipt, opening: result.opening, scene: result.scene });
+      return c.json({ save: playerSave(result.save), characterProfile: result.characterProfile, latestReceipt: playerReceipt(result.latestReceipt), opening: result.opening, scene: result.scene });
     } catch (error) {
       if (error instanceof SaveSchemaNotReadyError) return c.json({ code: 'SAVE_SCHEMA_NOT_READY' }, 503);
       return c.json({ code: 'GAME_UNAVAILABLE' }, 503);
@@ -166,7 +167,7 @@ export function mountGames(
       if (result.status === 'invalid_character_profile') return c.json({ code: 'INVALID_CHARACTER_PROFILE' }, 400);
       if (result.status === 'invalid_memory_mode') return c.json({ code: 'INVALID_MEMORY_MODE' }, 400);
       if (result.status === 'conflict') return c.json({ code: 'IDEMPOTENCY_CONFLICT' }, 409);
-      return c.json(result, result.duplicate ? 200 : 201);
+      return c.json({...result,save:playerSave(result.save)}, result.duplicate ? 200 : 201);
     } catch (error) {
       if (error instanceof CloudCapacityError) return c.json({ code: 'CAPACITY_EXCEEDED' }, 413);
       if (error instanceof Error && error.message === 'DATA_POLICY_NOT_READY') return c.json({ code: 'DATA_POLICY_NOT_READY' }, 503);

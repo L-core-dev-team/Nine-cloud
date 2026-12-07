@@ -1,5 +1,5 @@
 param(
-  [ValidateSet('fixture-n3','fixture-n1r','simulated-n3h','simulated-n1r','off')][string]$Mode = 'simulated-n3h',
+  [ValidateSet('fixture-omega','fixture-n3','fixture-n1r','simulated-n3h','simulated-n1r','off')][string]$Mode = 'simulated-n3h',
   [int]$Port = 19284,
   [int]$ApiPort = 19283
 )
@@ -9,7 +9,7 @@ $env:JIUXIAO_NARRATIVE_N3 = $Mode
 $env:N3_PLAY_PORT = [string]$Port
 $env:N3_API_PORT = [string]$ApiPort
 if (!$env:N3_TEST_DATABASE_URL) {
-  $env:N3_TEST_DATABASE_URL = 'postgresql://postgres:n3local@127.0.0.1:15574/jiuxiao_n3_test'
+  $env:N3_TEST_DATABASE_URL = if ($Mode -eq 'fixture-omega') { 'postgresql://postgres@127.0.0.1:15586/jiuxiao_n3_test' } else { 'postgresql://postgres:n3local@127.0.0.1:15574/jiuxiao_n3_test' }
 }
 if (([uri]$env:N3_TEST_DATABASE_URL).Port -eq 15574 -and ([uri]$env:N3_TEST_DATABASE_URL).Host -eq '127.0.0.1') {
   docker info --format '{{.ServerVersion}}' *> $null
@@ -35,6 +35,44 @@ if (([uri]$env:N3_TEST_DATABASE_URL).Port -eq 15574 -and ([uri]$env:N3_TEST_DATA
   if (!$ready) { throw 'Isolated PostgreSQL did not become ready.' }
 }
 $root = Resolve-Path (Join-Path $PSScriptRoot '../..')
+if ($Mode -eq 'fixture-omega' -and $env:N3_TEST_DATABASE_URL -eq 'postgresql://postgres@127.0.0.1:15586/jiuxiao_n3_test') {
+  docker info --format '{{.ServerVersion}}' *> $null
+  if ($LASTEXITCODE -ne 0) {
+    docker desktop start
+    if ($LASTEXITCODE -ne 0) { throw 'Docker Desktop is unavailable.' }
+  }
+  $name = 'jx-omega-20261206-pg'
+  $info = docker container inspect $name --format '{{json .HostConfig.PortBindings}}'
+  if ($LASTEXITCODE -ne 0) { throw 'Expected isolated Omega PostgreSQL container is absent.' }
+  $bindings = @(($info | ConvertFrom-Json).'5432/tcp')
+  if ($bindings.Count -ne 1 -or $bindings[0].HostIp -ne '127.0.0.1' -or $bindings[0].HostPort -ne '15586' -or
+      (docker inspect $name --format '{{.Config.Image}}') -ne 'postgres:17-alpine') { throw 'Unexpected Omega database binding.' }
+  if ((docker inspect $name --format '{{.State.Running}}') -ne 'true') {
+    docker start $name
+    if ($LASTEXITCODE -ne 0) { throw 'Isolated PostgreSQL did not start.' }
+  }
+  $ready = $false
+  for ($i=0; $i -lt 50; $i++) {
+    docker exec $name pg_isready -q -U postgres -h 127.0.0.1 -d jiuxiao_n3_test
+    if ($LASTEXITCODE -eq 0) { $ready=$true; break }
+    Start-Sleep -Milliseconds 250
+  }
+  if (!$ready) { throw 'Isolated PostgreSQL is unavailable.' }
+  $databaseExists = docker exec $name psql -At -U postgres -d postgres -c "SELECT 1 FROM pg_database WHERE datname='jiuxiao_n3_test'"
+  if ($LASTEXITCODE -ne 0) { throw 'Isolated database catalog unavailable.' }
+  if ($databaseExists -ne '1') {
+    docker exec $name createdb -U postgres jiuxiao_n3_test
+    if ($LASTEXITCODE -ne 0) { throw 'Could not create isolated game test database.' }
+  }
+  # A fresh tmpfs data directory needs host tables before the private writer schema.
+  $previousDatabase = $env:DATABASE_URL
+  Push-Location $root
+  try {
+    $env:DATABASE_URL = $env:N3_TEST_DATABASE_URL
+    corepack pnpm --filter @jiuxiao/db db:migrate
+    if ($LASTEXITCODE -ne 0) { throw 'Isolated database migration failed.' }
+  } finally { $env:DATABASE_URL=$previousDatabase; Pop-Location }
+}
 if (!(Test-Path (Join-Path $root 'apps/api/dist/index.js'))) {
   throw 'Build @jiuxiao/api before starting the isolated host.'
 }

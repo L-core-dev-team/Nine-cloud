@@ -4,6 +4,9 @@ let revision = 0;
 let turnKey = null;
 let refreshTimer;
 let requestedSave;
+let omegaMode=false;
+let viewGeneration=0;
+let lastDisplay=null;
 
 async function api(path, method = 'GET', data) {
   const response = await fetch(path, { method, cache: 'no-store',
@@ -20,6 +23,21 @@ const pending = new Set(['QUEUED', 'DISPATCH_RESERVED', 'IN_FLIGHT', 'RAW_RECEIV
 async function refreshStory() {
   const save = saveId;
   const key = turnKey;
+  const generation=viewGeneration;
+  if (omegaMode) {
+    const snapshot=await api(gamePath()+'/experience');
+    if (generation!==viewGeneration || save!==saveId || key!==turnKey || snapshot.revision!==revision) return;
+    const item=snapshot.story.items.find(row=>row.presentation.turnId===key);
+    const epoch=snapshot.scope.deletionEpoch;
+    const version=item?.presentation.presentationRevision??0;
+    if (lastDisplay?.save===save && (epoch<lastDisplay.epoch || (epoch===lastDisplay.epoch && version<lastDisplay.version))) return;
+    lastDisplay={save,epoch,version};
+    el('feedback').replaceChildren(...(item?.feedback??[]).map(line=>Object.assign(document.createElement('li'),{textContent:line})));
+    el('prose').textContent=item?.text??'';
+    el('status').textContent=item?.presentation.status??'暂无本回合正文';
+    if (item?.presentation.status==='pending') refreshTimer=setTimeout(()=>{void runRefresh();},130);
+    return;
+  }
   if (!key) return;
   const view = await api(n3Path() + '/' + key).catch(() => null);
   if (save !== saveId || key !== turnKey) return;
@@ -33,11 +51,15 @@ async function refreshStory() {
   if (pending.has(view.state)) refreshTimer = setTimeout(() => { void refreshStory(); }, 130);
 }
 
+async function runRefresh() {
+  try { await refreshStory(); } catch (error) { el('status').textContent=error.message; }
+}
 async function refreshGame() {
   const save = saveId;
   if (!save) return;
   const current = await api(gamePath());
   if (save !== saveId) return;
+  omegaMode=current.save.ruleVersion==='omega-ferry-dev-v1';
   revision = current.save.revision;
   turnKey = current.latestReceipt?.idempotencyKey ?? null;
   el('location').textContent = current.scene.location + ' · 修订 ' + revision;
@@ -90,6 +112,7 @@ el('turn').addEventListener('submit', event => { event.preventDefault(); void ru
 el('erase').addEventListener('click', () => {
   if (!confirm('清空此存档的 N3 卷宗与衍生记忆？')) return;
   void run(async () => {
+    viewGeneration++;
     await api(n3Path() + '/archive', 'DELETE');
     el('prose').textContent = '';
     el('feedback').replaceChildren();

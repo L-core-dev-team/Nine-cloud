@@ -1,3 +1,4 @@
+import {OmegaReading} from '../components/OmegaReading';
 import { isCharacterProfile, type CharacterProfile, type ProfileField } from '../../../../packages/contracts/dist/character-profile.js';
 import {ISOLATED_PLAYTEST} from '../playtest-channel';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
@@ -128,7 +129,7 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
     const sceneValue=response.scene as {location?:unknown;inventory?:unknown}|undefined;
     setInventory(Array.isArray(sceneValue?.inventory)?sceneValue.inventory.filter((item):item is {name:string;quantity:number}=>!!item&&typeof item.name==='string'&&Number.isSafeInteger(item.quantity)&&item.quantity>0):[]);
     if(typeof sceneValue?.location==='string')setScene(sceneValue.location);
-    try {
+    if(next.ruleVersion==='omega-ferry-dev-v1'){setHistory([]);setNextBefore(null);setHistoryUnavailable(false);} else try {
       const archive=await gameRequest(`/api/games/${encodeURIComponent(saveId)}/story`);
       const rows=parseHistory(archive.items,saveId,next.revision);
       setHistory(previous=>mergeHistory(previous,rows));setNextBefore(typeof archive.nextBefore==='number'?archive.nextBefore:null);setHistoryUnavailable(false);
@@ -390,7 +391,7 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
       <div className="story-reading" role="region" tabIndex={0} aria-label="剧情记录">
         {nextBefore!==null&&<button className="quiet-action" onClick={()=>void loadEarlier()}>读取更早的经历</button>}
         {save&&!!opening.length&&<article className="story-prose" data-reading-id="opening" aria-label="故事开场">{opening.map((line,index)=><p key={index}>{line}</p>)}</article>}
-        {save&&history.map(row=><article ref={row.receipt.idempotencyKey===receipt?.idempotencyKey?resultRegion:undefined} className="story-prose story-history-entry" data-reading-id={row.receipt.idempotencyKey} data-story-revision={row.receipt.resultingRevision} key={row.receipt.idempotencyKey}>
+        {save&&save.ruleVersion!=='omega-ferry-dev-v1'&&history.map(row=><article ref={row.receipt.idempotencyKey===receipt?.idempotencyKey?resultRegion:undefined} className="story-prose story-history-entry" data-reading-id={row.receipt.idempotencyKey} data-story-revision={row.receipt.resultingRevision} key={row.receipt.idempotencyKey}>
           <span className="story-turn-kind">{turnLabel(row.receipt)}{row.source==='local-cache'?' · 本机保留的原文':''}</span>
           {row.text?<div data-testid={row.receipt.idempotencyKey===receipt?.idempotencyKey?'p2-narrative':undefined}>{row.text.split(/\n+/).map((line,index)=><p key={index}>{line}</p>)}</div>
             :<p className="quiet-note">这段经历的原剧情尚未留存，行动记录仍在。</p>}
@@ -400,7 +401,8 @@ function CloudGameSession({ saveId, onBack, onHome, onLogin, onWorld }: CloudGam
           <p data-testid="p2-narrative">{receipt.decision.status==='rejected'?receipt.decision.message:'这次行动尚未执行。请补充想去的地点、想观察的对象或想说的话，也可以选下方的一项行动。'}</p>
           {receipt.decision.status==='clarify'&&'candidates' in receipt.decision&&receipt.decision.candidates.length>0&&<ul>{receipt.decision.candidates.map((candidate,index)=><li key={index}>{candidate.label}</li>)}</ul>}
         </section>}
-        {save&&!!narrative&&!currentInHistory&&receipt?.decision.status==='accepted'&&<section data-reading-id={receipt?.idempotencyKey} ref={resultRegion} className="story-prose" aria-live="polite"><p data-testid="p2-narrative">{narrative}</p></section>}
+        {save?.ruleVersion==='omega-ferry-dev-v1'&&cacheKey&&<OmegaReading key={cacheKey} save={save} read={gameRequest}/>}
+        {save&&save.ruleVersion!=='omega-ferry-dev-v1'&&!!narrative&&!currentInHistory&&receipt?.decision.status==='accepted'&&<section data-reading-id={receipt?.idempotencyKey} ref={resultRegion} className="story-prose" aria-live="polite"><p data-testid="p2-narrative">{narrative}</p></section>}
         {!save&&<section className="story-action-feedback"><h2>{notFound?'找不到这份存档':'行旅尚未载入'}</h2><p data-testid="p2-status" role="status">{notice}</p><div className="actions"><button onClick={()=>void reloadSave()} disabled={refreshBusy}>重新读取存档</button><button onClick={notFound?onHome:onLogin}>{notFound?'回到首页':'账号与云档'}</button></div></section>}
         <section className="story-reading-end" />
       </div>

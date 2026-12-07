@@ -1,3 +1,4 @@
+import {playerSave} from '../services/omega-player-view.js';
 import type { Context, Hono } from 'hono';
 import { CloudCapacityError, type CloudSaveService } from '../services/cloud-save-service.js';
 import type { CloudArchiveLifecycle } from '../services/cloud-archive-lifecycle.js';
@@ -152,7 +153,7 @@ export function mountCloudSaveRoutes(app: Hono, { service, auth, archive }: Rout
     if (!ownerId) return c.json({ code: 'UNAUTHENTICATED', message: '请先登录。' }, 401);
     try {
       const save = await service.get(ownerId, c.req.param('saveId'));
-      return save ? c.json({ save }) : c.json({ code: 'NOT_FOUND' }, 404);
+      return save ? c.json({ save:playerSave(save) }) : c.json({ code: 'NOT_FOUND' }, 404);
     } catch (error) { return publicError(error); }
   });
 

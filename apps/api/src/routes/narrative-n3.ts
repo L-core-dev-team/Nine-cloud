@@ -3,9 +3,18 @@ import type { CloudSaveRouteAuth } from './saves.js';
 import type { NarrativeN3Repository } from '../narrative-engine/n3/repository.js';
 
 export function mountNarrativeN3(app: Hono, auth: CloudSaveRouteAuth,
-  repository: Pick<NarrativeN3Repository, 'read' | 'archive' | 'invalidate'>) {
+  repository: Pick<NarrativeN3Repository, 'read' | 'archive' | 'invalidate'> & Partial<Pick<NarrativeN3Repository,'publicExperience'|'markRead'>>) {
   const path = '/api/games/:saveId/narrative/n3' as const;
 
+  if (repository.publicExperience) app.get('/api/games/:saveId/experience',async c=>{
+    const owner=await auth.resolveOwnerId(c.req.raw).catch(()=>null);
+    if (!owner) return c.json({code:'UNAUTHENTICATED'},401);
+    try {
+      const experience=await repository.publicExperience!(owner,c.req.param('saveId'));
+      c.header('Cache-Control','no-store');
+      return experience ? c.json(experience) : c.json({code:'NOT_FOUND'},404);
+    } catch { return c.json({code:'EXPERIENCE_UNAVAILABLE'},503); }
+  });
   app.get(`${path}/archive`, async c => {
     const owner = await auth.resolveOwnerId(c.req.raw).catch(() => null);
     if (!owner) return c.json({ code: 'UNAUTHENTICATED' }, 401);
