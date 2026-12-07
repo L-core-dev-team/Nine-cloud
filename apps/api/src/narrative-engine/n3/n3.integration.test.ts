@@ -83,6 +83,12 @@ spec('N3 actual P1 rules, PostgreSQL and asynchronous presentation', () => {
     const view = await repo.read(owner,target.save,target.turn);
     expect(view?.state).toBe('PUBLISHED');
     expect(view?.artifact?.renderedProse).toBe(original);
+    const stored=(await pool.query('SELECT manifest,wire_bytes,wire_kind FROM narrative_n3_private.wire_manifests WHERE save_id=$1 AND request_key=$2',[target.save,target.turn])).rows[0];
+    const {hashText}=await import('./settlement.js');
+    expect(stored.manifest).toMatchObject({bodyProtocol:'plain-text-v2',scope:{saveId:target.save,deletionEpoch:0},
+      wireHash:hashText(stored.wire_bytes.toString('utf8'))});
+    expect(stored.wire_kind).toBe('fixture-input');
+    expect(stored.manifest.sources.some((ref:{kind:string})=>ref.kind==='content')).toBe(true);
     expect(view?.artifact?.normalization?.method).toBe('identity');
     expect((await repo.archive(owner,target.save,100))?.[0]?.artifact?.renderedProse).toBe(original);
     const hash = view!.artifact!.renderedHash!;

@@ -33,13 +33,13 @@ export class NarrativeN3Worker {
       const job = await this.repository.reserve(target);
       if (!job) break;
       let request;
-      try { request = this.repository.prepare(job); }
+      try { request = this.repository.prepare(job,this.provider.encodeWire); }
       catch (error) {
         await this.repository.fail(job, 'WITHHELD', error instanceof DraftError ? error.code : 'AUTHOR_VIEW_UNAVAILABLE');
         continue;
       }
       if (this.reserveFee) await this.reserveFee(job.attempt, request);
-      if (!await this.repository.start(job, request)) {
+      if (!await this.repository.start(job, request,this.provider.encodeWire)) {
         if (this.reserveFee) throw Error('FENCED_BEFORE_SEND');
         continue;
       }

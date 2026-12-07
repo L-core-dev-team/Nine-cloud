@@ -1,5 +1,5 @@
 import { TurnReceiptSchema } from '@jiuxiao/contracts';
-import { PresentationEnvelopeV2Schema } from '../../../../../packages/contracts/dist/narrative-omega.js';
+import { AuthorityScopeV2Schema,FrozenSourceManifestSchema,canonicalOmegaValue,PresentationEnvelopeV2Schema } from '../../../../../packages/contracts/dist/narrative-omega.js';
 import {rowToEnvelope} from '../../services/postgres-cloud-save-repository.js';
 import {computeCanonRuntimeArtifactHash} from '../../services/authoritative-game.js';
 import {playerReceipt,playerSave} from '../../services/omega-player-view.js';
@@ -10,7 +10,7 @@ import type { Pool, PoolClient } from 'pg';
 import type { NarrativeArtifact, NarrativeDeliveryState, NarrativePresentationPort, NarrativeTurnBinding } from './types.js';
 import type { AcceptedTurnCommitInput } from '../../services/npc-memory-turn-transaction.js';
 import { bindTurn, compileScene, emptyHistory, episodesFrom, type SceneHistory, type TurnInput } from './brief.js';
-import { DraftError, finalizeArtifact, makeAuthorRequest, parseDraft, renderDraft, type AuthorRequest, type DraftProtocol, type ProviderEvidence } from './draft.js';
+import { DraftError, encodeFixture, type WireEncoder, finalizeArtifact, makeAuthorRequest, parseDraft, renderDraft, type AuthorRequest, type DraftProtocol, type ProviderEvidence } from './draft.js';
 import { hashData, hashText } from './settlement.js';
 import { policyVersion, visibilityVersion, type Episode, type KnowledgeMode, type NarrativePolicy, type SceneBrief } from './types.js';
 
@@ -372,7 +372,7 @@ export class NarrativeN3Repository {
     await client.query(`SELECT 1 FROM ${this.space}.jobs WHERE save_id=$1 AND request_key=$2 AND attempt=$3 FOR UPDATE`, [...key(job)]);
   }
 
-  async start(job: Work, request: AuthorRequest): Promise<boolean> {
+  async start(job: Work, request: AuthorRequest,encodeWire?:WireEncoder): Promise<boolean> {
     return this.transaction(async client => {
       await this.lockAttempt(client,job);
       const result = await client.query(`UPDATE ${this.space}.jobs j SET state='IN_FLIGHT',attempts=1,request=$4,request_sha=$5,
@@ -386,6 +386,23 @@ export class NarrativeN3Repository {
         AND s.rule_version=j.binding->>'rulesVersion' AND coalesce(s.canon_artifact_hash,s.canon_version)=j.binding->>'canonVersion'`,
       [...key(job),request,hashData(request),this.leaseMs,this.version,job.brief_sha,visibilityVersion]);
       if (!result.rowCount) return false;
+      if (this.protocol==='plain-text-v2') {
+        const wire=(encodeWire??encodeFixture)(request);
+        if (Buffer.byteLength(wire)+512>job.brief.promptBudget.inputTokenUpper) throw new DraftError('WIRE_INPUT_LIMIT');
+        const identity=await client.query('SELECT canon_version FROM public.game_saves WHERE id=$1',[job.save_id]);
+        const b=job.binding;
+        const scope=AuthorityScopeV2Schema.parse({saveId:b.saveId,branchId:b.branchId,deletionEpoch:b.deletionEpoch,
+          ruleVersion:b.rulesVersion,canonVersion:identity.rows[0]?.canon_version,canonArtifactHash:b.canonVersion,
+          visibilityPolicyVersion:b.visibilityVersion});
+        const sources=job.brief.factBundles?.flatMap(row=>row.source);
+        if (!sources) throw new DraftError('OMEGA_FACTS_UNAVAILABLE');
+        const manifest=FrozenSourceManifestSchema.parse({schemaVersion:2,scope,bodyProtocol:this.protocol,
+          ownershipVersion:'omega-writer-v1',memoryVersion:'omega-memory-v1',policyVersion:this.version,
+          receiptDigest:b.receiptId,sources:[...new Map(sources.map(ref=>[canonicalOmegaValue(ref),ref])).values()],
+          wireHash:hashText(wire)});
+        await client.query(`INSERT INTO ${this.space}.wire_manifests(save_id,request_key,attempt,wire_kind,manifest,wire_bytes)
+          VALUES($1,$2,$3,$4,$5,$6)`,[...key(job),encodeWire?'http-json':'fixture-input',manifest,Buffer.from(wire)]);
+      }
       await client.query(`INSERT INTO ${this.space}.attempt_cost(attempt,request_sha,state) VALUES($1,$2,'SENDING')`,
         [job.attempt,hashData(request)]);
       return true;
@@ -506,6 +523,17 @@ export class NarrativeN3Repository {
         if (row.response_sha !== hashData(row.evidence) || row.request_sha !== hashData(row.request) ||
             row.brief_sha !== hashData(brief) || row.request.protocol !== this.protocol ||
             hashData(brief.binding) !== hashData(row.binding) || row.policy !== brief.binding.narrativePolicyVersion) throw new DraftError('EVIDENCE_OR_BINDING_DRIFT');
+        if (this.protocol==='plain-text-v2') {
+          const bound=(await client.query(`SELECT wire_kind,manifest,wire_bytes FROM ${this.space}.wire_manifests
+            WHERE save_id=$1 AND request_key=$2 AND attempt=$3`,[...key(row)])).rows[0];
+          const manifest=FrozenSourceManifestSchema.safeParse(bound?.manifest);
+          if (!manifest.success || manifest.data.wireHash!==hashText(bound.wire_bytes.toString('utf8')) ||
+              manifest.data.receiptDigest!==brief.binding.receiptId || manifest.data.scope.saveId!==row.save_id ||
+              manifest.data.scope.deletionEpoch!==row.epoch ||
+              (bound.wire_kind==='http-json' && row.evidence.trace?.wireHash!==manifest.data.wireHash) ||
+              (bound.wire_kind==='fixture-input' && row.evidence.source==='official-provider'))
+            throw new DraftError('WIRE_EVIDENCE_DRIFT');
+        }
         draft = parseDraft(row.evidence, row.request.protocol);
         artifact = finalizeArtifact(brief, { deliveryKind: 'LITERARY', draft, rendered: renderDraft(draft, brief.anchors, row.request.protocol),
           evidence: row.response_sha, response: row.evidence });
@@ -542,7 +570,7 @@ export class NarrativeN3Repository {
     });
   }
 
-  prepare(job: Work) {
+  prepare(job: Work,encodeWire?:WireEncoder) {
     if (job.brief_sha !== hashData(job.brief) || hashData(job.brief.binding) !== hashData(job.binding) ||
         job.policy !== this.version || job.binding.narrativePolicyVersion !== this.version ||
         job.binding.visibilityVersion !== visibilityVersion || job.binding.saveId !== job.save_id ||
@@ -550,6 +578,6 @@ export class NarrativeN3Repository {
         job.binding.afterRevision !== job.revision || job.binding.deletionEpoch !== job.epoch) {
       throw new DraftError('EVIDENCE_OR_BINDING_DRIFT');
     }
-    return makeAuthorRequest(job.brief, this.protocol);
+    return makeAuthorRequest(job.brief, this.protocol,encodeWire);
   }
 }

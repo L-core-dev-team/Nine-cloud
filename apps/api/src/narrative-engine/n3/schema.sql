@@ -143,3 +143,12 @@ CREATE TABLE IF NOT EXISTS narrative_n3_private.omega_publications (
   protocol text NOT NULL CHECK(protocol='plain-text-v2'), PRIMARY KEY(save_id,request_key,epoch),
   FOREIGN KEY(save_id,request_key) REFERENCES narrative_n3_private.jobs(save_id,request_key) ON DELETE CASCADE
 );
+
+-- The credential-free envelope and checked source identities die with the task.
+CREATE TABLE IF NOT EXISTS narrative_n3_private.wire_manifests (
+  save_id text NOT NULL, request_key text NOT NULL, attempt uuid NOT NULL UNIQUE,
+  wire_kind text NOT NULL CHECK (wire_kind IN ('http-json','fixture-input')),
+  manifest jsonb NOT NULL, wire_bytes bytea NOT NULL,
+  PRIMARY KEY(save_id,request_key),
+  FOREIGN KEY(save_id,request_key) REFERENCES narrative_n3_private.jobs(save_id,request_key) ON DELETE CASCADE
+);

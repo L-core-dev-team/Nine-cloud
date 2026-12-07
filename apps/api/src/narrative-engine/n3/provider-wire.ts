@@ -1,5 +1,5 @@
 import type { ExchangeReply } from './transport.js';
-import { DraftError, type DraftProvider, type DraftProtocol, type ProviderEvidence } from './draft.js';
+import { DraftError, type DraftProvider, type DraftProtocol, type ProviderEvidence, type WireInput } from './draft.js';
 
 export type WireProfile =
   | { kind: 'responses'; requestedModel: string; servedModels: readonly string[]; format: 'schema' | 'plain-text' | 'plain-text-v2'; serviceTier?: 'default' }
@@ -15,7 +15,7 @@ const proseSchema = {
   type: 'object', properties: { prose: { type: 'string' } }, required: ['prose'], additionalProperties: false,
 };
 
-export function makeWireRequest(profile: WireProfile, request: Parameters<DraftProvider>[0]): Envelope {
+export function makeWireRequest(profile: WireProfile, request: WireInput): Envelope {
   const protocol: DraftProtocol = profile.format === 'plain-text-v2' ? 'plain-text-v2' : profile.format === 'plain-text' ? 'plain-text-v1' : 'json-prose-v1';
   if (request.protocol !== protocol) throw new DraftError('DRAFT_PROTOCOL_DRIFT');
   const messages = [{ role: 'system', content: request.system }, { role: 'user', content: request.data }];
@@ -34,7 +34,7 @@ export function makeWireRequest(profile: WireProfile, request: Parameters<DraftP
 
 /** The exchange is injected. The isolated host only uses fixtureProvider and has no vendor credentials or network client. */
 export function wireDraftProvider(profile: WireProfile, exchange: Exchange): DraftProvider {
-  return async (request, signal, attemptId): Promise<ProviderEvidence> => {
+  const send:DraftProvider=async (request, signal, attemptId): Promise<ProviderEvidence> => {
     const raw = await exchange(makeWireRequest(profile, request), signal, attemptId);
     const reply = object(raw).transportVersion === 1 ? raw as ExchangeReply : undefined;
     let data = object(raw);
@@ -72,4 +72,6 @@ export function wireDraftProvider(profile: WireProfile, exchange: Exchange): Dra
       : data.status === 'completed' && items.every(item => item.type === 'message' || item.type === 'reasoning') ? 'stop' : 'unknown';
     return { ...base, content: parts.filter(part => part.type === 'output_text').map(part => text(part.text)).join(''), finish };
   };
+  send.encodeWire=request=>JSON.stringify(makeWireRequest(profile,request));
+  return send;
 }

@@ -1,9 +1,10 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { hashData } from './settlement.js';
+import { hashData, hashText } from './settlement.js';
 import type { WireProfile } from './provider-wire.js';
 
 export interface TransportTrace {
   attemptId: string; fingerprint: string; endpoint: string; requestedModel: string;
+  wireHash?: string;
   startedAt: string; headersAt: string | null; completedAt: string;
   status: number | null; serverId: string | null; problem: string | null;
   node: string; undici: string | null;
@@ -34,7 +35,8 @@ export function httpExchange(profile: WireProfile, connection:
   { kind: 'official'; credential: () => string } | { kind: 'simulated'; fetch: typeof fetch }) {
   const endpoint = profile.kind === 'responses' ? 'https://api.openai.com/v1/responses' : 'https://api.deepseek.com/chat/completions';
   return async (wire: Record<string, unknown>, signal: AbortSignal, attemptId: string = randomUUID()): Promise<ExchangeReply> => {
-    const trace: TransportTrace = { attemptId, fingerprint: hashData(wire), endpoint, requestedModel: profile.requestedModel,
+    const serialized=JSON.stringify(wire);
+    const trace: TransportTrace = { attemptId, fingerprint: hashData(wire),wireHash:hashText(serialized), endpoint, requestedModel: profile.requestedModel,
       startedAt: new Date().toISOString(), headersAt: null, completedAt: '', status: null, serverId: null, problem: null,
       node: process.version, undici: process.versions.undici ?? null };
     const headers: Record<string,string> = { 'Content-Type': 'application/json' };
@@ -53,7 +55,7 @@ export function httpExchange(profile: WireProfile, connection:
         headers.Authorization = 'Bearer ' + secret;
       }
       const send = connection.kind === 'official' ? fetch : connection.fetch;
-      const response = await send(endpoint, { method: 'POST', redirect: 'error', headers, body: JSON.stringify(wire), signal });
+      const response = await send(endpoint, { method: 'POST', redirect: 'error', headers, body: serialized, signal });
       trace.headersAt = new Date().toISOString();
       trace.status = response.status;
       const serverId = response.headers.get('x-request-id') ?? response.headers.get('x-ds-trace-id');

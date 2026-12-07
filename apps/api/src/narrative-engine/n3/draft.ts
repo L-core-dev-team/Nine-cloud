@@ -25,7 +25,10 @@ export interface ProviderEvidence {
   outputTokens?: number | null;
   protocolError?: string;
 }
-export type DraftProvider = (request: AuthorRequest, signal: AbortSignal, attemptId?: string) => Promise<ProviderEvidence>;
+export type WireInput=Pick<AuthorRequest,'protocol'|'system'|'data'|'maxOutputTokens'>;
+export type WireEncoder=(input:WireInput)=>string;
+export type DraftProvider = ((request: AuthorRequest, signal: AbortSignal, attemptId?: string) => Promise<ProviderEvidence>) & {encodeWire?:WireEncoder};
+export const encodeFixture:WireEncoder=({protocol,system,data,maxOutputTokens})=>JSON.stringify({protocol,system,data,maxOutputTokens});
 
 export class DraftError extends Error {
   constructor(readonly code: string) { super(code); }
@@ -42,13 +45,13 @@ export function anchorToken(anchor: RenderAnchor): string {
   return '[[' + (anchor.allowedFrame === 'narration' ? 'F' : 'Q') + ':' + anchor.ref + ']]';
 }
 
-export function makeAuthorRequest(brief: SceneBrief, protocol: DraftProtocol): AuthorRequest {
+export function makeAuthorRequest(brief: SceneBrief, protocol: DraftProtocol, encodeWire:WireEncoder=encodeFixture): AuthorRequest {
   if (protocol === 'plain-text-v2') {
     const system = '写本次行动发生时玩家所能体验的一段中文正文。人物依其见闻与利益说话。往事保留当时的视角。由玩家决定下一步。只返回作品。';
     const {mandatory,optional} = compileAuthorView(brief);
     const chosen:unknown[] = [];
     const encode = () => JSON.stringify({...mandatory,...(chosen.length ? {补充:chosen} : {})});
-    const bound = () => Buffer.byteLength(system)+Buffer.byteLength(encode())+512;
+    const bound = () => Buffer.byteLength(encodeWire({protocol,system,data:encode(),maxOutputTokens:brief.promptBudget.outputTokenLimit}))+512;
     if (bound()>brief.promptBudget.inputTokenUpper) throw new DraftError('MANDATORY_INPUT_LIMIT');
     for (const row of optional) {
       chosen.push(row);
