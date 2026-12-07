@@ -63,8 +63,13 @@ try {
   const article=product.locator('[data-reading-id="'+first.story.items[0].presentation.turnId+'"]');
   await article.getByText(body,{exact:true}).waitFor();
   assert.match(await article.textContent(),/我留到下一趟船/);
+  assert.equal((await read()).story.items[0].readCodepoints,0);
+  await article.getByRole('button',{name:'标记已读'}).click();
+  await article.getByText('已读',{exact:true}).waitFor();
+  assert.equal((await read()).story.items[0].readCodepoints,Array.from(body).length);
   await product.reload();
   await article.getByText(body,{exact:true}).waitFor();
+  await article.getByText('已读',{exact:true}).waitFor();
 
   if (process.env.OMEGA_CONSUMER_TEST) {
     const {checkExternalConsumers}=await import('./omega-consumer-smoke.mjs');

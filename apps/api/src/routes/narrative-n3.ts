@@ -6,6 +6,20 @@ export function mountNarrativeN3(app: Hono, auth: CloudSaveRouteAuth,
   repository: Pick<NarrativeN3Repository, 'read' | 'archive' | 'invalidate'> & Partial<Pick<NarrativeN3Repository,'publicExperience'|'markRead'|'visibleObligationsAt'>>) {
   const path = '/api/games/:saveId/narrative/n3' as const;
 
+  if (repository.markRead) app.post('/api/games/:saveId/experience/read',async c=>{
+    const owner=await auth.resolveOwnerId(c.req.raw).catch(()=>null);
+    if (!owner) return c.json({code:'UNAUTHENTICATED'},401);
+    const record=await c.req.json().catch(()=>null);
+    const uuid=/^[a-f\d]{8}(?:-[a-f\d]{4}){3}-[a-f\d]{12}$/i;
+    if (!record || !uuid.test(record.turnId) || !uuid.test(record.publicationId) ||
+        !/^sha256:[0-9a-f]{64}$/.test(record.contentHash) || !Number.isSafeInteger(record.codepoints) ||
+        record.codepoints<0 || !Number.isSafeInteger(record.epoch) || record.epoch<0) return c.json({code:'INVALID_PROGRESS'},400);
+    try {
+      const accepted=await repository.markRead!(owner,c.req.param('saveId'),record.turnId,record.contentHash,record.codepoints,
+        {epoch:record.epoch,id:record.publicationId});
+      return accepted ? c.json({accepted:true}) : c.json({code:'PROGRESS_UNAVAILABLE'},409);
+    } catch { return c.json({code:'EXPERIENCE_UNAVAILABLE'},503); }
+  });
   if (repository.visibleObligationsAt) app.get('/api/games/:saveId/experience/obligations',async c=>{
     const owner=await auth.resolveOwnerId(c.req.raw).catch(()=>null);
     if (!owner) return c.json({code:'UNAUTHENTICATED'},401);

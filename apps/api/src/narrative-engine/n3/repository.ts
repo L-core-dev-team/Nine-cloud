@@ -173,13 +173,20 @@ export class NarrativeN3Repository {
     });
   }
 
-  async markRead(owner:string,save:string,turn:string,hash:string,codepoints:number) {
+  async markRead(owner:string,save:string,turn:string,hash:string,codepoints:number,publication?:{epoch:number;id:string}) {
     if (!Number.isSafeInteger(codepoints) || codepoints<0) return false;
     return this.transaction(async client=>{
       if (!await this.lockOwner(client,owner)) return false;
       const row=(await this.selectVisible(client,owner,save,'AND j.request_key=$3',[turn],1))[0];
       const body=row?.artifact?.renderedProse;
-      if (!body || row.artifact?.renderedHash!==hash || codepoints>Array.from(body).length) return false;
+      if (!body || row.state!=='PUBLISHED' || row.artifact?.renderedHash!==hash || codepoints>Array.from(body).length) return false;
+      if (publication) {
+        if (row.epoch!==publication.epoch) return false;
+        const identity=await client.query(`SELECT 1 FROM ${this.space}.omega_publications
+          WHERE save_id=$1 AND request_key=$2 AND epoch=$3 AND publication_id=$4 AND content_hash=$5`,
+        [save,turn,row.epoch,publication.id,hash]);
+        if (!identity.rowCount) return false;
+      }
       await client.query(`INSERT INTO ${this.space}.read_positions AS pos VALUES($1,$2,$3,$4)
         ON CONFLICT(save_id,request_key,publication_hash) DO UPDATE SET codepoints=greatest(pos.codepoints,excluded.codepoints)`,[save,turn,hash,codepoints]);
       return true;
@@ -254,9 +261,10 @@ export class NarrativeN3Repository {
       const identity={saveId,branchId:save.branchId,ruleVersion:save.ruleVersion,canonVersion:save.canonVersion,canonArtifactHash};
       const scope={...identity,deletionEpoch:result.rows[0].epoch,visibilityPolicyVersion:visibilityVersion};
       const page=await client.query(`SELECT j.request_key,j.binding,j.revision,j.state,j.feedback,j.presentation_revision,
-         r.result,p.publication_id,p.protocol,p.content_hash,p.body
+         r.result,p.publication_id,p.protocol,p.content_hash,p.body,coalesce(pos.codepoints,0) AS read_codepoints
         FROM ${this.space}.jobs j JOIN public.turn_requests r ON r.save_id=j.save_id AND r.idempotency_key=j.request_key
         LEFT JOIN ${this.space}.omega_publications p ON p.save_id=j.save_id AND p.request_key=j.request_key AND p.epoch=j.epoch
+        LEFT JOIN ${this.space}.read_positions pos ON pos.save_id=j.save_id AND pos.request_key=j.request_key AND pos.publication_hash=p.content_hash
         WHERE j.save_id=$1 AND j.branch_id=$2 AND j.epoch=$3 AND j.policy=$4 AND j.revision<=$5
         ORDER BY j.revision DESC LIMIT 21`,[saveId,save.branchId,scope.deletionEpoch,this.version,Math.min(save.revision,throughRevision??save.revision)]);
       const items=page.rows.slice(0,20).map(row=>{
@@ -274,7 +282,7 @@ export class NarrativeN3Repository {
           presentationRevision:Number(row.presentation_revision),policyVersion:this.version,receiptDigest:row.binding.receiptId,
           taskId:status==='not_requested'?null:row.request_key,generationMode:status==='not_requested'?'none':'fixture',
           status,publication:published?{publicationId:row.publication_id,contentHash:row.content_hash,bodyProtocol:row.protocol}:null});
-        return {receipt:playerReceipt(receipt),text:body,source:published?'deterministic':null,presentation,feedback:row.feedback};
+        return {receipt:playerReceipt(receipt),text:body,source:published?'deterministic':null,presentation,feedback:row.feedback,readCodepoints:Number(row.read_codepoints)};
       });
       const revision=save.revision;
       const place={id:save.state.locationId,label:approvedLabel(save.state.locationId)??'当前地点'};

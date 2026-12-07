@@ -185,6 +185,56 @@ spec('N3 actual P1 rules, PostgreSQL and asynchronous presentation', () => {
     } finally { await blocker.query('ROLLBACK'); blocker.release(); await result; }
   });
 
+  it('serializes receive and erase in both lock orders without resurrecting the archive',async()=>{
+    for (const receiveFirst of [true,false]) {
+      const save=await create();
+      const tag='omega-race-'+randomUUID();
+      const receivers=new Pool({connectionString:db,application_name:tag+'-receive',max:1});
+      const erasers=new Pool({connectionString:db,application_name:tag+'-erase',max:1});
+      const open=(p:Pool)=>new NarrativeN3Repository(p,{...n3Policy,hardened:true},'plain-text-v2',30000);
+      const repo=open(receivers),eraser=open(erasers);
+      const target={save:save.saveId,turn:(await execute(createN3TurnHost(pool,runtime.rules,repo).service,
+        {...action(save.saveId,0,text('观察渡船')),actorId:save.state.playerId})).idempotencyKey};
+      const job=await repo.reserve(target);
+      if (!job) throw Error('MISSING_RESERVED_JOB');
+      const request=repo.prepare(job);
+      expect(await repo.start(job,request)).toBe(true);
+      const reply=await fixtureProvider(request,new AbortController().signal,job.attempt);
+      const blocker=await pool.connect();
+      const pending:Promise<boolean>[]=[];
+      async function awaitRowLock(label:string) {
+        const until=Date.now()+4000;
+        do {
+          const wait=await pool.query("SELECT 1 FROM pg_stat_activity WHERE application_name=$1 AND wait_event_type='Lock'",[tag+label]);
+          if (wait.rowCount) return;
+          await pool.query('SELECT pg_sleep(0.01)');
+        } while(Date.now()<until);
+        throw Error('PG_LOCK_WAIT_NOT_OBSERVED '+label);
+      }
+      try {
+        await blocker.query('BEGIN');
+        await blocker.query('SELECT 1 FROM narrative_n3_private.jobs WHERE save_id=$1 FOR UPDATE',[target.save]);
+        for (const first of [receiveFirst,!receiveFirst]) {
+          pending.push(first ? repo.receive(job,reply) : eraser.invalidate(owner,save.saveId));
+          await awaitRowLock(first?'-receive':'-erase');
+        }
+        await blocker.query('COMMIT');
+        expect(await Promise.all(pending)).toEqual(receiveFirst?[true,true]:[true,false]);
+        expect(await repo.read(owner,target.save,target.turn)).toBeNull();
+        expect(await repo.finishOne(target)).toBe(false);
+        expect(await repo.reserve(target)).toBeNull();
+        for (const table of ['omega_publications','wire_manifests','episodes','read_positions','obligation_versions']) {
+          expect((await pool.query(`SELECT 1 FROM narrative_n3_private.${table} WHERE save_id=$1`,[target.save])).rowCount,table).toBe(0);
+        }
+        expect((await pool.query('SELECT state FROM narrative_n3_private.attempt_cost WHERE attempt=$1',[job.attempt])).rows[0].state).toBe('SIMULATED_ZERO');
+      } finally {
+        await blocker.query('ROLLBACK');blocker.release();
+        await Promise.allSettled(pending);
+        await Promise.all([receivers.end(),erasers.end()]);
+      }
+    }
+  });
+
   it('Omega settles the players request and two competing intentions through the authority and journal',async()=>{
     const {omegaReviewPlugin}=await import('../../services/omega-review-plugin.js');
     const {loadTurnPlugin}=await import('../../../dist/services/turn-runtime.js');

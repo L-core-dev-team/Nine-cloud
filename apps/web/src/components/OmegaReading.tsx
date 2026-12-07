@@ -2,12 +2,29 @@ import {useEffect,useRef,useState} from 'react';
 import type {SaveEnvelope} from '@jiuxiao/contracts';
 import {OmegaReadingPageSchema as pageSchema,type OmegaReadingPage as Page} from '../../../../packages/contracts/dist/narrative-omega.js';
 
-export function OmegaReading({save,read}:{save:SaveEnvelope;read:(path:string)=>Promise<Record<string,unknown>>}) {
+export function OmegaReading({save,read}:{save:SaveEnvelope;read:(path:string,method?:string,body?:unknown)=>Promise<Record<string,unknown>>}) {
   const [page,setPage]=useState<Page|null>(null);
   const [error,setError]=useState(false);
   const [history,setHistory]=useState<{key:string;items:Page['story']['items'];cursor:number|null}|null>(null);
   const [historyError,setHistoryError]=useState(false);
   const [loading,setLoading]=useState(false);
+  const [progressError,setProgressError]=useState(false);
+  async function markRead(item:Page['story']['items'][number]) {
+    const {presentation:p,text}=item;
+    if (!p.publication || text===null) return;
+    const {contentHash,publicationId}=p.publication;
+    const codepoints=Array.from(text).length;
+    try {
+      const result=await read('/api/games/'+encodeURIComponent(p.scope.saveId)+'/experience/read','POST',{
+        turnId:p.turnId,publicationId,contentHash,epoch:p.scope.deletionEpoch,codepoints});
+      if(result.accepted!==true) throw Error('PROGRESS_UNACKNOWLEDGED');
+      const update=(rows:Page['story']['items'])=>rows.map(row=>row.presentation.publication?.publicationId===publicationId ?
+        {...row,readCodepoints:Math.max(row.readCodepoints,codepoints)} : row);
+      setPage(prior=>prior && {...prior,story:{...prior.story,items:update(prior.story.items)}});
+      setHistory(prior=>prior && {...prior,items:update(prior.items)});
+      setProgressError(false);
+    } catch {setProgressError(true);}
+  }
   const pending=useRef(false);
   const historyKey=page ? JSON.stringify([page.scope,page.revision]) : null;
   const activeHistory=historyKey!==null && history?.key===historyKey ? history : null;
@@ -64,11 +81,16 @@ export function OmegaReading({save,read}:{save:SaveEnvelope;read:(path:string)=>
   return <>
     {cursor!=null && <button type="button" disabled={loading} onClick={()=>void loadOlder()}>读取更早回合</button>}
     {historyError && <p role="status">更早的回合暂时无法读取。</p>}
-    {[...page.story.items,...(activeHistory?.items??[])].reverse().map(({presentation:p,text,feedback})=>
+    {progressError && <p role="status">阅读进度暂未保存。</p>}
+    {[...page.story.items,...(activeHistory?.items??[])].reverse().map(item=>{
+      const {presentation:p,text,feedback}=item;
+      return (
     <section className="story-prose" data-reading-id={p.turnId} key={p.turnId}>
       {feedback.map((line,i)=><p key={i}>{line}</p>)}
       {text!==null && <p style={{whiteSpace:'pre-wrap'}}>{text}</p>}
       {p.status==='pending'&&<p role="status">正文生成中</p>}
       {['failed','withheld'].includes(p.status)&&<p role="status">本回合仅交付规则结果。</p>}
-    </section>)}</>;
+      {text!==null && p.publication && (item.readCodepoints>=Array.from(text).length ? <span>已读</span> :
+        <button type="button" onClick={()=>void markRead(item)}>标记已读</button>)}
+    </section>);})}</>;
 }
