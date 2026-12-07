@@ -4,6 +4,7 @@ import {rowToEnvelope} from '../../services/postgres-cloud-save-repository.js';
 import {computeCanonRuntimeArtifactHash} from '../../services/authoritative-game.js';
 import {playerReceipt,playerSave} from '../../services/omega-player-view.js';
 import {approvedLabel,approvedPlayerActions} from '../../services/approved-player-actions.js';
+import {ferryContent} from '../../../../../packages/contracts/dist/narrative-dynamics.js';
 import {isOmegaProfile} from '../../services/omega-profile.js';
 import { randomUUID } from 'node:crypto';
 import type { Pool, PoolClient } from 'pg';
@@ -20,6 +21,16 @@ export function narrativeSpace(name: string) {
 }
 export type JobTarget = { save: string; turn: string };
 
+function publicFerryKnowledge(type:string,witness:unknown,utterance:unknown,actor:unknown,outcome:unknown,holder:string,policy:string) {
+  if (witness!==true || holder!==ferryContent.ferryman ||
+      !['omega-own-speech-v1','omega-witnessed-commitment-v1'].includes(policy)) return;
+  const shared={mode:'knows' as const,visibility:'shared' as const};
+  if (type==='omega.ferry.speech' && typeof utterance==='string' &&
+      Object.values(ferryContent.speech).some(line=>line===utterance))
+    return {...shared,usageFrame:'said' as const,summary:utterance};
+  if (type==='omega.ferry.allocation' && actor===holder && (outcome==='awarded' || outcome==='relinquished'))
+    return {...shared,usageFrame:'observed' as const,summary:outcome==='awarded'?'岑九领到备用缆绳。':'岑九未能领到备用缆绳。'};
+}
 function observedMode(memoryClass: string, channel: string): KnowledgeMode {
   if (memoryClass === 'subjective-belief') return 'believes';
   if (memoryClass === 'unclassified') return 'unknown';
@@ -73,7 +84,13 @@ export class NarrativeN3Repository {
     const history = await this.history(client, binding, save.state.locationId,
       save.state.locationId === 'loc_luhuadu' ? ['npc_cenjiu'] : []);
     try {
-      const liveGrants = commit.authorizedObservations.map(row => ({
+      const liveGrants = this.protocol==='plain-text-v2' ? commit.authorizedObservations.flatMap(row=>{
+        const event=commit.events.find(e=>e.id===row.eventId);
+        const frame=event && publicFerryKnowledge(event.type,event.payload.playerWitness,event.payload.utterance,
+          event.payload.actor,event.payload.outcome,row.npcId,row.authorizationPolicyVersion);
+        return frame ? [{factId:row.grantId,holderId:row.npcId,sourceRef:row.eventId,knownAtRevision:row.eventRevision,
+          validFrom:row.observedAtMinute,validUntil:null,...frame}] : [];
+      }) : commit.authorizedObservations.map(row => ({
         factId: row.grantId, holderId: row.npcId, sourceRef: row.eventId, knownAtRevision: row.eventRevision,
         validFrom: row.observedAtMinute, validUntil: null, mode: observedMode(row.memoryClass, row.channel),
         visibility: 'holder' as const, summary: '',
@@ -125,6 +142,24 @@ export class NarrativeN3Repository {
        WHERE save_id=$1 AND branch_id=$2 AND epoch=$3 AND revision<$4 ORDER BY id,revision DESC`,base)).rows.map(row=>row.data)
       : (await client.query(`
       SELECT data FROM ${this.space}.obligations WHERE save_id=$1 AND branch_id=$2 AND epoch=$3 ORDER BY id`, base.slice(0, 3))).rows.map(row => row.data);
+    if (this.protocol==='plain-text-v2') {
+      const rows=actors.length ? (await client.query(`SELECT o.grant_id,o.npc_id,o.event_id,o.event_revision,o.observed_at_minute,
+        o.authorization_policy_version,e.event_type,e.payload->>'utterance' AS utterance,e.payload->>'actor' AS actor,e.payload->>'outcome' AS outcome
+        FROM public.npc_authorized_observation_outbox o JOIN public.turn_events e ON e.id=o.event_id AND e.save_id=o.save_id
+        JOIN ${this.space}.jobs j ON j.request_key=e.idempotency_key AND j.save_id=e.save_id AND j.epoch=$3 AND j.policy=$6
+        WHERE o.save_id=$1 AND o.branch_id=$2 AND e.branch_id=o.branch_id AND o.event_revision<$4 AND o.npc_id=ANY($5::text[])
+          AND o.authorization_policy_version IN ('omega-own-speech-v1','omega-witnessed-commitment-v1')
+          AND e.rule_version=$7 AND e.source='RULES' AND e.payload->'playerWitness'='true'::jsonb
+          AND NOT EXISTS(SELECT 1 FROM public.npc_memory_observation_supersessions x WHERE x.save_id=o.save_id AND x.branch_id=o.branch_id
+            AND x.npc_id=o.npc_id AND x.observation_grant_id=o.grant_id AND x.superseded_at_revision<=$4)
+        ORDER BY o.event_revision DESC,o.grant_id LIMIT 24`,[...base,actors,this.version,binding.rulesVersion])).rows : [];
+      const knowledge=rows.flatMap(row=>{
+        const frame=publicFerryKnowledge(row.event_type,true,row.utterance,row.actor,row.outcome,row.npc_id,row.authorization_policy_version);
+        return frame ? [{...frame,factId:row.grant_id,holderId:row.npc_id,sourceRef:row.event_id,
+          knownAtRevision:row.event_revision,validFrom:row.observed_at_minute,validUntil:null}] : [];
+      });
+      return {episodes,obligations,knowledge};
+    }
     const knowledge = actors.length ? (await client.query(`SELECT o.grant_id,o.npc_id,o.event_id,o.event_revision,o.observed_at_minute,o.channel,o.memory_class
       FROM public.npc_authorized_observation_outbox o WHERE o.save_id=$1 AND o.branch_id=$2
       AND o.npc_id=ANY($4::text[]) AND o.event_revision <= $3
@@ -411,8 +446,8 @@ export class NarrativeN3Repository {
         await client.query(`INSERT INTO ${this.space}.wire_manifests(save_id,request_key,attempt,wire_kind,manifest,wire_bytes)
           VALUES($1,$2,$3,$4,$5,$6)`,[...key(job),encodeWire?'http-json':'fixture-input',manifest,Buffer.from(wire)]);
       }
-      await client.query(`INSERT INTO ${this.space}.attempt_cost(attempt,request_sha,state) VALUES($1,$2,'SENDING')`,
-        [job.attempt,hashData(request)]);
+      await client.query(`INSERT INTO ${this.space}.attempt_cost(attempt,request_sha,state,accounting_policy) VALUES($1,$2,'SENDING',$3)`,
+        [job.attempt,hashData(request),this.version]);
       return true;
     });
   }
@@ -440,11 +475,14 @@ export class NarrativeN3Repository {
         : response.inputTokens != null && response.outputTokens != null ? 'USAGE_RECORDED' : 'UNKNOWN';
       // Reconcile late usage even after erasure, without inserting a job, response body or archive.
       await client.query(`UPDATE ${this.space}.attempt_cost SET state=$2,input_tokens=$3,output_tokens=$4,served_model=$5,
-        http_status=$6,reason=$7,received_at=clock_timestamp(),
+        http_status=$6,reason=$7,received_at=clock_timestamp(),metering_eligible=$9,
         settlement_ref=CASE WHEN $8::boolean AND $2='SIMULATED_ZERO' THEN attempt::text ELSE settlement_ref END
         WHERE attempt=$1 AND received_at IS NULL`,
       [job.attempt,state,response.inputTokens,response.outputTokens,response.servedModel,response.trace?.status,
-        !row?.live ? 'LATE_RESPONSE' : response.protocolError ?? null,this.space === 'narrative_n3_private']);
+        !row?.live ? 'LATE_RESPONSE' : response.protocolError ?? null,this.space === 'narrative_n3_private',
+        state==='SIMULATED_ZERO' || (response.identity==='accepted' && response.protocolError!=='SERVICE_TIER_DRIFT' &&
+          Number.isSafeInteger(response.inputTokens) && Number.isSafeInteger(response.outputTokens) &&
+          Number(response.inputTokens)>=0 && Number(response.outputTokens)>=0)]);
       if (!row || !['IN_FLIGHT','OUTCOME_UNKNOWN'].includes(row.state)) return false;
       const live = row.live === true && row.state === 'IN_FLIGHT';
       const unknown = Boolean(response.trace && response.trace.status === null);
@@ -482,6 +520,23 @@ export class NarrativeN3Repository {
         row.request.protocol!==this.protocol || row.policy!==row.binding.narrativePolicyVersion ||
         (row.evidence.trace && row.evidence.trace.attemptId!==row.attempt)) throw Error('CAPTURE_BINDING_DRIFT');
     return {attempt:row.attempt,response:row.evidence,target:{save:row.save_id,turn:row.request_key}};
+  }
+
+  // The accounting path has no provider, save identity, raw response or publication method.
+  async reconcileErasedUsage(attempt:string,settle:(usage:{attempt:string;simulated:boolean;servedModel:string|null;
+      inputTokens:number|null;outputTokens:number|null})=>Promise<string>) {
+    const result=await this.pool.query(`SELECT state,served_model,input_tokens,output_tokens,received_at,metering_eligible,settlement_ref
+      FROM ${this.space}.attempt_cost c WHERE c.attempt=$1 AND c.accounting_policy=$2
+      AND NOT EXISTS (SELECT 1 FROM ${this.space}.jobs j WHERE j.attempt=c.attempt)`,[attempt,this.version]);
+    const row=result.rows[0];
+    if (!row) return 'unavailable';
+    if (row.settlement_ref) return 'acknowledged';
+    if (!row.received_at || row.metering_eligible!==true || !['SIMULATED_ZERO','USAGE_RECORDED'].includes(row.state)) return 'unknown';
+    // The external ledger is idempotent by attempt, including a crash between settle and acknowledge.
+    const ref=await settle({attempt,simulated:row.state==='SIMULATED_ZERO',servedModel:row.served_model,
+      inputTokens:row.input_tokens===null?null:Number(row.input_tokens),outputTokens:row.output_tokens===null?null:Number(row.output_tokens)});
+    await this.acknowledgeSettlement(attempt,ref);
+    return 'acknowledged';
   }
 
   async acknowledgeSettlement(attempt: string, reservationId: string) {

@@ -185,6 +185,33 @@ spec('N3 actual P1 rules, PostgreSQL and asynchronous presentation', () => {
     } finally { await blocker.query('ROLLBACK'); blocker.release(); await result; }
   });
 
+  it('settles erased captured usage by opaque attempt without a worker or original text',async()=>{
+    const namespace='n3h_dev_'+randomUUID().replaceAll('-','').slice(0,20);
+    await installOfflineSchema(pool,namespace);
+    const repo=new NarrativeN3Repository(pool,{...n3Policy,hardened:true},'plain-text-v2',30000,namespace);
+    const save=await create();
+    const submitted=await execute(createN3TurnHost(pool,runtime.rules,repo).service,
+      {...action(save.saveId,0,text('观察渡船')),actorId:save.state.playerId});
+    const target={save:save.saveId,turn:submitted.idempotencyKey};
+    const job=await repo.reserve(target);
+    if (!job) throw Error('NO_RESERVATION');
+    expect(await repo.start(job,repo.prepare(job))).toBe(true);
+    expect(await repo.invalidate(owner,save.saveId)).toBe(true);
+    let calls=0;
+    const settle=async (usage:{attempt:string})=>{
+      calls++;
+      expect(usage).toEqual({attempt:job.attempt,simulated:false,servedModel:'test-only',inputTokens:23,outputTokens:11});
+      return usage.attempt;
+    };
+    expect(await repo.reconcileErasedUsage(job.attempt,settle)).toBe('unknown');
+    expect(await repo.receive(job,{source:'official-provider',identity:'accepted',servedModel:'test-only',
+      content:'LOCAL_SYNTHETIC_RESPONSE',finish:'stop',raw:{},inputTokens:23,outputTokens:11})).toBe(false);
+    expect(await repo.reconcileErasedUsage(job.attempt,settle)).toBe('acknowledged');
+    expect(await repo.reconcileErasedUsage(job.attempt,settle)).toBe('acknowledged');
+    expect(calls).toBe(1);
+    expect(await repo.read(owner,save.saveId,target.turn)).toBeNull();
+  });
+
   it('serializes receive and erase in both lock orders without resurrecting the archive',async()=>{
     for (const receiveFirst of [true,false]) {
       const save=await create();
@@ -248,8 +275,19 @@ spec('N3 actual P1 rules, PostgreSQL and asynchronous presentation', () => {
     const turn=createN3TurnHost(pool,candidate.rules,repo).service;
     const accept={...action(save.saveId,0,text('对岑九说：请替我留绳')),actorId:save.state.playerId};
     const first=await execute(turn,accept);
+    const justAccepted=await current(save.saveId);
+    const changed={factId:'private-id',holderId:'npc_cenjiu',sourceRef:'private-event',knownAtRevision:1,
+      validFrom:0,validUntil:null,mode:'believes' as const,visibility:'holder' as const,summary:'UNAUTHORIZED_SENTINEL'};
+    const source={before:save,after:justAccepted,receipt:first,requested:true};
+    const wire=(knowledge:typeof changed[])=>makeAuthorRequest(compileScene(source,{...emptyHistory,knowledge},
+      {...n3Policy,hardened:true},0,'plain-text-v2'),'plain-text-v2');
+    expect(wire([changed,{...changed,factId:'another-private-id'}])).toEqual(wire([]));
     expect(first.decision.status==='accepted' && first.decision.events.map(e=>e.type)).toContain('omega.ferry.speech');
     expect(await execute(turn,accept)).toEqual(first);
+    const frozen=(await pool.query('SELECT brief FROM narrative_n3_private.jobs WHERE save_id=$1 AND request_key=$2',
+      [save.saveId,first.idempotencyKey])).rows[0].brief;
+    const frame=JSON.parse(makeAuthorRequest(frozen,'plain-text-v2').data).人物可用见闻;
+    expect(frame).toContainEqual(expect.objectContaining({人物:'npc_cenjiu',框架:'said',内容:'我留到下一趟船。'}));
     const cultivate={...action(save.saveId,1,{kind:'cultivate',payload:{techniqueId:'tech_breath_basic',minutes:2}}),actorId:save.state.playerId};
     const points=[
       ['narrative_n3_private.jobs','INSERT','save_id'],
@@ -303,6 +341,30 @@ spec('N3 actual P1 rules, PostgreSQL and asynchronous presentation', () => {
     expect(experience?.story.items[0]?.text).toBe((await repo.read(owner,target.save,target.turn))?.artifact?.renderedProse);
     expect(JSON.stringify(experience)).not.toMatch(/omegaDynamics|stateDelta|creationRequestHash/);
     expect(await repo.publicExperience(other,save.saveId)).toBeNull();
+    const replay=second.decision.events.reduce(candidate.rules.reduce,justAccepted.state);
+    expect(replay).toEqual((await current(save.saveId)).state);
+    const playerOnly=second.decision.events.filter(e=>!e.type.startsWith('omega.'));
+    const {advanceDynamicsAtTurnEnd}=await import('../../../../../packages/domain/dist/narrative-dynamics.js');
+    const afterPlayer=playerOnly.reduce(candidate.rules.reduce,justAccepted.state);
+    const due=()=>advanceDynamicsAtTurnEnd(cultivate,justAccepted,afterPlayer,playerOnly,{
+      eventIds:second.decision.status==='accepted'?second.decision.events.map(e=>e.id):[],occurredAt:playerOnly[0]!.occurredAt});
+    expect(due()).toEqual(due());
+    expect(()=>advanceDynamicsAtTurnEnd(cultivate,justAccepted,afterPlayer,playerOnly,{
+      eventIds:playerOnly.map(e=>e.id),occurredAt:playerOnly[0]!.occurredAt})).toThrow('OMEGA_EVENT_CAPACITY');
+    const offsite=await service.create(owner,randomUUID(),{memoryMode:'continue'});
+    if (offsite.status!=='created') throw Error(offsite.status);
+    const depart={...action(offsite.save.saveId,0,{kind:'move',payload:{destinationId:'loc_wangqitai'}}),actorId:offsite.save.state.playerId};
+    const moved=await execute(turn,depart);
+    expect(moved.decision.status).toBe('accepted');
+    const away=await current(offsite.save.saveId);
+    expect(away.state.locationId).toBe('loc_wangqitai');
+    if (!(away.state.facts.omegaDynamics as {ropeHolder:string|null}).ropeHolder) {
+      await execute(turn,{...action(away.saveId,away.revision,{kind:'cultivate',payload:{techniqueId:'tech_breath_basic',minutes:20}}),actorId:away.state.playerId});
+    }
+    const unseen=await pool.query("SELECT payload->'playerWitness' AS witness FROM turn_events WHERE save_id=$1 AND event_type='omega.ferry.allocation'",[away.saveId]);
+    expect(unseen.rows).toEqual([{witness:false},{witness:false}]);
+    expect((await repo.publicExperience(owner,away.saveId))!.story.items.every(item=>
+      !JSON.stringify(item).includes('omega_quay_keeper'))).toBe(true);
     expect((await current(save.saveId)).state.facts.omegaDynamics).toMatchObject({ropeHolder:'npc_cenjiu',commitment:{state:'fulfilled'}});
   });
 

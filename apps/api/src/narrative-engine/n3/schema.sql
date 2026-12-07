@@ -152,3 +152,6 @@ CREATE TABLE IF NOT EXISTS narrative_n3_private.wire_manifests (
   PRIMARY KEY(save_id,request_key),
   FOREIGN KEY(save_id,request_key) REFERENCES narrative_n3_private.jobs(save_id,request_key) ON DELETE CASCADE
 );
+
+ALTER TABLE narrative_n3_private.attempt_cost ADD COLUMN IF NOT EXISTS accounting_policy text;
+ALTER TABLE narrative_n3_private.attempt_cost ADD COLUMN IF NOT EXISTS metering_eligible boolean;
