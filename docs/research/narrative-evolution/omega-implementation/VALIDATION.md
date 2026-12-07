@@ -19,3 +19,5 @@ D4 · 独立 Omega 规则版本在 PG17 创建真实存档，P1 玩家正常对�
 D6–D7 · 主仓 API、web typecheck 已通过。PG17 + Edge 在实际认证会话执行留绳对话，必要话语可见，模拟供应商正文发表、刷新保持哈希，匿名读取被拒、删后卷宗为空。映界根据本修订已见讲话生成视觉意图，拒收换会话或下一回合的旧 token。万象生将冻结的原请求发回主仓，缺回执维持 unknown；真实 accepted 后 revision+1，正文 not_requested。没有媒体生成或在线模型调用。脚本见 scripts/narrative-n3/omega-host-smoke.mjs 与 omega-consumer-smoke.mjs。
 
 D6 实际游戏页 · 构建 web 后，通过登录会话进入 /game/:id；同一真实回合的必要答复及已发布原文可见，刷新后原文精确相同。Edge 测试同时经过三个本地仓库，退出码 0。供应商为离线夹具。此项仅覆盖该场景。运行输出在隔离目录 validation/omega-product.log。
+
+D3 渡口承诺 · 新建真实 Omega 存档，修订 1 见证立约、修订 2 分配绳索；按修订回查保留立约与处置的独立事件 ID。不同账号、分支、删除世代均无结果。经 API 取回后删除，旧世代返回 404。API build、定向 PG 用例及跨三仓浏览器用例通过。

@@ -86,6 +86,7 @@ export interface Episode {
 
 export interface Obligation {
   kind: 'K2';
+  resolutionRef?: string;
   id: string;
   sourceRef: string;
   state: 'OPEN' | 'DORMANT' | 'RESOLVED' | 'EXPIRED' | 'INVALIDATED';

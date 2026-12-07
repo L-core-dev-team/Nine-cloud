@@ -38,6 +38,10 @@ try {
   const read=async()=>{const r=await page.request.get(path);assert.equal(r.status(),200);return r.json()};
   const first=await read();
   assert.equal(first.story.items[0].text,body);
+  const promiseUrl=path+'/obligations?branch=root&epoch='+first.scope.deletionEpoch+'&revision=1';
+  const promiseResponse=await page.request.get(promiseUrl);
+  assert.equal(promiseResponse.status(),200);
+  assert.ok((await promiseResponse.json()).items.some(row=>row.id==='omega.ferry.promise' && row.state==='OPEN'));
   assert.doesNotMatch(JSON.stringify(first),/omegaDynamics|stateDelta|creationRequestHash/);
   const stranger=await browser.newContext();
   assert.equal((await stranger.request.get(path)).status(),401);
@@ -64,6 +68,7 @@ try {
   assert.equal((await erasure).status(),204);
   const after=await read();
   assert.deepEqual(after.story.items,[]);
+  assert.equal((await page.request.get(promiseUrl)).status(),404);
   assert.ok(after.scope.deletionEpoch>first.scope.deletionEpoch);
   console.log(JSON.stringify({mode:'offline',rule:first.identity.ruleVersion,publication:first.story.items[0].presentation.publication,
     speechDelivered:true,refresh:true,anonymousDenied:true,erased:true,consumerCheck:Boolean(process.env.OMEGA_CONSUMER_TEST)}));

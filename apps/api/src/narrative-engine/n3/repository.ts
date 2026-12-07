@@ -216,6 +216,28 @@ export class NarrativeN3Repository {
     });
   }
 
+  async visibleObligationsAt(owner:string,saveId:string,branchId:string,epoch:number,revision:number) {
+    if (this.protocol!=='plain-text-v2' || branchId!=='root' || !Number.isSafeInteger(revision) ||
+        revision<0 || !Number.isSafeInteger(epoch) || epoch<0) return null;
+    return this.transaction(async client=>{
+      await client.query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY');
+      const save=await client.query(`SELECT s.rule_version,s.canon_version,s.canon_artifact_hash FROM public.game_saves s
+        JOIN public.auth_accounts a ON a.id=s.owner_id AND a.closed_at IS NULL
+        JOIN ${this.space}.epochs p ON p.save_id=s.id AND p.epoch=$4
+        WHERE s.owner_id=$1 AND s.id=$2 AND s.branch_id=$3 AND s.revision>=$5
+        AND NOT EXISTS (SELECT 1 FROM public.cloud_archive_trash t WHERE t.save_id=s.id)`,[owner,saveId,branchId,epoch,revision]);
+      const scope=save.rows[0];
+      if (!scope || !isOmegaProfile({ruleVersion:scope.rule_version,canonVersion:scope.canon_version}) ||
+          scope.canon_artifact_hash!==await computeCanonRuntimeArtifactHash()) return null;
+      const rows=await client.query<{data:SceneBrief['obligations'][number]}>(`SELECT DISTINCT ON(v.id) v.data
+        FROM ${this.space}.obligation_versions v JOIN ${this.space}.jobs j ON j.save_id=v.save_id AND j.request_key=v.request_key
+        AND j.epoch=v.epoch AND j.policy=$5 AND j.binding->>'visibilityVersion'=$6
+        WHERE v.save_id=$1 AND v.branch_id=$2 AND v.epoch=$3 AND v.revision<=$4 ORDER BY v.id,v.revision DESC`,
+      [saveId,branchId,epoch,revision,this.version,visibilityVersion]);
+      return rows.rows.map(row=>row.data);
+    });
+  }
+
   async publicExperience(owner:string,saveId:string) {
     if (this.protocol!=='plain-text-v2') return null;
     const canonArtifactHash=await computeCanonRuntimeArtifactHash();

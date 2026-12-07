@@ -170,6 +170,16 @@ spec('N3 actual P1 rules, PostgreSQL and asynchronous presentation', () => {
     expect(await execute(turn,accept)).toEqual(first);
     const second=await execute(turn,{...action(save.saveId,1,{kind:'cultivate',payload:{techniqueId:'tech_breath_basic',minutes:2}}),actorId:save.state.playerId});
     if(second.decision.status!=='accepted') throw Error('TURN_REJECTED');
+    const historical=await repo.visibleObligationsAt(owner,save.saveId,'root',0,1);
+    const promise=historical?.find(row=>row.id==='omega.ferry.promise');
+    expect(promise).toMatchObject({state:'OPEN'});
+    expect(promise?.resolutionRef).toBeUndefined();
+    const resolved=(await repo.visibleObligationsAt(owner,save.saveId,'root',0,2))?.find(row=>row.id===promise?.id);
+    expect(resolved).toMatchObject({sourceRef:promise!.sourceRef,state:'RESOLVED'});
+    expect(second.decision.events.some(e=>e.id===resolved?.resolutionRef)).toBe(true);
+    expect(await repo.visibleObligationsAt(other,save.saveId,'root',0,1)).toBeNull();
+    expect(await repo.visibleObligationsAt(owner,save.saveId,'root',1,1)).toBeNull();
+    expect(await repo.visibleObligationsAt(owner,save.saveId,'side',0,1)).toBeNull();
     const allocation=second.decision.events.filter(e=>e.type==='omega.ferry.allocation');
     expect(allocation.map(e=>[e.payload.actor,e.payload.outcome])).toEqual([['npc_cenjiu','awarded'],['omega_quay_keeper','relinquished']]);
     expect(allocation.every(e=>e.beforeRevision===1 && e.afterRevision===2)).toBe(true);

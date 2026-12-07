@@ -10,6 +10,8 @@ import {
   type Obligation, type RenderAnchor, type SceneBrief, type SceneDirection, type StoryOpportunity,
 } from './types.js';
 
+import {isOmegaProfile} from '../../services/omega-profile.js';
+import {ferryContent} from '../../../../../packages/contracts/dist/narrative-dynamics.js';
 import { compileFactBundles } from './context.js';
 
 const pack = new Map<string, Readonly<Record<string, unknown>>>(PROLOGUE_V1_CONTENT_PACK.entries.map(entry => [entry.id, entry.content]));
@@ -161,6 +163,28 @@ export function compileScene(input: TurnInput, history: SceneHistory, policy: Na
         ? { ...view, visibility: 'shared' as const, summary: shared } : view;
     });
   const obligations = [...history.obligations];
+  if (protocol==='plain-text-v2' && isOmegaProfile(after)) {
+    for (const event of receipt.decision.events) {
+      const payload=event.payload;
+      if (payload.playerWitness!==true) continue;
+      const id='omega.ferry.promise';
+      const index=obligations.findIndex(row=>row.id===id);
+      if (event.type==='omega.ferry.speech' && payload.choice==='accept' && index===-1) {
+        obligations.push({kind:'K2',id,sourceRef:event.id,state:'OPEN',actorIds:[ferryContent.ferryman,after.state.playerId],
+          placeId:ferryContent.place,label:'岑九当面对玩家答应留绳到下一趟船。'});
+        continue;
+      }
+      const prior=obligations[index];
+      if (!prior || prior.state!=='OPEN') continue;
+      const waived=event.type==='omega.ferry.speech' && payload.choice==='waive';
+      const allocation=event.type==='omega.ferry.allocation' && payload.actor===ferryContent.ferryman;
+      if (waived || allocation) {
+        obligations[index]={...prior,resolutionRef:event.id,
+          state:waived || payload.outcome==='relinquished'?'INVALIDATED':'RESOLVED',
+          label:waived?'玩家当面免去了留绳之约。':payload.outcome==='awarded'?'玩家见到岑九领到了缆绳。':'玩家见到岑九未能领到缆绳。'};
+      }
+    }
+  }
   const quest = book.quest.questId;
   const completion = receipt.decision.events.find(event => event.type === 'quest.completed');
   const fallbackRef = completion?.id ?? binding.receiptId;
