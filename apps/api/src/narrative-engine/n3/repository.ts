@@ -239,7 +239,7 @@ export class NarrativeN3Repository {
     });
   }
 
-  async publicExperience(owner:string,saveId:string) {
+  async publicExperience(owner:string,saveId:string,throughRevision?:number) {
     if (this.protocol!=='plain-text-v2') return null;
     const canonArtifactHash=await computeCanonRuntimeArtifactHash();
     return this.transaction(async client=>{
@@ -258,8 +258,8 @@ export class NarrativeN3Repository {
         FROM ${this.space}.jobs j JOIN public.turn_requests r ON r.save_id=j.save_id AND r.idempotency_key=j.request_key
         LEFT JOIN ${this.space}.omega_publications p ON p.save_id=j.save_id AND p.request_key=j.request_key AND p.epoch=j.epoch
         WHERE j.save_id=$1 AND j.branch_id=$2 AND j.epoch=$3 AND j.policy=$4 AND j.revision<=$5
-        ORDER BY j.revision DESC LIMIT 20`,[saveId,save.branchId,scope.deletionEpoch,this.version,save.revision]);
-      const items=page.rows.map(row=>{
+        ORDER BY j.revision DESC LIMIT 21`,[saveId,save.branchId,scope.deletionEpoch,this.version,Math.min(save.revision,throughRevision??save.revision)]);
+      const items=page.rows.slice(0,20).map(row=>{
         const receipt=TurnReceiptSchema.parse(row.result);
         if (row.binding.receiptId!==hashData(receipt) || row.binding.canonVersion!==canonArtifactHash ||
             row.binding.rulesVersion!==identity.ruleVersion || row.binding.visibilityVersion!==scope.visibilityPolicyVersion)
@@ -285,7 +285,7 @@ export class NarrativeN3Repository {
             .flatMap(row=>row.receipt?.decision.status==='accepted'?row.receipt.decision.events
               .filter(e=>e.type==='omega.ferry.speech').map(e=>({eventId:e.id,turnId:row.presentation.turnId,
                 receiptDigest:row.presentation.receiptDigest,kind:'ferry-speaker',actorId:'npc_cenjiu'})):[])},
-        story:{items,nextBefore:items.length===20 ? items[19]!.presentation.worldRevision-1 : null}};
+        story:{items,nextBefore:page.rows.length>20 ? items[19]!.presentation.worldRevision-1 : null}};
     });
   }
 

@@ -29,5 +29,12 @@ export async function checkExternalConsumers(first,page,origin,read) {
   assert.equal(next.revision,first.revision+1);
   assert.equal(next.story.items[0].presentation.status,'not_requested');
   assert.equal(next.story.items[0].text,null);
+  const history=await page.request.get(origin+'/api/games/'+next.scope.saveId+'/experience/history?before='+first.revision+'&epoch='+next.scope.deletionEpoch);
+  assert.equal(history.status(),200);
+  const historical=await history.json();
+  assert.equal(historical.revision,next.revision);
+  assert.deepEqual(historical.story.items.map(row=>row.presentation.turnId),[first.story.items[0].presentation.turnId]);
+  assert.equal(historical.story.items[0].text,first.story.items[0].text);
+  assert.equal(historical.story.nextBefore,null);
   assert.equal(visual.acceptsOmegaVisual(plan.token,visual.projectOmegaVisual(next,next.scope,request)),false);
 }

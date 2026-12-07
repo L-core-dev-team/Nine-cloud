@@ -27,6 +27,18 @@ export function mountNarrativeN3(app: Hono, auth: CloudSaveRouteAuth,
       return experience ? c.json(experience) : c.json({code:'NOT_FOUND'},404);
     } catch { return c.json({code:'EXPERIENCE_UNAVAILABLE'},503); }
   });
+  if (repository.publicExperience) app.get('/api/games/:saveId/experience/history',async c=>{
+    const owner=await auth.resolveOwnerId(c.req.raw).catch(()=>null);
+    if (!owner) return c.json({code:'UNAUTHENTICATED'},401);
+    const {before,epoch}=c.req.query();
+    if (!/^\d{1,10}$/.test(before??'') || !/^\d{1,10}$/.test(epoch??'')) return c.json({code:'INVALID_CURSOR'},400);
+    try {
+      const data=await repository.publicExperience!(owner,c.req.param('saveId'),Number(before));
+      c.header('Cache-Control','no-store');
+      if (!data || Number(epoch)!==data.scope.deletionEpoch) return c.json({code:'NOT_FOUND'},404);
+      return c.json({scope:data.scope,revision:data.revision,story:data.story});
+    } catch { return c.json({code:'EXPERIENCE_UNAVAILABLE'},503); }
+  });
   app.get(`${path}/archive`, async c => {
     const owner = await auth.resolveOwnerId(c.req.raw).catch(() => null);
     if (!owner) return c.json({ code: 'UNAUTHENTICATED' }, 401);

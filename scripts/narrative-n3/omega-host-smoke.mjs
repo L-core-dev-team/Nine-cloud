@@ -57,11 +57,35 @@ try {
   assert.match(await article.textContent(),/我留到下一趟船/);
   await product.reload();
   await article.getByText(body,{exact:true}).waitFor();
-  await product.close();
+
   if (process.env.OMEGA_CONSUMER_TEST) {
     const {checkExternalConsumers}=await import('./omega-consumer-smoke.mjs');
     await checkExternalConsumers(first,page,origin,read);
   }
+  if (process.env.OMEGA_HISTORY_TEST) {
+    const count=await product.evaluate(async ({id,revision})=>{
+      let current=revision;
+      while (current<21) {
+        const response=await fetch('/api/games/'+id+'/turns',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({text:'观察渡船',idempotencyKey:crypto.randomUUID(),expectedRevision:current,requestNarrative:false})});
+        const turn=await response.json();
+        if (!response.ok || turn.status!=='accepted' || turn.receipt.resultingRevision!==current+1)
+          throw Error('HISTORY_FIXTURE_TURN '+current+' '+response.status+' '+turn.status);
+        current=turn.receipt.resultingRevision;
+      }
+      return current;
+    },{id,revision:(await read()).revision});
+    assert.equal(count,21);
+    await product.reload();
+    const older=product.getByRole('button',{name:'读取更早回合'});
+    await older.waitFor();
+    assert.equal(await article.count(),0);
+    await older.click();
+    await article.getByText(body,{exact:true}).waitFor();
+    assert.equal(await product.locator('[data-reading-id]').count(),21);
+    assert.equal(await older.count(),0);
+  }
+  await product.close();
   page.once('dialog',dialog=>dialog.accept());
   const erasure=page.waitForResponse(r=>r.request().method()==='DELETE');
   await page.locator('#erase').click();
@@ -71,7 +95,7 @@ try {
   assert.equal((await page.request.get(promiseUrl)).status(),404);
   assert.ok(after.scope.deletionEpoch>first.scope.deletionEpoch);
   console.log(JSON.stringify({mode:'offline',rule:first.identity.ruleVersion,publication:first.story.items[0].presentation.publication,
-    speechDelivered:true,refresh:true,anonymousDenied:true,erased:true,consumerCheck:Boolean(process.env.OMEGA_CONSUMER_TEST)}));
+    history21:Boolean(process.env.OMEGA_HISTORY_TEST),speechDelivered:true,refresh:true,anonymousDenied:true,erased:true,consumerCheck:Boolean(process.env.OMEGA_CONSUMER_TEST)}));
 } finally {
   await browser?.close();
   if (host.exitCode===null && host.connected) {const stopped=once(host,'exit');host.send('stop');await stopped}

@@ -63,6 +63,7 @@ export const FrozenSourceManifestSchema = z.strictObject({schemaVersion:z.litera
 
 
 export const OmegaReadingPageSchema=z.object({revision:z.int().nonnegative(),scope:AuthorityScopeV2Schema,story:z.object({
+  nextBefore:z.int().nonnegative().nullable(),
   items:z.array(z.object({presentation:PresentationEnvelopeV2Schema,text:z.string().nullable(),feedback:z.array(z.string())})).max(20),
 })});
 export type OmegaReadingPage=z.infer<typeof OmegaReadingPageSchema>;
