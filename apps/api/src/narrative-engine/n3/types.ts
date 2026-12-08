@@ -101,6 +101,7 @@ export interface SceneBrief {
   binding: NarrativeTurnBinding;
   viewpoint: 'player';
   playerExpression?: string;
+  actionSummary?: string;
   expression?: {text:string; publicationHash:string; turnId:string; revision:number; sourceChecked:true};
   speechEvidence?: readonly import("../../../../../packages/contracts/dist/narrative-omega.js").SpeechEvidence[];
   factBundles?: readonly import("../../../../../packages/contracts/dist/narrative-omega.js").FactBundle[];

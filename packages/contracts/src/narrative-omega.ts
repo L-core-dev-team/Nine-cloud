@@ -30,8 +30,18 @@ export const SourceRefSchema = z.discriminatedUnion('kind', [
   z.strictObject({kind:z.literal('rule'), ruleVersion:id, implementationHash:digest, constantPath:id}),
   z.strictObject({kind:z.literal('snapshot'), snapshotHash:digest, revision, fieldPath:id}),
 ]);
+const qualifier = z.discriminatedUnion('kind',[
+  z.strictObject({kind:z.literal('unit'),text:id}),
+  z.strictObject({kind:z.literal('frequency'),count:z.int().positive(),per:z.literal('game_day')}),
+  z.strictObject({kind:z.literal('quantity'),minimum:z.number().finite(),maximum:z.number().finite()})
+    .refine(q=>q.minimum<=q.maximum,'invalid quantity interval'),
+  z.strictObject({kind:z.literal('condition'),text:id}),
+  z.strictObject({kind:z.literal('negation'),predicate:id}),
+  z.strictObject({kind:z.literal('applies_to'),subjectId:id}),
+  z.strictObject({kind:z.literal('place'),placeId:id}),
+]);
 const fact = z.strictObject({id, subjectIds:z.array(id).min(1), source:z.array(SourceRefSchema).min(1),
-  qualifiers:z.array(z.strictObject({kind:z.enum(['unit','frequency','condition']),text:id})).optional(),
+  qualifiers:z.array(qualifier).optional(),
   dependsOn:z.array(id), frame:z.enum(['current','historical','observed','belief','said','unknown']),
   eventMinute:revision.nullable(), learnedMinute:revision.nullable(), validFrom:revision.nullable(), validUntil:revision.nullable()});
 export const FactBundleSchema = z.discriminatedUnion('predicate', [
@@ -58,8 +68,14 @@ export const PresentationEnvelopeV2Schema = z.discriminatedUnion('status', [
   envelope.extend({status:z.literal('not_requested'),taskId:z.null(),generationMode:z.literal('none'),publication:z.null()}),
 ]);
 export type PresentationEnvelopeV2 = z.infer<typeof PresentationEnvelopeV2Schema>;
+export const EvidenceSelectionSchema=z.strictObject({
+  requiredFacts:z.array(id), grants:z.array(id), obligations:z.array(id), speechEvents:z.array(id),
+  optional:z.array(z.strictObject({kind:z.enum(['K1','K3','expression','cue']),sourceRef:id,
+    decision:z.enum(['selected','input_limit'])})),
+});
+export type EvidenceSelection=z.infer<typeof EvidenceSelectionSchema>;
 export const FrozenSourceManifestSchema = z.strictObject({schemaVersion:z.literal(2),scope:AuthorityScopeV2Schema,
-  bodyProtocol:BodyProtocolSchema,ownershipVersion:id,memoryVersion:id,policyVersion:id,receiptDigest:digest,
+  selection:EvidenceSelectionSchema.optional(),bodyProtocol:BodyProtocolSchema,ownershipVersion:id,memoryVersion:id,policyVersion:id,receiptDigest:digest,
   sources:z.array(SourceRefSchema).refine(refs => new Set(refs.map(canonicalOmegaValue)).size === refs.length,
     'duplicate source identity'),wireHash:digest});
 

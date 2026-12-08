@@ -22,6 +22,7 @@ export function compileFactBundles(brief: Pick<SceneBrief,'facts'|'binding'|'cha
   const eventSource = (eventId:string) => ({kind:'event' as const,eventId,receiptDigest:binding.receiptId,afterRevision:binding.afterRevision});
   const rows:FactBundle[] = facts.settlementTrace.filter(r => r.materiality !== 'silent' || facts.resources.some(resource => resource.settlementId === r.settlementId)).map(r => ({
     ...current,id:r.settlementId,subjectIds:[r.actorId ?? brief.setting.placeId,...r.targetIds],predicate:'action.result',
+    qualifiers:[{kind:'place',placeId:brief.setting.placeId},...(r.outcome==='refused'?[{kind:'negation' as const,predicate:'request.accepted'}]:[])],
     value:{description:r.authorizedDescription,outcome:r.outcome,volition:r.volition},source:[eventSource(r.eventRef)],
   }));
   const currentEvent = facts.settlementTrace[0];
@@ -31,7 +32,8 @@ export function compileFactBundles(brief: Pick<SceneBrief,'facts'|'binding'|'cha
     const settlement = facts.settlementTrace.find(r => r.settlementId === resource.settlementId);
     if (!settlement) throw Error('MISSING_RESOURCE_EVENT');
     rows.push({...current,id:resource.settlementId+':'+resource.resourceId,subjectIds:[resource.holderId],
-      predicate:'resource.change',value:{holderId:resource.holderId,resourceId:resource.resourceId,unit:resource.unit,
+      predicate:'resource.change',qualifiers:[{kind:'applies_to',subjectId:resource.holderId},{kind:'unit',text:resource.unit},
+        {kind:'quantity',minimum:resource.delta,maximum:resource.delta}],value:{holderId:resource.holderId,resourceId:resource.resourceId,unit:resource.unit,
         before:resource.before,after:resource.after,delta:resource.delta},source:[eventSource(settlement.eventRef)],
       dependsOn:[settlement.settlementId]});
   }
@@ -39,7 +41,7 @@ export function compileFactBundles(brief: Pick<SceneBrief,'facts'|'binding'|'cha
     if (person.actorId !== 'npc_cenjiu') continue;
     if (!wageSource) throw Error('UNREGISTERED_COMPENSATION_TERMS');
     rows.push({...current,id:'cenjiu.compensation',subjectIds:[person.actorId],predicate:'work.compensation',
-      qualifiers:[{kind:'frequency',text:'一天一趟'},{kind:'condition',text:'工钱按趟算'}],
+      qualifiers:[{kind:'frequency',count:1,per:'game_day'},{kind:'condition',text:'工钱按趟算'}],
       value:{unit:'trip',dailyTrips:1,condition:'按趟算'},source:[wageSource]});
   }
   return rows.map(row => FactBundleSchema.parse(row));
@@ -68,25 +70,29 @@ export function compileAuthorView(brief:SceneBrief) {
   if (!bundles) throw Error('OMEGA_FACTS_UNAVAILABLE');
   const selected = meaningClosure(bundles,bundles.map(row=>row.id));
   const clock = gameClock(brief.setting.gameMinute);
+  const grants=brief.knowledge.filter(view=>view.visibility==='shared' && view.summary);
+  const obligations=brief.obligations.filter(row=>row.state==='OPEN' && (!row.placeId || row.placeId===brief.setting.placeId));
+  const required={requiredFacts:selected.map(row=>row.id),grants:grants.map(view=>view.factId),
+    obligations:obligations.map(row=>row.sourceRef),speechEvents:[...new Set((brief.speechEvidence??[]).flatMap(s=>
+      s.source.kind==='event'?[s.source.eventId]:[]))]};
   const mandatory = {
-    当前行动:brief.playerExpression,当轮变化:selected.filter(row=>row.predicate==='action.result').map(row=>row.value),
+    当前行动:brief.playerExpression??brief.actionSummary,当轮变化:selected.filter(row=>row.predicate==='action.result').map(row=>row.value),
     时间:clock.localTime,地点:brief.setting.placeLabel,当场所见:brief.visibleRuleEvent?.text,
     在场人物:brief.characters.map(row=>({姓名:row.name,身份:row.stableCharacterRefs,此刻的关切:row.currentGoalRefs})),
     规则变化:selected.filter(row=>row.predicate==='resource.change').map(row=>row.value),
-    人物可用见闻:brief.knowledge.filter(view=>view.visibility==='shared' && view.summary).map(view=>({
+    人物可用见闻:grants.map(view=>({
       人物:view.holderId,框架:view.usageFrame??view.mode,内容:view.summary,获知修订:view.knownAtRevision,来源事件:view.sourceRef,后续可见修订:view.supersededAtRevision,
     })),
-    待履行:brief.obligations.filter(row=>row.state==='OPEN' && (!row.placeId || row.placeId===brief.setting.placeId)).map(row=>row.label),
+    待履行:obligations.map(row=>row.label),
     本回合当面听到:(brief.speechEvidence??[]).filter(s=>s.kind==='committed').map(s=>({人物:s.speakerId,原话:s.text,框架:s.epistemicFrame})),
     可以采用的人物说法:(brief.speechEvidence??[]).filter(s=>s.kind==='eligible').map(s=>({人物:s.speakerId,可选说法:s.text})),
   };
-  const optional:unknown[] = [];
+  const optional:{kind:'K1'|'K3'|'expression'|'cue';sourceRef:string;value:unknown}[]=[];
   for (const ep of brief.continuity) {
-    if (ep.kind==='K1') optional.push({玩家先前经历:ep.text,当时:gameClock(ep.gameMinute).localTime,游戏分钟:ep.gameMinute});
-    else if (ep.authorizedEcho) optional.push({往日表达:ep.authorizedEcho.quote,说话人:ep.authorizedEcho.actor});
+    if (ep.kind==='K1') optional.push({kind:'K1',sourceRef:ep.sourceRef,value:{玩家先前经历:ep.text,当时:gameClock(ep.gameMinute).localTime,游戏分钟:ep.gameMinute}});
+    else if (ep.authorizedEcho) optional.push({kind:'K3',sourceRef:ep.sourceRef,value:{往日表达:ep.authorizedEcho.quote,说话人:ep.authorizedEcho.actor}});
   }
-  if (brief.expression) optional.push({上回合发表的表达:brief.expression.text,用途:'仅延续笔调或意象'});
-  if (brief.direction?.craftCue) optional.push({可取写法:brief.direction.craftCue});
-  return {mandatory,optional};
+  if (brief.expression) optional.push({kind:'expression',sourceRef:brief.expression.publicationHash,value:{上回合发表的表达:brief.expression.text,用途:'仅延续笔调或意象'}});
+  if (brief.direction?.craftCue) optional.push({kind:'cue',sourceRef:brief.binding.receiptId,value:{可取写法:brief.direction.craftCue}});
+  return {mandatory,optional,required};
 }
-

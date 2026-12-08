@@ -312,6 +312,8 @@ spec('N3 actual P1 rules, PostgreSQL and asynchronous presentation', () => {
       [save.saveId,first.idempotencyKey])).rows[0].brief;
     expect(frozen.speechEvidence).toContainEqual(expect.objectContaining({kind:"committed",epistemicFrame:"promised",text:"我留到下一趟船。"}));
     for(const speech of frozen.speechEvidence.filter((s:{kind:string})=>s.kind==="eligible")) expect(frozen.feedback).not.toContain(speech.text);
+    const constrained={...frozen,promptBudget:{inputTokenUpper:32,outputTokenLimit:2048}};
+    expect(()=>makeAuthorRequest(constrained,'plain-text-v2')).toThrow('MANDATORY_INPUT_LIMIT');
     const frame=JSON.parse(makeAuthorRequest(frozen,'plain-text-v2').data).人物可用见闻;
     expect(frame).toContainEqual(expect.objectContaining({人物:'npc_cenjiu',框架:'said',内容:'我留到下一趟船。'}));
     const cultivate={...action(save.saveId,1,{kind:'cultivate',payload:{techniqueId:'tech_breath_basic',minutes:2}}),actorId:save.state.playerId};
@@ -353,6 +355,12 @@ spec('N3 actual P1 rules, PostgreSQL and asynchronous presentation', () => {
         jsonb_build_object('kind','K1','sourceRef','offline-page-'||n,'revision',2,'gameMinute',600,'actorIds','[]'::jsonb,'placeId','loc_luhuadu','text','隔离分页夹具','subject','still')
       FROM generate_series(1,300) n`,[save.saveId,second.idempotencyKey]);
     expect((await repo.visibleObligationsAt(owner,save.saveId,'root',0,1))?.find(row=>row.id==='omega.ferry.promise')?.state).toBe('OPEN');
+    const client=await pool.connect();
+    try {
+      const h=await repo['history'](client,{...frozen.binding,beforeRevision:1,afterRevision:2},'loc_luhuadu',['npc_cenjiu']);
+      expect(h.episodes.length).toBeGreaterThan(0);
+      expect(h.episodes.every(ep=>ep.revision===1 && !ep.sourceRef.startsWith('offline-page-'))).toBe(true);
+    } finally {client.release()}
     const past=await repo.visibleMemoryAt(owner,save.saveId,'root',0,1);
     const present=await repo.visibleMemoryAt(owner,save.saveId,'root',0,2);
     expect(past?.knowledge).toHaveLength(1);

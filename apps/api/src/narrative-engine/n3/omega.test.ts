@@ -1,8 +1,8 @@
 import { httpExchange } from './transport.js';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { gameClock, meaningClosure } from './context.js';
 import { parseDraft, renderDraft, type AuthorRequest } from './draft.js';
-import { makeWireRequest } from './provider-wire.js';
+import { makeWireRequest, wireDraftProvider } from './provider-wire.js';
 it('preserves authored text, distinguishes marker leakage, keeps the v1 reader',()=>{
   const wire={raw:{},finish:'stop' as const,content:'  一句。\r\n一句。\n'};
   expect(renderDraft(parseDraft(wire,'plain-text-v2'),[],'plain-text-v2').prose).toBe(wire.content);
@@ -35,4 +35,24 @@ it('retains bounded original bytes and rejects invalid UTF-8 without substitutin
   const limited=await exchange(new Uint8Array(4*1024*1024+1))({},new AbortController().signal);
   expect(limited.trace.problem).toBe('RESPONSE_SIZE_LIMIT');
   expect(limited.capture).toMatchObject({complete:false,receivedBytes:4194305,prefixBytes:4194304});
+});
+
+it('redacts a reflected synthetic credential and retains usage on model identity drift',async()=>{
+  const profile={kind:'chat',format:'plain-text-v2',servedModels:['fixture'],requestedModel:'fixture',temperature:1} as const;
+  const fixture='offline-reflection-sentinel';
+  const fake=vi.fn(async()=>new Response(JSON.stringify({x:fixture}),{headers:{'x-request-id':fixture}}));
+  vi.stubGlobal('fetch',fake);
+  try {
+    const result=await httpExchange(profile,{kind:'official',credential:()=>fixture})({},new AbortController().signal);
+    expect(fake).toHaveBeenCalledTimes(1);
+    expect(result.trace.problem).toBe('CREDENTIAL_REFLECTION');
+    expect(result.capture).toMatchObject({redacted:true,prefixBytes:0,prefixBase64:null});
+    expect(JSON.stringify(result)).not.toContain(fixture);
+  } finally {vi.unstubAllGlobals()}
+  const provider=wireDraftProvider(profile,async()=>({model:'other',usage:{prompt_tokens:27,completion_tokens:3},
+    choices:[{message:{content:'测试原稿'},finish_reason:'stop'}]}));
+  const response=await provider({protocol:'plain-text-v2',system:'作品',data:'{}',maxOutputTokens:20,
+    budget:{inputBound:700,method:'utf8-bytes-plus-512-v1',omittedOptional:0}},new AbortController().signal);
+  expect(response).toMatchObject({servedModel:'other',inputTokens:27,outputTokens:3});
+  expect(()=>parseDraft(response,'plain-text-v2')).toThrow('IDENTITY_MISMATCH');
 });

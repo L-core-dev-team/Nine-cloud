@@ -215,6 +215,10 @@ export class NarrativeN3Repository {
     if (original.size!==manifest.data.sources.length || manifest.data.sources.some(ref=>!original.has(canonicalOmegaValue(ref)) ||
         (ref.kind==='event' ? ref.receiptDigest!==prior.binding.receiptId || ref.afterRevision!==prior.binding.afterRevision ||
           !previous.event_ids.includes(ref.eventId) : ref.kind!=='content' || !content.has(canonicalOmegaValue(ref))))) return;
+    const selection=manifest.data.selection;
+    if ((!selection && prior.continuity.length) || selection?.optional.some(row=>row.decision==='selected' &&
+        (row.kind==='K3' || row.kind==='expression' ||
+          (row.kind==='K1' && !current.continuity.some(ep=>ep.kind==='K1' && ep.sourceRef===row.sourceRef))))) return;
     // A passage involving a former personal grant or obligation needs re-authorization outside this narrow profile.
     if (prior.knowledge.some(view=>view.visibility==='shared' && view.summary) || prior.obligations.length || prior.expression ||
         prior.factBundles.some(row=>row.source.some(ref=>ref.kind!=='event' && ref.kind!=='content'))) return;
@@ -473,7 +477,8 @@ export class NarrativeN3Repository {
           visibilityPolicyVersion:b.visibilityVersion});
         const sources=job.brief.factBundles?.flatMap(row=>row.source);
         if (!sources) throw new DraftError('OMEGA_FACTS_UNAVAILABLE');
-        const manifest=FrozenSourceManifestSchema.parse({schemaVersion:2,scope,bodyProtocol:this.protocol,
+        if (!request.selection) throw new DraftError('OMEGA_SELECTION_REQUIRED');
+        const manifest=FrozenSourceManifestSchema.parse({schemaVersion:2,scope,bodyProtocol:this.protocol,selection:request.selection,
           ownershipVersion:'omega-writer-v1',memoryVersion:'omega-memory-v1',policyVersion:this.version,
           receiptDigest:b.receiptId,sources:[...new Map(sources.map(ref=>[canonicalOmegaValue(ref),ref])).values()],
           wireHash:hashText(wire)});

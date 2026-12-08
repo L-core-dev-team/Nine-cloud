@@ -11,6 +11,7 @@ export interface AuthorRequest {
   system: string;
   data: string;
   maxOutputTokens: number;
+  selection?: import('../../../../../packages/contracts/dist/narrative-omega.js').EvidenceSelection;
   budget: { inputBound: number; method: 'utf8-bytes-plus-512-v1'; omittedOptional: number };
 }
 export interface ProviderEvidence {
@@ -48,16 +49,19 @@ export function anchorToken(anchor: RenderAnchor): string {
 export function makeAuthorRequest(brief: SceneBrief, protocol: DraftProtocol, encodeWire:WireEncoder=encodeFixture): AuthorRequest {
   if (protocol === 'plain-text-v2') {
     const system = '写本次行动发生时玩家所能体验的一段中文正文。人物依其见闻与利益说话。往事保留当时的视角。由玩家决定下一步。只返回作品。';
-    const {mandatory,optional} = compileAuthorView(brief);
+    const {mandatory,optional,required} = compileAuthorView(brief);
+    const selection:NonNullable<AuthorRequest['selection']>={...required,optional:[]};
     const chosen:unknown[] = [];
     const encode = () => JSON.stringify({...mandatory,...(chosen.length ? {补充:chosen} : {})});
     const bound = () => Buffer.byteLength(encodeWire({protocol,system,data:encode(),maxOutputTokens:brief.promptBudget.outputTokenLimit}))+512;
     if (bound()>brief.promptBudget.inputTokenUpper) throw new DraftError('MANDATORY_INPUT_LIMIT');
     for (const row of optional) {
-      chosen.push(row);
-      if (bound()>brief.promptBudget.inputTokenUpper) chosen.pop();
+      chosen.push(row.value);
+      const fits=bound()<=brief.promptBudget.inputTokenUpper;
+      if (!fits) chosen.pop();
+      selection.optional.push({kind:row.kind,sourceRef:row.sourceRef,decision:fits?'selected':'input_limit'});
     }
-    return {protocol,system,data:encode(),maxOutputTokens:brief.promptBudget.outputTokenLimit,
+    return {protocol,system,selection,data:encode(),maxOutputTokens:brief.promptBudget.outputTokenLimit,
       budget:{method:'utf8-bytes-plus-512-v1',inputBound:bound(),omittedOptional:optional.length-chosen.length}};
   }
   const hardened = brief.binding.narrativePolicyVersion.startsWith('n3-h-');

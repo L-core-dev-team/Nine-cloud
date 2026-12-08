@@ -17,7 +17,7 @@ import { compileFactBundles } from './context.js';
 
 const pack = new Map<string, Readonly<Record<string, unknown>>>(PROLOGUE_V1_CONTENT_PACK.entries.map(entry => [entry.id, entry.content]));
 
-export type TurnInput = { before: SaveEnvelope; after: SaveEnvelope; receipt: TurnReceipt; requested: boolean; playerExpression?: string; watch?: import('./watch-rule.js').WatchObservation };
+export type TurnInput = { before: SaveEnvelope; after: SaveEnvelope; receipt: TurnReceipt; requested: boolean; playerExpression?: string; structuredAction?: string; watch?: import('./watch-rule.js').WatchObservation };
 export type SceneHistory = { episodes: readonly Episode[]; knowledge: readonly KnowledgeView[]; obligations: readonly Obligation[] };
 export const emptyHistory: SceneHistory = Object.freeze({ episodes: [], knowledge: [], obligations: [] });
 
@@ -253,6 +253,12 @@ export function compileScene(input: TurnInput, history: SceneHistory, policy: Na
     });
   }
 
+  const keeperSeen = protocol==='plain-text-v2' && receipt.decision.events.some(event=>
+    event.type==='omega.ferry.allocation' && event.payload.playerWitness===true && event.payload.actor===ferryContent.keeper);
+  if (keeperSeen && policy.characters) characters.push({
+    actorId:ferryContent.keeper,name:'管缆人',stableCharacterRefs:['渡口管缆人'],currentGoalRefs:['参加本次备用缆绳分配'],
+    tensionRefs:[],relationshipRefs:[],knowledgeRefs:[],availableActionRefs:[],commitments:[],voiceCue:'',
+  });
   const bell = input.watch && policy.hardened ? '渡口的值渡记时人按时鸣铃。' : undefined;
   const feedback = [...(bell ? [bell] : []), ...projected.settlements.map(row => row.authorizedDescription).filter(Boolean), ...accountFeedback,
     ...(hints.playerConditionLines ?? []), ...(protocol === 'plain-text-v2' ? [] : anchors.filter(anchor => anchor.allowedFrame === 'authorized_utterance').map(anchor => anchor.renderedText))];
@@ -264,7 +270,7 @@ export function compileScene(input: TurnInput, history: SceneHistory, policy: Na
   const disposition = absent ? 'withhold' : !input.requested || repeated ? 'none' : 'generate';
   const facts = { settlementTrace: projected.settlements, resources: projected.resources, gameMinute: setting.gameMinute,
     location: { before: before.state.locationId, after: after.state.locationId } };
-  const visibleActors = policy.hardened ? [...new Set([...actors, ...activeTargets.map(target => target.targetId)])] : actors;
+  const visibleActors = policy.hardened ? [...new Set([...actors, ...(keeperSeen?[ferryContent.keeper]:[]), ...activeTargets.map(target => target.targetId)])] : actors;
   const relevant = policy.hardened ? history.episodes.filter(ep => {
     if (ep.kind === 'K3') return false; // Older excerpts have no authority or verified speaker binding.
     return ep.placeId === setting.placeId || ep.actorIds.some(actor => visibleActors.includes(actor)) ||
@@ -284,16 +290,16 @@ export function compileScene(input: TurnInput, history: SceneHistory, policy: Na
   }
   const scope = { worldId: 'world_jiuxiao', sceneId: setting.placeId, narrativeTaskId: binding.turnId };
   const visual = { schemaVersion: 1 as const, integration: 'NOT_INTEGRATED' as const, binding, scope,
-    placeId: setting.placeId, visibleActorIds: [...actors, ...activeTargets.map(target => target.targetId)],
+    placeId: setting.placeId, visibleActorIds: [...actors, ...(keeperSeen?[ferryContent.keeper]:[]), ...activeTargets.map(target => target.targetId)],
     visibleAnchors: bell ? [...setting.visibleAnchors,bell] : setting.visibleAnchors, actionResults: projected.settlements.filter(row => row.kind !== "UNMAPPED" && row.materiality !== "silent").map(row => row.kind + ":" + row.outcome),
     gameMinute: setting.gameMinute, validThroughRevision: binding.afterRevision };
   return {
-    ...(protocol === 'plain-text-v2' ? { speechEvidence, factBundles: compileFactBundles({facts,binding,characters,setting}) } : {}),
+    ...(protocol === 'plain-text-v2' ? { ...(input.structuredAction ? {actionSummary:input.structuredAction} : {}), speechEvidence, factBundles: compileFactBundles({facts,binding,characters,setting}) } : {}),
     binding, viewpoint: 'player', setting, facts, characters, visibleActorIds: visibleActors, knowledge,
     ...(policy.hardened ? { baseHistory } : {}),
     ...(bell && input.watch ? { visibleRuleEvent: { text: bell, sourceRef: input.watch.sourceRef } } : {}),
     ...(policy.hardened && input.playerExpression ? { playerExpression: input.playerExpression } : {}),
-    obligations, opportunities, continuity, anchors, direction: policy.director && (protocol !== 'plain-text-v2' || functions.some(kind => kind === 'relation' || kind === 'cultivation')) ? directScene({
+    obligations, opportunities, continuity, anchors, direction: policy.director && (protocol !== 'plain-text-v2' || (functions.includes('cultivation') || projected.settlements.some(row=>row.outcome==='refused') || speechEvidence.some(row=>row.kind==='committed'))) ? directScene({
       setting, facts, characters, continuity, turnFunctions: functions,
     }, policy.hardened) : null,
     promptBudget, feedback, disposition, visual, turnFunctions: functions,
