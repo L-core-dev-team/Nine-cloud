@@ -1,6 +1,18 @@
 import {useEffect,useRef,useState} from 'react';
 import type {SaveEnvelope} from '@jiuxiao/contracts';
 import {OmegaReadingPageSchema as pageSchema,type OmegaReadingPage as Page} from '../../../../packages/contracts/dist/narrative-omega.js';
+import {CloudHttpError} from '../cloud-sync';
+
+function matchesSave(page:Page,save:SaveEnvelope):boolean {
+  const {scope}=page;
+  return save.schemaVersion===3 && page.revision===save.revision && scope.saveId===save.saveId &&
+    scope.branchId===save.branchId && scope.ruleVersion===save.ruleVersion && scope.canonVersion===save.canonVersion &&
+    scope.canonArtifactHash===save.canonArtifactHash;
+}
+function transientReadFailure(error:unknown):boolean {
+  if(error instanceof CloudHttpError) return [408,425,429].includes(error.status) || error.status>=500;
+  return error instanceof TypeError || error instanceof DOMException && error.name==='TimeoutError';
+}
 
 function mergeReadingPage(prior:Page|null, next:Page):Page {
   if (!prior || prior.scope.saveId!==next.scope.saveId) return next;
@@ -48,7 +60,7 @@ function VisibleProse({item,read}:{item:Page['story']['items'][number];read:Read
 
 export function OmegaReading({save,read}:{save:SaveEnvelope;read:ReadExperience}) {
   const [page,setPage]=useState<Page|null>(null);
-  const [error,setError]=useState(false);
+  const [error,setError]=useState<'retrying'|'unavailable'|null>(null);
   const [history,setHistory]=useState<{key:string;items:Page['story']['items'];cursor:number|null}|null>(null);
   const [historyError,setHistoryError]=useState(false);
   const [loading,setLoading]=useState(false);
@@ -92,31 +104,42 @@ export function OmegaReading({save,read}:{save:SaveEnvelope;read:ReadExperience}
   useEffect(()=>{
     let active=true;
     let timer:ReturnType<typeof setTimeout>|undefined;
+    let retryDelay=1000;
     async function refresh(){
       try {
         const data=pageSchema.parse(await read('/api/games/'+encodeURIComponent(save.saveId)+'/experience'));
         const {scope}=data;
-        if(save.schemaVersion!==3 || data.revision!==save.revision || scope.saveId!==save.saveId ||
-          scope.branchId!==save.branchId || scope.canonArtifactHash!==save.canonArtifactHash || scope.ruleVersion!==save.ruleVersion ||
-          scope.canonVersion!==save.canonVersion) throw Error('SCOPE_CHANGED');
+        if(!matchesSave(data,save)) throw Error('SCOPE_CHANGED');
         for(const {presentation:p,text} of data.story.items) {
           if(Object.entries(scope).some(([key,value])=>p.scope[key as keyof typeof scope]!==value) ||
             p.worldRevision>data.revision || (p.status==='published')!==(text!==null)) throw Error('INVALID_PUBLICATION');
         }
         if(!active) return;
-        setError(false);
+        setError(null);
         setPage(previous=>mergeReadingPage(previous,data));
+        retryDelay=1000;
         timer=setTimeout(()=>void refresh(),data.story.items.some(i=>i.presentation.status==='pending')?350:5000);
-      } catch {
-        if(active){setPage(null);setError(true);}
+      } catch(error) {
+        if(!active) return;
+        if(transientReadFailure(error)) {
+          // Only retry reads. Already authorized prose stays within the current save fence.
+          setError('retrying');
+          timer=setTimeout(()=>void refresh(),retryDelay);
+          retryDelay=Math.min(retryDelay*2,15000);
+        } else {
+          // Authorization, session, scope and contract failures must discard cached prose.
+          setPage(null);setHistory(null);setError('unavailable');
+        }
       }
     }
     void refresh();
     return ()=>{active=false;clearTimeout(timer)};
   },[save,read]);
-  if(error) return <p role="status">本次卷宗暂时无法读取。</p>;
-  if(!page || save.saveId!==page.scope.saveId || page.revision!==save.revision) return null;
+  if(error==='unavailable') return <p role="status">本次卷宗暂时无法读取。</p>;
+  const retryNotice=error==='retrying' ? <p role="status">卷宗暂时无法更新，正在重试。</p> : null;
+  if(!page || !matchesSave(page,save)) return retryNotice;
   return <>
+    {retryNotice}
     {cursor!=null && <button type="button" disabled={loading} onClick={()=>void loadOlder()}>读取更早回合</button>}
     {historyError && <p role="status">更早的回合暂时无法读取。</p>}
     {progressError && <p role="status">阅读进度暂未保存。</p>}

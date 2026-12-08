@@ -27,7 +27,9 @@ async function stopHost(){
 }
 try {
   await startHost('normal');
-  browser=await chromium.launch({headless:true,channel:'msedge'});
+  browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_BROWSER_EXECUTABLE
+    ? {executablePath:process.env.PLAYWRIGHT_BROWSER_EXECUTABLE}
+    : process.platform==='win32'?{channel:'msedge'}:{})});
   const context=await browser.newContext();
   const page=await context.newPage();
   await page.goto(origin);
@@ -86,6 +88,17 @@ try {
   await product.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
   assert.equal(await article.getByText(body,{exact:true}).count(),1);
   await product.unroute(routeUrl);
+  // A temporary read failure must retain already authorized prose and resume polling.
+  const outage=product.waitForResponse(r=>r.url().endsWith('/experience') && r.status()===503);
+  await product.route(routeUrl,route=>route.fulfill({status:503,json:{code:'ENV_UNAVAILABLE'}}));
+  await outage;
+  await product.getByText('卷宗暂时无法更新，正在重试。',{exact:true}).waitFor();
+  assert.equal(await article.getByText(body,{exact:true}).count(),1);
+  const resumed=product.waitForResponse(r=>r.url().endsWith('/experience') && r.status()===200);
+  await product.unroute(routeUrl);
+  await resumed;
+  await product.getByText('卷宗暂时无法更新，正在重试。',{exact:true}).waitFor({state:'hidden'});
+  assert.equal(await article.getByText(body,{exact:true}).count(),1);
   if (process.env.OMEGA_CONSUMER_TEST) {
     const {checkExternalConsumers}=await import('./omega-consumer-smoke.mjs');
     await checkExternalConsumers(first,page,origin,read);
