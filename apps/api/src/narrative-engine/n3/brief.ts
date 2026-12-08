@@ -218,10 +218,13 @@ export function compileScene(input: TurnInput, history: SceneHistory, policy: Na
     if (existing < 0) obligations.push(obligation);
     else obligations[existing] = obligation;
   }
-  const actions = approvedPlayerActions(isOmegaProfile(after) ? after : { ...after, state: { ...after.state, facts: newFacts } });
+  const claimable=obligations.filter(row=>row.state==='OPEN' && row.id===quest);
+  // The hardened author view can suggest only a currently claimable reward. The game action menu is independent.
+  const needsActions=policy.opportunities && (!policy.hardened || claimable.length>0);
+  const actions=needsActions ? approvedPlayerActions(isOmegaProfile(after) ? after : {...after,state:{...after.state,facts:newFacts}}) : [];
   const opportunities: StoryOpportunity[] = [];
   if (policy.hardened && policy.opportunities) {
-    for (const debt of obligations.filter(row => row.state === 'OPEN' && row.id === quest)) {
+    for (const debt of claimable) {
       const claim = actions.find(action => action.kind === 'quest');
       if (claim) opportunities.push({ id: debt.id, sourceRefs: [debt.sourceRef], preconditionsRef: 'p1-quest-reward',
         eligibleActorIds: debt.actorIds, earliestGameMinute: setting.gameMinute, expiryGameMinute: null,

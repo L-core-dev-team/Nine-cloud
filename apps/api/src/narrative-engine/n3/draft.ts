@@ -53,16 +53,21 @@ export function makeAuthorRequest(brief: SceneBrief, protocol: DraftProtocol, en
     const selection:NonNullable<AuthorRequest['selection']>={...required,optional:[]};
     const chosen:unknown[] = [];
     const encode = () => JSON.stringify({...mandatory,...(chosen.length ? {补充:chosen} : {})});
-    const bound = () => Buffer.byteLength(encodeWire({protocol,system,data:encode(),maxOutputTokens:brief.promptBudget.outputTokenLimit}))+512;
-    if (bound()>brief.promptBudget.inputTokenUpper) throw new DraftError('MANDATORY_INPUT_LIMIT');
+    const measure=(data:string)=>Buffer.byteLength(encodeWire({protocol,system,data,maxOutputTokens:brief.promptBudget.outputTokenLimit}))+512;
+    let data=encode();
+    let inputBound=measure(data);
+    if (inputBound>brief.promptBudget.inputTokenUpper) throw new DraftError('MANDATORY_INPUT_LIMIT');
     for (const row of optional) {
       chosen.push(row.value);
-      const fits=bound()<=brief.promptBudget.inputTokenUpper;
-      if (!fits) chosen.pop();
+      const candidate=encode();
+      const bytes=measure(candidate);
+      const fits=bytes<=brief.promptBudget.inputTokenUpper;
+      if (fits) {data=candidate;inputBound=bytes}
+      else chosen.pop();
       selection.optional.push({kind:row.kind,sourceRef:row.sourceRef,decision:fits?'selected':'input_limit'});
     }
-    return {protocol,system,selection,data:encode(),maxOutputTokens:brief.promptBudget.outputTokenLimit,
-      budget:{method:'utf8-bytes-plus-512-v1',inputBound:bound(),omittedOptional:optional.length-chosen.length}};
+    return {protocol,system,selection,data,maxOutputTokens:brief.promptBudget.outputTokenLimit,
+      budget:{method:'utf8-bytes-plus-512-v1',inputBound,omittedOptional:optional.length-chosen.length}};
   }
   const hardened = brief.binding.narrativePolicyVersion.startsWith('n3-h-');
   const literarySystem = '写一段中文互动叙事。写出这次行动带来的变化，把下一步选择留给玩家。'
