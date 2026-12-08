@@ -21,8 +21,23 @@ export function template(packet) {
     }))}))};
 }
 
-export function verifyRevision(original, prior, revision, answer) {
-  assert.equal(verifyVerdict(original,prior),'HOLD');
+function firstReview(original,answer) {
+  return {original,first:answer,answer,material:original,rows:answer.rows,depth:0,decision:verifyVerdict(original,answer)};
+}
+
+// Original standalone check for the first supplement. Later rounds replay the journal.
+export function verifyRevision(original,prior,revision,answer) {
+  return applyRevision(firstReview(original,prior),revision,answer).decision;
+}
+
+function applyRevision(state, revision, answer) {
+  assert.ok(!state.finalReview,'FINAL_RECHECK_ALREADY_RECORDED');
+  const {original,material:previousMaterial,answer:prior}=state;
+  assert.equal(state.decision,'HOLD','PARENT_NOT_HELD');
+  if(state.depth) {
+    assert.equal(revision.parent.previousPacket,prior.packetSha256,'PREVIOUS_PACKET_DRIFT');
+    assert.equal(revision.parent.fullClaims,digest(state.rows),'FULL_CLAIMS_DRIFT');
+  }
   assert.equal(revision.parent.packet,digest(original),'PARENT_PACKET_DRIFT');
   assert.equal(revision.parent.answerNormalized,digest(prior),'PARENT_ANSWER_DRIFT');
   assert.equal(answer.packetSha256,digest(revision),'REVISION_PACKET_DRIFT');
@@ -33,20 +48,25 @@ export function verifyRevision(original, prior, revision, answer) {
   sameIds(revision.samples,original.samples);
   sameIds(answer.rows,original.samples);
   const merged=[], samples=[];
-  for (const old of original.samples) {
+  for (const old of previousMaterial.samples) {
     const s=revision.samples.find(x=>x.id===old.id);
     for(const k of ['inner','delivered','necessaryInformation','state']) assert.deepEqual(s[k],old[k],'SAMPLE_DRIFT');
-    const claims=prior.rows.find(x=>x.id===s.id).claims;
+    assert.deepEqual(s.sources,old.sources,'INHERITED_SOURCE_DRIFT');
+    const claims=state.rows.find(x=>x.id===s.id).claims;
+    if(s.priorClaims || state.depth) assert.deepEqual(s.priorClaims,claims,'INHERITED_CLAIMS_DRIFT');
+    const baseline=state.first.rows.find(x=>x.id===s.id).claims;
+    const identities=baseline.map(c=>claimId(s.id,c));
     const pending=claims.filter(c=>c.important && c.verdict==='UNRESOLVED');
-    const expected=pending.map(c=>claimId(s.id,c)).sort();
+    const expected=claims.flatMap((c,i)=>pending.includes(c)?[identities[i]]:[]).sort();
     const returned=answer.rows.find(x=>x.id===s.id).claims;
     for(const list of [s.issues,returned]) assert.deepEqual(list.map(x=>x.claimId).sort(),expected,'ORIGINAL_CLAIM_COVERAGE');
-    const sources=[...old.sources,...s.evidence.map(e=>({id:e.id,kind:e.kind,quote:e.quote}))];
+    const sources=[...old.sources,...s.evidence];
     assert.equal(new Set(sources.map(x=>x.id)).size,sources.length);
-    const resolved=claims.map(c=>{
+    const resolved=claims.map((c,i)=>{
       if(!pending.includes(c)) return c;
-      const id=claimId(s.id,c), issue=s.issues.find(x=>x.claimId===id), next=returned.find(x=>x.claimId===id);
+      const id=identities[i], issue=s.issues.find(x=>x.claimId===id), next=returned.find(x=>x.claimId===id);
       assert.deepEqual(issue.original,c);
+      if(state.depth) assert.deepEqual(issue.initial,baseline[i],'INITIAL_CLAIM_DRIFT');
       for(const key of ['quote','proposition','speaker','tense','important']) assert.deepEqual(next[key],c[key],'CLAIM_CHANGED');
       assert.ok(Array.isArray(next.evidenceRefs) && next.evidenceRefs.length,'CITE_REVIEWED_EVIDENCE');
       for(const ref of next.evidenceRefs) assert.ok(issue.references.includes(ref),'UNRELATED_EVIDENCE');
@@ -62,7 +82,8 @@ export function verifyRevision(original, prior, revision, answer) {
     merged.push({id:s.id,claims:resolved});
   }
   const material={...original,samples};
-  return verifyVerdict(material,{...answer,packetSha256:digest(material),rows:merged});
+  const decision=verifyVerdict(material,{...answer,packetSha256:digest(material),rows:merged});
+  return {...state,material,rows:merged,decision,answer,finalReview:revision.finalReview===true,depth:state.depth+1};
 }
 
 export const pendingPair = pairs => pairs.find(p=>p.decision!=='RELEASE');
@@ -70,6 +91,38 @@ export const pendingPair = pairs => pairs.find(p=>p.decision!=='RELEASE');
 // The on-disk issue receipt pins every file used for this round, including original bytes.
 export function checkFiles(entries) {
   for(const {path,sha256} of entries) assert.equal(hash(readFileSync(path)),sha256,'FILE_DRIFT: '+path);
+}
+
+function issuedPacket(book,pair,parent) {
+  const exists=book.prepare("select 1 from sqlite_master where type='table' and name='review_revisions'").get();
+  const record=exists && book.prepare('select receipt from review_revisions where pair=? and parent=?').get(pair,parent);
+  assert.ok(record,'REGISTERED_SUPPLEMENT_REQUIRED');
+  const issued=JSON.parse(record.receipt);
+  checkFiles(issued.files);
+  const packet=JSON.parse(readFileSync(issued.packet));
+  assert.equal(digest(packet),issued.sha256,'ISSUED_PACKET_DRIFT');
+  return packet;
+}
+
+// Replay the immutable first verdict and each registered delta. The pairs row is only the current pointer.
+export function rebuildReview(book,p) {
+  const original=JSON.parse(p.packet);
+  const log=book.prepare('select sha,verdict,decision from prechecks where pair=? order by rowid').all(p.pair);
+  assert.ok(log.length,'NO_FIRST_VERDICT');
+  let state;
+  for(const row of log) {
+    const answer=JSON.parse(row.verdict);
+    assert.equal(row.sha,digest(answer),'ANSWER_LOG_DRIFT');
+    if(!state) {
+      state=firstReview(original,answer);
+    } else {
+      state=applyRevision(state,issuedPacket(book,p.pair,digest(state.answer)),answer);
+    }
+    assert.equal(state.decision,row.decision,'DECISION_LOG_DRIFT');
+  }
+  assert.equal(p.verdict,log.at(-1).verdict,'CURRENT_VERDICT_DRIFT');
+  assert.equal(p.decision,state.decision,'CURRENT_DECISION_DRIFT');
+  return state;
 }
 
 export function recordReview(book,folder,bytes) {
@@ -80,15 +133,9 @@ export function recordReview(book,folder,bytes) {
     assert.ok(p && p.decision!=='STOP','NO_PENDING_PRECHECK');
     let decision;
     if(p.decision==='HOLD') {
-      const exists=book.prepare("select 1 from sqlite_master where type='table' and name='review_revisions'").get();
-      const revision=exists && book.prepare('select * from review_revisions where pair=? and parent=?').get(p.pair,hash(p.verdict));
-      assert.ok(revision,'REGISTERED_SUPPLEMENT_REQUIRED');
-      const issued=JSON.parse(revision.receipt);
-      checkFiles(issued.files);
-      const packet=JSON.parse(readFileSync(issued.packet));
-      assert.equal(digest(packet),issued.sha256);
-      assert.ok(book.prepare('select 1 from prechecks where pair=? and sha=? and decision=?').get(p.pair,revision.parent,'HOLD'));
-      decision=verifyRevision(JSON.parse(p.packet),JSON.parse(p.verdict),packet,reply);
+      const current=rebuildReview(book,p);
+      assert.ok(!current.finalReview,'FINAL_RECHECK_ALREADY_RECORDED');
+      decision=applyRevision(current,issuedPacket(book,p.pair,digest(current.answer)),reply).decision;
     } else {
       decision=verifyVerdict(JSON.parse(p.packet),reply);
     }

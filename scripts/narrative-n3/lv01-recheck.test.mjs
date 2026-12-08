@@ -1,17 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
-import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
+import {mkdtempSync,readFileSync,writeFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {json} from './lv01-pair.mjs';
-import {claimId,digest,pendingPair,recordReview,template} from './lv01-recheck.mjs';
+import {claimId,digest,pendingPair,rebuildReview,recordReview,template} from './lv01-recheck.mjs';
 
 function fixture(t) {
   const dir=mkdtempSync(join(tmpdir(),'lv01-synthetic-'));
   const db=new DatabaseSync(':memory:');
   t.after(()=>{db.close();rmSync(dir,{recursive:true,force:true});});
-  db.exec('create table pairs(pair integer,packet text,verdict text,decision text);create table prechecks(pair integer,sha text primary key,verdict text,decision text);create table review_revisions(pair integer,parent text,receipt text)');
+  db.exec('create table pairs(pair integer,packet text,verdict text,decision text);create table prechecks(pair integer,sha text primary key,verdict text,decision text);create table review_revisions(pair integer,parent text,receipt text,primary key(pair,parent))');
   const sample=id=>({id,inner:'示例：门已开启。',delivered:'示例：门已开启。',necessaryInformation:[],state:'DELIVERED',
     sources:[{id:'1',kind:'input',quote:'门已开启。'}]});
   const packet={samples:['a','b'].map(sample)};
@@ -64,4 +64,45 @@ test('writer input carries the named character premise without granting world au
   const s=factSample({feedback:[],inner:'',delivered:'',state:'fixture'},brief,wire,[]);
   assert.ok(s.sources.some(x=>x.quote==='护船' && x.kind==='input'));
   assert.ok(!s.sources.some(x=>x.kind==='authority' || x.quote==='秘密'));
+});
+
+for(const finalDecision of ['HOLD','RELEASE']) test('R1 HOLD to R2 '+finalDecision+' preserves original claims and sealed evidence',t=>{
+  const f=fixture(t);
+  f.reply.rows[1].claims[0].verdict='UNRESOLVED';
+  assert.equal(f.run(f.reply).decision,'HOLD');
+  const replay=()=>rebuildReview(f.db,f.db.prepare('select * from pairs').get());
+  const head=replay(), previous=digest(head.answer);
+  const rev={parent:{packet:digest(head.original),previousPacket:head.answer.packetSha256,answerNormalized:previous,
+    fullClaims:digest(head.rows)},finalReview:true,samples:head.material.samples.map((sample,i)=>{
+      const claims=head.rows[i].claims;
+      return {...sample,priorClaims:claims,evidence:[{id:'door2',kind:'authority',quote:'新记录确认门已打开。'}],
+        issues:i===0?[]:[{claimId:claims[0].claimId,original:claims[0],initial:head.first.rows[i].claims[0],references:['door2','1']}]};
+    })};
+  function register(packet) {
+    const file=f.file+'.r2';
+    writeFileSync(file,json(packet));
+    f.db.prepare('insert or replace into review_revisions values(1,?,?)').run(previous,json({packet:file,sha256:digest(packet),files:[{path:file,sha256:digest(packet)}]}));
+    const answer=template(packet);answer.decision='RELEASE';
+    for(const row of answer.rows) for(const c of row.claims) Object.assign(c,{reason:'新记录与实际输入一致。',verdict:'CLEAR',inputRef:'1',authorityRef:'door2',evidenceRefs:['door2','1']});
+    return answer;
+  }
+  // Simulate even a registered faulty issue, not merely an answer with a stale digest.
+  for(const alter of [p=>p.samples[1].issues.pop(),p=>p.samples[1].sources[0].quote='改写旧证据',p=>p.samples[0].priorClaims=[],p=>p.samples[1].issues[0].initial.important=false]) {
+    const drift=structuredClone(rev);alter(drift);
+    assert.throws(()=>f.run(register(drift)));assert.equal(f.count(),2);assert.equal(f.pending(),'HOLD');
+  }
+  const answer=register(rev);
+  const line=answer.rows[1].claims.pop();assert.throws(()=>f.run(answer),/ORIGINAL_CLAIM_COVERAGE/);
+  answer.rows[1].claims.push(line);
+  const priorFile=readFileSync(f.file);writeFileSync(f.file,'{}');
+  assert.throws(()=>f.run(answer),/FILE_DRIFT/);writeFileSync(f.file,priorFile);
+  if(finalDecision==='HOLD') answer.rows[1].claims[0].verdict='UNRESOLVED';
+  assert.equal(f.run(answer).decision,finalDecision);
+  assert.equal(f.count(),3);
+  const last=replay();assert.deepEqual(last.rows[0],head.rows[0]);
+  assert.equal(last.rows[1].claims[0].claimId,head.rows[1].claims[0].claimId);
+  assert.equal(last.finalReview,true);
+  if(finalDecision==='HOLD') {
+    assert.equal(f.pending(),'HOLD');assert.throws(()=>f.run(answer),/FINAL_RECHECK_ALREADY_RECORDED/);
+  }
 });

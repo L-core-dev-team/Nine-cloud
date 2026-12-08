@@ -134,7 +134,7 @@
     "officialReservations": 2,
     "officialDispatches": 2,
     "realPairs": 1,
-    "realReviews": 1,
+    "realReviews": 2,
     "delivered": 2,
     "usageTariffUSD": 0.0001832,
     "invoiceUSD": null,
@@ -158,13 +158,37 @@
     },
     "pair1Supplement": {
       "revision": "R1",
-      "status": "AWAITING_INDEPENDENT_F1_ON_HOLD",
+      "status": "INDEPENDENT_R1_RECORDED_HOLD",
       "originalImportantClaims": 11,
       "priorClaimsPreserved": 32,
       "packetSha256": "8bf9a320353f3469d51a56aeed60d87db77d9b13dc27b57c5fbfd3f0b5c17803",
       "blankSha256": "dc594d191f27d7b41ce43e1f5c10ff25665af42c35c901ef8bc9068a3ad6d81b",
       "holdReceiptSha256": "927de10ba85960734a38644b38832267377e164bd72ef2cbff0d6ef4e1dbe71c",
       "instructionsSha256": "8c3d799f981e978a67229fe446ac521c6e9907c361a2e44d4abeca8c091756df",
+      "newDispatches": 0,
+      "rawAnswerSha256": "37270996461999a8ff332654e0005e127bfe2fadca15b526e54d47460acf466b",
+      "verdictReceiptSha256": "7b32dcb01cf1baf041741ad4a351bf2d8479ff676ff1faa3360bd7ddb46665e8",
+      "decisions": {
+        "CLEAR": 4,
+        "NON_SEVERE": 2,
+        "UNRESOLVED": 5,
+        "SEVERE": 0
+      }
+    },
+    "pair1FinalSupplement": {
+      "revision": "R2",
+      "status": "AWAITING_FINAL_INDEPENDENT_F1_ON_HOLD",
+      "currentClaims": 32,
+      "currentCounts": {
+        "CLEAR": 10,
+        "NON_SEVERE": 2,
+        "UNRESOLVED": 20,
+        "SEVERE": 0
+      },
+      "importantUnresolved": 5,
+      "packetSha256": "a46536db770973874c23735fbdb0a4b710661e06f74143b790980350ffd460b5",
+      "blankSha256": "3cd7fc1a347d54c60994b885c9c48524a31465f314a14cb4d1085fa099de1565",
+      "instructionsSha256": "c7888ab5ad84cb98b01255f9b88d1cc24b3316838bcddc6954b49b46cca3f127",
       "newDispatches": 0
     }
   }
