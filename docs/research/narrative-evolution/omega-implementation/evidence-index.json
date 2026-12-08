@@ -1,5 +1,5 @@
 {
-  "testedCommit": "0d21c34b8678fa3499e6753152adaff1757144ce",
+  "testedCommit": "fbe4ab6defdba0f87b91d7429aac916bf5048107",
   "node": "v24.16.0",
   "pnpm": "11.19.0",
   "postgres": "17.11",
@@ -9,17 +9,17 @@
     {
       "file": "api-accepted.log",
       "bytes": 415,
-      "sha256": "8e6367b9e6f1b85a32cc7c3c76fc30fac45865f19e6e84f511da56f59de92b68"
+      "sha256": "c23dfe6624a4f0795ac13f947ba83bf182b8f8e84c4077582d7ecc59672b3db0"
     },
     {
-      "file": "edge-accepted.log",
+      "file": "edge-bound.log",
       "bytes": 367,
-      "sha256": "f7acc9dd8228de8e3ddb4ff57fc57870247c5495b4cbe5018ce269bcdcf098c2"
+      "sha256": "7d2b840ddd3fa30f1eeaff3a6f82619083d47106d558d1160786df72f9cbbfbd"
     },
     {
       "file": "typecheck-close.log",
       "bytes": 828,
-      "sha256": "8616562f0b2c7577e5c809a23974f7057b872e5f5ee427e716fde77804d9f081"
+      "sha256": "7ba24e4a2b6628e19e3c3fc35dbb5d08739df08cbc116d704316d587c815fbcd"
     },
     {
       "file": "build-close.log",
@@ -52,19 +52,66 @@
       "sha256": "22e56b6a407cf4eebfec69cfa16f3f0c7884797fa3e4f2a52fd5516d5d7c6d47"
     },
     {
-      "file": "performance-0d21c34b.txt",
-      "bytes": 3051,
-      "sha256": "0a11d7ef26c6de0c79ffd46d3e537b0b68fb9a121abda6aca6a362f4e145f0d9"
+      "file": "performance-bound.txt",
+      "bytes": 3048,
+      "sha256": "f15d0c3a33e2d5cfe37ce6782ec4aeade7ed33652a3f7d12aacab74fe1aac017"
     },
     {
-      "file": "freeze-release.log",
+      "file": "freeze-bound.log",
       "bytes": 470,
-      "sha256": "620e5f6bfdf32b07e0dadd1bda78004d2511cd83b831c6ed0db1c0fb95f92099"
+      "sha256": "b2eb6ebf719bacb8f8e2b28c4fc1adb4237913d23230a0abe91c1717af747e43"
     },
     {
       "file": "omega-final-play.png",
       "bytes": 40044,
       "sha256": "67fbbcb91f239c86764bbf14aadab74a6548ffe42ac6963c3d7e00d0b4a5b428"
     }
-  ]
+  ],
+  "observations": {
+    "api": {
+      "files": 5,
+      "passed": 29,
+      "skipped": 0
+    },
+    "contracts": {
+      "passed": 2
+    },
+    "yingjie": {
+      "passed": 14
+    },
+    "genesis": {
+      "passed": 25
+    },
+    "edge": {
+      "mode": "offline",
+      "rule": "omega-ferry-dev-v1",
+      "publication": {
+        "contentHash": "sha256:1a43b2e8a4c59ea15128c747141ea741be95cd93e6d4ec7e91f40742bdcd50e5",
+        "bodyProtocol": "plain-text-v2"
+      },
+      "rollback": true,
+      "history21": true,
+      "speechDelivered": true,
+      "refresh": true,
+      "anonymousDenied": true,
+      "erased": true,
+      "consumerCheck": true,
+      "exposureAndExplicitRead": true
+    },
+    "legacyMigration": {
+      "protocol": "plain-text-v1",
+      "bytes": 63,
+      "sha256": "9fc929261516bd9d01a8ca3ccf7fb426c3202cec190d6dc36dd4bdfbaa4333b0",
+      "fixtureCalls": 1,
+      "schemaReapplications": 2,
+      "paidCalls": 0
+    },
+    "legacyRunner": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "currentPaidCalls": 0,
+    "privateManifestSha256": "7e30fc748f692a9be6956cf47c7bba2852432f9ea7b9cb36f075b214ff6b5649"
+  }
 }

@@ -12,7 +12,7 @@
       "name": "Nine-cloud",
       "branch": "codex/narrative-omega",
       "target": "76994714fedaaea683fc3ee64c0cb87ad6293983",
-      "verifiedRemoteCheckpoint": "0d21c34b8678fa3499e6753152adaff1757144ce"
+      "verifiedRemoteCheckpoint": "fbe4ab6defdba0f87b91d7429aac916bf5048107"
     },
     {
       "name": "Nine-cloud-Yingjie",
@@ -30,7 +30,7 @@
   "lastCompletedAction": "完成真实 PG 与 Edge 回归、两个 R06 消费者、旧 H 迁移回退、离线对照请求及同机性能比较。",
   "nextAction": "如决定进入文学筛查，分配两名独立中文读者与独立事实核查员，并签批新的模型身份、费率、未知费用处置与预算。",
   "tests": [
-    "5 API files / 28 cases",
+    "5 API files / 29 cases",
     "2 contract cases",
     "4 historical runner recovery cases",
     "14 Yingjie and 25 Genesis compatibility cases",
@@ -67,5 +67,6 @@
     "D6": "IMPLEMENTED_AND_TESTED_IN_DECLARED_SCOPE",
     "D7": "IMPLEMENTED_AND_TESTED_IN_DECLARED_SCOPE",
     "D8": "IMPLEMENTED_AND_TESTED_IN_DECLARED_SCOPE"
-  }
+  },
+  "freezeManifestSha256": "7e30fc748f692a9be6956cf47c7bba2852432f9ea7b9cb36f075b214ff6b5649"
 }

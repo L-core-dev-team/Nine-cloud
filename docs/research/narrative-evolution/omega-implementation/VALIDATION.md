@@ -1,6 +1,6 @@
 # Omega 工程验收
 
-**ENGINEERING_ACCEPTED_FOR_ISOLATED_CANDIDATE**。候选代码提交为 `0d21c34b8678fa3499e6753152adaff1757144ce`，基线与三仓提交见 [状态账](IMPLEMENTATION-STATE.json)。适用范围为单人 root 存档、隔离 PostgreSQL 17、两个有限回合末行动者、当前公开合同及离线供应商。供应商新派发 0，实际新增费用 0。文学筛查、生产采用均待独立批准。
+**ENGINEERING_ACCEPTED_FOR_ISOLATED_CANDIDATE**。候选代码提交为 `fbe4ab6defdba0f87b91d7429aac916bf5048107`，基线与三仓提交见 [状态账](IMPLEMENTATION-STATE.json)。适用范围为单人 root 存档、隔离 PostgreSQL 17、两个有限回合末行动者、当前公开合同及离线供应商。供应商新派发 0，实际新增费用 0。文学筛查、生产采用均待独立批准。
 
 ## 第 22 节工程门
 
@@ -44,7 +44,7 @@
 | V01 | 历史运行器与普通 worker 共用 recoverCapturedAttempt；两种入口分别在 PG 和模拟供应商下通过。 | 旧运行器、事务 |
 | V02 | 冻结 H 生成的 63 字节正文经两次 schema 安装，新旧 reader 原样读回且 attempts=1；同一 Omega 存档切换只读与仅反馈再恢复。 | 迁移、游戏页 |
 
-事务指五个显式 API 测试文件，包括 `n3.integration.test.ts` 和 `closeout.integration.test.ts`；共 28 项通过。作者协议为 `omega.test.ts` / `n3.test.ts`，契约另有 2 项。游戏页为 `omega-host-smoke.mjs`，内含正反例、实际分页、视口曝光、显式阅读和运行方式回退。两个外部仓运行 `node --test "packages/runtime-r06/test/*.test.mjs"`，分别 14 与 25 项通过。
+事务指五个显式 API 测试文件，包括 `n3.integration.test.ts` 和 `closeout.integration.test.ts`；共 29 项通过。作者协议为 `omega.test.ts` / `n3.test.ts`，契约另有 2 项。游戏页为 `omega-host-smoke.mjs`，内含正反例、实际分页、视口曝光、显式阅读和运行方式回退。两个外部仓运行 `node --test "packages/runtime-r06/test/*.test.mjs"`，分别 14 与 25 项通过。
 
 旧运行器的 4 项模拟故障验证使用仅供本次验证的回环数据库 15574；迁移使用 `omega-legacy-replay.mjs <已构建的冻结H工作树>`。当前使用的本地 SQL、HTTP 和 Edge 为真实产品组件。HTTP 故障传输和超长历史干扰行是可控夹具。上游 P1 允许的语义指纹为 `8b938f92e0427ef03b44a7fe6cb90f8fb208e9ca7140a316dae187dfdd422006`；不同编译字节保留已有语义准入诊断。
 
@@ -61,7 +61,7 @@ corepack pnpm --filter @jiuxiao/contracts exec vitest run src/narrative-omega.te
 
 启动试玩用 `./scripts/narrative-n3/Play-N3.ps1 -Mode fixture-omega`。打开 http://127.0.0.1:19284/ 建档，在渡口输入「对岑九说：请替我留绳」，观察答复，再选择免约或推进时间查看资源和人物后果。回退时停止该宿主，再以同一命令加 `-Operation read-only`、`feedback-only` 或 `no-expression`；`normal` 恢复。隔离数据库使用 tmpfs，停止数据库容器将失去其中的临时存档，切换模式只需重启宿主。
 
-[本地执行证据哈希](evidence-index.json)覆盖构建、回归、迁移、实际浏览器与费用提案。 [历次性能对照](performance-closeout.json)保留触发告警的中间样本和相同条件下的最终结果；[早期测量](performance.json)保留原始条件。性能工具为 `scripts/narrative-n3/omega-performance.mjs <已构建的冻结H工作树>`。每轮使用相同两个 P1 行动、60 个交替测量批次，含编译、事务内 seed、SQL 次数、堆差、CPU 与 wire 字节。首份超限样本中编译和 seed 的 P95 分别约为 H 的 1.201 与 1.247 倍。随后省去不可适用的授权查询、重复序列化及没有可领奖励时的菜单构造。最终两项分别为 0.481 / 0.433 ms 和 7.409 / 7.289 ms。大历史语义另有 300 行干扰测试；此处性能数字仅针对声明的工作负载。
+[本地执行证据哈希](evidence-index.json)覆盖构建、回归、迁移、实际浏览器与费用提案。 [历次性能对照](performance-closeout.json)保留触发告警的中间样本和相同条件下的最终结果；[早期测量](performance.json)保留原始条件。性能工具为 `scripts/narrative-n3/omega-performance.mjs <已构建的冻结H工作树>`。每轮使用相同两个 P1 行动、60 个交替测量批次，含编译、事务内 seed、SQL 次数、堆差、CPU 与 wire 字节。首份超限样本中编译和 seed 的 P95 分别约为 H 的 1.201 与 1.247 倍。随后省去不可适用的授权查询、重复序列化及没有可领奖励时的菜单构造。最终两项分别为 0.499 / 0.417 ms 和 6.852 / 6.873 ms。大历史语义另有 300 行干扰测试；此处性能数字仅针对声明的工作负载。
 
 ## 能力与文学依据
 

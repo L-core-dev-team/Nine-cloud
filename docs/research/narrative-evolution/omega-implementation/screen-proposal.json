@@ -1,6 +1,6 @@
 {
   "state": "OFFLINE_PROPOSAL",
-  "candidateCommit": "0d21c34b8678fa3499e6753152adaff1757144ce",
+  "candidateCommit": "fbe4ab6defdba0f87b91d7429aac916bf5048107",
   "controlCommit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
   "runtimeHashes": {
     "control": {
@@ -10,11 +10,11 @@
       "repository": "ead576898c11646d6a9329f77520108e520b14a9d44e80161cb3c38c003bf739"
     },
     "candidate": {
-      "brief": "5017d63d6d97a7834d5929e3a8220f93f4cc13859108c7c43972456c3d960a05",
+      "brief": "74d26d2fc018022494910d23b5d200e3275ce8a169ea38d4c9b44902bbf13352",
       "draft": "b334ea47df781d15a05b3a7061b96294e9d092dbc5c317726b9718214f4e1989",
       "provider-wire": "0fd643fc63e3b23d74c9f0c8f6d9604fb1ae7faacaeb9398c0f79054fac40c14",
-      "repository": "d57550e6494fb37386f92c4f688935fabe15447559e4b238c824d7ef95bd3105",
-      "context": "beb372f96b89a747d87a7219dfe34c66a8ce4927c67d31b2d770109beae85e29"
+      "repository": "44a6ef445c160c7fab5ad2ad2adc9b1c15c59365bda56e788ee17b95c8ea0455",
+      "context": "9b121e2f121e9a1ece5d5261f1133d52997ed4e9fa4fdb33b8b05de53091feee"
     }
   },
   "controlProfile": "exact-N3-H",
@@ -24,33 +24,33 @@
   "bindings": [
     {
       "scene": "quiet",
-      "traceSha256": "a7b38bdca1693159a5204a47180f6c89f27c63f6ce6f2444a1ea40047b006834",
-      "receiptDigest": "sha256:1ebcaddefdf3db9e80372c0d4b518a1deb784a1bfc43d3ab5dab9cd584c03bfe"
+      "traceSha256": "d2d4715be36a172ff823e77308547a49f3ff37e37fb70ff53cbbd85efa63b14c",
+      "receiptDigest": "sha256:9239570c9478b76b1cb6a0b2f6cf32d2234817486b37a22be3fd4498d8fca0cf"
     },
     {
       "scene": "refusal",
-      "traceSha256": "adeb4ae034a6d6f2133271e364f8270ad14ed3ad70d1e49a58ca460545ec8d04",
-      "receiptDigest": "sha256:302c8d4870f4b6f9e492267a885a45d626adf8112891e0e7d5ca7320f3d267ae"
+      "traceSha256": "bedcf7cc027e510600479456c06a1370199df3a454b08d42a5068e5a83d3c6a0",
+      "receiptDigest": "sha256:ae2187f1e5bafc05a9516adb396f83413293538930fe398e44e23748bc86f772"
     },
     {
       "scene": "material",
-      "traceSha256": "01cac317bcd90905a7c7eac2a574d2d17ade1a1d629ab8236650018c214c9b4c",
-      "receiptDigest": "sha256:03efc511b53474df831f32dd2a942de2c39158e7ce2367c3c1ce1c523a7b04de"
+      "traceSha256": "e42d9f9238c39e543fe3e1a0da013583b9e66b04773b4ef975f226420ff393b2",
+      "receiptDigest": "sha256:6c914145c45d8078a91be63fd146fecdcb87f66e8aefd38299d178ea4d3b58e7"
     },
     {
       "scene": "time",
-      "traceSha256": "68e99d3a181da1943d592a4ad626ad95b9ca2665543ae343814507d93c0b8feb",
-      "receiptDigest": "sha256:04d2df2b9a1f39ec848c9d4a12ca14b78cfe7d6bd8a563af7a61e10af155143e"
+      "traceSha256": "6ee1c7b5a72caf18837c605c9dd494cfbcb3d74dba1fe69930d04652a1ffafb2",
+      "receiptDigest": "sha256:2d562dcc6de66c6db6dd72439146d93d97e61abc52f5baa3a229cb2a6779784b"
     },
     {
       "scene": "revisit",
-      "traceSha256": "f8710b9ec0869ea1cf9efb4502dfe5f513e1840fd07301783e06d41b7ce30988",
-      "receiptDigest": "sha256:8f04919ac0070690465682143a5aaae4450cc104caa1acd85b82403932f5cd61"
+      "traceSha256": "4ff1eb6fe7fc9235738984d2a0fa3acdbb8e26a3eb209c6e5f3cdbab1ba94a17",
+      "receiptDigest": "sha256:2bba5690d8197b48af063c718ee305433beeb90f663f68f9a63825c34284599c"
     },
     {
       "scene": "knowledge",
-      "traceSha256": "3e0498fc82e6fd91209f7995656373b91f88e04b78266727c9283ffe50cf1a40",
-      "receiptDigest": "sha256:85ea2f477185139d901932a4c4a06bfa23a43418b002d5952dad3a0121a94291"
+      "traceSha256": "a08880ff4472306acaa5bb687980698add2b9645febdd5b73d3c6e8db2b6741d",
+      "receiptDigest": "sha256:d76a1e778387bf8ecb0d849023e5238b9ab223eaf21171896f8a1e376d3a5210"
     }
   ],
   "cells": [
@@ -160,7 +160,7 @@
       "model": "gpt-6-luna",
       "file": "material-gpt-6-luna-Omega.json",
       "bytes": 1346,
-      "wireSha256": "c72075286e5d3d8ae9e00dda61a3ebb57c4e6ef8b6ffa73928fe830f8ecabc35",
+      "wireSha256": "bb37c772fae44370ad73fbccf64beef6faad67adc9b12a47fba0e1dd817a4784",
       "inputReserve": 8192,
       "maxOutputTokens": 2048
     },
@@ -171,7 +171,7 @@
       "model": "deepseek-flash",
       "file": "material-deepseek-flash-Omega.json",
       "bytes": 1326,
-      "wireSha256": "509580397578c5aa6bd4908858c8717b840c3b89939dbccafc1f4aae80e2b270",
+      "wireSha256": "054db1815a68fa9842e08d7907bdfae37af01e97b2cb41a19afd16537416ee21",
       "inputReserve": 8192,
       "maxOutputTokens": 2048
     },
@@ -193,7 +193,7 @@
       "model": "gpt-6-luna",
       "file": "time-gpt-6-luna-Omega.json",
       "bytes": 1428,
-      "wireSha256": "c201e10a0e48efe4cdd53f55d961751aa9593804562fc5aff4fe15164c5afbcb",
+      "wireSha256": "afcebaf99ec5bc97428c505712635ceb4d10f8fd43beb0638e8eab357b246c7d",
       "inputReserve": 8192,
       "maxOutputTokens": 2048
     },
@@ -226,7 +226,7 @@
       "model": "deepseek-flash",
       "file": "time-deepseek-flash-Omega.json",
       "bytes": 1408,
-      "wireSha256": "1a952d7840876328c03fbbddebbf2e35ceb868750172e56e4364bc386b91bd9c",
+      "wireSha256": "da33519a24d5eeb1eea0b7852c76555da77313401c3648fdef6e85c2e47bd8de",
       "inputReserve": 8192,
       "maxOutputTokens": 2048
     },
@@ -248,7 +248,7 @@
       "model": "gpt-6-luna",
       "file": "revisit-gpt-6-luna-Omega.json",
       "bytes": 1432,
-      "wireSha256": "df3a1954a999d3ef5ae9bd2173debb3d8b1434f20fb7ea8ae9e9006276fe2235",
+      "wireSha256": "8dcc8516142f25e70c679935a3d65bd48b280e60530b75669e2b6cdcc0707ab8",
       "inputReserve": 8192,
       "maxOutputTokens": 2048
     },
@@ -259,7 +259,7 @@
       "model": "deepseek-flash",
       "file": "revisit-deepseek-flash-Omega.json",
       "bytes": 1412,
-      "wireSha256": "929cfceb6301765be4adf8036f2eaf2499246de85dd498766e1e485edcee8040",
+      "wireSha256": "bea2d55491e07cd9df67bfbc52100f8a7c2e2077677fb7ae6879e46b69941729",
       "inputReserve": 8192,
       "maxOutputTokens": 2048
     },
@@ -319,7 +319,7 @@
       "maxOutputTokens": 2048
     }
   ],
-  "privateManifestSha256": "c7e33a64a53abd151231286237daf0201adec7446e82ee836bb8d0d2b78c2af0",
+  "privateManifestSha256": "7e30fc748f692a9be6956cf47c7bba2852432f9ea7b9cb36f075b214ff6b5649",
   "limitations": "仅冻结请求。读者尚未分配，计价以实际官方用量为准。",
   "budgetUsd": {
     "currency": "USD",
