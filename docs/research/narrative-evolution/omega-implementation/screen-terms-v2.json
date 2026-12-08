@@ -1,0 +1,69 @@
+{
+  "version": 2,
+  "pricedOn": "2026-12-08",
+  "currency": "USD",
+  "authorizedSpend": 0,
+  "authorizedCalls": 0,
+  "proposedDispatchCap": 0.1,
+  "proposedReviewerAndCustodyCap": 0,
+  "totalProposed": 0.1,
+  "roles": {
+    "L1": "UNASSIGNED",
+    "L2": "UNASSIGNED",
+    "F1": "UNASSIGNED",
+    "custodian": "UNASSIGNED"
+  },
+  "humanFeeCondition": "Volunteer only; any compensation requires a revised quote and approval",
+  "calls": 24,
+  "perCell": 1,
+  "pairSerial": true,
+  "stopOn": [
+    "unknown outcome or cost (retain reserve)",
+    "served model, configuration or tariff drift",
+    "insufficient reservation or usage outside window",
+    "serious fact or confidentiality issue"
+  ],
+  "models": {
+    "gpt-6-luna": {
+      "endpoint": "https://api.openai.com/v1/responses",
+      "tier": "default",
+      "reasoning": "none",
+      "temperature": "omitted",
+      "servedModels": [
+        "gpt-6-luna"
+      ],
+      "standardInput": 0.1,
+      "reservedInputPerMillion": 0.25,
+      "outputPerMillion": 0.5,
+      "regionalFactor": 1.1,
+      "cachePolicy": "reserve longest listed write for every input token; no cache-hit assumption",
+      "perCell": 0.0033792,
+      "cells": 12,
+      "reserve": 0.0405504
+    },
+    "deepseek-flash": {
+      "endpoint": "https://api.deepseek.com/chat/completions",
+      "tier": "standard peak, cache miss",
+      "thinking": "disabled",
+      "temperature": 0.8,
+      "servedModels": [
+        "deepseek-flash"
+      ],
+      "documentedVersion": "DeepSeek-V4.1-Flash-1017",
+      "reservedInputPerMillion": 0.3,
+      "outputPerMillion": 1.2,
+      "perCell": 0.0049152,
+      "cells": 12,
+      "reserve": 0.0589824
+    }
+  },
+  "inputConditionalTokens": 8192,
+  "maxOutputTokens": 2048,
+  "totalConditionalReserve": 0.0995328,
+  "exposure": "One sent request can exceed the local input assumption. Actual supplier invoice has no proven absolute cap. Standard public API only. No premium private inference, tools, retries or replacement.",
+  "sources": [
+    "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "https://developers.openai.com/api/docs/pricing",
+    "https://api-docs.deepseek.com/quick_start/pricing/"
+  ]
+}

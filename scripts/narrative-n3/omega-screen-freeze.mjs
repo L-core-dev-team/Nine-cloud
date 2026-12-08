@@ -46,6 +46,16 @@ const profiles=[
   {kind:'responses',requestedModel:'gpt-6-luna',servedModels:['gpt-6-luna'],serviceTier:'default'},
   {kind:'chat',requestedModel:'deepseek-flash',servedModels:['deepseek-flash'],temperature:.8},
 ];
+const peerRoot=resolve(process.env.OMEGA_CONSUMERS_ROOT ?? join(root,'..'));
+const consumers={};
+for (const name of ['Nine-cloud-Yingjie','Nine-cloud-Genesis-of-Destiny']) {
+  const dir=join(peerRoot,name);
+  assert.equal(git(dir,'status','--porcelain'),'');
+  consumers[name]=git(dir,'rev-parse','HEAD');
+}
+const termsPath='docs/research/narrative-evolution/omega-implementation/screen-terms-v2.json';
+const terms=await readFile(join(root,termsPath));
+await writeFile(join(out,'terms.json'),terms,{flag:'wx'});
 const previewNamespaces=[];
 async function arm(dir,name,protocol) {
   const namespace='n3h_dev_'+randomUUID().replaceAll('-','').slice(0,20);
@@ -95,6 +105,11 @@ try {
       assert.equal(job.state,'QUEUED',name+' '+a.name+' '+job.state);
       assert.equal(job.attempts,0);
       briefs.push(job.brief);
+      const file=name+'-'+a.name+'-brief.json';
+      const bytes=JSON.stringify(job.brief);
+      await writeFile(join(out,file),bytes,{flag:'wx'});
+      assert.equal(hash(await readFile(join(out,file))),hash(bytes));
+      bindings.push({scene:name,arm:a.name,protocol:a.protocol,briefFile:file,briefSha256:hash(bytes)});
     }
     assert.equal(briefs[0].binding.receiptId,briefs[1].binding.receiptId);
     bindings.push({scene:name,traceSha256:hash(record),receiptDigest:briefs[0].binding.receiptId});
@@ -112,7 +127,7 @@ try {
     for(const a of arms) await pool.query("UPDATE "+a.namespace+".jobs SET state='WITHHELD' WHERE save_id=$1 AND state='QUEUED' AND attempts=0",[save.saveId]);
   }
   assert.equal(cells.length,24);
-  for (const binding of bindings) assert.equal(hash(await readFile(join(out,binding.scene+'-authority.json'))),binding.traceSha256);
+  for (const binding of bindings.filter(row=>row.traceSha256)) assert.equal(hash(await readFile(join(out,binding.scene+'-authority.json'))),binding.traceSha256);
   for (const cell of cells) {
     const bytes=await readFile(join(out,cell.file));
     const request=JSON.parse(bytes);
@@ -130,7 +145,7 @@ try {
       files[file]=hash(await readFile(join(dir,'apps/api/dist',n3+file+'.js')));
     runtimeHashes[name]=files;
   }
-  const manifest={version:1,runtimeHashes,controlProfile:'exact-N3-H',controlCommit:hSha,candidateCommit:git(root,'rev-parse','HEAD'),
+  const manifest={version:2,consumers,profiles,termsSha256:hash(terms),runtimeHashes,controlProfile:'exact-N3-H',controlCommit:hSha,candidateCommit:git(root,'rev-parse','HEAD'),
     state:'OFFLINE_PROPOSAL',authorizedCalls:0,authorizedSpend:0,readerAssignment:'PENDING',bindings,cells};
   const bytes=JSON.stringify(manifest,null,2)+'\n';
   await writeFile(join(out,'manifest.json'),bytes,{flag:'wx'});
