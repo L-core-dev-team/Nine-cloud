@@ -1,0 +1,23 @@
+{
+  "experiment": "LV01",
+  "manifestSha256": "bbf8401002314a7de2da523707a9723b467fe7a548f9973821bd87db43746cfc",
+  "ownerDecision": "APPROVED_IN_OWNER_CHAT",
+  "approvalEvidence": "2026-12-08 owner reply to LV01 budget and seat registration",
+  "maxCalls": 24,
+  "maxPerModel": 12,
+  "maxPerCell": 1,
+  "modelDispatchLimitUSD": 0.1,
+  "reviewFeeUSD": 0,
+  "personnelUSD": 0,
+  "acceptsConditionalInFlightExposure": true,
+  "classification": "AI_ASSISTED_DEVELOPMENT_SCREEN",
+  "custodian": "LV01-CUSTODIAN (project owner)",
+  "reviewers": {
+    "LV01-L1": "GPT-6 Pro",
+    "LV01-L2": "Kimi K3.1 Pro",
+    "LV01-F1": "GPT-6.2 Extra High"
+  },
+  "seatReadiness": "AWAITING_OWNER_CONFIRMATION_OF_THREE_NEW_SESSIONS",
+  "release": "Stop after each pair pending independent fact precheck",
+  "publication": "Anonymized, permission-cleared outputs only; custody and raw exchanges remain private."
+}

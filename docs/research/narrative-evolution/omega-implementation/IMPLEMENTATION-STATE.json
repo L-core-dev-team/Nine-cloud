@@ -71,8 +71,8 @@
     "D3": "IMPLEMENTED_AND_TESTED_IN_DECLARED_SCOPE",
     "D4": "IMPLEMENTED_AND_TESTED_IN_DECLARED_SCOPE",
     "D5": "IMPLEMENTED_AND_TESTED_IN_DECLARED_SCOPE",
-    "D6": "IMPLEMENTED_PATCHED_BROWSER_RECHECK_PENDING",
-    "D7": "IMPLEMENTED_PATCHED_HTTP_VERIFIED_BROWSER_RECHECK_PENDING",
+    "D6": "PATCHED_EDGE_VERIFIED",
+    "D7": "PATCHED_HTTP_AND_EDGE_VERIFIED",
     "D8": "POST_REVIEW_HANDOFF_READY"
   },
   "freezeManifestSha256": "bbf8401002314a7de2da523707a9723b467fe7a548f9973821bd87db43746cfc",
@@ -103,7 +103,7 @@
   "freezeAppliesToCommit": "e6eba4cf5ea17881f91fdb4dca2215ac802bf73b",
   "postImplementationReview": {
     "date": "2026-12-07",
-    "status": "POST_REVIEW_FIXES_VERIFIED_PENDING_LOCAL_BROWSER",
+    "status": "POST_REVIEW_FIXES_VERIFIED_LOCAL_EDGE_PASSED",
     "codeCommits": {
       "Nine-cloud": "c4047f523f7f030be83af9cc3273a0506cc913aa",
       "Nine-cloud-Yingjie": "e254240f067166bb775accf155d69b3422a2957d",
@@ -112,8 +112,8 @@
     "report": "PRO-POST-IMPLEMENTATION-REVIEW.md",
     "nextStep": "PRO-NEXT-STEP.md",
     "evidence": "pro-review-evidence.json",
-    "browserRerun": "PENDING_LOCAL_ENVIRONMENT",
-    "screenRebind": "PENDING",
+    "browserRerun": "PASSED_2026_12_08_EDGE_503_RECOVERY_21_TURNS",
+    "screenRebind": "VERIFIED_SCREEN_INDEX_V2",
     "providerDispatch": "DISABLED"
   },
   "postReviewCloseout": {
