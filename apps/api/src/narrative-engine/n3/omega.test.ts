@@ -1,6 +1,6 @@
 import { httpExchange } from './transport.js';
 import { expect, it, vi } from 'vitest';
-import { firstUnreadParagraph, gameClock, meaningClosure } from './context.js';
+import { approvedVoiceAnchors, firstUnreadParagraph, gameClock, meaningClosure } from './context.js';
 import { parseDraft, renderDraft, type AuthorRequest } from './draft.js';
 import { makeWireRequest, wireDraftProvider } from './provider-wire.js';
 it('preserves authored text, distinguishes marker leakage, keeps the v1 reader',()=>{
@@ -65,4 +65,23 @@ it('recalls only whole unread passages within the Unicode codepoint budget',()=>
   expect(firstUnreadParagraph(body,1,3)).toBe('后来。');
   expect(firstUnreadParagraph(body,Array.from(body).length)).toBeUndefined();
   expect(firstUnreadParagraph('甲'.repeat(161),0)).toBeUndefined();
+});
+
+it('admits an editor-selected literal span only against a currently visible, byte-bound content source',async()=>{
+  const {PROLOGUE_V1_CONTENT_PACK}=await import('@jiuxiao/content/p1-review-candidate');
+  const {hashData}=await import('./settlement.js');
+  const {FactBundleSchema}=await import('../../../../../packages/contracts/dist/narrative-omega.js');
+  const entry=PROLOGUE_V1_CONTENT_PACK.entries.find(row=>row.id==='npc_cenjiu')!;
+  const artifactHash=hashData(entry),actorId=entry.id;
+  const fact=FactBundleSchema.parse({id:'w',subjectIds:[actorId],source:[{kind:'content',entryId:actorId,artifactHash,fieldPath:'content.identity'}],
+    dependsOn:[],frame:'current',eventMinute:345,learnedMinute:345,validFrom:345,validUntil:null,
+    predicate:'work.compensation',value:{unit:'trip',dailyTrips:1,condition:'按趟算'}});
+  const text='芦花渡摆渡人';
+  const anchor={actorId,fieldPath:'content.identity' as const,ruleVersion:'fixture',artifactHash,sourceHash:hashData(text),
+    start:0,end:Array.from(text).length,reviewRef:'test-fixture-only'};
+  expect(approvedVoiceAnchors([fact],'fixture')).toEqual([]);
+  expect(approvedVoiceAnchors([fact],'fixture',[anchor])).toEqual([{text,sourceRef:artifactHash,reviewRef:anchor.reviewRef}]);
+  expect(approvedVoiceAnchors([],'fixture',[anchor])).toEqual([]);
+  expect(approvedVoiceAnchors([fact],'other',[anchor])).toEqual([]);
+  expect(approvedVoiceAnchors([fact],'fixture',[{...anchor,start:1}])).toEqual([]);
 });

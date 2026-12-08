@@ -8,6 +8,34 @@ const wageSource = ferryWorker && 'identity' in ferryWorker.content &&
   ferryWorker.content.identity==='芦花渡摆渡人，工钱按趟算，一天一趟。'
   ? {kind:'content' as const,entryId:ferryWorker.id,artifactHash:hashData(ferryWorker),fieldPath:'content.identity'} : null;
 
+// This registry is populated only by reviewed content changes. No published model output enters it automatically.
+export interface EditorialAnchor {
+  actorId:string;ruleVersion:string;artifactHash:string;fieldPath:'content.identity';
+  sourceHash:string;start:number;end:number;reviewRef:string;
+}
+const reviewedAnchors:readonly EditorialAnchor[]=[];
+export function approvedVoiceAnchors(facts:readonly FactBundle[],ruleVersion:string,registry=reviewedAnchors) {
+  const spans:{text:string;sourceRef:string;reviewRef:string}[]=[];
+  let remaining=160;
+  for (const anchor of registry) {
+    if (anchor.ruleVersion!==ruleVersion || !anchor.reviewRef.trim() || !Number.isSafeInteger(anchor.start) ||
+        !Number.isSafeInteger(anchor.end) || anchor.start<0 || anchor.end<=anchor.start || anchor.end-anchor.start>remaining) continue;
+    const eligible=facts.some(f=>f.subjectIds.includes(anchor.actorId) && f.source.some(ref=>ref.kind==='content' &&
+      ref.entryId===anchor.actorId && ref.fieldPath===anchor.fieldPath && ref.artifactHash===anchor.artifactHash));
+    if (!eligible) continue;
+    const entry=PROLOGUE_V1_CONTENT_PACK.entries.find(row=>row.id===anchor.actorId);
+    if (!entry || hashData(entry)!==anchor.artifactHash || !('identity' in entry.content) ||
+        typeof entry.content.identity!=='string') continue;
+    const chars=Array.from(entry.content.identity);
+    if (anchor.end>chars.length) continue;
+    const text=chars.slice(anchor.start,anchor.end).join('');
+    if (!text.trim() || hashData(text)!==anchor.sourceHash) continue;
+    spans.push({text,sourceRef:anchor.artifactHash,reviewRef:anchor.reviewRef});
+    remaining-=anchor.end-anchor.start;
+  }
+  return spans;
+}
+
 // Development clock vocabulary. A phase describes game time only, without a light or weather assertion.
 const ferryMorning={start:5*60,end:9*60,label:'晨间'} as const;
 export function gameClock(minute: number) {
@@ -89,12 +117,15 @@ export function compileAuthorView(brief:SceneBrief) {
     本回合当面听到:(brief.speechEvidence??[]).filter(s=>s.kind==='committed').map(s=>({人物:s.speakerId,原话:s.text,框架:s.epistemicFrame})),
     可以采用的人物说法:(brief.speechEvidence??[]).filter(s=>s.kind==='eligible').map(s=>({人物:s.speakerId,可选说法:s.text})),
   };
-  const optional:{kind:'K1'|'K3'|'expression'|'cue';sourceRef:string;value:unknown}[]=[];
+  const optional:{kind:'K1'|'K3'|'expression'|'edited'|'cue';sourceRef:string;value:unknown}[]=[];
   for (const ep of brief.continuity) {
     if (ep.kind==='K1') optional.push({kind:'K1',sourceRef:ep.sourceRef,value:{玩家先前经历:ep.text,当时:gameClock(ep.gameMinute).localTime,游戏分钟:ep.gameMinute}});
     else if (ep.authorizedEcho) optional.push({kind:'K3',sourceRef:ep.sourceRef,value:{往日表达:ep.authorizedEcho.quote,说话人:ep.authorizedEcho.actor}});
   }
   if (brief.expression) optional.push({kind:'expression',sourceRef:brief.expression.publicationHash,value:{上回合发表的表达:brief.expression.text,用途:'仅延续笔调或意象'}});
+  if (!brief.expression) for (const anchor of brief.voiceAnchors??[]) {
+    optional.push({kind:'edited',sourceRef:anchor.sourceRef,value:{经内容编辑确认的表达材料:anchor.text}});
+  }
   if (brief.direction?.craftCue) optional.push({kind:'cue',sourceRef:brief.binding.receiptId,value:{可取写法:brief.direction.craftCue}});
   return {mandatory,optional,required};
 }

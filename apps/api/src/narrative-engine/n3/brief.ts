@@ -13,7 +13,7 @@ import {
 import {isOmegaProfile} from '../../services/omega-profile.js';
 import {ferryContent} from '../../../../../packages/contracts/dist/narrative-dynamics.js';
 import { SpeechEvidenceSchema, type SpeechEvidence } from '../../../../../packages/contracts/dist/narrative-omega.js';
-import { compileFactBundles } from './context.js';
+import { approvedVoiceAnchors, compileFactBundles } from './context.js';
 
 const pack = new Map<string, Readonly<Record<string, unknown>>>(PROLOGUE_V1_CONTENT_PACK.entries.map(entry => [entry.id, entry.content]));
 
@@ -296,8 +296,10 @@ export function compileScene(input: TurnInput, history: SceneHistory, policy: Na
     placeId: setting.placeId, visibleActorIds: [...actors, ...(keeperSeen?[ferryContent.keeper]:[]), ...activeTargets.map(target => target.targetId)],
     visibleAnchors: bell ? [...setting.visibleAnchors,bell] : setting.visibleAnchors, actionResults: projected.settlements.filter(row => row.kind !== "UNMAPPED" && row.materiality !== "silent").map(row => row.kind + ":" + row.outcome),
     gameMinute: setting.gameMinute, validThroughRevision: binding.afterRevision };
+  const bundles=protocol==='plain-text-v2' ? compileFactBundles({facts,binding,characters,setting}) : undefined;
+  const voiceAnchors=bundles && policy.enhancedRecall ? approvedVoiceAnchors(bundles,binding.rulesVersion) : [];
   return {
-    ...(protocol === 'plain-text-v2' ? { ...(input.structuredAction ? {actionSummary:input.structuredAction} : {}), speechEvidence, factBundles: compileFactBundles({facts,binding,characters,setting}) } : {}),
+    ...(bundles ? { ...(voiceAnchors.length ? {voiceAnchors} : {}), ...(input.structuredAction ? {actionSummary:input.structuredAction} : {}), speechEvidence, factBundles: bundles } : {}),
     binding, viewpoint: 'player', setting, facts, characters, visibleActorIds: visibleActors, knowledge,
     ...(policy.hardened ? { baseHistory } : {}),
     ...(bell && input.watch ? { visibleRuleEvent: { text: bell, sourceRef: input.watch.sourceRef } } : {}),

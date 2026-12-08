@@ -70,7 +70,7 @@ export const PresentationEnvelopeV2Schema = z.discriminatedUnion('status', [
 export type PresentationEnvelopeV2 = z.infer<typeof PresentationEnvelopeV2Schema>;
 export const EvidenceSelectionSchema=z.strictObject({
   requiredFacts:z.array(id), grants:z.array(id), obligations:z.array(id), speechEvents:z.array(id),
-  optional:z.array(z.strictObject({kind:z.enum(['K1','K3','expression','cue']),sourceRef:id,
+  optional:z.array(z.strictObject({kind:z.enum(['K1','K3','expression','edited','cue']),sourceRef:id,
     decision:z.enum(['selected','input_limit'])})),
 });
 export type EvidenceSelection=z.infer<typeof EvidenceSelectionSchema>;

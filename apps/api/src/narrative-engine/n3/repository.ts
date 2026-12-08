@@ -101,6 +101,7 @@ export class NarrativeN3Repository {
       const knowledge = [...history.knowledge,...liveGrants].flatMap(view=>!superseded.has(view.factId) ? [view] :
         this.protocol==='plain-text-v2' ? [{...view,supersededAtRevision:binding.afterRevision}] : []);
       brief = compileScene(input, { ...history, knowledge }, this.policy, epoch, this.protocol);
+      if (!this.allowExpression) delete brief.voiceAnchors;
       if (this.protocol === 'plain-text-v2' && brief.disposition === 'generate' && binding.beforeRevision>0) {
         const expression = await this.adjacentExpression(client,brief);
         if (expression) brief.expression = expression;
@@ -219,7 +220,7 @@ export class NarrativeN3Repository {
           !previous.event_ids.includes(ref.eventId) : ref.kind!=='content' || !content.has(canonicalOmegaValue(ref))))) return;
     const selection=manifest.data.selection;
     if ((!selection && prior.continuity.length) || selection?.optional.some(row=>row.decision==='selected' &&
-        (row.kind==='K3' || row.kind==='expression' ||
+        (row.kind==='K3' || row.kind==='expression' || row.kind==='edited' ||
           (row.kind==='K1' && !current.continuity.some(ep=>ep.kind==='K1' && ep.sourceRef===row.sourceRef))))) return;
     // A passage involving a former personal grant or obligation needs re-authorization outside this narrow profile.
     if (prior.knowledge.some(view=>view.visibility==='shared' && view.summary) || prior.obligations.length || prior.expression ||
