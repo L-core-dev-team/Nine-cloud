@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-07",
+  "timezone": "America/Los_Angeles",
+  "status": "POST_REVIEW_FIXES_VERIFIED_PENDING_LOCAL_BROWSER",
+  "instructionCommit": "da4fbf9ddeb6feb35870797c4e712aae3d6e3420",
+  "testedCodeCommits": {
+    "Nine-cloud": "c4047f523f7f030be83af9cc3273a0506cc913aa",
+    "Nine-cloud-Yingjie": "e254240f067166bb775accf155d69b3422a2957d",
+    "Nine-cloud-Genesis-of-Destiny": "ffc08584e6f82350c97c05a1cb5d0a77182a4755"
+  },
+  "branch": "review/omega-post-implementation-20261207",
+  "environment": {
+    "node": "v24.22.3",
+    "pnpm": "11.19.0",
+    "postgres": "17.11",
+    "database": "jiuxiao_n3_test",
+    "host": "loopback-only"
+  },
+  "implementationMaxAiSubagents": 0,
+  "newPaidCalls": 0,
+  "newSpendCny": 0,
+  "baselineNewRegressionResults": {
+    "web": {
+      "passed": 6,
+      "failed": 5
+    },
+    "yingjie": {
+      "passed": 1,
+      "failed": 4
+    },
+    "genesis": {
+      "passed": 2,
+      "failed": 2
+    }
+  },
+  "checks": [
+    {
+      "id": "typecheck",
+      "command": "corepack pnpm typecheck",
+      "result": "PASS",
+      "scope": "existing six-workspace command"
+    },
+    {
+      "id": "api-build",
+      "command": "corepack pnpm --filter @jiuxiao/api build",
+      "result": "PASS",
+      "note": "API sources unchanged by this correction"
+    },
+    {
+      "id": "web-build",
+      "command": "corepack pnpm --filter @jiuxiao/web build",
+      "result": "PASS"
+    },
+    {
+      "id": "api-pg",
+      "command": "corepack pnpm --filter @jiuxiao/api exec vitest run --no-file-parallelism src/narrative-engine/n3/n3.test.ts src/narrative-engine/n3/extension-contract.test.ts src/narrative-engine/n3/omega.test.ts src/narrative-engine/n3/n3.integration.test.ts src/narrative-engine/n3/closeout.integration.test.ts",
+      "result": "PASS",
+      "files": 5,
+      "passed": 29,
+      "skipped": 0,
+      "requires": [
+        "migrated isolated jiuxiao_n3_test",
+        "N3_TEST_DATABASE_URL",
+        "new N3_CLOSEOUT_EVIDENCE directory"
+      ]
+    },
+    {
+      "id": "contracts",
+      "command": "corepack pnpm --filter @jiuxiao/contracts exec vitest run src/narrative-omega.test.ts",
+      "result": "PASS",
+      "passed": 2,
+      "skipped": 0
+    },
+    {
+      "id": "web-related",
+      "command": "corepack pnpm --filter @jiuxiao/web exec vitest run src/components/OmegaReading.test.tsx src/cloud-auth-error.test.ts src/cloud-game-cache.test.ts src/security-transport-regression.test.ts src/routes/cloud-game-errors.test.ts",
+      "result": "PASS",
+      "files": 5,
+      "passed": 38,
+      "skipped": 0,
+      "newComponentCases": 11,
+      "domEnvironment": "happy-dom@21.0.4",
+      "realBrowser": false
+    },
+    {
+      "id": "yingjie",
+      "repository": "Nine-cloud-Yingjie",
+      "command": "node --test packages/runtime-r06/test/*.test.mjs",
+      "result": "PASS",
+      "passed": 19,
+      "skipped": 0,
+      "newCases": 5
+    },
+    {
+      "id": "genesis",
+      "repository": "Nine-cloud-Genesis-of-Destiny",
+      "command": "node --test packages/runtime-r06/test/*.test.mjs",
+      "result": "PASS",
+      "passed": 29,
+      "skipped": 0,
+      "newCases": 4
+    },
+    {
+      "id": "actual-http",
+      "command": "node scripts/narrative-n3/omega-consumer-http-smoke.mjs",
+      "result": "PASS",
+      "database": "PostgreSQL 17.11",
+      "realHttp": true,
+      "realBrowser": false,
+      "worldRevision": 21,
+      "prose": "offline-fixture",
+      "paidProviderCalls": 0,
+      "checks": [
+        "guest-auth",
+        "anonymous-denied",
+        "actual-speech",
+        "same-action-receipt",
+        "public-scope",
+        "foreign-visual-denied",
+        "unbound-memory-denied",
+        "waiver-idempotency",
+        "late-visual-denied",
+        "reading-progress",
+        "history-original-bytes",
+        "erasure-epoch"
+      ]
+    },
+    {
+      "id": "browser-post-review",
+      "command": "node scripts/narrative-n3/omega-host-smoke.mjs",
+      "result": "NOT_RUN",
+      "reason": "No executable browser binary. Playwright download returned HTTP 403; system Chromium launcher points to a missing binary. Local Windows Edge rerun required."
+    },
+    {
+      "id": "legacy-migration-and-runner",
+      "result": "NOT_RERUN",
+      "priorReportedEvidence": "VALIDATION.md / evidence-index.json",
+      "note": "Original 63-byte migration, four legacy recovery cases and performance comparison were not independently rerun."
+    },
+    {
+      "id": "private-screen-packet",
+      "result": "NOT_AVAILABLE",
+      "originalCandidate": "fbe4ab6defdba0f87b91d7429aac916bf5048107",
+      "originalManifestSha256": "7e30fc748f692a9be6956cf47c7bba2852432f9ea7b9cb36f075b214ff6b5649",
+      "note": "Public index reviewed; original private bytes on the Windows host were not available."
+    },
+    {
+      "id": "literary-validation",
+      "result": "NOT_AUTHORIZED_NOT_RUN",
+      "readersAssigned": false,
+      "newProviderCalls": 0,
+      "newSpendCny": 0
+    }
+  ],
+  "files": [
+    {
+      "repository": "Nine-cloud",
+      "path": "apps/web/src/components/OmegaReading.tsx",
+      "bytes": 9352,
+      "sha256": "0e8d1ed9beb4b399e24c016ff7b1af9ad19153fa99987a9d834a7b190ec5a278"
+    },
+    {
+      "repository": "Nine-cloud",
+      "path": "apps/web/src/components/OmegaReading.test.tsx",
+      "bytes": 6509,
+      "sha256": "3e298ef0f3cc2724fff8dba26cc57798982f965ed7db8c86eb33cf73618a9618"
+    },
+    {
+      "repository": "Nine-cloud",
+      "path": "apps/web/package.json",
+      "bytes": 666,
+      "sha256": "a4ad251262588c05f9d45c2adeb5860065d5c349461e5d9e3bee902fca396ab4"
+    },
+    {
+      "repository": "Nine-cloud",
+      "path": "pnpm-lock.yaml",
+      "bytes": 77351,
+      "sha256": "8f84ebe1d0b1902818d74992a382ba1bacaa2298c94a0d1d6a9d8d5f48ce4535"
+    },
+    {
+      "repository": "Nine-cloud",
+      "path": "scripts/narrative-n3/omega-consumer-http-smoke.mjs",
+      "bytes": 7064,
+      "sha256": "644de5e38155905c22929dfe7dd3ffb6383126bb9ebc694d929592ecbd15192c"
+    },
+    {
+      "repository": "Nine-cloud",
+      "path": "scripts/narrative-n3/omega-host-smoke.mjs",
+      "bytes": 9450,
+      "sha256": "0df17226b4761e6cabf3af03dd475516775be335adda6320bc2c02715da185e8"
+    },
+    {
+      "repository": "Nine-cloud-Yingjie",
+      "path": "packages/runtime-r06/index.mjs",
+      "bytes": 11776,
+      "sha256": "6c0944115c138e7bfb0a272297ad6fa561e8858ab71a606708a8ceb6dc592557"
+    },
+    {
+      "repository": "Nine-cloud-Yingjie",
+      "path": "packages/runtime-r06/test/omega-scope.test.mjs",
+      "bytes": 4460,
+      "sha256": "e7e39eb45d360b7eea70261cb413c314d22b7829cf9a43c668606ea44eeaea6a"
+    },
+    {
+      "repository": "Nine-cloud-Genesis-of-Destiny",
+      "path": "packages/runtime-r06/index.mjs",
+      "bytes": 21579,
+      "sha256": "429220ed9075c4fcb3bebcf2df5a3a2041adc2c70ccd23cf5674027ab39d2afd"
+    },
+    {
+      "repository": "Nine-cloud-Genesis-of-Destiny",
+      "path": "packages/runtime-r06/test/omega-publication.test.mjs",
+      "bytes": 4452,
+      "sha256": "befa008ddbdfc419e6203b0bd736ffa83ee554d03ab5dbcec0a46541eabcb06a"
+    }
+  ],
+  "preliminaryAttempts": [
+    {
+      "result": "26 passed / 3 skipped",
+      "reason": "closeout evidence directory env not supplied; corrected before final run"
+    },
+    {
+      "result": "28 passed / 1 failed",
+      "reason": "file parallelism created a schema-DDL/turn-transaction deadlock; rerun uses the original documented --no-file-parallelism"
+    },
+    {
+      "result": "HTTP harness setup assertion failed",
+      "reason": "guest creation correctly returned 201; the newly authored harness initially expected 200 and was corrected"
+    }
+  ]
+}

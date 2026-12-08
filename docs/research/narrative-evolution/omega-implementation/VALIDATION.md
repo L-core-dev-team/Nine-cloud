@@ -1,3 +1,5 @@
+> 实施后说明（2026-12-07）：下述为原 fbe4ab6d 候选的验收记录。新增修复、独立复跑与当前剩余项见 [Pro 审查](PRO-POST-IMPLEMENTATION-REVIEW.md)，接任见 [下一步指令](PRO-NEXT-STEP.md)。原 37 项观察保留，不将其直接挪作新代码的浏览器验收。
+
 # Omega 工程验收
 
 **ENGINEERING_ACCEPTED_FOR_ISOLATED_CANDIDATE**。候选代码提交为 `fbe4ab6defdba0f87b91d7429aac916bf5048107`，基线与三仓提交见 [状态账](IMPLEMENTATION-STATE.json)。适用范围为单人 root 存档、隔离 PostgreSQL 17、两个有限回合末行动者、当前公开合同及离线供应商。供应商新派发 0，实际新增费用 0。文学筛查、生产采用均待独立批准。

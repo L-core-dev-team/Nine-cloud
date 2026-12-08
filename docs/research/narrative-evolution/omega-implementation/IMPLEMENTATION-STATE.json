@@ -6,36 +6,39 @@
   "instructionCommit": "da4fbf9ddeb6feb35870797c4e712aae3d6e3420",
   "baseCommit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
   "stage": "D8",
-  "status": "ENGINEERING_ACCEPTED_FOR_ISOLATED_CANDIDATE",
+  "status": "POST_REVIEW_FIXES_VERIFIED_PENDING_LOCAL_BROWSER",
   "repos": [
     {
       "name": "Nine-cloud",
-      "branch": "codex/narrative-omega",
+      "branch": "review/omega-post-implementation-20261207",
       "target": "76994714fedaaea683fc3ee64c0cb87ad6293983",
-      "verifiedRemoteCheckpoint": "fbe4ab6defdba0f87b91d7429aac916bf5048107"
+      "verifiedRemoteCheckpoint": "c4047f523f7f030be83af9cc3273a0506cc913aa"
     },
     {
       "name": "Nine-cloud-Yingjie",
-      "branch": "codex/narrative-omega",
+      "branch": "review/omega-post-implementation-20261207",
       "target": "573b36eff475e481f5ca0651cde6023ae1c6bb47",
-      "verifiedRemoteCheckpoint": "2530d5105abda6b379aa26246f4b600026bdee17"
+      "verifiedRemoteCheckpoint": "e254240f067166bb775accf155d69b3422a2957d"
     },
     {
       "name": "Nine-cloud-Genesis-of-Destiny",
-      "branch": "codex/narrative-omega",
+      "branch": "review/omega-post-implementation-20261207",
       "target": "2d61ba8b90693f45e4def8da0992bd78de5dd56e",
-      "verifiedRemoteCheckpoint": "13eb9edf9e0f63fdb7d03684c509975688b2185c"
+      "verifiedRemoteCheckpoint": "ffc08584e6f82350c97c05a1cb5d0a77182a4755"
     }
   ],
-  "lastCompletedAction": "完成真实 PG 与 Edge 回归、两个 R06 消费者、旧 H 迁移回退、离线对照请求及同机性能比较。",
-  "nextAction": "如决定进入文学筛查，分配两名独立中文读者与独立事实核查员，并签批新的模型身份、费率、未知费用处置与预算。",
+  "lastCompletedAction": "独立复跑 29 项 PG 与 2 项合同，修复三类边界问题；38 项 Web、映界 19 项、万象生 29 项及真实 HTTP 21 回合三仓旅程通过。三个产品修复提交已同步并回读。",
+  "nextAction": "本机接任 review 分支，完成修订后的真实浏览器复跑与新候选冻结包；落实两名独立中文读者、事实核查及明确预算后再申请文学筛查授权。",
   "tests": [
-    "5 API files / 29 cases",
-    "2 contract cases",
-    "4 historical runner recovery cases",
-    "14 Yingjie and 25 Genesis compatibility cases",
-    "21-turn Edge, rollback, exact activation replay, exposure, explicit read",
-    "63-byte historical publication survived two idempotent migrations and v1 readback"
+    "typecheck:  PASS",
+    "api-build:  PASS",
+    "web-build:  PASS",
+    "api-pg: 29 PASS",
+    "contracts: 2 PASS",
+    "web-related: 38 PASS",
+    "yingjie: 19 PASS",
+    "genesis: 29 PASS",
+    "actual-http:  PASS"
   ],
   "migrationState": {
     "target": "isolated PostgreSQL 17.11",
@@ -52,7 +55,7 @@
     "开发成本使用条件输入预留；无本轮新收费票据。"
   ],
   "uncommittedFiles": [],
-  "engineeringEvidence": "VALIDATION.md / evidence-index.json",
+  "engineeringEvidence": "PRO-POST-IMPLEMENTATION-REVIEW.md / pro-review-evidence.json; prior evidence retained in VALIDATION.md / evidence-index.json",
   "literaryEvaluation": "NOT_AUTHORIZED_NOT_RUN",
   "productionApproval": "NOT_GRANTED",
   "newPaidCalls": 0,
@@ -64,9 +67,49 @@
     "D3": "IMPLEMENTED_AND_TESTED_IN_DECLARED_SCOPE",
     "D4": "IMPLEMENTED_AND_TESTED_IN_DECLARED_SCOPE",
     "D5": "IMPLEMENTED_AND_TESTED_IN_DECLARED_SCOPE",
-    "D6": "IMPLEMENTED_AND_TESTED_IN_DECLARED_SCOPE",
-    "D7": "IMPLEMENTED_AND_TESTED_IN_DECLARED_SCOPE",
-    "D8": "IMPLEMENTED_AND_TESTED_IN_DECLARED_SCOPE"
+    "D6": "IMPLEMENTED_PATCHED_BROWSER_RECHECK_PENDING",
+    "D7": "IMPLEMENTED_PATCHED_HTTP_VERIFIED_BROWSER_RECHECK_PENDING",
+    "D8": "POST_REVIEW_HANDOFF_READY"
   },
-  "freezeManifestSha256": "7e30fc748f692a9be6956cf47c7bba2852432f9ea7b9cb36f075b214ff6b5649"
+  "freezeManifestSha256": "7e30fc748f692a9be6956cf47c7bba2852432f9ea7b9cb36f075b214ff6b5649",
+  "priorAcceptance": {
+    "status": "ENGINEERING_ACCEPTED_FOR_ISOLATED_CANDIDATE",
+    "evidenceCommit": "334015d124a38a22ee5128c56f4d0c98e39512b6",
+    "productCandidate": "fbe4ab6defdba0f87b91d7429aac916bf5048107",
+    "tests": [
+      "5 API files / 29 cases",
+      "2 contract cases",
+      "4 historical runner recovery cases",
+      "14 Yingjie and 25 Genesis compatibility cases",
+      "21-turn Edge, rollback, exact activation replay, exposure, explicit read",
+      "63-byte historical publication survived two idempotent migrations and v1 readback"
+    ],
+    "stages": {
+      "D0": "IMPLEMENTED_AND_TESTED_IN_DECLARED_SCOPE",
+      "D1": "IMPLEMENTED_AND_TESTED_IN_DECLARED_SCOPE",
+      "D2": "IMPLEMENTED_AND_TESTED_IN_DECLARED_SCOPE",
+      "D3": "IMPLEMENTED_AND_TESTED_IN_DECLARED_SCOPE",
+      "D4": "IMPLEMENTED_AND_TESTED_IN_DECLARED_SCOPE",
+      "D5": "IMPLEMENTED_AND_TESTED_IN_DECLARED_SCOPE",
+      "D6": "IMPLEMENTED_AND_TESTED_IN_DECLARED_SCOPE",
+      "D7": "IMPLEMENTED_AND_TESTED_IN_DECLARED_SCOPE",
+      "D8": "IMPLEMENTED_AND_TESTED_IN_DECLARED_SCOPE"
+    }
+  },
+  "freezeAppliesToCommit": "fbe4ab6defdba0f87b91d7429aac916bf5048107",
+  "postImplementationReview": {
+    "date": "2026-12-07",
+    "status": "POST_REVIEW_FIXES_VERIFIED_PENDING_LOCAL_BROWSER",
+    "codeCommits": {
+      "Nine-cloud": "c4047f523f7f030be83af9cc3273a0506cc913aa",
+      "Nine-cloud-Yingjie": "e254240f067166bb775accf155d69b3422a2957d",
+      "Nine-cloud-Genesis-of-Destiny": "ffc08584e6f82350c97c05a1cb5d0a77182a4755"
+    },
+    "report": "PRO-POST-IMPLEMENTATION-REVIEW.md",
+    "nextStep": "PRO-NEXT-STEP.md",
+    "evidence": "pro-review-evidence.json",
+    "browserRerun": "PENDING_LOCAL_ENVIRONMENT",
+    "screenRebind": "PENDING",
+    "providerDispatch": "DISABLED"
+  }
 }
