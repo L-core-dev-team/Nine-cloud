@@ -155,6 +155,17 @@
       "importantUnresolved": 11,
       "formalDispatches": 2,
       "pair02Dispatches": 0
+    },
+    "pair1Supplement": {
+      "revision": "R1",
+      "status": "AWAITING_INDEPENDENT_F1_ON_HOLD",
+      "originalImportantClaims": 11,
+      "priorClaimsPreserved": 32,
+      "packetSha256": "8bf9a320353f3469d51a56aeed60d87db77d9b13dc27b57c5fbfd3f0b5c17803",
+      "blankSha256": "dc594d191f27d7b41ce43e1f5c10ff25665af42c35c901ef8bc9068a3ad6d81b",
+      "holdReceiptSha256": "927de10ba85960734a38644b38832267377e164bd72ef2cbff0d6ef4e1dbe71c",
+      "instructionsSha256": "8c3d799f981e978a67229fe446ac521c6e9907c361a2e44d4abeca8c091756df",
+      "newDispatches": 0
     }
   }
 }

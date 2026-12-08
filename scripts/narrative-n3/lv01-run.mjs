@@ -6,8 +6,9 @@ import {readFile,writeFile,mkdir,statfs} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {DatabaseSync} from 'node:sqlite';
+import {recordReview,pendingPair} from './lv01-recheck.mjs';
 import {usdMeter} from './lv01-meter.mjs';
-import {manifestSha,hash,json,packet,factSample,verifyVerdict} from './lv01-pair.mjs';
+import {manifestSha,hash,json,packet,factSample} from './lv01-pair.mjs';
 import {wireDraftProvider} from '../../apps/api/dist/narrative-engine/n3/provider-wire.js';
 import {httpExchange} from '../../apps/api/dist/narrative-engine/n3/transport.js';
 
@@ -230,21 +231,11 @@ async function run(){
       return {newModelCalls:0,hostAttempts,journalReservations:rows().length,workerWireMatches:24};
     }
     if(mode.endsWith('verdict')) {
-      const reply=await parse(process.argv[3]);
-      const p=book.prepare("select * from pairs where verdict is null or decision='HOLD' order by pair limit 1").get();
-      assert.ok(p,'NO_PENDING_PRECHECK');
-      const decision=verifyVerdict(JSON.parse(p.packet),reply);
-      book.exec('begin immediate');
-      try {
-        book.prepare('insert into prechecks(pair,sha,verdict,decision) values(?,?,?,?)').run(p.pair,hash(json(reply)),json(reply),decision);
-        book.prepare('update pairs set verdict=?,decision=? where pair=?').run(json(reply),decision,p.pair);
-        book.exec('commit');
-      } catch (error) {book.exec('rollback');throw error;}
-      return {pair:p.pair,decision};
+      return recordReview(book,folder,await readFile(process.argv[3]));
     }
     if(rows().some(r=>r.stop)) return {status:'STOPPED',exposureRetained:true};
     const pairs=book.prepare('select * from pairs order by pair').all();
-    const pending=pairs.find(p=>p.decision!=='RELEASE');
+    const pending=pendingPair(pairs);
     if(pending) return {status:pending.decision??'AWAITING_F1',pair:pending.pair};
     if(pairs.length===12) return {status:'COMPLETE',calls:rows().length};
     if (!simulated) await ready();
