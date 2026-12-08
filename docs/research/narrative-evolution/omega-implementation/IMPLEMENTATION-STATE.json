@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "task": "JX-NARRATIVE-OMEGA",
   "implementationMaxAiSubagents": 0,
-  "providerDispatch": "HELD_AT_PAIR_01_FACT_PRECHECK",
+  "providerDispatch": "HELD_BY_F1_VERDICT",
   "instructionCommit": "da4fbf9ddeb6feb35870797c4e712aae3d6e3420",
   "baseCommit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
   "stage": "D8",
-  "status": "LV01_PAIR_01_DELIVERED_AWAITING_F1",
+  "status": "LV01_PAIR_01_HOLD",
   "repos": [
     {
       "name": "Nine-cloud",
@@ -30,8 +30,8 @@
       "verifiedProductCandidate": "ffc08584e6f82350c97c05a1cb5d0a77182a4755"
     }
   ],
-  "lastCompletedAction": "三席回执已登记。第一对两格均已交付，原始响应与正文已保全，F1 原始包及空表已回读。",
-  "nextAction": "等待负责人转交 LV01-F1 针对第一对的独立原始答卷。",
+  "lastCompletedAction": "第一对 F1 原始答卷已逐字节封存，正式 verdict 返回 HOLD。",
+  "nextAction": "保持停派。保管者可补充有来源且获准披露的材料，由独立 F1 追加事实核查答卷。",
   "tests": [
     "typecheck:  PASS",
     "api-build:  PASS",
@@ -60,7 +60,7 @@
   ],
   "uncommittedFiles": [],
   "engineeringEvidence": "POST-REVIEW-CLOSEOUT.md / post-review-local-evidence.json",
-  "literaryEvaluation": "LV01_FIRST_PAIR_DELIVERED_REVIEWS_PENDING",
+  "literaryEvaluation": "LV01_PAIR_01_FACT_PRECHECK_HOLD",
   "productionApproval": "NOT_GRANTED",
   "newPaidCalls": 2,
   "newSpendCny": null,
@@ -125,7 +125,7 @@
     "dispatches": 0
   },
   "lv01": {
-    "stage": "AWAITING_F1",
+    "stage": "HOLD",
     "ownerApproval": "LV01-authorization.json",
     "candidate": "e6eba4cf5ea17881f91fdb4dca2215ac802bf73b",
     "manifest": "bbf8401002314a7de2da523707a9723b467fe7a548f9973821bd87db43746cfc",
@@ -134,12 +134,27 @@
     "officialReservations": 2,
     "officialDispatches": 2,
     "realPairs": 1,
-    "realReviews": 0,
+    "realReviews": 1,
     "delivered": 2,
     "usageTariffUSD": 0.0001832,
     "invoiceUSD": null,
     "seatReadiness": "CONFIRMED_BY_OWNER",
     "pair1PacketSha256": "5d5920b9be7c53dc51d023f2cb811b454a9be6b82eb74049ce90f30f26931636",
-    "pair1BlankSha256": "d1d9c372eeb8f641e2fca469ba063168b61be1d13a917e8a63c13b2961237f67"
+    "pair1BlankSha256": "d1d9c372eeb8f641e2fca469ba063168b61be1d13a917e8a63c13b2961237f67",
+    "pair1FactPrecheck": {
+      "pair": 1,
+      "decision": "HOLD",
+      "rawAnswerSha256": "a3ffb38a2f7152c87370223f20031da9a4402e07e4e85dd3f4e7bfcc70974f9a",
+      "normalizedLedgerSha256": "a3ffb38a2f7152c87370223f20031da9a4402e07e4e85dd3f4e7bfcc70974f9a",
+      "packetSha256": "5d5920b9be7c53dc51d023f2cb811b454a9be6b82eb74049ce90f30f26931636",
+      "claims": 32,
+      "counts": {
+        "CLEAR": 6,
+        "UNRESOLVED": 26
+      },
+      "importantUnresolved": 11,
+      "formalDispatches": 2,
+      "pair02Dispatches": 0
+    }
   }
 }
