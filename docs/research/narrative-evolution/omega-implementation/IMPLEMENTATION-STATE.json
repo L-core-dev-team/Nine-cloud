@@ -6,7 +6,7 @@
   "instructionCommit": "da4fbf9ddeb6feb35870797c4e712aae3d6e3420",
   "baseCommit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
   "stage": "D8",
-  "status": "PACKAGE_PREPARED_ROLES_UNASSIGNED",
+  "status": "LV01_APPROVED_PAUSED_AWAITING_SEAT_RECEIPTS",
   "repos": [
     {
       "name": "Nine-cloud",
@@ -30,8 +30,8 @@
       "verifiedProductCandidate": "ffc08584e6f82350c97c05a1cb5d0a77182a4755"
     }
   ],
-  "lastCompletedAction": "真实 Edge 三仓旅程和回归通过。六个真实 P1 场景已在修订候选冻结。私有 ZIP 可离线独立复算。",
-  "nextAction": "由负责人落实独立读者、事实核查与保管席位，决定是否批准本包和费用。",
+  "lastCompletedAction": "正式库比对 24 格发送字节，离线演练验证持久捕获恢复、计量、停派与盲评分包。",
+  "nextAction": "等待负责人汇总 LV01-L1、L2、F1 三个新会话的真实就绪回执；核对正式私有凭据加载和运行条件。",
   "tests": [
     "typecheck:  PASS",
     "api-build:  PASS",
@@ -60,7 +60,7 @@
   ],
   "uncommittedFiles": [],
   "engineeringEvidence": "POST-REVIEW-CLOSEOUT.md / post-review-local-evidence.json",
-  "literaryEvaluation": "NOT_AUTHORIZED_NOT_RUN",
+  "literaryEvaluation": "LV01_BUDGET_APPROVED_NOT_RUN",
   "productionApproval": "NOT_GRANTED",
   "newPaidCalls": 0,
   "newSpendCny": 0,
@@ -123,5 +123,17 @@
     "previousFreezeManifest": "7e30fc748f692a9be6956cf47c7bba2852432f9ea7b9cb36f075b214ff6b5649",
     "readerRoles": "UNASSIGNED",
     "dispatches": 0
+  },
+  "lv01": {
+    "stage": "PRE_DISPATCH",
+    "ownerApproval": "LV01-authorization.json",
+    "candidate": "e6eba4cf5ea17881f91fdb4dca2215ac802bf73b",
+    "manifest": "bbf8401002314a7de2da523707a9723b467fe7a548f9973821bd87db43746cfc",
+    "operatorGuide": "LV01.md",
+    "screen": "AI_ASSISTED_DEVELOPMENT_ONLY",
+    "officialReservations": 0,
+    "officialDispatches": 0,
+    "realPairs": 0,
+    "realReviews": 0
   }
 }

@@ -89,6 +89,14 @@ def issue(root, archive_path, manifest_sha, outcomes):
                   for line in r["shownFeedback"]), "displayed necessary information")
             evidence = []
             sources = {"input": list(text_nodes(json.loads(raw))), "authority": list(text_nodes(json.loads(authority)))}
+            # Player-authorized descriptions are part of the frozen delivery brief.
+            # Tie each projected source back to its actual P1 receipt before accepting it.
+            if manifest.get("version") == 2:
+                event_ids = {e["id"] for t in json.loads(authority) for e in t["receipt"]["decision"]["events"]}
+                sources["authority"].extend(f["authorizedDescription"] for f in material["facts"]["settlementTrace"]
+                    if f.get("eventRef") in event_ids and f.get("authorizedDescription"))
+                sources["authority"].extend(a["renderedText"] for a in material["anchors"]
+                    if a["allowedFrame"] == "authorized_utterance" and a["settlementId"].rsplit(":", 1)[0] in event_ids)
             for extract in r["clearedFactExcerpts"]:
                 kind, quote = extract["kind"], extract["quote"]
                 check(has_text(quote) and any(quote in s for s in sources[kind]), "unbound excerpt")
@@ -204,14 +212,19 @@ def summary(mapping, locks, commitments):
             for dim in DIMS:
                 values = {arm: [g[dim]["value"] if g else None for g in gs] for arm, gs in grades.items()}
                 diffs = [a-b if a is not None and b is not None else None for a,b in zip(values["Omega"],values["N3-H"])]
-                metrics[dim] = {"byReader": diffs, "meanDelta": mean(diffs) if None not in diffs else None,
+                metrics[dim] = {"scoresByArm": values, "byReader": diffs, "meanDelta": mean(diffs) if None not in diffs else None,
                     "dropsAtLeastTwo": sum(d is not None and d <= -2 for d in diffs),
                     "lowScoresAtMostTwo": {a: sum(v is not None and v <= 2 for v in vv) for a,vv in values.items()}}
             result["scenes"][scene] = metrics
         result["dimensions"] = {}
         for dim in DIMS:
             ds = [v[dim]["meanDelta"] for v in result["scenes"].values()]
-            result["dimensions"][dim] = {"equalSixSceneMean": mean(ds) if len(ds)==6 and None not in ds else None,
+            arm_means = {}
+            for arm in ("N3-H", "Omega"):
+                scene_scores = [v[dim]["scoresByArm"][arm] for v in result["scenes"].values()]
+                arm_means[arm] = (mean(mean(scores) for scores in scene_scores)
+                                  if len(scene_scores) == 6 and all(None not in scores for scores in scene_scores) else None)
+            result["dimensions"][dim] = {"equalSixSceneMeanByArm": arm_means, "equalSixSceneMean": mean(ds) if len(ds)==6 and None not in ds else None,
                 "wins": sum(d is not None and d>0 for d in ds), "ties": ds.count(0),
                 "losses": sum(d is not None and d<0 for d in ds), "missing": ds.count(None)}
         report["models"][model] = result

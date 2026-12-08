@@ -66,7 +66,7 @@ with tempfile.TemporaryDirectory() as tmp:
     commitments = [r["digest"](p) for p in locks]
     report = r["summary"](out/"custodian-only.json", locks, commitments)
     a = report["models"]["synthetic-a"]
-    assert a["dimensions"]["overall"] == dict(equalSixSceneMean=None, wins=0, losses=0, ties=5, missing=1)
+    assert a["dimensions"]["overall"] == dict(equalSixSceneMeanByArm={"N3-H":3,"Omega":None}, equalSixSceneMean=None, wins=0, losses=0, ties=5, missing=1)
     assert a["byArm"]["Omega"]["planned"] == 6 and a["byArm"]["Omega"]["unknownFees"] == 1
     assert report["models"]["synthetic-b"]["dimensions"]["language"]["ties"] == 6
     assert report["importantUnresolved"] and len(report["models"]) == 2
