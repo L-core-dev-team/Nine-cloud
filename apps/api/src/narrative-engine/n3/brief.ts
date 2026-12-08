@@ -78,7 +78,7 @@ function selectContinuity(history: SceneHistory, binding: NarrativeTurnBinding, 
   const seen = new Set<string>();
   const limits = { K1: factLimit, K3: 3 };
   return sorted.filter(ep => {
-    const key = ep.kind + ':' + ep.text.trim();
+    const key = ep.kind + ':' + (binding.narrativePolicyVersion.endsWith('/plain-text-v2') ? ep.sourceRef : ep.text.trim());
     if (seen.has(key) || limits[ep.kind] <= 0) return false;
     limits[ep.kind]--;
     seen.add(key);

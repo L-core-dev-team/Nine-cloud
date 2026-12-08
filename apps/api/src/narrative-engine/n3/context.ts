@@ -8,11 +8,13 @@ const wageSource = ferryWorker && 'identity' in ferryWorker.content &&
   ferryWorker.content.identity==='芦花渡摆渡人，工钱按趟算，一天一趟。'
   ? {kind:'content' as const,entryId:ferryWorker.id,artifactHash:hashData(ferryWorker),fieldPath:'content.identity'} : null;
 
+// Development clock vocabulary. A phase describes game time only, without a light or weather assertion.
+const ferryMorning={start:5*60,end:9*60,label:'晨间'} as const;
 export function gameClock(minute: number) {
   if (!Number.isSafeInteger(minute) || minute < 0) throw Error('INVALID_GAME_MINUTE');
   const dayMinute = minute % 1440;
   const localTime = [Math.floor(dayMinute / 60), dayMinute % 60].map(n => String(n).padStart(2,'0')).join(':');
-  return {gameMinute:minute, localTime};
+  return {gameMinute:minute,localTime,...(dayMinute>=ferryMorning.start && dayMinute<ferryMorning.end ? {phase:ferryMorning.label} : {})};
 }
 
 export function compileFactBundles(brief: Pick<SceneBrief,'facts'|'binding'|'characters'|'setting'>): FactBundle[] {
@@ -77,7 +79,7 @@ export function compileAuthorView(brief:SceneBrief) {
       s.source.kind==='event'?[s.source.eventId]:[]))]};
   const mandatory = {
     当前行动:brief.playerExpression??brief.actionSummary,当轮变化:selected.filter(row=>row.predicate==='action.result').map(row=>row.value),
-    时间:clock.localTime,地点:brief.setting.placeLabel,当场所见:brief.visibleRuleEvent?.text,
+    时间:clock.phase ? clock.localTime+'（'+clock.phase+'）' : clock.localTime,地点:brief.setting.placeLabel,当场所见:brief.visibleRuleEvent?.text,
     在场人物:brief.characters.map(row=>({姓名:row.name,身份:row.stableCharacterRefs,此刻的关切:row.currentGoalRefs})),
     规则变化:selected.filter(row=>row.predicate==='resource.change').map(row=>row.value),
     人物可用见闻:grants.map(view=>({
@@ -95,4 +97,15 @@ export function compileAuthorView(brief:SceneBrief) {
   if (brief.expression) optional.push({kind:'expression',sourceRef:brief.expression.publicationHash,value:{上回合发表的表达:brief.expression.text,用途:'仅延续笔调或意象'}});
   if (brief.direction?.craftCue) optional.push({kind:'cue',sourceRef:brief.binding.receiptId,value:{可取写法:brief.direction.craftCue}});
   return {mandatory,optional,required};
+}
+
+export function firstUnreadParagraph(text:string,readCodepoints:number,budget=160) {
+  let end=0;
+  for (const part of text.split(/((?:\r?\n){2,})/u)) {
+    const length=Array.from(part).length;
+    const start=end;
+    end+=length;
+    if (start>=readCodepoints && part.trim() && length<=budget) return part;
+  }
+  return undefined;
 }

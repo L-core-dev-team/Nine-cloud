@@ -23,6 +23,10 @@ export async function checkExternalConsumers(first,page,origin,read) {
     return {status:res.status,body:await res.json()};
   },activation);
   assert.equal(result.status,200);
+  // Simulate a lost acknowledgement at the consumer. Reconciliation resubmits the original unmodified action.
+  const duplicate=await page.request.post(origin+activation.route,{headers:{Origin:origin},data:activation.request});
+  assert.equal(duplicate.status(),200);
+  assert.deepEqual((await duplicate.json()).receipt,result.body.receipt);
   const receipt=result.body.receipt;
   assert.equal(genesis.matchReceipt(activation,receipt).decision,'accepted');
   const next=await read();

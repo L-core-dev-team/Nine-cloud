@@ -46,7 +46,7 @@ const fact = z.strictObject({id, subjectIds:z.array(id).min(1), source:z.array(S
   eventMinute:revision.nullable(), learnedMinute:revision.nullable(), validFrom:revision.nullable(), validUntil:revision.nullable()});
 export const FactBundleSchema = z.discriminatedUnion('predicate', [
   fact.extend({predicate:z.literal('work.compensation'),value:z.strictObject({unit:z.literal('trip'),dailyTrips:z.int().positive(),condition:id})}),
-  fact.extend({predicate:z.literal('world.clock'),value:z.strictObject({gameMinute:revision,localTime:z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/)})}),
+  fact.extend({predicate:z.literal('world.clock'),value:z.strictObject({gameMinute:revision,phase:z.literal('晨间').optional(),localTime:z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/)})}),
   fact.extend({predicate:z.literal('action.result'),value:z.strictObject({description:id,outcome:id,volition:z.enum(['voluntary','rule_forced','unknown'])})}),
   fact.extend({predicate:z.literal('resource.change'),value:z.strictObject({holderId:id,resourceId:id,unit:id,before:z.number(),after:z.number(),delta:z.number()})}),
 ]);
@@ -82,6 +82,6 @@ export const FrozenSourceManifestSchema = z.strictObject({schemaVersion:z.litera
 
 export const OmegaReadingPageSchema=z.object({revision:z.int().nonnegative(),scope:AuthorityScopeV2Schema,story:z.object({
   nextBefore:z.int().nonnegative().nullable(),
-  items:z.array(z.object({presentation:PresentationEnvelopeV2Schema,expressionQuarantined:z.boolean().default(false),readCodepoints:z.int().nonnegative().default(0),text:z.string().nullable(),feedback:z.array(z.string())})).max(20),
+  items:z.array(z.object({presentation:PresentationEnvelopeV2Schema,expressionQuarantined:z.boolean().default(false),exposed:z.boolean().default(false),readCodepoints:z.int().nonnegative().default(0),text:z.string().nullable(),feedback:z.array(z.string())})).max(20),
 })});
 export type OmegaReadingPage=z.infer<typeof OmegaReadingPageSchema>;

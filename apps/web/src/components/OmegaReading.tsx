@@ -17,13 +17,36 @@ function mergeReadingPage(prior:Page|null, next:Page):Page {
     if (old.presentation.publication && row.presentation.publication &&
         old.presentation.publication.publicationId===row.presentation.publication.publicationId &&
         old.presentation.publication.contentHash===row.presentation.publication.contentHash)
-      return {...row,readCodepoints:Math.max(row.readCodepoints,old.readCodepoints)};
+      return {...row,exposed:old.exposed||row.exposed,readCodepoints:Math.max(row.readCodepoints,old.readCodepoints)};
     return row;
   });
   return {...next,story:{...next.story,items}};
 }
 
-export function OmegaReading({save,read}:{save:SaveEnvelope;read:(path:string,method?:string,body?:unknown)=>Promise<Record<string,unknown>>}) {
+type ReadExperience=(path:string,method?:string,body?:unknown)=>Promise<Record<string,unknown>>;
+function VisibleProse({item,read}:{item:Page['story']['items'][number];read:ReadExperience}) {
+  const paragraph=useRef<HTMLParagraphElement>(null);
+  const {presentation:p}=item;
+  useEffect(()=>{
+    const node=paragraph.current,publication=p.publication;
+    if (!node || item.exposed || !publication) return;
+    const observer=new IntersectionObserver(entries=>{
+      if (document.visibilityState!=='visible' || !entries.some(entry=>entry.isIntersecting)) return;
+      observer.disconnect();
+      // Zero records exposure only. Explicit reading progress remains monotonic on the server.
+      void read('/api/games/'+encodeURIComponent(p.scope.saveId)+'/experience/read','POST',{
+        turnId:p.turnId,epoch:p.scope.deletionEpoch,publicationId:publication.publicationId,
+        contentHash:publication.contentHash,codepoints:0}).catch(()=>{});
+    });
+    observer.observe(node);
+    const onVisible=()=>{if(document.visibilityState==='visible'){observer.unobserve(node);observer.observe(node)}};
+    document.addEventListener('visibilitychange',onVisible);
+    return ()=>{observer.disconnect();document.removeEventListener('visibilitychange',onVisible)};
+  },[item.exposed,p,read]);
+  return <p ref={paragraph} style={{whiteSpace:'pre-wrap'}}>{item.text}</p>;
+}
+
+export function OmegaReading({save,read}:{save:SaveEnvelope;read:ReadExperience}) {
   const [page,setPage]=useState<Page|null>(null);
   const [error,setError]=useState(false);
   const [history,setHistory]=useState<{key:string;items:Page['story']['items'];cursor:number|null}|null>(null);
@@ -103,7 +126,7 @@ export function OmegaReading({save,read}:{save:SaveEnvelope;read:(path:string,me
     <section className="story-prose" data-reading-id={p.turnId} key={p.turnId}>
       {feedback.map((line,i)=><p key={i}>{line}</p>)}
       {item.expressionQuarantined && <p>此稿已停止用于后续表达接续。</p>}
-      {text!==null && <p style={{whiteSpace:'pre-wrap'}}>{text}</p>}
+      {text!==null && <VisibleProse item={item} read={read}/>}
       {p.status==='pending'&&<p role="status">正文生成中</p>}
       {['failed','withheld'].includes(p.status)&&<p role="status">本回合仅交付规则结果。</p>}
       {text!==null && p.publication && (item.readCodepoints>=Array.from(text).length ? <span>已读</span> :

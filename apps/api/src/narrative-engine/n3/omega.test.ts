@@ -1,6 +1,6 @@
 import { httpExchange } from './transport.js';
 import { expect, it, vi } from 'vitest';
-import { gameClock, meaningClosure } from './context.js';
+import { firstUnreadParagraph, gameClock, meaningClosure } from './context.js';
 import { parseDraft, renderDraft, type AuthorRequest } from './draft.js';
 import { makeWireRequest, wireDraftProvider } from './provider-wire.js';
 it('preserves authored text, distinguishes marker leakage, keeps the v1 reader',()=>{
@@ -8,7 +8,9 @@ it('preserves authored text, distinguishes marker leakage, keeps the v1 reader',
   expect(renderDraft(parseDraft(wire,'plain-text-v2'),[],'plain-text-v2').prose).toBe(wire.content);
   expect(parseDraft(wire,'plain-text-v1').prose).toBe(wire.content.trim());
   expect(()=>parseDraft({...wire,content:'[[Q:q1]]'},'plain-text-v2')).toThrow('RESERVED_ANCHOR');
-  expect(gameClock(345).localTime).toBe('05:45');
+  expect(gameClock(345)).toEqual({gameMinute:345,localTime:'05:45',phase:'晨间'});
+  expect(gameClock(360).phase).toBe('晨间');
+  expect(gameClock(540)).not.toHaveProperty('phase');
   expect(gameClock(360).localTime).toBe('06:00');
   expect(()=>meaningClosure([],['missing'])).toThrow('INCOMPLETE_FACT_CLOSURE');
 });
@@ -55,4 +57,12 @@ it('redacts a reflected synthetic credential and retains usage on model identity
     budget:{inputBound:700,method:'utf8-bytes-plus-512-v1',omittedOptional:0}},new AbortController().signal);
   expect(response).toMatchObject({servedModel:'other',inputTokens:27,outputTokens:3});
   expect(()=>parseDraft(response,'plain-text-v2')).toThrow('IDENTITY_MISMATCH');
+});
+
+it('recalls only whole unread passages within the Unicode codepoint budget',()=>{
+  const body='甲🌙。\r\n\r\n后来。';
+  expect(firstUnreadParagraph(body,0,3)).toBe('甲🌙。');
+  expect(firstUnreadParagraph(body,1,3)).toBe('后来。');
+  expect(firstUnreadParagraph(body,Array.from(body).length)).toBeUndefined();
+  expect(firstUnreadParagraph('甲'.repeat(161),0)).toBeUndefined();
 });

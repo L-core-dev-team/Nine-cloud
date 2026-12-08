@@ -58,11 +58,15 @@ try {
   await page.waitForFunction(()=>document.querySelector('#status').textContent==='published');
   assert.equal(await page.locator('#prose').textContent(),body);
   if (process.env.OMEGA_CAPTURE_PATH) await page.screenshot({path:process.env.OMEGA_CAPTURE_PATH});
+  assert.equal(first.story.items[0].exposed,false);
   const product=await page.context().newPage();
   await product.goto(origin+'/game/'+id);
   const article=product.locator('[data-reading-id="'+first.story.items[0].presentation.turnId+'"]');
   await article.getByText(body,{exact:true}).waitFor();
   assert.match(await article.textContent(),/我留到下一趟船/);
+  await product.bringToFront();
+  await article.getByText(body,{exact:true}).scrollIntoViewIfNeeded();
+  await product.waitForFunction(async path=>(await (await fetch(path)).json()).story.items[0].exposed,path);
   assert.equal((await read()).story.items[0].readCodepoints,0);
   await article.getByRole('button',{name:'标记已读'}).click();
   await article.getByText('已读',{exact:true}).waitFor();

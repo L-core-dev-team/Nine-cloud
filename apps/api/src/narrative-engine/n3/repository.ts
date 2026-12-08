@@ -12,6 +12,7 @@ import type { NarrativeArtifact, NarrativeDeliveryState, NarrativePresentationPo
 import type { AcceptedTurnCommitInput } from '../../services/npc-memory-turn-transaction.js';
 import { bindTurn, compileScene, emptyHistory, episodesFrom, type SceneHistory, type TurnInput } from './brief.js';
 import { DraftError, encodeFixture, type WireEncoder, finalizeArtifact, makeAuthorRequest, parseDraft, renderDraft, type AuthorRequest, type DraftProtocol, type ProviderEvidence } from './draft.js';
+import { firstUnreadParagraph } from './context.js';
 import { hashData, hashText } from './settlement.js';
 import { policyVersion, visibilityVersion, type Episode, type KnowledgeMode, type NarrativePolicy, type SceneBrief } from './types.js';
 
@@ -188,13 +189,14 @@ export class NarrativeN3Repository {
   private async adjacentExpression(client:PoolClient, current:SceneBrief): Promise<SceneBrief['expression']> {
     const b = current.binding;
     if (!this.allowExpression || b.branchId !== 'root' || !current.factBundles) return;
-    const previous = (await client.query<Job & {manifest:unknown;body:Buffer;event_ids:string[]}>(`SELECT j.*,m.manifest,p.body,
+    const previous = (await client.query<Job & {manifest:unknown;body:Buffer;read_codepoints:number;event_ids:string[]}>(`SELECT j.*,m.manifest,p.body,coalesce(pos.codepoints,0) AS read_codepoints,
       ARRAY(SELECT e.id::text FROM public.turn_events e WHERE e.save_id=j.save_id AND e.branch_id=j.branch_id
         AND e.idempotency_key=j.request_key AND e.after_revision=j.revision AND e.source='RULES'
         AND (e.event_type NOT LIKE 'omega.%' OR e.payload->'playerWitness'='true'::jsonb)) AS event_ids
       FROM ${this.space}.jobs j JOIN ${this.space}.wire_manifests m ON m.attempt=j.attempt AND m.save_id=j.save_id AND m.request_key=j.request_key
       JOIN ${this.space}.omega_publications p ON p.save_id=j.save_id AND p.request_key=j.request_key AND p.epoch=j.epoch
         AND p.content_hash=j.artifact->>'renderedHash' AND p.receipt_digest=j.binding->>'receiptId'
+      LEFT JOIN ${this.space}.read_positions pos ON pos.save_id=j.save_id AND pos.request_key=j.request_key AND pos.publication_hash=p.content_hash
       WHERE j.save_id=$1 AND j.branch_id=$2 AND j.epoch=$3 AND j.revision=$4 AND j.policy=$5 AND j.state='PUBLISHED'
       AND NOT EXISTS(SELECT 1 FROM ${this.space}.expression_quarantine q WHERE q.save_id=j.save_id AND q.request_key=j.request_key
         AND q.publication_hash=j.artifact->>'renderedHash')`,[b.saveId,b.branchId,b.deletionEpoch,b.beforeRevision,this.version])).rows[0];
@@ -222,7 +224,7 @@ export class NarrativeN3Repository {
     // A passage involving a former personal grant or obligation needs re-authorization outside this narrow profile.
     if (prior.knowledge.some(view=>view.visibility==='shared' && view.summary) || prior.obligations.length || prior.expression ||
         prior.factBundles.some(row=>row.source.some(ref=>ref.kind!=='event' && ref.kind!=='content'))) return;
-    const text = artifact.renderedProse.split(/(?:\r?\n){2,}/u).find(p=>p.trim() && Array.from(p).length<=160);
+    const text = firstUnreadParagraph(artifact.renderedProse,previous.read_codepoints);
     if (text) return {text,publicationHash:artifact.renderedHash,turnId:prior.binding.turnId,revision:prior.binding.afterRevision,sourceChecked:true};
   }
 
@@ -333,7 +335,7 @@ export class NarrativeN3Repository {
       const identity={saveId,branchId:save.branchId,ruleVersion:save.ruleVersion,canonVersion:save.canonVersion,canonArtifactHash};
       const scope={...identity,deletionEpoch:result.rows[0].epoch,visibilityPolicyVersion:visibilityVersion};
       const page=await client.query(`SELECT j.request_key,j.binding,j.revision,j.state,j.feedback,j.presentation_revision,
-         r.result,p.publication_id,p.protocol,p.content_hash,p.body,coalesce(pos.codepoints,0) AS read_codepoints,(q.request_key IS NOT NULL) AS quarantined
+         r.result,p.publication_id,p.protocol,p.content_hash,p.body,(pos.codepoints IS NOT NULL) AS exposed,coalesce(pos.codepoints,0) AS read_codepoints,(q.request_key IS NOT NULL) AS quarantined
         FROM ${this.space}.jobs j JOIN public.turn_requests r ON r.save_id=j.save_id AND r.idempotency_key=j.request_key
         LEFT JOIN ${this.space}.omega_publications p ON p.save_id=j.save_id AND p.request_key=j.request_key AND p.epoch=j.epoch
         LEFT JOIN ${this.space}.expression_quarantine q ON q.save_id=p.save_id AND q.request_key=p.request_key AND q.publication_hash=p.content_hash
@@ -355,7 +357,7 @@ export class NarrativeN3Repository {
           presentationRevision:Number(row.presentation_revision),policyVersion:this.version,receiptDigest:row.binding.receiptId,
           taskId:status==='not_requested'?null:row.request_key,generationMode:status==='not_requested'?'none':'fixture',
           status,publication:published?{publicationId:row.publication_id,contentHash:row.content_hash,bodyProtocol:row.protocol}:null});
-        return {receipt:playerReceipt(receipt),text:body,source:published?'deterministic':null,presentation,feedback:row.feedback,expressionQuarantined:row.quarantined,readCodepoints:Number(row.read_codepoints)};
+        return {receipt:playerReceipt(receipt),text:body,source:published?'deterministic':null,presentation,feedback:row.feedback,expressionQuarantined:row.quarantined,exposed:row.exposed,readCodepoints:Number(row.read_codepoints)};
       });
       const revision=save.revision;
       const place={id:save.state.locationId,label:approvedLabel(save.state.locationId)??'当前地点'};

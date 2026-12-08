@@ -14,6 +14,7 @@ const hSha='76994714fedaaea683fc3ee64c0cb87ad6293983';
 assert.equal(git(base,'rev-parse','HEAD'),hSha);
 assert.equal(git(base,'status','--porcelain','--untracked-files=no'),'');
 assert.notEqual(git(root,'rev-parse','--abbrev-ref','HEAD'),'main');
+assert.equal(git(root,'status','--porcelain'),'','commit the candidate before freezing its requests');
 assert.ok(!out.toLowerCase().startsWith(resolve(root).toLowerCase()));
 await mkdir(out,{recursive:false});
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -122,7 +123,14 @@ try {
     const pair=cells.filter(c=>c.model===cell.model && c.scene===cell.scene);
     assert.deepEqual(pair.map(c=>c.arm).sort(),['N3-H','Omega']);
   }
-  const manifest={version:1,controlProfile:'exact-N3-H',controlCommit:hSha,candidateCommit:git(root,'rev-parse','HEAD'),
+  const runtimeHashes={};
+  for(const [name,dir] of [['control',base],['candidate',root]]) {
+    const files={};
+    for(const file of ['brief','draft','provider-wire','repository',...(name==='candidate'?['context']:[])])
+      files[file]=hash(await readFile(join(dir,'apps/api/dist',n3+file+'.js')));
+    runtimeHashes[name]=files;
+  }
+  const manifest={version:1,runtimeHashes,controlProfile:'exact-N3-H',controlCommit:hSha,candidateCommit:git(root,'rev-parse','HEAD'),
     state:'OFFLINE_PROPOSAL',authorizedCalls:0,authorizedSpend:0,readerAssignment:'PENDING',bindings,cells};
   const bytes=JSON.stringify(manifest,null,2)+'\n';
   await writeFile(join(out,'manifest.json'),bytes,{flag:'wx'});
