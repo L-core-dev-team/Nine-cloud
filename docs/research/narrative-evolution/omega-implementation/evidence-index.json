@@ -1,0 +1,70 @@
+{
+  "testedCommit": "0d21c34b8678fa3499e6753152adaff1757144ce",
+  "node": "v24.16.0",
+  "pnpm": "11.19.0",
+  "postgres": "17.11",
+  "transport": "offline only",
+  "privateDirectory": "sibling validation directory, outside all repositories",
+  "logs": [
+    {
+      "file": "api-accepted.log",
+      "bytes": 415,
+      "sha256": "8e6367b9e6f1b85a32cc7c3c76fc30fac45865f19e6e84f511da56f59de92b68"
+    },
+    {
+      "file": "edge-accepted.log",
+      "bytes": 367,
+      "sha256": "f7acc9dd8228de8e3ddb4ff57fc57870247c5495b4cbe5018ce269bcdcf098c2"
+    },
+    {
+      "file": "typecheck-close.log",
+      "bytes": 828,
+      "sha256": "8616562f0b2c7577e5c809a23974f7057b872e5f5ee427e716fde77804d9f081"
+    },
+    {
+      "file": "build-close.log",
+      "bytes": 24,
+      "sha256": "f876ec7553e281fa587d8701697920d525b114d9d39b68dbbc592bcfec6b09ce"
+    },
+    {
+      "file": "build-web-close.log",
+      "bytes": 16407,
+      "sha256": "ea38b78691839a1de8f798c6f552de0882880525c5cb87e4bd04b98611688720"
+    },
+    {
+      "file": "legacy-migration-final.log",
+      "bytes": 434,
+      "sha256": "7b36d0751967dea40ab6f055bb39f381871f58d9ee457d4c6b57c9acbcda0615"
+    },
+    {
+      "file": "legacy-recovery-final.log",
+      "bytes": 1615,
+      "sha256": "d755aab944296e7ae8b3bf388f3ac2ee919296421fba0ab3dfb90bfed3a7da4f"
+    },
+    {
+      "file": "Nine-cloud-Yingjie-final.log",
+      "bytes": 1703,
+      "sha256": "59cca11f6adbfb20ad503dcdaec1b7742b7441058a813777f9fd0a267c22248b"
+    },
+    {
+      "file": "Nine-cloud-Genesis-of-Destiny-final.log",
+      "bytes": 2844,
+      "sha256": "22e56b6a407cf4eebfec69cfa16f3f0c7884797fa3e4f2a52fd5516d5d7c6d47"
+    },
+    {
+      "file": "performance-0d21c34b.txt",
+      "bytes": 3051,
+      "sha256": "0a11d7ef26c6de0c79ffd46d3e537b0b68fb9a121abda6aca6a362f4e145f0d9"
+    },
+    {
+      "file": "freeze-release.log",
+      "bytes": 470,
+      "sha256": "620e5f6bfdf32b07e0dadd1bda78004d2511cd83b831c6ed0db1c0fb95f92099"
+    },
+    {
+      "file": "omega-final-play.png",
+      "bytes": 40044,
+      "sha256": "67fbbcb91f239c86764bbf14aadab74a6548ffe42ac6963c3d7e00d0b4a5b428"
+    }
+  ]
+}

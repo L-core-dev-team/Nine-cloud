@@ -1,0 +1,482 @@
+{
+  "series": [
+    {
+      "candidate": "4e856567ff00a0a9ef6808ed4052dda6e57a593f",
+      "baseline": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "node": "v24.16.0",
+      "pg": "17.11",
+      "fixtureDigest": "a7a707694681393362eb4c4e60894307291b27ec898c612fcd69d37c8a78e180",
+      "scope": "two matched P1 actions; isolated PG; alternating arms; empty prior narrative history; signed-in test identity",
+      "measuredBatches": 60,
+      "compilesPerBatch": 8,
+      "heapMeasure": "process heap delta per compile batch, includes GC",
+      "summary": [
+        {
+          "protocol": "plain-text-v1",
+          "compiledFiles": {
+            "brief": "8b93c8fbd5454e50d48c73bd09e764a55a5e21b42e31a5aa68351360c30c4b94",
+            "draft": "6c6bf41a84e5858eb3f5a8efa36328dc08a045f80f55abfee5b1142bccf81489",
+            "repository": "ead576898c11646d6a9329f77520108e520b14a9d44e80161cb3c38c003bf739",
+            "provider-wire": "503f4c5dd08d26d7b3edc6b6f413050437e1774ac25a56f2226ead271d71c950"
+          },
+          "metrics": {
+            "compileMs": {
+              "p50": 0.32382499999999936,
+              "p95": 0.4032500000000141,
+              "max": 0.5800624999999968
+            },
+            "seedMs": {
+              "p50": 5.2599999999997635,
+              "p95": 6.068100000000186,
+              "max": 6.638599999999997
+            },
+            "queries": {
+              "p50": 9,
+              "p95": 9,
+              "max": 9
+            },
+            "wireBytes": {
+              "p50": 1446,
+              "p95": 1535,
+              "max": 1535
+            },
+            "cpuUs": {
+              "p50": 0,
+              "p95": 2000,
+              "max": 4000
+            },
+            "heapChange": {
+              "p50": 678249,
+              "p95": 696302,
+              "max": 767837
+            }
+          }
+        },
+        {
+          "protocol": "plain-text-v2",
+          "compiledFiles": {
+            "brief": "9e7e1159d690f30c9534322469705d37661e9d7caf98356817b7ee932c899b30",
+            "draft": "148018cc60f7bdc130648974e3b34105645b7f0df34e8d1c9d1ff7c41903a33f",
+            "repository": "d0d14ab5a4c862c2865045c783f945359db7c1491ddf9be837c80411297837c7",
+            "provider-wire": "0fd643fc63e3b23d74c9f0c8f6d9604fb1ae7faacaeb9398c0f79054fac40c14"
+          },
+          "metrics": {
+            "compileMs": {
+              "p50": 0.38823750000000246,
+              "p95": 0.48421250000001237,
+              "max": 0.5108125000000427
+            },
+            "seedMs": {
+              "p50": 6.3520000000003165,
+              "p95": 7.567200000000412,
+              "max": 8.472900000000209
+            },
+            "queries": {
+              "p50": 10,
+              "p95": 10,
+              "max": 10
+            },
+            "wireBytes": {
+              "p50": 1103,
+              "p95": 1188,
+              "max": 1188
+            },
+            "cpuUs": {
+              "p50": 0,
+              "p95": 2000,
+              "max": 4000
+            },
+            "heapChange": {
+              "p50": 730069,
+              "p95": 743780,
+              "max": 862430
+            }
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "32f6e1dd80d39fdc17b2df0cc169726656bdeef4",
+      "baseline": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "node": "v24.16.0",
+      "pg": "17.11",
+      "fixtureDigest": "df0f3512ca3c039c522ed2d43d8068cc30df2a7f198b31d06250d53724df830c",
+      "scope": "two matched P1 actions; isolated PG; alternating arms; empty prior narrative history; signed-in test identity",
+      "measuredBatches": 60,
+      "compilesPerBatch": 8,
+      "heapMeasure": "process heap delta per compile batch, includes GC",
+      "summary": [
+        {
+          "protocol": "plain-text-v1",
+          "compiledFiles": {
+            "brief": "8b93c8fbd5454e50d48c73bd09e764a55a5e21b42e31a5aa68351360c30c4b94",
+            "draft": "6c6bf41a84e5858eb3f5a8efa36328dc08a045f80f55abfee5b1142bccf81489",
+            "repository": "ead576898c11646d6a9329f77520108e520b14a9d44e80161cb3c38c003bf739",
+            "provider-wire": "503f4c5dd08d26d7b3edc6b6f413050437e1774ac25a56f2226ead271d71c950"
+          },
+          "metrics": {
+            "compileMs": {
+              "p50": 0.31666250000000673,
+              "p95": 0.4008125000000291,
+              "max": 0.4126500000000419
+            },
+            "seedMs": {
+              "p50": 4.885699999999815,
+              "p95": 5.713999999999942,
+              "max": 6.672900000000027
+            },
+            "queries": {
+              "p50": 9,
+              "p95": 9,
+              "max": 9
+            },
+            "wireBytes": {
+              "p50": 1446,
+              "p95": 1535,
+              "max": 1535
+            },
+            "cpuUs": {
+              "p50": 0,
+              "p95": 1875,
+              "max": 4000
+            },
+            "heapChange": {
+              "p50": 679547,
+              "p95": 699313,
+              "max": 804838
+            }
+          }
+        },
+        {
+          "protocol": "plain-text-v2",
+          "compiledFiles": {
+            "brief": "9e7e1159d690f30c9534322469705d37661e9d7caf98356817b7ee932c899b30",
+            "draft": "148018cc60f7bdc130648974e3b34105645b7f0df34e8d1c9d1ff7c41903a33f",
+            "repository": "33266919a7b34389bd5efdc8a96a8be45e1ff3b3211eef650cd7dba05a95b44f",
+            "provider-wire": "0fd643fc63e3b23d74c9f0c8f6d9604fb1ae7faacaeb9398c0f79054fac40c14"
+          },
+          "metrics": {
+            "compileMs": {
+              "p50": 0.35777500000000373,
+              "p95": 0.42718749999997385,
+              "max": 0.5314750000000004
+            },
+            "seedMs": {
+              "p50": 4.745300000000043,
+              "p95": 5.893399999999929,
+              "max": 7.221000000000004
+            },
+            "queries": {
+              "p50": 8,
+              "p95": 9,
+              "max": 9
+            },
+            "wireBytes": {
+              "p50": 1103,
+              "p95": 1188,
+              "max": 1188
+            },
+            "cpuUs": {
+              "p50": 0,
+              "p95": 2000,
+              "max": 2000
+            },
+            "heapChange": {
+              "p50": 719763,
+              "p95": 736900,
+              "max": 802107
+            }
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "845a86e961a3aaa6c3fa1de508b8ac65b5ca785c",
+      "baseline": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "node": "v24.16.0",
+      "pg": "17.11",
+      "fixtureDigest": "c07b2deab519bc2b4630cf63ca65f135b24d378ae63ada0a920b349e735a92c2",
+      "scope": "two matched P1 actions; isolated PG; alternating arms; empty prior narrative history; signed-in test identity",
+      "measuredBatches": 60,
+      "compilesPerBatch": 8,
+      "heapMeasure": "process heap delta per compile batch, includes GC",
+      "summary": [
+        {
+          "protocol": "plain-text-v1",
+          "compiledFiles": {
+            "brief": "8b93c8fbd5454e50d48c73bd09e764a55a5e21b42e31a5aa68351360c30c4b94",
+            "draft": "6c6bf41a84e5858eb3f5a8efa36328dc08a045f80f55abfee5b1142bccf81489",
+            "repository": "ead576898c11646d6a9329f77520108e520b14a9d44e80161cb3c38c003bf739",
+            "provider-wire": "503f4c5dd08d26d7b3edc6b6f413050437e1774ac25a56f2226ead271d71c950"
+          },
+          "metrics": {
+            "compileMs": {
+              "p50": 0.29899999999997817,
+              "p95": 0.4247624999999857,
+              "max": 0.6107000000000085
+            },
+            "seedMs": {
+              "p50": 6.2362000000000535,
+              "p95": 6.7500999999997475,
+              "max": 7.802200000000084
+            },
+            "queries": {
+              "p50": 9,
+              "p95": 9,
+              "max": 9
+            },
+            "wireBytes": {
+              "p50": 1446,
+              "p95": 1535,
+              "max": 1535
+            },
+            "cpuUs": {
+              "p50": 0,
+              "p95": 2000,
+              "max": 2000
+            },
+            "heapChange": {
+              "p50": 675828,
+              "p95": 698182,
+              "max": 766297
+            }
+          }
+        },
+        {
+          "protocol": "plain-text-v2",
+          "compiledFiles": {
+            "brief": "128f9d9ce8df4ad62ac023d8e92a183c48ec2bf5a21069dd1c2c69c7eeb868a8",
+            "draft": "c570a8facda658243d197a6436e8327e1877bf0095ae7f8867368acaafff7cd9",
+            "repository": "dd09940f3093473595d199dc1e04c47dda86d868d9ddb6eb9b39a7b89a99011b",
+            "provider-wire": "0fd643fc63e3b23d74c9f0c8f6d9604fb1ae7faacaeb9398c0f79054fac40c14"
+          },
+          "metrics": {
+            "compileMs": {
+              "p50": 0.3540125000000103,
+              "p95": 0.526849999999996,
+              "max": 0.7142999999999802
+            },
+            "seedMs": {
+              "p50": 6.011500000000069,
+              "p95": 7.359000000000378,
+              "max": 8.114900000000034
+            },
+            "queries": {
+              "p50": 8,
+              "p95": 9,
+              "max": 9
+            },
+            "wireBytes": {
+              "p50": 1103,
+              "p95": 1188,
+              "max": 1188
+            },
+            "cpuUs": {
+              "p50": 0,
+              "p95": 2000,
+              "max": 3875
+            },
+            "heapChange": {
+              "p50": 722459,
+              "p95": 775495,
+              "max": 859139
+            }
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "845a86e961a3aaa6c3fa1de508b8ac65b5ca785c",
+      "baseline": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "node": "v24.16.0",
+      "pg": "17.11",
+      "fixtureDigest": "85bbfcd4020200db6b76f587e291c3fa99d410f5be21795aedabc0088e5d0f33",
+      "scope": "two matched P1 actions; isolated PG; alternating arms; empty prior narrative history; signed-in test identity",
+      "measuredBatches": 60,
+      "compilesPerBatch": 8,
+      "heapMeasure": "process heap delta per compile batch, includes GC",
+      "summary": [
+        {
+          "protocol": "plain-text-v1",
+          "compiledFiles": {
+            "brief": "8b93c8fbd5454e50d48c73bd09e764a55a5e21b42e31a5aa68351360c30c4b94",
+            "draft": "6c6bf41a84e5858eb3f5a8efa36328dc08a045f80f55abfee5b1142bccf81489",
+            "repository": "ead576898c11646d6a9329f77520108e520b14a9d44e80161cb3c38c003bf739",
+            "provider-wire": "503f4c5dd08d26d7b3edc6b6f413050437e1774ac25a56f2226ead271d71c950"
+          },
+          "metrics": {
+            "compileMs": {
+              "p50": 0.35880000000003065,
+              "p95": 0.42532499999998663,
+              "max": 0.4634874999999852
+            },
+            "seedMs": {
+              "p50": 6.1270999999997,
+              "p95": 6.965499999999793,
+              "max": 7.532200000000103
+            },
+            "queries": {
+              "p50": 9,
+              "p95": 9,
+              "max": 9
+            },
+            "wireBytes": {
+              "p50": 1446,
+              "p95": 1535,
+              "max": 1535
+            },
+            "cpuUs": {
+              "p50": 0,
+              "p95": 1875,
+              "max": 2000
+            },
+            "heapChange": {
+              "p50": 679367,
+              "p95": 696400,
+              "max": 763488
+            }
+          }
+        },
+        {
+          "protocol": "plain-text-v2",
+          "compiledFiles": {
+            "brief": "128f9d9ce8df4ad62ac023d8e92a183c48ec2bf5a21069dd1c2c69c7eeb868a8",
+            "draft": "b334ea47df781d15a05b3a7061b96294e9d092dbc5c317726b9718214f4e1989",
+            "repository": "dd09940f3093473595d199dc1e04c47dda86d868d9ddb6eb9b39a7b89a99011b",
+            "provider-wire": "0fd643fc63e3b23d74c9f0c8f6d9604fb1ae7faacaeb9398c0f79054fac40c14"
+          },
+          "metrics": {
+            "compileMs": {
+              "p50": 0.40331250000002683,
+              "p95": 0.5109999999999673,
+              "max": 0.5875750000000153
+            },
+            "seedMs": {
+              "p50": 5.9143999999996595,
+              "p95": 7.197400000000016,
+              "max": 7.679999999999836
+            },
+            "queries": {
+              "p50": 8,
+              "p95": 9,
+              "max": 9
+            },
+            "wireBytes": {
+              "p50": 1103,
+              "p95": 1188,
+              "max": 1188
+            },
+            "cpuUs": {
+              "p50": 0,
+              "p95": 2000,
+              "max": 4000
+            },
+            "heapChange": {
+              "p50": 721061,
+              "p95": 733321,
+              "max": 825453
+            }
+          }
+        }
+      ],
+      "worktreeNote": "开发中间样本，含未提交的序列化优化，以 compiledFiles 为实测身份。"
+    },
+    {
+      "candidate": "0d21c34b8678fa3499e6753152adaff1757144ce",
+      "baseline": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+      "node": "v24.16.0",
+      "pg": "17.11",
+      "fixtureDigest": "5d5bba32150a25ea34ffd64d2aab6d447ba178283e595e7127b0f657b099e2ff",
+      "scope": "two matched P1 actions; isolated PG; alternating arms; empty prior narrative history; signed-in test identity",
+      "measuredBatches": 60,
+      "compilesPerBatch": 8,
+      "heapMeasure": "process heap delta per compile batch, includes GC",
+      "summary": [
+        {
+          "protocol": "plain-text-v1",
+          "compiledFiles": {
+            "brief": "8b93c8fbd5454e50d48c73bd09e764a55a5e21b42e31a5aa68351360c30c4b94",
+            "draft": "6c6bf41a84e5858eb3f5a8efa36328dc08a045f80f55abfee5b1142bccf81489",
+            "repository": "ead576898c11646d6a9329f77520108e520b14a9d44e80161cb3c38c003bf739",
+            "provider-wire": "503f4c5dd08d26d7b3edc6b6f413050437e1774ac25a56f2226ead271d71c950"
+          },
+          "metrics": {
+            "compileMs": {
+              "p50": 0.3280124999999998,
+              "p95": 0.43267500000001746,
+              "max": 0.4750124999999912
+            },
+            "seedMs": {
+              "p50": 5.686100000000351,
+              "p95": 7.288800000000265,
+              "max": 9.432700000000295
+            },
+            "queries": {
+              "p50": 9,
+              "p95": 9,
+              "max": 9
+            },
+            "wireBytes": {
+              "p50": 1446,
+              "p95": 1535,
+              "max": 1535
+            },
+            "cpuUs": {
+              "p50": 0,
+              "p95": 2000,
+              "max": 4000
+            },
+            "heapChange": {
+              "p50": 679784,
+              "p95": 695938,
+              "max": 801800
+            }
+          }
+        },
+        {
+          "protocol": "plain-text-v2",
+          "compiledFiles": {
+            "brief": "5017d63d6d97a7834d5929e3a8220f93f4cc13859108c7c43972456c3d960a05",
+            "draft": "b334ea47df781d15a05b3a7061b96294e9d092dbc5c317726b9718214f4e1989",
+            "repository": "d57550e6494fb37386f92c4f688935fabe15447559e4b238c824d7ef95bd3105",
+            "provider-wire": "0fd643fc63e3b23d74c9f0c8f6d9604fb1ae7faacaeb9398c0f79054fac40c14"
+          },
+          "metrics": {
+            "compileMs": {
+              "p50": 0.36613749999997935,
+              "p95": 0.4806000000000097,
+              "max": 0.5504999999999995
+            },
+            "seedMs": {
+              "p50": 5.523899999999685,
+              "p95": 7.409300000000258,
+              "max": 10.918699999999717
+            },
+            "queries": {
+              "p50": 8,
+              "p95": 9,
+              "max": 9
+            },
+            "wireBytes": {
+              "p50": 1115,
+              "p95": 1200,
+              "max": 1200
+            },
+            "cpuUs": {
+              "p50": 0,
+              "p95": 1875,
+              "max": 2000
+            },
+            "heapChange": {
+              "p50": 701488,
+              "p95": 717976,
+              "max": 797173
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "historicalBaseline": "performance.json",
+  "gate": "matched P95 ratio <=1.20; extra CPU <=10ms; local development only"
+}

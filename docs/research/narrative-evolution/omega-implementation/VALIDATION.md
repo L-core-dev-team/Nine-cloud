@@ -1,16 +1,93 @@
-# 验证记录
+# Omega 工程验收
+
+**ENGINEERING_ACCEPTED_FOR_ISOLATED_CANDIDATE**。候选代码提交为 `0d21c34b8678fa3499e6753152adaff1757144ce`，基线与三仓提交见 [状态账](IMPLEMENTATION-STATE.json)。适用范围为单人 root 存档、隔离 PostgreSQL 17、两个有限回合末行动者、当前公开合同及离线供应商。供应商新派发 0，实际新增费用 0。文学筛查、生产采用均待独立批准。
+
+## 第 22 节工程门
+
+| 编号 | 已观察结果 | 验证入口 |
+|---|---|---|
+| I01 | 旧存档的 Canon 版本与 artifact 指纹分开核对，非法修订和非 root 拒绝。 | 契约、数据库 |
+| I02 | 真实冻结 P1 与开发渡口按精确身份投影，未知变化 withheld。旧 P1 用原批准的语义指纹。 | 事务、三仓 |
+| I03 | 两个 finalizer 争用同一行，最终只有一份正文。竞争 writer 被拒，已完成的重复操作无新增效果。 | 事务 |
+| C01 | 工资按趟且每日一趟同时入稿，资源持有人、数量、单位和变化来源绑定，缺依赖拒绝。 | 契约、事务 |
+| C02 | 345 / 360 分钟映射为晨间 05:45 / 06:00。05:00–09:00 为开发显示配置，仅声明时段。 | 作者协议 |
+| C03 | 只改变人物私有材料和数量，完整可见作者请求相等。幕后分配未进入玩家公开卷宗。 | 事务 |
+| C04 | 当面发言带 said 与当时修订，后续修订才返回可见的替代依据。 | 事务 |
+| C05 | 必要材料先装入，最后按完整 wire 计量。极小上限 before-send 拒绝，保留完整工钱条件。 | 事务、预算 |
+| C06 | 日常闲谈和重访可以无 cue。拒绝、已发生承诺或修炼可选择一条。六种实际请求逐格冻结。 | 预算 |
+| P01 | 有意重复、首尾空格及 CRLF 原样发表，历史 v1 仍按旧约定处理。 | 作者协议、事务 |
+| P02 | 真实游戏页默认可见留绳答复；普通可选台词不进入必达反馈。免约后收到实际答复。 | 事务、游戏页 |
+| P03 | 同篇原文从 worker 到公共卷宗、浏览器刷新和旧页逐字相同；映界只消费公开投影。 | 事务、游戏页 |
+| P04 | 两种供应商信封均校验 v2，不匹配在发送前抛错；离线请求使用对应适配器。 | 作者协议、预算 |
+| M01 | 300 条近期 K1 干扰仍可从版本索引读取原开放承诺、见证和处置修订。 | 事务 |
+| M02 | 同一存档 300 条未来记录置于实际查询中，回查仅选中合法旧修订，21 回合实际分页无重复。 | 事务、游戏页 |
+| M03 | 表达单独保存；符合出处的完整短段落可接续，隔离原文后待发表文稿 withheld。作品语义另审。 | 事务、作者协议 |
+| M04 | 其他账号、非 root、错误删除世代无权回查；删后原文、K3 和读点无法恢复。 | 事务 |
+| W01 | 同一世界输入与事件标识产生同一批人物事件，replay 后状态等于已提交存档。 | 事务 |
+| W02 | 资源只分给一人。过期的承诺失约且有事件依据，主动免约是另一条实际规则路径。 | 事务、游戏页 |
+| W03 | 七个实际写入位置注入异常，逐表比对回滚，随后用原动作键结算一次。 | 事务 |
+| W04 | 玩家自然语言走新 profile、权威回执、写入器和 UI；旧基线仍可生成并读取旧协议夹具。 | 游戏页、迁移 |
+| W05 | 两名人物各一项行动完整入回执；事件槽不足时整个决定失败。开发 profile 活跃集合固定两人。 | 事务 |
+| W06 | 玩家离开渡口，下一次时间推进仍分配缆绳。重复原请求不再推进世界。 | 事务 |
+| R01 | 真实捕获后使结算中断，普通 worker 重启以同一 attempt 完成，模拟派发总数为一。 | 事务 |
+| R02 | 两连接实际等待任务行锁，使用获锁后的数据库时间拒绝过期持有者。 | 事务 |
+| R03 | receive 与 delete 两种相反先后次序，实际等待行锁后均结束。 | 事务 |
+| R04 | 发送后断线保留未知费用/状态，未自动重发；其他供应商的合格配对可保留。 | 旧运行器、事务 |
+| R05 | 非法 UTF-8、长度截断、合成凭据反射和服务身份漂移均单独断言，保留可用计量。 | 作者协议、旧运行器 |
+| R06 | 预约、发送、持久捕获、结算、发布边界在模拟传输和真实 PG 下恢复；失效任务无法发表。 | 旧运行器、事务 |
+| R07 | 删前已发送、删后才返回的用量按 attempt 结算；幂等重入不恢复任务或原文。 | 事务 |
+| X01 | Edge 中已发表正文再收到同回合迟到的 pending，原文仍在；明确的读点刷新后保持。 | 游戏页 |
+| X02 | 新修订无正文时仍显示当轮状态，旧修订文章只出现在对应历史回合。 | 事务、游戏页 |
+| X03 | 跨会话、过期视觉 token 被拒，跨账号和删除世代的读取均被拒。 | 三仓、事务 |
+| X04 | 万象生按原幂等键重送同一动作，拿到相同回执，同一存档只前进一轮。 | 三仓、游戏页 |
+| X05 | 映界及万象生按规则、Canon 和内容指纹检查；开发渡口有专用夹具，其他 tuple 无隐式接受。 | 三仓 |
+| V01 | 历史运行器与普通 worker 共用 recoverCapturedAttempt；两种入口分别在 PG 和模拟供应商下通过。 | 旧运行器、事务 |
+| V02 | 冻结 H 生成的 63 字节正文经两次 schema 安装，新旧 reader 原样读回且 attempts=1；同一 Omega 存档切换只读与仅反馈再恢复。 | 迁移、游戏页 |
+
+事务指五个显式 API 测试文件，包括 `n3.integration.test.ts` 和 `closeout.integration.test.ts`；共 28 项通过。作者协议为 `omega.test.ts` / `n3.test.ts`，契约另有 2 项。游戏页为 `omega-host-smoke.mjs`，内含正反例、实际分页、视口曝光、显式阅读和运行方式回退。两个外部仓运行 `node --test "packages/runtime-r06/test/*.test.mjs"`，分别 14 与 25 项通过。
+
+旧运行器的 4 项模拟故障验证使用仅供本次验证的回环数据库 15574；迁移使用 `omega-legacy-replay.mjs <已构建的冻结H工作树>`。当前使用的本地 SQL、HTTP 和 Edge 为真实产品组件。HTTP 故障传输和超长历史干扰行是可控夹具。上游 P1 允许的语义指纹为 `8b938f92e0427ef03b44a7fe6cb90f8fb208e9ca7140a316dae187dfdd422006`；不同编译字节保留已有语义准入诊断。
+
+首次重跑旧运行器被专属端口门禁拒绝，改用新建的 15574 隔离实例后 4 项通过。一次事务快照断言因同时运行的试玩 worker 合法处理前一任务而变化。最终整体回归使用没有常驻 worker 的独立 15587 实例；真实浏览器套件在事务测试结束后单独启动其 worker。试玩使用 15586。原日志保存在本机验证目录。
+
+## 复核和试玩
+
+在主仓运行 `corepack pnpm typecheck`、`corepack pnpm --filter @jiuxiao/api build`、`corepack pnpm --filter @jiuxiao/web build`。隔离测试数据库应已执行宿主迁移。在 PowerShell 设置仅指向本轮隔离库的 `N3_TEST_DATABASE_URL` 和全新的 `N3_CLOSEOUT_EVIDENCE` 目录，再运行以下命令。
+
+```powershell
+corepack pnpm --filter @jiuxiao/api exec vitest run --no-file-parallelism src/narrative-engine/n3/n3.test.ts src/narrative-engine/n3/extension-contract.test.ts src/narrative-engine/n3/omega.test.ts src/narrative-engine/n3/n3.integration.test.ts src/narrative-engine/n3/closeout.integration.test.ts
+corepack pnpm --filter @jiuxiao/contracts exec vitest run src/narrative-omega.test.ts
+```
+
+启动试玩用 `./scripts/narrative-n3/Play-N3.ps1 -Mode fixture-omega`。打开 http://127.0.0.1:19284/ 建档，在渡口输入「对岑九说：请替我留绳」，观察答复，再选择免约或推进时间查看资源和人物后果。回退时停止该宿主，再以同一命令加 `-Operation read-only`、`feedback-only` 或 `no-expression`；`normal` 恢复。隔离数据库使用 tmpfs，停止数据库容器将失去其中的临时存档，切换模式只需重启宿主。
+
+[本地执行证据哈希](evidence-index.json)覆盖构建、回归、迁移、实际浏览器与费用提案。 [历次性能对照](performance-closeout.json)保留触发告警的中间样本和相同条件下的最终结果；[早期测量](performance.json)保留原始条件。性能工具为 `scripts/narrative-n3/omega-performance.mjs <已构建的冻结H工作树>`。每轮使用相同两个 P1 行动、60 个交替测量批次，含编译、事务内 seed、SQL 次数、堆差、CPU 与 wire 字节。首份超限样本中编译和 seed 的 P95 分别约为 H 的 1.201 与 1.247 倍。随后省去不可适用的授权查询、重复序列化及没有可领奖励时的菜单构造。最终两项分别为 0.481 / 0.433 ms 和 7.409 / 7.289 ms。大历史语义另有 300 行干扰测试；此处性能数字仅针对声明的工作负载。
+
+## 能力与文学依据
+
+| 能力 | 工程裁决 | 文学或产品依据 |
+|---|---|---|
+| root 人物、请求、承诺、资源竞争、地点外推进 | IMPLEMENTED_AND_TESTED | 渡口为开发内容，未获正式 Canon 采用 |
+| 有来源的情境编译、玩家限定视角、话语权限、正文单一写入 | IMPLEMENTED_AND_TESTED | 真实自由正文的事实性待独立逐篇核验 |
+| 版本化义务、本地只读回查、邻接表达、隔离与阅读进度 | IMPLEMENTED_AND_TESTED | 已发表片段的文学连续性与批次趋同待评 |
+| 单派发、结算恢复、删除隔离、公开界面与两个 R06 消费者 | IMPLEMENTED_AND_TESTED | 本轮传输使用夹具；没有上线或真实生成媒体 |
+| 实际模型作品与十维增益 | IMPLEMENTED_NOT_VALIDATED（机制） | 6 场景方案已生成；线上作品与独立读者结果均为 0 |
+| 可玩分支、任意回档、连续多人世界 | OUT_OF_SCOPE | 仅支持已声明的 root 历史 |
+| 深历史编辑确认的作品素材 | IMPLEMENTED_AND_TESTED（内容条目、指纹、跨度的准入） | 尚无获准的深历史正文库；现有可用材料为冻结内容、历史见证及有界邻接段落 |
+
+## 历史阶段记录
 
 D0 · 76994714fedaaea683fc3ee64c0cb87ad6293983。任务书本机 Git blob 2b1b4112e4c7eedead7ba2a8cbc7f28a1ca9e2de 与研究提交一致。Node 24.16.0，corepack pnpm 11.19.0，PostgreSQL 17.11。contracts/content/domain/api 均构建通过。
 
 在独立临时数据库运行仓库 db:migrate 后，从 apps/api 运行 vitest run --no-file-parallelism，显式包含 n3.test、extension-contract.test、n3.integration.test、closeout.integration.test。4 文件 15 项通过，0 跳过。第一次在空库运行时两个 suite 缺 game_saves 表；保留了原日志。运行目录旁 validation/d0-ready-test.txt 为复跑输出，d0-test.txt 为迁移前输出。新增供应商派发 0。
 
-D1–D8 验收矩阵当前为 NOT_RUN。
+在 D0 快照中，D1–D8 尚未运行。最终裁决见本页开头。
 
 D1 基线合同解析与非法状态组合，contracts build 与 narrative-omega.test.ts 通过。主仓 v2 处于合同阶段，映界视觉消费与万象生激活消费均待 D7 固定版本验证。旧 reader 保留。
 
 D2 · 候选 API build 通过，D2 定向及真实 PG 宿主测试 6/6，冻结 P1 语义校验通过，离线正文逐字发布到卷宗。 C/P 余项待集成验证，保留门禁。
 
-D3 · 独立 PG 17 实测发表、授权阅读进度单调合并、隔离后历史原文保持、删除后阅读进度清除。 
+D3 · 独立 PG 17 实测发表、授权阅读进度单调合并、隔离后历史原文保持、删除后阅读进度清除。
 
 D5 · 真实 PG17 两连接锁等待过期后零发送、零计量行；捕获后结算回调中断，重启普通 worker 原 attempt 结算并发布，累计仅一次模拟派发。 §21 允许提前修独立的恢复与租约缺陷。定向 4 passed，5 未选。
 

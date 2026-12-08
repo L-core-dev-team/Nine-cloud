@@ -6,13 +6,13 @@
   "instructionCommit": "da4fbf9ddeb6feb35870797c4e712aae3d6e3420",
   "baseCommit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
   "stage": "D8",
-  "status": "PARTIAL",
+  "status": "ENGINEERING_ACCEPTED_FOR_ISOLATED_CANDIDATE",
   "repos": [
     {
       "name": "Nine-cloud",
       "branch": "codex/narrative-omega",
       "target": "76994714fedaaea683fc3ee64c0cb87ad6293983",
-      "verifiedRemoteCheckpoint": "69503eff2deefe4c232ca17498ea1723a672c8d6"
+      "verifiedRemoteCheckpoint": "0d21c34b8678fa3499e6753152adaff1757144ce"
     },
     {
       "name": "Nine-cloud-Yingjie",
@@ -27,16 +27,15 @@
       "verifiedRemoteCheckpoint": "13eb9edf9e0f63fdb7d03684c509975688b2185c"
     }
   ],
-  "lastCompletedAction": "Edge 打开主仓实际 /game/:id，读取 PostgreSQL 已发布原文和必要答复，刷新后正文一致。验证了两个外部消费者。",
-  "nextAction": "核对第22节剩余工程门，包括历史分页、隔离与发布竞态、完整故障矩阵和性能基线。",
+  "lastCompletedAction": "完成真实 PG 与 Edge 回归、两个 R06 消费者、旧 H 迁移回退、离线对照请求及同机性能比较。",
+  "nextAction": "如决定进入文学筛查，分配两名独立中文读者与独立事实核查员，并签批新的模型身份、费率、未知费用处置与预算。",
   "tests": [
-    "D0 / VALIDATION.md",
-    "D1 contracts build and two targeted schema/legacy tests pass; consumer integrations pending D6/D7.",
-    "候选 API build 通过，D2 定向及真实 PG 宿主测试 6/6，冻结 P1 语义校验通过，离线正文逐字发布到卷宗。",
-    "独立 PG 17 实测发表、授权阅读进度单调合并、隔离后历史原文保持、删除后阅读进度清除。",
-    "真实 PG17 两连接锁等待过期后零发送、零计量行；捕获后结算回调中断，重启普通 worker 原 attempt 结算并发布，累计仅一次模拟派发。",
-    "独立 Omega 规则版本在 PG17 创建真实存档，P1 玩家正常对话后岑九立约，下一次修炼后两人争一根绳，只有一方取得，同修订两事件、重复命令原回执、模拟正文发表均已断言。",
-    "omega-host-smoke.mjs + OMEGA_CONSUMER_TEST=1: real Edge product page, local API, PG17 and offline fixture worker."
+    "5 API files / 28 cases",
+    "2 contract cases",
+    "4 historical runner recovery cases",
+    "14 Yingjie and 25 Genesis compatibility cases",
+    "21-turn Edge, rollback, exact activation replay, exposure, explicit read",
+    "63-byte historical publication survived two idempotent migrations and v1 readback"
   ],
   "migrationState": {
     "target": "isolated PostgreSQL 17.11",
@@ -47,6 +46,26 @@
   },
   "inFlightEvidenceRef": null,
   "knownLimits": [
-    "Omega has no approved paid generation. Historical literature scores apply only to the frozen works."
-  ]
+    "开发渡口内容待作者采用。",
+    "尚无 Omega 在线作品、读者评分、文学优势或生产采用证据。",
+    "只支持 root 历史只读回查；无可玩分叉、连续社会模拟、跨站媒体生成或全球严格一次计费。",
+    "开发成本使用条件输入预留；无本轮新收费票据。"
+  ],
+  "uncommittedFiles": [],
+  "engineeringEvidence": "VALIDATION.md / evidence-index.json",
+  "literaryEvaluation": "NOT_AUTHORIZED_NOT_RUN",
+  "productionApproval": "NOT_GRANTED",
+  "newPaidCalls": 0,
+  "newSpendCny": 0,
+  "stages": {
+    "D0": "IMPLEMENTED_AND_TESTED_IN_DECLARED_SCOPE",
+    "D1": "IMPLEMENTED_AND_TESTED_IN_DECLARED_SCOPE",
+    "D2": "IMPLEMENTED_AND_TESTED_IN_DECLARED_SCOPE",
+    "D3": "IMPLEMENTED_AND_TESTED_IN_DECLARED_SCOPE",
+    "D4": "IMPLEMENTED_AND_TESTED_IN_DECLARED_SCOPE",
+    "D5": "IMPLEMENTED_AND_TESTED_IN_DECLARED_SCOPE",
+    "D6": "IMPLEMENTED_AND_TESTED_IN_DECLARED_SCOPE",
+    "D7": "IMPLEMENTED_AND_TESTED_IN_DECLARED_SCOPE",
+    "D8": "IMPLEMENTED_AND_TESTED_IN_DECLARED_SCOPE"
+  }
 }

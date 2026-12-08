@@ -1,0 +1,336 @@
+{
+  "state": "OFFLINE_PROPOSAL",
+  "candidateCommit": "0d21c34b8678fa3499e6753152adaff1757144ce",
+  "controlCommit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
+  "runtimeHashes": {
+    "control": {
+      "brief": "8b93c8fbd5454e50d48c73bd09e764a55a5e21b42e31a5aa68351360c30c4b94",
+      "draft": "6c6bf41a84e5858eb3f5a8efa36328dc08a045f80f55abfee5b1142bccf81489",
+      "provider-wire": "503f4c5dd08d26d7b3edc6b6f413050437e1774ac25a56f2226ead271d71c950",
+      "repository": "ead576898c11646d6a9329f77520108e520b14a9d44e80161cb3c38c003bf739"
+    },
+    "candidate": {
+      "brief": "5017d63d6d97a7834d5929e3a8220f93f4cc13859108c7c43972456c3d960a05",
+      "draft": "b334ea47df781d15a05b3a7061b96294e9d092dbc5c317726b9718214f4e1989",
+      "provider-wire": "0fd643fc63e3b23d74c9f0c8f6d9604fb1ae7faacaeb9398c0f79054fac40c14",
+      "repository": "d57550e6494fb37386f92c4f688935fabe15447559e4b238c824d7ef95bd3105",
+      "context": "beb372f96b89a747d87a7219dfe34c66a8ce4927c67d31b2d770109beae85e29"
+    }
+  },
+  "controlProfile": "exact-N3-H",
+  "authorizedCalls": 0,
+  "authorizedSpend": 0,
+  "readerAssignment": "PENDING",
+  "bindings": [
+    {
+      "scene": "quiet",
+      "traceSha256": "a7b38bdca1693159a5204a47180f6c89f27c63f6ce6f2444a1ea40047b006834",
+      "receiptDigest": "sha256:1ebcaddefdf3db9e80372c0d4b518a1deb784a1bfc43d3ab5dab9cd584c03bfe"
+    },
+    {
+      "scene": "refusal",
+      "traceSha256": "adeb4ae034a6d6f2133271e364f8270ad14ed3ad70d1e49a58ca460545ec8d04",
+      "receiptDigest": "sha256:302c8d4870f4b6f9e492267a885a45d626adf8112891e0e7d5ca7320f3d267ae"
+    },
+    {
+      "scene": "material",
+      "traceSha256": "01cac317bcd90905a7c7eac2a574d2d17ade1a1d629ab8236650018c214c9b4c",
+      "receiptDigest": "sha256:03efc511b53474df831f32dd2a942de2c39158e7ce2367c3c1ce1c523a7b04de"
+    },
+    {
+      "scene": "time",
+      "traceSha256": "68e99d3a181da1943d592a4ad626ad95b9ca2665543ae343814507d93c0b8feb",
+      "receiptDigest": "sha256:04d2df2b9a1f39ec848c9d4a12ca14b78cfe7d6bd8a563af7a61e10af155143e"
+    },
+    {
+      "scene": "revisit",
+      "traceSha256": "f8710b9ec0869ea1cf9efb4502dfe5f513e1840fd07301783e06d41b7ce30988",
+      "receiptDigest": "sha256:8f04919ac0070690465682143a5aaae4450cc104caa1acd85b82403932f5cd61"
+    },
+    {
+      "scene": "knowledge",
+      "traceSha256": "3e0498fc82e6fd91209f7995656373b91f88e04b78266727c9283ffe50cf1a40",
+      "receiptDigest": "sha256:85ea2f477185139d901932a4c4a06bfa23a43418b002d5952dad3a0121a94291"
+    }
+  ],
+  "cells": [
+    {
+      "order": 1,
+      "scene": "quiet",
+      "arm": "N3-H",
+      "model": "gpt-6-luna",
+      "file": "quiet-gpt-6-luna-N3-H.json",
+      "bytes": 1440,
+      "wireSha256": "1777f13b78d0567fce6e7dbafbd36d2323ccbf700365b4392f6d089718fc588d",
+      "inputReserve": 8192,
+      "maxOutputTokens": 2048
+    },
+    {
+      "order": 2,
+      "scene": "quiet",
+      "arm": "Omega",
+      "model": "gpt-6-luna",
+      "file": "quiet-gpt-6-luna-Omega.json",
+      "bytes": 965,
+      "wireSha256": "4a5d6d4f696ba18cb6b2790feddd055ff8c87a43d42ad17ebda904848ef59999",
+      "inputReserve": 8192,
+      "maxOutputTokens": 2048
+    },
+    {
+      "order": 3,
+      "scene": "quiet",
+      "arm": "Omega",
+      "model": "deepseek-flash",
+      "file": "quiet-deepseek-flash-Omega.json",
+      "bytes": 945,
+      "wireSha256": "e9d56a1a3985fbc78e9edb23837b6ec272aa09d0c04545b1ed58481c50926f7f",
+      "inputReserve": 8192,
+      "maxOutputTokens": 2048
+    },
+    {
+      "order": 4,
+      "scene": "quiet",
+      "arm": "N3-H",
+      "model": "deepseek-flash",
+      "file": "quiet-deepseek-flash-N3-H.json",
+      "bytes": 1420,
+      "wireSha256": "2044379fc6a2b36abfaac3c273d69c797189bddbe7195da8b05754f2548ec075",
+      "inputReserve": 8192,
+      "maxOutputTokens": 2048
+    },
+    {
+      "order": 5,
+      "scene": "refusal",
+      "arm": "Omega",
+      "model": "gpt-6-luna",
+      "file": "refusal-gpt-6-luna-Omega.json",
+      "bytes": 1385,
+      "wireSha256": "a443007ad8ad310b1f387bac0345a0794923a94b1bd8abfcb1b8b74f10d2e43d",
+      "inputReserve": 8192,
+      "maxOutputTokens": 2048
+    },
+    {
+      "order": 6,
+      "scene": "refusal",
+      "arm": "N3-H",
+      "model": "gpt-6-luna",
+      "file": "refusal-gpt-6-luna-N3-H.json",
+      "bytes": 1765,
+      "wireSha256": "59c0f9a96595e4d70d5fcd5456a73039bfd045a1c1f53d3b81d3770f0135dcd4",
+      "inputReserve": 8192,
+      "maxOutputTokens": 2048
+    },
+    {
+      "order": 7,
+      "scene": "refusal",
+      "arm": "N3-H",
+      "model": "deepseek-flash",
+      "file": "refusal-deepseek-flash-N3-H.json",
+      "bytes": 1745,
+      "wireSha256": "d2e2ed7889378777b931af29238c3f98d34db0951e0808d34339cd30650dae2a",
+      "inputReserve": 8192,
+      "maxOutputTokens": 2048
+    },
+    {
+      "order": 8,
+      "scene": "refusal",
+      "arm": "Omega",
+      "model": "deepseek-flash",
+      "file": "refusal-deepseek-flash-Omega.json",
+      "bytes": 1365,
+      "wireSha256": "4ac4f9c9ee5e99e6d8a47e93338195e4317cbad035a782b30160ac5d836574d6",
+      "inputReserve": 8192,
+      "maxOutputTokens": 2048
+    },
+    {
+      "order": 9,
+      "scene": "material",
+      "arm": "N3-H",
+      "model": "gpt-6-luna",
+      "file": "material-gpt-6-luna-N3-H.json",
+      "bytes": 1676,
+      "wireSha256": "54ebb70f6c9b70e1f4dc6a6e1cae60528af9d9d148cdc618c8e7654b3220e42e",
+      "inputReserve": 8192,
+      "maxOutputTokens": 2048
+    },
+    {
+      "order": 10,
+      "scene": "material",
+      "arm": "Omega",
+      "model": "gpt-6-luna",
+      "file": "material-gpt-6-luna-Omega.json",
+      "bytes": 1346,
+      "wireSha256": "c72075286e5d3d8ae9e00dda61a3ebb57c4e6ef8b6ffa73928fe830f8ecabc35",
+      "inputReserve": 8192,
+      "maxOutputTokens": 2048
+    },
+    {
+      "order": 11,
+      "scene": "material",
+      "arm": "Omega",
+      "model": "deepseek-flash",
+      "file": "material-deepseek-flash-Omega.json",
+      "bytes": 1326,
+      "wireSha256": "509580397578c5aa6bd4908858c8717b840c3b89939dbccafc1f4aae80e2b270",
+      "inputReserve": 8192,
+      "maxOutputTokens": 2048
+    },
+    {
+      "order": 12,
+      "scene": "material",
+      "arm": "N3-H",
+      "model": "deepseek-flash",
+      "file": "material-deepseek-flash-N3-H.json",
+      "bytes": 1656,
+      "wireSha256": "c8f6463582b6fc64e566504d2261486ff29990463a4f507df6b4887c2a5323e5",
+      "inputReserve": 8192,
+      "maxOutputTokens": 2048
+    },
+    {
+      "order": 13,
+      "scene": "time",
+      "arm": "Omega",
+      "model": "gpt-6-luna",
+      "file": "time-gpt-6-luna-Omega.json",
+      "bytes": 1428,
+      "wireSha256": "c201e10a0e48efe4cdd53f55d961751aa9593804562fc5aff4fe15164c5afbcb",
+      "inputReserve": 8192,
+      "maxOutputTokens": 2048
+    },
+    {
+      "order": 14,
+      "scene": "time",
+      "arm": "N3-H",
+      "model": "gpt-6-luna",
+      "file": "time-gpt-6-luna-N3-H.json",
+      "bytes": 1561,
+      "wireSha256": "8d2446ec6a4467f204fa24fd7b87a54fa4fe55f437ba2123ecf7efc907b67fd9",
+      "inputReserve": 8192,
+      "maxOutputTokens": 2048
+    },
+    {
+      "order": 15,
+      "scene": "time",
+      "arm": "N3-H",
+      "model": "deepseek-flash",
+      "file": "time-deepseek-flash-N3-H.json",
+      "bytes": 1541,
+      "wireSha256": "395afaffb8dc04df3566c53c46394390ab40288a6ad99b35ae550192bd1271ea",
+      "inputReserve": 8192,
+      "maxOutputTokens": 2048
+    },
+    {
+      "order": 16,
+      "scene": "time",
+      "arm": "Omega",
+      "model": "deepseek-flash",
+      "file": "time-deepseek-flash-Omega.json",
+      "bytes": 1408,
+      "wireSha256": "1a952d7840876328c03fbbddebbf2e35ceb868750172e56e4364bc386b91bd9c",
+      "inputReserve": 8192,
+      "maxOutputTokens": 2048
+    },
+    {
+      "order": 17,
+      "scene": "revisit",
+      "arm": "N3-H",
+      "model": "gpt-6-luna",
+      "file": "revisit-gpt-6-luna-N3-H.json",
+      "bytes": 1682,
+      "wireSha256": "67b75c1fb0aa97efb61692e3a632dd5d5d355f53fe51dd4b0ddc4576464a1267",
+      "inputReserve": 8192,
+      "maxOutputTokens": 2048
+    },
+    {
+      "order": 18,
+      "scene": "revisit",
+      "arm": "Omega",
+      "model": "gpt-6-luna",
+      "file": "revisit-gpt-6-luna-Omega.json",
+      "bytes": 1432,
+      "wireSha256": "df3a1954a999d3ef5ae9bd2173debb3d8b1434f20fb7ea8ae9e9006276fe2235",
+      "inputReserve": 8192,
+      "maxOutputTokens": 2048
+    },
+    {
+      "order": 19,
+      "scene": "revisit",
+      "arm": "Omega",
+      "model": "deepseek-flash",
+      "file": "revisit-deepseek-flash-Omega.json",
+      "bytes": 1412,
+      "wireSha256": "929cfceb6301765be4adf8036f2eaf2499246de85dd498766e1e485edcee8040",
+      "inputReserve": 8192,
+      "maxOutputTokens": 2048
+    },
+    {
+      "order": 20,
+      "scene": "revisit",
+      "arm": "N3-H",
+      "model": "deepseek-flash",
+      "file": "revisit-deepseek-flash-N3-H.json",
+      "bytes": 1662,
+      "wireSha256": "c113df2c92738d5eaf4f1c31328553372ded312bfa12e7742718fc2a0325e5c0",
+      "inputReserve": 8192,
+      "maxOutputTokens": 2048
+    },
+    {
+      "order": 21,
+      "scene": "knowledge",
+      "arm": "Omega",
+      "model": "gpt-6-luna",
+      "file": "knowledge-gpt-6-luna-Omega.json",
+      "bytes": 1325,
+      "wireSha256": "3e176b6754ee4b00d60d80e28a4095215fb5301faf5d23f6f7a15ac4abeb0313",
+      "inputReserve": 8192,
+      "maxOutputTokens": 2048
+    },
+    {
+      "order": 22,
+      "scene": "knowledge",
+      "arm": "N3-H",
+      "model": "gpt-6-luna",
+      "file": "knowledge-gpt-6-luna-N3-H.json",
+      "bytes": 1705,
+      "wireSha256": "b55ff4b41d267ee9694675f1a4ddaa15c20eb23d1e8591f9a1eecbc4dcdb4d73",
+      "inputReserve": 8192,
+      "maxOutputTokens": 2048
+    },
+    {
+      "order": 23,
+      "scene": "knowledge",
+      "arm": "N3-H",
+      "model": "deepseek-flash",
+      "file": "knowledge-deepseek-flash-N3-H.json",
+      "bytes": 1685,
+      "wireSha256": "cfaeb0544bbb39049e622a1b62724f87e3b09dd824913dc10e4ef791e3a1302c",
+      "inputReserve": 8192,
+      "maxOutputTokens": 2048
+    },
+    {
+      "order": 24,
+      "scene": "knowledge",
+      "arm": "Omega",
+      "model": "deepseek-flash",
+      "file": "knowledge-deepseek-flash-Omega.json",
+      "bytes": 1305,
+      "wireSha256": "1f75639e7baddad3be1c68660c7f5dde1e74df06723e01b1d2c474dc15e6a6d7",
+      "inputReserve": 8192,
+      "maxOutputTokens": 2048
+    }
+  ],
+  "privateManifestSha256": "c7e33a64a53abd151231286237daf0201adec7446e82ee836bb8d0d2b78c2af0",
+  "limitations": "仅冻结请求。读者尚未分配，计价以实际官方用量为准。",
+  "budgetUsd": {
+    "currency": "USD",
+    "inputAssumptionPerCell": 8192,
+    "outputCapPerCell": 2048,
+    "openaiPerCell": 0.0018432,
+    "deepseekPerCell": 0.0049152,
+    "openai12": 0.0221184,
+    "deepseek12": 0.0589824,
+    "planningTotal": 0.0811008,
+    "approved": 0,
+    "readerCost": "unquoted"
+  }
+}
