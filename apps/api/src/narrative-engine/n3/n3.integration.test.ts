@@ -128,6 +128,25 @@ spec('N3 actual P1 rules, PostgreSQL and asynchronous presentation', () => {
     expect(stored.rowCount).toBe(0);
   });
 
+  it('preserves a provider refusal through the Omega worker without a second send', async () => {
+    const save = await create();
+    const repo = new NarrativeN3Repository(pool, {...n3Policy, hardened: true}, 'plain-text-v2');
+    const receipt = await execute(createN3TurnHost(pool, runtime.rules, repo).service,
+      {...action(save.saveId, save.revision, text('观察渡船')), actorId: save.state.playerId});
+    const target = {save: save.saveId, turn: receipt.idempotencyKey};
+    let sends = 0;
+    const worker = new NarrativeN3Worker(repo, async () => {
+      sends++;
+      return {source: 'offline-fixture', raw: {refusal: 'fixture'}, content: '', finish: 'refusal'};
+    });
+    await worker.drain(2, target);
+    const view = await repo.read(owner, target.save, target.turn);
+    expect(view?.artifact?.deliveryKind).toBe('FACTUAL_FALLBACK');
+    expect(view?.artifact?.diagnostics.map(d => d.code)).toContain('REFUSAL');
+    expect(await worker.drain(2, target)).toBe(0);
+    expect(sends).toBe(1);
+  });
+
   it('Omega restarts after durable capture and failed accounting with one send',async () => {
     const namespace='n3h_dev_'+randomUUID().replaceAll('-','').slice(0,20);
     await installOfflineSchema(pool,namespace);

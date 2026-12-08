@@ -6,29 +6,32 @@
   "instructionCommit": "da4fbf9ddeb6feb35870797c4e712aae3d6e3420",
   "baseCommit": "76994714fedaaea683fc3ee64c0cb87ad6293983",
   "stage": "D8",
-  "status": "POST_REVIEW_FIXES_VERIFIED_PENDING_LOCAL_BROWSER",
+  "status": "PACKAGE_PREPARED_ROLES_UNASSIGNED",
   "repos": [
     {
       "name": "Nine-cloud",
-      "branch": "review/omega-post-implementation-20261207",
+      "branch": "codex/omega-review-closeout",
       "target": "76994714fedaaea683fc3ee64c0cb87ad6293983",
-      "verifiedRemoteCheckpoint": "c4047f523f7f030be83af9cc3273a0506cc913aa"
+      "verifiedRemoteCheckpoint": "c4047f523f7f030be83af9cc3273a0506cc913aa",
+      "verifiedProductCandidate": "e6eba4cf5ea17881f91fdb4dca2215ac802bf73b"
     },
     {
       "name": "Nine-cloud-Yingjie",
-      "branch": "review/omega-post-implementation-20261207",
+      "branch": "codex/omega-review-closeout",
       "target": "573b36eff475e481f5ca0651cde6023ae1c6bb47",
-      "verifiedRemoteCheckpoint": "e254240f067166bb775accf155d69b3422a2957d"
+      "verifiedRemoteCheckpoint": "e254240f067166bb775accf155d69b3422a2957d",
+      "verifiedProductCandidate": "e254240f067166bb775accf155d69b3422a2957d"
     },
     {
       "name": "Nine-cloud-Genesis-of-Destiny",
-      "branch": "review/omega-post-implementation-20261207",
+      "branch": "codex/omega-review-closeout",
       "target": "2d61ba8b90693f45e4def8da0992bd78de5dd56e",
-      "verifiedRemoteCheckpoint": "ffc08584e6f82350c97c05a1cb5d0a77182a4755"
+      "verifiedRemoteCheckpoint": "ffc08584e6f82350c97c05a1cb5d0a77182a4755",
+      "verifiedProductCandidate": "ffc08584e6f82350c97c05a1cb5d0a77182a4755"
     }
   ],
-  "lastCompletedAction": "独立复跑 29 项 PG 与 2 项合同，修复三类边界问题；38 项 Web、映界 19 项、万象生 29 项及真实 HTTP 21 回合三仓旅程通过。三个产品修复提交已同步并回读。",
-  "nextAction": "本机接任 review 分支，完成修订后的真实浏览器复跑与新候选冻结包；落实两名独立中文读者、事实核查及明确预算后再申请文学筛查授权。",
+  "lastCompletedAction": "真实 Edge 三仓旅程和回归通过。六个真实 P1 场景已在修订候选冻结。私有 ZIP 可离线独立复算。",
+  "nextAction": "由负责人落实独立读者、事实核查与保管席位，决定是否批准本包和费用。",
   "tests": [
     "typecheck:  PASS",
     "api-build:  PASS",
@@ -38,7 +41,8 @@
     "web-related: 38 PASS",
     "yingjie: 19 PASS",
     "genesis: 29 PASS",
-    "actual-http:  PASS"
+    "actual-http:  PASS",
+    "local review closeout: Edge 503 recovery + 21 turns, API/PG 29, additional refusal 1, contracts 2, web 38, consumers 19/29, historical recovery 4, synthetic scoring and archive verification"
   ],
   "migrationState": {
     "target": "isolated PostgreSQL 17.11",
@@ -55,7 +59,7 @@
     "开发成本使用条件输入预留；无本轮新收费票据。"
   ],
   "uncommittedFiles": [],
-  "engineeringEvidence": "PRO-POST-IMPLEMENTATION-REVIEW.md / pro-review-evidence.json; prior evidence retained in VALIDATION.md / evidence-index.json",
+  "engineeringEvidence": "POST-REVIEW-CLOSEOUT.md / post-review-local-evidence.json",
   "literaryEvaluation": "NOT_AUTHORIZED_NOT_RUN",
   "productionApproval": "NOT_GRANTED",
   "newPaidCalls": 0,
@@ -71,7 +75,7 @@
     "D7": "IMPLEMENTED_PATCHED_HTTP_VERIFIED_BROWSER_RECHECK_PENDING",
     "D8": "POST_REVIEW_HANDOFF_READY"
   },
-  "freezeManifestSha256": "7e30fc748f692a9be6956cf47c7bba2852432f9ea7b9cb36f075b214ff6b5649",
+  "freezeManifestSha256": "bbf8401002314a7de2da523707a9723b467fe7a548f9973821bd87db43746cfc",
   "priorAcceptance": {
     "status": "ENGINEERING_ACCEPTED_FOR_ISOLATED_CANDIDATE",
     "evidenceCommit": "334015d124a38a22ee5128c56f4d0c98e39512b6",
@@ -96,7 +100,7 @@
       "D8": "IMPLEMENTED_AND_TESTED_IN_DECLARED_SCOPE"
     }
   },
-  "freezeAppliesToCommit": "fbe4ab6defdba0f87b91d7429aac916bf5048107",
+  "freezeAppliesToCommit": "e6eba4cf5ea17881f91fdb4dca2215ac802bf73b",
   "postImplementationReview": {
     "date": "2026-12-07",
     "status": "POST_REVIEW_FIXES_VERIFIED_PENDING_LOCAL_BROWSER",
@@ -111,5 +115,13 @@
     "browserRerun": "PENDING_LOCAL_ENVIRONMENT",
     "screenRebind": "PENDING",
     "providerDispatch": "DISABLED"
+  },
+  "postReviewCloseout": {
+    "date": "2026-12-08",
+    "index": "screen-index-v2.json",
+    "terms": "screen-terms-v2.json",
+    "previousFreezeManifest": "7e30fc748f692a9be6956cf47c7bba2852432f9ea7b9cb36f075b214ff6b5649",
+    "readerRoles": "UNASSIGNED",
+    "dispatches": 0
   }
 }

@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-08",
+  "runtime": {
+    "postgres": "17.11",
+    "node": "24.16.0",
+    "pnpm": "11.19.0",
+    "browser": "Microsoft Edge via Playwright on Windows"
+  },
+  "edgeHead": "bd8255ad438f19c54c1c11389491e52b4753c60d",
+  "frozenHead": "e6eba4cf5ea17881f91fdb4dca2215ac802bf73b",
+  "productTreeDiff": "empty under apps and packages from Edge head to frozen head",
+  "consumerCommits": {
+    "Nine-cloud-Yingjie": "e254240f067166bb775accf155d69b3422a2957d",
+    "Nine-cloud-Genesis-of-Destiny": "ffc08584e6f82350c97c05a1cb5d0a77182a4755"
+  },
+  "scope": "isolated PostgreSQL, real browser, offline provider",
+  "edge": {
+    "mode": "offline",
+    "rule": "omega-ferry-dev-v1",
+    "publication": {
+      "publicationId": "717abb2b-db53-48b8-b107-38926c30ebb8",
+      "contentHash": "sha256:1a43b2e8a4c59ea15128c747141ea741be95cd93e6d4ec7e91f40742bdcd50e5",
+      "bodyProtocol": "plain-text-v2"
+    },
+    "rollback": true,
+    "history21": true,
+    "speechDelivered": true,
+    "refresh": true,
+    "anonymousDenied": true,
+    "erased": true,
+    "consumerCheck": true
+  },
+  "checks": [
+    "503 observed by browser, body retained, 200 and warning cleared",
+    "lower-version pending retained prose",
+    "release commitment displayed by default",
+    "exact activation replay advanced one revision; stale visual token rejected",
+    "read progress; reload; revision 21 retrieves original passage",
+    "read-only and feedback-only modes; erasure invalidates old scope"
+  ],
+  "tests": {
+    "apiPg": 29,
+    "additionalRefusal": 1,
+    "webReading": 11,
+    "otherWeb": 27,
+    "contracts": 2,
+    "yingjie": 19,
+    "genesis": 29,
+    "historicalOfflineRecovery": 4
+  },
+  "p1Gate": {
+    "bytePinsMatch": false,
+    "semanticSha256": "8b938f92e0427ef03b44a7fe6cb90f8fb208e9ca7140a316dae187dfdd422006",
+    "decision": "approved_with_byte_drift"
+  },
+  "oldFreeze": {
+    "verifiedWires": 24,
+    "verifiedTraces": 6
+  },
+  "newFreeze": {
+    "verifiedWires": 24,
+    "verifiedTraces": 6,
+    "verifiedBriefs": 12,
+    "rebuiltExactHRuntimeHashes": true
+  },
+  "attachments": [
+    {
+      "file": "api-build.log",
+      "sha256": "f876ec7553e281fa587d8701697920d525b114d9d39b68dbbc592bcfec6b09ce"
+    },
+    {
+      "file": "contracts.log",
+      "sha256": "d2f464672339da0e70298babb7f1d3324b61e0ddc9755b779fb9cb8f4a5644a2"
+    },
+    {
+      "file": "edge.log",
+      "sha256": "6d33b1ad76f76cd3451d9b8d2cdfd595a51780f768867551b1324c8ec0236090"
+    },
+    {
+      "file": "edge.png",
+      "sha256": "67fbbcb91f239c86764bbf14aadab74a6548ffe42ac6963c3d7e00d0b4a5b428"
+    },
+    {
+      "file": "freeze.log",
+      "sha256": "5e5e3f7f861d245b7ac31feed336976bc0c57769be2b3d5e4108c226abeef535"
+    },
+    {
+      "file": "genesis.log",
+      "sha256": "e674b92b1031815110d6cecf3a6e14cf48fcdf49d79470a24d01e730ad3802fd"
+    },
+    {
+      "file": "pg.log",
+      "sha256": "ac35f8ed30406d76d18dac1053d0bb968e03e803109610c7a9de9935077d0449"
+    },
+    {
+      "file": "recovery.log",
+      "sha256": "1f841927beee637405ced11cdcbe743a90913fb5272df03b78b9326e33b3c7a1"
+    },
+    {
+      "file": "refusal.log",
+      "sha256": "3f7334b3ef6319b3db87421666b4bf7c10b5725cebc2cae9050cdad71c22c9f0"
+    },
+    {
+      "file": "typecheck.log",
+      "sha256": "380b6421ff5ed4525ca057fbac6ad3240e1528219dc51160fef346fb270d33be"
+    },
+    {
+      "file": "web-build.log",
+      "sha256": "74b5bc099b5ad8bacd941cec0197beba098e51a14910e687527ce1c1504d203d"
+    },
+    {
+      "file": "web-other.log",
+      "sha256": "54a2982062fce7d687583654fc74213d83188f923dfb2647fc5720b012d3a027"
+    },
+    {
+      "file": "web-test.log",
+      "sha256": "38be9cd095882df028617f19c4a4dd7a4e985120a8b7fe634edea91db3449339"
+    },
+    {
+      "file": "yingjie.log",
+      "sha256": "278a113c6c91ac3d7b2a334daee85742b571c42299ae3b9a32cb39776a64ff69"
+    }
+  ],
+  "paidDispatches": 0
+}
