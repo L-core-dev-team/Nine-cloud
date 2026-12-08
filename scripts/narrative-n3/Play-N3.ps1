@@ -44,6 +44,12 @@ if ($Mode -eq 'fixture-omega' -and $env:N3_TEST_DATABASE_URL -eq 'postgresql://p
     if ($LASTEXITCODE -ne 0) { throw 'Docker Desktop is unavailable.' }
   }
   $name = 'jx-omega-20261206-pg'
+  $existing = docker container ls -a --filter "name=^${name}$" --format '{{.Names}}'
+  if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect isolated containers.' }
+  if (@($existing) -notcontains $name) {
+    docker run -d --name $name --tmpfs /var/lib/postgresql/data -p 127.0.0.1:15586:5432 -e POSTGRES_HOST_AUTH_METHOD=trust -e POSTGRES_DB=jiuxiao_n3_test postgres:17-alpine
+    if ($LASTEXITCODE -ne 0) { throw 'Cannot create isolated Omega test database.' }
+  }
   $info = docker container inspect $name --format '{{json .HostConfig.PortBindings}}'
   if ($LASTEXITCODE -ne 0) { throw 'Expected isolated Omega PostgreSQL container is absent.' }
   $bindings = @(($info | ConvertFrom-Json).'5432/tcp')

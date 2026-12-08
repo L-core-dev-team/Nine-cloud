@@ -4,7 +4,7 @@ import {rowToEnvelope} from '../../services/postgres-cloud-save-repository.js';
 import {computeCanonRuntimeArtifactHash} from '../../services/authoritative-game.js';
 import {playerReceipt,playerSave} from '../../services/omega-player-view.js';
 import {approvedLabel,approvedPlayerActions} from '../../services/approved-player-actions.js';
-import {ferryContent} from '../../../../../packages/contracts/dist/narrative-dynamics.js';
+import {ferryContent,omegaRuleVersion} from '../../../../../packages/contracts/dist/narrative-dynamics.js';
 import {isOmegaProfile} from '../../services/omega-profile.js';
 import { randomUUID } from 'node:crypto';
 import type { Pool, PoolClient } from 'pg';
@@ -100,7 +100,7 @@ export class NarrativeN3Repository {
       const knowledge = [...history.knowledge,...liveGrants].flatMap(view=>!superseded.has(view.factId) ? [view] :
         this.protocol==='plain-text-v2' ? [{...view,supersededAtRevision:binding.afterRevision}] : []);
       brief = compileScene(input, { ...history, knowledge }, this.policy, epoch, this.protocol);
-      if (this.protocol === 'plain-text-v2' && brief.disposition === 'generate') {
+      if (this.protocol === 'plain-text-v2' && brief.disposition === 'generate' && binding.beforeRevision>0) {
         const expression = await this.adjacentExpression(client,brief);
         if (expression) brief.expression = expression;
       }
@@ -164,6 +164,7 @@ export class NarrativeN3Repository {
 
   private async ferryKnowledge(client:PoolClient,save:string,branch:string,epoch:number,throughRevision:number,
     actors:string[],ruleVersion:string) {
+      if (ruleVersion!==omegaRuleVersion || throughRevision===0) return [];
       const rows=actors.length ? (await client.query(`SELECT o.grant_id,o.npc_id,o.event_id,o.event_revision,o.observed_at_minute,
         x.visible_revision,o.authorization_policy_version,e.event_type,e.payload->>'utterance' AS utterance,e.payload->>'actor' AS actor,e.payload->>'outcome' AS outcome
         FROM public.npc_authorized_observation_outbox o JOIN public.turn_events e ON e.id=o.event_id AND e.save_id=o.save_id

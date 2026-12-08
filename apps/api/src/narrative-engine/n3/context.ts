@@ -3,6 +3,11 @@ import { PROLOGUE_V1_CONTENT_PACK } from '@jiuxiao/content/p1-review-candidate';
 import { hashData } from './settlement.js';
 import type { SceneBrief } from './types.js';
 
+const ferryWorker = PROLOGUE_V1_CONTENT_PACK.entries.find(row=>row.id==='npc_cenjiu');
+const wageSource = ferryWorker && 'identity' in ferryWorker.content &&
+  ferryWorker.content.identity==='芦花渡摆渡人，工钱按趟算，一天一趟。'
+  ? {kind:'content' as const,entryId:ferryWorker.id,artifactHash:hashData(ferryWorker),fieldPath:'content.identity'} : null;
+
 export function gameClock(minute: number) {
   if (!Number.isSafeInteger(minute) || minute < 0) throw Error('INVALID_GAME_MINUTE');
   const dayMinute = minute % 1440;
@@ -32,11 +37,10 @@ export function compileFactBundles(brief: Pick<SceneBrief,'facts'|'binding'|'cha
   }
   for (const person of brief.characters) {
     if (person.actorId !== 'npc_cenjiu') continue;
-    const entry = PROLOGUE_V1_CONTENT_PACK.entries.find(row => row.id === person.actorId);
-    if (!entry || !('identity' in entry.content) || entry.content.identity !== '芦花渡摆渡人，工钱按趟算，一天一趟。') throw Error('UNREGISTERED_COMPENSATION_TERMS');
+    if (!wageSource) throw Error('UNREGISTERED_COMPENSATION_TERMS');
     rows.push({...current,id:'cenjiu.compensation',subjectIds:[person.actorId],predicate:'work.compensation',
       qualifiers:[{kind:'frequency',text:'一天一趟'},{kind:'condition',text:'工钱按趟算'}],
-      value:{unit:'trip',dailyTrips:1,condition:'按趟算'},source:[{kind:'content',entryId:entry.id,artifactHash:hashData(entry),fieldPath:'content.identity'}]});
+      value:{unit:'trip',dailyTrips:1,condition:'按趟算'},source:[wageSource]});
   }
   return rows.map(row => FactBundleSchema.parse(row));
 }
