@@ -102,6 +102,7 @@ export interface SceneBrief {
   viewpoint: 'player';
   playerExpression?: string;
   expression?: {text:string; publicationHash:string; turnId:string; revision:number; sourceChecked:true};
+  speechEvidence?: readonly import("../../../../../packages/contracts/dist/narrative-omega.js").SpeechEvidence[];
   factBundles?: readonly import("../../../../../packages/contracts/dist/narrative-omega.js").FactBundle[];
   baseHistory?: readonly Episode[];
   visibleRuleEvent?: { text: string; sourceRef: string };

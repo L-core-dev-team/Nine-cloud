@@ -185,6 +185,30 @@ spec('N3 actual P1 rules, PostgreSQL and asynchronous presentation', () => {
     } finally { await blocker.query('ROLLBACK'); blocker.release(); await result; }
   });
 
+  it('binds one writer and publishes once despite concurrent finalizers',async()=>{
+    const save=await create();
+    const policy={...n3Policy,hardened:true as const};
+    const repo=new NarrativeN3Repository(pool,policy,'plain-text-v2');
+    const namespace='n3h_dev_'+randomUUID().replaceAll('-','').slice(0,20);
+    await installOfflineSchema(pool,namespace);
+    const contender=new NarrativeN3Repository(pool,policy,'plain-text-v2',30000,namespace);
+    const intent={...action(save.saveId,0,text('观察渡船')),actorId:save.state.playerId};
+    await expect(execute(createN3TurnHost(pool,runtime.rules,repo,[contender]).service,intent)).rejects.toThrow('OMEGA_WRITER_ALREADY_BOUND');
+    expect((await current(save.saveId)).revision).toBe(0);
+    const service=createN3TurnHost(pool,runtime.rules,repo).service;
+    const receipt=await execute(service,intent),target={save:save.saveId,turn:receipt.idempotencyKey};
+    const job=await repo.reserve(target);
+    if (!job) throw Error('MISSING_JOB');
+    const request=repo.prepare(job);
+    expect(await repo.start(job,request)).toBe(true);
+    expect(await repo.receive(job,await fixtureProvider(request,new AbortController().signal,job.attempt))).toBe(true);
+    const results=await Promise.all([repo.finishOne(target),repo.finishOne(target)]);
+    expect(results.sort()).toEqual([false,true]);
+    expect(await execute(service,intent)).toEqual(receipt);
+    expect((await pool.query('SELECT publication_id FROM narrative_n3_private.omega_publications WHERE save_id=$1',[save.saveId])).rowCount).toBe(1);
+    expect(await contender.reserve(target)).toBeNull();
+  });
+
   it('settles erased captured usage by opaque attempt without a worker or original text',async()=>{
     const namespace='n3h_dev_'+randomUUID().replaceAll('-','').slice(0,20);
     await installOfflineSchema(pool,namespace);
@@ -286,6 +310,8 @@ spec('N3 actual P1 rules, PostgreSQL and asynchronous presentation', () => {
     expect(await execute(turn,accept)).toEqual(first);
     const frozen=(await pool.query('SELECT brief FROM narrative_n3_private.jobs WHERE save_id=$1 AND request_key=$2',
       [save.saveId,first.idempotencyKey])).rows[0].brief;
+    expect(frozen.speechEvidence).toContainEqual(expect.objectContaining({kind:"committed",epistemicFrame:"promised",text:"我留到下一趟船。"}));
+    for(const speech of frozen.speechEvidence.filter((s:{kind:string})=>s.kind==="eligible")) expect(frozen.feedback).not.toContain(speech.text);
     const frame=JSON.parse(makeAuthorRequest(frozen,'plain-text-v2').data).人物可用见闻;
     expect(frame).toContainEqual(expect.objectContaining({人物:'npc_cenjiu',框架:'said',内容:'我留到下一趟船。'}));
     const cultivate={...action(save.saveId,1,{kind:'cultivate',payload:{techniqueId:'tech_breath_basic',minutes:2}}),actorId:save.state.playerId};
@@ -321,6 +347,12 @@ spec('N3 actual P1 rules, PostgreSQL and asynchronous presentation', () => {
     expect(grants.rows).toEqual([{event_revision:1,memory_class:'current-state',superseded_at_revision:2},
       {event_revision:2,memory_class:'current-state',superseded_at_revision:null}]);
     const historical=await repo.visibleObligationsAt(owner,save.saveId,'root',0,1);
+    // Recent episode pressure is synthetic; source, receipt, grants and both commitment versions are real.
+    await pool.query(`INSERT INTO narrative_n3_private.episodes(save_id,branch_id,epoch,request_key,revision,kind,source_ref,place_id,actors,data)
+      SELECT $1,'root',0,$2,2,'K1','offline-page-'||n,'loc_luhuadu','{}'::text[],
+        jsonb_build_object('kind','K1','sourceRef','offline-page-'||n,'revision',2,'gameMinute',600,'actorIds','[]'::jsonb,'placeId','loc_luhuadu','text','隔离分页夹具','subject','still')
+      FROM generate_series(1,300) n`,[save.saveId,second.idempotencyKey]);
+    expect((await repo.visibleObligationsAt(owner,save.saveId,'root',0,1))?.find(row=>row.id==='omega.ferry.promise')?.state).toBe('OPEN');
     const past=await repo.visibleMemoryAt(owner,save.saveId,'root',0,1);
     const present=await repo.visibleMemoryAt(owner,save.saveId,'root',0,2);
     expect(past?.knowledge).toHaveLength(1);
@@ -354,6 +386,13 @@ spec('N3 actual P1 rules, PostgreSQL and asynchronous presentation', () => {
     const due=()=>advanceDynamicsAtTurnEnd(cultivate,justAccepted,afterPlayer,playerOnly,{
       eventIds:second.decision.status==='accepted'?second.decision.events.map(e=>e.id):[],occurredAt:playerOnly[0]!.occurredAt});
     expect(due()).toEqual(due());
+    const overdue=structuredClone(afterPlayer);
+    const dynamics=overdue.facts.omegaDynamics as {dueMinute:number};
+    overdue.facts.gameMinute=dynamics.dueMinute+31;
+    const expired=advanceDynamicsAtTurnEnd(cultivate,justAccepted,overdue,playerOnly,{
+      eventIds:second.decision.events.map(e=>e.id),occurredAt:playerOnly[0]!.occurredAt});
+    expect(expired.map(e=>[e.payload.actor,e.payload.outcome])).toEqual([['omega_quay_keeper','awarded'],['npc_cenjiu','relinquished']]);
+    expect(expired.reduce(candidate.rules.reduce,overdue).facts.omegaDynamics).toMatchObject({commitment:{state:'broken'}});
     expect(()=>advanceDynamicsAtTurnEnd(cultivate,justAccepted,afterPlayer,playerOnly,{
       eventIds:playerOnly.map(e=>e.id),occurredAt:playerOnly[0]!.occurredAt})).toThrow('OMEGA_EVENT_CAPACITY');
     const offsite=await service.create(owner,randomUUID(),{memoryMode:'continue'});

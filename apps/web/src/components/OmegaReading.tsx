@@ -2,6 +2,27 @@ import {useEffect,useRef,useState} from 'react';
 import type {SaveEnvelope} from '@jiuxiao/contracts';
 import {OmegaReadingPageSchema as pageSchema,type OmegaReadingPage as Page} from '../../../../packages/contracts/dist/narrative-omega.js';
 
+function mergeReadingPage(prior:Page|null, next:Page):Page {
+  if (!prior || prior.scope.saveId!==next.scope.saveId) return next;
+  if (next.scope.deletionEpoch<prior.scope.deletionEpoch) return prior;
+  if (Object.entries(next.scope).some(([key,value])=>prior.scope[key as keyof Page['scope']]!==value)) return next;
+  if (next.revision<prior.revision) return prior;
+  const priorItems=new Map(prior.story.items.map(row=>[row.presentation.turnId,row]));
+  const items=next.story.items.map(row=>{
+    const old=priorItems.get(row.presentation.turnId);
+    if (!old || old.presentation.receiptDigest!==row.presentation.receiptDigest) return row;
+    if (old.presentation.presentationRevision>row.presentation.presentationRevision ||
+        (old.presentation.presentationRevision===row.presentation.presentationRevision &&
+         old.presentation.status==='published' && row.presentation.status==='pending')) return old;
+    if (old.presentation.publication && row.presentation.publication &&
+        old.presentation.publication.publicationId===row.presentation.publication.publicationId &&
+        old.presentation.publication.contentHash===row.presentation.publication.contentHash)
+      return {...row,readCodepoints:Math.max(row.readCodepoints,old.readCodepoints)};
+    return row;
+  });
+  return {...next,story:{...next.story,items}};
+}
+
 export function OmegaReading({save,read}:{save:SaveEnvelope;read:(path:string,method?:string,body?:unknown)=>Promise<Record<string,unknown>>}) {
   const [page,setPage]=useState<Page|null>(null);
   const [error,setError]=useState(false);
@@ -61,13 +82,7 @@ export function OmegaReading({save,read}:{save:SaveEnvelope;read:(path:string,me
         }
         if(!active) return;
         setError(false);
-        setPage(previous=>{
-          if(previous && scope.deletionEpoch<previous.scope.deletionEpoch) return previous;
-          const newest=data.story.items[0]?.presentation, prior=previous?.story.items[0]?.presentation;
-          if(previous?.scope.deletionEpoch===scope.deletionEpoch && newest && prior &&
-            newest.turnId===prior.turnId && newest.presentationRevision<prior.presentationRevision) return previous;
-          return data;
-        });
+        setPage(previous=>mergeReadingPage(previous,data));
         timer=setTimeout(()=>void refresh(),data.story.items.some(i=>i.presentation.status==='pending')?350:5000);
       } catch {
         if(active){setPage(null);setError(true);}

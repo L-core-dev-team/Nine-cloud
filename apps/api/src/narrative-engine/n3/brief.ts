@@ -12,6 +12,7 @@ import {
 
 import {isOmegaProfile} from '../../services/omega-profile.js';
 import {ferryContent} from '../../../../../packages/contracts/dist/narrative-dynamics.js';
+import { SpeechEvidenceSchema, type SpeechEvidence } from '../../../../../packages/contracts/dist/narrative-omega.js';
 import { compileFactBundles } from './context.js';
 
 const pack = new Map<string, Readonly<Record<string, unknown>>>(PROLOGUE_V1_CONTENT_PACK.entries.map(entry => [entry.id, entry.content]));
@@ -152,6 +153,25 @@ export function compileScene(input: TurnInput, history: SceneHistory, policy: Na
     }
   }
 
+  const speechEvidence: SpeechEvidence[] = [];
+  if (protocol === 'plain-text-v2') {
+    for (const event of receipt.decision.events) {
+      const p = event.payload;
+      const source = {kind:'event' as const,eventId:event.id,receiptDigest:binding.receiptId,afterRevision:binding.afterRevision};
+      if (event.type === 'omega.ferry.speech' && p.playerWitness === true) {
+        if (!Array.isArray(p.audience) || !p.audience.includes(after.state.playerId) ||
+            p.minute!==receipt.clockMinute) throw Error('OMEGA_SPEECH_WITNESS_DRIFT');
+        speechEvidence.push(SpeechEvidenceSchema.parse({kind:'committed',source,speakerId:p.speaker,text:p.utterance,
+          utteredAtMinute:receipt.clockMinute,audienceIds:[after.state.playerId],
+          epistemicFrame:p.choice==='accept'?'promised':'asserted',delivery:'critical_exact'}));
+      } else if (event.type === 'talk.occurred') {
+        for (const anchor of anchors.filter(a=>a.settlementId===event.id+':0' && a.allowedFrame==='authorized_utterance')) {
+          speechEvidence.push(SpeechEvidenceSchema.parse({kind:'eligible',source,speakerId:anchor.speakerId,
+            text:anchor.renderedText,allowedAudienceIds:[after.state.playerId],epistemicFrame:'asserted',delivery:'ordinary'}));
+        }
+      }
+    }
+  }
   const speaking = receipt.decision.events.some(event => event.type === 'talk.occurred' && event.payload.npcId === actors[0]);
   const sharedEpisodes = new Map(history.episodes.filter(ep => ep.kind === 'K1' && ep.revision < binding.afterRevision &&
     ep.gameMinute <= setting.gameMinute).map(ep => [ep.sourceRef, ep.text]));
@@ -235,7 +255,7 @@ export function compileScene(input: TurnInput, history: SceneHistory, policy: Na
 
   const bell = input.watch && policy.hardened ? '渡口的值渡记时人按时鸣铃。' : undefined;
   const feedback = [...(bell ? [bell] : []), ...projected.settlements.map(row => row.authorizedDescription).filter(Boolean), ...accountFeedback,
-    ...(hints.playerConditionLines ?? []), ...anchors.filter(anchor => anchor.allowedFrame === 'authorized_utterance').map(anchor => anchor.renderedText)];
+    ...(hints.playerConditionLines ?? []), ...(protocol === 'plain-text-v2' ? [] : anchors.filter(anchor => anchor.allowedFrame === 'authorized_utterance').map(anchor => anchor.renderedText))];
   const absent = projected.settlements.some(row => row.kind === 'UNMAPPED');
   const repeated = functions.every(kind => kind === 'still') && !anchors.length &&
     projected.resources.every(row => row.dimension === 'stamina' && row.delta <= 0) &&
@@ -268,7 +288,7 @@ export function compileScene(input: TurnInput, history: SceneHistory, policy: Na
     visibleAnchors: bell ? [...setting.visibleAnchors,bell] : setting.visibleAnchors, actionResults: projected.settlements.filter(row => row.kind !== "UNMAPPED" && row.materiality !== "silent").map(row => row.kind + ":" + row.outcome),
     gameMinute: setting.gameMinute, validThroughRevision: binding.afterRevision };
   return {
-    ...(protocol === 'plain-text-v2' ? { factBundles: compileFactBundles({facts,binding,characters,setting}) } : {}),
+    ...(protocol === 'plain-text-v2' ? { speechEvidence, factBundles: compileFactBundles({facts,binding,characters,setting}) } : {}),
     binding, viewpoint: 'player', setting, facts, characters, visibleActorIds: visibleActors, knowledge,
     ...(policy.hardened ? { baseHistory } : {}),
     ...(bell && input.watch ? { visibleRuleEvent: { text: bell, sourceRef: input.watch.sourceRef } } : {}),

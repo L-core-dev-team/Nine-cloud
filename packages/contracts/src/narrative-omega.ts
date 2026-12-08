@@ -31,6 +31,7 @@ export const SourceRefSchema = z.discriminatedUnion('kind', [
   z.strictObject({kind:z.literal('snapshot'), snapshotHash:digest, revision, fieldPath:id}),
 ]);
 const fact = z.strictObject({id, subjectIds:z.array(id).min(1), source:z.array(SourceRefSchema).min(1),
+  qualifiers:z.array(z.strictObject({kind:z.enum(['unit','frequency','condition']),text:id})).optional(),
   dependsOn:z.array(id), frame:z.enum(['current','historical','observed','belief','said','unknown']),
   eventMinute:revision.nullable(), learnedMinute:revision.nullable(), validFrom:revision.nullable(), validUntil:revision.nullable()});
 export const FactBundleSchema = z.discriminatedUnion('predicate', [
@@ -46,6 +47,7 @@ export const SpeechEvidenceSchema = z.discriminatedUnion('kind', [
   speech.extend({kind:z.literal('committed'),source:eventSource,utteredAtMinute:revision,audienceIds:z.array(id).min(1)}),
   speech.extend({kind:z.literal('eligible'),source:SourceRefSchema,allowedAudienceIds:z.array(id).min(1)}),
 ]);
+export type SpeechEvidence = z.infer<typeof SpeechEvidenceSchema>;
 export const BodyProtocolSchema = z.enum(['plain-text-v2','plain-text-v1','json-prose-v1']);
 const publication = z.strictObject({publicationId:id,contentHash:digest,bodyProtocol:BodyProtocolSchema});
 const envelope = z.strictObject({scope:AuthorityScopeV2Schema,turnId:id,receiptDigest:digest,worldRevision:revision,

@@ -71,6 +71,17 @@ try {
   await article.getByText(body,{exact:true}).waitFor();
   await article.getByText('已读',{exact:true}).waitFor();
 
+  // Replay an out-of-order pending presentation into the real, already-published game view.
+  const stale=structuredClone(first);
+  Object.assign(stale.story.items[0].presentation,{status:'pending',publication:null});
+  stale.story.items[0].text=null;
+  const routeUrl='**/api/games/'+id+'/experience';
+  const replay=product.waitForResponse(r=>r.url().endsWith('/experience') && r.headers()['x-omega-race']==='fixture');
+  await product.route(routeUrl,route=>route.fulfill({json:stale,headers:{'x-omega-race':'fixture'}}));
+  await replay;
+  await product.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+  assert.equal(await article.getByText(body,{exact:true}).count(),1);
+  await product.unroute(routeUrl);
   if (process.env.OMEGA_CONSUMER_TEST) {
     const {checkExternalConsumers}=await import('./omega-consumer-smoke.mjs');
     await checkExternalConsumers(first,page,origin,read);

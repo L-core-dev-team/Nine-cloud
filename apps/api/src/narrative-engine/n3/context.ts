@@ -19,6 +19,9 @@ export function compileFactBundles(brief: Pick<SceneBrief,'facts'|'binding'|'cha
     ...current,id:r.settlementId,subjectIds:[r.actorId ?? brief.setting.placeId,...r.targetIds],predicate:'action.result',
     value:{description:r.authorizedDescription,outcome:r.outcome,volition:r.volition},source:[eventSource(r.eventRef)],
   }));
+  const currentEvent = facts.settlementTrace[0];
+  if (currentEvent) rows.push({...current,id:'world.clock',subjectIds:[brief.setting.placeId],predicate:'world.clock',
+    value:gameClock(facts.gameMinute),source:[eventSource(currentEvent.eventRef)]});
   for (const resource of facts.resources) {
     const settlement = facts.settlementTrace.find(r => r.settlementId === resource.settlementId);
     if (!settlement) throw Error('MISSING_RESOURCE_EVENT');
@@ -32,6 +35,7 @@ export function compileFactBundles(brief: Pick<SceneBrief,'facts'|'binding'|'cha
     const entry = PROLOGUE_V1_CONTENT_PACK.entries.find(row => row.id === person.actorId);
     if (!entry || !('identity' in entry.content) || entry.content.identity !== '芦花渡摆渡人，工钱按趟算，一天一趟。') throw Error('UNREGISTERED_COMPENSATION_TERMS');
     rows.push({...current,id:'cenjiu.compensation',subjectIds:[person.actorId],predicate:'work.compensation',
+      qualifiers:[{kind:'frequency',text:'一天一趟'},{kind:'condition',text:'工钱按趟算'}],
       value:{unit:'trip',dailyTrips:1,condition:'按趟算'},source:[{kind:'content',entryId:entry.id,artifactHash:hashData(entry),fieldPath:'content.identity'}]});
   }
   return rows.map(row => FactBundleSchema.parse(row));
@@ -69,7 +73,8 @@ export function compileAuthorView(brief:SceneBrief) {
       人物:view.holderId,框架:view.usageFrame??view.mode,内容:view.summary,获知修订:view.knownAtRevision,来源事件:view.sourceRef,后续可见修订:view.supersededAtRevision,
     })),
     待履行:brief.obligations.filter(row=>row.state==='OPEN' && (!row.placeId || row.placeId===brief.setting.placeId)).map(row=>row.label),
-    已获准的人物说法:brief.anchors.filter(a=>a.allowedFrame==='authorized_utterance').map(a=>({说话人:a.speakerId,可用原话:a.renderedText})),
+    本回合当面听到:(brief.speechEvidence??[]).filter(s=>s.kind==='committed').map(s=>({人物:s.speakerId,原话:s.text,框架:s.epistemicFrame})),
+    可以采用的人物说法:(brief.speechEvidence??[]).filter(s=>s.kind==='eligible').map(s=>({人物:s.speakerId,可选说法:s.text})),
   };
   const optional:unknown[] = [];
   for (const ep of brief.continuity) {
