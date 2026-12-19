@@ -31,7 +31,7 @@
     "@types/nodemailer": "8.0.2",
     "@types/pg": "8.23.1",
     "@types/pngjs": "6.0.5",
-    "tsx": "4.23.15",
-    "wrangler": "4.147.0"
+    "tsx": "4.23.16",
+    "wrangler": "4.175.0"
   }
 }
